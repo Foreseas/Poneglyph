@@ -93,7 +93,7 @@ When a skill with a variant is involved, results gain two additive fields:
 `selected` is the named variant (vocabulary name) or `null`; `requested` lists every named
 variant, also those no skill covers; `pick` is the skill to open for this family; `default`
 is `null` when no skill is marked default; `source` is `query`, `context` or `results`
-(the family was implied by the first hit). In the fleet CLI, ids are full keys (`library/...`).
+(the family was implied by the first hit). In the CLI, ids are full keys (`library/...`).
 The text output adds one line per family:
 
 ```text

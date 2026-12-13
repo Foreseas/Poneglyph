@@ -98,7 +98,7 @@ def _build_parser() -> argparse.ArgumentParser:
     context.add_argument("--context-file", action="append", metavar="FILE",
                          help="Project file whose name and start count as context, e.g. package.json (repeatable).")
 
-    p = sub.add_parser("search", parents=[indexed, filters, context], help="Search the fleet index.")
+    p = sub.add_parser("search", parents=[indexed, filters, context], help="Search the skill index.")
     p.add_argument("query", nargs="+")
     p.add_argument("--limit", type=int, default=10)
     p = sub.add_parser("list", parents=[indexed, filters], help="List indexed entries.")
