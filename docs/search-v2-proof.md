@@ -36,7 +36,7 @@ independent set is needed before the gate is tuned further.
 ```
 PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py tests/fixtures/search_eval/holdout-public.jsonl
 python3 tools/delivery_test.py
-python3 tools/eval_search.py --negatives tests/fixtures/search_eval/negatives-holdout.jsonl
+PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py --negatives tests/fixtures/search_eval/negatives-holdout.jsonl
 PONEGLYPH_EVAL=1 python3 -m pytest tests/test_search_eval_thresholds.py
 ```
 

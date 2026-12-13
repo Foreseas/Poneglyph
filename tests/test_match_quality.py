@@ -69,11 +69,19 @@ class MatchQualityTests(unittest.TestCase):
             with self.subTest(query=query):
                 found = self.search(query, limit=100)
                 added = {"confident", "match_hint"}
-                self.assertEqual([k for k in found if k not in added | {"guidance"}], OLD_RESULT_KEYS)
+                # "variants" is optional and additive (docs/variants.md), appended after the old fields
+                self.assertEqual([k for k in found if k not in added | {"guidance", "variants"}], OLD_RESULT_KEYS)
+                if "variants" in found:
+                    self.assertEqual(list(found)[-1], "variants")
+                    self.assertIsInstance(found["variants"], list)
                 self.assertEqual(found["open_tool"], "skill_open")
                 self.assertTrue(found["hint"].startswith("Open a matching skill"))
                 for hit in found["skills"]:
-                    self.assertEqual([k for k in hit if k != "match_quality"], OLD_HIT_KEYS)
+                    # "variant" is optional and additive (docs/variants.md), appended after the old fields
+                    self.assertEqual([k for k in hit if k not in ("match_quality", "variant")], OLD_HIT_KEYS)
+                    if "variant" in hit:
+                        self.assertEqual(list(hit)[-1], "variant")
+                        self.assertEqual(set(hit["variant"]), {"family", "name", "default"})
                 scores = [hit["score"] for hit in found["skills"]]
                 self.assertEqual(scores, sorted(scores, reverse=True))
                 # one page, bounded by the limit, whatever the size of the library

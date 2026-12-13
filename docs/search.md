@@ -102,10 +102,10 @@ standard library only; no model or network call happens per search.
 The MCP tools keep their own 0.2 ranker (`poneglyph.search`), so `skill_search` results are
 unchanged for MCP hosts.
 
-Quality checks (read-only): `python3 tools/eval_search.py SET.jsonl` measures Top-1/Top-3 on a
+Quality checks (read-only): `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py SET.jsonl` measures Top-1/Top-3 on a
 JSONL query set (`{"q", "expect": [ids], "lang"}`); `python3 tools/delivery_test.py` runs
 `search` and `open --raw` in fresh processes for every real skill and compares the delivered
-bytes with the file on disk (sha256). `python3 tools/eval_search.py --negatives SET.jsonl` measures the share of
+bytes with the file on disk (sha256). `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py --negatives SET.jsonl` measures the share of
 queries ({"q", "lang"}) that are correctly answered with no match.
 
 ## Web UI

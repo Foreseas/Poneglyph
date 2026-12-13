@@ -136,6 +136,37 @@ class VocabularyTests(unittest.TestCase):
         self.assertEqual(detect("functional requirements for the login code").get("code-paradigm"), None)
         self.assertEqual(detect("Glasmorphismus für die Webseite")["ui-visual-style"].variants, ("glassmorphism",))
 
+    def test_added_channel_and_output_variants_are_known(self):
+        expected = {"marketing-channel": ("landing-page", "cold-outreach"),
+                    "data-output": ("executive-summary", "meeting-minutes", "research-brief")}
+        for family, names in expected.items():
+            for name in names:
+                with self.subTest(family=family, variant=name):
+                    self.assertIn(name, vocabulary()[family]["variants"])
+                    self.assertEqual(canonical(family, name), name)
+                    self.assertEqual(variant_from({"variant-family": family, "variant": name}),
+                                     Variant(family, name, False))
+
+    def test_added_channel_and_output_variants_are_detected(self):
+        cases = [
+            ("write the landing page copy", "marketing-channel", "landing-page"),
+            ("Landingpage-Text fuer ein neues Produkt", "marketing-channel", "landing-page"),
+            ("cold outreach email to prospects", "marketing-channel", "cold-outreach"),
+            ("Kaltakquise per E-Mail", "marketing-channel", "cold-outreach"),
+            ("executive summary of the quarterly results", "data-output", "executive-summary"),
+            ("write the meeting minutes", "data-output", "meeting-minutes"),
+            ("Sitzungsprotokoll schreiben", "data-output", "meeting-minutes"),
+            ("prepare a research brief on the market", "data-output", "research-brief"),
+        ]
+        for query, family, name in cases:
+            with self.subTest(query=query):
+                self.assertIn(name, detect(query)[family].variants)
+
+    def test_plain_landing_page_design_names_no_channel(self):
+        # "landing page" alone is a UI cue, not the landing-page copy channel
+        signal = detect("design a landing page ui").get("marketing-channel")
+        self.assertTrue(signal is None or "landing-page" not in signal.variants)
+
     def test_query_wins_over_context(self):
         signal = detect("vue signup form", "package.json react react-dom")["framework"]
         self.assertEqual((signal.variants, signal.source), (("vue",), "query"))

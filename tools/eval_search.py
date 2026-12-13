@@ -8,7 +8,7 @@ of the configured index (same code path as "poneglyph search"). Read-only.
 With --negatives the set holds queries that no entry answers ({"q": "...", "lang": "..."}; an
 "expect" list must be empty or absent). A negative is correct when the search reports no match.
 
-    python3 tools/eval_search.py SET.jsonl [--negatives] [--json OUT.json] [--md OUT.md] [--label NAME]
+    PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py SET.jsonl [--negatives] [--json OUT.json] [--md OUT.md] [--label NAME]
 """
 
 from __future__ import annotations

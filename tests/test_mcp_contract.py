@@ -265,16 +265,23 @@ class McpContractTests(unittest.TestCase):
 
     def test_search_payload_shape_and_order(self):
         found = self.payload("skill_search", {"query": FIXTURE_TERM})
-        self.assertEqual(set(found), BROWSE_KEYS | {"confident"})
+        # "variants" is optional and additive (docs/variants.md), appended after the old fields
+        self.assertEqual(set(found) - {"variants"}, BROWSE_KEYS | {"confident"})
+        if "variants" in found:
+            self.assertEqual(list(found)[-1], "variants")
         hits = {hit["id"]: hit for hit in found["skills"]}
         self.assertIn(FIXTURE_ID, hits)
-        self.assertEqual(set(hits[FIXTURE_ID]), SEARCH_HIT_KEYS)
+        self.assertEqual(set(hits[FIXTURE_ID]), SEARCH_HIT_KEYS)  # the fixture skill has no variant
         self.assertIn(FIXTURE_TERM, hits[FIXTURE_ID]["matched_terms"])
         self.assertIsInstance(hits[FIXTURE_ID]["score"], int)
 
         broad = self.payload("skill_search", {"query": f"website design testing {FIXTURE_TERM}", "limit": 100})
         for hit in broad["skills"]:
-            self.assertEqual(set(hit), SEARCH_HIT_KEYS)
+            # "variant" is optional and additive (docs/variants.md), appended after the old fields
+            self.assertEqual(set(hit) - {"variant"}, SEARCH_HIT_KEYS)
+            if "variant" in hit:
+                self.assertEqual(list(hit)[-1], "variant")
+                self.assertEqual(set(hit["variant"]), {"family", "name", "default"})
         # Sorted by score; equal scores are ordered by coverage, then id (B6).
         scores = [hit["score"] for hit in broad["skills"]]
         self.assertEqual(scores, sorted(scores, reverse=True))

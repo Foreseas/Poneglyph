@@ -386,6 +386,40 @@
       "digest",
       "mailing"
      ]
+    },
+    "landing-page": {
+     "strong": [
+      "landing page copy",
+      "landingpage copy",
+      "landing page text",
+      "landing page headline",
+      "sales page copy",
+      "landingpage text",
+      "landingpage texte"
+     ],
+     "weak": [
+      "landing page",
+      "landingpage",
+      "sales page"
+     ]
+    },
+    "cold-outreach": {
+     "strong": [
+      "cold outreach",
+      "cold email",
+      "cold emails",
+      "cold mailing",
+      "outreach email",
+      "outreach emails",
+      "prospecting email",
+      "kaltakquise",
+      "kaltakquise mail",
+      "kaltakquise e mail"
+     ],
+     "weak": [
+      "outreach",
+      "prospecting"
+     ]
     }
    }
   },
@@ -460,6 +494,48 @@
       "live view",
       "widgets",
       "real time view"
+     ]
+    },
+    "executive-summary": {
+     "strong": [
+      "executive summary",
+      "executive summaries",
+      "management summary",
+      "decision memo",
+      "zusammenfassung fuer die geschaeftsfuehrung",
+      "management zusammenfassung"
+     ],
+     "weak": [
+      "exec summary",
+      "bluf"
+     ]
+    },
+    "meeting-minutes": {
+     "strong": [
+      "meeting minutes",
+      "meeting notes",
+      "minutes of the meeting",
+      "board minutes",
+      "sitzungsprotokoll",
+      "besprechungsprotokoll",
+      "protokoll der sitzung"
+     ],
+     "weak": [
+      "minutes",
+      "protokoll"
+     ]
+    },
+    "research-brief": {
+     "strong": [
+      "research brief",
+      "research briefs",
+      "research briefing",
+      "intelligence brief",
+      "recherche bericht",
+      "recherchebericht"
+     ],
+     "weak": [
+      "briefing"
      ]
     }
    }

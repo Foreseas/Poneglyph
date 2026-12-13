@@ -43,8 +43,8 @@ German phrases are listed; matching ignores case, accents and punctuation.
 | --- | --- |
 | `ui-visual-style` | `minimal-swiss` (`minimal`), `brutalism`, `glassmorphism`, `neumorphism`, `material` (`material-3`, `material-design`), `editorial`, `dashboard-data-dense` (`dashboard`), `playful` (`playful-illustrative`), `luxury`, `retro` |
 | `writing-tone` | `formal`, `casual`, `marketing`, `technical` |
-| `marketing-channel` | `linkedin`, `x`, `newsletter` |
-| `data-output` | `report`, `dashboard` |
+| `marketing-channel` | `linkedin`, `x`, `newsletter`, `landing-page`, `cold-outreach` |
+| `data-output` | `report`, `dashboard`, `executive-summary`, `meeting-minutes`, `research-brief` |
 | `code-paradigm` | `functional`, `oop` |
 | `framework` | `react`, `vue`, `angular`, `svelte`, `django`, `flask`, `fastapi`, `express`, `spring`, `rails`, `aspnetcore` |
 
