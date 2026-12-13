@@ -1,0 +1,5 @@
+# Fixtures are compared byte for byte (hashes, fingerprints): never convert line endings.
+* text=auto eol=lf
+src/poneglyph/skill_library/** text eol=lf
+bin/* text eol=lf
+*.png binary

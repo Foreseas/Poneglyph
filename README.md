@@ -1,0 +1,120 @@
+# Poneglyph
+
+A shared skill browser for AI agents.
+
+[![CI](https://github.com/Foreseas/Poneglyph/actions/workflows/ci.yml/badge.svg)](https://github.com/Foreseas/Poneglyph/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+A *skill* is a Markdown file (`SKILL.md`) with step-by-step guidance for one kind of task, for
+example "store passwords safely" or "add retries with backoff". Poneglyph lets an agent (or you)
+find the right skill for a task and read it, through a command line, a small local web UI, or the
+MCP tools `skill_list`, `skill_search` and `skill_open`.
+
+```console
+$ poneglyph search "password hashing" --limit 3
+3 results for "password hashing" (80 entries indexed)
+ 1. library/store-and-verify-passwords  [library · skill · score 541]
+    Store, verify and migrate user passwords so a leaked database stays expensive to crack and no existing user g…
+    > # Store and verify passwords
+ 2. library/secure-password-reset-and-account-recovery  [library · skill · score 537]
+    Design, review or hunt bugs in forgot-password, password reset links and codes, email change and account reco…
+    > # Secure password reset and account recovery
+ 3. library/rotate-secrets-without-downtime  [library · skill · score 330] (weak match)
+    Rotate shared secrets, API keys, DB passwords, and signing keys with overlapping validity so consumers never …
+    > Use when a **shared secret, API key, database password, HMAC secret, or
+Read one with: poneglyph open library/store-and-verify-passwords
+
+$ poneglyph open library/store-and-verify-passwords --raw
+---
+name: store-and-verify-passwords
+...
+# Store and verify passwords
+...
+```
+
+## Why
+
+- **Better answers with a matching skill.** In a second blind A/B test with 38 software-engineering
+  tasks, an agent with the skill browser won 22 tasks against the same agent without it (13 losses,
+  3 ties; mean score 18.1 vs. 17.7 out of 20), and on the 8 tasks without a matching skill it opened
+  no skill and was not worse.
+- **80 general skills included.** Security, APIs, distributed systems, data, testing and front end,
+  plus your own folders of skills and notes.
+- **Nothing to run but Python.** Pure standard library: no runtime dependencies, no network calls
+  and no model calls at search time.
+
+## Quickstart
+
+You need Python 3.10 or newer and git.
+
+```sh
+pipx install git+https://github.com/Foreseas/Poneglyph.git
+# over SSH:  pipx install git+ssh://git@github.com/Foreseas/Poneglyph.git
+# or with uv: uv tool install git+https://github.com/Foreseas/Poneglyph.git
+
+poneglyph search "password hashing"
+poneglyph open library/store-and-verify-passwords
+poneglyph categories
+```
+
+`search` prints ranked results with a key such as `library/store-and-verify-passwords`,
+`open` prints the whole skill, and `categories` shows what is in the index.
+
+**Windows:** install Git for Windows, then run `py -m pip install --user pipx` and `py -m pipx ensurepath`,
+and reopen the terminal before the `pipx install` line. To work on Poneglyph itself, see
+[Development](docs/development.md#installing-from-a-checkout). Problems? See [Troubleshooting](docs/troubleshooting.md).
+
+## Use it from an AI agent (MCP)
+
+Poneglyph includes an MCP server that speaks stdio. Paste this block into any MCP host that starts
+local stdio servers (the common `mcpServers` format):
+
+```json
+{
+  "mcpServers": {
+    "poneglyph": {
+      "command": "poneglyph-mcp"
+    }
+  }
+}
+```
+
+`poneglyph-mcp` is installed next to `poneglyph`. If your host cannot find it, put its absolute path in `command`
+(`poneglyph setup --print-config` prints a block with exact paths).
+Details: [MCP contract](docs/mcp-contract.md).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `search QUERY` | Ranked hits for a query; says "No matching skill found" when nothing fits. |
+| `list` | All indexed entries. |
+| `open ID` | One entry in full, by its full key `<source>/<id>`. |
+| `categories` | Categories (or tags) with entry counts. |
+| `update` | Rebuild the index and list what changed. |
+| `sources` | List, add or remove index sources. |
+| `serve` | Local web UI on http://127.0.0.1:8765/. |
+| `validate` | Check skill packages against the strict library format. |
+| `lint` | Score skills 0-100 and scan them for risky content ([details](docs/lint.md)). |
+| `lock` | Write a lockfile of content hashes for the sources, or check it for drift with `--check` ([details](docs/lockfile.md)). |
+| `skills` | The MCP skill catalog as JSON (same payloads as the MCP tools). |
+| `mcp` | Run the MCP stdio server. |
+| `tools export` | MCP tool definitions for other runtimes. |
+| `setup` | Register the MCP server with agent hosts. |
+
+Every command accepts `-h`. All options are listed in [Commands in detail](docs/development.md#commands-in-detail).
+
+## Documentation
+
+| Page | Contents |
+| --- | --- |
+| [Search and opening entries](docs/search.md) | How search works, query tips, opening entries, the web UI. |
+| [Sources](docs/sources.md) | Add your own skills and notes, source configuration, [state and files](docs/sources.md#state-and-files). |
+| [Library format](docs/library-format.md) | The strict skill format used by the bundled library and MCP. |
+| [Variants](docs/variants.md) | Variant metadata, signals and the `variants` search field. |
+| [MCP contract](docs/mcp-contract.md) | Tools, results, errors, versioning, host integrations. |
+| [Development](docs/development.md) | Tests, CI, layout, full command reference. |
+| [Troubleshooting](docs/troubleshooting.md) | Common problems and fixes. |
+
+## License
+
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Foreseas.

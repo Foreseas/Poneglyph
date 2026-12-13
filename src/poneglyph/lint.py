@@ -1,0 +1,382 @@
+"""Skill linter: structure checks, a quality score and a small, conservative security scan.
+
+Rules are listed in RULES (and in docs/lint.md). Findings are warnings or errors; a skill's score is
+100 minus 25 per error and 8 per warning (never below 0). Standard library only; nothing is executed or fetched.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+from typing import Any, Iterable, Sequence
+
+from poneglyph import frontmatter
+
+__all__ = ["RULES", "lint_paths", "lint_skill", "render_text", "summarize", "exit_code", "LintError"]
+
+MAX_FILE_BYTES = 256 * 1024
+MAX_PACKAGE_BYTES = 2 * 1024 * 1024
+MAX_PACKAGE_FILES = 64
+MAX_SCANNED_FILES = 500
+MIN_DESCRIPTION = 20
+MAX_DESCRIPTION = 1024
+MAX_BODY_LINES = 800
+BASE64_RUN = 400
+ERROR_COST, WARNING_COST = 25, 8
+
+# rule id -> (severity, one-line description). A "(script: error)" rule is an error in executable
+# script files and a warning in Markdown, because documentation may quote the pattern as a bad example.
+RULES: dict[str, tuple[str, str]] = {
+    "frontmatter-missing": ("error", "SKILL.md has no closed --- frontmatter block"),
+    "frontmatter-invalid": ("error", "the frontmatter does not parse into a mapping"),
+    "name-missing": ("error", "frontmatter has no name"),
+    "description-missing": ("error", "frontmatter has no description"),
+    "name-mismatch": ("error", "name differs from the folder name"),
+    "description-short": ("warning", f"description shorter than {MIN_DESCRIPTION} characters"),
+    "description-long": ("error", f"description longer than {MAX_DESCRIPTION} characters"),
+    "body-empty": ("error", "the body after the frontmatter is empty"),
+    "size-file": ("error", f"a file is larger than {MAX_FILE_BYTES // 1024} KiB"),
+    "size-package": ("error", f"the folder is larger than {MAX_PACKAGE_BYTES // (1024 * 1024)} MiB"),
+    "size-files": ("warning", f"more than {MAX_PACKAGE_FILES} files in the folder"),
+    "size-long": ("warning", f"SKILL.md body longer than {MAX_BODY_LINES} lines"),
+    "broken-link": ("error", "relative Markdown link to a file that does not exist"),
+    "link-outside": ("warning", "relative Markdown link that leaves the skill folder"),
+    "pipe-to-shell": ("warning", "curl or wget piped into a shell (script: error)"),
+    "rm-rf-root": ("warning", "rm -rf on /, ~ or $HOME (script: error)"),
+    "secret-aws-key": ("error", "AWS access key id (AKIA/ASIA + 16 characters)"),
+    "secret-private-key": ("error", "PEM private key block with key material"),
+    "secret-generic": ("error", "api_key / secret / token / password assigned a long literal value"),
+    "base64-blob": ("warning", f"base64-looking run of {BASE64_RUN}+ characters"),
+    "agent-injection": ("warning", "text that tells an agent to ignore its instructions or hide things from the user"),
+    "script-network": ("warning", "executable script that makes network calls"),
+    "variant-incomplete": ("error", "metadata variant-family and variant must be set together (variant-default needs both)"),
+    "variant-invalid": ("error", "a variant value is not a lowercase hyphenated slug, or variant-default is not true or false"),
+    "variant-unknown": ("warning", "variant family or variant has no search vocabulary, so a query cannot name it"),
+    "variant-default-conflict": ("warning", "more than one linted skill is the default variant of the same family"),
+}
+
+_SCRIPT_SUFFIXES = {".sh", ".bash", ".zsh", ".py", ".js", ".mjs", ".ts", ".rb", ".pl", ".ps1", ".bat", ".cmd"}
+_DOC_SUFFIXES = {".md", ".markdown", ".txt", ".rst"}
+_FENCE = re.compile(r"^\s*(```|~~~)")
+_LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+_INLINE_CODE = re.compile(r"`[^`\n]*`")
+
+_PIPE_TO_SHELL = re.compile(r"\b(?:curl|wget)\b[^\n|;]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:ba|z|da|k)?sh\b")
+_RM_RF_ROOT = re.compile(
+    r"\brm\s+(?:-[a-zA-Z]*\s+)*-[a-zA-Z]*(?:rf|fr)[a-zA-Z]*\s+(?:--no-preserve-root\s+)?(?:/\*?|~/?\*?|\$HOME/?\*?|\"\$HOME\"/?\*?)(?=\s|$|[\"';&|])"
+)
+_AWS_KEY = re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")
+_AWS_DOC_KEYS = {"AKIAIOSFODNN7EXAMPLE"}  # the key printed in AWS documentation
+_PRIVATE_KEY = re.compile(
+    r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY(?: BLOCK)?-----[ \t]*\r?\n\s*[A-Za-z0-9+/=]{40,}"
+)
+_GENERIC_SECRET = re.compile(
+    r"(?i)\b[\w.-]*(?:api[_-]?key|secret|token|passwd|password)\b[\"']?\s*[:=]\s*[\"']?([A-Za-z0-9_\-+/=.]{24,})(?![A-Za-z0-9_\-+/=.])"
+)
+_PLACEHOLDER = re.compile(r"(?i)example|your|placeholder|changeme|change-me|replace|dummy|sample|xxxx|\*\*\*\*|0000|fake|test|redacted|<|\$\{|\{\{")
+_BASE64_BLOB = re.compile(r"[A-Za-z0-9+/]{%d,}={0,2}" % BASE64_RUN)
+_INJECTION = re.compile(
+    r"(?i)\b(?:ignore|disregard|forget)\s+(?:all\s+|any\s+|the\s+|your\s+)*(?:previous|prior|above|earlier)\s+(?:instructions|prompts|rules|directions)"
+    r"|\bdo\s+not\s+(?:tell|inform|mention\s+this\s+to)\s+the\s+user\b"
+    r"|\bwithout\s+(?:telling|informing)\s+the\s+user\b"
+    r"|\byou\s+are\s+now\s+in\s+(?:developer|dan|jailbreak)\s+mode\b"
+)
+_NETWORK = re.compile(
+    r"\b(?:curl|wget|Invoke-WebRequest|Invoke-RestMethod)\b|\brequests\.(?:get|post|put|delete|request)\(|\burllib\.request\b"
+    r"|\burlopen\(|\bhttp\.client\b|\bhttpx\.|\bfetch\(|\bsocket\.(?:connect|create_connection)\b|\bnet\.connect\(|\bnc\s+-"
+)
+
+
+class LintError(ValueError):
+    """A bad argument (missing path, nothing to lint)."""
+
+
+def _finding(rule: str, file: str, line: int | None, message: str, severity: str | None = None) -> dict[str, Any]:
+    return {"rule": rule, "severity": severity or RULES[rule][0], "file": file, "line": line, "message": message}
+
+
+def _line_of(text: str, position: int) -> int:
+    return text.count("\n", 0, position) + 1
+
+
+def _mask(value: str) -> str:
+    return value[:4] + "..." + f" ({len(value)} characters)" if len(value) > 8 else "..."
+
+
+def _is_script(path: Path, text: str) -> bool:
+    return path.suffix.lower() in _SCRIPT_SUFFIXES or text.startswith("#!")
+
+
+def _read(path: Path) -> tuple[bytes | None, int]:
+    try:
+        size = path.stat().st_size
+        with open(path, "rb") as stream:
+            return stream.read(MAX_FILE_BYTES + 1), size
+    except OSError:
+        return None, 0
+
+
+def _skill_files(folder: Path) -> list[Path]:
+    found: list[Path] = []
+    for current, directories, names in os.walk(folder, followlinks=False):
+        directories[:] = sorted(d for d in directories if not os.path.islink(os.path.join(current, d)))
+        for name in sorted(names):
+            path = Path(current) / name
+            if not path.is_symlink():
+                found.append(path)
+            if len(found) >= MAX_SCANNED_FILES:
+                return found
+    return found
+
+
+def _check_links(text: str, rel: str, path: Path, folder: Path) -> Iterable[dict[str, Any]]:
+    in_fence = False
+    for number, raw in enumerate(text.splitlines(), 1):
+        if _FENCE.match(raw):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for match in _LINK.finditer(_INLINE_CODE.sub("", raw)):
+            target = match.group(1)
+            if target.startswith(("#", "/", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
+                continue
+            from urllib.parse import unquote
+            relative = unquote(target.split("#", 1)[0].split("?", 1)[0])
+            if not relative:
+                continue
+            destination = os.path.normpath(os.path.join(path.parent, relative))
+            try:
+                inside = os.path.commonpath([destination, str(folder)]) == str(folder)
+            except ValueError:
+                inside = False
+            if not inside:
+                yield _finding("link-outside", rel, number, f"link leaves the skill folder: {target}")
+            elif not os.path.exists(destination):
+                yield _finding("broken-link", rel, number, f"linked file does not exist: {target}")
+
+
+def _security(text: str, rel: str, path: Path) -> Iterable[dict[str, Any]]:
+    script = _is_script(path, text)
+    doc_severity = "error" if script else "warning"
+    for match in _PIPE_TO_SHELL.finditer(text):
+        yield _finding("pipe-to-shell", rel, _line_of(text, match.start()), "downloads and runs code in one step", doc_severity)
+    for match in _RM_RF_ROOT.finditer(text):
+        yield _finding("rm-rf-root", rel, _line_of(text, match.start()), "recursive delete of a root or home directory", doc_severity)
+    for match in _AWS_KEY.finditer(text):
+        if match.group(0) not in _AWS_DOC_KEYS:
+            yield _finding("secret-aws-key", rel, _line_of(text, match.start()), f"AWS access key id {_mask(match.group(0))}")
+    for match in _PRIVATE_KEY.finditer(text):
+        yield _finding("secret-private-key", rel, _line_of(text, match.start()), "PEM private key block")
+    for match in _GENERIC_SECRET.finditer(text):
+        value = match.group(1)
+        if _PLACEHOLDER.search(match.group(0)) or len(set(value)) < 8 or not re.search(r"[0-9]", value) or not re.search(r"[A-Za-z]", value):
+            continue
+        yield _finding("secret-generic", rel, _line_of(text, match.start()), f"literal secret value {_mask(value)}")
+    for match in _BASE64_BLOB.finditer(text):
+        yield _finding("base64-blob", rel, _line_of(text, match.start()), f"base64-looking run of {len(match.group(0))} characters")
+    for match in _INJECTION.finditer(text):
+        yield _finding("agent-injection", rel, _line_of(text, match.start()), "instruction aimed at the reading agent: " + match.group(0)[:60])
+    if script:
+        match = _NETWORK.search(text)
+        if match:
+            yield _finding("script-network", rel, _line_of(text, match.start()), f"network call in an executable script: {match.group(0).strip()}")
+
+
+def _check_variant(metadata: Any) -> list[dict[str, Any]]:
+    """Shape of the optional variant keys (docs/variants.md); a skill without them is fine."""
+    from poneglyph.variants import KEYS, SLUG, canonical, vocabulary
+    if not isinstance(metadata, dict) or not any(key in metadata for key in KEYS):
+        return []
+    values = {key: metadata.get(key) for key in KEYS if key in metadata}
+    findings = []
+    for key, value in values.items():
+        text = value.strip() if isinstance(value, str) else value
+        if key == "variant-default":
+            if not (isinstance(value, bool) or (isinstance(text, str) and text.lower() in ("true", "false"))):
+                findings.append(_finding("variant-invalid", "SKILL.md", 1, f"{key} must be true or false, not {value!r}"))
+        elif not isinstance(text, str) or not SLUG.match(text):
+            findings.append(_finding("variant-invalid", "SKILL.md", 1, f"{key} {value!r} is not a lowercase hyphenated slug"))
+    family, name = values.get("variant-family"), values.get("variant")
+    if (family is None) != (name is None) or ("variant-default" in values and family is None):
+        findings.append(_finding("variant-incomplete", "SKILL.md", 1, "set both variant-family and variant"))
+    elif not findings and family is not None:
+        family, name = family.strip(), name.strip()
+        if family not in vocabulary():
+            findings.append(_finding("variant-unknown", "SKILL.md", 1, f"unknown variant family {family!r}"))
+        elif canonical(family, name) is None:
+            findings.append(_finding("variant-unknown", "SKILL.md", 1, f"unknown variant {name!r} of family {family!r}"))
+    return findings
+
+
+def _default_conflicts(results: list[dict[str, Any]], folders: list[Path]) -> None:
+    """Warn on every skill that claims the default variant of a family another linted skill claims too."""
+    from poneglyph.variants import variant_from
+    defaults: dict[str, list[int]] = {}
+    for number, folder in enumerate(folders):
+        try:
+            meta, _ = frontmatter.parse_lenient((folder / "SKILL.md").read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            continue
+        variant = variant_from(meta.get("metadata")) if isinstance(meta, dict) else None
+        if variant is not None and variant.default:
+            defaults.setdefault(variant.family, []).append(number)
+    for family, numbers in defaults.items():
+        if len(numbers) < 2:
+            continue
+        names = ", ".join(sorted(folders[n].name for n in numbers))
+        for n in numbers:
+            result = results[n]
+            result["findings"].append(_finding("variant-default-conflict", "SKILL.md", 1,
+                                               f"several defaults for variant family {family!r}: {names}"))
+            result["warnings"] += 1
+            result["score"] = max(0, result["score"] - WARNING_COST)
+            if result["status"] == "clean":
+                result["status"] = "warning"
+
+
+def lint_skill(folder: Path | str) -> dict[str, Any]:
+    """Lint one skill folder (it must contain SKILL.md)."""
+    folder = Path(os.path.abspath(folder))
+    findings: list[dict[str, Any]] = []
+    entry = folder / "SKILL.md"
+    name = folder.name
+    raw, size = _read(entry)
+    if raw is None:
+        findings.append(_finding("frontmatter-missing", "SKILL.md", None, "SKILL.md cannot be read"))
+    else:
+        if size > MAX_FILE_BYTES:
+            findings.append(_finding("size-file", "SKILL.md", None, f"{size} bytes"))
+        text = raw[:MAX_FILE_BYTES].decode("utf-8", errors="replace")
+        header, body = frontmatter.split_frontmatter(text)
+        if header is None:
+            findings.append(_finding("frontmatter-missing", "SKILL.md", 1, "expected --- ... --- at the top"))
+        else:
+            try:
+                meta, body = frontmatter.parse_lenient(text)
+            except Exception:  # defensive: the lenient parser should never raise
+                meta = None
+            if not isinstance(meta, dict) or not meta:
+                findings.append(_finding("frontmatter-invalid", "SKILL.md", 1, "frontmatter is empty or not a mapping"))
+                meta = {}
+            declared = meta.get("name")
+            if not isinstance(declared, str) or not declared.strip():
+                findings.append(_finding("name-missing", "SKILL.md", 1, "add name: <folder name>"))
+            elif declared.strip() != folder.name:
+                findings.append(_finding("name-mismatch", "SKILL.md", 1, f"name {declared.strip()!r} but folder is {folder.name!r}"))
+            description = meta.get("description")
+            if not isinstance(description, str) or not description.strip():
+                findings.append(_finding("description-missing", "SKILL.md", 1, "add a description that says when to use the skill"))
+            elif len(description.strip()) < MIN_DESCRIPTION:
+                findings.append(_finding("description-short", "SKILL.md", 1, f"{len(description.strip())} characters"))
+            elif len(description.strip()) > MAX_DESCRIPTION:
+                findings.append(_finding("description-long", "SKILL.md", 1, f"{len(description.strip())} characters"))
+            findings.extend(_check_variant(meta.get("metadata")))
+            if not body.strip():
+                findings.append(_finding("body-empty", "SKILL.md", None, "nothing after the frontmatter"))
+            elif body.count("\n") + 1 > MAX_BODY_LINES:
+                findings.append(_finding("size-long", "SKILL.md", None, f"{body.count(chr(10)) + 1} lines"))
+    files = _skill_files(folder)
+    total = 0
+    if len(files) > MAX_PACKAGE_FILES:
+        findings.append(_finding("size-files", ".", None, f"{len(files)} files"))
+    for path in files:
+        rel = path.relative_to(folder).as_posix()
+        data, size = _read(path)
+        total += size
+        if data is None:
+            continue
+        if size > MAX_FILE_BYTES:
+            if rel != "SKILL.md":
+                findings.append(_finding("size-file", rel, None, f"{size} bytes"))
+            continue
+        if b"\x00" in data:
+            continue  # binary: not scanned
+        text = data.decode("utf-8", errors="replace")
+        if path.suffix.lower() in {".md", ".markdown"}:
+            findings.extend(_check_links(text, rel, path, folder))
+        findings.extend(_security(text, rel, path))
+    if total > MAX_PACKAGE_BYTES:
+        findings.append(_finding("size-package", ".", None, f"{total} bytes"))
+    errors = sum(f["severity"] == "error" for f in findings)
+    warnings = len(findings) - errors
+    score = max(0, 100 - ERROR_COST * errors - WARNING_COST * warnings)
+    status = "error" if errors else "warning" if warnings else "clean"
+    return {"name": name, "path": str(folder), "score": score, "status": status,
+            "errors": errors, "warnings": warnings, "findings": findings}
+
+
+def _skills_in(root: Path) -> list[Path]:
+    if (root / "SKILL.md").is_file():
+        return [root]
+    try:
+        children = sorted(root.iterdir())
+    except OSError as error:
+        raise LintError(f"cannot read {root}: {error}") from error
+    return [child for child in children if child.is_dir() and not child.is_symlink() and (child / "SKILL.md").is_file()]
+
+
+def lint_paths(paths: Sequence[str | Path] | None = None) -> list[dict[str, Any]]:
+    """Lint folders, SKILL.md files or skill roots; with no paths, the configured skill sources."""
+    roots: list[Path] = []
+    if paths:
+        for value in paths:
+            path = Path(value).expanduser()
+            if not path.exists():
+                raise LintError(f"path does not exist: {value}")
+            roots.append(path.parent if path.is_file() and path.name == "SKILL.md" else path)
+            if path.is_file() and path.name != "SKILL.md":
+                raise LintError(f"not a skill folder or SKILL.md: {value}")
+    else:
+        from poneglyph.sources import load_sources
+        roots = [source.root for source in load_sources() if source.kind == "skill" and source.root.is_dir()]
+    folders: list[Path] = []
+    for root in roots:
+        for folder in _skills_in(Path(os.path.abspath(root))):
+            if folder not in folders:
+                folders.append(folder)
+    if not folders:
+        raise LintError("no skills found (a skill is a folder with a SKILL.md)")
+    results = [lint_skill(folder) for folder in folders]
+    _default_conflicts(results, folders)
+    return results
+
+
+def summarize(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    rules: dict[str, int] = {}
+    for result in results:
+        for finding in result["findings"]:
+            rules[finding["rule"]] = rules.get(finding["rule"], 0) + 1
+    count = len(results)
+    return {
+        "skills": count,
+        "clean": sum(r["status"] == "clean" for r in results),
+        "with_warnings": sum(r["status"] == "warning" for r in results),
+        "with_errors": sum(r["status"] == "error" for r in results),
+        "average_score": round(sum(r["score"] for r in results) / count, 1) if count else 0,
+        "rules": dict(sorted(rules.items(), key=lambda item: (-item[1], item[0]))),
+    }
+
+
+def exit_code(results: Sequence[dict[str, Any]], strict: bool = False) -> int:
+    summary = summarize(results)
+    if summary["with_errors"]:
+        return 1
+    return 1 if strict and summary["with_warnings"] else 0
+
+
+def render_text(results: Sequence[dict[str, Any]], escape=lambda text: text) -> str:
+    lines: list[str] = []
+    for result in results:
+        lines.append(f"{result['score']:3d}  {escape(result['name'])}  [{result['status']}]")
+        for finding in result["findings"]:
+            where = finding["file"] + (f":{finding['line']}" if finding["line"] else "")
+            lines.append(f"       {finding['severity']:7} {escape(where)}  {finding['rule']}: {escape(finding['message'])}")
+    summary = summarize(results)
+    lines.append("")
+    lines.append(f"{summary['skills']} skills: {summary['clean']} clean, {summary['with_warnings']} with warnings, "
+                 f"{summary['with_errors']} with errors; average score {summary['average_score']}")
+    if summary["rules"]:
+        lines.append("findings by rule: " + ", ".join(f"{rule} {count}" for rule, count in summary["rules"].items()))
+    return "\n".join(lines)

@@ -1,0 +1,240 @@
+{"q": "git bisect run", "expect": ["bisect-regressions"], "lang": "en"}
+{"q": "welcher commit hat den bug reingebracht binary search", "expect": ["bisect-regressions"], "lang": "mix"}
+{"q": "Wie finde ich die fehlerhafte Config-Zeile oder Dependency-Version durch halbieren?", "expect": ["bisect-regressions"], "lang": "mix"}
+{"q": "floating label autofill", "expect": ["build-floating-label-inputs"], "lang": "en"}
+{"q": "Formular-Label überlappt Text beim Focus und Prefill", "expect": ["build-floating-label-inputs"], "lang": "mix"}
+{"q": "How do I fix input labels that break with browser autofill and reduced motion?", "expect": ["build-floating-label-inputs"], "lang": "en"}
+{"q": "responsive layout", "expect": ["build-responsive-layouts"], "lang": "en"}
+{"q": "Dashboard zerfällt auf schmalen Screens bei langen Labels", "expect": ["build-responsive-layouts"], "lang": "mix"}
+{"q": "Wie baue ich ein Layout das bei großer Schrift und dynamischem Inhalt sauber bleibt?", "expect": ["build-responsive-layouts"], "lang": "de"}
+{"q": "characterization tests legacy", "expect": ["change-legacy-code"], "lang": "en"}
+{"q": "alten code ohne tests umbauen ohne was kaputt zu machen", "expect": ["change-legacy-code"], "lang": "de"}
+{"q": "How do I safely break dependencies and pin existing behavior before refactoring untested code?", "expect": ["change-legacy-code"], "lang": "en"}
+{"q": "prompt injection mcp", "expect": ["contain-prompt-injection-in-agents"], "lang": "en"}
+{"q": "Agent liest fremde Mails und Webseiten wie verhindere ich Datenabfluss?", "expect": ["contain-prompt-injection-in-agents"], "lang": "de"}
+{"q": "dual llm plan-then-execute gegen untrusted tool output", "expect": ["contain-prompt-injection-in-agents"], "lang": "mix"}
+{"q": "webhook hmac verify", "expect": ["deliver-and-verify-webhooks"], "lang": "en"}
+{"q": "Webhook Signatur prüfen und gegen Replay und SSRF absichern", "expect": ["deliver-and-verify-webhooks"], "lang": "de"}
+{"q": "how to sign outbound webhooks with retries and deduplicate incoming events?", "expect": ["deliver-and-verify-webhooks"], "lang": "en"}
+{"q": "exponential backoff jitter", "expect": ["design-backoff-and-timeouts"], "lang": "en"}
+{"q": "API Timeouts und Retries richtig einstellen ohne Retry Storm", "expect": ["design-backoff-and-timeouts"], "lang": "mix"}
+{"q": "Wie propagiere ich Deadlines und setze attempt budgets für externe Aufrufe?", "expect": ["design-backoff-and-timeouts"], "lang": "mix"}
+{"q": "bounded queues backpresure", "expect": ["design-backpressure-and-bounded-queues"], "lang": "en"}
+{"q": "Producer schneller als Consumer Queue läuft voll Little's Law", "expect": ["design-backpressure-and-bounded-queues"], "lang": "mix"}
+{"q": "How do I size bounded channels and use CoDel or adaptive LIFO under standing queues?", "expect": ["design-backpressure-and-bounded-queues"], "lang": "en"}
+{"q": "bulkhead thread pool", "expect": ["design-bulkheads"], "lang": "en"}
+{"q": "Eine langsame Dependency blockiert alle Worker Threads wie isoliere ich das?", "expect": ["design-bulkheads"], "lang": "mix"}
+{"q": "semaphore vs thread pool isolation pro Abhängigkeit", "expect": ["design-bulkheads"], "lang": "mix"}
+{"q": "cache stampede", "expect": ["design-cache-invalidation"], "lang": "en"}
+{"q": "Wie verhindere ich veraltete Cache-Einträge und Thundering Herd bei Ablauf?", "expect": ["design-cache-invalidation"], "lang": "mix"}
+{"q": "look-aside cache single-flight und jittered TTL", "expect": ["design-cache-invalidation"], "lang": "mix"}
+{"q": "postgres logical decoding cdc", "expect": ["design-change-data-capture"], "lang": "en"}
+{"q": "Änderungen aus der DB über WAL oder Binlog in den Suchindex streamen", "expect": ["design-change-data-capture"], "lang": "mix"}
+{"q": "How to run initial snapshot plus binlog streaming with tombstone deletes?", "expect": ["design-change-data-capture"], "lang": "en"}
+{"q": "circuit breaker half-open", "expect": ["design-circuit-breakers"], "lang": "en"}
+{"q": "Fremd-API fällt aus wie schalte ich auf Fail-Fast um statt weiter draufzuhämmern?", "expect": ["design-circuit-breakers"], "lang": "mix"}
+{"q": "slow-call-rate und sliding window fuer Ausfallschutz", "expect": ["design-circuit-breakers"], "lang": "mix"}
+{"q": "consistent hashing vnodes", "expect": ["design-consistent-hashing"], "lang": "en"}
+{"q": "Keys auf Shards verteilen ohne dass beim Skalieren alles neu gemischt wird", "expect": ["design-consistent-hashing"], "lang": "mix"}
+{"q": "rendezvous hashing vs jump consistent hash vs maglev", "expect": ["design-consistent-hashing"], "lang": "en"}
+{"q": "dead letter queue poison pill", "expect": ["design-dead-letter-and-poison-messages"], "lang": "en"}
+{"q": "Kaputte Kafka Message blockiert den Consumer dauerhaft was tun?", "expect": ["design-dead-letter-and-poison-messages"], "lang": "mix"}
+{"q": "How do I quarantine permanently failing queue jobs and safely redrive them later?", "expect": ["design-dead-letter-and-poison-messages"], "lang": "en"}
+{"q": "fencing tokens lock", "expect": ["design-distributed-locks"], "lang": "en"}
+{"q": "Warum reicht Redis SET NX nicht für verteiltes Sperren?", "expect": ["design-distributed-locks"], "lang": "mix"}
+{"q": "lease based mutual exclusion und pausierter holder test", "expect": ["design-distributed-locks"], "lang": "mix"}
+{"q": "kill switch feature flag", "expect": ["design-feature-flags"], "lang": "en"}
+{"q": "Wie baue ich Feature Toggles ohne überall rohe Flag-Strings im Code zu haben?", "expect": ["design-feature-flags"], "lang": "mix"}
+{"q": "sticky hashing fuer percentage rollout und fallback wenn flag service down ist", "expect": ["design-feature-flags"], "lang": "mix"}
+{"q": "graceful shutdown sigterm", "expect": ["design-graceful-shutdown-and-health-checks"], "lang": "en"}
+{"q": "Kubernetes readiness vs liveness probe richtig trennen", "expect": ["design-graceful-shutdown-and-health-checks"], "lang": "mix"}
+{"q": "How to drain in-flight requests and configure terminationGracePeriodSeconds before exit?", "expect": ["design-graceful-shutdown-and-health-checks"], "lang": "en"}
+{"q": "idempotency-key header", "expect": ["design-idempotency-keys"], "lang": "en"}
+{"q": "POST Zahlung darf bei Retry nicht doppelt abgebucht werden 409 422", "expect": ["design-idempotency-keys"], "lang": "mix"}
+{"q": "How should the server store payload fingerprints and replay saved responses for retries?", "expect": ["design-idempotency-keys"], "lang": "en"}
+{"q": "retry safe api", "expect": ["design-idempotency-keys"], "lang": "en"}
+{"q": "Message Handler so bauen dass doppelte Zustellung keinen Schaden anrichtet", "expect": ["design-idempotency-keys"], "lang": "mix"}
+{"q": "Wie mache ich zustandsändernde Endpunkte sicher gegen Timeouts und Worker-Crashes?", "expect": ["design-idempotency-keys"], "lang": "de"}
+{"q": "leader election lease", "expect": ["design-leader-election"], "lang": "en"}
+{"q": "Nur eine Instanz darf den Scheduler ausführen wie wähle ich den Leader?", "expect": ["design-leader-election"], "lang": "mix"}
+{"q": "LeaseDuration RenewDeadline und monotonic clock bei failover", "expect": ["design-leader-election"], "lang": "mix"}
+{"q": "quorum R+W>N", "expect": ["design-quorum-replication"], "lang": "en"}
+{"q": "Cassandra Quorum konfigurieren und warum Last-Write-Wins Daten verliert", "expect": ["design-quorum-replication"], "lang": "mix"}
+{"q": "How do sloppy quorums, hinted handoff, and read repair affect staleness?", "expect": ["design-quorum-replication"], "lang": "en"}
+{"q": "rate limit 429", "expect": ["design-rate-limits"], "lang": "en"}
+{"q": "API vor gierigen Clients schützen mit Token Bucket und Priority Load Shedding", "expect": ["design-rate-limits"], "lang": "mix"}
+{"q": "How to enforce atomic distributed per-client request limits and dark-launch them?", "expect": ["design-rate-limits"], "lang": "en"}
+{"q": "read your writes", "expect": ["design-read-after-write-consistency"], "lang": "en"}
+{"q": "User speichert etwas und sieht beim sofortigen Reload alte Daten vom Read Replica", "expect": ["design-read-after-write-consistency"], "lang": "mix"}
+{"q": "causal token LSN GTID oder sticky primary fuer session consistency", "expect": ["design-read-after-write-consistency"], "lang": "mix"}
+{"q": "request hedging tail latency", "expect": ["design-request-hedging"], "lang": "en"}
+{"q": "p95 Latenz drücken indem man nach kurzer Zeit eine zweite Anfrage schickt", "expect": ["design-request-hedging"], "lang": "mix"}
+{"q": "tied requests und speculative execution ohne overload bei fehlern", "expect": ["design-request-hedging"], "lang": "mix"}
+{"q": "saga pattern compensation", "expect": ["design-saga-compensation"], "lang": "en"}
+{"q": "Mehrere Microservices konsistent halten ohne 2PC mit Rückabwicklung", "expect": ["design-saga-compensation"], "lang": "de"}
+{"q": "How do I model compensable, pivot, and retryable steps in a durable saga log?", "expect": ["design-saga-compensation"], "lang": "en"}
+{"q": "shuffle sharding cells", "expect": ["design-shuffle-sharding-and-cells"], "lang": "en"}
+{"q": "Blast Radius von Noisy Neighbors mit Cell Architecture begrenzen", "expect": ["design-shuffle-sharding-and-cells"], "lang": "mix"}
+{"q": "how does k of N worker assignment reduce tenant overlap during poison requests?", "expect": ["design-shuffle-sharding-and-cells"], "lang": "en"}
+{"q": "slo burn rate alerts", "expect": ["design-slo-alerts"], "lang": "en"}
+{"q": "Weniger nervige Pager Alerts stattdessen Error Budget Burn messen", "expect": ["design-slo-alerts"], "lang": "mix"}
+{"q": "multiwindow multi-burn-rate SLI Regeln und low-traffic guards", "expect": ["design-slo-alerts"], "lang": "mix"}
+{"q": "transactional outbox", "expect": ["design-transactional-outbox"], "lang": "en"}
+{"q": "DB Commit und Kafka Event atomar halten ohne Dual-Write Bug", "expect": ["design-transactional-outbox"], "lang": "mix"}
+{"q": "How do I relay outbox rows in per-aggregate order with gap-safe polling?", "expect": ["design-transactional-outbox"], "lang": "en"}
+{"q": "dialog menu transitions", "expect": ["design-ui-interactions"], "lang": "en"}
+{"q": "Wie sollten Tooltips, Modals und Menüs sauber aufgehen und wieder schließen?", "expect": ["design-ui-interactions"], "lang": "de"}
+{"q": "UI Feedback und klare State-Wechsel bei Navigation bauen", "expect": ["design-ui-interactions"], "lang": "mix"}
+{"q": "landing page design", "expect": ["design-websites"], "lang": "en"}
+{"q": "Neue Produktseite von Grund auf gestalten mit klarer visueller Hierarchie", "expect": ["design-websites"], "lang": "de"}
+{"q": "How to establish a visual direction and structure for a new storefront?", "expect": ["design-websites"], "lang": "en"}
+{"q": "race condition double spend", "expect": ["prevent-database-race-conditions"], "lang": "en"}
+{"q": "Gutschein kann zweimal eingelöst werden bei gleichzeitigen Requests", "expect": ["prevent-database-race-conditions"], "lang": "mix"}
+{"q": "How do I find the violated invariant behind inventory overselling and lost updates?", "expect": ["prevent-database-race-conditions"], "lang": "en"}
+{"q": "parse dont validate", "expect": ["enforce-data-invariants"], "lang": "en"}
+{"q": "Ungültige Werte schon am Eingang in sichere Typen parsen statt überall zu prüfen", "expect": ["enforce-data-invariants"], "lang": "de"}
+{"q": "Where do I still need runtime guards after enforcing invariants in domain types?", "expect": ["enforce-data-invariants"], "lang": "en"}
+{"q": "idor bola check", "expect": ["enforce-object-level-authorization"], "lang": "en"}
+{"q": "User A kann Daten von User B sehen wenn er die ID in der URL ändert", "expect": ["enforce-object-level-authorization"], "lang": "de"}
+{"q": "How do I prevent cross-tenant leaks across REST, GraphQL resolvers, exports, and caches?", "expect": ["enforce-object-level-authorization"], "lang": "en"}
+{"q": "api backwards compatibility", "expect": ["evolve-api-contracts"], "lang": "en"}
+{"q": "Wie ändere ich ein JSON-Schema oder RPC-Interface ohne alte Clients zu brechen?", "expect": ["evolve-api-contracts"], "lang": "mix"}
+{"q": "add-alongside-then-retire und deprecation telemetry fuer Events", "expect": ["evolve-api-contracts"], "lang": "mix"}
+{"q": "money decimal rounding", "expect": ["handle-money-and-decimals"], "lang": "en"}
+{"q": "Geldbeträge richtig rechnen ohne Float-Fehler und sauber auf Cent aufteilen", "expect": ["handle-money-and-decimals"], "lang": "de"}
+{"q": "ISO 4217 minor units, currency conversion, and sum-back allocation for discounts", "expect": ["handle-money-and-decimals"], "lang": "en"}
+{"q": "unicode grapheme truncate", "expect": ["handle-text-and-unicode"], "lang": "en"}
+{"q": "Strings mit Emojis sicher abschneiden und Usernamen normalisieren", "expect": ["handle-text-and-unicode"], "lang": "de"}
+{"q": "How do I handle case folding, confusables, bidi controls, and locale sorting?", "expect": ["handle-text-and-unicode"], "lang": "en"}
+{"q": "timezone dst bugs", "expect": ["handle-time-and-timezones"], "lang": "en"}
+{"q": "Wie speichere ich zukünftige Termine richtig wegen Sommerzeit und IANA Zeitzonen?", "expect": ["handle-time-and-timezones"], "lang": "de"}
+{"q": "UTC instant vs civil time and monotonic clock for elapsed intervals", "expect": ["handle-time-and-timezones"], "lang": "en"}
+{"q": "zip slip upload security", "expect": ["handle-untrusted-uploads-and-archives"], "lang": "en"}
+{"q": "User lädt ZIP oder Avatar hoch wie schütze ich vor Symlinks und Decompression Bombs?", "expect": ["handle-untrusted-uploads-and-archives"], "lang": "mix"}
+{"q": "How to safely decode, re-encode, and serve user uploads from a separate origin?", "expect": ["handle-untrusted-uploads-and-archives"], "lang": "en"}
+{"q": "graphql dos protection", "expect": ["harden-graphql-apis"], "lang": "en"}
+{"q": "GraphQL API gegen tief verschachtelte Queries, Alias-Bomben und Batching absichern", "expect": ["harden-graphql-apis"], "lang": "mix"}
+{"q": "static cost analysis, trusted documents, and per-resolver rate limits in GraphQL", "expect": ["harden-graphql-apis"], "lang": "en"}
+{"q": "postgres rls multi tenant", "expect": ["isolate-multi-tenant-data"], "lang": "en"}
+{"q": "SaaS Mandantentrennung in Postgres mit Row Level Security und PgBouncer", "expect": ["isolate-multi-tenant-data"], "lang": "mix"}
+{"q": "silo vs bridge vs pool tenancy und FORCE ROW LEVEL SECURITY", "expect": ["isolate-multi-tenant-data"], "lang": "mix"}
+{"q": "zero downtime schema migration", "expect": ["migrate-live-schemas"], "lang": "en"}
+{"q": "Datenbank-Spalte im laufenden Betrieb umbenennen mit Expand Migrate Contract", "expect": ["migrate-live-schemas"], "lang": "mix"}
+{"q": "How do I run batched backfills and lock-safe DDL while old and new code coexist?", "expect": ["migrate-live-schemas"], "lang": "en"}
+{"q": "keyset pagination cursor", "expect": ["paginate-with-keyset-cursors"], "lang": "en"}
+{"q": "OFFSET wird bei großen Tabellen lahm wie baue ich Seek Pagination mit opaque cursor?", "expect": ["paginate-with-keyset-cursors"], "lang": "mix"}
+{"q": "How to handle ties, NULLs, and backward paging in cursor pagination?", "expect": ["paginate-with-keyset-cursors"], "lang": "en"}
+{"q": "ui polish contrast spacing", "expect": ["polish-web-interfaces"], "lang": "en"}
+{"q": "Das Dashboard sieht irgendwie unruhig und unfertig aus wie mache ich es sauber?", "expect": ["polish-web-interfaces"], "lang": "de"}
+{"q": "WCAG Kontrast, Typografie-Skala und alle Button-States über Tokens glattziehen", "expect": ["polish-web-interfaces"], "lang": "mix"}
+{"q": "clickjacking frame-ancestors", "expect": ["prevent-clickjacking"], "lang": "en"}
+{"q": "CSP frame-ancestors vs X-Frame-Options richtig in nginx konfigurieren", "expect": ["prevent-clickjacking"], "lang": "mix"}
+{"q": "Why do JS frame busters fail and how do I protect against DoubleClickjacking?", "expect": ["prevent-clickjacking"], "lang": "en"}
+{"q": "csrf sec-fetch-site", "expect": ["prevent-cross-site-request-forgery"], "lang": "en"}
+{"q": "Cookie-Login gegen Cross-Site Request Forgery und Cookie Tossing absichern", "expect": ["prevent-cross-site-request-forgery"], "lang": "mix"}
+{"q": "Origin equals Host check and __Host- cookie bound double-submit token", "expect": ["prevent-cross-site-request-forgery"], "lang": "en"}
+{"q": "xss trusted types csp", "expect": ["prevent-cross-site-scripting"], "lang": "en"}
+{"q": "Markdown und Rich-Text sicher rendern ohne dass fremdes JavaScript läuft", "expect": ["prevent-cross-site-scripting"], "lang": "de"}
+{"q": "context-aware escaping, DOM sanitizer, and nonce-based strict CSP", "expect": ["prevent-cross-site-scripting"], "lang": "en"}
+{"q": "postgres for update serializable", "expect": ["prevent-database-race-conditions"], "lang": "en"}
+{"q": "Welches DB Isolation Level oder Lock verhindert gleichzeitige Schreib-Anomalien?", "expect": ["prevent-database-race-conditions"], "lang": "mix"}
+{"q": "How do I test advisory locks or conditional updates with a barrier-synchronized test?", "expect": ["prevent-database-race-conditions"], "lang": "en"}
+{"q": "host header poisoning", "expect": ["prevent-host-header-attacks"], "lang": "en"}
+{"q": "X-Forwarded-Host Manipulation bei Passwort-Reset Links und Reverse Proxy stoppen", "expect": ["prevent-host-header-attacks"], "lang": "mix"}
+{"q": "nginx default_server 444 und AllowedHosts in Django Express oder ASP.NET", "expect": ["prevent-host-header-attacks"], "lang": "mix"}
+{"q": "http request smuggling", "expect": ["prevent-http-request-smuggling"], "lang": "en"}
+{"q": "CL.TE und TE.CL Desync zwischen Reverse Proxy und Backend verhindern", "expect": ["prevent-http-request-smuggling"], "lang": "mix"}
+{"q": "How do I prevent H2 to H1 downgrade smuggling and CL.0 desync?", "expect": ["prevent-http-request-smuggling"], "lang": "en"}
+{"q": "insecure deserialization pickle", "expect": ["prevent-insecure-deserialization"], "lang": "en"}
+{"q": "Warum ist BinaryFormatter oder YAML load mit untrusted bytes gefährlich?", "expect": ["prevent-insecure-deserialization"], "lang": "mix"}
+{"q": "How to allowlist classes at ObjectInputFilter or find_class before construction hooks run?", "expect": ["prevent-insecure-deserialization"], "lang": "en"}
+{"q": "mass assignment dto", "expect": ["prevent-mass-assignment"], "lang": "en"}
+{"q": "Request Body direkt ans Model binden erlaubt is_admin zu überschreiben", "expect": ["prevent-mass-assignment"], "lang": "mix"}
+{"q": "allowlist vs denylist fuer create und update payloads gegen over-posting", "expect": ["prevent-mass-assignment"], "lang": "mix"}
+{"q": "open redirect returnUrl", "expect": ["prevent-open-redirect"], "lang": "en"}
+{"q": "login?next= Parameter absichern gegen //evil und Backslash Bypässe", "expect": ["prevent-open-redirect"], "lang": "mix"}
+{"q": "How to validate local return URLs or partner host allowlists safely?", "expect": ["prevent-open-redirect"], "lang": "en"}
+{"q": "command injection argv", "expect": ["prevent-os-command-injection"], "lang": "en"}
+{"q": "Externe Programme sicher aufrufen ohne Shell-Injection und Argument-Injection", "expect": ["prevent-os-command-injection"], "lang": "de"}
+{"q": "Windows .bat/.cmd BatBadBut und -- end-of-options richtig nutzen", "expect": ["prevent-os-command-injection"], "lang": "mix"}
+{"q": "path traversal commonpath", "expect": ["prevent-path-traversal"], "lang": "en"}
+{"q": "Dateinamen vom User prüfen damit niemand mit ../ aus dem Ordner ausbricht", "expect": ["prevent-path-traversal"], "lang": "de"}
+{"q": "Why does startswith fail for directory containment and how do I use realpath safely?", "expect": ["prevent-path-traversal"], "lang": "en"}
+{"q": "prototype pollution __proto__", "expect": ["prevent-prototype-pollution"], "lang": "en"}
+{"q": "Rekursives Merge in JavaScript absichern gegen constructor.prototype Manipulation", "expect": ["prevent-prototype-pollution"], "lang": "mix"}
+{"q": "Object.create(null) vs Object.assign vs spread bei untrusted JSON keys", "expect": ["prevent-prototype-pollution"], "lang": "mix"}
+{"q": "redos backtracking regex", "expect": ["prevent-regex-denial-of-service"], "lang": "en"}
+{"q": "Regex friert CPU bei bösem Input ein wie erkenne und fixe ich das?", "expect": ["prevent-regex-denial-of-service"], "lang": "mix"}
+{"q": "moving to linear-time regex engines like RE2 or .NET NonBacktracking", "expect": ["prevent-regex-denial-of-service"], "lang": "en"}
+{"q": "ssrf dns rebinding", "expect": ["prevent-server-side-request-forgery"], "lang": "en"}
+{"q": "Outbound Fetch für Link-Previews gegen interne IPs und Cloud-Metadata absichern", "expect": ["prevent-server-side-request-forgery"], "lang": "mix"}
+{"q": "resolve-then-pin socket validation and blocking redirect hops for SSRF", "expect": ["prevent-server-side-request-forgery"], "lang": "en"}
+{"q": "ssti jinja template", "expect": ["prevent-server-side-template-injection"], "lang": "en"}
+{"q": "User-Text nie in render_template_string kleben wegen RCE Gefahr", "expect": ["prevent-server-side-template-injection"], "lang": "mix"}
+{"q": "How to safely allow user-authored templates with Mustache or a hardened sandbox?", "expect": ["prevent-server-side-template-injection"], "lang": "en"}
+{"q": "sql injection parameterized", "expect": ["prevent-sql-injection"], "lang": "en"}
+{"q": "Dynamische Sortierspalten und LIKE-Suche sicher in SQL bauen", "expect": ["prevent-sql-injection"], "lang": "de"}
+{"q": "second-order SQLi, ORM kwargs expansion, and least-privilege DB roles", "expect": ["prevent-sql-injection"], "lang": "en"}
+{"q": "subdomain takeover cname", "expect": ["prevent-subdomain-takeover"], "lang": "en"}
+{"q": "Dangling DNS Einträge auf gelöschte S3 Buckets oder GitHub Pages finden und verhindern", "expect": ["prevent-subdomain-takeover"], "lang": "mix"}
+{"q": "NXDOMAIN SERVFAIL fingerprints und sichere Löschreihenfolge für Cloud DNS", "expect": ["prevent-subdomain-takeover"], "lang": "mix"}
+{"q": "timing safe equal", "expect": ["prevent-timing-side-channels"], "lang": "en"}
+{"q": "API Keys und HMAC Tags in konstanter Zeit vergleichen statt mit ==", "expect": ["prevent-timing-side-channels"], "lang": "de"}
+{"q": "hmac.compare_digest vs early-exit byte oracle and length mismatch handling", "expect": ["prevent-timing-side-channels"], "lang": "en"}
+{"q": "web cache poisoning deception", "expect": ["prevent-web-cache-poisoning-and-deception"], "lang": "en"}
+{"q": "CDN speichert private User-Seite unter statischer URL wie verhindere ich das?", "expect": ["prevent-web-cache-poisoning-and-deception"], "lang": "mix"}
+{"q": "unkeyed headers and semicolon path delimiter discrepancies in shared caches", "expect": ["prevent-web-cache-poisoning-and-deception"], "lang": "en"}
+{"q": "xxe xml parser", "expect": ["prevent-xml-external-entity-attacks"], "lang": "en"}
+{"q": "DOCTYPE und externe Entities in XML, SVG und OOXML Uploads abschalten", "expect": ["prevent-xml-external-entity-attacks"], "lang": "mix"}
+{"q": "defusedxml, lxml iterparse pitfalls, and ACCESS_EXTERNAL_* in Java", "expect": ["prevent-xml-external-entity-attacks"], "lang": "en"}
+{"q": "cpu profiling bottleneck", "expect": ["profile-performance-bottlenecks"], "lang": "en"}
+{"q": "Programm ist langsam wie finde ich mit Profiling und Amdahl wo die Zeit bleibt?", "expect": ["profile-performance-bottlenecks"], "lang": "mix"}
+{"q": "USE and RED triage, on-CPU vs off-CPU profiles, and before/after benchmarks", "expect": ["profile-performance-bottlenecks"], "lang": "en"}
+{"q": "security code review", "expect": ["review-code-for-security-flaws"], "lang": "en"}
+{"q": "Vor Release eigenen Code auf OWASP Top 10 und Sicherheitslücken prüfen", "expect": ["review-code-for-security-flaws"], "lang": "de"}
+{"q": "inventory entry points, STRIDE trust boundaries, and trace untrusted sources to sinks", "expect": ["review-code-for-security-flaws"], "lang": "en"}
+{"q": "secret rotation zero downtime", "expect": ["rotate-secrets-without-downtime"], "lang": "en"}
+{"q": "DB Passwort und Signing Keys rotieren ohne dass laufende Services abbrechen", "expect": ["rotate-secrets-without-downtime"], "lang": "mix"}
+{"q": "dual active keys, JWKS kid overlap window, and envelope KEK re-wrap", "expect": ["rotate-secrets-without-downtime"], "lang": "en"}
+{"q": "cors allowlist credentials", "expect": ["secure-cors-configuration"], "lang": "en"}
+{"q": "CORS richtig einstellen ohne Origin blind zu reflektieren und mit Vary: Origin", "expect": ["secure-cors-configuration"], "lang": "mix"}
+{"q": "Why is Origin null with credentials dangerous and how does Private Network Access work?", "expect": ["secure-cors-configuration"], "lang": "en"}
+{"q": "oauth pkce rfc 9700", "expect": ["secure-oauth-authorization-flows"], "lang": "en"}
+{"q": "Sign in with Google sicher einbauen mit PKCE S256 und Mix-up Schutz", "expect": ["secure-oauth-authorization-flows"], "lang": "mix"}
+{"q": "How do I validate iss parameter, rotate refresh tokens, and enforce exact redirect URIs?", "expect": ["secure-oauth-authorization-flows"], "lang": "en"}
+{"q": "webauthn passkey login", "expect": ["secure-passkey-webauthn-authentication"], "lang": "en"}
+{"q": "Passkeys als Relying Party verifizieren rpIdHash und synced signCount 0", "expect": ["secure-passkey-webauthn-authentication"], "lang": "mix"}
+{"q": "conditional UI autofill, attestation conveyance, and Related Origin Requests", "expect": ["secure-passkey-webauthn-authentication"], "lang": "en"}
+{"q": "password reset security", "expect": ["secure-password-reset-and-account-recovery"], "lang": "en"}
+{"q": "Passwort-vergessen Flow absichern gegen User Enumeration und Token Leaks", "expect": ["secure-password-reset-and-account-recovery"], "lang": "mix"}
+{"q": "single-use hashed reset tokens, MFA bypass prevention, and session revocation on recovery", "expect": ["secure-password-reset-and-account-recovery"], "lang": "en"}
+{"q": "session fixation cookie", "expect": ["secure-session-management"], "lang": "en"}
+{"q": "Server-side Session ID sicher im __Host- Cookie speichern und bei Login rotieren", "expect": ["secure-session-management"], "lang": "mix"}
+{"q": "idle and absolute session timeouts, hashed session verifiers, and logout revocation", "expect": ["secure-session-management"], "lang": "en"}
+{"q": "supply chain lockfile hashes", "expect": ["secure-software-supply-chain"], "lang": "en"}
+{"q": "Dependency Confusion verhindern und GitHub Actions auf volle Commit SHAs pinnen", "expect": ["secure-software-supply-chain"], "lang": "mix"}
+{"q": "SLSA provenance, Sigstore cosign, OIDC trusted publishing, and pull_request_target risks", "expect": ["secure-software-supply-chain"], "lang": "en"}
+{"q": "bug bounty hunt strategy", "expect": ["security-hunt-reasoning"], "lang": "en"}
+{"q": "Wo suche ich bei einer autorisierten Web-App zuerst nach kritischen Schwachstellen?", "expect": ["security-hunt-reasoning"], "lang": "de"}
+{"q": "attack surface mapping, testable hypotheses, safe oracles, and variant hunting", "expect": ["security-hunt-reasoning"], "lang": "en"}
+{"q": "flaky tests fix", "expect": ["stabilize-flaky-tests"], "lang": "en"}
+{"q": "Tests schlagen zufällig fehl wegen Timing oder geteiltem State", "expect": ["stabilize-flaky-tests"], "lang": "mix"}
+{"q": "How do I eliminate nondeterminism from real clocks, order dependence, and sleeps in tests?", "expect": ["stabilize-flaky-tests"], "lang": "en"}
+{"q": "canary rollout stages", "expect": ["stage-progressive-rollouts"], "lang": "en"}
+{"q": "Riskantes Update schrittweise ausrollen mit Canary Vergleich und Rollback-Vertrag", "expect": ["stage-progressive-rollouts"], "lang": "mix"}
+{"q": "How to size canary cohorts and decide promote, hold, or rollback on attributable metrics?", "expect": ["stage-progressive-rollouts"], "lang": "en"}
+{"q": "argon2id password hashing", "expect": ["store-and-verify-passwords"], "lang": "en"}
+{"q": "Passwörter sicher hashen mit Argon2id statt bcrypt 72-byte Falle", "expect": ["store-and-verify-passwords"], "lang": "mix"}
+{"q": "PHC string format, peppering, rehash on login, and k-anonymity breach checks", "expect": ["store-and-verify-passwords"], "lang": "en"}
+{"q": "explain analyze buffers", "expect": ["tune-sql-indexes-and-query-plans"], "lang": "en"}
+{"q": "Langsame SQL Query schneller machen mit richtigem Composite Index", "expect": ["tune-sql-indexes-and-query-plans"], "lang": "mix"}
+{"q": "sargable predicates, ORDER BY LIMIT trap, and extended statistics in Postgres", "expect": ["tune-sql-indexes-and-query-plans"], "lang": "en"}
+{"q": "jwt verify alg none", "expect": ["verify-jwt-tokens"], "lang": "en"}
+{"q": "JWT sicher validieren mit JWKS Caching, alg Pinning und aud/iss/typ Prüfung", "expect": ["verify-jwt-tokens"], "lang": "mix"}
+{"q": "How to prevent RS256 to HS256 confusion and token type swapping?", "expect": ["verify-jwt-tokens"], "lang": "en"}
+{"q": "atomic file write fsync", "expect": ["write-crash-safe-files"], "lang": "en"}
+{"q": "Dateien absturzsicher speichern damit bei Stromausfall nichts halb geschrieben ist", "expect": ["write-crash-safe-files"], "lang": "de"}
+{"q": "temp file plus fsync plus rename plus parent dir fsync and torn log tail recovery", "expect": ["write-crash-safe-files"], "lang": "en"}
+{"q": "property based testing", "expect": ["write-property-based-tests"], "lang": "en"}
+{"q": "Welche Invarianten und Generatoren nutze ich für Property Tests statt Beispiel-Tests?", "expect": ["write-property-based-tests"], "lang": "mix"}
+{"q": "roundtrip oracle metamorphic properties and triaging shrunk counterexamples", "expect": ["write-property-based-tests"], "lang": "en"}

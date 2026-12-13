@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Measure fleet search quality on a JSONL query set (Top-1 / Top-3).
+
+Each line: {"q": "...", "expect": ["skill-id", ...], "lang": "de|en|mix"}.
+A query counts as a Top-k hit when any expected id is among the first k results
+of the configured index (same code path as "poneglyph search"). Read-only.
+
+With --negatives the set holds queries that no entry answers ({"q": "...", "lang": "..."}; an
+"expect" list must be empty or absent). A negative is correct when the search reports no match.
+
+    python3 tools/eval_search.py SET.jsonl [--negatives] [--json OUT.json] [--md OUT.md] [--label NAME]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from poneglyph import __version__  # noqa: E402
+from poneglyph.index import load_index  # noqa: E402
+from poneglyph.search import QueryError  # noqa: E402
+
+
+def load_set(path: Path, raw: bytes | None = None, negatives: bool = False) -> tuple[list[dict], list[int]]:
+    """Validated cases plus the numbers of skipped paste artifacts.
+
+    A line that does not start with "{" (a code fence, a "Code-Snippet" label) is skipped and
+    reported; a line that starts with "{" must be a valid row. An empty set is an error."""
+    raw = path.read_bytes() if raw is None else raw
+    cases: list[dict] = []
+    skipped: list[int] = []
+    for number, line in enumerate(raw.decode("utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line:
+            continue
+        if not line.startswith("{"):
+            skipped.append(number)
+            continue
+        try:
+            item = json.loads(line)
+        except ValueError as error:
+            raise SystemExit(f"{path}:{number}: invalid JSON: {error}")
+        expect = item.get("expect") if isinstance(item, dict) else None
+        if negatives:
+            if not isinstance(item.get("q"), str) or not item["q"].strip() or expect not in (None, [], ""):
+                raise SystemExit(f"{path}:{number}: a negative case needs q (string) and no expected ids")
+            cases.append({"line": number, "q": item["q"], "expect": [], "lang": str(item.get("lang", ""))})
+            continue
+        if isinstance(expect, str):
+            expect = [expect]
+        if (not isinstance(item.get("q"), str) or not item["q"].strip() or not isinstance(expect, list)
+                or not expect or not all(isinstance(e, str) and e for e in expect)):
+            raise SystemExit(f"{path}:{number}: need q (string) and expect (non-empty list of ids)")
+        cases.append({"line": number, "q": item["q"], "expect": list(expect), "lang": str(item.get("lang", ""))})
+    if not cases:
+        raise SystemExit(f"{path}: no test cases")
+    return cases, skipped
+
+
+def evaluate_negatives(cases: list[dict], index=None) -> dict:
+    """Share of queries for which the search correctly reports no match."""
+    index = index or load_index()
+    rows = []
+    for case in cases:
+        try:
+            hits = index.search(case["q"], limit=3)
+        except QueryError as error:  # an unusable query must not count as a correct rejection
+            raise SystemExit(f"invalid query at line {case['line']}: {error}") from error
+        rows.append({**case, "rejected": not hits, "got": [h["id"] for h in hits], "score": hits[0]["score"] if hits else None})
+    n = len(rows)
+    good = sum(1 for r in rows if r["rejected"])
+    by_lang = {}
+    for lang in sorted({r["lang"] for r in rows}):
+        subset = [r for r in rows if r["lang"] == lang]
+        by_lang[lang] = {"n": len(subset), "rejected": sum(1 for r in subset if r["rejected"])}
+    return {"n": n, "rejected": good, "share": round(100 * good / n, 1) if n else 0.0, "by_lang": by_lang,
+            "misses": [r for r in rows if not r["rejected"]], "rows": rows}
+
+
+def negatives_markdown(result: dict, label: str, meta: dict) -> str:
+    lines = [f"# Negative eval: {label}", "",
+             f"- set: {meta['set']} (sha256 {meta['sha256']})",
+             f"- poneglyph {meta['version']}, commit {meta.get('commit') or 'n/a'}, run {meta['run']}",
+             f"- correctly rejected: {result['rejected']} of {result['n']} = {result['share']} %", "",
+             "| lang | N | rejected |", "| --- | --- | --- |"]
+    lines += [f"| {k} | {v['n']} | {v['rejected']} |" for k, v in result["by_lang"].items()]
+    lines += ["", f"## Misses (a hit was returned): {len(result['misses'])}", "",
+              "| line | query | top hits | top score |", "| --- | --- | --- | --- |"]
+    for r in result["misses"]:
+        lines.append(f"| {r['line']} | {r['q'].replace('|', '/')} | {', '.join(r['got'])} | {r['score']} |")
+    return "\n".join(lines) + "\n"
+
+
+def evaluate(cases: list[dict], index=None) -> dict:
+    index = index or load_index()
+    known = set(index.by_id) | set(index.by_key)
+    rows = []
+    for case in cases:
+        try:
+            hits = index.search(case["q"], limit=10)
+        except QueryError as error:
+            raise SystemExit(f"invalid query at line {case['line']}: {error}") from error
+        got = [h["id"] for h in hits]
+        expect = case["expect"]
+        rank = next((i + 1 for i, hit in enumerate(hits) if hit["id"] in expect or hit["key"] in expect), None)
+        rows.append({**case, "got": got[:5], "rank": rank,
+                     "unknown_expect": [e for e in expect if e not in known]})
+    n = len(rows)
+
+    def share(k: int, subset=None) -> float:
+        subset = rows if subset is None else subset
+        return round(100 * sum(1 for r in subset if r["rank"] and r["rank"] <= k) / len(subset), 1) if subset else 0.0
+
+    by_lang = {}
+    for lang in sorted({r["lang"] for r in rows}):
+        subset = [r for r in rows if r["lang"] == lang]
+        by_lang[lang] = {"n": len(subset), "top1": share(1, subset), "top3": share(3, subset)}
+    return {
+        "n": n, "top1": share(1), "top3": share(3), "top10": share(10),
+        "by_lang": by_lang,
+        "unknown_expect": sorted({e for r in rows for e in r["unknown_expect"]}),
+        "misses_top1": [r for r in rows if r["rank"] != 1],
+        "rows": rows,
+    }
+
+
+def markdown(result: dict, label: str, meta: dict) -> str:
+    lines = [f"# Search eval: {label}", "",
+             f"- set: {meta['set']} (sha256 {meta['sha256']})",
+             f"- poneglyph {meta['version']}, commit {meta.get('commit') or 'n/a'}, run {meta['run']}",
+             f"- skipped non-JSON lines (paste artifacts): {meta['skipped_non_json_lines'] or 'none'}",
+             f"- N = {result['n']}, Top-1 = {result['top1']} %, Top-3 = {result['top3']} %, Top-10 = {result['top10']} %", ""]
+    lines += ["| lang | N | Top-1 | Top-3 |", "| --- | --- | --- | --- |"]
+    lines += [f"| {k} | {v['n']} | {v['top1']} | {v['top3']} |" for k, v in result["by_lang"].items()]
+    if result["unknown_expect"]:
+        lines += ["", "Expected ids not in the index: " + ", ".join(result["unknown_expect"])]
+    lines += ["", f"## Misses (not at rank 1): {len(result['misses_top1'])}", "",
+              "| line | query | expected | rank | got (top 3) |", "| --- | --- | --- | --- | --- |"]
+    for r in result["misses_top1"]:
+        lines.append(f"| {r['line']} | {r['q'].replace('|', '/')} | {', '.join(r['expect'])} | "
+                     f"{r['rank'] or '-'} | {', '.join(r['got'][:3])} |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("set", type=Path)
+    parser.add_argument("--negatives", action="store_true", help="the set holds queries that must return no match")
+    parser.add_argument("--json", type=Path)
+    parser.add_argument("--md", type=Path)
+    parser.add_argument("--label", default=None)
+    parser.add_argument("--commit", default=None)
+    args = parser.parse_args(argv)
+    raw = args.set.read_bytes()  # one snapshot: the hash is of the bytes that were evaluated
+    cases, skipped = load_set(args.set, raw, args.negatives)
+    result = evaluate_negatives(cases) if args.negatives else evaluate(cases)
+    meta = {"skipped_non_json_lines": skipped, "set": str(args.set), "sha256": hashlib.sha256(raw).hexdigest(), "version": __version__,
+            "commit": args.commit, "run": datetime.now().astimezone().isoformat(timespec="seconds")}
+    label = args.label or args.set.name
+    if args.json:
+        args.json.write_text(json.dumps({"meta": meta, **result}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if args.md:
+        args.md.write_text((negatives_markdown if args.negatives else markdown)(result, label, meta), encoding="utf-8")
+    if skipped:
+        print(f"  skipped non-JSON lines: {skipped}")
+    if args.negatives:
+        print(f"{label}: N={result['n']} correctly rejected={result['rejected']} ({result['share']}%)")
+        for lang, v in result["by_lang"].items():
+            print(f"  {lang}: N={v['n']} rejected={v['rejected']}")
+        for r in result["misses"]:
+            print(f"  MISS line {r['line']}: {r['q']!r} -> {', '.join(r['got'])} (score {r['score']})")
+        return 0
+    print(f"{label}: N={result['n']} top1={result['top1']}% top3={result['top3']}% top10={result['top10']}%")
+    for lang, v in result["by_lang"].items():
+        print(f"  {lang}: N={v['n']} top1={v['top1']}% top3={v['top3']}%")
+    if result["unknown_expect"]:
+        print("  unknown expected ids:", ", ".join(result["unknown_expect"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

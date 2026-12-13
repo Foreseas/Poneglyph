@@ -1,0 +1,818 @@
+{
+ "calls": [
+  {
+   "arguments": {},
+   "name": "skill_list",
+   "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"build-responsive-layouts\",\n      \"name\": \"build-responsive-layouts\",\n      \"description\": \"Build responsive website layouts that keep their hierarchy on narrow screens and with long labels.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"website\",\n        \"responsive\",\n        \"layout\",\n        \"mobile\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Make this website work on mobile without clipping the navigation.\",\n      \"fingerprint\": \"1b814bfb8c6dbb923dda0c2a7a237150d27ead90fef5f3f1797806579eaf6331\"\n    },\n    {\n      \"id\": \"compat-fixture-alpha\",\n      \"name\": \"compat-fixture-alpha\",\n      \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n      \"version\": \"2.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"retries\",\n        \"timeouts\"\n      ],\n      \"requires\": [\n        \"code-reading\",\n        \"shell\"\n      ],\n      \"example_task\": \"Add a zorblequux retry budget to the client\",\n      \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\"\n    },\n    {\n      \"id\": \"compat-fixture-beta\",\n      \"name\": \"compat-fixture-beta\",\n      \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n      \"version\": \"0.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"caching\"\n      ],\n      \"requires\": [],\n      \"example_task\": null,\n      \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\"\n    },\n    {\n      \"id\": \"contain-prompt-injection-in-agents\",\n      \"name\": \"contain-prompt-injection-in-agents\",\n      \"description\": \"Design, build or review an LLM agent so that instructions hidden in web pages, emails, documents or tool output cannot exfiltrate data or trigger actions, why detectors fail under adaptive attacks, how to clean up unsafe tool use and how to test this.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"prompt-injection\",\n        \"llm-security\",\n        \"agents\",\n        \"exfiltration\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our support copilot reads customer emails and web pages; design the boundaries and the test suite.\",\n      \"fingerprint\": \"2127df72b6a6c53932453349c4d71921187430ea7650fd0d41bb7197cccea42b\"\n    },\n    {\n      \"id\": \"deliver-and-verify-webhooks\",\n      \"name\": \"deliver-and-verify-webhooks\",\n      \"description\": \"Send and verify webhooks with signatures, retries, at-least-once delivery and SSRF protection for customer URLs.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"webhook\",\n        \"webhooks\",\n        \"signature\",\n        \"retries\",\n        \"ssrf\",\n        \"at-least-once\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Customers register webhook URLs; deliveries are retried, and a URL that points at an internal host is an SSRF risk.\",\n      \"fingerprint\": \"76b78a2448b8d36383e60bdf041eac5842b896dbe6297f81b3c41115b72eff6b\"\n    },\n    {\n      \"id\": \"design-backoff-and-timeouts\",\n      \"name\": \"design-backoff-and-timeouts\",\n      \"description\": \"Design timeouts, retries and exponential backoff with jitter for remote calls.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"timeouts\",\n        \"backoff\",\n        \"retries\",\n        \"jitter\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Calls to the payment service hang; add timeouts and retries.\",\n      \"fingerprint\": \"d52f911d41d3b340a03f5df4b6af072d8caeba4ce949b366aa17db75ba3928e3\"\n    },\n    {\n      \"id\": \"design-http-caching\",\n      \"name\": \"design-http-caching\",\n      \"description\": \"Make HTTP GET responses cacheable with Cache-Control, ETag and conditional requests.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"http-caching\",\n        \"cache-control\",\n        \"etag\",\n        \"conditional-get\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Every GET request for the product page hits the database; let browsers and CDNs cache it.\",\n      \"fingerprint\": \"1a93649651645829ae2429d755605ab1241cc4613f29aff35d8caa7e6f76d444\"\n    },\n    {\n      \"id\": \"design-idempotency-keys\",\n      \"name\": \"design-idempotency-keys\",\n      \"description\": \"Make retried requests and redelivered messages safe so that a state change happens exactly once.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"idempotency\",\n        \"exactly-once\",\n        \"retries\",\n        \"deduplication\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"A timed-out create-order request is retried and creates duplicate orders.\",\n      \"fingerprint\": \"7c18b38fbe0925f1ab2860bda63d7515d2a06828b67fd3aa23e6e94327d947eb\"\n    },\n    {\n      \"id\": \"design-rate-limits\",\n      \"name\": \"design-rate-limits\",\n      \"description\": \"Protect an API from clients that send too many requests with per-client rate limits and token buckets.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"rate-limiting\",\n        \"throttling\",\n        \"quota\",\n        \"token-bucket\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"One client floods our public API; add rate limits per client.\",\n      \"fingerprint\": \"c87b4283f542458eef2a8dccb7f17c63f21c6179ac47464860b2692f397a440e\"\n    },\n    {\n      \"id\": \"design-websites\",\n      \"name\": \"design-websites\",\n      \"description\": \"Design and build websites and landing pages with clear hierarchy and a visual direction.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"website\",\n        \"design\",\n        \"landing-page\",\n        \"visual-direction\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Design a website for our new bakery.\",\n      \"fingerprint\": \"fa138ca01b575b5b47f5796133f910e34b947dbc94d4ef25c87779d6a80f74b3\"\n    },\n    {\n      \"id\": \"handle-text-and-unicode\",\n      \"name\": \"handle-text-and-unicode\",\n      \"description\": \"Handle Unicode text correctly: normalization, case folding, grapheme clusters and encodings.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"unicode\",\n        \"utf-8\",\n        \"normalization\",\n        \"text\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Names like Zoë and emoji break our search and truncation.\",\n      \"fingerprint\": \"f4c00916b8c866b7bac0bd2b35ed5fb8aa1204e0915fbc4991d9960017fcc154\"\n    },\n    {\n      \"id\": \"harden-graphql-apis\",\n      \"name\": \"harden-graphql-apis\",\n      \"description\": \"Protect GraphQL APIs from expensive queries, batching abuse and clients that send too many requests.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"graphql\",\n        \"api\",\n        \"query-cost\",\n        \"depth-limit\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Attackers send deeply nested GraphQL queries to our API.\",\n      \"fingerprint\": \"6d97cd4e26a60379d2f440b09bbdf7028d7386bc63e84288c17a3d17ecd4ed06\"\n    },\n    {\n      \"id\": \"polish-web-interfaces\",\n      \"name\": \"polish-web-interfaces\",\n      \"description\": \"Make an existing website or app look polished, clean and professional when it looks off or inconsistent.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"ui\",\n        \"design\",\n        \"polish\",\n        \"polished\",\n        \"clean-up\",\n        \"professional\",\n        \"consistency\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Make this page look more polished; the landing page feels inconsistent.\",\n      \"fingerprint\": \"fa3042d612ba37b71c7731ac35bdbcc16f40ba5ac5edfa24359adb57dbb5342d\"\n    },\n    {\n      \"id\": \"prevent-cross-site-request-forgery\",\n      \"name\": \"prevent-cross-site-request-forgery\",\n      \"description\": \"Stop other sites from sending forged state-changing HTTP requests with the user's cookies.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"csrf\",\n        \"request-forgery\",\n        \"samesite\",\n        \"cookies\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"A malicious page can submit a transfer request to our bank app.\",\n      \"fingerprint\": \"3826a04e1310c14df08d92f4c559294ee940696c4d5c9b29079f40d687f464ce\"\n    },\n    {\n      \"id\": \"prevent-server-side-request-forgery\",\n      \"name\": \"prevent-server-side-request-forgery\",\n      \"description\": \"Stop attacker-controlled URLs from making a server fetch internal addresses or cloud metadata.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"ssrf\",\n        \"url-fetch\",\n        \"cloud-metadata\",\n        \"dns-rebinding\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our link preview fetches any URL a user posts; make sure it cannot reach internal hosts.\",\n      \"fingerprint\": \"409ea6fae6e2b4604ebce7c8b27f93759f103f887f9d5bd0855c0f4b0246f0f6\"\n    },\n    {\n      \"id\": \"review-code-for-security-flaws\",\n      \"name\": \"review-code-for-security-flaws\",\n      \"description\": \"Review code for security flaws such as SSRF, XSS, SQL injection and broken access control.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"security-review\",\n        \"code-review\",\n        \"ssrf\",\n        \"xss\",\n        \"sql-injection\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Review this pull request for SSRF and injection bugs before the release.\",\n      \"fingerprint\": \"44f2e21988e2b929c7487f4eb296e591e7f7b5b2638d648801c6f4c4f7e73098\"\n    },\n    {\n      \"id\": \"stabilize-flaky-tests\",\n      \"name\": \"stabilize-flaky-tests\",\n      \"description\": \"Fix tests that pass and fail without code changes because of timing, order dependence or shared state.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"flaky-tests\",\n        \"ci\",\n        \"testing\",\n        \"nondeterminism\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our CI suite fails about one run in five with a different test each time.\",\n      \"fingerprint\": \"f40a54c749c97ce299ce96fb0d8da50d3c3ea0e800752f9dbbe0a09441c6da3b\"\n    },\n    {\n      \"id\": \"store-and-verify-passwords\",\n      \"name\": \"store-and-verify-passwords\",\n      \"description\": \"Store and verify user passwords with a slow, salted password hash such as Argon2id.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"password-hashing\",\n        \"passwords\",\n        \"argon2\",\n        \"bcrypt\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our users table keeps SHA-256 password hashes; migrate to Argon2id.\",\n      \"fingerprint\": \"5b29c2f235f21da4011b48584b8b616e329245405b2bea945b097816bd23be88\"\n    }\n  ],\n  \"total\": 18,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 3,
+    "offset": 2
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"compat-fixture-beta\",\n      \"name\": \"compat-fixture-beta\",\n      \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n      \"version\": \"0.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"caching\"\n      ],\n      \"requires\": [],\n      \"example_task\": null,\n      \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\"\n    },\n    {\n      \"id\": \"contain-prompt-injection-in-agents\",\n      \"name\": \"contain-prompt-injection-in-agents\",\n      \"description\": \"Design, build or review an LLM agent so that instructions hidden in web pages, emails, documents or tool output cannot exfiltrate data or trigger actions, why detectors fail under adaptive attacks, how to clean up unsafe tool use and how to test this.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"prompt-injection\",\n        \"llm-security\",\n        \"agents\",\n        \"exfiltration\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our support copilot reads customer emails and web pages; design the boundaries and the test suite.\",\n      \"fingerprint\": \"2127df72b6a6c53932453349c4d71921187430ea7650fd0d41bb7197cccea42b\"\n    },\n    {\n      \"id\": \"deliver-and-verify-webhooks\",\n      \"name\": \"deliver-and-verify-webhooks\",\n      \"description\": \"Send and verify webhooks with signatures, retries, at-least-once delivery and SSRF protection for customer URLs.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"webhook\",\n        \"webhooks\",\n        \"signature\",\n        \"retries\",\n        \"ssrf\",\n        \"at-least-once\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Customers register webhook URLs; deliveries are retried, and a URL that points at an internal host is an SSRF risk.\",\n      \"fingerprint\": \"76b78a2448b8d36383e60bdf041eac5842b896dbe6297f81b3c41115b72eff6b\"\n    }\n  ],\n  \"total\": 18,\n  \"offset\": 2,\n  \"next_offset\": 5,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "tags": [
+     "COMPAT-FIXTURE"
+    ]
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"compat-fixture-alpha\",\n      \"name\": \"compat-fixture-alpha\",\n      \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n      \"version\": \"2.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"retries\",\n        \"timeouts\"\n      ],\n      \"requires\": [\n        \"code-reading\",\n        \"shell\"\n      ],\n      \"example_task\": \"Add a zorblequux retry budget to the client\",\n      \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\"\n    },\n    {\n      \"id\": \"compat-fixture-beta\",\n      \"name\": \"compat-fixture-beta\",\n      \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n      \"version\": \"0.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"caching\"\n      ],\n      \"requires\": [],\n      \"example_task\": null,\n      \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\"\n    }\n  ],\n  \"total\": 2,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 1,
+    "tags": [
+     "caching",
+     "compat-fixture"
+    ]
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 5,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"compat-fixture-beta\",\n      \"name\": \"compat-fixture-beta\",\n      \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n      \"version\": \"0.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"caching\"\n      ],\n      \"requires\": [],\n      \"example_task\": null,\n      \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\"\n    }\n  ],\n  \"total\": 1,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "query": "zorblequux"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 6,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"compat-fixture-alpha\",\n      \"name\": \"compat-fixture-alpha\",\n      \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n      \"version\": \"2.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"retries\",\n        \"timeouts\"\n      ],\n      \"requires\": [\n        \"code-reading\",\n        \"shell\"\n      ],\n      \"example_task\": \"Add a zorblequux retry budget to the client\",\n      \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\",\n      \"score\": 74,\n      \"matched_terms\": [\n        \"zorblequux\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"compat-fixture-beta\",\n      \"name\": \"compat-fixture-beta\",\n      \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n      \"version\": \"0.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"caching\"\n      ],\n      \"requires\": [],\n      \"example_task\": null,\n      \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\",\n      \"score\": 71,\n      \"matched_terms\": [\n        \"zorblequux\"\n      ],\n      \"low_confidence\": false\n    }\n  ],\n  \"total\": 2,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "query": "zorblequux retry",
+    "tags": [
+     "compat-fixture"
+    ]
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 7,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"compat-fixture-alpha\",\n      \"name\": \"compat-fixture-alpha\",\n      \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n      \"version\": \"2.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"retries\",\n        \"timeouts\"\n      ],\n      \"requires\": [\n        \"code-reading\",\n        \"shell\"\n      ],\n      \"example_task\": \"Add a zorblequux retry budget to the client\",\n      \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\",\n      \"score\": 140,\n      \"matched_terms\": [\n        \"retry\",\n        \"zorblequux\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"compat-fixture-beta\",\n      \"name\": \"compat-fixture-beta\",\n      \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n      \"version\": \"0.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"caching\"\n      ],\n      \"requires\": [],\n      \"example_task\": null,\n      \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\",\n      \"score\": 71,\n      \"matched_terms\": [\n        \"zorblequux\"\n      ],\n      \"low_confidence\": false\n    }\n  ],\n  \"total\": 2,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 5,
+    "query": "website design"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 8,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"design-websites\",\n      \"name\": \"design-websites\",\n      \"description\": \"Design and build websites and landing pages with clear hierarchy and a visual direction.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"website\",\n        \"design\",\n        \"landing-page\",\n        \"visual-direction\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Design a website for our new bakery.\",\n      \"fingerprint\": \"fa138ca01b575b5b47f5796133f910e34b947dbc94d4ef25c87779d6a80f74b3\",\n      \"score\": 208,\n      \"matched_terms\": [\n        \"design\",\n        \"website\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"polish-web-interfaces\",\n      \"name\": \"polish-web-interfaces\",\n      \"description\": \"Make an existing website or app look polished, clean and professional when it looks off or inconsistent.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"ui\",\n        \"design\",\n        \"polish\",\n        \"polished\",\n        \"clean-up\",\n        \"professional\",\n        \"consistency\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Make this page look more polished; the landing page feels inconsistent.\",\n      \"fingerprint\": \"fa3042d612ba37b71c7731ac35bdbcc16f40ba5ac5edfa24359adb57dbb5342d\",\n      \"score\": 116,\n      \"matched_terms\": [\n        \"design\",\n        \"website\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"build-responsive-layouts\",\n      \"name\": \"build-responsive-layouts\",\n      \"description\": \"Build responsive website layouts that keep their hierarchy on narrow screens and with long labels.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"website\",\n        \"responsive\",\n        \"layout\",\n        \"mobile\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Make this website work on mobile without clipping the navigation.\",\n      \"fingerprint\": \"1b814bfb8c6dbb923dda0c2a7a237150d27ead90fef5f3f1797806579eaf6331\",\n      \"score\": 98,\n      \"matched_terms\": [\n        \"website\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"design-backoff-and-timeouts\",\n      \"name\": \"design-backoff-and-timeouts\",\n      \"description\": \"Design timeouts, retries and exponential backoff with jitter for remote calls.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"timeouts\",\n        \"backoff\",\n        \"retries\",\n        \"jitter\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Calls to the payment service hang; add timeouts and retries.\",\n      \"fingerprint\": \"d52f911d41d3b340a03f5df4b6af072d8caeba4ce949b366aa17db75ba3928e3\",\n      \"score\": 97,\n      \"matched_terms\": [\n        \"design\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"design-http-caching\",\n      \"name\": \"design-http-caching\",\n      \"description\": \"Make HTTP GET responses cacheable with Cache-Control, ETag and conditional requests.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"http-caching\",\n        \"cache-control\",\n        \"etag\",\n        \"conditional-get\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Every GET request for the product page hits the database; let browsers and CDNs cache it.\",\n      \"fingerprint\": \"1a93649651645829ae2429d755605ab1241cc4613f29aff35d8caa7e6f76d444\",\n      \"score\": 95,\n      \"matched_terms\": [\n        \"design\"\n      ],\n      \"low_confidence\": false\n    }\n  ],\n  \"total\": 9,\n  \"offset\": 0,\n  \"next_offset\": 5,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 5,
+    "query": "responsive layout for mobile"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 9,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"build-responsive-layouts\",\n      \"name\": \"build-responsive-layouts\",\n      \"description\": \"Build responsive website layouts that keep their hierarchy on narrow screens and with long labels.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"website\",\n        \"responsive\",\n        \"layout\",\n        \"mobile\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Make this website work on mobile without clipping the navigation.\",\n      \"fingerprint\": \"1b814bfb8c6dbb923dda0c2a7a237150d27ead90fef5f3f1797806579eaf6331\",\n      \"score\": 413,\n      \"matched_terms\": [\n        \"layout\",\n        \"mobile\",\n        \"responsive\"\n      ],\n      \"low_confidence\": false\n    }\n  ],\n  \"total\": 1,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 5,
+    "query": "prevent server side request forgery"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 10,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"prevent-server-side-request-forgery\",\n      \"name\": \"prevent-server-side-request-forgery\",\n      \"description\": \"Stop attacker-controlled URLs from making a server fetch internal addresses or cloud metadata.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"ssrf\",\n        \"url-fetch\",\n        \"cloud-metadata\",\n        \"dns-rebinding\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our link preview fetches any URL a user posts; make sure it cannot reach internal hosts.\",\n      \"fingerprint\": \"409ea6fae6e2b4604ebce7c8b27f93759f103f887f9d5bd0855c0f4b0246f0f6\",\n      \"score\": 720,\n      \"matched_terms\": [\n        \"forgery\",\n        \"prevent\",\n        \"request\",\n        \"server\",\n        \"side\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"prevent-cross-site-request-forgery\",\n      \"name\": \"prevent-cross-site-request-forgery\",\n      \"description\": \"Stop other sites from sending forged state-changing HTTP requests with the user's cookies.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"csrf\",\n        \"request-forgery\",\n        \"samesite\",\n        \"cookies\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"A malicious page can submit a transfer request to our bank app.\",\n      \"fingerprint\": \"3826a04e1310c14df08d92f4c559294ee940696c4d5c9b29079f40d687f464ce\",\n      \"score\": 394,\n      \"matched_terms\": [\n        \"forgery\",\n        \"prevent\",\n        \"request\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"design-http-caching\",\n      \"name\": \"design-http-caching\",\n      \"description\": \"Make HTTP GET responses cacheable with Cache-Control, ETag and conditional requests.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"http-caching\",\n        \"cache-control\",\n        \"etag\",\n        \"conditional-get\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Every GET request for the product page hits the database; let browsers and CDNs cache it.\",\n      \"fingerprint\": \"1a93649651645829ae2429d755605ab1241cc4613f29aff35d8caa7e6f76d444\",\n      \"score\": 41,\n      \"matched_terms\": [\n        \"request\"\n      ],\n      \"low_confidence\": true\n    },\n    {\n      \"id\": \"design-idempotency-keys\",\n      \"name\": \"design-idempotency-keys\",\n      \"description\": \"Make retried requests and redelivered messages safe so that a state change happens exactly once.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"idempotency\",\n        \"exactly-once\",\n        \"retries\",\n        \"deduplication\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"A timed-out create-order request is retried and creates duplicate orders.\",\n      \"fingerprint\": \"7c18b38fbe0925f1ab2860bda63d7515d2a06828b67fd3aa23e6e94327d947eb\",\n      \"score\": 39,\n      \"matched_terms\": [\n        \"request\"\n      ],\n      \"low_confidence\": true\n    },\n    {\n      \"id\": \"design-rate-limits\",\n      \"name\": \"design-rate-limits\",\n      \"description\": \"Protect an API from clients that send too many requests with per-client rate limits and token buckets.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"rate-limiting\",\n        \"throttling\",\n        \"quota\",\n        \"token-bucket\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"One client floods our public API; add rate limits per client.\",\n      \"fingerprint\": \"c87b4283f542458eef2a8dccb7f17c63f21c6179ac47464860b2692f397a440e\",\n      \"score\": 39,\n      \"matched_terms\": [\n        \"request\"\n      ],\n      \"low_confidence\": true\n    }\n  ],\n  \"total\": 7,\n  \"offset\": 0,\n  \"next_offset\": 5,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 5,
+    "query": "retry with exponential backoff and jitter"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 11,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"design-backoff-and-timeouts\",\n      \"name\": \"design-backoff-and-timeouts\",\n      \"description\": \"Design timeouts, retries and exponential backoff with jitter for remote calls.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"timeouts\",\n        \"backoff\",\n        \"retries\",\n        \"jitter\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Calls to the payment service hang; add timeouts and retries.\",\n      \"fingerprint\": \"d52f911d41d3b340a03f5df4b6af072d8caeba4ce949b366aa17db75ba3928e3\",\n      \"score\": 417,\n      \"matched_terms\": [\n        \"backoff\",\n        \"exponential\",\n        \"jitter\",\n        \"retry\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"compat-fixture-alpha\",\n      \"name\": \"compat-fixture-alpha\",\n      \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n      \"version\": \"2.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"retries\",\n        \"timeouts\"\n      ],\n      \"requires\": [\n        \"code-reading\",\n        \"shell\"\n      ],\n      \"example_task\": \"Add a zorblequux retry budget to the client\",\n      \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\",\n      \"score\": 82,\n      \"matched_terms\": [\n        \"jitter\",\n        \"retry\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"deliver-and-verify-webhooks\",\n      \"name\": \"deliver-and-verify-webhooks\",\n      \"description\": \"Send and verify webhooks with signatures, retries, at-least-once delivery and SSRF protection for customer URLs.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"webhook\",\n        \"webhooks\",\n        \"signature\",\n        \"retries\",\n        \"ssrf\",\n        \"at-least-once\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Customers register webhook URLs; deliveries are retried, and a URL that points at an internal host is an SSRF risk.\",\n      \"fingerprint\": \"76b78a2448b8d36383e60bdf041eac5842b896dbe6297f81b3c41115b72eff6b\",\n      \"score\": 79,\n      \"matched_terms\": [\n        \"backoff\",\n        \"retry\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"design-idempotency-keys\",\n      \"name\": \"design-idempotency-keys\",\n      \"description\": \"Make retried requests and redelivered messages safe so that a state change happens exactly once.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"idempotency\",\n        \"exactly-once\",\n        \"retries\",\n        \"deduplication\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"A timed-out create-order request is retried and creates duplicate orders.\",\n      \"fingerprint\": \"7c18b38fbe0925f1ab2860bda63d7515d2a06828b67fd3aa23e6e94327d947eb\",\n      \"score\": 63,\n      \"matched_terms\": [\n        \"retry\"\n      ],\n      \"low_confidence\": true\n    }\n  ],\n  \"total\": 4,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 3,
+    "query": "how to"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 12,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"contain-prompt-injection-in-agents\",\n      \"name\": \"contain-prompt-injection-in-agents\",\n      \"description\": \"Design, build or review an LLM agent so that instructions hidden in web pages, emails, documents or tool output cannot exfiltrate data or trigger actions, why detectors fail under adaptive attacks, how to clean up unsafe tool use and how to test this.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"prompt-injection\",\n        \"llm-security\",\n        \"agents\",\n        \"exfiltration\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our support copilot reads customer emails and web pages; design the boundaries and the test suite.\",\n      \"fingerprint\": \"2127df72b6a6c53932453349c4d71921187430ea7650fd0d41bb7197cccea42b\",\n      \"score\": 131,\n      \"matched_terms\": [\n        \"how\",\n        \"to\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"compat-fixture-alpha\",\n      \"name\": \"compat-fixture-alpha\",\n      \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n      \"version\": \"2.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"retries\",\n        \"timeouts\"\n      ],\n      \"requires\": [\n        \"code-reading\",\n        \"shell\"\n      ],\n      \"example_task\": \"Add a zorblequux retry budget to the client\",\n      \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\",\n      \"score\": 40,\n      \"matched_terms\": [\n        \"to\"\n      ],\n      \"low_confidence\": false\n    },\n    {\n      \"id\": \"design-backoff-and-timeouts\",\n      \"name\": \"design-backoff-and-timeouts\",\n      \"description\": \"Design timeouts, retries and exponential backoff with jitter for remote calls.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"timeouts\",\n        \"backoff\",\n        \"retries\",\n        \"jitter\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Calls to the payment service hang; add timeouts and retries.\",\n      \"fingerprint\": \"d52f911d41d3b340a03f5df4b6af072d8caeba4ce949b366aa17db75ba3928e3\",\n      \"score\": 40,\n      \"matched_terms\": [\n        \"to\"\n      ],\n      \"low_confidence\": false\n    }\n  ],\n  \"total\": 6,\n  \"offset\": 0,\n  \"next_offset\": 3,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 3,
+    "query": "one-way hash for passwords"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 13,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"store-and-verify-passwords\",\n      \"name\": \"store-and-verify-passwords\",\n      \"description\": \"Store and verify user passwords with a slow, salted password hash such as Argon2id.\",\n      \"version\": \"1.0.0\",\n      \"tags\": [\n        \"password-hashing\",\n        \"passwords\",\n        \"argon2\",\n        \"bcrypt\"\n      ],\n      \"requires\": [],\n      \"example_task\": \"Our users table keeps SHA-256 password hashes; migrate to Argon2id.\",\n      \"fingerprint\": \"5b29c2f235f21da4011b48584b8b616e329245405b2bea945b097816bd23be88\",\n      \"score\": 293,\n      \"matched_terms\": [\n        \"hash\",\n        \"passwords\"\n      ],\n      \"low_confidence\": false\n    }\n  ],\n  \"total\": 1,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 3,
+    "query": "wie baue ich eine webseite"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 14,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [],\n  \"total\": 0,\n  \"offset\": 0,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\",\n  \"guidance\": {\n    \"reason\": \"no_match\",\n    \"how_to_search\": \"How to search: use 2-4 core terms instead of a sentence, in German or English, combining a technical term with an activity.\",\n    \"categories\": [\n      {\n        \"category\": \"design\",\n        \"entries\": 5\n      },\n      {\n        \"category\": \"compat\",\n        \"entries\": 2\n      },\n      {\n        \"category\": \"prevent\",\n        \"entries\": 2\n      },\n      {\n        \"category\": \"build\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"contain\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"deliver\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"handle\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"harden\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"polish\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"review\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"stabilize\",\n        \"entries\": 1\n      },\n      {\n        \"category\": \"store\",\n        \"entries\": 1\n      }\n    ],\n    \"example_queries\": [\n      \"design backoff\",\n      \"compat fixture\",\n      \"prevent forgery\"\n    ],\n    \"closest\": [\n      {\n        \"id\": \"build-responsive-layouts\",\n        \"description\": \"Build responsive website layouts that keep their hierarchy on narrow screens and with lon…\",\n        \"closest\": true\n      },\n      {\n        \"id\": \"compat-fixture-alpha\",\n        \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n        \"closest\": true\n      },\n      {\n        \"id\": \"compat-fixture-beta\",\n        \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n        \"closest\": true\n      }\n    ],\n    \"no_skill\": \"If none fits, no skill exists for this task; proceed without one.\",\n    \"text\": \"How to search: use 2-4 core terms instead of a sentence, in German or English, combining a technical term with an activity.\\nCategories: design (5), compat (2), prevent (2), build (1), contain (1), deliver (1), handle (1), harden (1), and 4 more.\\nExample queries: design backoff; compat fixture; prevent forgery.\\nClosest:\\n- build-responsive-layouts: Build responsive website layouts that keep their hierarchy on narrow screens and with lon… (closest)\\n- compat-fixture-alpha: Alpha fixture for MCP compatibility (zorblequux retry budget). (closest)\\n- compat-fixture-beta: Beta fixture about website caching and zorblequux headers. (closest)\\nIf none fits, no skill exists for this task; proceed without one.\"\n  }\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 2,
+    "offset": 1,
+    "query": "caching"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 15,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"skills\": [\n    {\n      \"id\": \"compat-fixture-beta\",\n      \"name\": \"compat-fixture-beta\",\n      \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n      \"version\": \"0.1.0\",\n      \"tags\": [\n        \"compat-fixture\",\n        \"caching\"\n      ],\n      \"requires\": [],\n      \"example_task\": null,\n      \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\",\n      \"score\": 91,\n      \"matched_terms\": [\n        \"caching\"\n      ],\n      \"low_confidence\": false\n    }\n  ],\n  \"total\": 2,\n  \"offset\": 1,\n  \"next_offset\": null,\n  \"catalog_fingerprint\": \"bb38ba0c7f8b7cf7658599a4cc9194b409979d129de55db65e72f3b487e03eff\",\n  \"open_tool\": \"skill_open\",\n  \"hint\": \"Open a matching skill with its id and fingerprint; load resources only when needed.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "compat-fixture-alpha"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 16,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"id\": \"compat-fixture-alpha\",\n  \"name\": \"compat-fixture-alpha\",\n  \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n  \"version\": \"2.1.0\",\n  \"tags\": [\n    \"compat-fixture\",\n    \"retries\",\n    \"timeouts\"\n  ],\n  \"requires\": [\n    \"code-reading\",\n    \"shell\"\n  ],\n  \"example_task\": \"Add a zorblequux retry budget to the client\",\n  \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\",\n  \"content\": \"---\\nname: compat-fixture-alpha\\ndescription: \\\"Alpha fixture for MCP compatibility (zorblequux retry budget).\\\"\\nmetadata:\\n  version: \\\"2.1.0\\\"\\n  tags: \\\"compat-fixture, retries, timeouts\\\"\\n  requires: \\\"code-reading, shell\\\"\\n  example-task: \\\"Add a zorblequux retry budget to the client\\\"\\n  resources: \\\"references/notes.md, assets/blob.bin\\\"\\n---\\n\\n# Alpha\\n\\nRetry with jitter. Größe, naïve café – ✓\\n\",\n  \"encoding\": \"utf-8\",\n  \"metadata\": {\n    \"version\": \"2.1.0\",\n    \"tags\": \"compat-fixture, retries, timeouts\",\n    \"requires\": \"code-reading, shell\",\n    \"example-task\": \"Add a zorblequux retry budget to the client\",\n    \"resources\": \"references/notes.md, assets/blob.bin\"\n  },\n  \"compatibility\": null,\n  \"resources\": [\n    {\n      \"path\": \"assets/blob.bin\",\n      \"bytes\": 7,\n      \"sha256\": \"5f8b1b30fb0b7601008f25b63e4ae99529edbce46cec6b8c85f577f36b4f1a7a\"\n    },\n    {\n      \"path\": \"references/notes.md\",\n      \"bytes\": 19,\n      \"sha256\": \"89e193f5d5a02c0905e9c587d305cc651143631e9dc7e80474a6017fb9396d84\"\n    }\n  ],\n  \"usage\": \"Use within the user's task and host permissions. Loading does not execute files or authorize actions.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "compat-fixture-beta"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 17,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"id\": \"compat-fixture-beta\",\n  \"name\": \"compat-fixture-beta\",\n  \"description\": \"Beta fixture about website caching and zorblequux headers.\",\n  \"version\": \"0.1.0\",\n  \"tags\": [\n    \"compat-fixture\",\n    \"caching\"\n  ],\n  \"requires\": [],\n  \"example_task\": null,\n  \"fingerprint\": \"a40986470ed69bcf6f9f661b34c4efd77a24c014eb1951ba75158dcbf8de89f5\",\n  \"content\": \"---\\nname: compat-fixture-beta\\ndescription: Beta fixture about website caching and zorblequux headers.\\nlicense: MIT\\ncompatibility: Any agent host\\nmetadata:\\n  version: 0.1.0\\n  tags: compat-fixture, caching\\n---\\n\\n# Beta\\n\\nCache-Control and ETag notes.\\n\",\n  \"encoding\": \"utf-8\",\n  \"metadata\": {\n    \"version\": \"0.1.0\",\n    \"tags\": \"compat-fixture, caching\"\n  },\n  \"compatibility\": \"Any agent host\",\n  \"resources\": [],\n  \"usage\": \"Use within the user's task and host permissions. Loading does not execute files or authorize actions.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "compat-fixture-alpha",
+    "resource": "references/notes.md"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 18,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"id\": \"compat-fixture-alpha\",\n  \"name\": \"compat-fixture-alpha\",\n  \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n  \"version\": \"2.1.0\",\n  \"tags\": [\n    \"compat-fixture\",\n    \"retries\",\n    \"timeouts\"\n  ],\n  \"requires\": [\n    \"code-reading\",\n    \"shell\"\n  ],\n  \"example_task\": \"Add a zorblequux retry budget to the client\",\n  \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\",\n  \"resource\": \"references/notes.md\",\n  \"content\": \"Notes: Größe ✓\\n\",\n  \"encoding\": \"utf-8\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "compat-fixture-alpha",
+    "resource": "assets/blob.bin"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 19,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"id\": \"compat-fixture-alpha\",\n  \"name\": \"compat-fixture-alpha\",\n  \"description\": \"Alpha fixture for MCP compatibility (zorblequux retry budget).\",\n  \"version\": \"2.1.0\",\n  \"tags\": [\n    \"compat-fixture\",\n    \"retries\",\n    \"timeouts\"\n  ],\n  \"requires\": [\n    \"code-reading\",\n    \"shell\"\n  ],\n  \"example_task\": \"Add a zorblequux retry budget to the client\",\n  \"fingerprint\": \"4012f49c7c238ba1a9ab55016fb4ce067c325f07b218535b4a4f95a490967d97\",\n  \"resource\": \"assets/blob.bin\",\n  \"content\": \"iVBOR/8AgA==\",\n  \"encoding\": \"base64\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "design-websites"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 20,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"id\": \"design-websites\",\n  \"name\": \"design-websites\",\n  \"description\": \"Design and build websites and landing pages with clear hierarchy and a visual direction.\",\n  \"version\": \"1.0.0\",\n  \"tags\": [\n    \"website\",\n    \"design\",\n    \"landing-page\",\n    \"visual-direction\"\n  ],\n  \"requires\": [],\n  \"example_task\": \"Design a website for our new bakery.\",\n  \"fingerprint\": \"fa138ca01b575b5b47f5796133f910e34b947dbc94d4ef25c87779d6a80f74b3\",\n  \"content\": \"---\\nname: design-websites\\ndescription: \\\"Design and build websites and landing pages with clear hierarchy and a visual direction.\\\"\\nmetadata:\\n  version: \\\"1.0.0\\\"\\n  tags: \\\"website, design, landing-page, visual-direction\\\"\\n  example-task: \\\"Design a website for our new bakery.\\\"\\n---\\n\\n# Design websites\\n\\nStart from the content and the audience, then choose type, color and layout.\\n\",\n  \"encoding\": \"utf-8\",\n  \"metadata\": {\n    \"version\": \"1.0.0\",\n    \"tags\": \"website, design, landing-page, visual-direction\",\n    \"example-task\": \"Design a website for our new bakery.\"\n  },\n  \"compatibility\": null,\n  \"resources\": [],\n  \"usage\": \"Use within the user's task and host permissions. Loading does not execute files or authorize actions.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "stabilize-flaky-tests"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 21,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "{\n  \"id\": \"stabilize-flaky-tests\",\n  \"name\": \"stabilize-flaky-tests\",\n  \"description\": \"Fix tests that pass and fail without code changes because of timing, order dependence or shared state.\",\n  \"version\": \"1.0.0\",\n  \"tags\": [\n    \"flaky-tests\",\n    \"ci\",\n    \"testing\",\n    \"nondeterminism\"\n  ],\n  \"requires\": [],\n  \"example_task\": \"Our CI suite fails about one run in five with a different test each time.\",\n  \"fingerprint\": \"f40a54c749c97ce299ce96fb0d8da50d3c3ea0e800752f9dbbe0a09441c6da3b\",\n  \"content\": \"---\\nname: stabilize-flaky-tests\\ndescription: \\\"Fix tests that pass and fail without code changes because of timing, order dependence or shared state.\\\"\\nmetadata:\\n  version: \\\"1.0.0\\\"\\n  tags: \\\"flaky-tests, ci, testing, nondeterminism\\\"\\n  example-task: \\\"Our CI suite fails about one run in five with a different test each time.\\\"\\n---\\n\\n# Stabilize flaky tests\\n\\nRerun the failing test in isolation, then remove sleeps and shared state.\\n\",\n  \"encoding\": \"utf-8\",\n  \"metadata\": {\n    \"version\": \"1.0.0\",\n    \"tags\": \"flaky-tests, ci, testing, nondeterminism\",\n    \"example-task\": \"Our CI suite fails about one run in five with a different test each time.\"\n  },\n  \"compatibility\": null,\n  \"resources\": [],\n  \"usage\": \"Use within the user's task and host permissions. Loading does not execute files or authorize actions.\"\n}",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  },
+  {
+   "arguments": {
+    "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+    "id": "compat-fixture-alpha"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 22,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "skill changed since discovery; search or list again",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "fingerprint": "ABC",
+    "id": "compat-fixture-alpha"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 23,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "fingerprint must be a lowercase SHA-256 hash",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "compat-fixture-alpha",
+    "resource": "SKILL.md"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 24,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "resource must be an exact path from this skill's resources list",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "no-such-skill"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 25,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "unknown skill: no-such-skill",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "id": "Bad Id"
+   },
+   "name": "skill_open",
+   "response": {
+    "id": 26,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "id must be a valid skill name",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {},
+   "name": "skill_open",
+   "response": {
+    "id": 27,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "id is required",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {},
+   "name": "skill_search",
+   "response": {
+    "id": 28,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "query is required",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "query": "   "
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 29,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "query must contain 1..1000 characters",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "query": "!!!"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 30,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "query must contain a word or number",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "extra": 1,
+    "query": "x"
+   },
+   "name": "skill_search",
+   "response": {
+    "id": 31,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "unknown skill tool argument",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": 0
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 32,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "limit must be an integer from 1 to 100",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": true
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 33,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "limit must be an integer from 1 to 100",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "offset": -1
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 34,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "offset must be an integer from 0 to 1000",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "tags": "caching"
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 35,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "tags must be an array of at most 20 non-empty strings",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "tags": [
+     ""
+    ]
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 36,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "tags must be an array of at most 20 non-empty strings",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "arguments": {
+    "limit": null
+   },
+   "name": "skill_list",
+   "response": {
+    "id": 37,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "limit cannot be null; omit optional arguments instead",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ],
+ "tools_list": {
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+   "tools": [
+    {
+     "description": "Browse available skills by description, tags, version, and required capabilities. Call this when you need to see which skills exist or to browse by tag, for example when skill_search finds nothing. Instructions are loaded separately with skill_open.",
+     "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+       "limit": {
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+       },
+       "offset": {
+        "default": 0,
+        "maximum": 1000,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "tags": {
+        "items": {
+         "maxLength": 100,
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       }
+      },
+      "type": "object"
+     },
+     "name": "skill_list"
+    },
+    {
+     "description": "Find self-contained skills for a task using concise English terms. Call this before answering a task that could have a matching skill, such as security, API, data, testing or deployment work. Returns metadata only. Each hit has match_quality (\"strong\" or \"weak\") and the result has confident (true when at least one hit is strong); if confident is false, answer without a skill unless a weak hit clearly fits. Open a match using its id and fingerprint.",
+     "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+       "context": {
+        "description": "Optional project context, such as framework names or the target channel or style; it helps pick the skill for the right variant of a task.",
+        "maxLength": 4000,
+        "type": "string"
+       },
+       "limit": {
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+       },
+       "offset": {
+        "default": 0,
+        "maximum": 1000,
+        "minimum": 0,
+        "type": "integer"
+       },
+       "query": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+       },
+       "tags": {
+        "items": {
+         "maxLength": 100,
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "type": "object"
+     },
+     "name": "skill_search"
+    },
+    {
+     "description": "Call this after skill_search or skill_list returned a matching skill, before you start the task: load a skill's SKILL.md containing its method and knowledge, or one supporting resource by its exact listed path, and follow it. Pass the discovery fingerprint to reject changed content. Never executes files or grants permissions.",
+     "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+       "fingerprint": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+       },
+       "id": {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+       },
+       "resource": {
+        "minLength": 1,
+        "type": "string"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     },
+     "name": "skill_open"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,150 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- MIT license.
+- Query guide for searches with no match or only weak matches: CLI text block, `"guidance"` object in
+  `--json`, `/api/search` and, as an additive last field, the MCP `skill_search`.
+- Weak matches are marked: a returned hit with a scaled score below 500 gets " (weak match)" in the CLI
+  and `"low_confidence": true/false` in `--json`, the web UI and `/api/search`. The MCP
+  `skill_search` adds the same field per hit; its other fields, their order and the ranking are unchanged.
+- No-match gate for the fleet search: queries without a matching skill print "No matching skill found"
+  (CLI, web UI, `/api/search`) instead of coincidental hits. `tools/eval_search.py --negatives` measures it;
+  `tests/fixtures/search_eval/devset-negatives.jsonl` holds 59 queries without a matching skill.
+
+### Changed
+
+- README rewritten for new users: what Poneglyph is, install with a virtual environment and pip,
+  first search and open, MCP setup for any host with `setup --print-config`, and troubleshooting.
+- `setup` without a detected client now points to `setup --print-config` for other MCP hosts.
+- The command line stops quietly when its reader closes the pipe early (`| head`) instead of
+  printing a BrokenPipeError.
+- New `tests/test_fresh_install.py`: clone, virtual environment, pip install, search, open and an MCP
+  handshake with the official client SDK; runs in CI or with `PONEGLYPH_FRESH_INSTALL=1`.
+
+- CLI output names entries by their full key `<source>/<id>`: the search result lines, the hint
+  "Read one with: poneglyph open ...", `list`, and the closest list of the query guide.
+- `open` no longer picks one entry silently when a bare id names entries in several sources. It lists
+  all candidates on stderr (`<source>/<id>` and path) and exits with code 2; with `--json` it prints
+  `{"error", "ambiguous": true, "candidates"}` on stdout. A bare id that names one entry still opens it,
+  and a full key or a file path is unchanged. The web UI and `/api/entry/<id>` answer an ambiguous id
+  with HTTP 409 and the candidates. The MCP `skill_open` is unchanged.
+
+- Files in one source that share an id no longer overwrite each other in the index: their keys get a
+  `~<digest>` suffix from the relative path (index schema 3, rebuilt automatically), and the plain
+  `<source>/<id>` is ambiguous. Keys of all other entries are unchanged.
+- `open` resolves names strictly: a name with `/` or `\` is a key or a path, never a slug of another id;
+  a path suffix that names several files is ambiguous. If an entry's file cannot be read, `open` exits
+  with code 2 (web: HTTP 503) instead of printing the indexed copy; `changed_since_index` compares the
+  raw file bytes, so a file that is not valid UTF-8 is no longer reported as changed.
+- A search whose leading hit is only a coincidental overlap still returns a qualifying hit below it.
+- `--json` errors of the fleet commands are a JSON object on stdout; invalid source configuration
+  (for example `"patterns": "*.md"` or an invalid glob) is reported with code 2 instead of a traceback.
+- `update --json` has a new field `written`; sources from `PONEGLYPH_EXTRA_SOURCES` are never written to
+  the index file.
+- The index scan is repeated once when a file changes during it, and a stored index with the wrong
+  shape is rebuilt. Linked folders below a source directory are skipped. `sources add/remove` take a
+  file lock, so concurrent calls no longer lose an entry. Status-flag patterns are matched one by one,
+  so inline flags or repeated group names in a lexicon file no longer break flag detection.
+- MCP transport: an input line with invalid UTF-8 gets a parse error instead of ending the server, and
+  a request id with a lone surrogate is echoed as a JSON escape. All other MCP output is unchanged.
+- `tools/eval_search.py` stops with the line number of an invalid query instead of counting it as a
+  correct rejection; `tools/delivery_test.py` checks that the exact key is findable when another source
+  shares the bare id.
+
+- `poneglyph search` exits with 0 when nothing matches (it was 1). The MCP `skill_search` is unchanged.
+- The default source list holds only the bundled library. Sources of one machine go into the user
+  config (`sources.json` in `PONEGLYPH_CONFIG_DIR`, `$XDG_CONFIG_HOME/poneglyph` or `~/.config/poneglyph`);
+  extra synonym, glossary and status-flag files can be placed in its `lexicon/` folder.
+- The generated word lists are now `synonyms-extra.json` and `glossary-extra.json`.
+- The checked-in eval sets are public fixtures (`holdout-public.jsonl`, `devset-public.jsonl`) that only
+  reference bundled skills.
+- English-only repository: documentation, comments and test descriptions.
+
+## 0.2.6
+
+Search v2 for the fleet index. The MCP contract and `skill_search` ranking are unchanged.
+
+### Added
+
+- `poneglyph.fleet_search`: German/English folding, light DE+EN stemmer, typo matching (OSA
+  distance 1-2 against the index vocabulary), German compound splitting, synonym and glossary
+  expansion built at `update` time from `src/poneglyph/data/*.json` (hand-written plus filtered generated lists).
+- Real skills rank above guides and notes; unreviewed drafts and superseded notes rank lower.
+- `tools/eval_search.py` (Top-1/Top-3 on a JSONL set) and `tools/delivery_test.py` (search and
+  open for every real skill in fresh processes, sha256 against disk).
+
+### Changed
+
+- Sources can skip earlier note revisions (`name-rN.md` is skipped when `name.md` exists; source option `drop_revisions`).
+- `open --raw` into a pipe prints the file byte for byte (no trailing newline change).
+- Index schema 2 (adds `synonyms`, `expansions`, `draft`, `superseded`, the lexicon fingerprint and
+  the body vocabulary); older index files are rebuilt automatically.
+
+## 0.2.5
+
+Rewrite of the engine as a shared skill browser for AI agents.
+The MCP contract (`skill_list`, `skill_search`, `skill_open`) is unchanged.
+
+### Added
+
+- Fleet index over configurable sources (`src/poneglyph/sources.default.json`,
+  `poneglyph sources add/remove`, `--source`, `PONEGLYPH_EXTRA_SOURCES`), stored in
+  `var/index.json` and rebuilt automatically when source files change.
+- New commands: `search`, `list`, `open`, `categories`, `update [--pull]`, `sources`,
+  `serve` (loopback-only web UI), `validate`, `mcp`.
+- Tolerant frontmatter reader for fleet files (nested mappings, lists, block scalars).
+- `bin/poneglyph` and `bin/poneglyph-mcp`: stable, install-free entry points.
+- MCP compatibility golden test against the 0.2.3 engine.
+
+### Changed
+
+- The strict catalog moved to `poneglyph.library` (`poneglyph.skills` re-exports it);
+  ranking moved to `poneglyph.search` and is shared by the catalog and the fleet index.
+
+### Kept for compatibility
+
+- `skills list/search/open/validate/index`, `tools export --format openai|anthropic|mcp|openapi` and the
+  modules `poneglyph.service`, `poneglyph.skill_index`, `poneglyph.tool_export` and `poneglyph.skills`
+  (thin re-exports of `poneglyph.library` where the code moved). The 0.2.4 search speed-ups
+  (lazy compound phrase texts, memoised stemmer) are carried over into `poneglyph.search`.
+
+## 0.2.4
+
+### Changed
+
+- Searches without a hyphenated compound term are several times faster: the
+  phrase texts that compounds such as `one-way-hash` are matched against are now
+  built only when a query contains one, and the stemmer memoises its results. Results, scores, order,
+  and `matched_terms` are unchanged.
+- The sdist now includes `CHANGELOG.md`.
+
+## 0.2.3
+
+### Added
+
+- `python -m poneglyph tools export --format openai|anthropic|mcp|openapi` prints
+  `skill_list`, `skill_search`, and `skill_open` as OpenAI function-calling tools,
+  Anthropic tools, an MCP `tools/list` result, or a documentation-only OpenAPI 3.1
+  document. All formats are generated from the MCP tool definitions.
+- `python -m poneglyph skills index --json` prints a read-only, deterministic index
+  of the catalog: `schema_version`, and per skill `id`, `version`, `fingerprint`,
+  `bytes`, `est_tokens` (bytes / 4, rounded up), `tags`, `requires`, `resources`
+  (`path`, `bytes`, `sha256`), and `sections` (`## ` headings).
+- `python -m poneglyph setup --print-config [CLIENT]` prints the MCP registration
+  that setup would create for `generic`, `kiro`, `claude`, `codex`, `opencode`,
+  `agy`, or all of them, and writes nothing.
+- README section "Integrations" on binding any AI host or CLI through stdio MCP,
+  CLI JSON, or exported schemas.
+
+### Changed
+
+- New `poneglyph.service.SkillService` holds argument validation and dispatch for
+  listing, searching, and opening skills. The MCP tools and the CLI are now thin
+  adapters over it. MCP tool names, input schemas, payloads, error texts, and the
+  stdio protocol are unchanged.
+- README: a hyphenated query word that contains an ignored word counts as its own
+  term for the coverage tiebreak and the multi-word body-only cutoff (documents
+  existing behaviour).

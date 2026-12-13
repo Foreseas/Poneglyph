@@ -1,0 +1,140 @@
+"""The fleet CLI: search, list, open, categories, update, sources."""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import sys
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from fleet_helpers import FleetTestCase  # noqa: E402
+from poneglyph.cli import main  # noqa: E402
+
+
+class CliTests(FleetTestCase):
+    def run_cli(self, *argv: str) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = main(list(argv))
+        return code, out.getvalue(), err.getvalue()
+
+    def test_search_text_and_json(self):
+        code, out, _ = self.run_cli("search", "routine-cheap-gate-and-backoff")
+        self.assertEqual(code, 0)
+        self.assertIn(" 1. workflows/routine-cheap-gate-and-backoff  [workflows · skill · score", out)
+        self.assertIn("Read one with: poneglyph open workflows/routine-cheap-gate-and-backoff", out)
+        code, out, _ = self.run_cli("search", "backoff", "jitter", "--json", "--in", "library")
+        payload = json.loads(out)
+        self.assertEqual(payload["query"], "backoff jitter")
+        self.assertEqual([r["key"] for r in payload["results"]], ["library/design-backoff-and-timeouts"])
+        self.assertNotIn("body", payload["results"][0])
+
+    def test_search_no_hit_and_bad_query(self):
+        code, out, _ = self.run_cli("search", "xylophonequark")
+        self.assertEqual((code, out.splitlines()[0]),
+                         (0, 'No matching skill found for "xylophonequark" (3 entries indexed).'))
+        payload = json.loads(self.run_cli("search", "xylophonequark", "--json")[1])
+        self.assertEqual((payload["results"], payload["message"]), ([], "No matching skill found"))
+        code, _, err = self.run_cli("search", "!!!")
+        self.assertEqual((code, err.strip()), (2, "error: query must contain a word or number"))
+        self.assertEqual(self.run_cli("search", "x", "--limit", "0")[0], 2)
+
+    def test_open_header_raw_json_and_missing(self):
+        code, out, _ = self.run_cli("open", "wardrobe")
+        self.assertEqual(code, 0)
+        first, blank, *rest = out.splitlines()
+        self.assertTrue(first.startswith("[poneglyph] handbooks/wardrobe · guide · handbook · "))
+        self.assertEqual(blank, "")
+        self.assertEqual(rest[0], "# Wardrobe guide")
+        code, out, _ = self.run_cli("open", "wardrobe", "--raw")
+        # --raw into a pipe prints the file exactly (no header, no added or removed newline)
+        self.assertEqual(out, (self.guides / "wardrobe.md").read_text(encoding="utf-8"))
+        code, out, _ = self.run_cli("open", "workflows/routine-cheap-gate-and-backoff", "--json")
+        self.assertEqual(json.loads(out)["id"], "routine-cheap-gate-and-backoff")
+        code, _, err = self.run_cli("open", "routine-cheap")
+        self.assertEqual(code, 2)
+        self.assertIn("did you mean: routine-cheap-gate-and-backoff", err)
+
+    def test_list_and_categories(self):
+        code, out, _ = self.run_cli("list")
+        self.assertEqual((code, out.splitlines()[-1]), (0, "3 entries"))
+        code, out, _ = self.run_cli("list", "--category", "workflow", "--json")
+        self.assertEqual([e["id"] for e in json.loads(out)["entries"]], ["routine-cheap-gate-and-backoff"])
+        code, out, _ = self.run_cli("categories")
+        self.assertIn("workflow", out)
+        self.assertTrue(out.splitlines()[-1].startswith("3 categories, 3 entries"))
+        code, out, _ = self.run_cli("categories", "--tags", "--json")
+        self.assertIn({"tag": "retries", "entries": 1}, json.loads(out))
+
+    def test_sources_add_update_find_remove(self):
+        drop = self.tmp / "drop"
+        self.write(drop / "smoke-skill" / "SKILL.md",
+                   "---\nname: smoke-skill\ndescription: Smoke test wombat skill\n---\n# Smoke\n")
+        code, out, _ = self.run_cli("sources", "add", str(drop), "--name", "drop", "--category", "smoke")
+        self.assertEqual(code, 0)
+        code, out, _ = self.run_cli("update")
+        self.assertEqual(code, 0)
+        self.assertIn("+ drop/smoke-skill", out)
+        self.assertIn("index: 4 entries", out)
+        self.assertIn("note: missing: directory not found", out)
+        self.assertIn(f"drop                  1 entries  {drop}", out)
+        self.write_config([{"name": "pkg", "path": "{package}/no-such-dir", "kind": "guide"}])
+        self.assertIn(f"poneglyph{os.sep}no-such-dir", self.run_cli("update")[1])
+        self.write_config([{"name": "workflows", "path": str(self.workflows), "kind": "skill"}])
+        self.assertEqual(json.loads(self.run_cli("search", "wombat", "--json")[1])["results"][0]["key"],
+                         "drop/smoke-skill")
+        code, out, _ = self.run_cli("sources")
+        self.assertIn("drop", out)
+        self.assertEqual(self.run_cli("sources", "remove", "drop")[0], 0)
+        code, out, _ = self.run_cli("update", "--json")
+        self.assertEqual(json.loads(out)["changes"]["removed"], ["drop/smoke-skill"])
+        code, out, _ = self.run_cli("search", "wombat")
+        self.assertEqual(code, 0)
+        self.assertIn("No matching skill found", out)
+        code, _, err = self.run_cli("sources", "remove", "drop")
+        self.assertEqual((code, err.strip()), (2, "error: no local source named drop"))
+
+    def test_one_off_source_flag(self):
+        extra = self.tmp / "oneoff"
+        self.write(extra / "note.md", "# Note\n\nOcelot facts.")
+        code, out, _ = self.run_cli("search", "ocelot", "--source", str(extra))
+        self.assertEqual(code, 0)
+        self.assertIn("note  [extra-oneoff", out)
+        code, out, _ = self.run_cli("search", "ocelot")
+        self.assertEqual(code, 0)
+        self.assertIn("No matching skill found", out)
+
+    def test_update_pull_without_git_is_reported_not_fatal(self):
+        from unittest.mock import patch
+        with patch("poneglyph.cli._git_pull", return_value=(False, "no upstream branch configured; pull skipped")):
+            code, out, _ = self.run_cli("update", "--pull")
+        self.assertEqual(code, 0)
+        self.assertIn("pull: no upstream branch configured; pull skipped", out)
+        with patch("poneglyph.cli._git_pull", return_value=(False, "fatal: diverged")):
+            code, _, err = self.run_cli("update", "--pull")
+        self.assertEqual((code, err.strip()), (2, "error: git pull failed: fatal: diverged"))
+
+    def test_validate_strict_library(self):
+        root = self.tmp / "strict"
+        self.write(root / "good-skill" / "SKILL.md",
+                   '---\nname: good-skill\ndescription: "ok"\nmetadata:\n  version: "1.0.0"\n---\nbody\n')
+        code, out, _ = self.run_cli("validate", "--root", str(root))
+        self.assertEqual((code, json.loads(out)["skills"]), (0, 1))
+        self.write(root / "bad_skill" / "SKILL.md", "---\nname: bad_skill\n---\n")
+        code, _, err = self.run_cli("validate", "--root", str(root))
+        self.assertEqual(code, 2)
+        self.assertIn("1 problem found; 1 valid skill", err)
+
+    def test_tools_export(self):
+        code, out, _ = self.run_cli("tools", "export", "--format", "mcp")
+        self.assertEqual([t["name"] for t in json.loads(out)["tools"]], ["skill_list", "skill_search", "skill_open"])
+
+
+if __name__ == "__main__":
+    unittest.main()

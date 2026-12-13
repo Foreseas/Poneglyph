@@ -1,0 +1,15 @@
+{
+  "_comment": "Default sources: the bundled skill library. Sources of one machine go into the user config (see README, 'Sources').",
+  "sources": [
+    {
+      "name": "library",
+      "path": "{package}/skill_library",
+      "kind": "skill",
+      "category": "library",
+      "patterns": [
+        "*/SKILL.md"
+      ],
+      "description": "Bundled engineering skill library (also served over MCP)."
+    }
+  ]
+}

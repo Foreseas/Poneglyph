@@ -1,0 +1,160 @@
+"""Lockfile of skill sources: deterministic content hashes, and a check that reports drift.
+
+A lockfile lists every indexed file of the configured sources. A file named SKILL.md stands for its
+skill folder, hashed over every regular file below it (sorted relative paths, CRLF and CR turned into
+LF); any other indexed file is hashed on its own. No timestamps, so the file is reproducible.
+Standard library only; search, the index and MCP do not read the lockfile.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from poneglyph import __version__
+from poneglyph.sources import Source, config_dir, iter_source_files
+
+__all__ = ["LOCK_VERSION", "LockError", "build_lock", "compare", "default_path", "load_lock", "write_lock"]
+
+LOCK_VERSION = 1
+LOCK_NAME = "poneglyph.lock.json"
+MAX_WALK_FILES = 5000
+
+
+class LockError(ValueError):
+    """Missing or unreadable lockfile, or a path that cannot be written."""
+
+
+def default_path() -> Path:
+    """<config dir>/poneglyph.lock.json (config dir: PONEGLYPH_CONFIG_DIR, else $XDG_CONFIG_HOME/poneglyph, else ~/.config/poneglyph)."""
+    return config_dir() / LOCK_NAME
+
+
+def _normalized(data: bytes) -> bytes:
+    if b"\x00" in data:
+        return data  # binary
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _digest_files(base: Path, files: list[Path]) -> str:
+    digest = hashlib.sha256()
+    for path in sorted(files, key=lambda p: p.relative_to(base).as_posix()):
+        relative = path.relative_to(base).as_posix()
+        try:
+            data = _normalized(path.read_bytes())
+        except OSError:
+            continue
+        digest.update(relative.encode("utf-8") + b"\0" + str(len(data)).encode() + b"\0" + data + b"\0")
+    return digest.hexdigest()
+
+
+def _folder_files(folder: Path) -> list[Path]:
+    files: list[Path] = []
+    for current, directories, names in os.walk(folder, followlinks=False):
+        directories[:] = [d for d in directories if not os.path.islink(os.path.join(current, d))]
+        for name in names:
+            path = Path(current) / name
+            if path.is_file() and not path.is_symlink():
+                files.append(path)
+            if len(files) >= MAX_WALK_FILES:
+                return files
+    return files
+
+
+def _entries_for(source: Source) -> list[dict[str, Any]]:
+    root = source.root
+    entries: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for path in iter_source_files(source):
+        if path.name == "SKILL.md":
+            folder = path.parent
+            relative = folder.relative_to(root).as_posix() if folder != root else "."
+            kind, sha = "skill", _digest_files(folder, _folder_files(folder))
+            key = folder.name if folder != root else root.name
+        else:
+            relative = path.relative_to(root).as_posix()
+            kind, sha = "file", _digest_files(path.parent, [path])
+            key = relative
+        if relative in seen:
+            continue
+        seen.add(relative)
+        entries.append({"source": source.name, "key": key, "path": relative, "kind": kind, "sha256": sha})
+    return entries
+
+
+def build_lock(sources: list[Source] | None = None) -> dict[str, Any]:
+    """The lockfile content for the given sources (default: all configured sources)."""
+    if sources is None:
+        from poneglyph.sources import load_sources
+        sources = load_sources()
+    entries: list[dict[str, Any]] = []
+    listed = []
+    for source in sources:
+        listed.append({"name": source.name, "kind": source.kind, "present": source.root.is_dir()})
+        entries.extend(_entries_for(source))
+    entries.sort(key=lambda e: (e["source"], e["path"]))
+    return {"lockfile_version": LOCK_VERSION, "generator": f"poneglyph {__version__}",
+            "sources": sorted(listed, key=lambda s: s["name"]), "entries": entries}
+
+
+def dumps(lock: dict[str, Any]) -> str:
+    return json.dumps(lock, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def write_lock(path: Path, lock: dict[str, Any]) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(dumps(lock).encode("utf-8"))  # bytes: no newline translation on Windows
+    except OSError as error:
+        raise LockError(f"cannot write lockfile {path}: {error}") from error
+
+
+def load_lock(path: Path) -> dict[str, Any]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise LockError(f"lockfile not found: {path}; write one with: poneglyph lock") from None
+    except (OSError, ValueError) as error:
+        raise LockError(f"cannot read lockfile {path}: {error}") from error
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+        raise LockError(f"not a Poneglyph lockfile: {path}")
+    if data.get("lockfile_version") != LOCK_VERSION:
+        raise LockError(f"unsupported lockfile_version {data.get('lockfile_version')!r} in {path}")
+    return data
+
+
+def _index(entries: list) -> dict[tuple[str, str], dict[str, Any]]:
+    result = {}
+    for entry in entries:
+        if isinstance(entry, dict) and isinstance(entry.get("source"), str) and isinstance(entry.get("path"), str):
+            result[(entry["source"], entry["path"])] = entry
+    return result
+
+
+def compare(locked: dict[str, Any], current: dict[str, Any]) -> dict[str, Any]:
+    """Added, removed and changed entries, plus sources that were added or removed."""
+    before, after = _index(locked["entries"]), _index(current["entries"])
+    def brief(entry: dict[str, Any]) -> dict[str, Any]:
+        return {k: entry.get(k) for k in ("source", "key", "path", "kind", "sha256")}
+    added = [brief(after[k]) for k in sorted(after.keys() - before.keys())]
+    removed = [brief(before[k]) for k in sorted(before.keys() - after.keys())]
+    changed = []
+    for k in sorted(before.keys() & after.keys()):
+        if before[k].get("sha256") != after[k].get("sha256"):
+            item = brief(after[k])
+            item["locked_sha256"] = before[k].get("sha256")
+            changed.append(item)
+    old_sources = {s.get("name") for s in locked.get("sources", []) if isinstance(s, dict)}
+    new_sources = {s.get("name") for s in current.get("sources", []) if isinstance(s, dict)}
+    sources_added = sorted(s for s in new_sources - old_sources if isinstance(s, str))
+    sources_removed = sorted(s for s in old_sources - new_sources if isinstance(s, str))
+    drift = bool(added or removed or changed or sources_added or sources_removed)
+    return {"in_sync": not drift, "added": added, "removed": removed, "changed": changed,
+            "sources_added": sources_added, "sources_removed": sources_removed}

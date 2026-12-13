@@ -1,0 +1,348 @@
+"""Where the fleet index reads from.
+
+A source is a directory plus glob patterns. Four layers are merged, later
+ones adding to (never silently replacing) earlier ones:
+
+1. the default list, src/poneglyph/sources.default.json (tracked in git; only the
+   bundled library);
+2. the user config <config dir>/sources.json (not tracked; the place for the sources of
+   one machine). The config dir is PONEGLYPH_CONFIG_DIR, else $XDG_CONFIG_HOME/poneglyph,
+   else ~/.config/poneglyph;
+3. local additions in <var>/sources.local.json, managed with
+   "poneglyph sources add|remove" (not tracked; survives "update --pull");
+4. one-off directories from --source PATH or PONEGLYPH_EXTRA_SOURCES
+   (os.pathsep separated).
+
+Paths may use {package} (the poneglyph package directory) and {install}
+(the checkout root) and ~. A missing directory is not an error: it is
+reported by "poneglyph sources" and simply yields no entries.
+"""
+
+from __future__ import annotations
+
+import errno
+import fnmatch
+import hashlib
+import json
+import os
+import re
+import stat
+import time
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Iterator
+
+__all__ = [
+    "PACKAGE_DIR", "INSTALL_ROOT", "Source", "SourceError", "var_dir", "config_dir", "user_sources_path", "load_sources",
+    "add_local_source", "remove_local_source", "local_sources_path", "iter_source_files",
+]
+
+PACKAGE_DIR = Path(__file__).resolve().parent
+INSTALL_ROOT = PACKAGE_DIR.parent.parent
+DEFAULT_CONFIG = PACKAGE_DIR / "sources.default.json"
+KINDS = ("skill", "guide", "knowledge")
+DEFAULT_PATTERNS = {
+    "skill": ["*/SKILL.md", "SKILL.md"],
+    "guide": ["*.md"],
+    "knowledge": ["*/SKILL.md", "SKILL.md", "*.md"],
+}
+_NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}\Z")
+MAX_INDEX_FILE_BYTES = 2 * 1024 * 1024
+
+
+class SourceError(ValueError):
+    """Invalid source configuration or arguments."""
+
+
+@dataclass(frozen=True)
+class Source:
+    name: str
+    path: str
+    kind: str = "knowledge"
+    category: str = ""
+    patterns: tuple = ("*/SKILL.md", "*.md")
+    exclude: tuple = ()
+    origin: str = "default"
+    description: str = ""
+    drop_revisions: bool = False  # skip "name-rN.md" when a newer copy of the note exists
+
+    @property
+    def root(self) -> Path:
+        return expand_path(self.path)
+
+    def to_dict(self) -> dict:
+        data = asdict(self)
+        data["patterns"], data["exclude"] = list(self.patterns), list(self.exclude)
+        return data
+
+
+def expand_path(value: str) -> Path:
+    text = value.replace("{package}", str(PACKAGE_DIR)).replace("{install}", str(INSTALL_ROOT))
+    return Path(os.path.expanduser(text))
+
+
+def var_dir() -> Path:
+    """State directory: PONEGLYPH_VAR, else <checkout>/var for a source
+    checkout, else ~/.local/state/poneglyph for an installed package."""
+    configured = os.environ.get("PONEGLYPH_VAR", "").strip()
+    if configured:
+        return Path(configured).expanduser()
+    if (INSTALL_ROOT / "pyproject.toml").is_file():
+        return INSTALL_ROOT / "var"
+    return Path.home() / ".local" / "state" / "poneglyph"
+
+
+def config_dir() -> Path:
+    """User configuration: PONEGLYPH_CONFIG_DIR, else $XDG_CONFIG_HOME/poneglyph, else ~/.config/poneglyph."""
+    configured = os.environ.get("PONEGLYPH_CONFIG_DIR", "").strip()
+    if configured:
+        return Path(configured).expanduser()
+    base = os.environ.get("XDG_CONFIG_HOME", "").strip()
+    return (Path(base).expanduser() if base else Path.home() / ".config") / "poneglyph"
+
+
+def user_sources_path() -> Path:
+    return config_dir() / "sources.json"
+
+
+def local_sources_path() -> Path:
+    return var_dir() / "sources.local.json"
+
+
+def _source_from(data: dict, origin: str) -> Source:
+    if not isinstance(data, dict):
+        raise SourceError(f"{origin}: each source must be an object")
+    name = str(data.get("name", "")).strip()
+    if not _NAME.fullmatch(name):
+        raise SourceError(f"{origin}: invalid source name {name!r} (use [a-z0-9._-], max 64)")
+    path = str(data.get("path", "")).strip()
+    if not path:
+        raise SourceError(f"{origin}: source {name} has no path")
+    kind = str(data.get("kind", "knowledge"))
+    if kind not in KINDS:
+        raise SourceError(f"{origin}: source {name} kind must be one of {', '.join(KINDS)}")
+    patterns = data.get("patterns") or DEFAULT_PATTERNS[kind]
+    exclude = data.get("exclude") or []
+    for label, values in (("patterns", patterns), ("exclude", exclude)):
+        if not isinstance(values, (list, tuple)) or not all(
+                isinstance(p, str) and p.strip() and "\0" not in p for p in values):
+            raise SourceError(f"{origin}: source {name} {label} must be a list of non-empty strings")
+    for pattern in patterns:
+        parts = Path(pattern).parts
+        if not parts or Path(pattern).anchor or ".." in parts or any("**" in p and p != "**" for p in parts):
+            raise SourceError(f"{origin}: source {name} has an invalid relative glob {pattern!r}")
+    return Source(name=name, path=path, kind=kind, category=str(data.get("category") or name),
+                  patterns=tuple(patterns), exclude=tuple(exclude), origin=origin,
+                  description=str(data.get("description", "")), drop_revisions=data.get("drop_revisions") is True)
+
+
+def _read_list(path: Path, origin: str) -> list[Source]:
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError) as error:
+        raise SourceError(f"cannot read {path}: {error}") from error
+    items = raw.get("sources") if isinstance(raw, dict) else raw
+    if not isinstance(items, list):
+        raise SourceError(f"{path}: expected a list of sources")
+    return [_source_from(item, origin) for item in items]
+
+
+def adhoc_source(path: str, index: int = 0) -> Source:
+    root = expand_path(path).absolute()
+    slug = re.sub(r"[^a-z0-9._-]+", "-", root.name.casefold()).strip("-.") or "extra"
+    return Source(name=f"extra-{slug}"[:64] if index == 0 else f"extra{index}-{slug}"[:64],
+                  path=str(root), kind="knowledge", category="extra",
+                  patterns=("*/SKILL.md", "SKILL.md", "*.md"), origin="adhoc")
+
+
+def load_sources(extra: list[str] | None = None, *, include_defaults: bool = True) -> list[Source]:
+    """Default + local + ad-hoc sources; names must be unique."""
+    result: list[Source] = []
+    if include_defaults:
+        config = os.environ.get("PONEGLYPH_CONFIG", "").strip()
+        result.extend(_read_list(Path(config).expanduser() if config else DEFAULT_CONFIG, "default"))
+        result.extend(_read_list(user_sources_path(), "user"))
+    result.extend(_read_list(local_sources_path(), "local"))
+    extras = [p for p in os.environ.get("PONEGLYPH_EXTRA_SOURCES", "").split(os.pathsep) if p.strip()]
+    extras += list(extra or [])
+    for index, path in enumerate(extras):
+        result.append(adhoc_source(path, index))
+    seen: set[str] = set()
+    for source in result:
+        if source.name in seen:
+            raise SourceError(f"duplicate source name: {source.name}")
+        seen.add(source.name)
+    return result
+
+
+_LOCK_TIMEOUT = 10.0
+
+
+@contextmanager
+def _local_write_lock() -> Iterator[None]:
+    """Serialize read-modify-write of the local source list across processes."""
+    path = local_sources_path().with_suffix(".lock")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # The lock file is never removed: another process may already hold it open.
+    with path.open("a+b") as handle:
+        deadline = time.monotonic() + _LOCK_TIMEOUT
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError as error:
+                if error.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                    raise
+                if time.monotonic() >= deadline:
+                    raise SourceError(f"timed out waiting for {path}") from error
+                time.sleep(0.05)
+        try:
+            yield
+        finally:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            # on POSIX the lock is released when the file is closed
+
+
+def _write_local(sources: list[Source]) -> None:
+    path = local_sources_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"sources": [
+        {k: v for k, v in s.to_dict().items() if k not in ("origin",)} for s in sources
+    ]}
+    temporary = path.with_name(path.name + f".{os.getpid()}.tmp")
+    try:
+        temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+@_local_write_lock()
+def add_local_source(path: str, *, name: str | None = None, kind: str = "knowledge",
+                     category: str | None = None, patterns: list[str] | None = None) -> Source:
+    root = expand_path(path).absolute()
+    if not root.is_dir():
+        raise SourceError(f"not a directory: {root}")
+    if name is None:
+        name = re.sub(r"[^a-z0-9._-]+", "-", root.name.casefold()).strip("-.") or "source"
+    data = {"name": name, "path": str(root), "kind": kind, "category": category or name}
+    if patterns:
+        data["patterns"] = patterns
+    source = _source_from(data, "local")
+    existing = load_sources()
+    if any(s.name == source.name for s in existing):
+        raise SourceError(f"a source named {source.name} already exists")
+    local = _read_list(local_sources_path(), "local")
+    _write_local([*local, source])
+    return source
+
+
+@_local_write_lock()
+def remove_local_source(name: str) -> Source:
+    local = _read_list(local_sources_path(), "local")
+    keep = [s for s in local if s.name != name]
+    if len(keep) == len(local):
+        configured = next((s for s in load_sources() if s.name == name), None)
+        if configured is not None and configured.origin == "user":
+            raise SourceError(f"{name} is a user-config source; edit {user_sources_path()} instead")
+        if configured is not None:
+            raise SourceError(f"{name} is a default source; edit src/poneglyph/sources.default.json instead")
+        raise SourceError(f"no local source named {name}")
+    _write_local(keep)
+    return next(s for s in local if s.name == name)
+
+
+def _excluded(relative: str, source: Source) -> bool:
+    name = relative.rsplit("/", 1)[-1]
+    if any(part.startswith(".") for part in relative.split("/")):
+        return True
+    return any(fnmatch.fnmatchcase(relative, pattern) or fnmatch.fnmatchcase(name, pattern)
+               for pattern in source.exclude)
+
+
+_REVISION = re.compile(r"(?P<base>.+)-r(?P<number>\d+)\Z")
+
+
+def _latest_revisions(paths: list[Path]) -> list[Path]:
+    """Keep the unsuffixed file of a note; drop its "-rN" copies, or all but the highest N if it is gone."""
+    newest: dict[tuple, tuple] = {}
+    names = {(p.parent, p.stem) for p in paths}
+    kept = []
+    for path in paths:
+        match = _REVISION.fullmatch(path.stem)
+        if not match:
+            kept.append(path)
+        elif (path.parent, match["base"]) not in names:
+            key = (path.parent, match["base"])
+            if key not in newest or int(match["number"]) > newest[key][0]:
+                newest[key] = (int(match["number"]), path)
+    return kept + [path for _, path in newest.values()]
+
+
+def _is_link(info: os.stat_result) -> bool:
+    return stat.S_ISLNK(info.st_mode) or bool(
+        getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
+
+
+def _eligible(root: Path, path: Path) -> bool:
+    """A regular file below root, within the size limit, reached without a link or junction.
+
+    The configured root itself may be a link; only the components below it are checked."""
+    try:
+        current = root
+        info = None
+        for part in path.relative_to(root).parts:
+            current = current / part
+            info = current.lstat()
+            if _is_link(info):
+                return False
+        return info is not None and stat.S_ISREG(info.st_mode) and info.st_size <= MAX_INDEX_FILE_BYTES
+    except (OSError, ValueError):
+        return False
+
+
+def iter_source_files(source: Source) -> Iterator[Path]:
+    """Regular files under the source that match its patterns, sorted, no links."""
+    root = source.root
+    if not root.is_dir():
+        return
+    seen: set[str] = set()
+    found: list[Path] = []
+    for pattern in source.patterns:
+        for path in root.glob(pattern):
+            relative = path.relative_to(root).as_posix()
+            if relative in seen or _excluded(relative, source):
+                continue
+            if not _eligible(root, path):
+                continue
+            seen.add(relative)
+            found.append(path)
+    if source.drop_revisions:
+        found = _latest_revisions(found)
+    yield from sorted(found)
+
+
+def signature(sources: list[Source]) -> str:
+    """Cheap change detector: configuration plus path, size and mtime of every file."""
+    digest = hashlib.sha256()
+    for source in sources:
+        digest.update(json.dumps(source.to_dict(), sort_keys=True).encode())
+        for path in iter_source_files(source):
+            try:
+                info = path.stat()
+            except OSError:
+                continue
+            digest.update(os.fsencode(path) + f"\0{info.st_size}\0{info.st_mtime_ns}\n".encode())
+    return digest.hexdigest()

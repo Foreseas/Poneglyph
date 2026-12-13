@@ -1,0 +1,61 @@
+# Skill linter
+
+[Back to the README](../README.md)
+
+`poneglyph lint` checks skills for structure problems and risky content and gives each skill a score from 0 to 100. It reads files only: nothing is executed, fetched or changed.
+
+```sh
+poneglyph lint                          # every skill source in the index configuration
+poneglyph lint path/to/my-skill         # one skill folder (or its SKILL.md)
+poneglyph lint path/to/skills --json    # a whole skills root, machine-readable
+poneglyph lint --strict                 # warnings fail too
+```
+
+A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one skill; any other folder is treated as a root whose direct sub-folders are skills.
+
+## Score and exit code
+
+- Score: 100, minus 25 per error and 8 per warning, never below 0.
+- Status per skill: `clean` (no findings), `warning` or `error`.
+- Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`), 2 for bad arguments (missing path, no skills found).
+- `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length.
+
+## Rules
+
+Structure checks:
+
+| Rule | Severity | What it flags |
+| --- | --- | --- |
+| `frontmatter-missing` | error | SKILL.md has no closed `---` frontmatter block (or cannot be read) |
+| `frontmatter-invalid` | error | the frontmatter does not parse into a mapping |
+| `name-missing` | error | frontmatter has no `name` |
+| `description-missing` | error | frontmatter has no `description` |
+| `name-mismatch` | error | `name` differs from the folder name |
+| `description-short` | warning | description shorter than 20 characters |
+| `description-long` | error | description longer than 1024 characters |
+| `body-empty` | error | nothing after the frontmatter |
+| `size-file` | error | a file larger than 256 KiB |
+| `size-package` | error | the folder is larger than 2 MiB |
+| `size-files` | warning | more than 64 files in the folder |
+| `size-long` | warning | SKILL.md body longer than 800 lines |
+| `broken-link` | error | a relative Markdown link to a file that does not exist |
+| `link-outside` | warning | a relative link that leaves the skill folder |
+| `variant-incomplete` | error | `metadata.variant-family` without `variant` or the other way round; `variant-default` without both ([variants](variants.md)) |
+| `variant-invalid` | error | a variant value that is not a lowercase hyphenated slug, or `variant-default` that is not true or false |
+| `variant-unknown` | warning | a variant family or variant the search vocabulary does not know, so a query cannot name it |
+| `variant-default-conflict` | warning | several linted skills claim the default variant of the same family |
+
+Security scan (all text files in the skill folder; binary files are skipped; links and code spans inside fenced blocks are ignored only for the link checks):
+
+| Rule | Severity | What it flags |
+| --- | --- | --- |
+| `pipe-to-shell` | warning, error in scripts | `curl` or `wget` piped into `sh`, `bash`, `zsh` (optionally with `sudo`) |
+| `rm-rf-root` | warning, error in scripts | `rm -rf` on `/`, `~` or `$HOME` |
+| `secret-aws-key` | error | AWS access key id (`AKIA` or `ASIA` plus 16 characters); the key printed in AWS documentation is allowed |
+| `secret-private-key` | error | a PEM private key header followed by key material (the header alone is fine) |
+| `secret-generic` | error | `api_key`, `secret`, `token` or `password` assigned a literal of 24+ characters; placeholders (`your`, `example`, `${...}`, low-variety values) are ignored |
+| `base64-blob` | warning | an unbroken base64-looking run of 400+ characters |
+| `agent-injection` | warning | text such as "ignore all previous instructions" or "without telling the user" |
+| `script-network` | warning | an executable script (known script extension or shebang) that calls `curl`, `wget`, `requests`, `urlopen`, `fetch(` and similar |
+
+Documentation may quote a dangerous command as a bad example, so the pattern rules are warnings in Markdown and errors only in script files. The list is deliberately small and conservative: a clean result is not a security audit, and a warning is a prompt to read the line, not proof of harm.

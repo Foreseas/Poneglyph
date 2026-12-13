@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "poneglyph"
+dynamic = ["version"]
+description = "A skill browser that lets AI agents discover and load the right skills for each task."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["mcp", "skills", "skill-browser", "agents", "llm"]
+authors = [{ name = "Foreseas" }]
+# The engine is pure standard library — no third-party runtime dependencies.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Foreseas/Poneglyph"
+Repository = "https://github.com/Foreseas/Poneglyph"
+
+[project.scripts]
+poneglyph = "poneglyph.cli:main"
+poneglyph-mcp = "poneglyph.mcp.__main__:main"
+
+[tool.hatch.version]
+path = "src/poneglyph/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+# Recursively ships Python plus bundled skills and their supporting resources.
+# Generated ./dist output is deliberately outside the package and is not included.
+packages = ["src/poneglyph"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/poneglyph", "tests", "bin", "LICENSE", "README.md", "CHANGELOG.md", "tools/install.py", "tools/capture_mcp_golden.py", "tools/eval_search.py", "tools/delivery_test.py"]

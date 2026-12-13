@@ -1,0 +1,42 @@
+# One job, on Windows, because this project ships to a Windows host: NTFS, path
+# case and symlink behaviour are exactly the regressions a Linux job misses.
+# The command is the one the README documents, so a green run means the documented
+# command works.
+#
+# The interpreter is pinned to 3.10.11, not "3.10": setup-python resolves "3.10" to
+# the newest 3.10 with a win32 build in actions/python-versions, and that is
+# 3.10.11. Later patch releases (3.10.12 and up) ship darwin/linux only, so a run
+# reporting "3.10.20" never existed on this platform. 3.10.11 is measured here:
+# 201 tests, 9 skipped. For reference, 3.10.20 (built by uv) and 3.14.5 (the system
+# interpreter) gave the same numbers on the same Windows host. Those two are host
+# measurements, not runner measurements: no run of this workflow has been observed
+# yet. 3.10.11 is the floor of requires-python (>=3.10) this runner can install.
+#
+# Expected result: 201 tests, 9 skipped. The 9 skips are symlink tests that skip
+# themselves when the host cannot create symlinks. A lower skip count is fine
+# (a runner with developer mode can create them); a HIGHER one means tests are
+# disappearing, and any change in either number deserves a look.
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: unittest (windows-latest, python 3.10.11, expect 201 passed / 9 skipped)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10.11"
+      - name: Interpreter version
+        run: python --version
+      - name: Test suite (documented in README)
+        run: python -m unittest discover -s tests

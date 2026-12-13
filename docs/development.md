@@ -1,0 +1,85 @@
+# Development
+
+[Back to the README](../README.md)
+
+## Installing from a checkout
+
+```sh
+git clone https://github.com/Foreseas/Poneglyph.git
+cd Poneglyph
+python3 -m venv .venv
+. .venv/bin/activate              # Windows: .venv\Scripts\activate
+pip install .
+```
+
+Use `pip install -e .` to work on the code. The package ships the bundled skills with all their files
+(`references/`, scripts and so on) in both the wheel and the sdist; `tests/test_packaging.py` checks this.
+
+## Running without installing
+
+Without installing, a checkout also runs directly: `bin/poneglyph ...` on Linux and macOS, or
+`python -m poneglyph ...` with `src` on `PYTHONPATH` on any platform.
+
+## Tests and CI
+
+```sh
+python3 -m pytest -q                       # from the repository root
+PYTHONPATH=src python3 -m poneglyph search "website design"
+```
+
+The same suite also runs with `python -m unittest discover -s tests`.
+
+`tests/test_fresh_install.py` installs the project the way a new user does: a fresh `git clone`
+of the checkout into a temporary directory, a new virtual environment, `pip install`, a first
+`search` and `open`, `setup --print-config`, and an MCP handshake (`initialize`, `tools/list`,
+one `skill_search` call) through the official `mcp` Python client SDK using the printed
+configuration. It needs git and network access, so it runs only when `CI` is set (as on GitHub
+Actions) or with `PONEGLYPH_FRESH_INSTALL=1`; `PONEGLYPH_SKIP_FRESH_INSTALL=1` skips it.
+
+CI runs that `unittest discover` command on Windows for Python 3.10.11
+(.github/workflows/ci.yml). That is the newest 3.10 with a Windows build, the
+floor of `requires-python`, so a green run means the documented command works
+there.
+
+The interpreter is pinned to an exact patch release because the Windows builds in
+the setup-python release feed change over time, so a loose spec such as `3.10`
+starts resolving to a different patch as the feed changes. The page
+[windows-python-builds.md](windows-python-builds.md) records which
+builds exist, how the numbers above were measured, and what to check before
+bumping the CI interpreter.
+
+Pure standard library at runtime, Python 3.10+. Tests that pin compatibility:
+
+- `tests/test_mcp_contract.py`: the 0.2 MCP contract (unchanged from 0.2.3).
+- `tests/test_mcp_compat.py`: complete tool results compared with
+  `tests/fixtures/mcp_compat/golden.json`, captured from the 0.2.3 engine by
+  `tools/capture_mcp_golden.py` (run that script with the old engine on `PYTHONPATH` to
+  re-capture).
+- `tests/test_entrypoints.py`: the stdio launches MCP hosts use (`python -m poneglyph.mcp`,
+  `python -I _mcp_bootstrap.py`) and the `bin/` wrappers.
+- `tests/test_search_ranking.py`: ranking of the bundled library.
+
+Layout: `search.py` (ranking), `frontmatter.py` (strict and tolerant parsing),
+`library.py` (strict catalog behind MCP), `sources.py` and `index.py` (source index),
+`web.py` (web UI), `cli.py`, `mcp/` (JSON-RPC server and tools), `setup/` (host
+registration). `skills.py` re-exports `library` for code that imports the 0.2 path.
+
+## Commands in detail
+
+| Command | What it does |
+| --- | --- |
+| `search QUERY [--limit N] [--category C] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--json]` | Ranked hits with source, score, description and a matching line; `--context` and `--context-file` add project context for [variant](variants.md) picks. When nothing matches it prints "No matching skill found for ..." (exit code 0; with --json an empty "results" list and a "message"). |
+| `list [--category C] [--in SOURCE] [--kind K] [--json]` | All entries (filtered). |
+| `open ID [--raw] [--json]` | One entry in full, read live from disk. `ID` is the full key `<source>/<id>`; a bare id works only when it names one entry (exit code 2 with the candidates otherwise). |
+| `categories [--tags] [--json]` | Categories (or tags) with entry counts and sources. |
+| `update [--pull] [--json]` | Rebuild the index and print per-source counts plus added/removed/changed entries. `--pull` runs `git pull --ff-only` on the install first when it has an upstream. |
+| `sources [list] / sources add DIR [--name N] [--kind K] [--category C] [--pattern GLOB] / sources remove NAME` | Show or manage index sources. |
+| `serve [--port 8765]` | Local web UI on 127.0.0.1. |
+| `validate [--root DIR]` | Strict format check of skill packages (default: the bundled library). |
+| `skills list/search/open/validate/index` | The MCP catalog as JSON, same payloads as the MCP tools (0.2 CLI). |
+| `mcp` | Run the MCP stdio server (also `bin/poneglyph-mcp` and `python -m poneglyph.mcp`). |
+| `tools export --format openai/anthropic/mcp/openapi` | MCP tool definitions for other runtimes. |
+| `setup [--client ...] [--dry-run] [--print-config]` | Register the MCP server with agent hosts (unchanged). |
+
+Every index command also takes `--source DIR` (repeatable) to include a directory
+for that one call without registering it.

@@ -1,0 +1,640 @@
+{
+ "_comment": "Variant vocabulary for variant-aware search (docs/variants.md). Each family lists cue phrases and, per variant, strong phrases (always name the variant), weak phrases (only together with a cue of the family), not phrases (cancel the variant) and aliases (other variant names in skill metadata that mean the same). Phrases are matched on folded words: lowercase, no accents, umlauts as ae/oe/ue, punctuation as spaces; a trailing * matches any word ending.",
+ "families": {
+  "ui-visual-style": {
+   "cues": [
+    "ui",
+    "user interface",
+    "design",
+    "redesign",
+    "web design",
+    "webdesign",
+    "landing page",
+    "landingpage",
+    "website",
+    "websites",
+    "webseite",
+    "web page",
+    "webpage",
+    "homepage",
+    "layout",
+    "interface",
+    "styling",
+    "theme",
+    "css",
+    "mockup",
+    "figma",
+    "gestalt*",
+    "oberflaeche",
+    "visual style",
+    "look and feel"
+   ],
+   "variants": {
+    "minimal-swiss": {
+     "strong": [
+      "minimalist",
+      "minimalism",
+      "minimalistic",
+      "minimalistisch*",
+      "minimalismus",
+      "swiss style",
+      "swiss design",
+      "swiss grid",
+      "international typographic style"
+     ],
+     "weak": [
+      "minimal",
+      "clean",
+      "simple",
+      "schlicht*",
+      "reduced",
+      "reduziert*",
+      "whitespace"
+     ],
+     "aliases": [
+      "minimal"
+     ]
+    },
+    "brutalism": {
+     "strong": [
+      "brutalism",
+      "brutalist",
+      "brutalismus",
+      "brutalistisch*",
+      "neo brutalism",
+      "neobrutalism",
+      "neubrutalismus"
+     ],
+     "weak": [
+      "raw",
+      "harsh",
+      "bold borders"
+     ]
+    },
+    "glassmorphism": {
+     "strong": [
+      "glassmorphism",
+      "glass morphism",
+      "glasmorphismus",
+      "frosted glass",
+      "milchglas*",
+      "glass effect",
+      "glaseffekt"
+     ],
+     "weak": [
+      "glass",
+      "glas",
+      "translucent",
+      "blur",
+      "backdrop blur"
+     ]
+    },
+    "neumorphism": {
+     "strong": [
+      "neumorphism",
+      "neumorphic",
+      "neomorphism",
+      "neumorphismus",
+      "soft ui"
+     ],
+     "weak": [
+      "soft shadows",
+      "extruded"
+     ]
+    },
+    "material": {
+     "aliases": [
+      "material-3",
+      "material-design"
+     ],
+     "strong": [
+      "material design",
+      "material 3",
+      "material you",
+      "material ui",
+      "mui"
+     ],
+     "weak": [
+      "material"
+     ]
+    },
+    "editorial": {
+     "strong": [
+      "editorial",
+      "magazine style",
+      "magazine layout",
+      "magazin layout",
+      "magazin stil"
+     ],
+     "weak": [
+      "magazine",
+      "magazin",
+      "typographic",
+      "serif",
+      "longform",
+      "long form"
+     ]
+    },
+    "dashboard-data-dense": {
+     "strong": [
+      "admin panel",
+      "admin ui",
+      "control panel",
+      "kpi",
+      "kpis",
+      "data dense",
+      "data heavy"
+     ],
+     "weak": [
+      "dashboards",
+      "dashboard",
+      "panel",
+      "metrics",
+      "charts",
+      "widgets"
+     ],
+     "aliases": [
+      "dashboard"
+     ]
+    },
+    "playful": {
+     "strong": [
+      "playful",
+      "verspielt*",
+      "whimsical",
+      "cartoon*",
+      "illustrative",
+      "illustrated"
+     ],
+     "weak": [
+      "fun",
+      "colorful",
+      "colourful",
+      "bunt*",
+      "friendly",
+      "kids",
+      "kinder*"
+     ],
+     "aliases": [
+      "playful-illustrative"
+     ]
+    },
+    "luxury": {
+     "strong": [
+      "luxury",
+      "luxurious",
+      "luxus*",
+      "luxurioes*",
+      "premium look",
+      "high end",
+      "highend",
+      "upscale"
+     ],
+     "weak": [
+      "elegant",
+      "premium",
+      "exclusive",
+      "exklusiv*",
+      "gold"
+     ]
+    },
+    "retro": {
+     "strong": [
+      "retro",
+      "vintage",
+      "80s",
+      "90s",
+      "y2k",
+      "pixel art",
+      "synthwave",
+      "nostalgic"
+     ],
+     "weak": [
+      "old school",
+      "oldschool",
+      "nostalgisch*"
+     ]
+    }
+   }
+  },
+  "writing-tone": {
+   "cues": [
+    "tone",
+    "ton",
+    "tonality",
+    "tonalitaet",
+    "wording",
+    "voice",
+    "copy",
+    "email",
+    "e mail",
+    "letter",
+    "brief",
+    "message",
+    "nachricht",
+    "formulier*",
+    "rewrite",
+    "umschreib*",
+    "schreibstil",
+    "writing style"
+   ],
+   "variants": {
+    "formal": {
+     "strong": [
+      "formal tone",
+      "formell*",
+      "foermlich*",
+      "business letter",
+      "geschaeftsbrief*",
+      "sie form",
+      "siezen"
+     ],
+     "weak": [
+      "formal",
+      "professional",
+      "professionell*",
+      "polite",
+      "hoeflich*",
+      "serious",
+      "serioes*"
+     ]
+    },
+    "casual": {
+     "strong": [
+      "casual tone",
+      "conversational",
+      "locker*",
+      "umgangssprachlich*",
+      "duzen",
+      "du form",
+      "informal",
+      "informell*"
+     ],
+     "weak": [
+      "casual",
+      "friendly",
+      "chatty",
+      "relaxed",
+      "laessig*"
+     ]
+    },
+    "marketing": {
+     "strong": [
+      "marketing copy",
+      "sales copy",
+      "werbetext*",
+      "ad copy",
+      "copywriting",
+      "landing page copy",
+      "persuasive",
+      "call to action"
+     ],
+     "weak": [
+      "marketing",
+      "sales",
+      "werbung",
+      "werblich*",
+      "catchy",
+      "punchy"
+     ]
+    },
+    "technical": {
+     "strong": [
+      "technical writing",
+      "technical documentation",
+      "technische dokumentation",
+      "api documentation",
+      "technical tone"
+     ],
+     "weak": [
+      "technical",
+      "technisch*",
+      "documentation",
+      "dokumentation",
+      "docs",
+      "readme",
+      "precise"
+     ]
+    }
+   }
+  },
+  "marketing-channel": {
+   "cues": [
+    "post",
+    "posts",
+    "posting",
+    "social",
+    "social media",
+    "campaign",
+    "kampagne",
+    "audience",
+    "followers",
+    "channel",
+    "kanal",
+    "promote",
+    "bewerb*",
+    "ankuendig*",
+    "announce*"
+   ],
+   "variants": {
+    "linkedin": {
+     "strong": [
+      "linkedin"
+     ],
+     "weak": [
+      "b2b post",
+      "professional network"
+     ]
+    },
+    "x": {
+     "strong": [
+      "twitter",
+      "tweet",
+      "tweets",
+      "x post",
+      "x posts",
+      "x thread",
+      "post on x",
+      "posts on x",
+      "auf x posten",
+      "x com"
+     ],
+     "weak": [
+      "thread",
+      "short post",
+      "kurzpost",
+      "for x",
+      "fuer x",
+      "on x",
+      "auf x"
+     ]
+    },
+    "newsletter": {
+     "strong": [
+      "newsletter",
+      "newsletters",
+      "email newsletter",
+      "substack",
+      "rundmail",
+      "email campaign",
+      "e mail kampagne",
+      "mailing list"
+     ],
+     "weak": [
+      "subscribers",
+      "abonnenten",
+      "digest",
+      "mailing"
+     ]
+    }
+   }
+  },
+  "data-output": {
+   "cues": [
+    "data",
+    "daten",
+    "analytics",
+    "analysis",
+    "analyse",
+    "metrics",
+    "kennzahl*",
+    "kpi",
+    "kpis",
+    "numbers",
+    "zahlen",
+    "figures",
+    "visuali*",
+    "survey",
+    "umfrage",
+    "statistics",
+    "statistik*"
+   ],
+   "variants": {
+    "report": {
+     "strong": [
+      "report",
+      "reports",
+      "bericht",
+      "berichte",
+      "pdf report",
+      "monthly report",
+      "monatsbericht",
+      "summary report",
+      "written report",
+      "executive summary"
+     ],
+     "weak": [
+      "summary",
+      "zusammenfassung",
+      "document",
+      "dokument",
+      "pdf",
+      "writeup",
+      "write up"
+     ],
+     "not": [
+      "bug report",
+      "bug reports",
+      "error report",
+      "crash report",
+      "fehlerbericht",
+      "fehlerberichte",
+      "incident report",
+      "vulnerability report"
+     ]
+    },
+    "dashboard": {
+     "strong": [
+      "live dashboard",
+      "interactive charts",
+      "grafana",
+      "metabase",
+      "looker",
+      "power bi",
+      "tableau"
+     ],
+     "weak": [
+      "dashboards",
+      "dashboard",
+      "charts",
+      "live view",
+      "widgets",
+      "real time view"
+     ]
+    }
+   }
+  },
+  "code-paradigm": {
+   "cues": [
+    "code style",
+    "codestil",
+    "coding",
+    "architecture",
+    "architektur",
+    "design pattern",
+    "design patterns",
+    "refactor*",
+    "implement*",
+    "program*",
+    "paradigm",
+    "paradigma"
+   ],
+   "variants": {
+    "functional": {
+     "strong": [
+      "functional programming",
+      "functional style",
+      "funktional*",
+      "pure functions",
+      "pure function",
+      "immutable data",
+      "immutability",
+      "fp style",
+      "point free"
+     ],
+     "weak": [
+      "functional",
+      "pure",
+      "immutable",
+      "composition",
+      "compose"
+     ],
+     "not": [
+      "functional requirements",
+      "functional requirement",
+      "functional test*",
+      "funktionale anforderung*",
+      "functional spec*"
+     ]
+    },
+    "oop": {
+     "strong": [
+      "oop",
+      "object oriented",
+      "object oriented programming",
+      "objektorientiert*",
+      "class hierarchy",
+      "klassenhierarchie",
+      "inheritance",
+      "vererbung",
+      "solid principles"
+     ],
+     "weak": [
+      "classes",
+      "klassen",
+      "objects",
+      "objekte",
+      "encapsulation",
+      "polymorphism"
+     ]
+    }
+   }
+  },
+  "framework": {
+   "cues": [
+    "framework",
+    "app",
+    "application",
+    "project",
+    "projekt",
+    "component",
+    "components",
+    "frontend",
+    "backend",
+    "server",
+    "web app",
+    "webapp"
+   ],
+   "variants": {
+    "react": {
+     "strong": [
+      "react",
+      "reactjs",
+      "react js",
+      "jsx",
+      "tsx",
+      "next js",
+      "nextjs",
+      "react native",
+      "remix"
+     ]
+    },
+    "vue": {
+     "strong": [
+      "vue",
+      "vuejs",
+      "vue js",
+      "nuxt",
+      "nuxtjs",
+      "pinia"
+     ]
+    },
+    "angular": {
+     "strong": [
+      "angular",
+      "angularjs",
+      "ngrx"
+     ]
+    },
+    "svelte": {
+     "strong": [
+      "svelte",
+      "sveltekit"
+     ]
+    },
+    "django": {
+     "strong": [
+      "django",
+      "manage py",
+      "django rest framework"
+     ]
+    },
+    "flask": {
+     "strong": [
+      "flask"
+     ]
+    },
+    "fastapi": {
+     "strong": [
+      "fastapi",
+      "fast api",
+      "uvicorn"
+     ]
+    },
+    "express": {
+     "strong": [
+      "express js",
+      "expressjs",
+      "express server",
+      "express app"
+     ],
+     "weak": [
+      "express"
+     ]
+    },
+    "spring": {
+     "strong": [
+      "spring boot",
+      "springboot",
+      "spring framework"
+     ]
+    },
+    "rails": {
+     "strong": [
+      "rails",
+      "ruby on rails"
+     ]
+    },
+    "aspnetcore": {
+     "strong": [
+      "asp net core",
+      "aspnet core",
+      "aspnetcore",
+      "asp net",
+      "blazor"
+     ]
+    }
+   }
+  }
+ }
+}

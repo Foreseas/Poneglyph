@@ -1,0 +1,203 @@
+"""Search v2 of the fleet index: folding, stemming, typos, compounds, lexicon, ranking."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from fleet_helpers import FleetTestCase  # noqa: E402
+from poneglyph.fleet_search import (  # noqa: E402
+    DATA_DIR, FleetRanker, Lexicon, entry_flags, expansions, fold, lexicon_files, load_lexicon, osa_distance,
+    query_words, split_compound, stem, synonym_words, words,
+)
+from poneglyph.index import load_index  # noqa: E402
+from poneglyph.search import QueryError  # noqa: E402
+from poneglyph.sources import load_sources  # noqa: E402
+
+
+def entry(key, kind="skill", **fields):
+    source, _, id_ = key.partition("/")
+    base = {"id": id_, "key": key, "kind": kind, "source": source, "title": fields.pop("title", id_),
+            "description": "", "tags": [], "categories": [source], "body": "", "example_task": None}
+    base.update(fields)
+    return base
+
+
+class FoldingAndStemming(unittest.TestCase):
+    def test_fold_umlauts_case_and_accents(self):
+        self.assertEqual(fold("Größe Übung Ärger"), "groesse uebung aerger")
+        self.assertEqual(fold("Café"), "cafe")
+        self.assertEqual(words("Passwörter-Speicher_neu"), ["passwoerter", "speicher", "neu"])
+        self.assertEqual(stem(fold("für")), stem("fuer"))
+
+    def test_stemmer_conflates_english_and_german_forms(self):
+        for a, b in [("retries", "retry"), ("timeouts", "timeout"), ("logging", "logs"), ("bugs", "bug"),
+                     ("zeitzonen", "zeitzone"), ("rechnungen", "rechnung"), ("abfragen", "abfrage"),
+                     ("kleidung", "kleidungen"), ("passwoerter", "passwoertern")]:
+            self.assertEqual(stem(a), stem(b), (a, b))
+        self.assertEqual(stem("api"), "api")  # short words stay
+        self.assertEqual(stem("x509"), "x509")  # non-alphabetic words stay
+
+    def test_query_words_drop_stopwords_in_both_languages(self):
+        self.assertEqual(query_words("wie kann ich die Kleidung für Anna finden"), ["kleidung", "anna", "finden"])
+        self.assertEqual(query_words("the and"), ["the", "and"])  # only stopwords: keep them
+        with self.assertRaises(QueryError):
+            query_words("!!!")
+
+
+class Typos(unittest.TestCase):
+    def test_osa_distance(self):
+        self.assertEqual(osa_distance("backoff", "backoff", 2), 0)
+        self.assertEqual(osa_distance("retyr", "retry", 2), 1)  # transposition counts once
+        self.assertEqual(osa_distance("klediung", "kleidung", 2), 1)
+        self.assertEqual(osa_distance("kleidng", "kleidung", 2), 1)
+        self.assertEqual(osa_distance("abc", "xyz", 1), 2)  # capped at limit + 1
+
+    def test_typo_query_finds_entry_but_real_words_are_not_typos(self):
+        ranker = FleetRanker([
+            entry("library/design-backoff-and-timeouts", description="Retry with exponential backoff and jitter."),
+            entry("library/handle-time", description="Time zones and clocks."),
+        ], body_vocabulary=["statte"])
+        hits = ranker.rank("exponental backof")
+        self.assertEqual(hits[0]["key"], "library/design-backoff-and-timeouts")
+        self.assertEqual(ranker._fuzzy("jittr"), ["jitter"])
+        self.assertEqual(ranker._fuzzy("abcd"), [])  # too short for typo matching
+        # a word that exists in some body is taken as written, not corrected
+        self.assertEqual([a.token for a in ranker._terms("statte")[0].alts], ["statte"])
+
+    def test_compound_split(self):
+        known = {"kleidung", "stil", "passwort", "speicher"}.__contains__
+        self.assertEqual(split_compound("kleidungsstil", known), ["kleidung", "stil"])
+        self.assertEqual(split_compound("passwortspeicher", known), ["passwort", "speicher"])
+        self.assertIsNone(split_compound("kurz", known))
+
+
+class LexiconTests(unittest.TestCase):
+    def write(self, folder: Path, name: str, data) -> None:
+        (folder / name).write_text(json.dumps(data), encoding="utf-8")
+
+    def test_untrusted_terms_are_filtered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.write(folder, "synonyms.json", {"_comment": ["x"], "classic-style": [
+                "Kleidung", "outfit", 5, {"a": 1}, "<script>", "a" * 70, "one two three four five six", "ok term"]})
+            self.write(folder, "glossary.json", {"pairs": [{"en": "clothing", "de": ["Kleidung", "Klamotten"]},
+                                                          {"en": "broken"}, "junk"]})
+            lexicon = load_lexicon(folder)
+        self.assertEqual(lexicon.synonyms, {"classic-style": ["Kleidung", "outfit", "ok term"]})
+        self.assertEqual(lexicon.translate("clothing"), {"kleidung", "klamotten"})
+        self.assertEqual(lexicon.translate("Klamotten"), {"clothing"})
+        self.assertTrue(lexicon.fingerprint)
+
+    def test_synonyms_and_translations_become_expansion_words(self):
+        lexicon = Lexicon({"classic-style": ["Kleidung", "Herren Mode"]}, {stem("clothing"): {"kleidung"}})
+        item = entry("workflows/classic-style", description="use this when searching clothing")
+        self.assertEqual(synonym_words(item, lexicon), ["kleidung", "herren", "mode"])
+        self.assertEqual(expansions(item, lexicon), ["kleidung"])
+
+    def test_checked_in_lexicon_is_clean_and_outside_the_skill_library(self):
+        self.assertNotIn("skill_library", str(DATA_DIR))
+        lexicon = load_lexicon()
+        self.assertIn("store-and-verify-passwords", lexicon.synonyms)
+        self.assertIn("kleidung", lexicon.translate("clothing"))
+        for terms in lexicon.synonyms.values():
+            for term in terms:
+                self.assertLessEqual(len(term), 60)
+
+
+class Ranking(unittest.TestCase):
+    def test_expansion_weighs_less_than_own_words_and_skills_beat_notes(self):
+        lexicon = Lexicon({"own-words": [], "via-synonym": ["kleidung"]}, {})
+        ranker = FleetRanker([
+            entry("workflows/via-synonym", synonyms=["kleidung"]),
+            entry("workflows/own-words", description="Kleidung kaufen"),
+            entry("handbooks/note", kind="guide", description="Kleidung kaufen"),
+        ], lexicon)
+        hits = {h["key"]: h["score"] for h in ranker.rank("kleidung")}
+        self.assertEqual(next(iter(hits)), "workflows/own-words")
+        self.assertGreater(hits["workflows/own-words"], hits["workflows/via-synonym"])
+        # the same words in a guide score below the skill (kind factor)
+        self.assertGreater(hits["workflows/own-words"], hits["handbooks/note"])
+
+    def test_drafts_and_superseded_notes_rank_lower(self):
+        draft = entry("k/draft", kind="knowledge", description="zebra notes",
+                      body="Status: draft. Not reviewed yet.\n")
+        old = entry("k/old", kind="knowledge", title="Anleitung (ersetzt)", description="zebra notes")
+        fresh = entry("k/fresh", kind="knowledge", description="zebra notes")
+        for item in (draft, old, fresh):
+            item.update(entry_flags(item))
+        self.assertEqual(entry_flags(draft), {"draft": True, "superseded": False})
+        self.assertEqual(entry_flags(old)["superseded"], True)
+        ranker = FleetRanker([draft, old, fresh])
+        self.assertEqual([h["key"] for h in ranker.rank("zebra")], ["k/fresh", "k/draft", "k/old"])
+
+    def test_exact_id_query_wins(self):
+        ranker = FleetRanker([entry("w/cheap-gate", description="gate"),
+                              entry("w/other", description="cheap gate cheap gate", tags=["cheap", "gate"])])
+        self.assertEqual(ranker.rank("cheap-gate")[0]["key"], "w/cheap-gate")
+
+
+CLASSIC = """---
+name: classic-style
+description: >-
+  use this when searching clothing, shoes or accessories for a user, so picks
+  match a classic preppy style
+---
+# Klassischer-Stil
+"""
+
+
+class FleetIndexSearchV2(FleetTestCase):
+    def test_outfit_kleidung_finds_classic_style_first(self):
+        self.write(self.workflows / "classic-style" / "SKILL.md", CLASSIC)
+        index = load_index(refresh=True)
+        for query in ("outfit kleidung", "Klamotten", "klediung stil", "kleidungsstil"):
+            self.assertEqual(index.search(query)[0]["id"], "classic-style", query)
+
+    def test_index_stores_expansions_flags_and_vocabulary(self):
+        self.write(self.workflows / "classic-style" / "SKILL.md", CLASSIC)
+        self.write(self.tmp / "user-config" / "lexicon" / "synonyms.json",
+                   json.dumps({"classic-style": ["Kleidung", "Klamotten"]}))
+        index = load_index(refresh=True)
+        item = index.resolve("classic-style")
+        self.assertIn("kleidung", item["synonyms"])
+        self.assertIn("kleidung", item["expansions"])
+        self.assertFalse(item["draft"])
+        self.assertIn("lexicon", index.data)
+        self.assertIsInstance(index.data["body_vocabulary"], list)
+
+
+class LexiconFlags(unittest.TestCase):
+    def test_flags_file_adds_site_specific_status_markers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "flags.json").write_text(json.dumps({"draft": ["awaiting review", "("]}), encoding="utf-8")
+            lexicon = load_lexicon(folder)
+        self.assertEqual(lexicon.draft_patterns, ("awaiting review",))  # the invalid expression is dropped
+        note = entry("k/note", kind="knowledge", body="Status: Awaiting review by the team.\n")
+        self.assertEqual(entry_flags(note), {"draft": False, "superseded": False})
+        self.assertEqual(entry_flags(note, lexicon), {"draft": True, "superseded": False})
+
+    def test_user_config_lexicon_directory_is_merged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp)
+            (config / "lexicon").mkdir()
+            (config / "lexicon" / "synonyms.json").write_text(json.dumps({"local-skill": ["zebra"]}), encoding="utf-8")
+            with patch.dict(os.environ, {"PONEGLYPH_CONFIG_DIR": str(config)}):
+                lexicon = load_lexicon()
+                signature = lexicon_files()
+        self.assertEqual(lexicon.synonyms["local-skill"], ["zebra"])
+        self.assertIn("store-and-verify-passwords", lexicon.synonyms)
+        self.assertTrue(any(name.endswith("synonyms.json") and "lexicon" in name for name, _, _ in signature))
+
+
+if __name__ == "__main__":
+    unittest.main()

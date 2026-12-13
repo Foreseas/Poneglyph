@@ -1,0 +1,10 @@
+# Scanner configuration: one known false positive. The matched text is the tag
+# list in the skill front matter (an advisory id inside a comma-separated tags
+# string), not a credential.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "tag list in skill front matter"
+targetRules = ["generic-api-key"]
+paths = ['''src/poneglyph/skill_library/secure-oauth-authorization-flows/SKILL\.md''']

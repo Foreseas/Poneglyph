@@ -1,0 +1,616 @@
+"""poneglyph: a skill browser for AI agents.
+
+Fleet index (all sources, see "poneglyph sources"):
+    search QUERY      rank skills, guides and knowledge notes
+    list              list entries (filter by --category/--source/--kind)
+    open ID           print one entry in full (source/ID, a unique ID or a path)
+    categories        categories with entry counts (--tags for tags)
+    update            rebuild the index (--pull: git pull --ff-only first)
+    sources           list, add or remove index sources
+    serve             local web UI on 127.0.0.1
+
+Strict library and integrations (unchanged contract of 0.2):
+    validate          check skill packages against the strict library format
+    skills ...        list/search/open/validate/index the MCP catalog as JSON
+    mcp               run the MCP stdio server (skill_list, skill_search, skill_open)
+    tools export      print the MCP tool definitions for other runtimes
+    setup             register the MCP server with agent hosts
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Sequence
+
+from poneglyph import __version__
+from poneglyph.terminal import escape_json_text, escape_terminal, is_terminal
+
+__all__ = ["main"]
+
+
+def _utf8_stdout() -> None:
+    """UTF-8 output with plain LF line ends on every platform (Windows would write CRLF)."""
+    for stream, options in ((sys.stdout, {"newline": "\n", "errors": "backslashreplace"}), (sys.stderr, {})):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", **options)
+            except (ValueError, OSError):
+                pass
+
+
+def _out(text: str = "") -> None:
+    if is_terminal(sys.stdout):
+        text = escape_terminal(text, keep_layout=True)
+    print(text)
+
+
+def _print_json(payload: Any) -> None:
+    text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False)
+    if is_terminal(sys.stdout):
+        text = escape_json_text(text)
+    print(text)
+
+
+def _error(message: str) -> None:
+    print(f"error: {escape_terminal(str(message))}", file=sys.stderr)
+
+
+def _fail(args: argparse.Namespace, error: Exception | str) -> int:
+    """Report an error as {"error": ...} on stdout with --json, otherwise on stderr; exit code 2."""
+    if getattr(args, "json", False):
+        _print_json({"error": str(error)})
+    else:
+        _error(str(error))
+    return 2
+
+
+def _short(text: str, width: int = 110) -> str:
+    text = " ".join(str(text or "").split())
+    return text if len(text) <= width else text[: width - 1] + "\u2026"
+
+
+# -- parser ---------------------------------------------------------------
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="poneglyph", description="Shared skill browser for AI agents.",
+                                     formatter_class=argparse.RawDescriptionHelpFormatter,
+                                     epilog="Run 'poneglyph COMMAND -h' for details.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    indexed = argparse.ArgumentParser(add_help=False)
+    indexed.add_argument("--source", action="append", metavar="DIR", dest="extra_sources",
+                         help="Also index this directory for this call only (repeatable).")
+    indexed.add_argument("--json", action="store_true", help="Machine-readable output.")
+    filters = argparse.ArgumentParser(add_help=False)
+    filters.add_argument("--category", help="Only entries in this category (or with this tag).")
+    filters.add_argument("--in", dest="source", metavar="SOURCE", help="Only entries from this source.")
+    filters.add_argument("--kind", choices=("skill", "guide", "knowledge"))
+
+    context = argparse.ArgumentParser(add_help=False)
+    context.add_argument("--context", action="append", metavar="TEXT",
+                         help="Project context for variant picks, e.g. \"react app, casual tone\" (repeatable).")
+    context.add_argument("--context-file", action="append", metavar="FILE",
+                         help="Project file whose name and start count as context, e.g. package.json (repeatable).")
+
+    p = sub.add_parser("search", parents=[indexed, filters, context], help="Search the fleet index.")
+    p.add_argument("query", nargs="+")
+    p.add_argument("--limit", type=int, default=10)
+    p = sub.add_parser("list", parents=[indexed, filters], help="List indexed entries.")
+    p = sub.add_parser("open", parents=[indexed], help="Print one entry in full.")
+    p.add_argument("id", help="Full key source/id (a bare id only if it names one entry), or a file path.")
+    p.add_argument("--raw", action="store_true", help="Only the file content, no header line.")
+    p = sub.add_parser("categories", parents=[indexed], help="Categories with entry counts.")
+    p.add_argument("--tags", action="store_true", help="List tags instead of categories.")
+    p = sub.add_parser("update", parents=[indexed], help="Rebuild the index (after adding skills).")
+    p.add_argument("--pull", action="store_true", help="git pull --ff-only the install first.")
+
+    p = sub.add_parser("sources", help="List, add or remove index sources.")
+    p.add_argument("--json", action="store_true")
+    ssub = p.add_subparsers(dest="sources_command")
+    a = ssub.add_parser("add", help="Register a directory as a local source.")
+    a.add_argument("path")
+    a.add_argument("--name")
+    a.add_argument("--kind", choices=("skill", "guide", "knowledge"), default="knowledge")
+    a.add_argument("--category")
+    a.add_argument("--pattern", action="append", dest="patterns",
+                   help="Glob relative to the directory (default: */SKILL.md and *.md).")
+    r = ssub.add_parser("remove", help="Remove a local source.")
+    r.add_argument("name")
+    ssub.add_parser("list", help="List sources (default).")
+
+    p = sub.add_parser("serve", help="Local web UI (loopback only).")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
+
+    p = sub.add_parser("validate", help="Check skill packages against the strict library format.")
+    p.add_argument("--root", type=Path, action="append",
+                   help="Skill root to check (repeatable); default: bundled library + PONEGLYPH_SKILL_ROOT.")
+
+    p = sub.add_parser("lint", help="Lint skills: structure checks, a 0-100 score and a security scan.")
+    p.add_argument("paths", nargs="*", metavar="PATH",
+                   help="Skill folder, SKILL.md or skills root (default: the configured skill sources).")
+    p.add_argument("--json", action="store_true", help="Machine-readable output.")
+    p.add_argument("--strict", action="store_true", help="Exit non-zero on warnings too.")
+
+    p = sub.add_parser("lock", help="Write a lockfile of content hashes for the configured sources, or check it.")
+    p.add_argument("--out", type=Path, help="Lockfile path (default: <config dir>/poneglyph.lock.json).")
+    p.add_argument("--check", action="store_true", help="Compare the sources with the lockfile; exit 1 on drift.")
+    p.add_argument("--json", action="store_true", help="Machine-readable output.")
+
+    p_skills = sub.add_parser("skills", help="The MCP skill catalog as JSON (0.2 compatible).")
+    skill_sub = p_skills.add_subparsers(dest="skill_command", required=True)
+    for operation in ("list", "search", "open", "validate", "index"):
+        command = skill_sub.add_parser(operation, parents=[context] if operation == "search" else [])
+        command.add_argument("--root", type=Path, action="append",
+                             help="Use exactly these skill roots instead of the defaults.")
+        if operation in ("list", "search"):
+            command.add_argument("--tag", action="append", dest="tags")
+            command.add_argument("--limit", type=int, default=20)
+            command.add_argument("--offset", type=int, default=0)
+        if operation == "search":
+            command.add_argument("query")
+        if operation == "open":
+            command.add_argument("id")
+            command.add_argument("--fingerprint")
+            command.add_argument("--resource")
+            command.add_argument("--format", choices=("json", "markdown"), default="json")
+        if operation == "index":
+            command.add_argument("--json", action="store_true",
+                                 help="Print the read-only catalog index as JSON (the only format).")
+
+    sub.add_parser("mcp", help="Run the MCP stdio server.")
+    p_tools = sub.add_parser("tools", help="Export the MCP tool definitions.")
+    tools_sub = p_tools.add_subparsers(dest="tools_command", required=True)
+    export = tools_sub.add_parser("export")
+    export.add_argument("--format", choices=("openai", "anthropic", "mcp", "openapi"), required=True,
+                        help="openai/anthropic tool lists, MCP tools/list, or documentation-only OpenAPI 3.1.")
+
+    p_setup = sub.add_parser("setup", help="Connect Poneglyph to detected agent hosts.")
+    p_setup.add_argument("--client", action="append",
+                         choices=("auto", "kiro", "claude", "codex", "opencode", "agy"))
+    p_setup.add_argument("--dry-run", action="store_true", help="Report changes without modifying configuration.")
+    p_setup.add_argument("--print-config", nargs="?", const="all", metavar="CLIENT",
+                         choices=("all", "generic", "kiro", "claude", "codex", "opencode", "agy"),
+                         help="Print the MCP registration setup would create and write nothing.")
+    return parser
+
+
+# -- fleet index commands -------------------------------------------------
+
+def _index(args: argparse.Namespace, refresh: bool = False):
+    from poneglyph.index import load_index
+    return load_index(args.extra_sources, refresh=refresh)
+
+
+def _filters(args: argparse.Namespace) -> dict[str, Any]:
+    return {"category": args.category, "source": args.source, "kind": args.kind}
+
+
+def _run_search(args: argparse.Namespace) -> int:
+    from poneglyph.index import NO_MATCH_HINT, NO_MATCH_MESSAGE
+    from poneglyph.search import QueryError
+    query = " ".join(args.query)
+    if not 1 <= args.limit <= 100:
+        return _fail(args, "--limit must be from 1 to 100")
+    index = _index(args)
+    try:
+        hits, notes = index.search_variants(query, limit=args.limit, context=_context(args), **_filters(args))
+    except QueryError as error:
+        return _fail(args, error)
+    if args.json:
+        payload = {"query": query, "total_indexed": len(index.entries), "results": hits}
+        if not hits:
+            payload["message"] = NO_MATCH_MESSAGE
+        guide = index.guidance(query, hits, **_filters(args))
+        if guide is not None:
+            payload["guidance"] = guide
+        if notes:
+            payload["variants"] = notes
+        _print_json(payload)
+        return 0
+    guide = index.guidance(query, hits, **_filters(args))
+    if not hits:
+        _out(f"{NO_MATCH_MESSAGE} for \"{query}\" ({len(index.entries)} entries indexed).")
+        if guide is None:
+            _out(NO_MATCH_HINT)
+        _print_guidance(guide)
+        return 0
+    _out(f"{len(hits)} result{'s' if len(hits) != 1 else ''} for \"{query}\" ({len(index.entries)} entries indexed)")
+    for number, hit in enumerate(hits, start=1):
+        name = hit["key"]
+        _out(f"{number:2}. {name}  [{hit['source']} · {hit['kind']} · score {hit['score']}]" + (" (weak match)" if hit.get("low_confidence") else ""))
+        _out(f"    {_short(hit['description'])}")
+        if hit["snippet"]:
+            _out(f"    > {_short(hit['snippet'], 106)}")
+    for note in notes:
+        _out(_variant_line(note))
+    if hits:
+        _out(f"Read one with: poneglyph open {hits[0]['key']}")
+    _print_guidance(guide)
+    return 0
+
+
+def _context(args: argparse.Namespace) -> str:
+    """The --context texts plus the --context-file hints as one context string."""
+    from poneglyph.variants import context_from_files
+    parts = list(getattr(args, "context", None) or [])
+    if getattr(args, "context_file", None):
+        parts.append(context_from_files(args.context_file))
+    return "\n".join(parts)
+
+
+def _variant_line(note: dict) -> str:
+    """One line per variant domain: the pick and the alternatives."""
+    pick = note["pick"]
+    if note["selected"]:
+        head = f"Variant ({note['family']}): {note['selected']}, from the {note['source']}"
+    elif pick:
+        asked = f" ({', '.join(note['requested'])} not available)" if note["requested"] else ""
+        kind = "default" if note["default"] and note["default"]["id"] == pick["id"] else "best match"
+        head = f"Variant ({note['family']}): none named{asked}; {kind} {pick['variant']}"
+    else:
+        head = f"Variant ({note['family']}): none named"
+    others = ", ".join(f"{alt['variant']} ({alt['id']})" for alt in note["alternatives"][:8])
+    return head + (f". Alternatives: {others}" if others else "")
+
+
+def _print_guidance(guide: dict | None) -> None:
+    if guide is not None:
+        _out("")
+        _out("Query guide:")
+        for line in guide["text"].splitlines():
+            _out(f"  {line}")
+
+
+def _run_list(args: argparse.Namespace) -> int:
+    index = _index(args)
+    entries = index.list(**_filters(args))
+    if args.json:
+        _print_json({"total": len(entries), "entries": entries and [
+            {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")} for e in entries]})
+        return 0
+    width = max((len(e["key"]) for e in entries), default=0)
+    for entry in entries:
+        name = entry["key"]
+        _out(f"{name:<{width}}  [{entry['source']}]  {_short(entry['description'], 90)}")
+    _out(f"{len(entries)} entries")
+    return 0
+
+
+def _run_open(args: argparse.Namespace) -> int:
+    from poneglyph.index import Ambiguous, NotFound
+    index = _index(args)
+    try:
+        if args.raw and not args.json and not is_terminal(sys.stdout):
+            # --raw into a pipe or file: the file's bytes exactly, without a header or added newline.
+            _, raw = index.read_entry(args.id)
+            stream = getattr(sys.stdout, "buffer", None)
+            if stream is None:
+                sys.stdout.write(raw.decode("utf-8", errors="replace"))
+            else:
+                sys.stdout.flush()
+                stream.write(raw)
+                stream.flush()
+            return 0
+        opened = index.open(args.id)
+    except Ambiguous as error:
+        if args.json:
+            _print_json({"error": str(error), "ambiguous": True, "candidates": error.candidates})
+        else:
+            lines = str(error).splitlines()
+            print(f"error: {escape_terminal(lines[0])}", file=sys.stderr)
+            for line in lines[1:]:
+                print(escape_terminal(line), file=sys.stderr)
+        return 2
+    except NotFound as error:
+        return _fail(args, error)
+    if args.json:
+        _print_json(opened)
+        return 0
+    if not args.raw:
+        categories = ", ".join(opened["categories"])
+        _out(f"[poneglyph] {opened['key']} · {opened['kind']} · {categories} · {opened['path']}")
+        if opened["changed_since_index"]:
+            _out("[poneglyph] note: file changed since the last index build; run 'poneglyph update'")
+        _out()
+    _out(opened["content"].rstrip("\n"))
+    return 0
+
+
+def _run_categories(args: argparse.Namespace) -> int:
+    index = _index(args)
+    if args.tags:
+        tags = index.tags()
+        if args.json:
+            _print_json([{"tag": t, "entries": n} for t, n in tags])
+        else:
+            for tag, count in tags:
+                _out(f"{count:4}  {tag}")
+        return 0
+    categories = index.categories()
+    if args.json:
+        _print_json(categories)
+        return 0
+    width = max((len(c["category"]) for c in categories), default=8)
+    _out(f"{'category':<{width}}  entries  sources")
+    for item in categories:
+        _out(f"{item['category']:<{width}}  {item['entries']:7}  {', '.join(item['sources'])}")
+    _out(f"{len(categories)} categories, {len(index.entries)} entries")
+    return 0
+
+
+def _git_pull() -> tuple[bool, str]:
+    from poneglyph.sources import INSTALL_ROOT
+    if not (INSTALL_ROOT / ".git").exists():
+        return False, f"not a git checkout: {INSTALL_ROOT}"
+    upstream = subprocess.run(["git", "-C", str(INSTALL_ROOT), "rev-parse", "--abbrev-ref", "@{upstream}"],
+                              capture_output=True, text=True)
+    if upstream.returncode != 0:
+        return False, "no upstream branch configured; pull skipped"
+    result = subprocess.run(["git", "-C", str(INSTALL_ROOT), "pull", "--ff-only"],
+                            capture_output=True, text=True)
+    text = (result.stdout + result.stderr).strip()
+    return result.returncode == 0, text or "git pull done"
+
+
+def _run_update(args: argparse.Namespace) -> int:
+    from poneglyph.index import build_index, diff, index_path, read_stored
+    from poneglyph.sources import expand_path, load_sources
+    pull = None
+    if args.pull:
+        ok, message = _git_pull()
+        pull = {"ok": ok, "message": message}
+        if not ok and "skipped" not in message and "not a git" not in message:
+            _error(f"git pull failed: {message}")
+            return 2
+    old = read_stored()
+    sources = load_sources(args.extra_sources)
+    written = not any(s.origin == "adhoc" for s in sources)  # --source / PONEGLYPH_EXTRA_SOURCES
+    new = build_index(sources, write=written)
+    changes = diff(old, new)
+    if args.json:
+        _print_json({"index": str(index_path()), "written": written, "entries": len(new["entries"]), "sources": [
+            dict({k: s[k] for k in ("name", "entries", "exists")}, path=str(expand_path(s["path"])))
+            for s in new["sources"]],
+            "problems": new["problems"], "changes": changes, "pull": pull})
+        return 0
+    if pull:
+        _out(f"pull: {pull['message']}")
+    for source in new["sources"]:
+        state = f"{source['entries']:4} entries" if source["exists"] else "   missing"
+        _out(f"{source['name']:<18} {state}  {expand_path(source['path'])}")
+    _out(f"index: {len(new['entries'])} entries -> {index_path() if written else '(not written: ad-hoc sources)'}")
+    _out(f"changes: +{len(changes['added'])} -{len(changes['removed'])} ~{len(changes['changed'])}")
+    for label, sign in (("added", "+"), ("removed", "-"), ("changed", "~")):
+        for key in changes[label][:20]:
+            _out(f"  {sign} {key}")
+    for problem in new["problems"]:
+        _out(f"note: {problem['source']}: {problem['error']}")
+    return 0
+
+
+def _run_sources(args: argparse.Namespace) -> int:
+    from poneglyph.sources import SourceError, add_local_source, load_sources, remove_local_source
+    try:
+        if args.sources_command == "add":
+            source = add_local_source(args.path, name=args.name, kind=args.kind,
+                                      category=args.category, patterns=args.patterns)
+            _out(f"added source {source.name} -> {source.path}; run 'poneglyph update' to index it")
+            return 0
+        if args.sources_command == "remove":
+            source = remove_local_source(args.name)
+            _out(f"removed source {source.name}; run 'poneglyph update' to drop its entries")
+            return 0
+        sources = load_sources()
+    except SourceError as error:
+        _error(str(error))
+        return 2
+    if args.json:
+        _print_json([dict(s.to_dict(), exists=s.root.is_dir()) for s in sources])
+        return 0
+    for s in sources:
+        _out(f"{s.name:<18} {s.kind:<9} {s.category:<17} {s.origin:<7} "
+             f"{'ok     ' if s.root.is_dir() else 'missing'} {s.root}  ({', '.join(s.patterns)})")
+    return 0
+
+
+# -- strict library / integrations ----------------------------------------
+
+def _run_validate(roots: Any) -> int:
+    from poneglyph.library import SkillError, validate_skill_roots
+    try:
+        report = validate_skill_roots(roots)
+    except SkillError as error:
+        _error(str(error))
+        return 2
+    if not report["valid"]:
+        for problem in report["errors"]:
+            where = f"{problem['skill']}: " if "skill" in problem else ""
+            _error(f"{where}{problem['error']}")
+        count = len(report["errors"])
+        _error(f"{count} problem{'s' if count != 1 else ''} found; "
+               f"{report['skills']} valid skill{'s' if report['skills'] != 1 else ''}")
+        return 2
+    _print_json(report)
+    return 0
+
+
+def _run_lock(args: argparse.Namespace) -> int:
+    from poneglyph import lockfile
+    from poneglyph.sources import SourceError
+    path = args.out.expanduser() if args.out else lockfile.default_path()
+    try:
+        current = lockfile.build_lock()
+        if not args.check:
+            lockfile.write_lock(path, current)
+            if args.json:
+                _print_json({"lockfile": str(path), "entries": len(current["entries"]), **current})
+            else:
+                _out(f"wrote {escape_terminal(str(path))}: {len(current['entries'])} entries "
+                     f"from {len(current['sources'])} sources")
+            return 0
+        report = lockfile.compare(lockfile.load_lock(path), current)
+    except (lockfile.LockError, SourceError) as error:
+        if args.json:
+            _print_json({"error": str(error)})
+        else:
+            _error(str(error))
+        return 2
+    if args.json:
+        _print_json({"lockfile": str(path), **report})
+    elif report["in_sync"]:
+        _out(f"in sync with {escape_terminal(str(path))} ({len(current['entries'])} entries)")
+    else:
+        for label in ("added", "removed", "changed"):
+            for entry in report[label]:
+                _out(f"{label:8} {escape_terminal(entry['source'])}/{escape_terminal(entry['path'])}")
+        for name in report["sources_added"]:
+            _out(f"added    source {escape_terminal(name)}")
+        for name in report["sources_removed"]:
+            _out(f"removed  source {escape_terminal(name)}")
+        _out(f"drift: {len(report['added'])} added, {len(report['removed'])} removed, "
+             f"{len(report['changed'])} changed")
+    return 0 if report["in_sync"] else 1
+
+
+def _run_lint(args: argparse.Namespace) -> int:
+    from poneglyph import lint
+    from poneglyph.sources import SourceError
+    try:
+        results = lint.lint_paths(args.paths)
+    except (lint.LintError, SourceError) as error:
+        _error(str(error))
+        return 2
+    if args.json:
+        _print_json({"skills": results, "summary": lint.summarize(results)})
+    else:
+        _out(lint.render_text(results, escape_terminal))
+    return lint.exit_code(results, args.strict)
+
+
+def _run_skills(args: argparse.Namespace) -> int:
+    from poneglyph import library
+    if args.skill_command == "validate":
+        return _run_validate(args.root)
+    if args.skill_command == "index":
+        from poneglyph.skill_index import build_skill_index
+        try:
+            payload = build_skill_index(library.SkillService(lambda: library.load_skill_catalog(args.root)))
+        except library.SkillError as error:
+            _error(str(error))
+            return 2
+        _print_json(payload)
+        return 0
+    if args.skill_command == "open":
+        values = {"id": args.id, "fingerprint": args.fingerprint, "resource": args.resource}
+    else:
+        values = {"tags": args.tags, "limit": args.limit, "offset": args.offset}
+        if args.skill_command == "search":
+            values["query"] = args.query
+            values["context"] = _context(args) or None
+    arguments = {k: v for k, v in values.items() if v is not None}
+    try:
+        payload = library.call(args.skill_command, arguments, lambda: library.load_skill_catalog(args.root))
+        if args.skill_command == "open" and args.format == "markdown":
+            if payload["encoding"] != "utf-8":
+                raise library.SkillError("binary resources require --format json")
+            _out(payload["content"])
+            return 0
+    except library.SkillError as error:
+        _error(str(error))
+        return 2
+    _print_json(payload)
+    return 0
+
+
+def _stdout_closed(error: OSError) -> bool:
+    """True if error comes from writing to a stdout whose reader went away.
+
+    POSIX reports that as EPIPE (BrokenPipeError), Windows as EINVAL; an EINVAL from
+    anything else leaves stdout writable, which the probe below tells apart."""
+    import errno
+    if isinstance(error, BrokenPipeError):
+        return True
+    if error.errno not in (errno.EPIPE, errno.EINVAL):
+        return False
+    try:
+        sys.stdout.flush()
+    except OSError:
+        return True
+    return False
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    try:
+        code = _main(argv)
+        sys.stdout.flush()
+        return code
+    except OSError as error:
+        if not _stdout_closed(error):
+            raise
+        # The reader closed the pipe early (for example "| head"): stop quietly.
+        try:
+            import os
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, sys.stdout.fileno())
+        except (OSError, ValueError, AttributeError):
+            pass
+        return 1
+
+
+def _main(argv: Sequence[str] | None = None) -> int:
+    _utf8_stdout()
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    command = args.command
+    fleet = {"search": _run_search, "list": _run_list, "open": _run_open,
+             "categories": _run_categories, "update": _run_update, "sources": _run_sources}
+    if command in fleet:
+        from poneglyph.index import IndexError_
+        from poneglyph.sources import SourceError
+        try:
+            return fleet[command](args)
+        except (SourceError, IndexError_, OSError) as error:  # bad configuration, unreadable files
+            if isinstance(error, OSError) and _stdout_closed(error):
+                raise  # handled in main()
+            return _fail(args, error)
+    if command == "serve":
+        from poneglyph.web import serve
+        try:
+            return serve(args.host, args.port)
+        except (ValueError, OSError) as error:
+            _error(str(error))
+            return 2
+    if command == "validate":
+        return _run_validate(args.root)
+    if command == "lint":
+        return _run_lint(args)
+    if command == "lock":
+        return _run_lock(args)
+    if command == "skills":
+        return _run_skills(args)
+    if command == "mcp":
+        from poneglyph.mcp.__main__ import main as mcp_main
+        return mcp_main([])
+    if command == "tools":
+        from poneglyph.tool_export import export_tools
+        _print_json(export_tools(args.format))
+        return 0
+    if command == "setup" and args.print_config is not None:
+        if args.client or args.dry_run:
+            parser.error("--print-config cannot be combined with --client or --dry-run")
+        from poneglyph.setup.print_config import print_config_payload
+        _print_json(print_config_payload(args.print_config))
+        return 0
+    from poneglyph.setup.config import run_setup
+    return run_setup(args.client or ["auto"], dry_run=args.dry_run)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

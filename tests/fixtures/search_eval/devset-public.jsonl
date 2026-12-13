@@ -1,0 +1,125 @@
+{"q": "which commit broke it git bisect", "expect": ["bisect-regressions"], "lang": "en"}
+{"q": "früher ging es, welcher commit hat es kaputt gemacht", "expect": ["bisect-regressions"], "lang": "de"}
+{"q": "floating label input autofill", "expect": ["build-floating-label-inputs"], "lang": "en"}
+{"q": "label im eingabefeld überlappt den text", "expect": ["build-floating-label-inputs"], "lang": "de"}
+{"q": "seite auf dem handy kaputt layout", "expect": ["build-responsive-layouts"], "lang": "de"}
+{"q": "responsive layout breakpoints", "expect": ["build-responsive-layouts"], "lang": "en"}
+{"q": "change old code without tests safely", "expect": ["change-legacy-code"], "lang": "en"}
+{"q": "alter code ohne tests umbauen", "expect": ["change-legacy-code"], "lang": "de"}
+{"q": "prompt injection in llm agent tools", "expect": ["contain-prompt-injection-in-agents"], "lang": "en"}
+{"q": "ki agent vor versteckten anweisungen schützen", "expect": ["contain-prompt-injection-in-agents"], "lang": "de"}
+{"q": "verify stripe webhook signature", "expect": ["deliver-and-verify-webhooks"], "lang": "en"}
+{"q": "webhook empfangen und signatur prüfen", "expect": ["deliver-and-verify-webhooks"], "lang": "de"}
+{"q": "retry with exponential backoff and jitter", "expect": ["design-backoff-and-timeouts"], "lang": "en"}
+{"q": "timeout und wiederholungen richtig setzen", "expect": ["design-backoff-and-timeouts"], "lang": "de"}
+{"q": "producer faster than consumer queue grows", "expect": ["design-backpressure-and-bounded-queues"], "lang": "en"}
+{"q": "warteschlange läuft voll backpressure", "expect": ["design-backpressure-and-bounded-queues"], "lang": "de"}
+{"q": "isolate slow dependency thread pool bulkhead", "expect": ["design-bulkheads"], "lang": "en"}
+{"q": "cache shows stale data after update", "expect": ["design-cache-invalidation"], "lang": "en"}
+{"q": "cache invalidierung veraltete daten", "expect": ["design-cache-invalidation"], "lang": "de"}
+{"q": "stream database changes to search index cdc", "expect": ["design-change-data-capture"], "lang": "en"}
+{"q": "circuit breaker for failing downstream service", "expect": ["design-circuit-breakers"], "lang": "en"}
+{"q": "consistent hashing add shard without reshuffle", "expect": ["design-consistent-hashing"], "lang": "en"}
+{"q": "poison message blocks consumer dead letter queue", "expect": ["design-dead-letter-and-poison-messages"], "lang": "en"}
+{"q": "distributed lock with redis lease fencing", "expect": ["design-distributed-locks"], "lang": "en"}
+{"q": "verteilte sperre zwischen prozessen", "expect": ["design-distributed-locks"], "lang": "de"}
+{"q": "feature toggle system design", "expect": ["design-feature-flags"], "lang": "en"}
+{"q": "feature flags einbauen", "expect": ["design-feature-flags"], "lang": "de"}
+{"q": "graceful shutdown readiness probe kubernetes", "expect": ["design-graceful-shutdown-and-health-checks"], "lang": "en"}
+{"q": "server sauber herunterfahren health check", "expect": ["design-graceful-shutdown-and-health-checks"], "lang": "de"}
+{"q": "idempotency key for payment POST", "expect": ["design-idempotency-keys"], "lang": "en"}
+{"q": "doppelte zahlung bei retry verhindern", "expect": ["design-idempotency-keys"], "lang": "de"}
+{"q": "message handler runs twice duplicate delivery", "expect": ["design-idempotency-keys"], "lang": "en"}
+{"q": "only one instance should run the scheduler leader election", "expect": ["design-leader-election"], "lang": "en"}
+{"q": "cassandra quorum read write consistency", "expect": ["design-quorum-replication"], "lang": "en"}
+{"q": "rate limit api per client", "expect": ["design-rate-limits"], "lang": "en"}
+{"q": "zu viele anfragen drosseln", "expect": ["design-rate-limits"], "lang": "de"}
+{"q": "user does not see own write replica lag", "expect": ["design-read-after-write-consistency"], "lang": "en"}
+{"q": "reduce tail latency with hedged requests", "expect": ["design-request-hedging"], "lang": "en"}
+{"q": "saga compensation across microservices", "expect": ["design-saga-compensation"], "lang": "en"}
+{"q": "verteilte transaktion rückgängig machen", "expect": ["design-saga-compensation"], "lang": "de"}
+{"q": "noisy tenant blast radius shuffle sharding", "expect": ["design-shuffle-sharding-and-cells"], "lang": "en"}
+{"q": "slo burn rate alerting", "expect": ["design-slo-alerts"], "lang": "en"}
+{"q": "alarme fürs fehlerbudget", "expect": ["design-slo-alerts"], "lang": "de"}
+{"q": "publish event and write db atomically outbox", "expect": ["design-transactional-outbox"], "lang": "en"}
+{"q": "modal dialog and tooltip behavior", "expect": ["design-ui-interactions"], "lang": "en"}
+{"q": "menü und dialog interaktion gestalten", "expect": ["design-ui-interactions"], "lang": "de"}
+{"q": "landing page für imbiss gestalten", "expect": ["design-websites"], "lang": "de"}
+{"q": "design a product landing page website", "expect": ["design-websites"], "lang": "en"}
+{"q": "coupon redeemed twice race condition", "expect": ["prevent-database-race-conditions"], "lang": "en"}
+{"q": "lagerbestand überverkauft bei gleichzeitigen bestellungen", "expect": ["prevent-database-race-conditions"], "lang": "de"}
+{"q": "parse untrusted input into types at the boundary", "expect": ["enforce-data-invariants"], "lang": "en"}
+{"q": "idor user can read other users records", "expect": ["enforce-object-level-authorization"], "lang": "en"}
+{"q": "fremde daten abrufbar berechtigung fehlt", "expect": ["enforce-object-level-authorization"], "lang": "de"}
+{"q": "breaking change in public api versioning", "expect": ["evolve-api-contracts"], "lang": "en"}
+{"q": "api schema ändern ohne clients zu brechen", "expect": ["evolve-api-contracts"], "lang": "de"}
+{"q": "rounding money with decimals not float", "expect": ["handle-money-and-decimals"], "lang": "en"}
+{"q": "geldbeträge richtig runden cent", "expect": ["handle-money-and-decimals"], "lang": "de"}
+{"q": "unicode normalization emoji length", "expect": ["handle-text-and-unicode"], "lang": "en"}
+{"q": "umlaute kaputt encoding utf8", "expect": ["handle-text-and-unicode"], "lang": "de"}
+{"q": "timezone dst bug", "expect": ["handle-time-and-timezones"], "lang": "en"}
+{"q": "zeitzonen und sommerzeit richtig", "expect": ["handle-time-and-timezones"], "lang": "de"}
+{"q": "zip slip upload extract", "expect": ["handle-untrusted-uploads-and-archives"], "lang": "en"}
+{"q": "datei upload sicher speichern", "expect": ["handle-untrusted-uploads-and-archives"], "lang": "de"}
+{"q": "graphql query depth limit introspection", "expect": ["harden-graphql-apis"], "lang": "en"}
+{"q": "multi tenant saas row level security", "expect": ["isolate-multi-tenant-data"], "lang": "en"}
+{"q": "rename column without downtime", "expect": ["migrate-live-schemas"], "lang": "en"}
+{"q": "datenbank schema migration im laufenden betrieb", "expect": ["migrate-live-schemas"], "lang": "de"}
+{"q": "cursor pagination instead of offset", "expect": ["paginate-with-keyset-cursors"], "lang": "en"}
+{"q": "paginierung liefert doppelte einträge", "expect": ["paginate-with-keyset-cursors"], "lang": "de"}
+{"q": "make the dashboard look more polished", "expect": ["polish-web-interfaces"], "lang": "en"}
+{"q": "seite sieht unfertig aus schöner machen", "expect": ["polish-web-interfaces"], "lang": "de"}
+{"q": "clickjacking frame-ancestors", "expect": ["prevent-clickjacking"], "lang": "en"}
+{"q": "csrf token samesite cookie", "expect": ["prevent-cross-site-request-forgery"], "lang": "en"}
+{"q": "stored xss in markdown preview", "expect": ["prevent-cross-site-scripting"], "lang": "en"}
+{"q": "javascript einschleusen über kommentar", "expect": ["prevent-cross-site-scripting"], "lang": "de"}
+{"q": "select for update vs serializable isolation", "expect": ["prevent-database-race-conditions"], "lang": "en"}
+{"q": "password reset poisoning host header", "expect": ["prevent-host-header-attacks"], "lang": "en"}
+{"q": "request smuggling content-length transfer-encoding", "expect": ["prevent-http-request-smuggling"], "lang": "en"}
+{"q": "pickle loads untrusted data", "expect": ["prevent-insecure-deserialization"], "lang": "en"}
+{"q": "user can set is_admin via json body", "expect": ["prevent-mass-assignment"], "lang": "en"}
+{"q": "open redirect next parameter", "expect": ["prevent-open-redirect"], "lang": "en"}
+{"q": "shell command injection subprocess", "expect": ["prevent-os-command-injection"], "lang": "en"}
+{"q": "befehl einschleusen über dateinamen", "expect": ["prevent-os-command-injection"], "lang": "de"}
+{"q": "directory traversal ../ in filename", "expect": ["prevent-path-traversal"], "lang": "en"}
+{"q": "__proto__ merge pollution node", "expect": ["prevent-prototype-pollution"], "lang": "en"}
+{"q": "catastrophic backtracking regex redos", "expect": ["prevent-regex-denial-of-service"], "lang": "en"}
+{"q": "ssrf cloud metadata", "expect": ["prevent-server-side-request-forgery"], "lang": "en"}
+{"q": "jinja template injection ssti", "expect": ["prevent-server-side-template-injection"], "lang": "en"}
+{"q": "sql injection prepared statements", "expect": ["prevent-sql-injection"], "lang": "en"}
+{"q": "sql injektion verhindern", "expect": ["prevent-sql-injection"], "lang": "de"}
+{"q": "dangling cname subdomain takeover", "expect": ["prevent-subdomain-takeover"], "lang": "en"}
+{"q": "constant time compare hmac", "expect": ["prevent-timing-side-channels"], "lang": "en"}
+{"q": "web cache deception cdn", "expect": ["prevent-web-cache-poisoning-and-deception"], "lang": "en"}
+{"q": "xxe xml parser dtd", "expect": ["prevent-xml-external-entity-attacks"], "lang": "en"}
+{"q": "program is slow find bottleneck profiler", "expect": ["profile-performance-bottlenecks"], "lang": "en"}
+{"q": "warum ist das so langsam engpass finden", "expect": ["profile-performance-bottlenecks"], "lang": "de"}
+{"q": "security review before release", "expect": ["review-code-for-security-flaws"], "lang": "en"}
+{"q": "eigenen code auf sicherheitslücken prüfen", "expect": ["review-code-for-security-flaws"], "lang": "de"}
+{"q": "rotate api key without downtime", "expect": ["rotate-secrets-without-downtime"], "lang": "en"}
+{"q": "passwort der datenbank wechseln ohne ausfall", "expect": ["rotate-secrets-without-downtime"], "lang": "de"}
+{"q": "cors allow origin misconfiguration", "expect": ["secure-cors-configuration"], "lang": "en"}
+{"q": "sign in with google oauth pkce", "expect": ["secure-oauth-authorization-flows"], "lang": "en"}
+{"q": "login mit google einbauen", "expect": ["secure-oauth-authorization-flows"], "lang": "de"}
+{"q": "passkey webauthn login", "expect": ["secure-passkey-webauthn-authentication"], "lang": "en"}
+{"q": "passwort vergessen funktion bauen", "expect": ["secure-password-reset-and-account-recovery"], "lang": "de"}
+{"q": "password reset link token expiry", "expect": ["secure-password-reset-and-account-recovery"], "lang": "en"}
+{"q": "session fixation logout cookie", "expect": ["secure-session-management"], "lang": "en"}
+{"q": "pin dependencies lockfile hashes", "expect": ["secure-software-supply-chain"], "lang": "en"}
+{"q": "abhängigkeiten absichern supply chain", "expect": ["secure-software-supply-chain"], "lang": "de"}
+{"q": "where to look first for vulnerabilities bug bounty", "expect": ["security-hunt-reasoning"], "lang": "en"}
+{"q": "angriffsfläche analysieren bug bounty", "expect": ["security-hunt-reasoning"], "lang": "de"}
+{"q": "test fails randomly in ci", "expect": ["stabilize-flaky-tests"], "lang": "en"}
+{"q": "tests manchmal rot manchmal grün", "expect": ["stabilize-flaky-tests"], "lang": "de"}
+{"q": "canary rollout in stages", "expect": ["stage-progressive-rollouts"], "lang": "en"}
+{"q": "schrittweise ausrollen mit rollback", "expect": ["stage-progressive-rollouts"], "lang": "de"}
+{"q": "hash passwords argon2 bcrypt", "expect": ["store-and-verify-passwords"], "lang": "en"}
+{"q": "passwörter sicher speichern", "expect": ["store-and-verify-passwords"], "lang": "de"}
+{"q": "slow postgres query explain analyze", "expect": ["tune-sql-indexes-and-query-plans"], "lang": "en"}
+{"q": "sql abfrage langsam welcher index", "expect": ["tune-sql-indexes-and-query-plans"], "lang": "de"}
+{"q": "validate jwt alg none", "expect": ["verify-jwt-tokens"], "lang": "en"}
+{"q": "file empty after power loss atomic write", "expect": ["write-crash-safe-files"], "lang": "en"}
+{"q": "datei nach absturz kaputt sicher schreiben", "expect": ["write-crash-safe-files"], "lang": "de"}
+{"q": "property based tests with hypothesis", "expect": ["write-property-based-tests"], "lang": "en"}
+{"q": "retyr backof", "expect": ["design-backoff-and-timeouts"], "lang": "en"}
+{"q": "cross site scriptng", "expect": ["prevent-cross-site-scripting"], "lang": "en"}

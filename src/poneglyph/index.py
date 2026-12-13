@@ -1,0 +1,478 @@
+"""The shared fleet index: every skill, guide and knowledge note from all sources.
+
+"poneglyph update" (or any read after a source changed) scans the sources,
+parses each file tolerantly and writes one JSON index to <var>/index.json
+atomically. Reads load that file and rebuild it automatically when the cheap
+source signature (file list, sizes, mtimes, configuration) no longer matches,
+so a new skill is findable even before someone runs update.
+
+Entry ids: a skill uses its frontmatter name (or its folder name), a plain
+Markdown file its file stem, lowercased with spaces and underscores turned
+into hyphens. The first source (in configuration order) owns a bare id; a
+later entry with the same id is still reachable as "<source>/<id>", which is
+every entry's unambiguous key. When several files in one source share an id,
+each of their keys gets a "~<digest>" suffix taken from the file's relative
+path, and the plain "<source>/<id>" form is reported as ambiguous.
+"""
+
+from __future__ import annotations
+
+import difflib
+import hashlib
+import json
+import os
+import re
+import time
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from poneglyph import __version__
+from poneglyph.frontmatter import first_heading, first_paragraph, parse_lenient
+from poneglyph.fleet_search import (FleetRanker, Lexicon, body_vocabulary, entry_flags, expansions, fold,
+                                    lexicon_files, load_lexicon, synonym_words)
+from poneglyph.search import QueryError
+from poneglyph.variants import Variant, rerank, variant_from, variant_keys
+from poneglyph.sources import Source, iter_source_files, load_sources, signature, var_dir
+
+__all__ = ["Ambiguous", "Index", "IndexError_", "NotFound", "build_index", "load_index", "index_path"]
+
+INDEX_SCHEMA = 4  # 4: entries carry "variant" (docs/variants.md)
+_SLUG = re.compile(r"[^a-z0-9.-]+")
+
+
+class IndexError_(RuntimeError):
+    """The index cannot be built or read."""
+
+
+class Ambiguous(LookupError):
+    """A bare id names entries in more than one source; the caller has to pick a key."""
+
+    def __init__(self, query: str, candidates: list[dict[str, Any]]):
+        self.query = query
+        self.candidates = [{"key": e["key"], "source": e["source"], "path": e["path"]} for e in candidates]
+        lines = [f"{query!r} is ambiguous ({len(candidates)} entries); open one by its full key:"]
+        lines += [f"  {c['key']}  {c['path']}" for c in self.candidates]
+        super().__init__("\n".join(lines))
+
+
+class NotFound(LookupError):
+    def __init__(self, query: str, suggestions: list[str]):
+        hint = f"; did you mean: {', '.join(suggestions)}" if suggestions else ""
+        super().__init__(f"no entry named {query!r}{hint}")
+        self.suggestions = suggestions
+
+
+def index_path() -> Path:
+    return var_dir() / "index.json"
+
+
+def _slug(value: str) -> str:
+    return _SLUG.sub("-", value.strip().casefold().replace("_", "-")).strip("-.") or "entry"
+
+
+def _as_list(value: Any) -> list[str]:
+    if value is None or value == "":
+        return []
+    if isinstance(value, list):
+        items = [str(v).strip() for v in value if not isinstance(v, (dict, list))]
+    elif isinstance(value, dict):
+        return []
+    else:
+        items = [part.strip() for part in str(value).split(",")]
+    return list(dict.fromkeys(item for item in items if item))
+
+
+def _text(value: Any) -> str:
+    if isinstance(value, (dict, list)):
+        return ""
+    return str(value or "").strip()
+
+
+def _entry(source: Source, path: Path) -> dict[str, Any]:
+    raw = path.read_bytes()
+    text = raw.decode("utf-8", errors="replace")
+    meta, body = parse_lenient(text)
+    nested = meta.get("metadata") if isinstance(meta.get("metadata"), dict) else {}
+
+    def field(*names: str) -> Any:
+        for name in names:
+            for scope in (meta, nested):
+                if name in scope and scope[name] not in (None, "", [], {}):
+                    return scope[name]
+        return None
+
+    is_skill = path.name == "SKILL.md"
+    folder = path.parent.name if is_skill and path.parent != source.root else (
+        source.root.name if is_skill else path.stem)
+    declared = _text(field("name"))
+    entry_id = _slug(declared) if declared and len(declared) <= 80 and "\n" not in declared else _slug(folder)
+    title = _text(field("title")) or first_heading(body) or declared or folder
+    description = _text(field("description", "summary")) or first_paragraph(body)
+    tags = _as_list(field("tags", "keywords"))
+    categories = [source.category, *_as_list(field("category", "categories"))]
+    info = path.stat()
+    return {
+        "id": entry_id,
+        "key": f"{source.name}/{entry_id}",
+        "title": title[:200],
+        "description": description[:1024],
+        "kind": "skill" if is_skill else source.kind,
+        "source": source.name,
+        "categories": list(dict.fromkeys(c for c in categories if c)),
+        "tags": tags,
+        "version": _text(field("version")) or None,
+        "example_task": _text(field("example-task", "example_task")) or None,
+        "path": str(path),
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "modified": datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat(timespec="seconds"),
+        "body": body.strip(),
+        "variant": variant.as_dict() if (variant := variant_from(nested) or variant_from(meta)) else None,
+    }
+
+
+NO_MATCH_MESSAGE = "No matching skill found"
+NO_MATCH_HINT = "Try other words, or browse with: poneglyph categories, poneglyph list"
+
+_LEXICON: tuple[tuple, Lexicon] | None = None
+
+
+def lexicon() -> Lexicon:
+    """The checked-in synonym and glossary data (src/poneglyph/data).
+
+    Cached per process but reloaded when a data file changes (name, size or mtime), so a
+    long-running web server and explicit refreshes see edits."""
+    global _LEXICON
+    files = lexicon_files()
+    if _LEXICON is None or _LEXICON[0] != files:
+        _LEXICON = (files, load_lexicon())
+    return _LEXICON[1]
+
+
+def build_index(sources: list[Source] | None = None, *, write: bool = True) -> dict[str, Any]:
+    """Scan every source; write the index unless asked not to or a source is ad hoc.
+
+    The source signature is taken before and after the scan, so a file edited
+    while it is read is never stored as current. One rescan is tried."""
+    sources = load_sources() if sources is None else sources
+    for _ in range(2):
+        before = signature(sources)
+        payload = _scan(sources, before)
+        if signature(sources) == before:
+            break
+    else:
+        raise IndexError_("sources changed during the index scan; run 'poneglyph update' again")
+    if write and not any(s.origin == "adhoc" for s in sources):
+        _publish(payload)
+    return payload
+
+
+def _disambiguate(entries: list[dict[str, Any]], sources: list[Source]) -> None:
+    """Give entries that share a key within one source a suffix from their relative path."""
+    roots = {s.name: s.root for s in sources}
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for entry in entries:
+        groups.setdefault(entry["key"], []).append(entry)
+    for key, group in groups.items():
+        if len(group) < 2:
+            continue
+        for entry in group:
+            relative = Path(entry["path"]).relative_to(roots[entry["source"]]).as_posix()
+            digest = hashlib.sha256(os.fsencode(relative)).hexdigest()[:16]
+            entry["key"] = f"{key}~{digest}"  # "~" never occurs in a slug or a source name
+
+
+def _scan(sources: list[Source], before: str) -> dict[str, Any]:
+    words = lexicon()
+    entries: list[dict[str, Any]] = []
+    problems: list[dict[str, str]] = []
+    counts: dict[str, int] = {}
+    for source in sources:
+        counts[source.name] = 0
+        if not source.root.is_dir():
+            problems.append({"source": source.name, "error": f"directory not found: {source.root}"})
+            continue
+        for path in iter_source_files(source):
+            try:
+                entries.append(_entry(source, path))
+                counts[source.name] += 1
+            except (OSError, ValueError) as error:
+                problems.append({"source": source.name, "path": str(path), "error": str(error)})
+    _disambiguate(entries, sources)
+    owners: dict[str, str] = {}
+    for entry in entries:
+        entry.update(entry_flags(entry, words))
+        entry["synonyms"] = synonym_words(entry, words)
+        entry["expansions"] = expansions(entry, words)
+        owner = owners.setdefault(entry["id"], entry["key"])
+        entry["shadowed_by"] = None if owner == entry["key"] else owner
+    payload = {
+        "schema": INDEX_SCHEMA,
+        "generator": f"poneglyph {__version__}",
+        "built": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "signature": before,
+        "lexicon": words.fingerprint,
+        "body_vocabulary": body_vocabulary(entry["body"] for entry in entries),
+        "sources": [dict(s.to_dict(), entries=counts.get(s.name, 0), exists=s.root.is_dir()) for s in sources],
+        "problems": problems,
+        "entries": entries,
+    }
+    return payload
+
+
+def _publish(payload: dict[str, Any]) -> None:
+    path = index_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f"{path.name}.{os.getpid()}.{time.monotonic_ns()}.tmp")
+    try:
+        # backslashreplace keeps undecodable file names as JSON escapes that read back unchanged
+        temporary.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8", errors="backslashreplace")
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def load_index(extra_sources: list[str] | None = None, *, refresh: bool = False) -> "Index":
+    """Load the stored index, rebuilding it when sources changed (or always with refresh).
+
+    Ad-hoc sources (--source) are indexed in memory only and never written."""
+    sources = load_sources(extra_sources)
+    if any(s.origin == "adhoc" for s in sources):  # --source or PONEGLYPH_EXTRA_SOURCES
+        return Index(build_index(sources, write=False))
+    data = None if refresh else read_stored()
+    if data is not None and (data.get("schema") != INDEX_SCHEMA or data.get("signature") != signature(sources)
+                             or data.get("lexicon") != lexicon().fingerprint):
+        data = None
+    if data is None:
+        try:
+            data = build_index(sources)
+        except OSError:
+            data = build_index(sources, write=False)  # read-only var dir: still answer
+    return Index(data)
+
+
+@dataclass
+class Index:
+    data: dict[str, Any]
+
+    def __post_init__(self) -> None:
+        self.entries: list[dict[str, Any]] = self.data["entries"]
+        self.by_key = {entry["key"]: entry for entry in self.entries}
+        self.by_id: dict[str, dict[str, Any]] = {}
+        for entry in self.entries:
+            self.by_id.setdefault(entry["id"], entry)
+        self._ranker: FleetRanker | None = None
+
+    def _filter(self, category: str | None = None, source: str | None = None,
+                kind: str | None = None) -> list[dict[str, Any]]:
+        def keep(entry: dict[str, Any]) -> bool:
+            if category and category.casefold() not in {c.casefold() for c in entry["categories"] + entry["tags"]}:
+                return False
+            if source and entry["source"] != source:
+                return False
+            return not kind or entry["kind"] == kind
+        return [entry for entry in self.entries if keep(entry)]
+
+    def list(self, **filters: Any) -> list[dict[str, Any]]:
+        return sorted(self._filter(**filters), key=lambda e: (e["source"], e["id"]))
+
+    def search(self, query: str, *, limit: int = 10, **filters: Any) -> list[dict[str, Any]]:
+        return self.search_variants(query, limit=limit, **filters)[0]
+
+    def search_variants(self, query: str, *, limit: int = 10, context: str = "",
+                        **filters: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Results plus variant notes (docs/variants.md); the notes are empty when no entry with a variant is involved."""
+        if self._ranker is None:
+            self._ranker = FleetRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
+        allowed = [entry["key"] for entry in self._filter(**filters)]
+        hits = self._ranker.rank(query, allowed)  # raises QueryError
+        pool = [self.by_key[key] for key in allowed]
+        catalog = [(entry["key"], _variant(entry)) for entry in pool]
+        has_variants = any(variant for _, variant in catalog)
+        named = variant_keys(catalog, query, context) if has_variants and hits else set()
+        if hits and not self._ranker.is_confident(hits[0]) and hits[0]["key"] not in named:
+            # Coincidental word overlap is not a match. Skip such leaders and keep the first
+            # qualifying hit below them, or report "no match" if there is none. A hit of a
+            # variant the query names (docs/variants.md) qualifies too.
+            start = next((i for i, hit in enumerate(hits)
+                          if self._ranker.is_confident(hit) or hit["key"] in named), len(hits))
+            hits = hits[start:]
+        notes: list[dict[str, Any]] = []
+        weak = None
+        if hits and has_variants:
+            weak = {hit["key"]: self._ranker.is_weak(hit) for hit in hits}
+            hits, notes = rerank(hits, catalog, query, context, ident=lambda hit: hit["key"])
+        snippet_words = self._ranker.snippet_words(query) if hits else []
+        results = []
+        for hit in hits[:limit]:
+            entry = self.by_key[hit["key"]]
+            results.append({**_summary(entry), "score": hit["score"], "matched_terms": hit["matched_terms"],
+                            "snippet": _snippet(entry["body"], snippet_words),
+                            "low_confidence": weak[hit["key"]] if weak is not None else self._ranker.is_weak(hit)})
+            if entry.get("variant"):
+                results[-1]["variant"] = entry["variant"]
+        return results, notes
+
+    def guidance(self, query: str, results: list[dict[str, Any]], **filters: Any) -> dict[str, Any] | None:
+        """The query guide when the search found nothing or only weak matches, otherwise None."""
+        from poneglyph import guidance as guide
+        reason = guide.needs_guidance(results)
+        if reason is None:
+            return None
+        if self._ranker is None:
+            self._ranker = FleetRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
+        allowed = [entry["key"] for entry in self._filter(**filters)]
+        closest = []
+        ranked = self._ranker.rank(query, allowed)
+        if results:  # start at the first shown result, after any skipped leaders
+            start = next((i for i, hit in enumerate(ranked) if hit["key"] == results[0]["key"]), 0)
+            ranked = ranked[start:]
+        for hit in ranked[:3]:
+            entry = self.by_key[hit["key"]]
+            closest.append({"id": entry["key"],
+                            "description": entry["description"]})
+        pool = [self.by_key[key] for key in allowed]
+        return guide.build_guidance(reason, self._categories_of(pool), pool, closest)
+
+    def _categories_of(self, entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        counts: dict[str, int] = {}
+        for entry in entries:
+            for category in entry["categories"]:
+                counts[category] = counts.get(category, 0) + 1
+        return [{"category": c, "entries": n} for c, n in sorted(counts.items(), key=lambda i: (-i[1], i[0]))]
+
+    def _candidates(self, text: str) -> list[dict[str, Any]]:
+        """All entries a bare id names, in source order (the slug form is tried when the id itself is unknown)."""
+        for wanted in (text, _slug(text)):
+            found = [e for e in self.entries if e["id"] == wanted]
+            if found:
+                return found
+        return []
+
+    def resolve(self, name: str) -> dict[str, Any]:
+        """The entry for a key ("source/id"), a bare id that names exactly one entry, or a file path.
+
+        A bare id that names entries in several sources raises Ambiguous instead of silently picking one.
+        """
+        text = name.strip()
+        entry = self.by_key.get(text)
+        if entry is not None:
+            return entry
+        if "/" in text:
+            group = [e for e in self.entries if f"{e['source']}/{e['id']}" == text]
+            if len(group) > 1:
+                raise Ambiguous(text, group)
+        if not re.search(r"[a-z0-9]", text.casefold()):
+            raise NotFound(text, [])
+        looks_like_path = any(mark in text for mark in ("/", "\\", ":"))
+        found: list[dict[str, Any]] = []
+        if looks_like_path or text.casefold().endswith(".md"):
+            # a file path or a path suffix, compared with the platform's own path rules
+            path = Path(text)
+            found = [e for e in self.entries if Path(e["path"]) == path]
+            if not found and path.parts and not path.anchor and ".." not in path.parts:
+                size = len(path.parts)
+                found = [e for e in self.entries if Path(*Path(e["path"]).parts[-size:]) == path]
+        if not found and not looks_like_path:
+            found = self._candidates(text)
+        if len(found) > 1:
+            raise Ambiguous(text, found)
+        entry = found[0] if found else None
+        if entry is None:
+            pool = list(self.by_id) + list(self.by_key)
+            raise NotFound(text, difflib.get_close_matches(_slug(text), pool, n=5, cutoff=0.5))
+        return entry
+
+    def read_entry(self, name: str) -> tuple[dict[str, Any], bytes]:
+        """The entry and the exact bytes of its file; IndexError_ if the file cannot be read."""
+        entry = self.resolve(name)
+        try:
+            return entry, Path(entry["path"]).read_bytes()
+        except OSError as error:
+            raise IndexError_(f"cannot read {entry['key']}: {error}; run 'poneglyph update'") from error
+
+    def open(self, name: str) -> dict[str, Any]:
+        """The entry plus its current file content."""
+        entry, raw = self.read_entry(name)
+        stale = hashlib.sha256(raw).hexdigest() != entry["sha256"]
+        return {**_summary(entry), "content": raw.decode("utf-8", errors="replace"), "changed_since_index": stale}
+
+    def categories(self) -> list[dict[str, Any]]:
+        counts: dict[str, dict[str, Any]] = {}
+        for entry in self.entries:
+            for category in entry["categories"]:
+                item = counts.setdefault(category, {"category": category, "entries": 0, "sources": set()})
+                item["entries"] += 1
+                item["sources"].add(entry["source"])
+        return [dict(item, sources=sorted(item["sources"]))
+                for item in sorted(counts.values(), key=lambda i: (-i["entries"], i["category"]))]
+
+    def tags(self) -> list[tuple[str, int]]:
+        counts: dict[str, int] = {}
+        for entry in self.entries:
+            for tag in entry["tags"]:
+                counts[tag] = counts.get(tag, 0) + 1
+        return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+
+
+def _variant(entry: dict[str, Any]) -> Variant | None:
+    variant = entry.get("variant")
+    return Variant(variant["family"], variant["name"], bool(variant.get("default"))) if isinstance(variant, dict) else None
+
+
+def _summary(entry: dict[str, Any]) -> dict[str, Any]:
+    return {k: entry[k] for k in ("id", "key", "title", "description", "kind", "source", "categories",
+                                   "tags", "version", "path", "modified", "shadowed_by")}
+
+
+def _snippet(body: str, terms: list[str], width: int = 160) -> str:
+    # Short terms must match whole words (git is not github); longer ones may be word stems.
+    parts = [re.escape(t) + (r"\b" if len(t) <= 4 else "") for t in sorted(terms, key=len, reverse=True)]
+    pattern = re.compile(r"\b(?:" + "|".join(parts) + ")") if parts else None
+    for line in body.splitlines():
+        if pattern is None:
+            break
+        found = line.split()
+        position = next((i for i, word in enumerate(found) if pattern.search(fold(word))), None)
+        if position is not None:
+            text = " ".join(found)
+            if len(text) <= width:
+                return text
+            offset = len(" ".join(found[:position]))
+            start = max(0, min(offset - width // 3, len(text) - (width - 1)))
+            end = start + width - 1
+            return ("\u2026" if start else "") + text[start:end].strip() + ("\u2026" if end < len(text) else "")
+    return ""
+
+
+def diff(old: dict[str, Any] | None, new: dict[str, Any]) -> dict[str, list[str]]:
+    before = {e["key"]: e["sha256"] for e in (old or {}).get("entries", [])}
+    after = {e["key"]: e["sha256"] for e in new["entries"]}
+    return {
+        "added": sorted(set(after) - set(before)),
+        "removed": sorted(set(before) - set(after)),
+        "changed": sorted(k for k in set(after) & set(before) if after[k] != before[k]),
+    }
+
+
+_REQUIRED_ENTRY_KEYS = frozenset({"id", "key", "path", "sha256", "source", "kind", "categories", "tags",
+                                  "title", "description", "body", "modified", "version", "shadowed_by"})
+
+
+def read_stored() -> dict[str, Any] | None:
+    """The stored index, or None if it is missing, unreadable or not shaped like an index."""
+    try:
+        data = json.loads(index_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError, RecursionError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), list) \
+            or not isinstance(data.get("sources"), list):
+        return None
+    if not all(isinstance(e, dict) and _REQUIRED_ENTRY_KEYS <= e.keys() for e in data["entries"]):
+        return None
+    return data
+
+
+__all__ += ["diff", "read_stored", "QueryError"]

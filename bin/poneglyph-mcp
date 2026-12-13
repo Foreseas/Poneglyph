@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stable entry point of the checkout: bin/poneglyph-mcp (MCP stdio server)
+# Runs the checkout next to this script with the system python3 (no pip install).
+# Python is started isolated (-I) so a caller's PYTHONPATH or user site-packages
+# cannot replace modules; PONEGLYPH_PYTHON picks another interpreter (>= 3.10).
+here=$(dirname "$(readlink -f "$0")")
+src=$(cd "$here/../src" && pwd) || exit 2
+exec "${PONEGLYPH_PYTHON:-python3}" -I -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); sys.argv[0] = "poneglyph-mcp"; from poneglyph.mcp.__main__ import main; raise SystemExit(main())' "$src" "$@"
