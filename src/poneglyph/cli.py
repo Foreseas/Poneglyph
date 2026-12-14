@@ -192,6 +192,18 @@ def _filters(args: argparse.Namespace) -> dict[str, Any]:
     return {"category": args.category, "source": args.source, "kind": args.kind}
 
 
+def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
+    """Tell the user on stderr when --category or --in names something no entry has, so an empty result is not a mystery."""
+    category, source = getattr(args, "category", None), getattr(args, "source", None)
+    if category:
+        known = {c.casefold() for e in index.entries for c in e["categories"] + e["tags"]}
+        if category.casefold() not in known:
+            print(f"note: no entry has the category or tag '{escape_terminal(category)}'; run 'poneglyph categories' to see the valid ones.",
+                  file=sys.stderr)
+    if source and source not in {e["source"] for e in index.entries}:
+        print(f"note: no source named '{escape_terminal(source)}'; run 'poneglyph sources' to see the registered ones.", file=sys.stderr)
+
+
 def _run_search(args: argparse.Namespace) -> int:
     from poneglyph.index import NO_MATCH_HINT, NO_MATCH_MESSAGE
     from poneglyph.search import QueryError
@@ -199,6 +211,7 @@ def _run_search(args: argparse.Namespace) -> int:
     if not 1 <= args.limit <= 100:
         return _fail(args, "--limit must be from 1 to 100")
     index = _index(args)
+    _warn_unknown_filters(index, args)
     try:
         hits, notes = index.search_variants(query, limit=args.limit, context=_context(args), **_filters(args))
     except QueryError as error:
@@ -270,6 +283,7 @@ def _print_guidance(guide: dict | None) -> None:
 
 def _run_list(args: argparse.Namespace) -> int:
     index = _index(args)
+    _warn_unknown_filters(index, args)
     entries = index.list(**_filters(args))
     if args.json:
         _print_json({"total": len(entries), "entries": entries and [

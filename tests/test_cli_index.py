@@ -45,6 +45,20 @@ class CliTests(IndexTestCase):
         self.assertEqual((code, err.strip()), (2, "error: query must contain a word or number"))
         self.assertEqual(self.run_cli("search", "x", "--limit", "0")[0], 2)
 
+    def test_unknown_category_or_source_is_reported_on_stderr(self):
+        for command in ("search", "list"):
+            extra = ("routine",) if command == "search" else ()
+            code, out, err = self.run_cli(command, *extra, "--category", "no-such-category")
+            self.assertEqual(code, 0)
+            self.assertIn("no entry has the category or tag 'no-such-category'", err)
+            self.assertIn("poneglyph categories", err)
+            code, out, err = self.run_cli(command, *extra, "--in", "no-such-source", "--json")
+            self.assertEqual(code, 0)
+            self.assertIn("no source named 'no-such-source'", err)
+            json.loads(out)  # stdout stays valid JSON
+        code, _, err = self.run_cli("search", "routine", "--category", "workflow")
+        self.assertEqual((code, err), (0, ""))
+
     def test_open_header_raw_json_and_missing(self):
         code, out, _ = self.run_cli("open", "wardrobe")
         self.assertEqual(code, 0)
