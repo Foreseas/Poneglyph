@@ -22,7 +22,6 @@ import hashlib
 import json
 import os
 import re
-import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,7 +33,7 @@ from poneglyph.index_search import (IndexRanker, Lexicon, body_vocabulary, entry
                                     lexicon_files, load_lexicon, synonym_words)
 from poneglyph.search import QueryError
 from poneglyph.variants import Variant, rerank, variant_from, variant_keys
-from poneglyph.sources import Source, iter_source_files, load_sources, signature, var_dir
+from poneglyph.sources import Source, iter_source_files, load_sources, signature, var_dir, write_private
 
 __all__ = ["Ambiguous", "Index", "IndexError_", "NotFound", "build_index", "load_index", "index_path"]
 
@@ -223,15 +222,8 @@ def _scan(sources: list[Source], before: str) -> dict[str, Any]:
 
 
 def _publish(payload: dict[str, Any]) -> None:
-    path = index_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(f"{path.name}.{os.getpid()}.{time.monotonic_ns()}.tmp")
-    try:
-        # backslashreplace keeps undecodable file names as JSON escapes that read back unchanged
-        temporary.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8", errors="backslashreplace")
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
+    # backslashreplace keeps undecodable file names as JSON escapes that read back unchanged
+    write_private(index_path(), json.dumps(payload, ensure_ascii=False), errors="backslashreplace")
 
 
 def load_index(extra_sources: list[str] | None = None, *, refresh: bool = False) -> "Index":

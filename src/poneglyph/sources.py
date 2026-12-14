@@ -27,6 +27,7 @@ import json
 import os
 import re
 import stat
+import tempfile
 import time
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
@@ -215,18 +216,27 @@ def _local_write_lock() -> Iterator[None]:
             # on POSIX the lock is released when the file is closed
 
 
-def _write_local(sources: list[Source]) -> None:
-    path = local_sources_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"sources": [
-        {k: v for k, v in s.to_dict().items() if k not in ("origin",)} for s in sources
-    ]}
-    temporary = path.with_name(path.name + f".{os.getpid()}.tmp")
+def write_private(path: Path, text: str, *, errors: str = "strict") -> None:
+    """Atomically replace path with text, readable by the owner only.
+
+    The file holds copies of indexed notes or the source list, so it is created with mode 0600 (not
+    the umask default) and a missing state directory with mode 0700. A failed write keeps the old file."""
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    descriptor, name = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
+    temporary = Path(name)
     try:
-        temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(text.encode("utf-8", errors=errors))
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def _write_local(sources: list[Source]) -> None:
+    payload = {"sources": [
+        {k: v for k, v in s.to_dict().items() if k not in ("origin",)} for s in sources
+    ]}
+    write_private(local_sources_path(), json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
 
 
 @_local_write_lock()
