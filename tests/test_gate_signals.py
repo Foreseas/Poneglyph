@@ -70,6 +70,48 @@ class GateSignals(unittest.TestCase):
         self.assertEqual(top(engine(mentions, topic), "ssrf")["key"], "library/prevent-forgery")
 
 
+class GateMechanisms(unittest.TestCase):
+    def test_a_run_of_id_words_is_a_phrase_even_with_a_typo(self):
+        ranker = engine(entry("prevent-cross-site-scripting", tags=["xss"], description="Escape output."),
+                        *[entry(f"cover-{w}", description=f"Handle {w} and cross traffic on every site.")
+                          for w in ("alpha", "beta", "gamma")])
+        hit = top(ranker, "cross site scriptng")
+        self.assertEqual(hit["key"], "library/prevent-cross-site-scripting")
+        self.assertTrue(hit["phrase"])
+        self.assertTrue(ranker.is_confident(hit))
+
+    def test_one_matching_word_of_an_id_is_no_phrase(self):
+        ranker = engine(entry("prevent-cross-site-scripting", tags=["xss"], description="Escape output."))
+        self.assertFalse(top(ranker, "cross weather forecast")["phrase"])
+
+    def test_a_common_word_of_the_id_backs_up_the_topic_word(self):
+        shared = [entry(f"misc-{n}", description="Mentions the cache and its keys.") for n in range(6)]
+        ranker = engine(entry("design-cache-invalidation", tags=["invalidation"], description="Expire entries."),
+                        *shared)
+        hit = top(ranker, "cache invalidation")
+        self.assertEqual(hit["key"], "library/design-cache-invalidation")
+        self.assertTrue(hit["supported"])
+        self.assertTrue(ranker.is_confident(hit))
+        self.assertFalse(top(ranker, "cache weather forecast")["supported"])
+
+    def test_a_curated_synonym_with_fillers_names_the_entry(self):
+        entries = corpus() + [entry("detect-data-races", tags=["concurrency"], description="Find races.")]
+        entries[-1]["synonyms"] = ["datenwettlauf"]
+        lexicon = Lexicon()
+        for item in entries[:-1]:
+            item["synonyms"] = synonym_words(item, lexicon)
+            item["expansions"] = expansions(item, lexicon)
+        entries[-1]["expansions"] = []
+        ranker = IndexRanker(entries, lexicon)
+        hit = top(ranker, "datenwettlauf erkennen go")
+        self.assertEqual(hit["key"], "library/detect-data-races")
+        self.assertTrue(hit["named_alone"])
+        self.assertTrue(ranker.is_confident(hit))
+        # a second topic word, or a word no entry knows, is not a filler
+        self.assertFalse(top(ranker, "datenwettlauf wetter vorhersage")["named_alone"])
+        self.assertFalse(top(ranker, "datenwettlauf xqzvkw")["named_alone"])
+
+
 class RankerCache(unittest.TestCase):
     def test_same_content_reuses_the_ranker_and_a_change_builds_a_new_one(self):
         from poneglyph.library import load_skill_catalog

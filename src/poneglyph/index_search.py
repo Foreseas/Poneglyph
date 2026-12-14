@@ -98,7 +98,8 @@ GENERIC_WORDS = (
     "best good better how what why which when where need want help please tell give "
     "schreiben schreib erstellen erstell machen mach bauen nutzen verwenden finden suchen zeigen "
     "wie was warum welche wann wo brauche will hilf bitte neue neu beste gut besser "
-    "datei dateien fehler test tests design api file files error errors").split()
+    "datei dateien fehler test tests design api file files error errors "
+    "erkennen verhindern vermeiden beheben loesen verbessern absichern").split()
 # No-match gate (see IndexRanker.is_confident). Scores are those of a 149-entry index; they are
 # scaled to the size of the actual index because the IDF part of a score grows with it.
 GATE_MIN_ENTRIES = 30  # a smaller index has too few entries to confuse: every ranked hit is returned
@@ -108,6 +109,9 @@ ONE_MATCH_MIN_SCORE = 450  # several topic words but only one of them names the 
 LONG_QUERY_TERMS = 4  # longer questions routinely contain words no entry uses
 LONG_QUERY_MIN_SCORE = 200
 STRONG_FIELDS = ("id", "title", "tags", "synonym")  # a typo repair names an entry only through these
+SHORT_TOKEN = 2  # tokens up to this length ("go", "c", "js") are context, not a topic
+PHRASE_MIN_WORDS = 2  # query words that spell consecutive words of an entry's id name it ("cross site scripting")
+SUPPORT_MIN_SCORE = 250  # one topic word plus a common word of the entry's id or title ("cache" + invalidation)
 WEAK_SCORE = 500  # a returned hit below this scaled score is marked low confidence
 NO_TOPIC_MIN_SCORE = 500  # only common words ("read your writes"): a high score or no answer
 EXACT_BONUS = 200.0
@@ -635,13 +639,42 @@ class IndexRanker:
     def _names_alone(self, doc: _Doc, terms: list) -> bool:
         """A one-word query that is literally one of the entry's id, title, tag or synonym words and not a
         common verb or filler: "ssrf", "retry", "postgres". Such a query names a topic even when many
-        entries share the word."""
-        if len(terms) != 1:
+        entries share the word. With more words, one curated synonym ("datenwettlauf") still names the entry
+        when every other word is a common verb or filler or a short language name ("erkennen", "go")."""
+        if len(terms) == 1:
+            token = terms[0].text
+            return stem(token) not in _GENERIC_WORD_STEMS and any(token in doc.fields[name][0] for name in STRONG_FIELDS)
+        generic = self._generic()
+        topic = [t for t in terms if stem(t.text) not in _GENERIC_WORD_STEMS and len(t.text) > SHORT_TOKEN]
+        if len(topic) != 1 or self._is_foreign(topic[0], generic):
             return False
-        token = terms[0].text
-        if stem(token) in _GENERIC_WORD_STEMS:
+        # a curated term, not a word that is merely part of some entry's name
+        return topic[0].text in doc.fields["synonym"][0]
+
+    def _phrase_match(self, doc: _Doc, terms: list) -> bool:
+        """The query spells a run of consecutive id words of the entry ("cross site scriptng" for
+        prevent-cross-site-scripting), none of them a common verb or filler. Words that are individually
+        too common to name a topic still name the entry together."""
+        ids = doc.id_words
+        if len(ids) < PHRASE_MIN_WORDS or len(terms) < PHRASE_MIN_WORDS:
             return False
-        return any(token in doc.fields[name][0] for name in STRONG_FIELDS)
+        id_stems = [stem(w) for w in ids]
+        term_stems = [{a.stem for a in t.alts if a.kind != "glossary"} for t in terms]
+        for i in range(len(terms)):
+            for j in range(len(ids)):
+                k = 0
+                while (i + k < len(terms) and j + k < len(ids) and id_stems[j + k] in term_stems[i + k]
+                       and id_stems[j + k] not in _GENERIC_WORD_STEMS):
+                    k += 1
+                if k >= PHRASE_MIN_WORDS:
+                    return True
+        return False
+
+    def _supported(self, doc: _Doc, terms: list, generic: frozenset) -> bool:
+        """A common word of the query that is also a word of the entry's id or title ("cache" for
+        design-cache-invalidation, "api" for evolve-api-contracts) backs up the topic word that names the entry."""
+        own = doc.fields["id"][1] | doc.fields["title"][1]
+        return any(stem(t.text) in generic and stem(t.text) in own for t in terms)
 
     def _score_scale(self) -> float:
         """Size of one rare word's IDF in this index relative to the reference index."""
@@ -658,7 +691,7 @@ class IndexRanker:
         such as a generic verb ("schreiben" -> "write"). One topic word is enough only when it is the whole query and scores high;
         with several topic words the hit needs two of them or a high score. An entry named by id always
         counts. Hits that fail are not returned by Index.search."""
-        if hit.get("exact") or len(self.docs) < GATE_MIN_ENTRIES or hit.get("named_alone"):
+        if hit.get("exact") or len(self.docs) < GATE_MIN_ENTRIES or hit.get("named_alone") or hit.get("phrase"):
             return True
         found, total = hit.get("specific_hits", 0), hit.get("specific_terms", 0)
         score = hit["score"] / self._score_scale()
@@ -671,6 +704,8 @@ class IndexRanker:
         if total == 1:
             return score >= SINGLE_TERM_MIN_SCORE
         if score >= ONE_MATCH_MIN_SCORE:
+            return True
+        if score >= SUPPORT_MIN_SCORE and hit.get("supported"):
             return True
         return total >= LONG_QUERY_TERMS and score >= LONG_QUERY_MIN_SCORE
 
@@ -725,16 +760,17 @@ class IndexRanker:
             elif len(doc.id_words) > 1 and set(doc.id_words) <= query_set:
                 score *= 1.5
             score *= doc.factor
-            hits.append((key, score, sorted(matched), meta_hit, specific, key in exact or doc.id in exact,
-                         self._names_alone(doc, terms)))
+            extra = {"named_alone": self._names_alone(doc, terms), "phrase": self._phrase_match(doc, terms),
+                     "supported": specific == 1 and self._supported(doc, terms, generic)}
+            hits.append((key, score, sorted(matched), meta_hit, specific, key in exact or doc.id in exact, extra))
         if len(terms) > 1 and hits:
             best_score = max(h[1] for h in hits)
             hits = [h for h in hits if h[3] or h[1] >= best_score * BODY_ONLY_CUTOFF]
         hits.sort(key=lambda h: (-h[1], h[0]))
         return [{"key": key, "score": int(round(score * 10)), "matched_terms": matched,
                  "specific_hits": specific, "specific_terms": len(specific_terms), "foreign_terms": foreign,
-                 "exact": named, "named_alone": alone}
-                for key, score, matched, _, specific, named, alone in hits]
+                 "exact": named, **extra}
+                for key, score, matched, _, specific, named, extra in hits]
 
     def snippet_words(self, query: str) -> list[str]:
         found = []

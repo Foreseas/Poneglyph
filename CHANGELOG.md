@@ -16,6 +16,9 @@
 - German search terms for every bundled skill that had none (`data/synonyms-de.json`, loaded with the other
   `synonyms*.json` files). German top-1 on a 90-query probe set rose from about 57% to 87%; the holdout and
   the negatives holdout did not regress.
+- The gate no longer rejects queries that spell several id words together ("cross site scriptng"), whose
+  topic word is backed by a common word of the entry's id ("cache invalidierung"), or that pair one curated
+  synonym with common German verbs or a language name ("Datenwettlauf erkennen Go").
 - `search` and `list` print a note on stderr when `--category` or `--in` names a category, tag or source that
   does not exist, instead of an unexplained empty result. Output on stdout, including `--json`, is unchanged.
 
