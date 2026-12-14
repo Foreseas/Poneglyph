@@ -50,4 +50,4 @@ The file is written with sorted keys, entries sorted by source and path, and LF 
 
 ## Check
 
-`--check` reports entries that were `added`, `removed` or `changed` since the lockfile was written, and sources that were added or removed. With `--json` it prints `in_sync`, the three lists, `sources_added` and `sources_removed`; a changed entry also shows `locked_sha256`. Exit code: 0 in sync, 1 drift, 2 the lockfile is missing, unreadable or has an unsupported version.
+`--check` reports entries that were `added`, `removed` or `changed` since the lockfile was written, and sources that were added or removed. With `--json` it prints `in_sync`, the three lists, `sources_added` and `sources_removed`; a changed entry also shows `locked_sha256`. Exit code: 0 in sync, 1 drift, 2 the lockfile is missing, unreadable or has an unsupported version, or a source cannot be hashed completely (an unreadable file or folder, or a skill folder with more than 5000 files). Writing a lockfile fails the same way and keeps the previous file.

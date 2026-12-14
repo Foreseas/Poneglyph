@@ -49,22 +49,26 @@ def _digest_files(base: Path, files: list[Path]) -> str:
         relative = path.relative_to(base).as_posix()
         try:
             data = _normalized(path.read_bytes())
-        except OSError:
-            continue
+        except OSError as error:  # a skipped file would hide its changes behind an "in sync"
+            raise LockError(f"cannot read {path}: {error.strerror or error}") from error
         digest.update(relative.encode("utf-8") + b"\0" + str(len(data)).encode() + b"\0" + data + b"\0")
     return digest.hexdigest()
 
 
 def _folder_files(folder: Path) -> list[Path]:
+    """Every regular file below folder; LockError when the folder cannot be scanned completely."""
+    def walk_error(error: OSError) -> None:
+        raise LockError(f"cannot list {error.filename}: {error.strerror or error}") from error
+
     files: list[Path] = []
-    for current, directories, names in os.walk(folder, followlinks=False):
+    for current, directories, names in os.walk(folder, onerror=walk_error, followlinks=False):
         directories[:] = [d for d in directories if not os.path.islink(os.path.join(current, d))]
         for name in names:
             path = Path(current) / name
             if path.is_file() and not path.is_symlink():
                 files.append(path)
-            if len(files) >= MAX_WALK_FILES:
-                return files
+                if len(files) > MAX_WALK_FILES:  # a partial hash would miss changes in the rest
+                    raise LockError(f"{folder} holds more than {MAX_WALK_FILES} files; cannot hash it completely")
     return files
 
 

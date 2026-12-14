@@ -171,5 +171,52 @@ class DriftTests(LockCase):
         self.assertIn("error", json.loads(out))
 
 
+
+class IncompleteScanTests(LockCase):
+    def test_a_folder_over_the_file_limit_fails_instead_of_hashing_a_prefix(self):
+        from unittest.mock import patch
+        folder = self.skill("alpha")
+        for n in range(4):
+            (folder / f"part-{n}.md").write_text(f"part {n}\n", encoding="utf-8")
+        with patch.object(lockfile, "MAX_WALK_FILES", 5):  # SKILL.md plus four parts: at the limit
+            self.assertEqual(self.run_cli()[0], 0)
+            self.assertEqual(self.run_cli("--check")[0], 0)
+            (folder / "part-9.md").write_text("one more\n", encoding="utf-8")
+            code, _, err = self.run_cli("--check")
+            self.assertEqual(code, 2)
+            self.assertIn("more than 5 files", err)
+            locked = lockfile.default_path().read_bytes()
+            self.assertEqual(self.run_cli()[0], 2)  # the last complete lockfile is kept
+            self.assertEqual(lockfile.default_path().read_bytes(), locked)
+
+    def test_an_unreadable_file_fails_instead_of_being_skipped(self):
+        from unittest.mock import patch
+        self.skill("alpha", extra=b"table\n")
+        self.run_cli()
+        real = Path.read_bytes
+
+        def read_bytes(path):
+            if path.name == "table.md":
+                raise PermissionError(13, "Permission denied")
+            return real(path)
+        with patch.object(Path, "read_bytes", read_bytes):
+            code, out, _ = self.run_cli("--check", "--json")
+        self.assertEqual(code, 2)
+        self.assertIn("cannot read", json.loads(out)["error"])
+
+    def test_a_folder_that_cannot_be_listed_fails(self):
+        from unittest.mock import patch
+        self.run_cli()
+        real = os.walk
+
+        def walk(top, *args, onerror=None, **kwargs):
+            if onerror is not None and Path(top).name == "beta":
+                onerror(PermissionError(13, "Permission denied", str(top)))
+            yield from real(top, *args, onerror=onerror, **kwargs)
+        with patch.object(lockfile.os, "walk", walk):
+            self.assertEqual(self.run_cli("--check")[0], 2)
+
+
+
 if __name__ == "__main__":
     unittest.main()
