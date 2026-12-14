@@ -1,4 +1,4 @@
-"""Deterministic keyword ranking shared by the MCP catalog and the fleet index.
+"""Deterministic keyword ranking shared by the MCP catalog and the skill index.
 
 The model scores each query term by the best field it hits (identifier, tags,
 description, example task, body), weighted by how rare the term is in the

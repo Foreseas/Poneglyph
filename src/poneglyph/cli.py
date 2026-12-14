@@ -1,6 +1,6 @@
 """poneglyph: a skill browser for AI agents.
 
-Fleet index (all sources, see "poneglyph sources"):
+Skill index (all sources, see "poneglyph sources"):
     search QUERY      rank skills, guides and knowledge notes
     list              list entries (filter by --category/--source/--kind)
     open ID           print one entry in full (source/ID, a unique ID or a path)
@@ -181,7 +181,7 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-# -- fleet index commands -------------------------------------------------
+# -- skill index commands -------------------------------------------------
 
 def _index(args: argparse.Namespace, refresh: bool = False):
     from poneglyph.index import load_index
@@ -569,13 +569,13 @@ def _main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
     command = args.command
-    fleet = {"search": _run_search, "list": _run_list, "open": _run_open,
+    index_commands = {"search": _run_search, "list": _run_list, "open": _run_open,
              "categories": _run_categories, "update": _run_update, "sources": _run_sources}
-    if command in fleet:
+    if command in index_commands:
         from poneglyph.index import IndexError_
         from poneglyph.sources import SourceError
         try:
-            return fleet[command](args)
+            return index_commands[command](args)
         except (SourceError, IndexError_, OSError) as error:  # bad configuration, unreadable files
             if isinstance(error, OSError) and _stdout_closed(error):
                 raise  # handled in main()

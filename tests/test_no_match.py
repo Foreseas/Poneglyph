@@ -15,7 +15,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from poneglyph.cli import main  # noqa: E402
-from poneglyph.fleet_search import GATE_MIN_ENTRIES, FleetRanker, Lexicon, expansions, stem, synonym_words  # noqa: E402
+from poneglyph.index_search import GATE_MIN_ENTRIES, IndexRanker, Lexicon, expansions, stem, synonym_words  # noqa: E402
 from poneglyph.index import NO_MATCH_MESSAGE, load_index  # noqa: E402
 
 TOPICS = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"]
@@ -39,13 +39,13 @@ def corpus(count: int = 40) -> list[dict]:
     return entries
 
 
-def ranker(lexicon: Lexicon | None = None, entries: list[dict] | None = None) -> FleetRanker:
+def ranker(lexicon: Lexicon | None = None, entries: list[dict] | None = None) -> IndexRanker:
     lexicon = lexicon or Lexicon()
     entries = entries if entries is not None else corpus()
     for item in entries:
         item["synonyms"] = synonym_words(item, lexicon)
         item["expansions"] = expansions(item, lexicon)
-    return FleetRanker(entries, lexicon)
+    return IndexRanker(entries, lexicon)
 
 
 class Gate(unittest.TestCase):
@@ -137,12 +137,12 @@ class BundledLibrary(unittest.TestCase):
 
 class GenericCutoffTests(unittest.TestCase):
     def test_cutoff_is_a_share_up_to_the_reference_size(self):
-        from poneglyph.fleet_search import generic_cutoff
+        from poneglyph.index_search import generic_cutoff
         self.assertAlmostEqual(generic_cutoff(40), 4.0)
         self.assertAlmostEqual(generic_cutoff(80), 8.0)
 
     def test_cutoff_grows_with_the_square_root_above_it(self):
-        from poneglyph.fleet_search import generic_cutoff
+        from poneglyph.index_search import generic_cutoff
         self.assertAlmostEqual(generic_cutoff(320), 16.0)
         self.assertAlmostEqual(generic_cutoff(1280), 32.0)
         self.assertLess(generic_cutoff(320) / 320, generic_cutoff(80) / 80)

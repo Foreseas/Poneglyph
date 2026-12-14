@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from poneglyph import library  # noqa: E402
 from poneglyph.cli import main  # noqa: E402
-from poneglyph.fleet_search import WEAK_SCORE, FleetRanker, Lexicon, expansions, synonym_words  # noqa: E402
+from poneglyph.index_search import WEAK_SCORE, IndexRanker, Lexicon, expansions, synonym_words  # noqa: E402
 from poneglyph.index import load_index  # noqa: E402
 from poneglyph.library import _weak_mcp_hit  # noqa: E402
 
@@ -42,7 +42,7 @@ class WeakRule(unittest.TestCase):
         for item in entries:
             item["synonyms"] = synonym_words(item, lexicon)
             item["expansions"] = expansions(item, lexicon)
-        self.engine = FleetRanker(entries, lexicon)
+        self.engine = IndexRanker(entries, lexicon)
 
     def test_low_score_is_weak_and_high_score_is_not(self):
         scale = self.engine._score_scale()  # the corpus is smaller than the reference, so scores are scaled
@@ -54,7 +54,7 @@ class WeakRule(unittest.TestCase):
         self.assertFalse(self.engine.is_weak({"score": 10, "exact": True}))
 
     def test_small_indexes_are_not_marked(self):
-        small = FleetRanker(corpus()[:5], Lexicon())
+        small = IndexRanker(corpus()[:5], Lexicon())
         self.assertFalse(small.is_weak({"score": 10, "exact": False}))
 
     def test_mcp_rule(self):

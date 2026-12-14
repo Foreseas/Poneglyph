@@ -1,4 +1,4 @@
-"""Helpers for fleet-index tests: an isolated config, var dir and sample sources."""
+"""Helpers for skill-index tests: an isolated config, var dir and sample sources."""
 
 from __future__ import annotations
 
@@ -72,7 +72,7 @@ Body text about zebra crossings.
 """
 
 
-class FleetTestCase(unittest.TestCase):
+class IndexTestCase(unittest.TestCase):
     """Creates sources under a temp dir and points PONEGLYPH_CONFIG/VAR at it."""
 
     def setUp(self) -> None:

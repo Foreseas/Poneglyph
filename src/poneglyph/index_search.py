@@ -1,4 +1,4 @@
-"""Search v2 for the fleet index: mixed German/English queries, synonyms, typos, stems.
+"""Search v2 for the skill index: mixed German/English queries, synonyms, typos, stems.
 
 Everything is deterministic and runs on the standard library only; no model and
 no network call happens per search. The pieces:
@@ -35,7 +35,7 @@ from poneglyph.search import stem as _english_stem
 from poneglyph.sources import config_dir
 
 __all__ = [
-    "fold", "words", "stem", "Lexicon", "load_lexicon", "expansions", "FleetRanker", "osa_distance",
+    "fold", "words", "stem", "Lexicon", "load_lexicon", "expansions", "IndexRanker", "osa_distance",
     "split_compound", "lexicon_dirs", "query_words", "synonym_words", "lexicon_files", "MAX_QUERY_CHARS", "DATA_DIR", "entry_flags", "body_vocabulary",
 ]
 
@@ -99,7 +99,7 @@ GENERIC_WORDS = (
     "schreiben schreib erstellen erstell machen mach bauen nutzen verwenden finden suchen zeigen "
     "wie was warum welche wann wo brauche will hilf bitte neue neu beste gut besser "
     "datei dateien fehler test tests design api file files error errors").split()
-# No-match gate (see FleetRanker.is_confident). Scores are those of a 149-entry index; they are
+# No-match gate (see IndexRanker.is_confident). Scores are those of a 149-entry index; they are
 # scaled to the size of the actual index because the IDF part of a score grows with it.
 GATE_MIN_ENTRIES = 30  # a smaller index has too few entries to confuse: every ranked hit is returned
 REFERENCE_ENTRIES = 149
@@ -418,8 +418,8 @@ def generic_cutoff(size: int) -> float:
     return GENERIC_SHARE * min(size, math.sqrt(GENERIC_REFERENCE_ENTRIES * size))
 
 
-class FleetRanker:
-    """Ranks fleet index entries; expects entries with an "expansions" list (see expansions())."""
+class IndexRanker:
+    """Ranks skill index entries; expects entries with an "expansions" list (see expansions())."""
 
     def __init__(self, entries: Iterable[Mapping[str, Any]], lexicon: Lexicon | None = None,
                  body_vocabulary: Iterable[str] | None = None):

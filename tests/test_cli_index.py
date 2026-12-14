@@ -1,4 +1,4 @@
-"""The fleet CLI: search, list, open, categories, update, sources."""
+"""The index CLI: search, list, open, categories, update, sources."""
 
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fleet_helpers import FleetTestCase  # noqa: E402
+from index_helpers import IndexTestCase  # noqa: E402
 from poneglyph.cli import main  # noqa: E402
 
 
-class CliTests(FleetTestCase):
+class CliTests(IndexTestCase):
     def run_cli(self, *argv: str) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):

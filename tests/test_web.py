@@ -12,11 +12,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fleet_helpers import FleetTestCase  # noqa: E402
+from index_helpers import IndexTestCase  # noqa: E402
 from poneglyph.web import make_server, serve_in_thread  # noqa: E402
 
 
-class WebTests(FleetTestCase):
+class WebTests(IndexTestCase):
     def setUp(self):
         super().setUp()
         self.write(self.guides / "xss.md", "# <script>alert(1)</" "script>\n\nDanger <b>bold</b> & co.\n")

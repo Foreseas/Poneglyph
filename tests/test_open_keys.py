@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fleet_helpers import FleetTestCase  # noqa: E402
+from index_helpers import IndexTestCase  # noqa: E402
 from poneglyph.cli import main  # noqa: E402
 from poneglyph.index import Ambiguous, load_index  # noqa: E402
 from poneglyph.web import make_server  # noqa: E402
@@ -25,7 +25,7 @@ from contextlib import redirect_stderr, redirect_stdout  # noqa: E402
 COPY = "---\nname: routine-cheap-gate-and-backoff\ndescription: copy in the library\n---\nother body\n"
 
 
-class KeysAndCollisions(FleetTestCase):
+class KeysAndCollisions(IndexTestCase):
     def setUp(self) -> None:
         super().setUp()
         self.write(self.library / "routine-cheap-gate-and-backoff" / "SKILL.md", COPY)

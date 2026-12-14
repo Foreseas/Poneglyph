@@ -1,4 +1,4 @@
-"""Hardening of the fleet index, the command line and the MCP transport on isolated catalogs."""
+"""Hardening of the skill index, the command line and the MCP transport on isolated catalogs."""
 
 from __future__ import annotations
 
@@ -20,9 +20,9 @@ for directory in ("src", "tools"):
 
 import delivery_test  # noqa: E402
 import eval_search  # noqa: E402
-from fleet_helpers import FleetTestCase, cli_command, cli_env  # noqa: E402
+from index_helpers import IndexTestCase, cli_command, cli_env  # noqa: E402
 from poneglyph import cli, index  # noqa: E402
-from poneglyph.fleet_search import Lexicon  # noqa: E402
+from poneglyph.index_search import Lexicon  # noqa: E402
 from poneglyph.sources import SourceError, add_local_source, load_sources  # noqa: E402
 
 
@@ -34,7 +34,7 @@ def doc(slug, **options):
     return item
 
 
-class IndexHardeningTest(FleetTestCase):
+class IndexHardeningTest(IndexTestCase):
     def command(self, *args):
         return subprocess.run([*cli_command(), *args], env=cli_env(), timeout=30, capture_output=True)
 
@@ -253,7 +253,7 @@ class IndexHardeningTest(FleetTestCase):
                                                index.Index({"entries": []}))
 
 
-class TransportHardeningTest(FleetTestCase):
+class TransportHardeningTest(IndexTestCase):
     def serve(self, payload: bytes) -> list:
         process = subprocess.run([sys.executable, "-m", "poneglyph.mcp"], input=payload,
                                  env=cli_env(), timeout=20, capture_output=True)

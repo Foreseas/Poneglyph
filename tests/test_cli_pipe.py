@@ -5,10 +5,10 @@ from __future__ import annotations
 import subprocess
 import unittest
 
-from fleet_helpers import FleetTestCase, cli_command, cli_env
+from index_helpers import IndexTestCase, cli_command, cli_env
 
 
-class ClosedPipeTest(FleetTestCase):
+class ClosedPipeTest(IndexTestCase):
     def test_closed_stdout_gives_no_traceback(self):
         for name in range(800):
             self.write(self.guides / f"note-{name:03}.md", f"# Note {name}\n\nSome text about pipes.")

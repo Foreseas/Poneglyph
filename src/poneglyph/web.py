@@ -1,4 +1,4 @@
-"""A small read-only web UI for the fleet index, bound to loopback only.
+"""A small read-only web UI for the skill index, bound to loopback only.
 
     poneglyph serve [--port 8765]
 

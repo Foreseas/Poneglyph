@@ -1,5 +1,5 @@
 """SKILL.md frontmatter parsing: a strict reader for the bundled library format
-and a tolerant reader for fleet files.
+and a tolerant reader for Markdown files.
 
 Strict format (the portable library format, checked by "poneglyph validate"):
 
@@ -11,7 +11,7 @@ Strict format (the portable library format, checked by "poneglyph validate"):
 * name is a lowercase hyphenated slug (1..64), description has 1..1024
   characters, metadata.version is numeric major.minor.patch, the body is not empty.
 
-The tolerant reader accepts the YAML subset fleet files actually use: nested
+The tolerant reader accepts the YAML subset Markdown frontmatter actually uses: nested
 mappings with any indentation, "- item" lists, [a, b] flow lists, quoted
 strings and folded or literal block scalars (">", ">-", "|"). It never fails:
 anything it cannot read is skipped, and a file without frontmatter is all body.

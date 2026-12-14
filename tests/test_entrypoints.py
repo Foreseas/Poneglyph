@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from unittest.mock import patch  # noqa: E402
 
-from fleet_helpers import FleetTestCase, cli_command, cli_env  # noqa: E402
+from index_helpers import IndexTestCase, cli_command, cli_env  # noqa: E402
 from poneglyph.mcp.core.stdio import force_utf8_stdio  # noqa: E402
 
 ANCHORS = ("design-websites", "build-responsive-layouts", "polish-web-interfaces")
@@ -106,7 +106,7 @@ class WireBytesTests(unittest.TestCase):
 
 
 @unittest.skipIf(os.name == "nt", "POSIX shell wrapper")
-class BinWrapperTests(FleetTestCase):
+class BinWrapperTests(IndexTestCase):
     def run_bin(self, *args: str) -> subprocess.CompletedProcess:
         env = dict(os.environ, PONEGLYPH_PYTHON=sys.executable, PYTHONPATH="/nonexistent-shadow")
         return subprocess.run([str(ROOT / "bin" / "poneglyph"), *args], capture_output=True, text=True,

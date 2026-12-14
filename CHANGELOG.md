@@ -10,7 +10,7 @@
 - Weak matches are marked: a returned hit with a scaled score below 500 gets " (weak match)" in the CLI
   and `"low_confidence": true/false` in `--json`, the web UI and `/api/search`. The MCP
   `skill_search` adds the same field per hit; its other fields, their order and the ranking are unchanged.
-- No-match gate for the fleet search: queries without a matching skill print "No matching skill found"
+- No-match gate for the skill search: queries without a matching skill print "No matching skill found"
   (CLI, web UI, `/api/search`) instead of coincidental hits. `tools/eval_search.py --negatives` measures it;
   `tests/fixtures/search_eval/devset-negatives.jsonl` holds 59 queries without a matching skill.
 
@@ -40,7 +40,7 @@
   with code 2 (web: HTTP 503) instead of printing the indexed copy; `changed_since_index` compares the
   raw file bytes, so a file that is not valid UTF-8 is no longer reported as changed.
 - A search whose leading hit is only a coincidental overlap still returns a qualifying hit below it.
-- `--json` errors of the fleet commands are a JSON object on stdout; invalid source configuration
+- `--json` errors of the index commands are a JSON object on stdout; invalid source configuration
   (for example `"patterns": "*.md"` or an invalid glob) is reported with code 2 instead of a traceback.
 - `update --json` has a new field `written`; sources from `PONEGLYPH_EXTRA_SOURCES` are never written to
   the index file.
@@ -65,7 +65,7 @@
 
 ## 0.2.6
 
-Search v2 for the fleet index. The MCP contract and `skill_search` ranking are unchanged.
+Search v2 for the skill index. The MCP contract and `skill_search` ranking are unchanged.
 
 ### Added
 
@@ -90,19 +90,19 @@ The MCP contract (`skill_list`, `skill_search`, `skill_open`) is unchanged.
 
 ### Added
 
-- Fleet index over configurable sources (`src/poneglyph/sources.default.json`,
+- Skill index over configurable sources (`src/poneglyph/sources.default.json`,
   `poneglyph sources add/remove`, `--source`, `PONEGLYPH_EXTRA_SOURCES`), stored in
   `var/index.json` and rebuilt automatically when source files change.
 - New commands: `search`, `list`, `open`, `categories`, `update [--pull]`, `sources`,
   `serve` (loopback-only web UI), `validate`, `mcp`.
-- Tolerant frontmatter reader for fleet files (nested mappings, lists, block scalars).
+- Tolerant frontmatter reader for Markdown files (nested mappings, lists, block scalars).
 - `bin/poneglyph` and `bin/poneglyph-mcp`: stable, install-free entry points.
 - MCP compatibility golden test against the 0.2.3 engine.
 
 ### Changed
 
 - The strict catalog moved to `poneglyph.library` (`poneglyph.skills` re-exports it);
-  ranking moved to `poneglyph.search` and is shared by the catalog and the fleet index.
+  ranking moved to `poneglyph.search` and is shared by the catalog and the skill index.
 
 ### Kept for compatibility
 

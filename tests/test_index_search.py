@@ -1,4 +1,4 @@
-"""Search v2 of the fleet index: folding, stemming, typos, compounds, lexicon, ranking."""
+"""Search v2 of the skill index: folding, stemming, typos, compounds, lexicon, ranking."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fleet_helpers import FleetTestCase  # noqa: E402
-from poneglyph.fleet_search import (  # noqa: E402
-    DATA_DIR, FleetRanker, Lexicon, entry_flags, expansions, fold, lexicon_files, load_lexicon, osa_distance,
+from index_helpers import IndexTestCase  # noqa: E402
+from poneglyph.index_search import (  # noqa: E402
+    DATA_DIR, IndexRanker, Lexicon, entry_flags, expansions, fold, lexicon_files, load_lexicon, osa_distance,
     query_words, split_compound, stem, synonym_words, words,
 )
 from poneglyph.index import load_index  # noqa: E402
@@ -62,7 +62,7 @@ class Typos(unittest.TestCase):
         self.assertEqual(osa_distance("abc", "xyz", 1), 2)  # capped at limit + 1
 
     def test_typo_query_finds_entry_but_real_words_are_not_typos(self):
-        ranker = FleetRanker([
+        ranker = IndexRanker([
             entry("library/design-backoff-and-timeouts", description="Retry with exponential backoff and jitter."),
             entry("library/handle-time", description="Time zones and clocks."),
         ], body_vocabulary=["statte"])
@@ -116,7 +116,7 @@ class LexiconTests(unittest.TestCase):
 class Ranking(unittest.TestCase):
     def test_expansion_weighs_less_than_own_words_and_skills_beat_notes(self):
         lexicon = Lexicon({"own-words": [], "via-synonym": ["kleidung"]}, {})
-        ranker = FleetRanker([
+        ranker = IndexRanker([
             entry("workflows/via-synonym", synonyms=["kleidung"]),
             entry("workflows/own-words", description="Kleidung kaufen"),
             entry("handbooks/note", kind="guide", description="Kleidung kaufen"),
@@ -136,11 +136,11 @@ class Ranking(unittest.TestCase):
             item.update(entry_flags(item))
         self.assertEqual(entry_flags(draft), {"draft": True, "superseded": False})
         self.assertEqual(entry_flags(old)["superseded"], True)
-        ranker = FleetRanker([draft, old, fresh])
+        ranker = IndexRanker([draft, old, fresh])
         self.assertEqual([h["key"] for h in ranker.rank("zebra")], ["k/fresh", "k/draft", "k/old"])
 
     def test_exact_id_query_wins(self):
-        ranker = FleetRanker([entry("w/cheap-gate", description="gate"),
+        ranker = IndexRanker([entry("w/cheap-gate", description="gate"),
                               entry("w/other", description="cheap gate cheap gate", tags=["cheap", "gate"])])
         self.assertEqual(ranker.rank("cheap-gate")[0]["key"], "w/cheap-gate")
 
@@ -155,7 +155,7 @@ description: >-
 """
 
 
-class FleetIndexSearchV2(FleetTestCase):
+class IndexSearchV2(IndexTestCase):
     def test_outfit_kleidung_finds_classic_style_first(self):
         self.write(self.workflows / "classic-style" / "SKILL.md", CLASSIC)
         index = load_index(refresh=True)

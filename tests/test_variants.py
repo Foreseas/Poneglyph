@@ -74,7 +74,7 @@ VARIANT_QUERIES = [
     ("svelte signup form", "build-forms-svelte", "svelte"),
     ("build a rest api with django", "build-rest-api-django", "django"),
 ]
-# German queries (the fleet index folds and stems German; the MCP catalog expects English terms)
+# German queries (the skill index folds and stems German; the MCP catalog expects English terms)
 GERMAN_QUERIES = [
     ("schlichte minimalistische Webseite", "design-ui-minimal", "minimal-swiss"),
     ("Webseite im Brutalismus Stil", "design-ui-brutalism", "brutalism"),
@@ -249,7 +249,7 @@ class CatalogVariantTests(unittest.TestCase):
             library.call("list", {"context": "react"}, lambda: library.load_skill_catalog([FIXTURE]))
 
 
-class FleetVariantTests(unittest.TestCase):
+class IndexVariantTests(unittest.TestCase):
     """The CLI search path over the fixture only (the bundled library is left out)."""
 
     def setUp(self):

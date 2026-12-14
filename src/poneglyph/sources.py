@@ -1,4 +1,4 @@
-"""Where the fleet index reads from.
+"""Where the skill index reads from.
 
 A source is a directory plus glob patterns. Four layers are merged, later
 ones adding to (never silently replacing) earlier ones:

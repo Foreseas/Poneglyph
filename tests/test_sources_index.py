@@ -1,4 +1,4 @@
-"""Sources and the fleet index: scanning, ids, categories, freshness, update."""
+"""Sources and the skill index: scanning, ids, categories, freshness, update."""
 
 from __future__ import annotations
 
@@ -12,14 +12,14 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fleet_helpers import NESTED_SKILL, FleetTestCase  # noqa: E402
+from index_helpers import NESTED_SKILL, IndexTestCase  # noqa: E402
 from poneglyph import sources as sources_module  # noqa: E402
 from poneglyph.index import Ambiguous, NotFound, build_index, diff, index_path, load_index  # noqa: E402
 from poneglyph.search import QueryError  # noqa: E402
 from poneglyph.sources import SourceError, add_local_source, load_sources, remove_local_source  # noqa: E402
 
 
-class SourceTests(FleetTestCase):
+class SourceTests(IndexTestCase):
     def test_default_file_lists_only_the_bundled_library(self):
         os.environ.pop("PONEGLYPH_CONFIG")
         names = {s.name: s for s in load_sources()}
@@ -82,7 +82,7 @@ class SourceTests(FleetTestCase):
             add_local_source(str(self.tmp / "nope"))
 
 
-class IndexTests(FleetTestCase):
+class IndexTests(IndexTestCase):
     def test_build_scans_sources_with_patterns_and_excludes(self):
         data = build_index()
         keys = sorted(e["key"] for e in data["entries"])

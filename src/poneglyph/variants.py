@@ -3,7 +3,7 @@
 A skill may name the variant of a task it covers with optional metadata keys: variant-family
 (for example ui-visual-style), variant (for example glassmorphism) and variant-default ("true"
 for the family's default variant); see docs/variants.md. Both search paths (the MCP catalog and
-the fleet index) rank as before and then call rerank(), which:
+the skill index) rank as before and then call rerank(), which:
 
 * detects variant signals in the query and the optional context text (data/variants.json);
 * boosts hits of an asked-for variant and demotes other variants of that family;

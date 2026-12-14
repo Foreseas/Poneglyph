@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure fleet search quality on a JSONL query set (Top-1 / Top-3).
+"""Measure skill search quality on a JSONL query set (Top-1 / Top-3).
 
 Each line: {"q": "...", "expect": ["skill-id", ...], "lang": "de|en|mix"}.
 A query counts as a Top-k hit when any expected id is among the first k results

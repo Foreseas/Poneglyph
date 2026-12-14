@@ -1,4 +1,4 @@
-"""The shared fleet index: every skill, guide and knowledge note from all sources.
+"""The shared skill index: every skill, guide and knowledge note from all sources.
 
 "poneglyph update" (or any read after a source changed) scans the sources,
 parses each file tolerantly and writes one JSON index to <var>/index.json
@@ -30,7 +30,7 @@ from typing import Any
 
 from poneglyph import __version__
 from poneglyph.frontmatter import first_heading, first_paragraph, parse_lenient
-from poneglyph.fleet_search import (FleetRanker, Lexicon, body_vocabulary, entry_flags, expansions, fold,
+from poneglyph.index_search import (IndexRanker, Lexicon, body_vocabulary, entry_flags, expansions, fold,
                                     lexicon_files, load_lexicon, synonym_words)
 from poneglyph.search import QueryError
 from poneglyph.variants import Variant, rerank, variant_from, variant_keys
@@ -263,7 +263,7 @@ class Index:
         self.by_id: dict[str, dict[str, Any]] = {}
         for entry in self.entries:
             self.by_id.setdefault(entry["id"], entry)
-        self._ranker: FleetRanker | None = None
+        self._ranker: IndexRanker | None = None
 
     def _filter(self, category: str | None = None, source: str | None = None,
                 kind: str | None = None) -> list[dict[str, Any]]:
@@ -285,7 +285,7 @@ class Index:
                         **filters: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         """Results plus variant notes (docs/variants.md); the notes are empty when no entry with a variant is involved."""
         if self._ranker is None:
-            self._ranker = FleetRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
+            self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
         allowed = [entry["key"] for entry in self._filter(**filters)]
         hits = self._ranker.rank(query, allowed)  # raises QueryError
         pool = [self.by_key[key] for key in allowed]
@@ -322,7 +322,7 @@ class Index:
         if reason is None:
             return None
         if self._ranker is None:
-            self._ranker = FleetRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
+            self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
         allowed = [entry["key"] for entry in self._filter(**filters)]
         closest = []
         ranked = self._ranker.rank(query, allowed)

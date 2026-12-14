@@ -17,10 +17,10 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fleet_helpers import FleetTestCase, cli_command, cli_env  # noqa: E402
+from index_helpers import IndexTestCase, cli_command, cli_env  # noqa: E402
 import eval_search  # noqa: E402
-from poneglyph import fleet_search  # noqa: E402
-from poneglyph.fleet_search import FleetRanker, fold  # noqa: E402
+from poneglyph import index_search  # noqa: E402
+from poneglyph.index_search import IndexRanker, fold  # noqa: E402
 from poneglyph.index import _snippet, lexicon, load_index  # noqa: E402
 from poneglyph.search import QueryError  # noqa: E402
 from poneglyph.sources import Source, iter_source_files  # noqa: E402
@@ -36,25 +36,25 @@ def entry(key, **fields):
 
 class QueryBounds(unittest.TestCase):  # finding 1
     def test_oversized_query_is_rejected_and_work_is_bounded(self):
-        ranker = FleetRanker([entry("w/kleidung", description="Kleidung")])
+        ranker = IndexRanker([entry("w/kleidung", description="Kleidung")])
         with self.assertRaises(QueryError):
             ranker.rank("a" * 5000)
         with self.assertRaises(QueryError):
             ranker.rank("x" * 100)  # only an oversized token: nothing searchable
         self.assertEqual(ranker.rank("kleidung " + "y" * 100)[0]["key"], "w/kleidung")  # long token ignored
         many = " ".join(f"wort{chr(97 + i // 26)}{chr(97 + i % 26)}x" for i in range(120))
-        self.assertLessEqual(len(ranker._terms(many)), fleet_search.MAX_QUERY_TERMS)
+        self.assertLessEqual(len(ranker._terms(many)), index_search.MAX_QUERY_TERMS)
 
     def test_idf_cache_is_bounded(self):
-        ranker = FleetRanker([entry("w/a", description="alpha")])
-        for number in range(fleet_search.IDF_CACHE_LIMIT + 50):
+        ranker = IndexRanker([entry("w/a", description="alpha")])
+        for number in range(index_search.IDF_CACHE_LIMIT + 50):
             ranker._idf_for(f"stem{number}")
-        self.assertLessEqual(len(ranker._idf_cache), fleet_search.IDF_CACHE_LIMIT)
+        self.assertLessEqual(len(ranker._idf_cache), index_search.IDF_CACHE_LIMIT)
 
 
 class ExactMatches(unittest.TestCase):  # finding 2
     def test_qualified_key_and_dotted_id_win_and_path_like_input_does_not(self):
-        ranker = FleetRanker([
+        ranker = IndexRanker([
             entry("workflows/example", description="first"),
             entry("library/example", description="second", shadowed_by="workflows/example"),
             entry("library/dot.net", description="runtime"),
@@ -83,7 +83,7 @@ class LexiconSnapshot(unittest.TestCase):  # finding 7
             folder = Path(tmp)
             path = folder / "synonyms.json"
             path.write_text(json.dumps({"alpha": ["eins"]}), encoding="utf-8")
-            with patch.object(fleet_search, "DATA_DIR", folder), patch("poneglyph.index._LEXICON", None):
+            with patch.object(index_search, "DATA_DIR", folder), patch("poneglyph.index._LEXICON", None):
                 first = lexicon()
                 self.assertEqual(first.synonyms, {"alpha": ["eins"]})
                 path.write_text(json.dumps({"alpha": ["zwei"]}), encoding="utf-8")
@@ -93,7 +93,7 @@ class LexiconSnapshot(unittest.TestCase):  # finding 7
                 self.assertNotEqual(first.fingerprint, second.fingerprint)
             import hashlib
             digest = hashlib.sha256(b"synonyms.json\0" + path.read_bytes()).hexdigest()
-            self.assertEqual(fleet_search.load_lexicon(folder).fingerprint, digest)
+            self.assertEqual(index_search.load_lexicon(folder).fingerprint, digest)
 
 
 class EvalHarness(unittest.TestCase):  # findings 8, 9
@@ -122,7 +122,7 @@ class EvalHarness(unittest.TestCase):  # findings 8, 9
                     eval_search.load_set(path)
 
 
-class RawBytes(FleetTestCase):  # finding 10
+class RawBytes(IndexTestCase):  # finding 10
     def test_open_raw_is_byte_exact_in_a_subprocess(self):
         samples = {
             "crlf": b"# CRLF\r\n\r\nline\r\n",
@@ -140,7 +140,7 @@ class RawBytes(FleetTestCase):  # finding 10
             self.assertEqual(done.stdout, data, name)
 
 
-class Delivery(FleetTestCase):  # finding 11
+class Delivery(IndexTestCase):  # finding 11
     def test_duplicate_bare_ids_are_both_delivered(self):
         self.write(self.library / "routine-cheap-gate-and-backoff" / "SKILL.md",
                    "---\nname: routine-cheap-gate-and-backoff\ndescription: copy in the library\n---\nother body\n")
