@@ -180,6 +180,20 @@ def variant_keys(catalog: Sequence[tuple[str, Variant | None]], query: str, cont
     return {key for key, variant in catalog if _named(variant, signals)}
 
 
+def literal_key(catalog: Sequence[tuple[str, Variant | None]], query: str) -> str | None:
+    """The entry the query spells out exactly: its full key ("team/render-cards"), or an id that only
+    one entry has ("render-cards"). None for any other query."""
+    wanted = query.strip().casefold()
+    if not wanted:
+        return None
+    keys = [key for key, _ in catalog]
+    exact = [key for key in keys if key.casefold() == wanted]
+    if len(exact) == 1:
+        return exact[0]
+    by_id = [key for key in keys if key.rsplit("/", 1)[-1].casefold() == wanted]
+    return by_id[0] if len(by_id) == 1 else None
+
+
 def rerank(hits: list[dict[str, Any]], catalog: Sequence[tuple[str, Variant | None]], query: str,
            context: str = "", *, ident: Callable[[dict], str] = lambda hit: hit["id"]
            ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -208,6 +222,10 @@ def rerank(hits: list[dict[str, Any]], catalog: Sequence[tuple[str, Variant | No
         active = {family: value for family, value in active.items() if value[0]}
     elif found[0] is not None and found[0].family not in active:
         active[found[0].family] = ((), "results")
+    literal = literal_key(catalog, query)
+    pinned = by_key.get(literal) if literal is not None and any(ident(hit) == literal for hit in hits) else None
+    if pinned is not None:  # an exact identifier names one entry: no default or context outranks it
+        active.setdefault(pinned.family, ((), "query"))
     if not active:
         return hits, []
     top = max(hit["score"] for hit in hits)
@@ -219,6 +237,10 @@ def rerank(hits: list[dict[str, Any]], catalog: Sequence[tuple[str, Variant | No
         wanted = [name for name in requested if name in names]
         rows = [i for i, v in enumerate(found) if v is not None and v.family == family]
         default = next((key for key, v in sorted(members) if v.default), None)
+        if pinned is not None and family == pinned.family:
+            name = canonical(family, pinned.name)
+            picks[family] = (name if name in requested else None, default)
+            continue
         if wanted:
             for i in rows:
                 if canonical(family, found[i].name) in wanted:
@@ -234,6 +256,11 @@ def rerank(hits: list[dict[str, Any]], catalog: Sequence[tuple[str, Variant | No
                 if scores[position] < best:
                     scores[position] = best + 1
             picks[family] = (None, default)
+    if pinned is not None:
+        position = next(i for i, hit in enumerate(hits) if ident(hit) == literal)
+        best = max(score for i, score in enumerate(scores) if i != position) if len(scores) > 1 else 0
+        if scores[position] <= best:
+            scores[position] = best + 1
     order = sorted(range(len(hits)), key=lambda i: -scores[i])  # stable: ties keep the old order
     ranked = []
     for i in order:
