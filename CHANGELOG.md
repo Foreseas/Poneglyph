@@ -13,6 +13,11 @@
 - No-match gate for the skill search: queries without a matching skill print "No matching skill found"
   (CLI, web UI, `/api/search`) instead of coincidental hits. `tools/eval_search.py --negatives` measures it;
   `tests/fixtures/search_eval/devset-negatives.jsonl` holds 59 queries without a matching skill.
+- German search terms for every bundled skill that had none (`data/synonyms-de.json`, loaded with the other
+  `synonyms*.json` files). German top-1 on a 90-query probe set rose from about 57% to 87%; the holdout and
+  the negatives holdout did not regress.
+- `search` and `list` print a note on stderr when `--category` or `--in` names a category, tag or source that
+  does not exist, instead of an unexplained empty result. Output on stdout, including `--json`, is unchanged.
 
 ### Changed
 

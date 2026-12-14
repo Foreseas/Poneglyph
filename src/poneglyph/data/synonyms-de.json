@@ -1,0 +1,1892 @@
+{
+ "_comment": "German search terms per skill id for skills without a hand-written entry in synonyms.json. Data only; filtered on load.",
+ "announce-dynamic-content-with-live-regions": [
+  "live region",
+  "aria live",
+  "screenreader",
+  "bildschirmleser",
+  "dynamische inhalte ansagen",
+  "statusmeldung barrierefrei",
+  "toast barrierefrei"
+ ],
+ "anonymize-data-for-non-production": [
+  "testdaten anonymisieren",
+  "daten anonymisieren",
+  "pseudonymisieren",
+  "produktionsdaten kopieren",
+  "datenschutz testumgebung",
+  "personenbezogene daten maskieren",
+  "dsgvo testdaten"
+ ],
+ "apply-brutalist-ui-style": [
+  "brutalismus",
+  "brutalistisch",
+  "neo brutalismus",
+  "roh",
+  "harte kanten webdesign",
+  "dicke rahmen"
+ ],
+ "apply-data-dense-dashboard-ui-style": [
+  "kennzahlen uebersicht",
+  "datenreiche oberflaeche",
+  "admin oberflaeche",
+  "tabellen diagramme",
+  "analyse oberflaeche",
+  "datendichte"
+ ],
+ "apply-editorial-ui-style": [
+  "editorial",
+  "magazin layout",
+  "magazinstil",
+  "redaktionelles design",
+  "schriftgestaltung",
+  "lesefluss",
+  "typografisch"
+ ],
+ "apply-glassmorphism-ui-style": [
+  "glasmorphismus",
+  "milchglas",
+  "glaseffekt",
+  "durchscheinend",
+  "unscharfer hintergrund",
+  "glasoptik"
+ ],
+ "apply-neumorphic-ui-style": [
+  "neumorphismus",
+  "weiche schatten",
+  "weiche oberflaeche",
+  "plastisch",
+  "eingedrueckte buttons"
+ ],
+ "apply-playful-illustrative-ui-style": [
+  "verspieltes design",
+  "bunt",
+  "illustriert",
+  "kinder app design",
+  "comic stil",
+  "freundliches design",
+  "spielerisch"
+ ],
+ "automate-semantic-versioning-and-releases": [
+  "versionsnummer automatisch",
+  "release automatisieren",
+  "semantische versionierung",
+  "changelog generieren",
+  "versionen vergeben",
+  "commit konventionen",
+  "semver"
+ ],
+ "autoscale-workloads-with-hpa": [
+  "automatisch skalieren",
+  "horizontale skalierung",
+  "autoskalierung",
+  "pods skalieren",
+  "lastabhaengig skalieren",
+  "hpa"
+ ],
+ "avoid-async-pitfalls-in-dotnet": [
+  "async await fallen",
+  "deadlock async",
+  "asynchron programmieren",
+  "task warten",
+  "asynchrone fehler"
+ ],
+ "avoid-blocking-in-async-rust": [
+  "rust asynchron blockieren",
+  "tokio blockiert",
+  "async rust fehler",
+  "blockierender aufruf"
+ ],
+ "avoid-blocking-the-event-loop": [
+  "event loop blockiert",
+  "node blockiert",
+  "haengt server",
+  "cpu lastige arbeit",
+  "worker thread",
+  "hauptthread blockieren"
+ ],
+ "avoid-common-go-gotchas": [
+  "go fallstricke",
+  "go anfaengerfehler",
+  "schleifenvariable",
+  "nil interface",
+  "go typische fehler"
+ ],
+ "avoid-react-useeffect-pitfalls": [
+  "useeffect endlosschleife",
+  "effekt aufraeumen",
+  "react hook fehler",
+  "abhaengigkeiten array",
+  "doppelter aufruf"
+ ],
+ "avoid-spring-transactional-pitfalls": [
+  "spring transaktion",
+  "transactional greift",
+  "selbstaufruf proxy",
+  "transaktionsgrenzen",
+  "rollback funktioniert"
+ ],
+ "benchmark-code-correctly": [
+  "benchmark",
+  "leistung messen",
+  "messfehler",
+  "mikrobenchmark",
+  "laufzeit vergleichen",
+  "performance messen"
+ ],
+ "build-accessible-custom-widgets": [
+  "barrierefreie komponenten",
+  "eigene dropdown",
+  "tastatursteuerung",
+  "aria rollen",
+  "modal dialog barrierefrei",
+  "tabs barrierefrei"
+ ],
+ "build-offline-capable-service-workers": [
+  "offline faehig",
+  "service worker",
+  "offline modus",
+  "pwa",
+  "caching strategie browser",
+  "app internet"
+ ],
+ "build-only-affected-projects-in-monorepos": [
+  "monorepo",
+  "nur betroffene projekte bauen",
+  "inkrementeller build",
+  "build cache monorepo",
+  "aenderungen erkennen build"
+ ],
+ "build-rag-retrieval-pipelines": [
+  "rag",
+  "retrieval",
+  "wissensdatenbank fragen",
+  "dokumente chunken",
+  "chunking",
+  "embeddings",
+  "semantische suche llm",
+  "kontext sprachmodell"
+ ],
+ "cache-ci-dependencies-correctly": [
+  "ci cache",
+  "abhaengigkeiten cachen",
+  "build cache",
+  "pipeline cache",
+  "node modules cache",
+  "cache schluessel"
+ ],
+ "call-llm-apis-reliably": [
+  "llm aufrufen",
+  "rate limit llm",
+  "timeouts llm",
+  "wiederholen llm",
+  "streaming antwort",
+  "ausfaelle llm"
+ ],
+ "cancel-stale-frontend-requests": [
+  "veraltete anfragen abbrechen",
+  "abortcontroller",
+  "race condition frontend",
+  "suche tippen anfragen",
+  "request abbrechen",
+  "antworten falscher reihenfolge"
+ ],
+ "capture-network-traffic-for-debugging": [
+  "netzwerkverkehr mitschneiden",
+  "tcpdump",
+  "wireshark",
+  "pakete mitschneiden",
+  "http traffic debuggen",
+  "proxy mitschneiden",
+  "mitm"
+ ],
+ "choose-blazor-render-modes": [
+  "blazor rendermodus",
+  "blazor server webassembly",
+  "interaktive komponenten",
+  "prerendering blazor",
+  "render modus waehlen"
+ ],
+ "choose-metric-types-and-histogram-buckets": [
+  "metrikarten",
+  "histogramm",
+  "prometheus metrik typ",
+  "buckets waehlen",
+  "zaehler gauge",
+  "perzentile",
+  "latenz verteilung"
+ ],
+ "choose-parquet-partitioning-and-file-sizes": [
+  "parquet",
+  "partitionierung",
+  "dateigroesse data lake",
+  "kleine dateien",
+  "datenpartition",
+  "spark partition"
+ ],
+ "choose-primary-key-types": [
+  "primaerschluessel",
+  "uuid integer",
+  "auto increment",
+  "schluessel typ",
+  "id wahl datenbank",
+  "ulid",
+  "uuid v7"
+ ],
+ "choose-vector-index-settings": [
+  "vektorindex",
+  "vektorsuche",
+  "hnsw",
+  "ann index",
+  "embedding index",
+  "aehnlichkeitssuche",
+  "pgvector"
+ ],
+ "compare-floating-point-numbers-correctly": [
+  "gleitkommazahlen vergleichen",
+  "fliesskommazahlen",
+  "rundungsfehler",
+  "epsilon vergleich",
+  "0.1 plus 0.2",
+  "float vergleich"
+ ],
+ "compress-http-responses": [
+  "http komprimierung",
+  "gzip",
+  "brotli",
+  "antworten komprimieren",
+  "kompression webserver",
+  "content encoding"
+ ],
+ "configure-aspnetcore-options-and-secrets": [
+  "asp net konfiguration",
+  "appsettings",
+  "geheimnisse konfigurieren",
+  "user secrets",
+  "options pattern",
+  "konfiguration validieren beim start"
+ ],
+ "configure-docker-compose-dev-environments": [
+  "docker compose",
+  "entwicklungsumgebung container",
+  "compose datei",
+  "lokale umgebung docker",
+  "volumes compose",
+  "depends on healthcheck"
+ ],
+ "configure-email-sender-authentication": [
+  "spf dkim dmarc",
+  "mails landen spam",
+  "absender authentifizieren",
+  "e mail zustellbarkeit",
+  "domain authentifizierung mail",
+  "spamordner"
+ ],
+ "configure-http-client-connection-reuse": [
+  "verbindungen wiederverwenden",
+  "keep alive",
+  "http client pool",
+  "verbindungspool http",
+  "tcp verbindungen wiederverwenden",
+  "socket erschoepfung"
+ ],
+ "configure-log-rotation": [
+  "logrotate",
+  "logdateien rotieren",
+  "logs wachsen",
+  "protokolldateien aufraeumen",
+  "log rotation",
+  "platte voll logs"
+ ],
+ "configure-mutual-tls-between-services": [
+  "mutual tls",
+  "mtls",
+  "gegenseitige authentifizierung",
+  "client zertifikat",
+  "dienste verschluesseln",
+  "service mesh zertifikate"
+ ],
+ "configure-python-logging-correctly": [
+  "python logging",
+  "logger konfigurieren",
+  "logging modul",
+  "log level",
+  "handler formatter",
+  "logs python"
+ ],
+ "configure-redis-persistence": [
+  "redis persistenz",
+  "rdb aof",
+  "redis daten sichern",
+  "redis neustart datenverlust",
+  "snapshot redis",
+  "redis speichern"
+ ],
+ "configure-reverse-proxy-timeouts": [
+  "reverse proxy timeout",
+  "nginx timeout",
+  "502 504 fehler",
+  "gateway timeout",
+  "proxy zeitlimit",
+  "upstream timeout",
+  "haproxy"
+ ],
+ "configure-typescript-strictness": [
+  "typescript strikt",
+  "strict modus",
+  "tsconfig",
+  "typpruefung verschaerfen",
+  "any vermeiden",
+  "typescript konfiguration"
+ ],
+ "control-llm-cost-and-latency": [
+  "llm kosten",
+  "sprachmodell kosten senken",
+  "tokens sparen",
+  "antwortzeit llm",
+  "prompt caching",
+  "modell kosten begrenzen",
+  "kostenkontrolle ki",
+  "teure llm aufrufe"
+ ],
+ "control-telemetry-cardinality": [
+  "metriken kardinalitaet",
+  "viele zeitreihen",
+  "label explosion",
+  "telemetrie kosten",
+  "kardinalitaet senken",
+  "metrik labels"
+ ],
+ "debug-crashlooping-kubernetes-pods": [
+  "pod startet staendig neu",
+  "crashloopbackoff",
+  "pod stuerzt",
+  "kubernetes pod fehler",
+  "container startet neu",
+  "oomkilled",
+  "pods neustart schleife"
+ ],
+ "debug-kubernetes-dns-resolution": [
+  "kubernetes dns",
+  "namensaufloesung pod",
+  "coredns",
+  "dns fehler cluster",
+  "service erreichbar dns",
+  "ndots"
+ ],
+ "debug-processes-with-strace-and-lsof": [
+  "strace",
+  "lsof",
+  "prozess debuggen",
+  "systemaufrufe",
+  "prozess haengt",
+  "offene dateien prozess",
+  "linux prozess analysieren"
+ ],
+ "deduplicate-event-streams": [
+  "doppelte ereignisse",
+  "duplikate entfernen",
+  "events deduplizieren",
+  "mehrfach zugestellt",
+  "exactly once",
+  "at least once duplikate",
+  "doppelte nachrichten"
+ ],
+ "design-api-keys": [
+  "key verwalten",
+  "schluessel ausstellen",
+  "schluessel widerrufen",
+  "zugriff schluessel",
+  "key praefix hash"
+ ],
+ "design-aws-lambda-functions": [
+  "lambda funktion",
+  "aws lambda",
+  "serverless",
+  "kaltstart",
+  "lambda timeout",
+  "funktion service",
+  "lambda nebenlaeufigkeit"
+ ],
+ "design-cli-tool-interfaces": [
+  "kommandozeilenwerkzeug",
+  "cli entwerfen",
+  "befehlszeile",
+  "kommandozeile optionen",
+  "exit codes",
+  "cli parameter",
+  "terminal programm"
+ ],
+ "design-kafka-topic-partitioning": [
+  "kafka partitionen",
+  "topic partitionierung",
+  "kafka schluessel",
+  "partitionen planen",
+  "kafka reihenfolge",
+  "consumer groups",
+  "kafka topic"
+ ],
+ "design-llm-tool-calling": [
+  "tool calling",
+  "funktionsaufrufe llm",
+  "agent werkzeuge",
+  "werkzeug beschreibung sprachmodell",
+  "function calling",
+  "agenten tools entwerfen"
+ ],
+ "design-mongodb-document-schemas": [
+  "mongodb dokumentmodell",
+  "dokument modell",
+  "dokumentdatenbank",
+  "einbetten referenzieren",
+  "mongodb entwurf",
+  "nosql datenmodell"
+ ],
+ "design-openapi-descriptions": [
+  "openapi",
+  "swagger",
+  "schnittstellenbeschreibung",
+  "openapi spezifikation"
+ ],
+ "detect-data-races": [
+  "datenwettlauf",
+  "data race",
+  "race detector",
+  "nebenlaeufigkeit fehler",
+  "thread sicherheit",
+  "sporadische abstuerze threads"
+ ],
+ "diagnose-disk-space-exhaustion": [
+  "speicherplatz voll",
+  "festplatte voll",
+  "platte voll",
+  "platz mehr",
+  "disk full",
+  "inodes voll",
+  "du df",
+  "speicher server voll"
+ ],
+ "diagnose-file-descriptor-exhaustion": [
+  "viele offene dateien",
+  "file descriptor",
+  "too many open files",
+  "ulimit",
+  "dateideskriptoren",
+  "socket leck"
+ ],
+ "diagnose-postgres-deadlocks-and-lock-waits": [
+  "postgres deadlock",
+  "sperren warten",
+  "lock wait",
+  "verklemmung datenbank",
+  "blockierende abfrage",
+  "pg locks",
+  "transaktion haengt"
+ ],
+ "dispose-resources-correctly-in-dotnet": [
+  "idisposable",
+  "ressourcen freigeben",
+  "using anweisung",
+  "dispose pattern",
+  "finalizer",
+  "speicherleck dotnet"
+ ],
+ "evaluate-llm-outputs-with-blind-comparisons": [
+  "llm bewerten",
+  "blindvergleich",
+  "ausgaben vergleichen",
+  "a b test sprachmodell",
+  "modellausgaben pruefen",
+  "bewertung antworten",
+  "evaluation sprachmodell"
+ ],
+ "export-csv-safely": [
+  "csv export",
+  "csv injection",
+  "tabellen exportieren",
+  "excel formeln einschleusen",
+  "csv sicher",
+  "csv datei erzeugen",
+  "komma semikolon"
+ ],
+ "fix-rust-borrow-checker-errors": [
+  "borrow checker",
+  "rust ausleihen",
+  "lebensdauern",
+  "lifetime fehler",
+  "rust besitz",
+  "rust compiler fehler",
+  "ownership"
+ ],
+ "fix-ssr-hydration-mismatches": [
+  "hydration fehler",
+  "server side rendering",
+  "hydration mismatch",
+  "ssr unterschied",
+  "next js hydration",
+  "text stimmt ueberein"
+ ],
+ "free-stuck-terminating-kubernetes-resources": [
+  "terminating haengt",
+  "namespace loeschen haengt",
+  "finalizer entfernen",
+  "ressource laesst sich loeschen",
+  "pvc terminating",
+  "haengende kubernetes ressource"
+ ],
+ "generate-accessible-pdf-documents": [
+  "barrierefreies pdf",
+  "pdf erzeugen",
+  "pdf ua",
+  "pdf tags",
+  "pdf zugaenglichkeit",
+  "pdf generieren"
+ ],
+ "generate-secure-random-tokens": [
+  "zufallszahlen",
+  "sichere zufallswerte",
+  "token erzeugen",
+  "zufaellige tokens",
+  "csprng",
+  "einmalcode erzeugen",
+  "zufall kryptografisch"
+ ],
+ "get-structured-output-from-llms": [
+  "strukturierte ausgabe",
+  "json ausgabe llm",
+  "jsonschema ausgabe",
+  "sprachmodell json",
+  "antwortformat",
+  "parser fehler llm"
+ ],
+ "handle-async-cancellation": [
+  "abbruch asynchron",
+  "cancellation token",
+  "aufgabe abbrechen",
+  "asyncio abbrechen",
+  "timeout abbrechen",
+  "kontext abbrechen",
+  "abbrechen"
+ ],
+ "handle-browser-back-forward-cache": [
+  "zurueck button",
+  "bfcache",
+  "browser verlauf",
+  "seite cache zurueck",
+  "zurueck navigation"
+ ],
+ "handle-client-ip-behind-proxies": [
+  "client ip hinter proxy",
+  "x forwarded for",
+  "echte ip adresse",
+  "ip hinter load balancer",
+  "vertrauenswuerdiger proxy",
+  "ip adresse ermitteln"
+ ],
+ "handle-errors-idiomatically-in-go": [
+  "go fehlerbehandlung",
+  "error wrapping",
+  "fehler go",
+  "errors is as",
+  "go error umgang",
+  "panic error"
+ ],
+ "handle-errors-in-rust": [
+  "rust fehlerbehandlung",
+  "result typ",
+  "anyhow thiserror",
+  "fragezeichen operator",
+  "rust fehler",
+  "unwrap vermeiden"
+ ],
+ "handle-http-redirects-in-clients": [
+  "weiterleitungen",
+  "redirect folgen",
+  "http umleitung",
+  "301 302",
+  "redirect schleife",
+  "http client redirects"
+ ],
+ "handle-json-serialization-in-dotnet": [
+  "json serialisierung dotnet",
+  "system text json",
+  "newtonsoft",
+  "json konverter",
+  "serialisierung fehler",
+  "enum json"
+ ],
+ "handle-large-json-integers": [
+  "grosse zahlen json",
+  "integer ueberlauf javascript",
+  "bigint json",
+  "zahl verliert genauigkeit",
+  "64 bit ids json",
+  "json zahlen praezision"
+ ],
+ "handle-late-and-out-of-order-events": [
+  "verspaetete ereignisse",
+  "ereignisse falsche reihenfolge",
+  "out of order",
+  "watermark",
+  "event zeit",
+  "spaet eintreffende events",
+  "reihenfolge ereignisse"
+ ],
+ "handle-mobile-app-background-execution": [
+  "app hintergrund",
+  "hintergrundausfuehrung",
+  "ios hintergrund",
+  "android hintergrunddienst",
+  "hintergrundaufgaben app",
+  "app wird beendet"
+ ],
+ "handle-node-process-errors": [
+  "node prozess fehler",
+  "unhandled rejection",
+  "uncaught exception",
+  "node abstuerze",
+  "promise ablehnung",
+  "node beendet sich"
+ ],
+ "handle-null-in-sql-queries": [
+  "null sql",
+  "null werte",
+  "three valued logic",
+  "not null",
+  "null vergleichen",
+  "is null",
+  "drei wertige logik"
+ ],
+ "handle-signals-and-pid1-in-containers": [
+  "signale container",
+  "pid 1",
+  "sigterm",
+  "container beenden",
+  "zombie prozesse",
+  "anwendung beendet sich sauber",
+  "docker stop dauert"
+ ],
+ "handle-sqlite-concurrency": [
+  "sqlite gleichzeitig",
+  "database is locked",
+  "sqlite sperre",
+  "wal modus",
+  "sqlite mehrere schreiber",
+  "sqlite busy"
+ ],
+ "handle-windows-paths-and-file-locks": [
+  "windows pfade",
+  "datei gesperrt",
+  "pfadlaenge",
+  "dateisperre windows",
+  "backslash",
+  "datei wird verwendet",
+  "laufwerksbuchstabe"
+ ],
+ "harden-container-runtime-security": [
+  "container absichern",
+  "container haerten",
+  "rootless",
+  "capabilities",
+  "seccomp",
+  "privilegierter container",
+  "docker sicherheit"
+ ],
+ "implement-i18n-pluralization-and-formatting": [
+  "mehrsprachigkeit",
+  "internationalisierung",
+  "pluralformen",
+  "datum formatieren",
+  "uebersetzung",
+  "lokalisierung",
+  "zahlenformat sprache"
+ ],
+ "implement-long-running-operations-api": [
+  "lange laufende operation",
+  "status abfragen",
+  "202 accepted",
+  "job status",
+  "polling endpunkt"
+ ],
+ "implement-postgres-full-text-search": [
+  "volltextsuche",
+  "postgres suche",
+  "tsvector",
+  "trigramm",
+  "suchfunktion datenbank",
+  "textsuche postgres"
+ ],
+ "implement-push-notifications-reliably": [
+  "push benachrichtigungen",
+  "benachrichtigungen aufs handy",
+  "fcm apns",
+  "push token",
+  "push zustellung",
+  "mitteilungen senden mobil"
+ ],
+ "implement-soft-deletes-correctly": [
+  "soft delete",
+  "weich loeschen",
+  "geloescht markieren",
+  "loeschen markieren",
+  "papierkorb",
+  "logisches loeschen",
+  "deleted at"
+ ],
+ "implement-totp-two-factor-authentication": [
+  "zweifaktor",
+  "2fa",
+  "totp",
+  "authenticator app",
+  "einmalpasswort",
+  "backup codes",
+  "zweistufige anmeldung"
+ ],
+ "improve-interaction-to-next-paint": [
+  "inp",
+  "interaktion reaktionszeit",
+  "seite reagiert traege",
+  "langsame klicks",
+  "core web vitals interaktion",
+  "lange tasks"
+ ],
+ "inject-faults-to-test-resilience": [
+  "fehlerinjektion",
+  "chaos engineering",
+  "ausfaelle simulieren",
+  "chaos test",
+  "resilienz testen",
+  "fault injection",
+  "ausfallsicherheit pruefen"
+ ],
+ "load-web-fonts-efficiently": [
+  "schriftarten laden",
+  "webfonts",
+  "font display",
+  "fonts ladezeit",
+  "schrift flackert",
+  "woff2",
+  "schriftart performance"
+ ],
+ "log-efficiently-with-dotnet-ilogger": [
+  "ilogger",
+  "logging dotnet",
+  "strukturiertes logging dotnet",
+  "log performance",
+  "loggermessage",
+  "dotnet logs"
+ ],
+ "make-ml-training-reproducible": [
+  "reproduzierbares modelltraining",
+  "seed setzen",
+  "ml experiment reproduzierbar",
+  "zufallssaat",
+  "deterministisches modelltraining",
+  "modelltraining wiederholbar"
+ ],
+ "manage-blazor-server-circuits-and-state": [
+  "blazor circuit",
+  "blazor zustand",
+  "verbindung abgebrochen blazor",
+  "blazor server speicher",
+  "signalr verbindung",
+  "circuit verloren"
+ ],
+ "manage-focus-in-dialogs-and-spa-navigation": [
+  "fokus verwalten",
+  "fokusfalle",
+  "dialog fokus",
+  "spa navigation fokus",
+  "tastatur fokus",
+  "modal fokus",
+  "fokus zuruecksetzen"
+ ],
+ "manage-git-submodules-and-subtrees": [
+  "git submodule",
+  "untermodule",
+  "subtree",
+  "submodule aktualisieren",
+  "verschachtelte repositories",
+  "submodule zeigt falschen stand"
+ ],
+ "manage-go-modules-and-versions": [
+  "go module",
+  "go mod",
+  "go abhaengigkeiten",
+  "modulversionen",
+  "replace direktive",
+  "go versionen",
+  "go mod tidy"
+ ],
+ "manage-helm-releases-safely": [
+  "helm release",
+  "helm upgrade",
+  "helm rollback",
+  "helm chart",
+  "kubernetes paket",
+  "helm fehler"
+ ],
+ "manage-httpclient-lifetimes-in-dotnet": [
+  "httpclient lebensdauer",
+  "httpclientfactory",
+  "socket erschoepfung dotnet",
+  "dns aenderung httpclient",
+  "httpclient wiederverwenden"
+ ],
+ "manage-python-dependencies-with-lockfiles": [
+  "python abhaengigkeiten",
+  "lockfile",
+  "requirements pinnen",
+  "pip tools",
+  "poetry uv",
+  "reproduzierbare installation",
+  "pakete festschreiben"
+ ],
+ "manage-tls-certificates": [
+  "zertifikat erneuern",
+  "tls zertifikat",
+  "zertifikat laeuft",
+  "lets encrypt",
+  "certbot",
+  "ssl zertifikat",
+  "zertifikatskette"
+ ],
+ "meet-color-contrast-requirements": [
+  "farbkontrast",
+  "kontrast pruefen",
+  "wcag kontrast",
+  "schriftkontrast",
+  "lesbarkeit farben",
+  "barrierefreiheit farben"
+ ],
+ "model-slowly-changing-dimensions": [
+  "sich langsam aendernde dimensionen",
+  "scd typ 2",
+  "dimensionstabelle",
+  "historisierung",
+  "data warehouse historie",
+  "stammdaten historisieren"
+ ],
+ "normalize-line-endings-with-gitattributes": [
+  "zeilenenden",
+  "crlf lf",
+  "gitattributes",
+  "windows linux zeilenumbruch",
+  "zeilenumbrueche vereinheitlichen",
+  "autocrlf",
+  "umbrueche"
+ ],
+ "optimize-largest-contentful-paint": [
+  "lcp",
+  "ladezeit verbessern",
+  "groesster inhalt",
+  "seite laedt langsam",
+  "hero bild laden",
+  "core web vitals laden",
+  "pagespeed"
+ ],
+ "package-python-projects": [
+  "python paket bauen",
+  "pyproject",
+  "python projekt verpacken",
+  "wheel",
+  "pip installierbar",
+  "pypi vorbereiten",
+  "setup py"
+ ],
+ "partition-large-postgres-tables": [
+  "tabelle partitionieren",
+  "postgres partitionen",
+  "riesige tabelle",
+  "partitionierung postgres",
+  "alte daten abtrennen",
+  "table partitioning"
+ ],
+ "plan-dns-changes-and-migrations": [
+  "dns umzug",
+  "dns aenderung",
+  "domain umziehen",
+  "ttl senken",
+  "dns migration",
+  "nameserver wechsel",
+  "dns planen"
+ ],
+ "prevent-application-deadlocks": [
+  "verklemmung",
+  "deadlock vermeiden",
+  "threads blockieren sich",
+  "sperrreihenfolge",
+  "anwendung haengt",
+  "lock ordering",
+  "verklemmung threads"
+ ],
+ "prevent-data-leakage-in-ml-training": [
+  "datenleck ml modell",
+  "data leakage",
+  "testdaten modell",
+  "zielgroesse leak",
+  "testdaten verunreinigt",
+  "modell gut",
+  "gute metriken"
+ ],
+ "prevent-email-header-injection": [
+  "mail header injection",
+  "email injection",
+  "zeilenumbruch mail",
+  "kontaktformular missbrauch",
+  "header einschleusen",
+  "spam formular"
+ ],
+ "prevent-goroutine-leaks": [
+  "goroutine leck",
+  "goroutinen",
+  "speicherleck go",
+  "go haengt",
+  "goroutines nehmen",
+  "channel blockiert"
+ ],
+ "prevent-ldap-injection": [
+  "ldap injection",
+  "ldap filter",
+  "verzeichnisdienst",
+  "active directory abfrage",
+  "ldap eingaben escapen"
+ ],
+ "prevent-nosql-injection": [
+  "nosql injection",
+  "mongodb injection",
+  "operator injection",
+  "mongodb abfrage eingabe",
+  "dollar operator"
+ ],
+ "process-json-with-jq": [
+  "json kommandozeile",
+  "json filtern",
+  "json umformen shell",
+  "json verarbeiten terminal"
+ ],
+ "process-large-files-in-chunks": [
+  "grosse dateien verarbeiten",
+  "dateien stuecken",
+  "streaming verarbeiten",
+  "speicher sparen datei",
+  "chunks",
+  "riesige datei lesen",
+  "zeilenweise lesen"
+ ],
+ "process-user-images-safely": [
+  "bilder hochladen",
+  "bildverarbeitung",
+  "bild sicher verarbeiten",
+  "exif entfernen",
+  "bomben bilder",
+  "thumbnails erzeugen",
+  "nutzerbilder"
+ ],
+ "protect-tokens-on-mobile-devices": [
+  "token handy",
+  "keychain",
+  "keystore",
+  "tokens app speichern",
+  "mobile app token sicher",
+  "refresh token mobil",
+  "secure storage"
+ ],
+ "publish-npm-packages-correctly": [
+  "npm paket veroeffentlichen",
+  "npm publish",
+  "paket veroeffentlichen",
+  "package json exports",
+  "npm bibliothek",
+  "paketmanager veroeffentlichen"
+ ],
+ "query-geospatial-data-with-postgis": [
+  "postgis",
+  "geodaten",
+  "geodatenabfrage",
+  "umkreissuche",
+  "raeumliche abfrage",
+  "koordinaten datenbank",
+  "gps daten abfragen"
+ ],
+ "query-postgres-jsonb-efficiently": [
+  "jsonb",
+  "json postgres",
+  "jsonb index",
+  "gin index",
+  "json abfragen datenbank",
+  "dokumente postgres"
+ ],
+ "read-spreadsheet-files-safely": [
+  "excel lesen",
+  "tabellenkalkulation lesen",
+  "xlsx",
+  "excel datei import",
+  "excel makros",
+  "xlsx sicher lesen",
+  "tabellen einlesen"
+ ],
+ "redact-secrets-and-pii-in-logs": [
+  "geheimnisse logs",
+  "logs bereinigen",
+  "passwoerter log",
+  "personenbezogene daten log",
+  "log schwaerzen",
+  "sensible daten log",
+  "maskieren"
+ ],
+ "reduce-cumulative-layout-shift": [
+  "layout springt",
+  "cls",
+  "layoutverschiebung",
+  "seite ruckelt beim laden",
+  "springende elemente",
+  "bilder groesse",
+  "layout verschiebt sich"
+ ],
+ "reduce-rust-compile-times": [
+  "rust kompilieren langsam",
+  "kompilierzeit",
+  "cargo build langsam",
+  "rust build schneller",
+  "kompilierzeit verkuerzen",
+  "linker mold",
+  "sccache"
+ ],
+ "reindex-search-without-downtime": [
+  "suchindex neu aufbauen",
+  "index neu bauen ausfall",
+  "elasticsearch reindex",
+  "alias umschalten",
+  "suchindex migrieren",
+  "opensearch"
+ ],
+ "reload-kubernetes-config-and-secrets": [
+  "konfiguration neu laden",
+  "configmap aktualisieren",
+  "secret aktualisieren pod",
+  "pods neu starten config",
+  "config aenderung kubernetes",
+  "umgebungsvariablen aktualisieren"
+ ],
+ "replace-text-across-codebases-safely": [
+  "suchen ersetzen",
+  "massenaenderung code",
+  "text ersetzen projekt",
+  "sed",
+  "regex ersetzen",
+  "refactoring skript",
+  "codemod"
+ ],
+ "rerun-etl-jobs-safely": [
+  "etl wiederholen",
+  "job erneut ausfuehren",
+  "pipeline neu starten",
+  "idempotenter job",
+  "datenpipeline wiederholen",
+  "airflow wiederholen",
+  "nachladen"
+ ],
+ "resolve-esm-and-commonjs-interop": [
+  "esm commonjs",
+  "require import fehler",
+  "module fehler node",
+  "cannot use import statement",
+  "dual package",
+  "import export node"
+ ],
+ "resolve-git-merge-conflicts-safely": [
+  "merge konflikt",
+  "konflikte loesen",
+  "git konflikt",
+  "rebase konflikt",
+  "zusammenfuehren konflikte",
+  "konfliktmarker",
+  "mergekonflikt"
+ ],
+ "restrict-traffic-with-network-policies": [
+  "netzwerkrichtlinien",
+  "kubernetes netzwerk einschraenken",
+  "pods abschotten",
+  "traffic beschraenken",
+  "networkpolicy",
+  "pod kommunikation einschraenken",
+  "netzwerkregeln"
+ ],
+ "rewrite-git-history-safely": [
+  "git historie umschreiben",
+  "commit entfernen",
+  "geheimnis git entfernen",
+  "filter repo",
+  "force push",
+  "rebase interaktiv",
+  "history bereinigen",
+  "commits zusammenfassen"
+ ],
+ "route-traffic-with-kubernetes-ingress": [
+  "ingress",
+  "kubernetes routing",
+  "ingress controller",
+  "traffic leiten kubernetes",
+  "pfad routing",
+  "host routing",
+  "lastverteilung kubernetes"
+ ],
+ "run-apps-as-windows-services": [
+  "windows dienst",
+  "dienst betreiben",
+  "windows service",
+  "nssm",
+  "dienst installieren",
+  "dienst startet",
+  "hintergrunddienst windows"
+ ],
+ "run-ef-core-migrations-in-production": [
+  "ef core migration",
+  "datenbank migration produktion",
+  "migrationen ausfuehren",
+  "datenbankmigration produktion",
+  "entity framework migration",
+  "migrationsskript"
+ ],
+ "run-large-data-backfills-safely": [
+  "backfill",
+  "daten nachtraeglich befuellen",
+  "grosse datenmigration",
+  "massenupdate",
+  "nachtraegliche befuellung",
+  "batch update",
+  "alte datensaetze aktualisieren"
+ ],
+ "run-mutation-testing": [
+  "mutationstests",
+  "mutation testing",
+  "testqualitaet pruefen",
+  "tests wirksam",
+  "mutanten",
+  "testabdeckung aussagekraeftig",
+  "stryker pitest"
+ ],
+ "run-python-cpu-work-in-parallel": [
+  "python parallel",
+  "multiprocessing",
+  "gil",
+  "rechenintensiv python",
+  "prozesspool",
+  "python schneller mehrere kerne",
+  "parallelisieren"
+ ],
+ "run-scheduled-jobs-safely": [
+  "geplante jobs",
+  "cronjob",
+  "cron",
+  "zeitgesteuerte aufgaben",
+  "zeitplan",
+  "jobs doppelt",
+  "scheduler",
+  "periodische aufgaben"
+ ],
+ "run-stateful-workloads-on-kubernetes": [
+  "statefulset",
+  "datenbank kubernetes",
+  "persistente volumes",
+  "zustandsbehaftet kubernetes",
+  "pvc",
+  "stateful anwendungen",
+  "speicher kubernetes"
+ ],
+ "run-subprocesses-safely-in-python": [
+  "subprocess",
+  "prozess starten python",
+  "shell befehl python",
+  "popen",
+  "kommando ausfuehren python",
+  "subprozess aufrufen"
+ ],
+ "sample-traces-cost-effectively": [
+  "tracing sampling",
+  "traces sampling",
+  "trace kosten",
+  "tail sampling",
+  "verteiltes tracing",
+  "opentelemetry sampling",
+  "traces reduzieren"
+ ],
+ "scope-cloud-iam-least-privilege": [
+  "iam",
+  "minimale rechte cloud",
+  "zugriffsrechte cloud",
+  "least privilege",
+  "berechtigungen aws",
+  "rollen richtlinien",
+  "cloud rechte begrenzen"
+ ],
+ "scope-kubernetes-rbac": [
+  "rbac",
+  "kubernetes rechte",
+  "rollen kubernetes",
+  "serviceaccount",
+  "clusterrolebinding",
+  "berechtigungen cluster",
+  "kubernetes zugriff beschraenken"
+ ],
+ "secure-electron-apps": [
+  "electron",
+  "desktop app web technologie",
+  "electron sicherheit",
+  "contextisolation",
+  "nodeintegration",
+  "preload skript",
+  "electron absichern"
+ ],
+ "secure-file-download-responses": [
+  "datei download absichern",
+  "content disposition",
+  "download header",
+  "dateien ausliefern",
+  "download sicher",
+  "mime sniffing",
+  "dateiname download"
+ ],
+ "secure-s3-buckets-and-presigned-urls": [
+  "s3 bucket",
+  "bucket oeffentlich",
+  "presigned url",
+  "vorsignierte url",
+  "objektspeicher absichern",
+  "s3 berechtigungen",
+  "bucket richtlinie"
+ ],
+ "secure-websocket-connections": [
+  "websocket absichern",
+  "websocket authentifizierung",
+  "origin pruefen websocket",
+  "wss",
+  "websocket sicherheit",
+  "cswsh",
+  "echtzeit verbindung"
+ ],
+ "send-transactional-email-reliably": [
+  "transaktionsmails",
+  "e mail versenden",
+  "mails zuverlaessig senden",
+  "bestaetigungsmail",
+  "bounce",
+  "mail queue",
+  "mail zustellung",
+  "e mail verschicken"
+ ],
+ "serve-http-range-requests": [
+  "range requests",
+  "teilweise download",
+  "video streaming http",
+  "206 partial content",
+  "bereichsanfragen",
+  "download fortsetzen",
+  "seek video"
+ ],
+ "serve-ml-models-in-production": [
+  "modell ausliefern",
+  "ml modell produktion",
+  "inference server",
+  "modellbereitstellung",
+  "modell deployment",
+  "batching inferenz"
+ ],
+ "serve-server-sent-events": [
+  "server sent events",
+  "sse",
+  "eventsource",
+  "live updates",
+  "server push",
+  "strom ereignissen",
+  "echtzeit aktualisierung"
+ ],
+ "set-container-resource-limits": [
+  "container ressourcen",
+  "speicher begrenzen container",
+  "cpu limit",
+  "memory limit",
+  "requests limits",
+  "oomkill",
+  "ressourcen begrenzen",
+  "speicherverbrauch container"
+ ],
+ "set-go-http-server-timeouts": [
+  "go http server timeout",
+  "slowloris",
+  "readheadertimeout",
+  "go server zeitlimit",
+  "http server absichern go",
+  "timeouts go"
+ ],
+ "set-grpc-deadlines-and-retries": [
+  "grpc deadline",
+  "grpc wiederholungen",
+  "grpc timeout",
+  "zeitueberschreitung grpc",
+  "grpc retry",
+  "grpc fehlercodes"
+ ],
+ "set-linux-file-permissions": [
+  "dateirechte linux",
+  "chmod",
+  "chown",
+  "berechtigungen dateien",
+  "umask",
+  "zugriffsrechte linux",
+  "setuid",
+  "dateiberechtigungen"
+ ],
+ "set-security-response-headers": [
+  "sicherheitsheader",
+  "security headers",
+  "hsts",
+  "content security policy",
+  "csp",
+  "x frame options",
+  "http header sicherheit",
+  "antwort header"
+ ],
+ "set-up-pre-commit-hooks": [
+  "pre commit hooks",
+  "git hooks",
+  "commit pruefungen",
+  "husky",
+  "lint commit",
+  "automatische pruefung commit",
+  "hooks einrichten"
+ ],
+ "ship-mobile-app-releases-safely": [
+  "app release",
+  "app store veroeffentlichen",
+  "mobile release",
+  "staged rollout app",
+  "testflight",
+  "play store",
+  "app veroeffentlichen"
+ ],
+ "size-database-connection-pools": [
+  "verbindungspool",
+  "connection pool groesse",
+  "pool groesse datenbank",
+  "datenbankverbindungen",
+  "pool erschoepft",
+  "max connections",
+  "pgbouncer",
+  "poolgroesse"
+ ],
+ "speed-up-slow-ci-pipelines": [
+  "ci schneller",
+  "pipeline langsam",
+  "build dauert lange",
+  "ci beschleunigen",
+  "pipeline optimieren",
+  "tests parallelisieren",
+  "build zeit verkuerzen"
+ ],
+ "split-javascript-bundles": [
+  "bundle aufteilen",
+  "code splitting",
+  "bundle gross",
+  "javascript groesse",
+  "lazy loading",
+  "webpack bundle",
+  "tree shaking",
+  "dynamic import"
+ ],
+ "spread-pods-across-nodes-and-zones": [
+  "pods verteilen",
+  "topology spread",
+  "anti affinity",
+  "verfuegbarkeitszonen",
+  "replikate verteilen",
+  "pods knoten verteilen",
+  "hochverfuegbarkeit kubernetes"
+ ],
+ "store-large-files-with-git-lfs": [
+  "git lfs",
+  "grosse dateien git",
+  "binaerdateien repository",
+  "repository gross",
+  "lfs",
+  "grosse dateien versionieren"
+ ],
+ "stream-large-http-responses": [
+  "grosse antworten streamen",
+  "streaming antwort",
+  "chunked",
+  "speicher sparen response",
+  "grosse downloads",
+  "antwort stueckweise"
+ ],
+ "support-universal-links-and-app-links": [
+  "universal links",
+  "app links",
+  "deep links",
+  "apple app site association",
+  "assetlinks",
+  "links app oeffnen",
+  "verknuepfung app web"
+ ],
+ "sync-files-with-rsync-safely": [
+  "rsync",
+  "dateien synchronisieren",
+  "ordner abgleichen",
+  "backup kopieren",
+  "delete flag",
+  "dateien spiegeln",
+  "verzeichnis sync"
+ ],
+ "test-aspnetcore-apis-with-webapplicationfactory": [
+  "webapplicationfactory",
+  "integrationstests asp net",
+  "tests dotnet",
+  "testserver",
+  "asp net testen"
+ ],
+ "test-async-code-reliably": [
+  "asynchronen code testen",
+  "async tests",
+  "tests zeit",
+  "fake timers",
+  "wartezeiten tests",
+  "sleep tests",
+  "asynchrone tests flaky"
+ ],
+ "track-application-errors": [
+  "fehler verfolgen",
+  "fehlerberichte",
+  "sentry",
+  "exception tracking",
+  "fehler produktivsystem",
+  "absturzberichte",
+  "fehlermonitoring",
+  "fehler nachverfolgen"
+ ],
+ "tune-postgres-autovacuum-and-bloat": [
+  "autovacuum",
+  "tabellen aufgeblaeht",
+  "bloat",
+  "vacuum",
+  "postgres speicher waechst",
+  "tote tupel",
+  "aufblaehung",
+  "vacuum full"
+ ],
+ "type-check-python-with-mypy-or-pyright": [
+  "mypy",
+  "pyright",
+  "python typen",
+  "typannotationen",
+  "typpruefung python",
+  "type hints",
+  "statische typpruefung"
+ ],
+ "upgrade-postgres-major-versions": [
+  "postgres upgrade",
+  "major version",
+  "pg upgrade",
+  "datenbank version aktualisieren",
+  "postgres update",
+  "upgrade datenverlust",
+  "logische replikation upgrade"
+ ],
+ "upload-large-files-resumably": [
+  "grosse dateien hochladen",
+  "upload fortsetzen",
+  "resumable upload",
+  "tus",
+  "chunked upload",
+  "teilen hochladen",
+  "upload abbruch"
+ ],
+ "use-atomics-and-memory-ordering": [
+  "atomare operationen",
+  "memory ordering",
+  "lock free",
+  "speicherordnung",
+  "atomics",
+  "compare and swap",
+  "speichermodell"
+ ],
+ "use-authenticated-encryption-correctly": [
+  "authentifizierte verschluesselung",
+  "aes gcm",
+  "verschluesseln",
+  "nonce",
+  "aead",
+  "chacha20",
+  "daten verschluesseln",
+  "iv wiederverwendung"
+ ],
+ "use-dotnet-dependency-injection-lifetimes": [
+  "dependency injection",
+  "lebensdauer scoped singleton",
+  "di container",
+  "scoped transient",
+  "abhaengigkeitsinjektion",
+  "captive dependency"
+ ],
+ "use-etags-for-optimistic-concurrency": [
+  "etag",
+  "optimistische sperre",
+  "lost update",
+  "gleichzeitige bearbeitung",
+  "if match",
+  "versionsfeld",
+  "konflikt beim speichern",
+  "412"
+ ],
+ "use-java-virtual-threads-correctly": [
+  "virtual threads",
+  "virtuelle threads",
+  "java threads",
+  "loom",
+  "pinning",
+  "thread pool java",
+  "java nebenlaeufigkeit"
+ ],
+ "use-materialized-views": [
+  "materialisierte sicht",
+  "materialized view",
+  "view aktualisieren",
+  "vorberechnete abfrage",
+  "refresh materialized",
+  "aggregat vorberechnen"
+ ],
+ "use-nullable-reference-types-in-csharp": [
+  "nullable reference types",
+  "nullreferenceexception",
+  "csharp null",
+  "null warnungen",
+  "nullbare referenztypen",
+  "c sharp nullable"
+ ],
+ "use-redis-expiry-and-eviction-correctly": [
+  "redis ablauf",
+  "ttl redis",
+  "eviction",
+  "maxmemory",
+  "redis speicher voll",
+  "schluessel laufen",
+  "redis cache verdraengung"
+ ],
+ "use-redis-streams-as-a-work-queue": [
+  "redis streams",
+  "warteschlange redis",
+  "consumer group redis",
+  "xreadgroup",
+  "nachrichten warteschlange",
+  "redis queue",
+  "arbeitsschlange"
+ ],
+ "use-sqlalchemy-sessions-correctly": [
+  "sqlalchemy session",
+  "session lebensdauer",
+  "detached instance",
+  "lazy loading fehler",
+  "sqlalchemy transaktion",
+  "orm session python"
+ ],
+ "use-ssh-securely-and-efficiently": [
+  "ssh",
+  "ssh schluessel",
+  "ssh config",
+  "jump host",
+  "bastion",
+  "agent forwarding",
+  "ssh absichern",
+  "ssh tunnel"
+ ],
+ "use-workload-identity-instead-of-static-keys": [
+  "workload identity",
+  "statische schluessel vermeiden",
+  "oidc cloud",
+  "zugangsdaten",
+  "kurzlebige zugangsdaten",
+  "service account schluessel",
+  "federation"
+ ],
+ "validate-data-quality-in-pipelines": [
+  "datenqualitaet",
+  "daten pruefen pipeline",
+  "data quality",
+  "great expectations",
+  "datenvalidierung",
+  "anomalien daten",
+  "datenform aenderung"
+ ],
+ "validate-request-payloads-strictly": [
+  "eingaben validieren",
+  "benutzereingaben validieren",
+  "request validierung",
+  "payload pruefen",
+  "eingabe validierung",
+  "unbekannte felder",
+  "eingabepruefung",
+  "jsonschema"
+ ],
+ "version-static-assets-with-content-hashes": [
+  "statische dateien versionieren",
+  "cache busting",
+  "dateiname hash",
+  "assets cachen",
+  "hash dateinamen",
+  "immutable cache",
+  "browser cache aktualisieren"
+ ],
+ "watch-files-for-changes-reliably": [
+  "dateien ueberwachen",
+  "datei aenderungen erkennen",
+  "inotify",
+  "file watcher",
+  "hot reload",
+  "dateisystem ereignisse",
+  "fsnotify"
+ ],
+ "write-accessible-forms-and-errors": [
+  "barrierefreie formulare",
+  "fehlermeldungen formular",
+  "formularfehler",
+  "label verknuepfen",
+  "formular zugaenglich",
+  "validierungsfehler anzeigen",
+  "aria describedby"
+ ],
+ "write-contract-tests-between-services": [
+  "vertragstests",
+  "contract tests",
+  "consumer driven",
+  "pact",
+  "schnittstellentests",
+  "dienste testen",
+  "vertrag testen"
+ ],
+ "write-correct-promql-queries": [
+  "promql",
+  "prometheus abfrage",
+  "rate funktion",
+  "prometheus alarm",
+  "prometheus query",
+  "histogram quantile",
+  "metriken abfragen"
+ ],
+ "write-dotnet-background-services": [
+  "hintergrunddienst dotnet",
+  "backgroundservice",
+  "hosted service",
+  "worker service",
+  "dotnet hintergrundaufgaben",
+  "timer dienst"
+ ],
+ "write-efficient-ef-core-queries": [
+  "ef core abfragen",
+  "n plus 1",
+  "entity framework performance",
+  "include laden",
+  "tracking abschalten",
+  "linq abfrage langsam",
+  "ef core langsam"
+ ],
+ "write-efficient-pandas-code": [
+  "pandas langsam",
+  "pandas schneller",
+  "dataframe performance",
+  "apply vermeiden",
+  "vektorisieren",
+  "pandas speicher",
+  "iterrows"
+ ],
+ "write-executive-summaries": [
+  "management zusammenfassung",
+  "kurzfassung geschaeftsleitung",
+  "entscheidungsvorlage",
+  "zusammenfassung vorgesetzte",
+  "executive summary",
+  "bluf"
+ ],
+ "write-in-persuasive-tone": [
+  "ueberzeugend schreiben",
+  "werbetext",
+  "verkaufstext",
+  "werbesprache",
+  "call to action",
+  "ueberzeugender ton",
+  "copywriting"
+ ],
+ "write-in-plain-technical-tone": [
+  "sachlicher ton",
+  "technisch schreiben",
+  "klare sprache",
+  "verstaendlich schreiben",
+  "technische dokumentation",
+  "schlichter stil"
+ ],
+ "write-in-warm-conversational-tone": [
+  "lockerer ton",
+  "freundlich schreiben",
+  "umgangssprachlich",
+  "persoenlicher ton",
+  "warmer ton",
+  "locker formulieren",
+  "support antworten"
+ ],
+ "write-integration-tests-with-testcontainers": [
+  "testcontainers",
+  "integrationstests datenbank",
+  "tests docker",
+  "container tests",
+  "echte datenbank test",
+  "integrationstest container"
+ ],
+ "write-landing-page-copy": [
+  "landingpage text",
+  "verkaufsseite texte",
+  "startseite texte",
+  "landingpage texten",
+  "ueberschrift webseite",
+  "webseitentexte"
+ ],
+ "write-linkedin-posts": [
+  "linkedin beitrag",
+  "linkedin post",
+  "beruflich netzwerk beitrag",
+  "karriere netzwerk post",
+  "linkedin text"
+ ],
+ "write-load-tests-that-measure-correctly": [
+  "lasttest",
+  "performance test",
+  "locust",
+  "last erzeugen",
+  "durchsatz messen",
+  "koordinierte auslassung",
+  "stresstest"
+ ],
+ "write-maintainable-github-actions-workflows": [
+  "github actions",
+  "workflow datei",
+  "ci workflow",
+  "wiederverwendbare workflows",
+  "actions pinnen",
+  "github pipeline",
+  "yaml workflow"
+ ],
+ "write-makefiles-correctly": [
+  "makefile",
+  "make ziele",
+  "phony",
+  "make abhaengigkeiten",
+  "make fehler",
+  "tabs makefile",
+  "build skript make"
+ ],
+ "write-meeting-minutes": [
+  "sitzungsprotokoll",
+  "besprechungsprotokoll",
+  "protokoll schreiben",
+  "meeting protokoll",
+  "besprechungsnotizen",
+  "aufgabenliste meeting"
+ ],
+ "write-reliable-airflow-dags": [
+  "airflow",
+  "dag",
+  "airflow aufgaben",
+  "airflow zuverlaessig",
+  "airflow wiederholung",
+  "scheduler airflow",
+  "datenpipeline orchestrieren"
+ ],
+ "write-research-briefs": [
+  "recherchebericht",
+  "kurzrecherche",
+  "lagebild",
+  "recherche zusammenfassen",
+  "research brief",
+  "analysebericht kurz"
+ ],
+ "write-robust-bash-scripts": [
+  "bash skript",
+  "shell skript",
+  "set e",
+  "skript robust",
+  "bash fehlerbehandlung",
+  "shellcheck",
+  "skript fehlerhaft"
+ ],
+ "write-small-secure-dockerfiles": [
+  "docker image verkleinern",
+  "dockerfile",
+  "image kleiner",
+  "multi stage",
+  "dockerfile sicher",
+  "schlankes image",
+  "docker image gross",
+  "basis image"
+ ],
+ "write-stable-playwright-e2e-tests": [
+  "playwright",
+  "e2e tests",
+  "end to end tests",
+  "browser tests stabil",
+  "ui tests flaky",
+  "locator",
+  "testautomatisierung browser"
+ ],
+ "write-systemd-services": [
+  "systemd",
+  "service datei",
+  "unit datei",
+  "dienst linux",
+  "systemctl",
+  "autostart linux",
+  "restart policy",
+  "daemon einrichten"
+ ],
+ "write-tamper-evident-audit-logs": [
+  "audit log",
+  "manipulationssicher",
+  "pruefprotokoll",
+  "revisionssicher",
+  "hash kette",
+  "protokoll aenderbar",
+  "auditprotokoll"
+ ],
+ "write-terraform-changes-safely": [
+  "terraform",
+  "infrastruktur code",
+  "plan apply",
+  "terraform state",
+  "tfstate",
+  "terraform aenderungen",
+  "drift"
+ ],
+ "write-upserts-correctly": [
+  "upsert",
+  "insert or update",
+  "on conflict",
+  "merge statement",
+  "einfuegen aktualisieren",
+  "doppelte zeilen upsert",
+  "unique constraint upsert"
+ ],
+ "write-useful-structured-logs": [
+  "strukturierte logs",
+  "json logs",
+  "logging korrelation",
+  "log felder",
+  "correlation id",
+  "logs nuetzlich",
+  "protokollierung strukturiert"
+ ],
+ "write-x-threads": [
+  "x thread",
+  "twitter thread",
+  "tweet schreiben",
+  "kurzbeitrag x",
+  "beitrag x",
+  "tweets planen"
+ ]
+}
