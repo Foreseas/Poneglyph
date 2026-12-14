@@ -103,10 +103,13 @@ class FixtureCatalogRankingTests(unittest.TestCase):
 
     def test_german_function_words_do_not_match(self):
         # Before P17 this query matched handle-text-and-unicode through "und" alone.
-        self.assertEqual(self.catalog.browse(query="Passwörter sicher speichern und prüfen")["total"], 0)
+        found = self.catalog.browse(query="Passwörter sicher speichern und prüfen")["skills"]
+        self.assertEqual(found[0]["id"], "store-and-verify-passwords")
+        self.assertFalse({"und"} & {term for hit in found for term in hit["matched_terms"]})
         hits = self.catalog.browse(query="Wie speichere ich Passwörter mit argon2")["skills"]
-        self.assertEqual([(hit["id"], hit["matched_terms"]) for hit in hits],
-                         [("store-and-verify-passwords", ["argon2"])])
+        self.assertEqual([hit["id"] for hit in hits], ["store-and-verify-passwords"])
+        self.assertTrue({"argon2"} <= set(hits[0]["matched_terms"]))
+        self.assertFalse({"wie", "ich", "mit"} & set(hits[0]["matched_terms"]))
 
     def test_multi_word_queries_match_only_part_of_the_catalog(self):
         for query in [query for query in FIXTURE_TOP_ONE if len(query.split()) > 1]:

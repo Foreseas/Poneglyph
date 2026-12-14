@@ -234,6 +234,7 @@ class SkillCatalog:
         identity = [(s.id, s.fingerprint) for s in sorted(skills, key=lambda s: s.id)]
         self.fingerprint = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
         self._ranker: Ranker | None = None
+        self._index_ranker: Any = None
 
     def __len__(self) -> int:
         return len(self._skills)
@@ -252,6 +253,62 @@ class SkillCatalog:
                 ))
             self._ranker = Ranker(documents)
         return self._ranker
+
+    def _get_index_ranker(self):
+        """The ranker the CLI and the web UI use (German and English folding, glossary, synonyms)."""
+        if self._index_ranker is None:
+            from poneglyph.frontmatter import first_heading
+            from poneglyph.index import lexicon
+            from poneglyph.index_search import IndexRanker, body_vocabulary, entry_flags, expansions, synonym_words
+            words = lexicon()
+            entries = []
+            for skill in self._skills.values():
+                summary = skill.summary()
+                entry = {"key": skill.id, "id": skill.id, "title": first_heading(skill.body) or skill.id,
+                         "description": summary["description"], "tags": summary["tags"], "categories": ["library"],
+                         "example_task": summary["example_task"], "kind": "skill", "body": skill.body}
+                entry.update(entry_flags(entry, words))
+                entry["synonyms"] = synonym_words(entry, words)
+                entry["expansions"] = expansions(entry, words)
+                entries.append(entry)
+            self._index_ranker = IndexRanker(entries, words, body_vocabulary(e["body"] for e in entries))
+        return self._index_ranker
+
+    def _rank(self, query: str, candidates: list, context: str) -> list[dict[str, Any]]:
+        """Ranked hits of the candidates, each with a "low_confidence" flag.
+
+        As in the CLI, leading hits that only share a coincidental word with the query are dropped, so a
+        query without a matching skill returns no hits (a variant the query names always qualifies)."""
+        from poneglyph.variants import variant_from, variant_keys
+        ranker = self._get_index_ranker()
+        hits = ranker.rank(query, [skill.id for skill in candidates])
+        catalog = [(skill.id, variant_from(skill.metadata)) for skill in candidates]
+        named = variant_keys(catalog, query, context) if hits and any(v for _, v in catalog) else set()
+        if hits and not ranker.is_confident(hits[0]) and hits[0]["key"] not in named:
+            start = next((i for i, hit in enumerate(hits)
+                          if ranker.is_confident(hit) or hit["key"] in named), len(hits))
+            hits = hits[start:]
+        for hit in hits:
+            hit["low_confidence"] = ranker.is_weak(hit)
+        return hits
+
+    def _fallback_matches(self, query: str, candidates: list, context: str) -> list[dict[str, Any]]:
+        """Matches of the multilingual ranker, used when the plain word ranker found no strong match.
+
+        It folds German and English, knows a glossary and per-skill synonyms, and drops coincidental leaders.
+        Empty when it has no real match either; the plain ranker's weak matches then stay as they are."""
+        try:
+            hits = self._rank(query, candidates, context)
+        except QueryError:
+            return []
+        matches = []
+        for hit in hits:
+            summary = self._skills[hit["key"]].summary()
+            summary.update(score=hit["score"], matched_terms=hit["matched_terms"])
+            summary["low_confidence"] = hit["low_confidence"]
+            summary["match_quality"] = "weak" if summary["low_confidence"] else "strong"
+            matches.append(summary)
+        return matches
 
     def _search_index(self) -> dict:
         """Indexed fields per skill id (0.2.4 name, used by tests)."""
@@ -294,6 +351,8 @@ class SkillCatalog:
                 summary["low_confidence"] = _weak_mcp_hit(len(hit.matched_terms), len(terms))
                 summary["match_quality"] = "weak" if summary["low_confidence"] else "strong"
                 matches.append(summary)
+            if all(match["low_confidence"] for match in matches):
+                matches = self._fallback_matches(query, candidates, context or "") or matches
             matches, notes = self._variants(matches, candidates, query, context or "")
         page = matches[offset:offset + limit]
         next_offset = offset + len(page)

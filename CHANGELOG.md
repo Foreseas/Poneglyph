@@ -21,6 +21,10 @@
 
 ### Changed
 
+- MCP `skill_search`: when the plain word ranker finds no strong match, the query is ranked again with the
+  ranker of the CLI and web UI (German and English folding, glossary, per-skill synonyms, no-match gate), so German
+  queries such as "Sitzungsprotokoll schreiben" find their skill. Queries with a strong match keep their result
+  unchanged. Tool names, parameters and the result envelope and field types are unchanged.
 - README rewritten for new users: what Poneglyph is, install with a virtual environment and pip,
   first search and open, MCP setup for any host with `setup --print-config`, and troubleshooting.
 - `setup` without a detected client now points to `setup --print-config` for other MCP hosts.
