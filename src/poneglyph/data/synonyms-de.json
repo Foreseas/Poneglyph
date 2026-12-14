@@ -1888,5 +1888,94 @@
   "kurzbeitrag x",
   "beitrag x",
   "tweets planen"
+ ],
+ "back-up-and-restore-postgres-databases": [
+  "postgres sicherung",
+  "datenbank backup",
+  "datenbank wiederherstellen",
+  "pg dump",
+  "pitr wiederherstellung",
+  "wal archivierung"
+ ],
+ "check-sale-discounts-before-buying": [
+  "rabatt pruefen",
+  "streichpreis",
+  "angebot echt",
+  "grundpreis vergleichen",
+  "sale angebot pruefen",
+  "preisverlauf pruefen"
+ ],
+ "claim-eu-flight-delay-compensation": [
+  "flugverspaetung entschaedigung",
+  "fluggastrechte",
+  "flug annulliert",
+  "ausgleichszahlung flug",
+  "verspaeteter flug"
+ ],
+ "control-search-indexing-with-robots-and-canonicals": [
+  "robots txt",
+  "noindex",
+  "kanonische url",
+  "sitemap",
+  "indexierung steuern",
+  "suchmaschine indexierung"
+ ],
+ "convert-docx-to-pdf-without-layout-shifts": [
+  "word pdf umwandeln",
+  "docx pdf konvertieren",
+  "schriftart verrutscht",
+  "schriften einbetten",
+  "pdf export word"
+ ],
+ "format-apa-7-references": [
+  "apa zitieren",
+  "literaturverzeichnis apa",
+  "quellenangabe apa",
+  "zitierweise apa",
+  "apa 7"
+ ],
+ "plan-a-household-budget": [
+  "haushaltsbudget",
+  "haushaltsplan",
+  "haushaltsbuch",
+  "monatsbudget",
+  "budget planen",
+  "notgroschen"
+ ],
+ "plan-strength-training-splits": [
+  "trainingsplan muskelaufbau",
+  "krafttraining plan",
+  "push pull legs",
+  "ganzkoerpertraining",
+  "oberkoerper unterkoerper split"
+ ],
+ "prepare-cut-contour-files-for-print": [
+  "konturschnitt",
+  "schneidekontur",
+  "aufkleber druckdatei",
+  "stanzkontur",
+  "sticker schnittlinie"
+ ],
+ "prepare-print-ready-pdfs": [
+  "druckdaten",
+  "beschnittzugabe",
+  "schnittmarken",
+  "druckfertiges pdf",
+  "pdf x",
+  "flyer druckvorlage"
+ ],
+ "render-html-to-pdf-with-headless-chrome": [
+  "html pdf erzeugen",
+  "puppeteer pdf",
+  "playwright pdf",
+  "seitenumbruch pdf",
+  "rechnung pdf html"
+ ],
+ "serve-responsive-images-efficiently": [
+  "responsive bilder",
+  "bilder optimieren webseite",
+  "srcset",
+  "lazy loading bilder",
+  "avif webp"
  ]
 }
