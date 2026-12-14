@@ -29,6 +29,17 @@
 
 ### Changed
 
+- MCP `skill_search` no longer trusts a strong hit of the plain ranker that only shares part of the query or
+  matches it in the body alone: unless the query is the hit's id, matches a hyphenated term or matches every
+  query term with one of them in id, tags or description, the no-match gate decides, and an off-topic query
+  gets an empty list. A variant family signal keeps the hits only when one of the leading hits belongs to that
+  family. Tool names, parameters, fields and types are unchanged.
+- A query that spells an entry's exact key or unique id ranks that entry first in both the CLI and MCP search,
+  ahead of its variant family default and of a conflicting context.
+- The index and the local source list are written owner-only (files 0600, a new state directory 0700) through
+  an atomic replace, since they hold copies of indexed notes.
+- `lock` and `lock --check` exit 2 instead of reporting success when a source cannot be hashed completely:
+  an unreadable file or folder, or a skill folder over the 5000-file limit. The previous lockfile is kept.
 - No-match gate: words of a skill's example task no longer count as naming the skill, and a typo repair counts
   only in the id, title, tags or synonyms. One-word queries that are one of a skill's id, title, tag or synonym
   words (`ssrf`, `retry`, `postgres`) are answered instead of rejected, and a one-word first tag ranks its
