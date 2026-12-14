@@ -224,6 +224,21 @@ def load_package(directory: Path) -> Skill:
 
 # -- catalog --------------------------------------------------------------
 
+_RANKER_CACHE: dict[tuple, Any] = {}  # (kind, catalog fingerprint[, lexicon files]) -> ranker
+_RANKER_CACHE_SIZE = 8
+
+
+def _cached_ranker(key: tuple, build: Callable[[], Any]) -> Any:
+    """A ranker for this exact catalog content, built once per process: every MCP call loads the catalog
+    again, and its fingerprint changes whenever a skill file changes, so a cached ranker is never stale."""
+    ranker = _RANKER_CACHE.get(key)
+    if ranker is None:
+        if len(_RANKER_CACHE) >= _RANKER_CACHE_SIZE:
+            _RANKER_CACHE.pop(next(iter(_RANKER_CACHE)))
+        ranker = _RANKER_CACHE[key] = build()
+    return ranker
+
+
 class SkillCatalog:
     """A captured set of skills with browse (list/search) and open."""
 
@@ -244,35 +259,43 @@ class SkillCatalog:
 
     def _get_ranker(self) -> Ranker:
         if self._ranker is None:
-            documents = []
-            for skill in self._skills.values():
-                summary = skill.summary()
-                documents.append(Document(
-                    id=skill.id, tags=summary["tags"], description=summary["description"],
-                    example=summary["example_task"] or "", body=skill.body,
-                ))
-            self._ranker = Ranker(documents)
+            self._ranker = _cached_ranker(("plain", self.fingerprint), self._build_ranker)
         return self._ranker
+
+    def _build_ranker(self) -> Ranker:
+        documents = []
+        for skill in self._skills.values():
+            summary = skill.summary()
+            documents.append(Document(
+                id=skill.id, tags=summary["tags"], description=summary["description"],
+                example=summary["example_task"] or "", body=skill.body,
+            ))
+        return Ranker(documents)
 
     def _get_index_ranker(self):
         """The ranker the CLI and the web UI use (German and English folding, glossary, synonyms)."""
         if self._index_ranker is None:
-            from poneglyph.frontmatter import first_heading
-            from poneglyph.index import lexicon
-            from poneglyph.index_search import IndexRanker, body_vocabulary, entry_flags, expansions, synonym_words
-            words = lexicon()
-            entries = []
-            for skill in self._skills.values():
-                summary = skill.summary()
-                entry = {"key": skill.id, "id": skill.id, "title": first_heading(skill.body) or skill.id,
-                         "description": summary["description"], "tags": summary["tags"], "categories": ["library"],
-                         "example_task": summary["example_task"], "kind": "skill", "body": skill.body}
-                entry.update(entry_flags(entry, words))
-                entry["synonyms"] = synonym_words(entry, words)
-                entry["expansions"] = expansions(entry, words)
-                entries.append(entry)
-            self._index_ranker = IndexRanker(entries, words, body_vocabulary(e["body"] for e in entries))
+            from poneglyph.index_search import lexicon_files
+            self._index_ranker = _cached_ranker(("multilingual", self.fingerprint, lexicon_files()),
+                                                self._build_index_ranker)
         return self._index_ranker
+
+    def _build_index_ranker(self):
+        from poneglyph.frontmatter import first_heading
+        from poneglyph.index import lexicon
+        from poneglyph.index_search import IndexRanker, body_vocabulary, entry_flags, expansions, synonym_words
+        words = lexicon()
+        entries = []
+        for skill in self._skills.values():
+            summary = skill.summary()
+            entry = {"key": skill.id, "id": skill.id, "title": first_heading(skill.body) or skill.id,
+                     "description": summary["description"], "tags": summary["tags"], "categories": ["library"],
+                     "example_task": summary["example_task"], "kind": "skill", "body": skill.body}
+            entry.update(entry_flags(entry, words))
+            entry["synonyms"] = synonym_words(entry, words)
+            entry["expansions"] = expansions(entry, words)
+            entries.append(entry)
+        return IndexRanker(entries, words, body_vocabulary(e["body"] for e in entries))
 
     def _rank(self, query: str, candidates: list, context: str) -> list[dict[str, Any]]:
         """Ranked hits of the candidates, each with a "low_confidence" flag.
