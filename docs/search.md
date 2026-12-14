@@ -94,13 +94,16 @@ standard library only; no model or network call happens per search.
   least 30 entries and its score (scaled like the gate) is below 500. The CLI appends " (weak match)" to
   that result line, the web UI shows "weak match", and `--json`, `/api/search` and the MCP tool
   `skill_search` add the field `"low_confidence": true/false` to each hit. Nothing is removed or
-  reordered. The MCP `skill_search` has no no-match gate and uses its own rule: a hit is low confidence
-  when the query has at least 3 searchable terms and the hit matched at most one of them, or when it
-  matched at most a quarter of them. `skill_list` is unchanged.
+  reordered. The MCP `skill_search` uses its own rule: a hit is low confidence when the query has at
+  least 3 searchable terms and the hit matched at most one of them, or when it matched at most a quarter
+  of them. A strong hit counts as an answer when the query is its id, matches a hyphenated term of it, or
+  matches every query term with at least one of them in its id, tags or description; otherwise the MCP
+  asks the CLI's no-match gate and returns an empty list when the gate finds no answer, unless the query
+  or context names a variant family of one of the leading hits. `skill_list` is unchanged.
   The MCP result also carries `match_quality` per hit and `confident` (see the [MCP contract](mcp-contract.md#contract)).
 
-The MCP tools keep their own 0.2 ranker (`poneglyph.search`), so `skill_search` results are
-unchanged for MCP hosts.
+The MCP tools keep their own 0.2 ranker (`poneglyph.search`) for ordering; the gate above only decides
+whether `skill_search` returns its hits or an empty list.
 
 Quality checks (read-only): `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py SET.jsonl` measures Top-1/Top-3 on a
 JSONL query set (`{"q", "expect": [ids], "lang"}`); `python3 tools/delivery_test.py` runs

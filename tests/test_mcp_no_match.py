@@ -75,6 +75,77 @@ class McpNoMatchTests(unittest.TestCase):
         self.assertEqual(self.search("how to bake sourdough bread", tags=["security"])["skills"], [])
 
 
+class PlainEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        from poneglyph.library import load_skill_catalog
+
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        env = patch.dict(os.environ, {"PONEGLYPH_CONFIG_DIR": str(root / "config")})
+        env.start()
+        self.addCleanup(env.stop)
+        # Exercise the real scoring gate above its small-catalog threshold.
+        for n in range(31):
+            name = "cobalt-pencils" if n == 0 else f"tool-{n}"
+            body = "A passing reference to apricots." if n == 0 else "A sample."
+            folder = root / name
+            folder.mkdir()
+            (folder / "SKILL.md").write_text(
+                f"---\nname: {name}\ndescription: Drawing supplies\nmetadata:\n"
+                f"  version: 1.0.0\n---\n{body}\n", encoding="utf-8"
+            )
+        self.catalog = load_skill_catalog([root])
+
+    def test_coincidental_body_hit_requires_topic_evidence(self):
+        for query in ("apricots", "apricots orchestra"):
+            with self.subTest(query=query):
+                page = self.catalog.browse(query=query)
+                self.assertEqual(page["skills"], [])
+                self.assertFalse(page["confident"])
+                self.assertEqual(page["guidance"]["reason"], "no_match")
+
+    def test_complete_metadata_hit_skips_fallback(self):
+        with patch.object(self.catalog, "_gated_hits") as fallback:
+            page = self.catalog.browse(query="cobalt pencils")
+            self.assertEqual(page["skills"][0]["id"], "cobalt-pencils")
+            self.assertTrue(page["confident"])
+            fallback.assert_not_called()
+
+
+
+class VariantEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        from poneglyph.library import load_skill_catalog
+
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        env = patch.dict(os.environ, {"PONEGLYPH_CONFIG_DIR": str(root / "config")})
+        env.start()
+        self.addCleanup(env.stop)
+        for n in range(31):  # above the gate's small-catalog threshold
+            name, extra, body = f"tool-{n}", "", "A sample."
+            if n == 0:
+                name, body = "pack-picnic-baskets", "A passing reference to apricots."
+            if n == 1:
+                name, extra = "build-forms-react", "  variant-family: framework\n  variant: react\n"
+            folder = root / name
+            folder.mkdir()
+            (folder / "SKILL.md").write_text(
+                f"---\nname: {name}\ndescription: Shop supplies\nmetadata:\n  version: 1.0.0\n{extra}---\n{body}\n",
+                encoding="utf-8")
+        self.catalog = load_skill_catalog([root])
+
+    def test_a_family_signal_without_a_matching_family_hit_does_not_keep_unrelated_hits(self):
+        for context in (None, "React project"):
+            with self.subTest(context=context):
+                page = self.catalog.browse(query="apricots orchestra mountains", context=context)
+                self.assertEqual(page["skills"], [])
+                self.assertNotIn("variants", page)
+
+
+
 if __name__ == "__main__":
     unittest.main()
 

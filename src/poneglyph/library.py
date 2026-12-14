@@ -324,8 +324,7 @@ class SkillCatalog:
 
     def _matches_of(self, hits: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
         """skill_search entries for hits of the multilingual ranker, used when the plain word ranker found
-        no strong match. It folds German and English, knows a glossary and per-skill synonyms, and drops
-        coincidental leaders. Empty when it has no real match either; the plain ranker's weak matches then stay."""
+        no strong match. Filtering the plain hits is a separate decision made by browse()."""
         matches = []
         hits = hits or []
         for hit in hits:
@@ -371,18 +370,31 @@ class SkillCatalog:
             except QueryError as error:
                 raise SkillError(str(error)) from error
             matches = []
+            anchored = False
+            normalized_id = query.strip().casefold()
             for hit in self._get_ranker().rank(terms, [skill.id for skill in candidates]):
                 summary = self._skills[hit.id].summary()
                 summary.update(score=hit.score, matched_terms=hit.matched_terms)
                 summary["low_confidence"] = _weak_mcp_hit(len(hit.matched_terms), len(terms))
                 summary["match_quality"] = "weak" if summary["low_confidence"] else "strong"
                 matches.append(summary)
-            gated = self._gated_hits(query, candidates, context or "")
-            if (gated is not None and not gated and all(match["low_confidence"] for match in matches)
-                    and not self._variant_signal(candidates, query, context or "")):
-                matches = []  # the no-match gate of the CLI: nothing in the catalog answers this query
-            elif all(match["low_confidence"] for match in matches):
-                matches = self._matches_of(gated) or matches
+                # Retain exact identifiers, preserved phrases and complete matches
+                # with evidence in id, tags or description.
+                if not summary["low_confidence"] and (
+                    hit.id == normalized_id
+                    or any("-" in term for term in hit.matched_terms)
+                    or (hit.coverage > 0 and len(hit.matched_terms) == len(terms))
+                ):
+                    anchored = True
+            # A partial overlap or a body-only hit can be labelled strong by
+            # the legacy term-count rule. Ask the multilingual ranker whether
+            # the catalog answers that query before returning such a hit.
+            if not anchored:
+                gated = self._gated_hits(query, candidates, context or "")
+                if gated is not None and not gated and not self._variant_signal(matches, query, context or ""):
+                    matches = []
+                elif all(match["low_confidence"] for match in matches):
+                    matches = self._matches_of(gated) or matches
             matches, notes = self._variants(matches, candidates, query, context or "")
         page = matches[offset:offset + limit]
         next_offset = offset + len(page)
@@ -407,11 +419,13 @@ class SkillCatalog:
                 payload["variants"] = notes  # only when a skill with a variant is involved (docs/variants.md)
         return payload
 
-    def _variant_signal(self, candidates: list, query: str, context: str) -> bool:
-        """Whether the query or the context points at a variant family that the candidates have
-        (docs/variants.md). Such a query is about the catalog, so the no-match gate keeps its hits."""
-        from poneglyph.variants import detect, variant_from
-        families = {v.family for v in (variant_from(skill.metadata) for skill in candidates) if v is not None}
+    def _variant_signal(self, matches: list, query: str, context: str) -> bool:
+        """Whether the query or the context points at a variant family that one of the leading matches
+        belongs to (docs/variants.md). Such a query is about that family, so the no-match gate keeps its
+        hits; a family the matches do not show is no evidence for them."""
+        from poneglyph.variants import CUE_WINDOW, detect, variant_from
+        families = {v.family for v in (variant_from(self._skills[m["id"]].metadata) for m in matches[:CUE_WINDOW])
+                    if v is not None}
         return bool(families) and any(family in families for family in detect(query, context))
 
     def _variants(self, matches: list, candidates: list, query: str, context: str) -> tuple[list, list]:
