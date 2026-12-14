@@ -107,6 +107,7 @@ SINGLE_TERM_MIN_SCORE = 500  # a lone topic word must name the entry (id, title,
 ONE_MATCH_MIN_SCORE = 450  # several topic words but only one of them names the entry
 LONG_QUERY_TERMS = 4  # longer questions routinely contain words no entry uses
 LONG_QUERY_MIN_SCORE = 200
+STRONG_FIELDS = ("id", "title", "tags", "synonym")  # a typo repair names an entry only through these
 WEAK_SCORE = 500  # a returned hit below this scaled score is marked low confidence
 NO_TOPIC_MIN_SCORE = 500  # only common words ("read your writes"): a high score or no answer
 EXACT_BONUS = 200.0
@@ -149,6 +150,9 @@ def stem(token: str) -> str:
         else:
             break
     return token
+
+
+_GENERIC_WORD_STEMS = frozenset(stem(w) for w in GENERIC_WORDS)
 
 
 def osa_distance(a: str, b: str, limit: int) -> int:
@@ -397,7 +401,7 @@ def split_compound(token: str, known) -> list[str] | None:
 # -- ranker -----------------------------------------------------------------
 
 class _Doc:
-    __slots__ = ("key", "id", "fields", "body_counts", "factor", "id_words", "id_text", "tag_factor", "shadowed")
+    __slots__ = ("key", "id", "fields", "body_counts", "factor", "id_words", "id_text", "tag_factor", "shadowed", "lead")
 
     def __init__(self, key, id_, fields, body_counts, factor, id_words):
         self.key, self.id, self.fields, self.body_counts, self.factor = key, id_, fields, body_counts, factor
@@ -405,6 +409,7 @@ class _Doc:
         self.id_text = " ".join(id_words)
         self.tag_factor = 1.0
         self.shadowed = False
+        self.lead = ""
 
 
 def generic_cutoff(size: int) -> float:
@@ -453,6 +458,8 @@ class IndexRanker:
                 factor *= DRAFT_FACTOR
             doc = self.docs[entry["key"]] = _Doc(entry["key"], entry["id"], fields, None, factor, id_words)
             doc.shadowed = bool(entry.get("shadowed_by"))
+            lead = words((entry.get("tags") or [""])[0])
+            doc.lead = lead[0] if len(lead) == 1 else ""  # a one-word first tag names the topic ("ssrf")
             tag_count = len(entry.get("tags") or [])
             if tag_count > TAG_LIST_SIZE:
                 doc.tag_factor = max(MIN_TAG_FACTOR, math.sqrt(TAG_LIST_SIZE / tag_count))
@@ -566,6 +573,8 @@ class IndexRanker:
                 points *= doc.tag_factor
             others += points
             best = max(best, points)
+        if alt.token == doc.lead and alt.kind == "query":
+            best = max(best, WEIGHTS["id"])
         if best:
             return (best + MULTI_FIELD_BONUS * (others - best)) * alt.factor, True
         body = self._body(doc)
@@ -609,15 +618,30 @@ class IndexRanker:
 
     def _direct_match(self, doc: _Doc, term: _Term, generic: frozenset) -> bool:
         """True when a topic word of the query (or its typo repair or glossary translation) is one of the
-        entry's own words. Common words never count, nor do the entry's generated expansion words."""
+        entry's own words. Common words never count, nor do the entry's generated expansion words or the
+        words of its example task (an illustration such as "a laptop in Berlin", not its topic). A typo
+        repair counts only in the id, title, tags or synonyms: "wetter" is not "setter" in a description."""
         for alt in term.alts:
             if alt.stem in generic:
                 continue
             for name in DIRECT_FIELDS:
+                if name == "example" or (alt.kind == "fuzzy" and name not in STRONG_FIELDS):
+                    continue
                 exact, stems = doc.fields[name]
                 if alt.token in exact or alt.stem in stems:
                     return True
         return False
+
+    def _names_alone(self, doc: _Doc, terms: list) -> bool:
+        """A one-word query that is literally one of the entry's id, title, tag or synonym words and not a
+        common verb or filler: "ssrf", "retry", "postgres". Such a query names a topic even when many
+        entries share the word."""
+        if len(terms) != 1:
+            return False
+        token = terms[0].text
+        if stem(token) in _GENERIC_WORD_STEMS:
+            return False
+        return any(token in doc.fields[name][0] for name in STRONG_FIELDS)
 
     def _score_scale(self) -> float:
         """Size of one rare word's IDF in this index relative to the reference index."""
@@ -634,7 +658,7 @@ class IndexRanker:
         such as a generic verb ("schreiben" -> "write"). One topic word is enough only when it is the whole query and scores high;
         with several topic words the hit needs two of them or a high score. An entry named by id always
         counts. Hits that fail are not returned by Index.search."""
-        if hit.get("exact") or len(self.docs) < GATE_MIN_ENTRIES:
+        if hit.get("exact") or len(self.docs) < GATE_MIN_ENTRIES or hit.get("named_alone"):
             return True
         found, total = hit.get("specific_hits", 0), hit.get("specific_terms", 0)
         score = hit["score"] / self._score_scale()
@@ -701,15 +725,16 @@ class IndexRanker:
             elif len(doc.id_words) > 1 and set(doc.id_words) <= query_set:
                 score *= 1.5
             score *= doc.factor
-            hits.append((key, score, sorted(matched), meta_hit, specific, key in exact or doc.id in exact))
+            hits.append((key, score, sorted(matched), meta_hit, specific, key in exact or doc.id in exact,
+                         self._names_alone(doc, terms)))
         if len(terms) > 1 and hits:
             best_score = max(h[1] for h in hits)
             hits = [h for h in hits if h[3] or h[1] >= best_score * BODY_ONLY_CUTOFF]
         hits.sort(key=lambda h: (-h[1], h[0]))
         return [{"key": key, "score": int(round(score * 10)), "matched_terms": matched,
                  "specific_hits": specific, "specific_terms": len(specific_terms), "foreign_terms": foreign,
-                 "exact": named}
-                for key, score, matched, _, specific, named in hits]
+                 "exact": named, "named_alone": alone}
+                for key, score, matched, _, specific, named, alone in hits]
 
     def snippet_words(self, query: str) -> list[str]:
         found = []

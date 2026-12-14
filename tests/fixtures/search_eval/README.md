@@ -7,6 +7,10 @@
 - devset-negatives.jsonl: 59 queries that no bundled skill answers ({"q", "lang"}); the search must
   report "No matching skill found". Measured with `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py --negatives SET.jsonl`.
 
+- devset-negatives-everyday.jsonl (100) and devset-negatives-tech.jsonl (60): more tuning negatives, everyday
+  questions and consumer tech or office questions that sound technical but have no skill.
+- devset-keywords.jsonl: 60 short keyword queries (acronyms, tool names, two-word topics) with their skill.
+
 - negatives-holdout.jsonl: 45 queries without a matching skill, written independently of the code and evaluated
   once after the code was frozen (60.0 % rejected on the bundled library). Do not tune on this set.
 

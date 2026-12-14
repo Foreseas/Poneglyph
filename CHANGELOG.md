@@ -21,6 +21,13 @@
 
 ### Changed
 
+- No-match gate: words of a skill's example task no longer count as naming the skill, and a typo repair counts
+  only in the id, title, tags or synonyms. One-word queries that are one of a skill's id, title, tag or synonym
+  words (`ssrf`, `retry`, `postgres`) are answered instead of rejected, and a one-word first tag ranks its
+  skill first. Negatives holdout 55.6% -> 62.2% rejected, short keyword set 86.7% -> 100% top-1; holdout and
+  devset top-1/top-3 unchanged.
+- MCP `skill_search` builds its rankers once per catalog content and process instead of on every call
+  (about 4x faster per query on the bundled library).
 - MCP `skill_search`: when the plain word ranker finds no strong match, the query is ranked again with the
   ranker of the CLI and web UI (German and English folding, glossary, per-skill synonyms, no-match gate), so German
   queries such as "Sitzungsprotokoll schreiben" find their skill. Queries with a strong match keep their result

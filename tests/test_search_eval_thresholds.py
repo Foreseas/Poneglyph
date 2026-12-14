@@ -23,10 +23,12 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures" / "search_eval"
 HOLDOUT = FIXTURES / "holdout-public.jsonl"
 HOLDOUT_SHA256 = "b37beeb0cada1cf3a4190298cc190336cb4bb5c9e8cf1215a03264a5c6a70ee2"
 NEGATIVES_MIN = 90.0
-NEGATIVES_HOLDOUT_FLOOR = 55.0  # measured 60.0; a regression guard, not a target
+NEGATIVES_HOLDOUT_FLOOR = 60.0  # measured 62.2; a regression guard, not a target
 NEGATIVES_HOLDOUT = FIXTURES / "negatives-holdout.jsonl"
 NEGATIVES_HOLDOUT_SHA256 = "42dbfd4b5a71d37b7b28d0e00ed58db83f2d2bae3c62b5bb6c61f670e8386f17"
-THRESHOLDS = {"holdout-public.jsonl": (85.0, 95.0), "devset-public.jsonl": (90.0, 95.0)}
+THRESHOLDS = {"holdout-public.jsonl": (85.0, 95.0), "devset-public.jsonl": (90.0, 95.0),
+              "devset-keywords.jsonl": (95.0, 95.0)}
+DEV_NEGATIVES_MIN = {"devset-negatives-everyday.jsonl": 90.0, "devset-negatives-tech.jsonl": 70.0}
 
 
 @unittest.skipUnless(os.environ.get("PONEGLYPH_EVAL") == "1", "set PONEGLYPH_EVAL=1 to run the quality gate")
@@ -46,6 +48,9 @@ class SearchQualityGate(unittest.TestCase):
             cases, _ = eval_search.load_set(FIXTURES / "devset-negatives.jsonl", negatives=True)
             rejected = eval_search.evaluate_negatives(cases, index)
             self.assertGreaterEqual(rejected["share"], NEGATIVES_MIN, "devset-negatives.jsonl rejected share")
+            for name, floor in DEV_NEGATIVES_MIN.items():
+                cases, _ = eval_search.load_set(FIXTURES / name, negatives=True)
+                self.assertGreaterEqual(eval_search.evaluate_negatives(cases, index)["share"], floor, name)
             cases, _ = eval_search.load_set(NEGATIVES_HOLDOUT, negatives=True)
             rejected = eval_search.evaluate_negatives(cases, index)
             self.assertGreaterEqual(rejected["share"], NEGATIVES_HOLDOUT_FLOOR, "negatives-holdout.jsonl rejected share")

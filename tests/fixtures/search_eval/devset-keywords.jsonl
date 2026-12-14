@@ -1,0 +1,60 @@
+{"q":"ssrf","expect":["prevent-server-side-request-forgery"],"lang":"en"}
+{"q":"xss","expect":["prevent-cross-site-scripting"],"lang":"en"}
+{"q":"csrf","expect":["prevent-cross-site-request-forgery"],"lang":"en"}
+{"q":"xxe","expect":["prevent-xml-external-entity-attacks"],"lang":"en"}
+{"q":"ssti","expect":["prevent-server-side-template-injection"],"lang":"en"}
+{"q":"idor","expect":["enforce-object-level-authorization"],"lang":"en"}
+{"q":"redos","expect":["prevent-regex-denial-of-service"],"lang":"en"}
+{"q":"jwt","expect":["verify-jwt-tokens"],"lang":"en"}
+{"q":"totp","expect":["implement-totp-two-factor-authentication"],"lang":"en"}
+{"q":"passkeys","expect":["secure-passkey-webauthn-authentication"],"lang":"en"}
+{"q":"cors","expect":["secure-cors-configuration"],"lang":"en"}
+{"q":"clickjacking","expect":["prevent-clickjacking"],"lang":"en"}
+{"q":"open redirect","expect":["prevent-open-redirect"],"lang":"en"}
+{"q":"path traversal","expect":["prevent-path-traversal"],"lang":"en"}
+{"q":"sql injection","expect":["prevent-sql-injection"],"lang":"en"}
+{"q":"prototype pollution","expect":["prevent-prototype-pollution"],"lang":"en"}
+{"q":"request smuggling","expect":["prevent-http-request-smuggling"],"lang":"en"}
+{"q":"password hashing","expect":["store-and-verify-passwords"],"lang":"en"}
+{"q":"argon2","expect":["store-and-verify-passwords"],"lang":"en"}
+{"q":"idempotency keys","expect":["design-idempotency-keys"],"lang":"en"}
+{"q":"retry backoff","expect":["design-backoff-and-timeouts"],"lang":"en"}
+{"q":"circuit breaker","expect":["design-circuit-breakers"],"lang":"en"}
+{"q":"bulkhead","expect":["design-bulkheads"],"lang":"en"}
+{"q":"keyset pagination","expect":["paginate-with-keyset-cursors"],"lang":"en"}
+{"q":"soft delete","expect":["implement-soft-deletes-correctly"],"lang":"en"}
+{"q":"transactional outbox","expect":["design-transactional-outbox"],"lang":"en"}
+{"q":"saga","expect":["design-saga-compensation"],"lang":"en"}
+{"q":"leader election","expect":["design-leader-election"],"lang":"en"}
+{"q":"consistent hashing","expect":["design-consistent-hashing"],"lang":"en"}
+{"q":"dead letter queue","expect":["design-dead-letter-and-poison-messages"],"lang":"en"}
+{"q":"feature flags","expect":["design-feature-flags"],"lang":"en"}
+{"q":"git lfs","expect":["store-large-files-with-git-lfs"],"lang":"en"}
+{"q":"rsync","expect":["sync-files-with-rsync-safely"],"lang":"en"}
+{"q":"jq","expect":["process-json-with-jq"],"lang":"en"}
+{"q":"promql","expect":["write-correct-promql-queries"],"lang":"en"}
+{"q":"makefile","expect":["write-makefiles-correctly"],"lang":"en"}
+{"q":"dockerfile","expect":["write-small-secure-dockerfiles"],"lang":"en"}
+{"q":"helm","expect":["manage-helm-releases-safely"],"lang":"en"}
+{"q":"hpa","expect":["autoscale-workloads-with-hpa"],"lang":"en"}
+{"q":"pre-commit","expect":["set-up-pre-commit-hooks"],"lang":"en"}
+{"q":"mypy","expect":["type-check-python-with-mypy-or-pyright"],"lang":"en"}
+{"q":"playwright","expect":["write-stable-playwright-e2e-tests"],"lang":"en"}
+{"q":"testcontainers","expect":["write-integration-tests-with-testcontainers"],"lang":"en"}
+{"q":"mutation testing","expect":["run-mutation-testing"],"lang":"en"}
+{"q":"property based testing","expect":["write-property-based-tests"],"lang":"en"}
+{"q":"flaky tests","expect":["stabilize-flaky-tests"],"lang":"en"}
+{"q":"git bisect","expect":["bisect-regressions"],"lang":"en"}
+{"q":"merge conflicts","expect":["resolve-git-merge-conflicts-safely"],"lang":"en"}
+{"q":"strace","expect":["debug-processes-with-strace-and-lsof"],"lang":"en"}
+{"q":"log rotation","expect":["configure-log-rotation"],"lang":"en"}
+{"q":"airflow","expect":["write-reliable-airflow-dags"],"lang":"en"}
+{"q":"postgis","expect":["query-geospatial-data-with-postgis"],"lang":"en"}
+{"q":"jsonb","expect":["query-postgres-jsonb-efficiently"],"lang":"en"}
+{"q":"autovacuum","expect":["tune-postgres-autovacuum-and-bloat"],"lang":"en"}
+{"q":"materialized views","expect":["use-materialized-views"],"lang":"en"}
+{"q":"upsert","expect":["write-upserts-correctly"],"lang":"en"}
+{"q":"systemd","expect":["write-systemd-services"],"lang":"en"}
+{"q":"service worker","expect":["build-offline-capable-service-workers"],"lang":"en"}
+{"q":"gitattributes","expect":["normalize-line-endings-with-gitattributes"],"lang":"en"}
+{"q":"terraform","expect":["write-terraform-changes-safely"],"lang":"en"}
