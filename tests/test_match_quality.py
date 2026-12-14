@@ -43,13 +43,13 @@ class MatchQualityTests(unittest.TestCase):
         top = found["skills"][0]
         self.assertEqual((top["match_quality"], top["low_confidence"]), ("strong", False))
 
-    def test_weak_hits_only(self):
+    def test_off_topic_query_is_an_empty_no_match(self):
+        # "lentil soup recipe" is off-topic: the no-match gate returns an empty list with the guidance.
         found = self.search("lentil soup recipe")
-        self.assertTrue(found["skills"])
-        self.assertTrue(all(hit["low_confidence"] for hit in found["skills"]))
-        self.assertTrue(all(hit["match_quality"] == "weak" for hit in found["skills"]))
+        self.assertEqual((found["skills"], found["total"]), ([], 0))
         self.assertIs(found["confident"], False)
-        self.assertIn("answer without a skill", found["match_hint"])
+        self.assertIn("No matching skill", found["match_hint"])
+        self.assertIn("guidance", found)
 
     def test_no_hit_at_all(self):
         # A fixed term that no bundled skill contains.

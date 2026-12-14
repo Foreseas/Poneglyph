@@ -315,16 +315,19 @@ class SkillCatalog:
             hit["low_confidence"] = ranker.is_weak(hit)
         return hits
 
-    def _fallback_matches(self, query: str, candidates: list, context: str) -> list[dict[str, Any]]:
-        """Matches of the multilingual ranker, used when the plain word ranker found no strong match.
-
-        It folds German and English, knows a glossary and per-skill synonyms, and drops coincidental leaders.
-        Empty when it has no real match either; the plain ranker's weak matches then stay as they are."""
+    def _gated_hits(self, query: str, candidates: list, context: str) -> list[dict[str, Any]] | None:
+        """The multilingual ranker's hits after the no-match gate; None when that ranker cannot take the query."""
         try:
-            hits = self._rank(query, candidates, context)
+            return self._rank(query, candidates, context)
         except QueryError:
-            return []
+            return None
+
+    def _matches_of(self, hits: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+        """skill_search entries for hits of the multilingual ranker, used when the plain word ranker found
+        no strong match. It folds German and English, knows a glossary and per-skill synonyms, and drops
+        coincidental leaders. Empty when it has no real match either; the plain ranker's weak matches then stay."""
         matches = []
+        hits = hits or []
         for hit in hits:
             summary = self._skills[hit["key"]].summary()
             summary.update(score=hit["score"], matched_terms=hit["matched_terms"])
@@ -374,8 +377,12 @@ class SkillCatalog:
                 summary["low_confidence"] = _weak_mcp_hit(len(hit.matched_terms), len(terms))
                 summary["match_quality"] = "weak" if summary["low_confidence"] else "strong"
                 matches.append(summary)
-            if all(match["low_confidence"] for match in matches):
-                matches = self._fallback_matches(query, candidates, context or "") or matches
+            gated = self._gated_hits(query, candidates, context or "")
+            if (gated is not None and not gated and all(match["low_confidence"] for match in matches)
+                    and not self._variant_signal(candidates, query, context or "")):
+                matches = []  # the no-match gate of the CLI: nothing in the catalog answers this query
+            elif all(match["low_confidence"] for match in matches):
+                matches = self._matches_of(gated) or matches
             matches, notes = self._variants(matches, candidates, query, context or "")
         page = matches[offset:offset + limit]
         next_offset = offset + len(page)
@@ -399,6 +406,13 @@ class SkillCatalog:
             if notes:
                 payload["variants"] = notes  # only when a skill with a variant is involved (docs/variants.md)
         return payload
+
+    def _variant_signal(self, candidates: list, query: str, context: str) -> bool:
+        """Whether the query or the context points at a variant family that the candidates have
+        (docs/variants.md). Such a query is about the catalog, so the no-match gate keeps its hits."""
+        from poneglyph.variants import detect, variant_from
+        families = {v.family for v in (variant_from(skill.metadata) for skill in candidates) if v is not None}
+        return bool(families) and any(family in families for family in detect(query, context))
 
     def _variants(self, matches: list, candidates: list, query: str, context: str) -> tuple[list, list]:
         """Variant-aware order of the hits and their notes; unchanged without variant metadata."""

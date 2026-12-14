@@ -16,6 +16,11 @@
 - German search terms for every bundled skill that had none (`data/synonyms-de.json`, loaded with the other
   `synonyms*.json` files). German top-1 on a 90-query probe set rose from about 57% to 87%; the holdout and
   the negatives holdout did not regress.
+- The MCP `skill_search` asks the no-match gate when none of the plain ranker's hits is strong: if the
+  CLI's gate finds no answer either, the result is an empty `skills` list with the existing `match_hint`
+  and `guidance` fields, never an error. A strong hit of the plain ranker is kept as before. Tool names,
+  parameters, field names and types are unchanged.
+  A query or context that points at a variant family of the catalog (docs/variants.md) keeps its hits.
 - The gate no longer rejects queries that spell several id words together ("cross site scriptng"), whose
   topic word is backed by a common word of the entry's id ("cache invalidierung"), or that pair one curated
   synonym with common German verbs or a language name ("Datenwettlauf erkennen Go").
