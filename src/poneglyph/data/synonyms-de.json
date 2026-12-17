@@ -1977,5 +1977,120 @@
   "srcset",
   "lazy loading bilder",
   "avif webp"
+ ],
+ "analyze-split-test-results": [
+  "split test auswerten",
+  "testergebnis signifikant",
+  "conversion test",
+  "stichprobengroesse experiment",
+  "varianten test auswertung"
+ ],
+ "answer-gdpr-data-access-requests": [
+  "auskunftsersuchen dsgvo",
+  "dsgvo auskunft",
+  "datenauskunft",
+  "auskunftsrecht art 15",
+  "betroffenenanfrage",
+  "kopie personenbezogene daten"
+ ],
+ "apply-german-record-retention-periods": [
+  "aufbewahrungsfristen",
+  "aufbewahrungspflicht belege",
+  "belege aufbewahren",
+  "buchungsbelege aufbewahren",
+  "unterlagen vernichten",
+  "gobd archivierung"
+ ],
+ "build-robust-lookup-formulas-in-excel": [
+  "sverweis",
+  "xverweis",
+  "index vergleich",
+  "nv fehler",
+  "suchformel tabelle",
+  "vlookup"
+ ],
+ "check-schengen-stay-limits-and-entry-rules": [
+  "schengen 90 tage",
+  "90 180 regel",
+  "aufenthaltsdauer schengen",
+  "etias",
+  "einreise schengen",
+  "entry exit system"
+ ],
+ "choose-and-license-fonts-for-projects": [
+  "schriftlizenz",
+  "schriftart lizenz",
+  "font lizenz",
+  "schriften kombinieren",
+  "typografie",
+  "webfont lizenz"
+ ],
+ "choose-statistical-tests-for-comparisons": [
+  "statistischer test",
+  "welcher test",
+  "t test",
+  "signifikanztest",
+  "mann whitney",
+  "chi quadrat test",
+  "effektstaerke"
+ ],
+ "compare-loan-offers-by-effective-rate": [
+  "kreditangebote pruefen",
+  "effektiver jahreszins",
+  "ratenkredit",
+  "sollzins",
+  "restschuldversicherung",
+  "kreditkosten berechnen"
+ ],
+ "design-survey-questionnaires": [
+  "fragebogen erstellen",
+  "umfrage erstellen",
+  "umfrage fragen formulieren",
+  "likert skala",
+  "stichprobe umfrage",
+  "fehlertoleranz umfrage"
+ ],
+ "estimate-project-durations-with-ranges": [
+  "aufwandsschaetzung",
+  "projektdauer schaetzen",
+  "dreipunktschaetzung",
+  "zeitplan puffer",
+  "projektplanung zeitschaetzung"
+ ],
+ "generate-scannable-qr-codes": [
+  "qr code erstellen",
+  "qr code generieren",
+  "girocode",
+  "epc qr code",
+  "qr code druck"
+ ],
+ "make-office-documents-accessible": [
+  "barrierefreie dokumente",
+  "barrierefreies word",
+  "barrierefreie praesentation",
+  "barrierefreiheit pruefen office",
+  "pdf barrierefrei exportieren"
+ ],
+ "run-systematic-literature-searches": [
+  "literaturrecherche",
+  "systematische literaturrecherche",
+  "systematic review",
+  "prisma",
+  "suchstring",
+  "scoping review"
+ ],
+ "store-and-format-telephone-numbers": [
+  "telefonnummer ablegen",
+  "telefonnummer format",
+  "e164",
+  "telefonnummern validieren",
+  "internationale vorwahl"
+ ],
+ "write-sql-window-functions-correctly": [
+  "fensterfunktionen",
+  "window functions",
+  "row number",
+  "laufende summe",
+  "top n pro gruppe"
  ]
 }
