@@ -76,6 +76,19 @@ class WebTests(IndexTestCase):
         self.assertEqual(self.get("/api/search?q=!!!")[0], 400)
         self.assertEqual(self.get("/elsewhere")[0], 404)
 
+    def test_first_request_writes_no_index_files(self):
+        self.var.mkdir()
+        config_dir = self.tmp / "user-config"
+        config_dir.mkdir()
+        before_var = sorted(path.name for path in self.var.iterdir())
+        before_config = sorted(path.name for path in config_dir.iterdir())
+        status, _, body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn("4 entries (all entries)", body)
+        self.assertEqual(sorted(path.name for path in self.var.iterdir()), before_var)
+        self.assertEqual(sorted(path.name for path in config_dir.iterdir()), before_config)
+        self.assertEqual(before_var, [])
+
     def test_refuses_non_loopback_hosts(self):
         for host in ("0.0.0.0", "192.168.1.5", "example.com", "::"):
             with self.subTest(host=host):

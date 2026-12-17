@@ -226,10 +226,12 @@ def _publish(payload: dict[str, Any]) -> None:
     write_private(index_path(), json.dumps(payload, ensure_ascii=False), errors="backslashreplace")
 
 
-def load_index(extra_sources: list[str] | None = None, *, refresh: bool = False) -> "Index":
+def load_index(extra_sources: list[str] | None = None, *, refresh: bool = False,
+               write: bool = True) -> "Index":
     """Load the stored index, rebuilding it when sources changed (or always with refresh).
 
-    Ad-hoc sources (--source) are indexed in memory only and never written."""
+    Ad-hoc sources (--source) are indexed in memory only and never written.
+    With write=False a rebuild stays in memory and the stored file is left untouched."""
     sources = load_sources(extra_sources)
     if any(s.origin == "adhoc" for s in sources):  # --source or PONEGLYPH_EXTRA_SOURCES
         return Index(build_index(sources, write=False))
@@ -239,7 +241,7 @@ def load_index(extra_sources: list[str] | None = None, *, refresh: bool = False)
         data = None
     if data is None:
         try:
-            data = build_index(sources)
+            data = build_index(sources, write=write)
         except OSError:
             data = build_index(sources, write=False)  # read-only var dir: still answer
     return Index(data)

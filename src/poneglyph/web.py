@@ -25,6 +25,11 @@ from poneglyph.search import QueryError
 
 __all__ = ["make_server", "serve", "LOOPBACK_HOSTS"]
 
+
+def _load_index() -> Index:
+    """Index for one request: read the stored file, or build it in memory, and never write it."""
+    return load_index(write=False)
+
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
 
 _STYLE = """
@@ -72,7 +77,7 @@ def _hit_html(entry: dict) -> str:
 
 class _Handler(BaseHTTPRequestHandler):
     server_version = f"Poneglyph/{__version__}"
-    index_loader: Callable[[], Index] = staticmethod(load_index)
+    index_loader: Callable[[], Index] = staticmethod(_load_index)
 
     def log_message(self, format: str, *args: Any) -> None:  # quiet by default
         pass
