@@ -54,7 +54,8 @@ def _entry(client: str, spec: LaunchSpec) -> dict[str, Any]:
             "transport": "stdio",
             "target": (
                 "~/.config/opencode/opencode.json, or an existing opencode.jsonc "
-                "(OPENCODE_CONFIG_DIR replaces ~/.config/opencode)"
+                "(OPENCODE_CONFIG_DIR or XDG_CONFIG_HOME/opencode "
+                "replaces ~/.config/opencode)"
             ),
             "config": {
                 "$schema": "https://opencode.ai/config.json",

@@ -333,16 +333,29 @@ def _config_home(variable: str, default_name: str) -> Path:
     return _user_home() / default_name
 
 
+def _xdg_config_home() -> Path | None:
+    """Return $XDG_CONFIG_HOME when it is a non-empty absolute path.
+
+    An unset or empty value is ignored so callers can fall back to the
+    platform default. A relative or otherwise invalid value is rejected
+    with the same checks used for other host path overrides.
+    """
+    configured = os.environ.get("XDG_CONFIG_HOME")
+    if configured is None or not configured.strip():
+        return None
+    return _configured_absolute_path("XDG_CONFIG_HOME")
+
+
 def _validate_home_overrides() -> None:
     _user_home()
     for variable, default_name in (
         ("KIRO_HOME", ".kiro"),
         ("CLAUDE_CONFIG_DIR", ".claude"),
         ("CODEX_HOME", ".codex"),
-        ("OPENCODE_CONFIG_DIR", os.path.join(".config", "opencode")),
         ("GEMINI_HOME", ".gemini"),
     ):
         _config_home(variable, default_name)
+    _opencode_root()
 
 
 def _identity(info: os.stat_result) -> tuple[int, int, int, int, int]:
@@ -1049,9 +1062,13 @@ def _kiro_plan(
 
 
 def _opencode_root() -> Path:
-    return _config_home(
-        "OPENCODE_CONFIG_DIR", os.path.join(".config", "opencode")
-    )
+    configured = _configured_absolute_path("OPENCODE_CONFIG_DIR")
+    if configured is not None:
+        return configured
+    xdg_home = _xdg_config_home()
+    if xdg_home is not None:
+        return xdg_home / "opencode"
+    return _user_home() / os.path.join(".config", "opencode")
 
 
 def _opencode_registration(spec: LaunchSpec) -> dict[str, Any]:

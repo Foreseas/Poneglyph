@@ -161,5 +161,85 @@ class OpenCodeSetupTests(unittest.TestCase):
         self.assertEqual(skill_status, "already configured")
 
 
+class OpenCodeConfigRootTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.base = Path(self._tmp.name).resolve()
+        self.home = self.base / "home"
+        self.home.mkdir()
+        self.xdg = self.base / "xdg"
+        self.override = self.base / "custom-opencode"
+
+    def _isolated_environment(self, **overrides: str | None) -> dict[str, str]:
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key not in {"OPENCODE_CONFIG_DIR", "XDG_CONFIG_HOME"}
+        }
+        environment["HOME"] = str(self.home)
+        environment["USERPROFILE"] = str(self.home)
+        for key, value in overrides.items():
+            if value is None:
+                environment.pop(key, None)
+            else:
+                environment[key] = value
+        return environment
+
+    def test_xdg_config_home_used_when_opencode_config_dir_unset(self) -> None:
+        environment = self._isolated_environment(XDG_CONFIG_HOME=str(self.xdg))
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertEqual(config._opencode_root(), self.xdg / "opencode")
+            config._validate_home_overrides()
+
+    def test_opencode_config_dir_takes_precedence_over_xdg_config_home(self) -> None:
+        environment = self._isolated_environment(
+            OPENCODE_CONFIG_DIR=str(self.override),
+            XDG_CONFIG_HOME=str(self.xdg),
+        )
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertEqual(config._opencode_root(), self.override)
+            config._validate_home_overrides()
+
+    def test_falls_back_to_home_config_when_neither_override_is_set(self) -> None:
+        environment = self._isolated_environment()
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertEqual(
+                config._opencode_root(), self.home / ".config" / "opencode"
+            )
+            config._validate_home_overrides()
+
+    def test_empty_xdg_config_home_falls_back_to_home_config(self) -> None:
+        environment = self._isolated_environment(XDG_CONFIG_HOME="")
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertEqual(
+                config._opencode_root(), self.home / ".config" / "opencode"
+            )
+            config._validate_home_overrides()
+
+    def test_relative_xdg_config_home_is_rejected(self) -> None:
+        environment = self._isolated_environment(XDG_CONFIG_HOME="relative/config")
+        with patch.dict(os.environ, environment, clear=True):
+            with self.assertRaisesRegex(
+                config.SetupError, "XDG_CONFIG_HOME must be an absolute path"
+            ):
+                config._opencode_root()
+            with self.assertRaisesRegex(
+                config.SetupError, "XDG_CONFIG_HOME must be an absolute path"
+            ):
+                config._validate_home_overrides()
+
+    def test_relative_xdg_config_home_is_ignored_when_opencode_config_dir_is_set(
+        self,
+    ) -> None:
+        environment = self._isolated_environment(
+            OPENCODE_CONFIG_DIR=str(self.override),
+            XDG_CONFIG_HOME="relative/config",
+        )
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertEqual(config._opencode_root(), self.override)
+            config._validate_home_overrides()
+
+
 if __name__ == "__main__":
     unittest.main()
