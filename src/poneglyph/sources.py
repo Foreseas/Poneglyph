@@ -84,13 +84,16 @@ def expand_path(value: str) -> Path:
 
 
 def var_dir() -> Path:
-    """State directory: PONEGLYPH_VAR, else <checkout>/var for a source
-    checkout, else ~/.local/state/poneglyph for an installed package."""
+    """State directory: PONEGLYPH_VAR, else <checkout>/var for a source checkout,
+    else $XDG_STATE_HOME/poneglyph when set, else ~/.local/state/poneglyph."""
     configured = os.environ.get("PONEGLYPH_VAR", "").strip()
     if configured:
         return Path(configured).expanduser()
     if (INSTALL_ROOT / "pyproject.toml").is_file():
         return INSTALL_ROOT / "var"
+    base = os.environ.get("XDG_STATE_HOME", "").strip()
+    if base:
+        return Path(base).expanduser() / "poneglyph"
     return Path.home() / ".local" / "state" / "poneglyph"
 
 

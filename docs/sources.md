@@ -91,7 +91,8 @@ path (`<source>/<id>~<16 hex digits>`), and `<source>/<id>` alone is ambiguous.
 ## State and files
 
 - Index: `var/index.json` in the install (override with `PONEGLYPH_VAR`). An installed
-  package without a checkout uses `~/.local/state/poneglyph`. The directory is
+  package without a checkout uses `$XDG_STATE_HOME/poneglyph` when set, else
+  `~/.local/state/poneglyph`. The directory is
   ignored by git and is not a build or cache folder, so it survives a box replacement.
 - Local sources: `var/sources.local.json`; user config (sources and lexicon): `~/.config/poneglyph`
   (see [Sources](#sources-configuration)).

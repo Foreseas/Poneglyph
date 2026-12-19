@@ -48,6 +48,42 @@ class SourceTests(IndexTestCase):
             os.environ.pop("XDG_CONFIG_HOME", None)
             self.assertEqual(sources_module.config_dir(), Path.home() / ".config" / "poneglyph")
 
+    def test_var_dir_precedence_and_resolution(self):
+        install = self.tmp / "install"
+        install.mkdir()
+        custom_var = self.tmp / "custom-var"
+        xdg_state = self.tmp / "xdg-state"
+        env = {
+            "PONEGLYPH_VAR": str(custom_var),
+            "XDG_STATE_HOME": str(xdg_state),
+        }
+        with patch.object(sources_module, "INSTALL_ROOT", install):
+            (install / "pyproject.toml").write_text("", encoding="utf-8")
+            with patch.dict(os.environ, env, clear=False):
+                self.assertEqual(sources_module.var_dir(), custom_var)
+
+        with patch.object(sources_module, "INSTALL_ROOT", install):
+            (install / "pyproject.toml").write_text("", encoding="utf-8")
+            with patch.dict(os.environ, {"PONEGLYPH_VAR": "", "XDG_STATE_HOME": str(xdg_state)}, clear=False):
+                os.environ.pop("PONEGLYPH_VAR", None)
+                self.assertEqual(sources_module.var_dir(), install / "var")
+
+        installed = self.tmp / "site-packages-root"
+        installed.mkdir()
+        with patch.object(sources_module, "INSTALL_ROOT", installed):
+            with patch.dict(os.environ, {"PONEGLYPH_VAR": "", "XDG_STATE_HOME": str(xdg_state)}, clear=False):
+                os.environ.pop("PONEGLYPH_VAR", None)
+                self.assertEqual(sources_module.var_dir(), xdg_state / "poneglyph")
+
+        with patch.object(sources_module, "INSTALL_ROOT", installed):
+            with patch.dict(os.environ, {"PONEGLYPH_VAR": ""}, clear=False):
+                os.environ.pop("PONEGLYPH_VAR", None)
+                os.environ.pop("XDG_STATE_HOME", None)
+                self.assertEqual(sources_module.var_dir(), Path.home() / ".local" / "state" / "poneglyph")
+            with patch.dict(os.environ, {"PONEGLYPH_VAR": "", "XDG_STATE_HOME": "   "}, clear=False):
+                os.environ.pop("PONEGLYPH_VAR", None)
+                self.assertEqual(sources_module.var_dir(), Path.home() / ".local" / "state" / "poneglyph")
+
     def test_add_and_remove_local_source(self):
         extra = self.tmp / "extra-knowledge"
         self.write(extra / "note.md", "# Note\n\nquokka facts")
