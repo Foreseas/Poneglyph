@@ -1,5 +1,30 @@
 {
  "_comment": "German search terms per skill id for skills without a hand-written entry in synonyms.json. Data only; filtered on load.",
+ "add-structured-data-markup": [
+  "strukturierte daten",
+  "json ld auszeichnung",
+  "schema org markup",
+  "rich snippets"
+ ],
+ "adjust-photo-exposure-and-color": [
+  "belichtung korrigieren",
+  "weissabgleich foto",
+  "histogramm fotobearbeitung",
+  "farbkorrektur bilder"
+ ],
+ "analyze-competitors": [
+  "wettbewerbsanalyse",
+  "konkurrenzanalyse",
+  "mitbewerber vergleichen",
+  "marktanalyse konkurrenten"
+ ],
+ "analyze-split-test-results": [
+  "split test auswerten",
+  "testergebnis signifikant",
+  "conversion test",
+  "stichprobengroesse experiment",
+  "varianten test auswertung"
+ ],
  "announce-dynamic-content-with-live-regions": [
   "live region",
   "aria live",
@@ -17,6 +42,14 @@
   "datenschutz testumgebung",
   "personenbezogene daten maskieren",
   "dsgvo testdaten"
+ ],
+ "answer-gdpr-data-access-requests": [
+  "auskunftsersuchen dsgvo",
+  "dsgvo auskunft",
+  "datenauskunft",
+  "auskunftsrecht art 15",
+  "betroffenenanfrage",
+  "kopie personenbezogene daten"
  ],
  "apply-brutalist-ui-style": [
   "brutalismus",
@@ -43,6 +76,14 @@
   "lesefluss",
   "typografisch"
  ],
+ "apply-german-record-retention-periods": [
+  "aufbewahrungsfristen",
+  "aufbewahrungspflicht belege",
+  "belege aufbewahren",
+  "buchungsbelege aufbewahren",
+  "unterlagen vernichten",
+  "gobd archivierung"
+ ],
  "apply-glassmorphism-ui-style": [
   "glasmorphismus",
   "milchglas",
@@ -67,6 +108,18 @@
   "freundliches design",
   "spielerisch"
  ],
+ "appraise-research-papers": [
+  "studie bewerten",
+  "paper kritisch pruefen",
+  "evidenzqualitaet einschaetzen",
+  "forschungspapier analysieren"
+ ],
+ "audit-spreadsheet-formulas-for-errors": [
+  "excel formeln pruefen",
+  "tabellenkalkulation fehler",
+  "zirkelbezug finden",
+  "formelpruefung tabelle"
+ ],
  "automate-semantic-versioning-and-releases": [
   "versionsnummer automatisch",
   "release automatisieren",
@@ -90,6 +143,12 @@
   "asynchron programmieren",
   "task warten",
   "asynchrone fehler"
+ ],
+ "avoid-backtest-overfitting": [
+  "backtest overfitting",
+  "handelsstrategie ueberanpassung",
+  "out of sample test",
+  "strategie validieren"
  ],
  "avoid-blocking-in-async-rust": [
   "rust asynchron blockieren",
@@ -126,6 +185,20 @@
   "transaktionsgrenzen",
   "rollback funktioniert"
  ],
+ "back-up-and-restore-postgres-databases": [
+  "postgres sicherung",
+  "datenbank backup",
+  "datenbank wiederherstellen",
+  "pg dump",
+  "pitr wiederherstellung",
+  "wal archivierung"
+ ],
+ "back-up-personal-photos": [
+  "fotos sichern",
+  "datensicherung privat",
+  "3 2 1 backup",
+  "fotos backup einrichten"
+ ],
  "benchmark-code-correctly": [
   "benchmark",
   "leistung messen",
@@ -134,6 +207,18 @@
   "laufzeit vergleichen",
   "performance messen"
  ],
+ "book-and-verify-group-travel": [
+  "gruppenreise planen",
+  "gruppenbuchung koordinieren",
+  "reisekosten teilen gruppe",
+  "ferienhaus gruppe buchen"
+ ],
+ "build-a-basic-home-first-aid-kit": [
+  "hausapotheke zusammenstellen",
+  "erste hilfe kasten haushalt",
+  "verbandskasten pruefen",
+  "notfallapotheke zuhause"
+ ],
  "build-accessible-custom-widgets": [
   "barrierefreie komponenten",
   "eigene dropdown",
@@ -141,6 +226,36 @@
   "aria rollen",
   "modal dialog barrierefrei",
   "tabs barrierefrei"
+ ],
+ "build-cash-flow-forecasts-for-small-businesses": [
+  "liquiditaetsplanung",
+  "cashflow prognose",
+  "13 wochen cashflow",
+  "zahlungsfaehigkeit planen"
+ ],
+ "build-emergency-funds": [
+  "notgroschen aufbauen",
+  "ruecklage haushalt",
+  "notfallreserve sparen",
+  "eiserne reserve"
+ ],
+ "build-html-emails": [
+  "html email programmieren",
+  "newsletter template html",
+  "email layout tabellen",
+  "responsive email code"
+ ],
+ "build-lasting-habits": [
+  "gewohnheiten aufbauen",
+  "routinen etablieren",
+  "neue gewohnheit durchhalten",
+  "verhaltensaenderung alltag"
+ ],
+ "build-mind-maps": [
+  "mindmap erstellen",
+  "mind mapping anleitung",
+  "ideen visualisieren mindmap",
+  "gedankenkarte strukturieren"
  ],
  "build-offline-capable-service-workers": [
   "offline faehig",
@@ -157,6 +272,24 @@
   "build cache monorepo",
   "aenderungen erkennen build"
  ],
+ "build-outfits-on-a-budget": [
+  "outfit budget planen",
+  "capsule wardrobe guenstig",
+  "kleidung kombinieren budget",
+  "garderobe zusammenstellen"
+ ],
+ "build-personal-reading-systems": [
+  "leseroutine aufbauen",
+  "sachbuecher effektiv lesen",
+  "leseliste verwalten",
+  "buchnotizen festhalten"
+ ],
+ "build-pivot-tables": [
+  "pivottabelle erstellen",
+  "excel pivot auswertung",
+  "daten aggregieren pivot",
+  "kreuztabelle excel"
+ ],
  "build-rag-retrieval-pipelines": [
   "rag",
   "retrieval",
@@ -167,6 +300,38 @@
   "semantische suche llm",
   "kontext sprachmodell"
  ],
+ "build-referral-programs": [
+  "empfehlungsprogramm aufbauen",
+  "kunden werben kunden",
+  "referral programm planen",
+  "empfehlungsmarketing"
+ ],
+ "build-robust-lookup-formulas-in-excel": [
+  "sverweis",
+  "xverweis",
+  "index vergleich",
+  "nv fehler",
+  "suchformel tabelle",
+  "vlookup"
+ ],
+ "build-trip-itineraries": [
+  "reiseplan erstellen",
+  "tagesplanung urlaub",
+  "reiseroute planen",
+  "urlaubsablauf organisieren"
+ ],
+ "build-user-personas": [
+  "user personas erstellen",
+  "zielgruppenprofil entwickeln",
+  "buyer persona",
+  "nutzergruppen beschreiben"
+ ],
+ "buy-used-electronics": [
+  "gebrauchte elektronik kaufen",
+  "gebrauchtes smartphone pruefen",
+  "refurbished laptop kauf",
+  "gebrauchtgeraet checkliste"
+ ],
  "cache-ci-dependencies-correctly": [
   "ci cache",
   "abhaengigkeiten cachen",
@@ -175,6 +340,12 @@
   "node modules cache",
   "cache schluessel"
  ],
+ "calculate-compound-interest": [
+  "zinseszins berechnen",
+  "sparplan rendite",
+  "realrendite inflation",
+  "endkapital formel"
+ ],
  "call-llm-apis-reliably": [
   "llm aufrufen",
   "rate limit llm",
@@ -182,6 +353,12 @@
   "wiederholen llm",
   "streaming antwort",
   "ausfaelle llm"
+ ],
+ "cancel-consumer-contracts": [
+  "vertrag kuendigen",
+  "abo kuendigen frist",
+  "kuendigungsbutton nutzen",
+  "verbrauchervertrag beenden"
  ],
  "cancel-stale-frontend-requests": [
   "veraltete anfragen abbrechen",
@@ -200,6 +377,66 @@
   "proxy mitschneiden",
   "mitm"
  ],
+ "care-for-houseplants": [
+  "zimmerpflanzen pflegen",
+  "pflanzen giessen tipps",
+  "gelbe blaetter zimmerpflanze",
+  "trauermuecken bekaempfen"
+ ],
+ "check-ai-generated-drafts": [
+  "ki text pruefen",
+  "ki entwurf gegenlesen",
+  "halluzinationen erkennen",
+  "ki text faktencheck"
+ ],
+ "check-ai-legal-citations": [
+  "ki rechtszitate pruefen",
+  "urteile verifizieren",
+  "aktenzeichen pruefen",
+  "gesetzeszitate kontrollieren"
+ ],
+ "check-employment-contracts-before-signing": [
+  "arbeitsvertrag pruefen",
+  "probezeit kuendigungsfrist",
+  "ueberstundenklausel pruefen",
+  "wettbewerbsverbot arbeitsvertrag"
+ ],
+ "check-rental-leases-before-signing": [
+  "mietvertrag pruefen",
+  "kaution mietrecht",
+  "schoenheitsreparaturen klausel",
+  "staffelmiete indexmiete"
+ ],
+ "check-sale-discounts-before-buying": [
+  "rabatt pruefen",
+  "streichpreis",
+  "angebot echt",
+  "grundpreis vergleichen",
+  "sale angebot pruefen",
+  "preisverlauf pruefen"
+ ],
+ "check-schengen-stay-limits-and-entry-rules": [
+  "schengen 90 tage",
+  "90 180 regel",
+  "aufenthaltsdauer schengen",
+  "etias",
+  "einreise schengen",
+  "entry exit system"
+ ],
+ "checkpoint-long-running-agent-work": [
+  "agenten arbeit sichern",
+  "zwischenstand speichern",
+  "checkpointing lange laeufe",
+  "fortschritt protokolle"
+ ],
+ "choose-and-license-fonts-for-projects": [
+  "schriftlizenz",
+  "schriftart lizenz",
+  "font lizenz",
+  "schriften kombinieren",
+  "typografie",
+  "webfont lizenz"
+ ],
  "choose-blazor-render-modes": [
   "blazor rendermodus",
   "blazor server webassembly",
@@ -215,6 +452,12 @@
   "zaehler gauge",
   "perzentile",
   "latenz verteilung"
+ ],
+ "choose-open-source-licenses-for-projects": [
+  "open source lizenz waehlen",
+  "apache gpl bsd vergleich",
+  "spdx lizenzdatei",
+  "lizenzkompatibilitaet pruefen"
  ],
  "choose-parquet-partitioning-and-file-sizes": [
   "parquet",
@@ -233,6 +476,21 @@
   "ulid",
   "uuid v7"
  ],
+ "choose-statistical-tests-for-comparisons": [
+  "statistischer test",
+  "welcher test",
+  "t test",
+  "signifikanztest",
+  "mann whitney",
+  "chi quadrat test",
+  "effektstaerke"
+ ],
+ "choose-travel-insurance": [
+  "reiseversicherung waehlen",
+  "auslandskrankenversicherung",
+  "reiseruecktrittsversicherung",
+  "reiseabbruch schutz"
+ ],
  "choose-vector-index-settings": [
   "vektorindex",
   "vektorsuche",
@@ -242,6 +500,37 @@
   "aehnlichkeitssuche",
   "pgvector"
  ],
+ "claim-eu-flight-delay-compensation": [
+  "flugverspaetung entschaedigung",
+  "fluggastrechte",
+  "flug annulliert",
+  "ausgleichszahlung flug",
+  "verspaeteter flug"
+ ],
+ "claim-lost-luggage": [
+  "gepaeck verloren flug",
+  "koffer beschaedigt reklamieren",
+  "pir meldung flughafen",
+  "montrealer uebereinkommen"
+ ],
+ "claim-warranty-for-defects": [
+  "gewaehrleistung reklamieren",
+  "sachmangel nacherfuellung",
+  "garantie unterschied gewaehrleistung",
+  "defektes produkt reklamieren"
+ ],
+ "clean-spreadsheet-data": [
+  "tabellendaten bereinigen",
+  "csv daten aufraeumen",
+  "duplikate excel entfernen",
+  "datumsformate vereinheitlichen"
+ ],
+ "compare-energy-and-internet-tariffs": [
+  "stromtarif vergleichen",
+  "gastarif wechseln",
+  "internettarif vergleich",
+  "stromanbieter wechsel"
+ ],
  "compare-floating-point-numbers-correctly": [
   "gleitkommazahlen vergleichen",
   "fliesskommazahlen",
@@ -250,6 +539,44 @@
   "0.1 plus 0.2",
   "float vergleich"
  ],
+ "compare-insurance-policies": [
+  "versicherungen vergleichen",
+  "haftpflicht tarife pruefen",
+  "hausratversicherung vergleich",
+  "selbstbeteiligung ausschluesse"
+ ],
+ "compare-loan-offers-by-effective-rate": [
+  "kreditangebote pruefen",
+  "effektiver jahreszins",
+  "ratenkredit",
+  "sollzins",
+  "restschuldversicherung",
+  "kreditkosten berechnen"
+ ],
+ "compare-products-before-buying": [
+  "produkte vergleichen kauf",
+  "kaufentscheidung tabelle",
+  "gesamtkosten produktvergleich",
+  "testberichte auswerten"
+ ],
+ "compare-savings-accounts": [
+  "tagesgeld vergleichen",
+  "festgeld zinsen pruefen",
+  "einlagensicherung bank",
+  "sparkonto auswaehlen"
+ ],
+ "compare-subscription-plan-prices": [
+  "abo preise vergleichen",
+  "tarife gegenueberstellen",
+  "monatspreis jahrespreis",
+  "aktionspreis verlaengerung"
+ ],
+ "compare-two-spreadsheet-versions": [
+  "excel dateien vergleichen",
+  "tabellenversionen abgleichen",
+  "unterschiede tabelle finden",
+  "bestandslisten vergleichen"
+ ],
  "compress-http-responses": [
   "http komprimierung",
   "gzip",
@@ -257,6 +584,18 @@
   "antworten komprimieren",
   "kompression webserver",
   "content encoding"
+ ],
+ "compress-images-for-the-web": [
+  "bilder komprimieren web",
+  "webp avif konvertieren",
+  "bildgroesse reduzieren",
+  "exif daten entfernen"
+ ],
+ "conduct-structured-hiring-interviews": [
+  "vorstellungsgespraech fuehren",
+  "strukturiertes jobinterview",
+  "bewerber bewerten rubrik",
+  "einstellungsgespraech leitfaden"
  ],
  "configure-aspnetcore-options-and-secrets": [
   "asp net konfiguration",
@@ -273,6 +612,12 @@
   "lokale umgebung docker",
   "volumes compose",
   "depends on healthcheck"
+ ],
+ "configure-editorconfig-and-formatters": [
+  "editorconfig einrichten",
+  "code formatierung team",
+  "prettier eslint konfigurieren",
+  "ruff formatter setup"
  ],
  "configure-email-sender-authentication": [
   "spf dkim dmarc",
@@ -349,6 +694,14 @@
   "kostenkontrolle ki",
   "teure llm aufrufe"
  ],
+ "control-search-indexing-with-robots-and-canonicals": [
+  "robots txt",
+  "noindex",
+  "kanonische url",
+  "sitemap",
+  "indexierung steuern",
+  "suchmaschine indexierung"
+ ],
  "control-telemetry-cardinality": [
   "metriken kardinalitaet",
   "viele zeitreihen",
@@ -356,6 +709,49 @@
   "telemetrie kosten",
   "kardinalitaet senken",
   "metrik labels"
+ ],
+ "convert-docx-to-pdf-without-layout-shifts": [
+  "word pdf umwandeln",
+  "docx pdf konvertieren",
+  "schriftart verrutscht",
+  "schriften einbetten",
+  "pdf export word"
+ ],
+ "convert-tables-between-pdf-and-spreadsheets": [
+  "pdf tabelle excel",
+  "tabelle pdf extrahieren",
+  "pdf daten konvertieren",
+  "tabellenkalkulation pdf export"
+ ],
+ "convert-video-files-with-ffmpeg": [
+  "ffmpeg video konvertieren",
+  "video verkleinern ffmpeg",
+  "mp4 umwandeln kommandozeile",
+  "video schneiden ffmpeg"
+ ],
+ "copy-edit-before-publishing": [
+  "text lektorieren",
+  "korrekturlesen veroeffentlichung",
+  "rechtschreibung stil pruefen",
+  "schlussredaktion text"
+ ],
+ "create-faithful-product-visualizations": [
+  "produktvisualisierung ki",
+  "produktbilder generieren",
+  "realistische produktdarstellung",
+  "ki bild produktabgleich"
+ ],
+ "create-lead-magnets": [
+  "lead magnet erstellen",
+  "freebie newsletter aufbau",
+  "newsletter anmeldegeschenk",
+  "e mail liste wachsen"
+ ],
+ "create-printable-checklists-and-handouts": [
+  "druckbare checkliste erstellen",
+  "handout layout gestalten",
+  "arbeitsblatt druckfertig",
+  "merkblatt a4 gestalten"
  ],
  "debug-crashlooping-kubernetes-pods": [
   "pod startet staendig neu",
@@ -392,6 +788,12 @@
   "at least once duplikate",
   "doppelte nachrichten"
  ],
+ "delegate-tasks-clearly": [
+  "aufgaben delegieren",
+  "verantwortung uebergeben",
+  "delegation klar formulieren",
+  "aufgabe abgeben team"
+ ],
  "design-api-keys": [
   "key verwalten",
   "schluessel ausstellen",
@@ -416,6 +818,24 @@
   "exit codes",
   "cli parameter",
   "terminal programm"
+ ],
+ "design-fillable-feedback-and-intake-forms": [
+  "online formular erstellen",
+  "google forms aufbau",
+  "anmeldeformular gestalten",
+  "feedback formular fragen"
+ ],
+ "design-infographics": [
+  "infografik gestalten",
+  "daten visuell aufbereiten",
+  "schaubild layout planen",
+  "infografik struktur"
+ ],
+ "design-json-schemas": [
+  "json schema entwerfen",
+  "datenstruktur validieren json",
+  "schema versionierung",
+  "json validierung regeln"
  ],
  "design-kafka-topic-partitioning": [
   "kafka partitionen",
@@ -442,11 +862,31 @@
   "mongodb entwurf",
   "nosql datenmodell"
  ],
+ "design-onboarding-flows": [
+  "nutzer onboarding gestalten",
+  "ersteinrichtung app planen",
+  "aktivierung neue nutzer",
+  "onboarding ablauf"
+ ],
  "design-openapi-descriptions": [
   "openapi",
   "swagger",
   "schnittstellenbeschreibung",
   "openapi spezifikation"
+ ],
+ "design-qualitative-coding-schemes": [
+  "qualitative inhaltsanalyse",
+  "kodierleitfaden erstellen",
+  "freitextantworten auswerten",
+  "codebook forschung"
+ ],
+ "design-survey-questionnaires": [
+  "fragebogen erstellen",
+  "umfrage erstellen",
+  "umfrage fragen formulieren",
+  "likert skala",
+  "stichprobe umfrage",
+  "fehlertoleranz umfrage"
  ],
  "detect-data-races": [
   "datenwettlauf",
@@ -483,6 +923,12 @@
   "pg locks",
   "transaktion haengt"
  ],
+ "disclose-influencer-partnerships": [
+  "werbung kennzeichnen influencer",
+  "bezahlte partnerschaft markieren",
+  "kooperation kennzeichnungspflicht",
+  "werbekennzeichnung social media"
+ ],
  "dispose-resources-correctly-in-dotnet": [
   "idisposable",
   "ressourcen freigeben",
@@ -490,6 +936,43 @@
   "dispose pattern",
   "finalizer",
   "speicherleck dotnet"
+ ],
+ "dispute-unexpected-service-and-medical-bills": [
+  "rechnung widersprechen",
+  "handwerkerrechnung pruefen",
+  "arztrechnung anzweifeln",
+  "kostenvoranschlag ueberschritten"
+ ],
+ "document-rest-apis": [
+  "rest schnittstelle dokumentieren",
+  "openapi spezifikation schreiben",
+  "endpunkte dokumentation",
+  "schnittstellen doku beispiele"
+ ],
+ "edit-short-videos-for-clarity": [
+  "kurzvideo schneiden",
+  "videoschnitt workflow",
+  "j cut l cut schnitt",
+  "tonspur video abmischen"
+ ],
+ "estimate-figures-on-tax-and-agency-forms": [
+  "gewinn schaetzen fragebogen",
+  "steuerliche erfassung schaetzung",
+  "vorauszahlung schwellenwerte",
+  "umsatzprognose behoerde"
+ ],
+ "estimate-market-size": [
+  "marktgroesse berechnen",
+  "tam sam som schaetzen",
+  "marktpotenzial ermitteln",
+  "bottom up marktanalyse"
+ ],
+ "estimate-project-durations-with-ranges": [
+  "aufwandsschaetzung",
+  "projektdauer schaetzen",
+  "dreipunktschaetzung",
+  "zeitplan puffer",
+  "projektplanung zeitschaetzung"
  ],
  "evaluate-llm-outputs-with-blind-comparisons": [
   "llm bewerten",
@@ -500,6 +983,12 @@
   "bewertung antworten",
   "evaluation sprachmodell"
  ],
+ "evaluate-partnership-and-franchise-offers": [
+  "franchise angebot pruefen",
+  "lizenzpartnerschaft bewerten",
+  "franchisevertrag checkliste",
+  "royalties pruefen"
+ ],
  "export-csv-safely": [
   "csv export",
   "csv injection",
@@ -508,6 +997,18 @@
   "csv sicher",
   "csv datei erzeugen",
   "komma semikolon"
+ ],
+ "facilitate-brainstorming-workshops": [
+  "brainstorming moderieren",
+  "ideenworkshop leiten",
+  "kreativitaetsworkshop planen",
+  "ideenfindung gruppe"
+ ],
+ "fact-check-claims": [
+  "faktencheck durchfuehren",
+  "behauptung pruefen quelle",
+  "primaerquelle verifizieren",
+  "falschmeldung erkennen"
  ],
  "fix-rust-borrow-checker-errors": [
   "borrow checker",
@@ -526,6 +1027,19 @@
   "next js hydration",
   "text stimmt ueberein"
  ],
+ "follow-xdg-base-directory-paths": [
+  "xdg verzeichnisse linux",
+  "konfigurationspfade linux",
+  "cache state ordner",
+  "xdg base directory"
+ ],
+ "format-apa-7-references": [
+  "apa zitieren",
+  "literaturverzeichnis apa",
+  "quellenangabe apa",
+  "zitierweise apa",
+  "apa 7"
+ ],
  "free-stuck-terminating-kubernetes-resources": [
   "terminating haengt",
   "namespace loeschen haengt",
@@ -534,6 +1048,12 @@
   "pvc terminating",
   "haengende kubernetes ressource"
  ],
+ "gate-recurring-agent-runs": [
+  "wiederkehrende jobs drosseln",
+  "billig gate routine",
+  "backoff fehlerbehandlung",
+  "agenten lauf steuern"
+ ],
  "generate-accessible-pdf-documents": [
   "barrierefreies pdf",
   "pdf erzeugen",
@@ -541,6 +1061,13 @@
   "pdf tags",
   "pdf zugaenglichkeit",
   "pdf generieren"
+ ],
+ "generate-scannable-qr-codes": [
+  "qr code erstellen",
+  "qr code generieren",
+  "girocode",
+  "epc qr code",
+  "qr code druck"
  ],
  "generate-secure-random-tokens": [
   "zufallszahlen",
@@ -558,6 +1085,12 @@
   "sprachmodell json",
   "antwortformat",
   "parser fehler llm"
+ ],
+ "give-constructive-feedback": [
+  "konstruktives feedback geben",
+  "rueckmeldung gespraech fuehren",
+  "kritik sachlich aeussern",
+  "mitarbeiter feedback"
  ],
  "handle-async-cancellation": [
   "abbruch asynchron",
@@ -582,6 +1115,12 @@
   "ip hinter load balancer",
   "vertrauenswuerdiger proxy",
   "ip adresse ermitteln"
+ ],
+ "handle-difficult-conversations": [
+  "schwierige gespraeche fuehren",
+  "konfliktgespraech vorbereiten",
+  "heikles thema ansprechen",
+  "streitgespraech loesen"
  ],
  "handle-errors-idiomatically-in-go": [
   "go fehlerbehandlung",
@@ -631,6 +1170,12 @@
   "event zeit",
   "spaet eintreffende events",
   "reihenfolge ereignisse"
+ ],
+ "handle-llm-refusals-in-pipelines": [
+  "ki verweigerung pipeline",
+  "llm ablehnung protokollieren",
+  "modell antwort leer",
+  "pipeline fehler klassifizieren"
  ],
  "handle-mobile-app-background-execution": [
   "app hintergrund",
@@ -692,6 +1237,12 @@
   "privilegierter container",
   "docker sicherheit"
  ],
+ "implement-dark-mode": [
+  "dark mode einbauen",
+  "dunkles farbschema css",
+  "prefers color scheme",
+  "theme umschalter css"
+ ],
  "implement-i18n-pluralization-and-formatting": [
   "mehrsprachigkeit",
   "internationalisierung",
@@ -742,6 +1293,12 @@
   "backup codes",
   "zweistufige anmeldung"
  ],
+ "import-data-with-vendor-templates": [
+  "csv import vorlage",
+  "datenimport tabelle anbieter",
+  "importvorlage befuellen",
+  "buchungsdaten importieren"
+ ],
  "improve-interaction-to-next-paint": [
   "inp",
   "interaktion reaktionszeit",
@@ -749,6 +1306,12 @@
   "langsame klicks",
   "core web vitals interaktion",
   "lange tasks"
+ ],
+ "improve-sleep-habits": [
+  "besser schlafen gewohnheiten",
+  "schlafhygiene verbessern",
+  "einschlafroutine aufbauen",
+  "schlafrhythmus stabilisieren"
  ],
  "inject-faults-to-test-resilience": [
   "fehlerinjektion",
@@ -758,6 +1321,24 @@
   "resilienz testen",
   "fault injection",
   "ausfallsicherheit pruefen"
+ ],
+ "inspect-structured-run-logs": [
+  "json logs auswerten",
+  "jsonl protokoll pruefen",
+  "jq fehler zaehlen",
+  "laufprotokolle analysieren"
+ ],
+ "learn-with-active-recall": [
+  "aktives abrufen lernen",
+  "lerntechnik spaced repetition",
+  "pruefungsstoff behalten",
+  "effektiv lernen methode"
+ ],
+ "limit-agent-handoff-loops": [
+  "agenten schleifen verhindern",
+  "uebergabe budget bots",
+  "multi agent koordination",
+  "endlosschleife agenten"
  ],
  "load-web-fonts-efficiently": [
   "schriftarten laden",
@@ -776,6 +1357,12 @@
   "loggermessage",
   "dotnet logs"
  ],
+ "maintain-bicycles-for-daily-commuting": [
+  "fahrrad warten pendler",
+  "fahrradkette oelen",
+  "bremsen reifendruck pruefen",
+  "fahrrad sicherheitscheck"
+ ],
  "make-ml-training-reproducible": [
   "reproduzierbares modelltraining",
   "seed setzen",
@@ -784,6 +1371,19 @@
   "deterministisches modelltraining",
   "modelltraining wiederholbar"
  ],
+ "make-office-documents-accessible": [
+  "barrierefreie dokumente",
+  "barrierefreies word",
+  "barrierefreie praesentation",
+  "barrierefreiheit pruefen office",
+  "pdf barrierefrei exportieren"
+ ],
+ "make-pdf-forms-fillable": [
+  "ausfuellbares pdf erstellen",
+  "pdf formular felder",
+  "libreoffice pdf formular",
+  "pdf formular abflachen"
+ ],
  "manage-blazor-server-circuits-and-state": [
   "blazor circuit",
   "blazor zustand",
@@ -791,6 +1391,36 @@
   "blazor server speicher",
   "signalr verbindung",
   "circuit verloren"
+ ],
+ "manage-citations-with-reference-managers": [
+  "literaturverwaltung zotero",
+  "quellen automatisch zitieren",
+  "bibtex exportieren",
+  "zotero datenbank sichern"
+ ],
+ "manage-dotfiles-across-machines": [
+  "dotfiles synchronisieren",
+  "konfigurationsdateien verwalten",
+  "zsh vim dotfiles",
+  "rechner konfiguration sync"
+ ],
+ "manage-email-login-addresses": [
+  "login email herausfinden",
+  "konto mailadresse pruefen",
+  "passwort reset adresse",
+  "doppelte konten vermeiden"
+ ],
+ "manage-environment-variables-and-dotenv": [
+  "umgebungsvariablen verwalten",
+  "dotenv datei strukturieren",
+  "env example geheimnisse",
+  "konfiguration start validieren"
+ ],
+ "manage-everyday-stress": [
+  "alltagsstress bewaeltigen",
+  "stressabbau techniken",
+  "entspannung atemuebung",
+  "ueberlastung reduzieren"
  ],
  "manage-focus-in-dialogs-and-spa-navigation": [
   "fokus verwalten",
@@ -833,6 +1463,18 @@
   "dns aenderung httpclient",
   "httpclient wiederverwenden"
  ],
+ "manage-personal-subscriptions-audit": [
+  "abos ueberpruefen",
+  "laufende kosten finden",
+  "abofallen aufspueren",
+  "dauerauftraege abos pruefen"
+ ],
+ "manage-project-risks": [
+  "projektrisiken verwalten",
+  "risikomatrix projekt",
+  "risikoanalyse planen",
+  "gegenmassnahmen projekt"
+ ],
  "manage-python-dependencies-with-lockfiles": [
   "python abhaengigkeiten",
   "lockfile",
@@ -851,6 +1493,18 @@
   "ssl zertifikat",
   "zertifikatskette"
  ],
+ "manage-unpaid-invoices-and-reminders": [
+  "mahnung schreiben",
+  "unbezahlte rechnung eintreiben",
+  "zahlungsaufforderung stufen",
+  "verzugszinsen mahnverfahren"
+ ],
+ "measure-feature-adoption": [
+  "feature nutzung messen",
+  "produkt adoption kennzahlen",
+  "aktivierungsrate auswerten",
+  "event tracking plan"
+ ],
  "meet-color-contrast-requirements": [
   "farbkontrast",
   "kontrast pruefen",
@@ -859,6 +1513,12 @@
   "lesbarkeit farben",
   "barrierefreiheit farben"
  ],
+ "merge-and-split-pdf-files": [
+  "pdf zusammenfuegen",
+  "pdf teilen seiten",
+  "qpdf seiten drehen",
+  "pdf verkleinern ghostscript"
+ ],
  "model-slowly-changing-dimensions": [
   "sich langsam aendernde dimensionen",
   "scd typ 2",
@@ -866,6 +1526,12 @@
   "historisierung",
   "data warehouse historie",
   "stammdaten historisieren"
+ ],
+ "name-brands-and-products": [
+  "markennamen finden",
+  "produktname entwickeln",
+  "markenrecherche dpma",
+  "namensfindung unternehmen"
  ],
  "normalize-line-endings-with-gitattributes": [
   "zeilenenden",
@@ -876,6 +1542,18 @@
   "autocrlf",
   "umbrueche"
  ],
+ "ocr-scanned-documents": [
+  "pdf texterkennung ocr",
+  "scan durchsuchbar machen",
+  "ocrmypdf tesseract",
+  "gescannte dokumente text"
+ ],
+ "onboard-new-team-members": [
+  "neue mitarbeiter einarbeiten",
+  "einarbeitungsplan team",
+  "onboarding 30 60 90",
+  "einstieg kollegen planen"
+ ],
  "optimize-largest-contentful-paint": [
   "lcp",
   "ladezeit verbessern",
@@ -884,6 +1562,24 @@
   "hero bild laden",
   "core web vitals laden",
   "pagespeed"
+ ],
+ "organize-digital-photo-libraries": [
+  "fotosammlung ordnen",
+  "digitale fotos sortieren",
+  "fotoarchiv struktur",
+  "doppelte fotos bereinigen"
+ ],
+ "organize-personal-documents": [
+  "private unterlagen ordnen",
+  "dokumentenablage haushalt",
+  "ordnerstruktur papierkram",
+  "aufbewahrungsfristen privat"
+ ],
+ "pack-carry-on-luggage": [
+  "handgepaeck packen flug",
+  "fluessigkeiten handgepaeck",
+  "powerbank flugzeug regeln",
+  "kabinengepaeck packliste"
  ],
  "package-python-projects": [
   "python paket bauen",
@@ -902,6 +1598,62 @@
   "alte daten abtrennen",
   "table partitioning"
  ],
+ "pay-abroad-without-fees": [
+  "ausland gebuehrenfrei zahlen",
+  "fremdwaehrung karte zahlen",
+  "dynamische waehrungsumrechnung",
+  "geld abheben ausland"
+ ],
+ "photograph-products-for-shops": [
+  "produktfotos erstellen",
+  "artikel fotografieren onlineshop",
+  "beleuchtung produktfotografie",
+  "hintergrund produktbilder"
+ ],
+ "plan-a-house-move": [
+  "umzug planen checkliste",
+  "wohnungswechsel zeitplan",
+  "ummeldung nachsendeauftrag",
+  "umzugskartons packen"
+ ],
+ "plan-a-household-budget": [
+  "haushaltsbudget",
+  "haushaltsplan",
+  "haushaltsbuch",
+  "monatsbudget",
+  "budget planen",
+  "notgroschen"
+ ],
+ "plan-accessible-trips": [
+  "barrierefrei reisen planen",
+  "urlaub rollstuhl mobilitaet",
+  "mobilitaetsservice bahn flug",
+  "barrierefreie unterkunft"
+ ],
+ "plan-balanced-weekly-meals": [
+  "wochenplan essen erstellen",
+  "meal prep woche",
+  "einkaufsliste wochenmenue",
+  "ausgewogen kochen planen"
+ ],
+ "plan-cardio-training": [
+  "ausdauertraining planen",
+  "laufplan anfaenger",
+  "kardio trainingsplan",
+  "belastungssteuerung ausdauer"
+ ],
+ "plan-days-with-time-blocking": [
+  "tagesplan zeitbloecke",
+  "timeblocking methode",
+  "fokuszeiten planen",
+  "kalender strukturiert planen"
+ ],
+ "plan-debt-payoff": [
+  "schulden abbauen plan",
+  "kredite tilgen strategie",
+  "schneeball lawinen methode",
+  "schuldenfrei werden"
+ ],
  "plan-dns-changes-and-migrations": [
   "dns umzug",
   "dns aenderung",
@@ -910,6 +1662,100 @@
   "dns migration",
   "nameserver wechsel",
   "dns planen"
+ ],
+ "plan-email-welcome-sequences": [
+  "willkommensmails planen",
+  "email serie onboarding",
+  "newsletter automationsstrecke",
+  "willkommenssequenz schreiben"
+ ],
+ "plan-event-photography-shot-lists": [
+  "eventfotografie shotlist",
+  "veranstaltung fotografieren",
+  "fotoliste konferenz feier",
+  "fotoeinwilligung event"
+ ],
+ "plan-exam-study-schedules": [
+  "lernplan pruefung erstellen",
+  "klausurvorbereitung zeitplan",
+  "pruefungsstoff einteilen",
+  "wiederholungsplan studium"
+ ],
+ "plan-home-renovation-quotes": [
+  "handwerker angebote einholen",
+  "renovierung kostenvoranschlag",
+  "leistungsbeschreibung bau",
+  "abnahmeprotokoll handwerker"
+ ],
+ "plan-shared-household-finances": [
+  "gemeinsame finanzen paar",
+  "haushaltskonto aufteilen",
+  "fixkosten wg teilen",
+  "kostenaufteilung partnerschaft"
+ ],
+ "plan-small-events": [
+  "kleines event planen",
+  "workshop veranstaltung organisieren",
+  "ablaufplan feier meetup",
+  "event checkliste budget"
+ ],
+ "plan-strength-training-splits": [
+  "trainingsplan muskelaufbau",
+  "krafttraining plan",
+  "push pull legs",
+  "ganzkoerpertraining",
+  "oberkoerper unterkoerper split"
+ ],
+ "plan-webinars": [
+  "webinar planen organisieren",
+  "online vortrag ablauf",
+  "webinar technik check",
+  "online workshop durchfuehren"
+ ],
+ "prepare-and-rehearse-talks": [
+  "vortrag vorbereiten proben",
+  "praesentation ueben",
+  "rede strukturieren lampenfieber",
+  "konferenzvortrag planen"
+ ],
+ "prepare-cut-contour-files-for-print": [
+  "konturschnitt",
+  "schneidekontur",
+  "aufkleber druckdatei",
+  "stanzkontur",
+  "sticker schnittlinie"
+ ],
+ "prepare-for-negotiations": [
+  "verhandlung vorbereiten",
+  "gehaltsverhandlung strategie",
+  "batna verhandlungsspielraum",
+  "preisverhandlung argumente"
+ ],
+ "prepare-for-oral-exams-and-defenses": [
+  "muendliche pruefung vorbereiten",
+  "verteidigung abschlussarbeit",
+  "kolloquium fragen ueben",
+  "disputation vortrag"
+ ],
+ "prepare-for-power-outages": [
+  "stromausfall vorsorge",
+  "notvorrat haushalt blackouts",
+  "notfallausruestung stromausfall",
+  "kochen heizen stromausfall"
+ ],
+ "prepare-print-ready-pdfs": [
+  "druckdaten",
+  "beschnittzugabe",
+  "schnittmarken",
+  "druckfertiges pdf",
+  "pdf x",
+  "flyer druckvorlage"
+ ],
+ "prepare-receipts-for-tax-filing": [
+  "belege steuererklaerung ordnen",
+  "steuerunterlagen sortieren",
+  "quittungen steuerberater",
+  "steuerordner jahresabschluss"
  ],
  "prevent-application-deadlocks": [
   "verklemmung",
@@ -959,6 +1805,12 @@
   "mongodb abfrage eingabe",
   "dollar operator"
  ],
+ "prioritize-tasks-with-impact-and-effort": [
+  "aufgaben priorisieren",
+  "aufwand nutzen matrix",
+  "moscow priorisierung",
+  "backlog ordnen"
+ ],
  "process-json-with-jq": [
   "json kommandozeile",
   "json filtern",
@@ -982,6 +1834,12 @@
   "bomben bilder",
   "thumbnails erzeugen",
   "nutzerbilder"
+ ],
+ "protect-spreadsheet-cells-and-sheets": [
+  "excel zellen schuetzen",
+  "blattschutz formeln sperren",
+  "tabellenblatt schreibschutz",
+  "eingabefelder freigeben"
  ],
  "protect-tokens-on-mobile-devices": [
   "token handy",
@@ -1017,6 +1875,30 @@
   "json abfragen datenbank",
   "dokumente postgres"
  ],
+ "read-laundry-care-labels": [
+  "waschsymbole bedeutung",
+  "pflegeetikett kleidung lesen",
+  "trockner buegelsymbole",
+  "waesche richtig waschen"
+ ],
+ "read-nonfiction-critically": [
+  "sachbuch kritisch lesen",
+  "argumentation buch pruefen",
+  "quellen buch hinterfragen",
+  "thesen bewerten"
+ ],
+ "read-nutrition-labels-and-ingredients": [
+  "naehrwerttabelle lesen",
+  "zutatenliste verstehen",
+  "versteckten zucker erkennen",
+  "nutri score einordnen"
+ ],
+ "read-payslips": [
+  "gehaltsabrechnung verstehen",
+  "lohnabrechnung pruefen",
+  "brutto netto abzuege",
+  "sozialversicherung lohnzettel"
+ ],
  "read-spreadsheet-files-safely": [
   "excel lesen",
   "tabellenkalkulation lesen",
@@ -1025,6 +1907,30 @@
   "excel makros",
   "xlsx sicher lesen",
   "tabellen einlesen"
+ ],
+ "read-utility-and-service-charge-bills": [
+  "nebenkostenabrechnung pruefen",
+  "betriebskosten kontrollieren",
+  "heizkostenabrechnung frist",
+  "umlagefaehige kosten miete"
+ ],
+ "recognize-phishing-messages": [
+  "phishing erkennen",
+  "betrugsmail pruefen",
+  "gefaelschte sms links",
+  "verdachtige nachricht melden"
+ ],
+ "record-clean-screen-demos": [
+  "bildschirmaufnahme tutorial",
+  "screencast sauber aufnehmen",
+  "produktdemo aufzeichnen",
+  "software demo video"
+ ],
+ "record-talking-head-videos": [
+  "kamera vortrag aufnehmen",
+  "talking head video licht",
+  "bildausschnitt video sprechen",
+  "webcam professionell filmen"
  ],
  "redact-secrets-and-pii-in-logs": [
   "geheimnisse logs",
@@ -1044,6 +1950,12 @@
   "bilder groesse",
   "layout verschiebt sich"
  ],
+ "reduce-jet-lag": [
+  "jetlag reduzieren",
+  "zeitverschiebung ausgleichen",
+  "schlafrhythmus langstrecke",
+  "lichtsteuerung zeitzonen"
+ ],
  "reduce-rust-compile-times": [
   "rust kompilieren langsam",
   "kompilierzeit",
@@ -1052,6 +1964,12 @@
   "kompilierzeit verkuerzen",
   "linker mold",
   "sccache"
+ ],
+ "reduce-subscription-churn": [
+  "abo kuendigungen senken",
+  "churn rate reduzieren",
+  "kundenbindung abonnement",
+  "zahlungsausfall abo retten"
  ],
  "reindex-search-without-downtime": [
   "suchindex neu aufbauen",
@@ -1069,6 +1987,19 @@
   "config aenderung kubernetes",
   "umgebungsvariablen aktualisieren"
  ],
+ "render-html-to-pdf-with-headless-chrome": [
+  "html pdf erzeugen",
+  "puppeteer pdf",
+  "playwright pdf",
+  "seitenumbruch pdf",
+  "rechnung pdf html"
+ ],
+ "rent-cars-abroad": [
+  "mietwagen ausland buchen",
+  "mietwagen versicherung selbstbeteiligung",
+  "uebernahmeprotokoll mietwagen",
+  "tankregelung kaution"
+ ],
  "replace-text-across-codebases-safely": [
   "suchen ersetzen",
   "massenaenderung code",
@@ -1077,6 +2008,12 @@
   "regex ersetzen",
   "refactoring skript",
   "codemod"
+ ],
+ "report-percentages-correctly": [
+  "prozentangaben richtig berichten",
+  "prozentpunkte unterschied",
+  "basiswert prozentrechnung",
+  "wachstumsrate cagr"
  ],
  "rerun-etl-jobs-safely": [
   "etl wiederholen",
@@ -1113,6 +2050,24 @@
   "pod kommunikation einschraenken",
   "netzwerkregeln"
  ],
+ "return-online-purchases-smoothly": [
+  "online kauf widerrufen",
+  "retoure ruecksendung frist",
+  "widerrufsrecht 14 tage",
+  "rueckerstattung onlineshop"
+ ],
+ "review-official-government-forms": [
+  "behoerdenformular pruefen",
+  "antragsformular kontrollieren",
+  "amtliches formular ausfuellen",
+  "pflichtfelder antrag check"
+ ],
+ "review-pull-requests": [
+  "pull request reviewen",
+  "code review durchfuehren",
+  "aenderungen pruefen git",
+  "review kommentar schreiben"
+ ],
  "rewrite-git-history-safely": [
   "git historie umschreiben",
   "commit entfernen",
@@ -1141,6 +2096,18 @@
   "dienst startet",
   "hintergrunddienst windows"
  ],
+ "run-asynchronous-team-updates": [
+  "asynchrone team updates",
+  "schriftliches standup",
+  "wochenupdate remote team",
+  "statusmeldungen asynchron"
+ ],
+ "run-customer-interviews": [
+  "kundeninterviews fuehren",
+  "nutzerbefragung gespraech",
+  "interview leitfaden produkt",
+  "beduerfnisse erfragen"
+ ],
  "run-ef-core-migrations-in-production": [
   "ef core migration",
   "datenbank migration produktion",
@@ -1148,6 +2115,12 @@
   "datenbankmigration produktion",
   "entity framework migration",
   "migrationsskript"
+ ],
+ "run-effective-meetings": [
+  "meeting effektiv leiten",
+  "besprechung agenda moderation",
+  "entscheidungsmeeting fuehren",
+  "sitzung zeitboxen"
  ],
  "run-large-data-backfills-safely": [
   "backfill",
@@ -1158,6 +2131,12 @@
   "batch update",
   "alte datensaetze aktualisieren"
  ],
+ "run-mail-merge": [
+  "serienbrief erstellen",
+  "seriendruck etiketten word",
+  "personalisierte mailings excel",
+  "datenquelle serienbrief"
+ ],
  "run-mutation-testing": [
   "mutationstests",
   "mutation testing",
@@ -1166,6 +2145,12 @@
   "mutanten",
   "testabdeckung aussagekraeftig",
   "stryker pitest"
+ ],
+ "run-personal-kanban-boards": [
+  "persoenliches kanban board",
+  "wip limit aufgaben",
+  "aufgaben visuell steuern",
+  "kanban alltag"
  ],
  "run-python-cpu-work-in-parallel": [
   "python parallel",
@@ -1203,6 +2188,44 @@
   "kommando ausfuehren python",
   "subprozess aufrufen"
  ],
+ "run-swot-analysis": [
+  "swot analyse erstellen",
+  "staerken schwaechen chancen",
+  "strategische analyse swot",
+  "risiken chancen matrix"
+ ],
+ "run-systematic-literature-searches": [
+  "literaturrecherche",
+  "systematische literaturrecherche",
+  "systematic review",
+  "prisma",
+  "suchstring",
+  "scoping review"
+ ],
+ "run-team-retrospectives": [
+  "retrospektive moderieren",
+  "team rueckblick sprint",
+  "retro formate massnahmen",
+  "verbesserungen team"
+ ],
+ "run-usability-tests": [
+  "usability test durchfuehren",
+  "nutzertest prototyp",
+  "bedienbarkeit testen aufgaben",
+  "think aloud test"
+ ],
+ "run-weekly-reviews": [
+  "wochenrueckblick durchfuehren",
+  "woechentliche planung routine",
+  "offene aufgaben aufraeumen",
+  "wochenreview system"
+ ],
+ "run-weighted-decision-matrices": [
+  "nutzwertanalyse erstellen",
+  "gewichtete entscheidungsmatrix",
+  "optionen bewerten kriterien",
+  "sensitivitaetsanalyse entscheidung"
+ ],
  "sample-traces-cost-effectively": [
   "tracing sampling",
   "traces sampling",
@@ -1211,6 +2234,12 @@
   "verteiltes tracing",
   "opentelemetry sampling",
   "traces reduzieren"
+ ],
+ "save-household-energy": [
+  "energie sparen haushalt",
+  "heizkosten strom senken",
+  "richtig lueften heizen",
+  "standby stromverbrauch reduzieren"
  ],
  "scope-cloud-iam-least-privilege": [
   "iam",
@@ -1230,6 +2259,12 @@
   "berechtigungen cluster",
   "kubernetes zugriff beschraenken"
  ],
+ "script-short-videos": [
+  "kurzvideo skript schreiben",
+  "reel tiktok drehbuch",
+  "hook video einstieg",
+  "shorts skript struktur"
+ ],
  "secure-electron-apps": [
   "electron",
   "desktop app web technologie",
@@ -1248,6 +2283,12 @@
   "mime sniffing",
   "dateiname download"
  ],
+ "secure-personal-online-accounts": [
+  "online konten absichern",
+  "passwortmanager zwei faktor",
+  "kontosicherheit privat",
+  "wiederherstellungscodes sichern"
+ ],
  "secure-s3-buckets-and-presigned-urls": [
   "s3 bucket",
   "bucket oeffentlich",
@@ -1265,6 +2306,12 @@
   "websocket sicherheit",
   "cswsh",
   "echtzeit verbindung"
+ ],
+ "sell-used-items-online-safely": [
+  "gebraucht sicher verkaufen",
+  "kleinanzeigen betrug vermeiden",
+  "sichere bezahlung verkauf",
+  "artikel inserieren tipps"
  ],
  "send-transactional-email-reliably": [
   "transaktionsmails",
@@ -1292,6 +2339,13 @@
   "modellbereitstellung",
   "modell deployment",
   "batching inferenz"
+ ],
+ "serve-responsive-images-efficiently": [
+  "responsive bilder",
+  "bilder optimieren webseite",
+  "srcset",
+  "lazy loading bilder",
+  "avif webp"
  ],
  "serve-server-sent-events": [
   "server sent events",
@@ -1348,6 +2402,12 @@
   "http header sicherheit",
   "antwort header"
  ],
+ "set-up-ergonomic-workstation": [
+  "arbeitsplatz ergonomisch einrichten",
+  "bildschirmhoehe stuhl einstellen",
+  "rueckenschonend sitzen buero",
+  "homeoffice ergonomie"
+ ],
  "set-up-pre-commit-hooks": [
   "pre commit hooks",
   "git hooks",
@@ -1395,6 +2455,18 @@
   "tree shaking",
   "dynamic import"
  ],
+ "split-text-into-columns": [
+  "text spalten aufteilen",
+  "textsplit excel formel",
+  "namen trennen tabelle",
+  "trennzeichen spalten excel"
+ ],
+ "spot-fake-reviews": [
+  "fake bewertungen erkennen",
+  "gefaelschte rezensionen pruefen",
+  "produktbewertungen einschaetzen",
+  "bewertungsmuster analysieren"
+ ],
  "spread-pods-across-nodes-and-zones": [
   "pods verteilen",
   "topology spread",
@@ -1403,6 +2475,19 @@
   "replikate verteilen",
   "pods knoten verteilen",
   "hochverfuegbarkeit kubernetes"
+ ],
+ "store-and-format-telephone-numbers": [
+  "telefonnummer ablegen",
+  "telefonnummer format",
+  "e164",
+  "telefonnummern validieren",
+  "internationale vorwahl"
+ ],
+ "store-food-safely-and-reduce-waste": [
+  "lebensmittel richtig lagern",
+  "kuehlschrank zonen temperatur",
+  "mindesthaltbarkeit verbrauchsdatum",
+  "lebensmittelverschwendung vermeiden"
  ],
  "store-large-files-with-git-lfs": [
   "git lfs",
@@ -1419,6 +2504,36 @@
   "speicher sparen response",
   "grosse downloads",
   "antwort stueckweise"
+ ],
+ "stream-unbuffered-cli-progress": [
+  "cli ausgabe ungepuffert",
+  "fortschritt terminal streamen",
+  "stdout buffering verhindern",
+  "live ausgabe kommandozeile"
+ ],
+ "stretch-for-mobility": [
+  "beweglichkeit dehnen routine",
+  "mobilitaetsuebungen alltag",
+  "dehnprogramm buero sitzen",
+  "gelenke mobilisieren"
+ ],
+ "structure-slide-decks": [
+  "praesentation strukturieren",
+  "folien aufbau storyline",
+  "slide deck gliedern",
+  "vortragsfolien planen"
+ ],
+ "summarize-books": [
+  "buch zusammenfassen",
+  "sachbuch exzerpt schreiben",
+  "kernthesen buch strukturieren",
+  "buchzusammenfassung erstellen"
+ ],
+ "summarize-with-sumifs-and-countifs": [
+  "summewenns zaehlenwenns",
+  "sumifs countifs excel",
+  "bedingte summen tabelle",
+  "auswertung kriterien excel"
  ],
  "support-universal-links-and-app-links": [
   "universal links",
@@ -1437,6 +2552,24 @@
   "delete flag",
   "dateien spiegeln",
   "verzeichnis sync"
+ ],
+ "synthesize-multi-source-research-notes": [
+  "recherche notizen zusammenfuehren",
+  "mehrere quellen synthetisieren",
+  "widersprueche quellen abgleichen",
+  "forschungsnotizen verdichten"
+ ],
+ "take-cornell-notes": [
+  "cornell methode notizen",
+  "mitschrift vorlesung struktur",
+  "lernnotizen gliedern",
+  "zusammenfassung randspalte"
+ ],
+ "take-linked-notes": [
+  "vernetzte notizen zettelkasten",
+  "wissensnetz aufbauen",
+  "atomare notizen verlinken",
+  "obsidian notizen system"
  ],
  "test-aspnetcore-apis-with-webapplicationfactory": [
   "webapplicationfactory",
@@ -1464,6 +2597,30 @@
   "fehlermonitoring",
   "fehler nachverfolgen"
  ],
+ "track-changes-and-merge-document-edits": [
+  "aenderungen nachverfolgen word",
+  "dokument versionen zusammenfuehren",
+  "korrekturmodus kommentare",
+  "metadaten dokument bereinigen"
+ ],
+ "track-personal-expenses": [
+  "ausgaben verfolgen haushaltsbuch",
+  "persoenliche ausgaben erfassen",
+  "kontoauszuege kategorisieren",
+  "sparrate ueberblick"
+ ],
+ "triage-email-inbox": [
+  "postfach aufraeumen routine",
+  "email flut bearbeiten",
+  "inbox zero methode",
+  "email filter regeln"
+ ],
+ "troubleshoot-windows-background-programs": [
+  "windows hintergrundprogramme pruefen",
+  "autostart aufgabenplanung",
+  "stoerende prozesse windows",
+  "hintergrundprozess deaktivieren"
+ ],
  "tune-postgres-autovacuum-and-bloat": [
   "autovacuum",
   "tabellen aufgeblaeht",
@@ -1482,6 +2639,12 @@
   "typpruefung python",
   "type hints",
   "statische typpruefung"
+ ],
+ "understand-credit-reports-and-scores": [
+  "schufa auskunft pruefen",
+  "bonitaet datenkopie dsgvo",
+  "schufa fehler loeschen",
+  "kreditauskunft verstehen"
  ],
  "upgrade-postgres-major-versions": [
   "postgres upgrade",
@@ -1520,6 +2683,18 @@
   "daten verschluesseln",
   "iv wiederverwendung"
  ],
+ "use-conditional-formatting": [
+  "bedingte formatierung excel",
+  "zellen farbig hervorheben",
+  "formel regel formatierung",
+  "ampel farbskala tabelle"
+ ],
+ "use-curl-for-api-debugging": [
+  "curl anfragen debuggen",
+  "http header testen curl",
+  "json post curl",
+  "antwortzeiten messen curl"
+ ],
  "use-dotnet-dependency-injection-lifetimes": [
   "dependency injection",
   "lebensdauer scoped singleton",
@@ -1537,6 +2712,12 @@
   "versionsfeld",
   "konflikt beim speichern",
   "412"
+ ],
+ "use-http-status-codes-consistently": [
+  "http statuscodes waehlen",
+  "401 403 unterschied",
+  "409 412 422 statuscode",
+  "problem details rfc 9457"
  ],
  "use-java-virtual-threads-correctly": [
   "virtual threads",
@@ -1580,6 +2761,12 @@
   "nachrichten warteschlange",
   "redis queue",
   "arbeitsschlange"
+ ],
+ "use-spreadsheet-data-validation": [
+  "datenueberpruefung excel",
+  "dropdown liste tabelle",
+  "eingaberegeln zellen",
+  "abhaengige auswahlliste"
  ],
  "use-sqlalchemy-sessions-correctly": [
   "sqlalchemy session",
@@ -1627,6 +2814,30 @@
   "eingabepruefung",
   "jsonschema"
  ],
+ "verify-email-attachments-before-sending": [
+  "email anhang pruefen",
+  "dateiversion versand",
+  "pruefsumme anhang kontrolle",
+  "wichtige mail versenden"
+ ],
+ "verify-product-listings-before-recommending": [
+  "produktlink pruefen empfehlung",
+  "variante verfuegbarkeit check",
+  "shop angebot verifizieren",
+  "artikelnummer preis pruefen"
+ ],
+ "verify-reported-bugs-before-fixing": [
+  "gemeldeten bug pruefen",
+  "fehler reproduzieren fix",
+  "ursache code verifizieren",
+  "bugmeldung einordnen"
+ ],
+ "verify-review-findings-before-applying": [
+  "review befunde pruefen",
+  "zweitmeinung verifizieren",
+  "audit punkte gegenchecken",
+  "kritikpunkte belegen"
+ ],
  "version-static-assets-with-content-hashes": [
   "statische dateien versionieren",
   "cache busting",
@@ -1635,6 +2846,12 @@
   "hash dateinamen",
   "immutable cache",
   "browser cache aktualisieren"
+ ],
+ "vet-freelance-project-listings": [
+  "freelance projektangebote pruefen",
+  "doppelte agentur ausschreibungen",
+  "projektboerse stundensatz check",
+  "scheinselbststaendigkeit hinweis"
  ],
  "watch-files-for-changes-reliably": [
   "dateien ueberwachen",
@@ -1645,6 +2862,18 @@
   "dateisystem ereignisse",
   "fsnotify"
  ],
+ "write-about-pages": [
+  "about page texten",
+  "unternehmensvorstellung text",
+  "vertrauensbeweise website",
+  "team seite schreiben"
+ ],
+ "write-academic-essays": [
+  "wissenschaftlichen aufsatz schreiben",
+  "hausarbeit gliederung these",
+  "essay akademisch strukturieren",
+  "argumentation belegen"
+ ],
  "write-accessible-forms-and-errors": [
   "barrierefreie formulare",
   "fehlermeldungen formular",
@@ -1653,6 +2882,84 @@
   "formular zugaenglich",
   "validierungsfehler anzeigen",
   "aria describedby"
+ ],
+ "write-accessible-svg-icons-and-charts": [
+  "barrierefreie svg grafiken",
+  "svg screenreader aria",
+  "icon button zugaenglichkeit",
+  "svg diagramm textalternative"
+ ],
+ "write-ad-copy": [
+  "anzeigentexte schreiben",
+  "google ads texten",
+  "werbetext social ads",
+  "anzeigenvarianten testen"
+ ],
+ "write-app-store-listings": [
+  "app store text schreiben",
+  "app beschreibung keywords",
+  "google play eintrag",
+  "app store lokalisierung"
+ ],
+ "write-architecture-decision-records": [
+  "architekturentscheidung dokumentieren",
+  "adr vorlage schreiben",
+  "technische entscheidung begruenden",
+  "architecture decision record"
+ ],
+ "write-blog-posts": [
+  "blogartikel schreiben",
+  "fachartikel strukturieren",
+  "blogbeitrag gliederung",
+  "langform artikel texten"
+ ],
+ "write-brand-voice-guidelines": [
+  "markenstimme definieren",
+  "tonalitaet leitfaden schreiben",
+  "brand voice regeln",
+  "sprachstil unternehmen"
+ ],
+ "write-business-plans": [
+  "businessplan schreiben",
+  "geschaeftsplan finanzplan",
+  "gruendungskonzept struktur",
+  "break even planen"
+ ],
+ "write-case-studies": [
+  "fallstudie schreiben",
+  "kundenbeispiel erfolgsgeschichte",
+  "case study struktur",
+  "referenzbericht erstellen"
+ ],
+ "write-changelogs": [
+  "changelog schreiben",
+  "aenderungsprotokoll versionen",
+  "keep a changelog",
+  "release aenderungen dokumentieren"
+ ],
+ "write-clear-business-emails": [
+  "geschaeftsmail klar schreiben",
+  "entscheidungsmail formulieren",
+  "betreff email struktur",
+  "buero email kurz"
+ ],
+ "write-clear-git-commit-messages": [
+  "git commit nachricht schreiben",
+  "conventional commits regeln",
+  "atomare commits verlauf",
+  "commit beschreibung warum"
+ ],
+ "write-clear-rfp-and-vendor-briefs": [
+  "ausschreibung anforderungskatalog",
+  "anbieter briefing schreiben",
+  "rfp dokument strukturieren",
+  "bewertungsmatrix dienstleister"
+ ],
+ "write-community-guidelines-and-moderation-rules": [
+  "community regeln schreiben",
+  "moderationsrichtlinien forum",
+  "verhaltensregeln plattform",
+  "eskalationsstufen moderation"
  ],
  "write-contract-tests-between-services": [
   "vertragstests",
@@ -1672,6 +2979,12 @@
   "histogram quantile",
   "metriken abfragen"
  ],
+ "write-customer-support-replies": [
+  "kundenservice antwort schreiben",
+  "support ticket beantworten",
+  "reklamation freundlich loesen",
+  "kundenanfrage formulieren"
+ ],
  "write-dotnet-background-services": [
   "hintergrunddienst dotnet",
   "backgroundservice",
@@ -1679,6 +2992,12 @@
   "worker service",
   "dotnet hintergrundaufgaben",
   "timer dienst"
+ ],
+ "write-effective-gitignore-files": [
+  "gitignore datei erstellen",
+  "dateien git ausschliessen",
+  "git rm cached nutzen",
+  "globale gitignore regeln"
  ],
  "write-efficient-ef-core-queries": [
   "ef core abfragen",
@@ -1698,6 +3017,12 @@
   "pandas speicher",
   "iterrows"
  ],
+ "write-error-messages": [
+  "fehlermeldungen texten",
+  "ui hinweistext fehler",
+  "validierungsmeldung formular",
+  "nutzerfreundliche fehlermeldung"
+ ],
  "write-executive-summaries": [
   "management zusammenfassung",
   "kurzfassung geschaeftsleitung",
@@ -1705,6 +3030,42 @@
   "zusammenfassung vorgesetzte",
   "executive summary",
   "bluf"
+ ],
+ "write-faq-pages": [
+  "faq seite erstellen",
+  "haeufige fragen schreiben",
+  "fragen antworten struktur",
+  "selbsthilfe faq pflegen"
+ ],
+ "write-flashcards": [
+  "karteikarten erstellen anki",
+  "lernkarten formulieren",
+  "lueckentext karten cloze",
+  "anki import csv"
+ ],
+ "write-github-issue-and-pr-templates": [
+  "github issue vorlage",
+  "pull request template",
+  "yaml formular github",
+  "bug report vorlage repo"
+ ],
+ "write-good-bug-reports": [
+  "bug report schreiben",
+  "fehlermeldung software formulieren",
+  "reproduktionsschritte fehler",
+  "ticket fehlerbeschreibung"
+ ],
+ "write-grant-proposals": [
+  "foerderantrag schreiben",
+  "stipendium forschungsantrag",
+  "projektantrag stiftung",
+  "antrag budget zeitplan"
+ ],
+ "write-how-to-guides": [
+  "anleitung schreiben",
+  "schrittweise anleitung guide",
+  "bedienungsanleitung struktur",
+  "how to text erstellen"
  ],
  "write-in-persuasive-tone": [
   "ueberzeugend schreiben",
@@ -1732,6 +3093,12 @@
   "locker formulieren",
   "support antworten"
  ],
+ "write-incident-postmortems": [
+  "postmortem schreiben",
+  "stoerungsanalyse nachbereitung",
+  "blameless postmortem",
+  "vorfall ursachenanalyse"
+ ],
  "write-integration-tests-with-testcontainers": [
   "testcontainers",
   "integrationstests datenbank",
@@ -1739,6 +3106,12 @@
   "container tests",
   "echte datenbank test",
   "integrationstest container"
+ ],
+ "write-interface-microcopy": [
+  "ui texte schreiben",
+  "button beschriftungen microcopy",
+  "dialogtexte leerzustaende",
+  "oberflaechentexte produkt"
  ],
  "write-landing-page-copy": [
   "landingpage text",
@@ -1790,6 +3163,66 @@
   "besprechungsnotizen",
   "aufgabenliste meeting"
  ],
+ "write-minimal-reproducible-examples": [
+  "minimalbeispiel erstellen mre",
+  "fehler isolieren reproduzieren",
+  "minimales codebeispiel bug",
+  "repro erstellen"
+ ],
+ "write-okrs": [
+  "okrs schreiben",
+  "ziele schluesselergebnisse",
+  "quartalsziele messbar",
+  "okr fortschritt pruefen"
+ ],
+ "write-plain-language-summaries": [
+  "einfache sprache zusammenfassen",
+  "behoerdentext verstaendlich",
+  "fachsprache uebersetzen",
+  "klar verstaendlich schreiben"
+ ],
+ "write-powershell-scripts": [
+  "powershell skript schreiben",
+  "windows automatisierung powershell",
+  "whatif shouldprocess",
+  "fehlerbehandlung powershell"
+ ],
+ "write-press-releases": [
+  "pressemitteilung schreiben",
+  "presseerklaerung aufbau",
+  "sperrfrist pressemeldung",
+  "medienmitteilung texten"
+ ],
+ "write-product-descriptions": [
+  "produktbeschreibung schreiben",
+  "artikeltext onlineshop",
+  "nutzenargumente produkttext",
+  "shopbeschreibung erstellen"
+ ],
+ "write-readme-files": [
+  "readme datei schreiben",
+  "projektbeschreibung github",
+  "schnellstart doku repo",
+  "readme struktur vorlage"
+ ],
+ "write-reference-and-recommendation-letters": [
+  "empfehlungsschreiben verfassen",
+  "referenzschreiben kollege",
+  "empfehlung studium job",
+  "referenz beispiele schreiben"
+ ],
+ "write-regular-expressions": [
+  "regulaere ausdruecke schreiben",
+  "regex muster testen",
+  "gruppen quantoren regex",
+  "textmuster extrahieren"
+ ],
+ "write-release-notes-for-users": [
+  "release notes schreiben",
+  "update hinweise nutzer",
+  "neue funktionen ankuendigen",
+  "versionshinweise verstaendlich"
+ ],
  "write-reliable-airflow-dags": [
   "airflow",
   "dag",
@@ -1816,6 +3249,24 @@
   "shellcheck",
   "skript fehlerhaft"
  ],
+ "write-safe-database-seeds-and-fixtures": [
+  "datenbank seed schreiben",
+  "testdaten fixtures erstellen",
+  "idempotente seeds entwicklung",
+  "synthetische testdaten"
+ ],
+ "write-semantic-html": [
+  "semantisches html schreiben",
+  "barrierefreie html struktur",
+  "landmarks ueberschriften html",
+  "html5 elemente korrekt"
+ ],
+ "write-sincere-apology-messages": [
+  "entschuldigung schreiben",
+  "aufrichtig entschuldigen beruf",
+  "fehler eingestehen nachricht",
+  "wiedergutmachung formulieren"
+ ],
  "write-small-secure-dockerfiles": [
   "docker image verkleinern",
   "dockerfile",
@@ -1826,6 +3277,13 @@
   "docker image gross",
   "basis image"
  ],
+ "write-sql-window-functions-correctly": [
+  "fensterfunktionen",
+  "window functions",
+  "row number",
+  "laufende summe",
+  "top n pro gruppe"
+ ],
  "write-stable-playwright-e2e-tests": [
   "playwright",
   "e2e tests",
@@ -1834,6 +3292,18 @@
   "ui tests flaky",
   "locator",
   "testautomatisierung browser"
+ ],
+ "write-standard-operating-procedures": [
+  "arbeitsanweisung schreiben sop",
+  "standardprozess dokumentieren",
+  "betriebsanweisung schritte",
+  "prozessdokumentation team"
+ ],
+ "write-status-reports": [
+  "statusbericht schreiben",
+  "projektstatus wochenbericht",
+  "ampelstatus projekt update",
+  "meilensteine risiken melden"
  ],
  "write-systemd-services": [
   "systemd",
@@ -1863,6 +3333,12 @@
   "terraform aenderungen",
   "drift"
  ],
+ "write-unit-tests": [
+  "unit tests schreiben",
+  "komponententests grenzfaelle",
+  "arrange act assert",
+  "deterministische tests"
+ ],
  "write-upserts-correctly": [
   "upsert",
   "insert or update",
@@ -1881,6 +3357,24 @@
   "logs nuetzlich",
   "protokollierung strukturiert"
  ],
+ "write-user-stories-with-acceptance-criteria": [
+  "user story schreiben",
+  "akzeptanzkriterien formulieren",
+  "given when then story",
+  "anforderung agil beschreiben"
+ ],
+ "write-video-subtitles": [
+  "untertitel erstellen srt",
+  "video untertitel timing",
+  "zeilenlaenge untertitel",
+  "barrierefreie untertitel"
+ ],
+ "write-white-papers": [
+  "whitepaper schreiben",
+  "fachstudie leitfaden erstellen",
+  "themenpapier strukturieren",
+  "b2b whitepaper gliederung"
+ ],
  "write-x-threads": [
   "x thread",
   "twitter thread",
@@ -1888,209 +3382,5 @@
   "kurzbeitrag x",
   "beitrag x",
   "tweets planen"
- ],
- "back-up-and-restore-postgres-databases": [
-  "postgres sicherung",
-  "datenbank backup",
-  "datenbank wiederherstellen",
-  "pg dump",
-  "pitr wiederherstellung",
-  "wal archivierung"
- ],
- "check-sale-discounts-before-buying": [
-  "rabatt pruefen",
-  "streichpreis",
-  "angebot echt",
-  "grundpreis vergleichen",
-  "sale angebot pruefen",
-  "preisverlauf pruefen"
- ],
- "claim-eu-flight-delay-compensation": [
-  "flugverspaetung entschaedigung",
-  "fluggastrechte",
-  "flug annulliert",
-  "ausgleichszahlung flug",
-  "verspaeteter flug"
- ],
- "control-search-indexing-with-robots-and-canonicals": [
-  "robots txt",
-  "noindex",
-  "kanonische url",
-  "sitemap",
-  "indexierung steuern",
-  "suchmaschine indexierung"
- ],
- "convert-docx-to-pdf-without-layout-shifts": [
-  "word pdf umwandeln",
-  "docx pdf konvertieren",
-  "schriftart verrutscht",
-  "schriften einbetten",
-  "pdf export word"
- ],
- "format-apa-7-references": [
-  "apa zitieren",
-  "literaturverzeichnis apa",
-  "quellenangabe apa",
-  "zitierweise apa",
-  "apa 7"
- ],
- "plan-a-household-budget": [
-  "haushaltsbudget",
-  "haushaltsplan",
-  "haushaltsbuch",
-  "monatsbudget",
-  "budget planen",
-  "notgroschen"
- ],
- "plan-strength-training-splits": [
-  "trainingsplan muskelaufbau",
-  "krafttraining plan",
-  "push pull legs",
-  "ganzkoerpertraining",
-  "oberkoerper unterkoerper split"
- ],
- "prepare-cut-contour-files-for-print": [
-  "konturschnitt",
-  "schneidekontur",
-  "aufkleber druckdatei",
-  "stanzkontur",
-  "sticker schnittlinie"
- ],
- "prepare-print-ready-pdfs": [
-  "druckdaten",
-  "beschnittzugabe",
-  "schnittmarken",
-  "druckfertiges pdf",
-  "pdf x",
-  "flyer druckvorlage"
- ],
- "render-html-to-pdf-with-headless-chrome": [
-  "html pdf erzeugen",
-  "puppeteer pdf",
-  "playwright pdf",
-  "seitenumbruch pdf",
-  "rechnung pdf html"
- ],
- "serve-responsive-images-efficiently": [
-  "responsive bilder",
-  "bilder optimieren webseite",
-  "srcset",
-  "lazy loading bilder",
-  "avif webp"
- ],
- "analyze-split-test-results": [
-  "split test auswerten",
-  "testergebnis signifikant",
-  "conversion test",
-  "stichprobengroesse experiment",
-  "varianten test auswertung"
- ],
- "answer-gdpr-data-access-requests": [
-  "auskunftsersuchen dsgvo",
-  "dsgvo auskunft",
-  "datenauskunft",
-  "auskunftsrecht art 15",
-  "betroffenenanfrage",
-  "kopie personenbezogene daten"
- ],
- "apply-german-record-retention-periods": [
-  "aufbewahrungsfristen",
-  "aufbewahrungspflicht belege",
-  "belege aufbewahren",
-  "buchungsbelege aufbewahren",
-  "unterlagen vernichten",
-  "gobd archivierung"
- ],
- "build-robust-lookup-formulas-in-excel": [
-  "sverweis",
-  "xverweis",
-  "index vergleich",
-  "nv fehler",
-  "suchformel tabelle",
-  "vlookup"
- ],
- "check-schengen-stay-limits-and-entry-rules": [
-  "schengen 90 tage",
-  "90 180 regel",
-  "aufenthaltsdauer schengen",
-  "etias",
-  "einreise schengen",
-  "entry exit system"
- ],
- "choose-and-license-fonts-for-projects": [
-  "schriftlizenz",
-  "schriftart lizenz",
-  "font lizenz",
-  "schriften kombinieren",
-  "typografie",
-  "webfont lizenz"
- ],
- "choose-statistical-tests-for-comparisons": [
-  "statistischer test",
-  "welcher test",
-  "t test",
-  "signifikanztest",
-  "mann whitney",
-  "chi quadrat test",
-  "effektstaerke"
- ],
- "compare-loan-offers-by-effective-rate": [
-  "kreditangebote pruefen",
-  "effektiver jahreszins",
-  "ratenkredit",
-  "sollzins",
-  "restschuldversicherung",
-  "kreditkosten berechnen"
- ],
- "design-survey-questionnaires": [
-  "fragebogen erstellen",
-  "umfrage erstellen",
-  "umfrage fragen formulieren",
-  "likert skala",
-  "stichprobe umfrage",
-  "fehlertoleranz umfrage"
- ],
- "estimate-project-durations-with-ranges": [
-  "aufwandsschaetzung",
-  "projektdauer schaetzen",
-  "dreipunktschaetzung",
-  "zeitplan puffer",
-  "projektplanung zeitschaetzung"
- ],
- "generate-scannable-qr-codes": [
-  "qr code erstellen",
-  "qr code generieren",
-  "girocode",
-  "epc qr code",
-  "qr code druck"
- ],
- "make-office-documents-accessible": [
-  "barrierefreie dokumente",
-  "barrierefreies word",
-  "barrierefreie praesentation",
-  "barrierefreiheit pruefen office",
-  "pdf barrierefrei exportieren"
- ],
- "run-systematic-literature-searches": [
-  "literaturrecherche",
-  "systematische literaturrecherche",
-  "systematic review",
-  "prisma",
-  "suchstring",
-  "scoping review"
- ],
- "store-and-format-telephone-numbers": [
-  "telefonnummer ablegen",
-  "telefonnummer format",
-  "e164",
-  "telefonnummern validieren",
-  "internationale vorwahl"
- ],
- "write-sql-window-functions-correctly": [
-  "fensterfunktionen",
-  "window functions",
-  "row number",
-  "laufende summe",
-  "top n pro gruppe"
  ]
 }
