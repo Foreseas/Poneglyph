@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -223,6 +224,25 @@ class RunnerTests(LintCase):
         doc = (Path(__file__).resolve().parents[1] / "docs" / "lint.md").read_text(encoding="utf-8")
         for rule in lint.RULES:
             self.assertIn("`" + rule + "`", doc)
+
+
+    def test_relative_link_through_symlink_outside_folder_warns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outside = root / "secret.md"
+            outside.write_text("outside\n", encoding="utf-8")
+            folder = root / "sym-skill"
+            folder.mkdir()
+            (folder / "SKILL.md").write_text(
+                "---\nname: sym-skill\ndescription: A skill with a symlinked link target.\n---\n\nSee [escape](ref.md).\n",
+                encoding="utf-8",
+            )
+            try:
+                os.symlink(outside, folder / "ref.md")
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks unavailable")
+            result = lint.lint_skill(folder)
+            self.assertIn("link-outside", [f["rule"] for f in result["findings"]])
 
 
 if __name__ == "__main__":

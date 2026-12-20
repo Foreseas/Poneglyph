@@ -309,42 +309,74 @@ def _is_link(info: os.stat_result) -> bool:
         getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
 
 
-def _eligible(root: Path, path: Path) -> bool:
-    """A regular file below root, within the size limit, reached without a link or junction.
+def _eligible_stat(root: Path, relative_parts: tuple[str, ...],
+                   dir_ok: dict[str, bool] | None = None) -> os.stat_result | None:
+    """stat_result for a regular file below root, within the size limit, reached without a link or junction.
 
     The configured root itself may be a link; only the components below it are checked."""
     try:
-        current = root
-        info = None
-        for part in path.relative_to(root).parts:
-            current = current / part
-            info = current.lstat()
+        current = str(root)
+        last = len(relative_parts) - 1
+        if last < 0:
+            return None
+        for idx, part in enumerate(relative_parts):
+            current = os.path.join(current, part)
+            if idx < last and dir_ok is not None and current in dir_ok:
+                if not dir_ok[current]:
+                    return None
+                continue
+            info = os.lstat(current)
             if _is_link(info):
-                return False
-        return info is not None and stat.S_ISREG(info.st_mode) and info.st_size <= MAX_INDEX_FILE_BYTES
+                if idx < last and dir_ok is not None:
+                    dir_ok[current] = False
+                return None
+            if idx < last and dir_ok is not None:
+                dir_ok[current] = True
+        if stat.S_ISREG(info.st_mode) and info.st_size <= MAX_INDEX_FILE_BYTES:
+            return info
+        return None
     except (OSError, ValueError):
+        return None
+
+
+def _eligible(root: Path, path: Path) -> bool:
+    """A regular file below root, within the size limit, reached without a link or junction."""
+    try:
+        parts = path.relative_to(root).parts
+    except ValueError:
         return False
+    return _eligible_stat(root, parts) is not None
+
+
+def _iter_source_entries(source: Source) -> list[tuple[Path, os.stat_result]]:
+    root = source.root
+    if not root.is_dir():
+        return []
+    seen: set[str] = set()
+    dir_ok: dict[str, bool] = {}
+    found: list[tuple[Path, os.stat_result]] = []
+    for pattern in source.patterns:
+        for path in root.glob(pattern):
+            rel = path.relative_to(root)
+            relative = rel.as_posix()
+            if relative in seen or _excluded(relative, source):
+                continue
+            info = _eligible_stat(root, rel.parts, dir_ok)
+            if info is None:
+                continue
+            seen.add(relative)
+            found.append((path, info))
+    if source.drop_revisions:
+        kept = set(_latest_revisions([p for p, _ in found]))
+        found = [(p, info) for p, info in found if p in kept]
+    found.sort(key=lambda item: item[0])
+    return found
 
 
 def iter_source_files(source: Source) -> Iterator[Path]:
     """Regular files under the source that match its patterns, sorted, no links."""
-    root = source.root
-    if not root.is_dir():
-        return
-    seen: set[str] = set()
-    found: list[Path] = []
-    for pattern in source.patterns:
-        for path in root.glob(pattern):
-            relative = path.relative_to(root).as_posix()
-            if relative in seen or _excluded(relative, source):
-                continue
-            if not _eligible(root, path):
-                continue
-            seen.add(relative)
-            found.append(path)
-    if source.drop_revisions:
-        found = _latest_revisions(found)
-    yield from sorted(found)
+    for path, _ in _iter_source_entries(source):
+        yield path
 
 
 def signature(sources: list[Source]) -> str:
@@ -352,10 +384,6 @@ def signature(sources: list[Source]) -> str:
     digest = hashlib.sha256()
     for source in sources:
         digest.update(json.dumps(source.to_dict(), sort_keys=True).encode())
-        for path in iter_source_files(source):
-            try:
-                info = path.stat()
-            except OSError:
-                continue
+        for path, info in _iter_source_entries(source):
             digest.update(os.fsencode(path) + f"\0{info.st_size}\0{info.st_mtime_ns}\n".encode())
     return digest.hexdigest()

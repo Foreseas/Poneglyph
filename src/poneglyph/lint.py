@@ -155,6 +155,15 @@ def _check_links(text: str, rel: str, path: Path, folder: Path) -> Iterable[dict
                 yield _finding("link-outside", rel, number, f"link leaves the skill folder: {target}")
             elif not os.path.exists(destination):
                 yield _finding("broken-link", rel, number, f"linked file does not exist: {target}")
+            else:
+                real_folder = os.path.realpath(folder)
+                real_dest = os.path.realpath(destination)
+                try:
+                    real_inside = os.path.commonpath([real_dest, real_folder]) == real_folder
+                except ValueError:
+                    real_inside = False
+                if not real_inside:
+                    yield _finding("link-outside", rel, number, f"link resolves outside the skill folder: {target}")
 
 
 def _security(text: str, rel: str, path: Path) -> Iterable[dict[str, Any]]:
