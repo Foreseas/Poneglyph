@@ -118,9 +118,11 @@ poneglyph serve --port 8765
 # open http://127.0.0.1:8765/
 ```
 
-Pages: `/` (search box, categories, sources, results for `?q=`, `?category=`,
-`?source=`, `?kind=`) and `/skill/<key>` (full text). JSON: `/api/search?q=`,
-`/api/entry/<key>`, `/api/categories`. The server only binds loopback addresses
+Pages: `/` (search box with `/` and `Esc` keyboard shortcuts, categories, sources,
+kinds, active filter chips, results for `?q=`, `?category=`, `?source=`, `?kind=`)
+and `/skill/<key>` (full text with a copyable `poneglyph open` command bar). JSON:
+`/api/search?q=`, `/api/entry/<key>`, `/api/categories`, `/api/sources` (plus
+`HEAD` support). The server only binds loopback addresses
 (`127.0.0.1`, `::1`, `localhost`) and refuses anything else. It is read-only, escapes
 all content and runs until stopped (Ctrl+C or kill); it is not started
 automatically.

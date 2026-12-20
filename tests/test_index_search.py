@@ -199,5 +199,33 @@ class LexiconFlags(unittest.TestCase):
         self.assertTrue(any(name.endswith("synonyms.json") and "lexicon" in name for name, _, _ in signature))
 
 
+
+class LazyBodyCountEquivalence(unittest.TestCase):
+    def test_unicode_umlauts_diacritics_and_inflections_match_full_body(self):
+        doc_entry = entry(
+            "lib/unicode",
+            body=(
+                "Überprüfung von Passwörtern, Größe, Straße, Äpfel, Öl, Café, naïve, "
+                "Façade, Cœur, Æther, Øresund, queries, retried, running, stopped."
+            ),
+        )
+        ranker = IndexRanker([doc_entry])
+        doc = ranker.docs["lib/unicode"]
+        probe = [
+            "ueberpruefung", "passwoerter", "groesse", "strasse", "aepfel", "oel",
+            "cafe", "naive", "facade", "coeur", "aether", "oresund",
+            "query", "retry", "run", "stop", "absentterm",
+        ]
+        for word in probe:
+            st = stem(word)
+            doc.body_counts = None
+            lazy_val = ranker._body_count(doc, st)
+            full_val = ranker._body(doc).get(st, 0)
+            with self.subTest(word=word, stem=st):
+                self.assertEqual(lazy_val, full_val)
+                if word != "absentterm":
+                    self.assertGreater(lazy_val, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
