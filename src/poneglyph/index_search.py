@@ -26,6 +26,7 @@ import json
 import math
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
@@ -460,9 +461,10 @@ class IndexRanker:
             fields = {}
             for name, toks in texts.items():
                 exact = frozenset(toks)
-                fields[name] = (exact, frozenset(stem(t) for t in exact))
-                self.meta_vocab.update(t for t in exact if t.isalpha())
-                self.meta_stems.update(fields[name][1])
+                stems = frozenset(map(stem, exact))
+                fields[name] = (exact, stems)
+                self.meta_vocab.update(exact)
+                self.meta_stems.update(stems)
             factor = KIND_FACTOR.get(entry.get("kind") or "", 1.0)
             if entry.get("superseded"):
                 factor *= SUPERSEDED_FACTOR
@@ -476,12 +478,14 @@ class IndexRanker:
             if tag_count > TAG_LIST_SIZE:
                 doc.tag_factor = max(MIN_TAG_FACTOR, math.sqrt(TAG_LIST_SIZE / tag_count))
             self._bodies[entry["key"]] = (entry.get("body") or "")[:MAX_BODY_CHARS]
+        self.meta_vocab = {t for t in self.meta_vocab if t.isalpha()}
         meta_df: dict[str, int] = {}
         for doc in self.docs.values():
             for item in doc.all_meta_stems:
                 meta_df[item] = meta_df.get(item, 0) + 1
         self._meta_df = meta_df
         self._idf_cache: dict[str, float] = {}
+        self._folded_bodies: dict[str, str] = {}
         self._generic_stems: frozenset | None = None
         self._direct_vocab: tuple | None = None
         self._by_length: dict[int, list[str]] | None = None
@@ -491,14 +495,27 @@ class IndexRanker:
         return len(self.docs)
 
     # body statistics are built lazily: most queries hit metadata first
+    def _body_count(self, doc: _Doc, stem_: str) -> int:
+        if doc.body_counts is not None:
+            return doc.body_counts.get(stem_, 0)
+        folded = self._folded_bodies.get(doc.key)
+        if folded is None:
+            raw = self._bodies.get(doc.key, "")
+            folded = raw.lower() if raw.isascii() else fold(raw)
+            self._folded_bodies[doc.key] = folded
+        needle = stem_[:-1] if stem_.endswith("y") and len(stem_) >= 2 else stem_
+        if needle not in folded:
+            return 0
+        return self._body(doc).get(stem_, 0)
+
     def _body(self, doc: _Doc) -> dict[str, int]:
         if doc.body_counts is None:
             counts: dict[str, int] = {}
-            for token in words(self._bodies.get(doc.key, "")):
+            for token, n in Counter(words(self._bodies.get(doc.key, ""))).items():
                 if token in STOPWORDS:
                     continue
                 key = stem(token)
-                counts[key] = counts.get(key, 0) + 1
+                counts[key] = counts.get(key, 0) + n
             doc.body_counts = counts
         return doc.body_counts
 
@@ -569,7 +586,7 @@ class IndexRanker:
             n = len(self.docs)
             df = self._meta_df.get(stem_, 0)
             if df == 0:
-                df = sum(1 for d in self.docs.values() if stem_ in self._body(d))
+                df = sum(1 for d in self.docs.values() if self._body_count(d, stem_))
             value = math.log(1 + (n - df + 0.5) / (df + 0.5))
             if len(self._idf_cache) >= IDF_CACHE_LIMIT:
                 self._idf_cache.clear()
@@ -596,8 +613,7 @@ class IndexRanker:
                 best = WEIGHTS["id"]
             if best:
                 return (best + MULTI_FIELD_BONUS * (others - best)) * alt.factor, True
-        body = self._body(doc)
-        count = body.get(alt.stem, 0)
+        count = self._body_count(doc, alt.stem)
         if count:
             saturation = min(1.0, math.log1p(count) / math.log1p(BODY_SATURATION))
             return WEIGHTS["body"] * (0.5 + 0.5 * saturation) * alt.factor, False

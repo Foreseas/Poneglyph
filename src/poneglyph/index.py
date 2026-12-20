@@ -464,7 +464,18 @@ def read_stored() -> dict[str, Any] | None:
     if not isinstance(data, dict) or not isinstance(data.get("entries"), list) \
             or not isinstance(data.get("sources"), list):
         return None
-    if not all(isinstance(e, dict) and _REQUIRED_ENTRY_KEYS <= e.keys() for e in data["entries"]):
+    if not all(isinstance(s, dict) and isinstance(s.get("name"), str) for s in data["sources"]):
+        return None
+    if not all(
+        isinstance(e, dict)
+        and _REQUIRED_ENTRY_KEYS <= e.keys()
+        and isinstance(e["id"], str)
+        and isinstance(e["key"], str)
+        and isinstance(e["categories"], list)
+        and isinstance(e["tags"], list)
+        and isinstance(e["body"], str)
+        for e in data["entries"]
+    ):
         return None
     return data
 

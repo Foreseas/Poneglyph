@@ -233,5 +233,44 @@ class IndexTests(IndexTestCase):
         self.assertNotIn("hidden", ids)
 
 
+    def test_corrupt_or_malformed_stored_index_rebuilds_cleanly(self):
+        from poneglyph.index import index_path, load_index, read_stored
+        idx = load_index(refresh=True)
+        stored = index_path()
+        self.assertTrue(stored.is_file())
+        # Truncated JSON
+        stored.write_text('{"schema": 4, "entries": [', encoding="utf-8")
+        self.assertIsNone(read_stored())
+        rebuilt = load_index()
+        self.assertEqual(len(rebuilt.entries), len(idx.entries))
+        # Malformed entry field types (categories not a list)
+        bad = json.loads(stored.read_text(encoding="utf-8"))
+        bad["entries"][0]["categories"] = "not-a-list"
+        stored.write_text(json.dumps(bad), encoding="utf-8")
+        self.assertIsNone(read_stored())
+        rebuilt2 = load_index()
+        self.assertEqual(len(rebuilt2.entries), len(idx.entries))
+        # Malformed sources entry
+        bad2 = json.loads(stored.read_text(encoding="utf-8"))
+        bad2["sources"] = ["not-a-dict"]
+        stored.write_text(json.dumps(bad2), encoding="utf-8")
+        self.assertIsNone(read_stored())
+        rebuilt3 = load_index()
+        self.assertEqual(len(rebuilt3.entries), len(idx.entries))
+
+    def test_lazy_body_count_matches_full_body_for_y_stems(self):
+        from poneglyph.index_search import IndexRanker, stem
+        entries = [{
+            "key": "lib/sql", "id": "sql", "title": "SQL", "description": "Database notes",
+            "tags": [], "categories": ["db"], "kind": "skill",
+            "body": "Optimize slow queries and retried jobs carefully.",
+        }]
+        ranker = IndexRanker(entries)
+        doc = ranker.docs["lib/sql"]
+        self.assertEqual(ranker._body_count(doc, stem("query")), 1)
+        self.assertEqual(ranker._body_count(doc, stem("retry")), 1)
+        self.assertEqual(ranker._body_count(doc, stem("nonexistent")), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
