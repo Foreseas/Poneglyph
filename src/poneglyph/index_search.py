@@ -53,6 +53,7 @@ STOPWORDS = frozenset("""
     same shall she should so some something such than that the their them then there these
     they thing things this those through to too under until up upon us use used using very via
     want wants was way we were what when where whether which while who whom why will with
+    d ll m re s t ve
     within without would yet you your yours skill skills
     aber alle allem allen aller alles als also am an andere anderen auch auf aus bei beim bin
     bis bitte brauch brauche brauchst da damit dann das dass dein deine deinem deinen dem den
@@ -108,6 +109,7 @@ SINGLE_TERM_MIN_SCORE = 500  # a lone topic word must name the entry (id, title,
 ONE_MATCH_MIN_SCORE = 450  # several topic words but only one of them names the entry
 LONG_QUERY_TERMS = 4  # longer questions routinely contain words no entry uses
 LONG_QUERY_MIN_SCORE = 250
+TWO_MATCH_MIN_SCORE = 215  # two topic words still need a minimum score to rule out coincidental hits
 STRONG_FIELDS = ("id", "title", "tags", "synonym")  # a typo repair names an entry only through these
 SHORT_TOKEN = 2  # tokens up to this length ("go", "c", "js") are context, not a topic
 PHRASE_MIN_WORDS = 2  # query words that spell consecutive words of an entry's id name it ("cross site scripting")
@@ -700,7 +702,8 @@ class IndexRanker:
         if found < 1:
             return False
         if found >= 2:
-            return True
+            floor = LONG_QUERY_MIN_SCORE if total >= LONG_QUERY_TERMS and found == 2 else TWO_MATCH_MIN_SCORE
+            return score >= floor
         if total == 1:
             return score >= SINGLE_TERM_MIN_SCORE
         if score >= ONE_MATCH_MIN_SCORE:

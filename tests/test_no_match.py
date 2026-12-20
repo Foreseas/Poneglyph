@@ -148,5 +148,40 @@ class GenericCutoffTests(unittest.TestCase):
         self.assertLess(generic_cutoff(320) / 320, generic_cutoff(80) / 80)
 
 
+
+class TwoMatchFloorAndContractionTests(unittest.TestCase):
+    def test_contraction_fragments_are_excluded_from_query_words(self):
+        from poneglyph.index_search import query_words
+        self.assertEqual(query_words("headphones won't pair"), ["headphones", "won", "pair"])
+        self.assertEqual(query_words("it's working, they've tried, I'll check"), ["working", "tried", "check"])
+
+    def test_two_match_gate_rejects_very_low_scores(self):
+        from poneglyph.index_search import IndexRanker, GATE_MIN_ENTRIES, LONG_QUERY_MIN_SCORE, TWO_MATCH_MIN_SCORE
+        entries = [
+            {"key": f"lib/skill-{i}", "id": f"skill-{i}", "title": f"Skill {i}",
+             "description": f"Topic {i}", "tags": [f"tag{i}"], "categories": ["general"],
+             "kind": "skill", "body": ""}
+            for i in range(GATE_MIN_ENTRIES)
+        ]
+        ranker = IndexRanker(entries)
+        scale = ranker._score_scale()
+        self.assertFalse(ranker.is_confident({
+            "score": int((TWO_MATCH_MIN_SCORE - 10) * scale),
+            "specific_hits": 2, "specific_terms": 3,
+        }))
+        self.assertTrue(ranker.is_confident({
+            "score": int((TWO_MATCH_MIN_SCORE + 10) * scale),
+            "specific_hits": 2, "specific_terms": 3,
+        }))
+        self.assertFalse(ranker.is_confident({
+            "score": int((LONG_QUERY_MIN_SCORE - 10) * scale),
+            "specific_hits": 2, "specific_terms": 4,
+        }))
+        self.assertTrue(ranker.is_confident({
+            "score": int((LONG_QUERY_MIN_SCORE + 10) * scale),
+            "specific_hits": 2, "specific_terms": 4,
+        }))
+
+
 if __name__ == "__main__":
     unittest.main()
