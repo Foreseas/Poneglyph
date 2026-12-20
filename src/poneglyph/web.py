@@ -11,6 +11,8 @@ request.
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
 import ipaddress
 import json
@@ -51,6 +53,10 @@ form input[type=text]{width:70%;padding:8px;font-size:16px}form button{padding:8
 .back{margin:0 0 10px;font-size:13px}.back a{color:#1d3557;text-decoration:none}
 pre{white-space:pre-wrap;word-wrap:break-word;background:#fff;border:1px solid #ddd;padding:16px;border-radius:6px}
 .chip{display:inline-block;background:#e7ecf3;color:#1d3557;border-radius:10px;padding:0 8px;margin-right:4px;font-size:12px;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1d3557;outline-offset:2px}
+.copy-bar{display:flex;align-items:center;gap:8px;margin:10px 0;background:#eef2f7;border:1px solid #d5dee9;border-radius:6px;padding:6px 10px;font-size:13px}
+.copy-bar code{flex:1;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.copy-btn{padding:4px 10px;font-size:12px;border:1px solid #1d3557;border-radius:4px;background:#fff;color:#1d3557;cursor:pointer}
 """
 
 
@@ -63,13 +69,35 @@ def _url(**params: str | None) -> str:
     return "/?" + urlencode(clean) if clean else "/"
 
 
+_SCRIPT = (
+    "document.addEventListener('keydown',function(e){"
+    "var inp=document.getElementById('q');"
+    "if(!inp)return;"
+    "if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){"
+    "var t=document.activeElement;var tag=t&&t.tagName;"
+    "if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'){e.preventDefault();inp.focus();inp.select();}}"
+    "else if(e.key==='Escape'&&document.activeElement===inp){"
+    "if(inp.value){inp.value='';}else{inp.blur();}}"
+    "});"
+    "document.addEventListener('click',function(e){"
+    "var btn=e.target&&e.target.closest&&e.target.closest('[data-copy]');"
+    "if(!btn||!navigator.clipboard)return;"
+    "navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function(){"
+    "var prev=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=prev;},1200);"
+    "});"
+    "});"
+)
+_SCRIPT_HASH = base64.b64encode(hashlib.sha256(_SCRIPT.encode("utf-8")).digest()).decode("ascii")
+_CSP = f"default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{_SCRIPT_HASH}'"
+
+
 def _page(title: str, body: str, nav: str = "") -> bytes:
     return (
         "<!doctype html><html lang=en><head><meta charset=utf-8>"
         f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{_e(title)}</title>"
         f"<style>{_STYLE}</style></head><body><header><a href='/'>Poneglyph</a> "
         f"<span class=meta style='color:#cfd8e3'>skill browser {_e(__version__)}</span></header>"
-        f"<main><nav>{nav}</nav><section>{body}</section></main></body></html>"
+        f"<main><nav aria-label='Browse filters'>{nav}</nav><section>{body}</section></main><script>{_SCRIPT}</script></body></html>"
     ).encode("utf-8", errors="backslashreplace")
 
 
@@ -123,7 +151,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'")
+        self.send_header("Content-Security-Policy", _CSP)
         self.end_headers()
         if not head_only:
             self.wfile.write(body)
@@ -143,7 +171,7 @@ class _Handler(BaseHTTPRequestHandler):
             kind_active = act.get("kind")
 
             def _nav_link(href: str, label: str, count: int, is_active: bool) -> str:
-                cls = " class=active" if is_active else ""
+                cls = " class=active aria-current=page" if is_active else ""
                 return f"<a{cls} href='{_e(href)}'>{_e(label)} <span class=n>{count}</span></a>"
 
             nav = "<b>Categories</b>" + "".join(
@@ -240,8 +268,9 @@ class _Handler(BaseHTTPRequestHandler):
         hidden = "".join(
             f"<input type=hidden name={k} value='{_e(v)}'>" for k, v in filters.items() if v
         )
-        form = (f"<form action='/' method=get><input type=text name=q value='{_e(query)}' "
-                f"placeholder='Search skills, guides, knowledge' autofocus>{hidden} <button>Search</button></form>")
+        form = (f"<form action='/' method=get><div role=search><input id=q type=text name=q value='{_e(query)}' "
+                f"aria-label='Search skills' placeholder='Search skills, guides, knowledge (press /)' autofocus>"
+                f"{hidden} <button type=submit>Search</button></div></form>")
         active_chips = []
         for k, v in filters.items():
             if v:
@@ -286,9 +315,12 @@ class _Handler(BaseHTTPRequestHandler):
         )
         tag_chips = "".join(f"<span class=chip>{_e(t)}</span>" for t in opened["tags"])
         note = "<p class=meta>File changed since the last index build.</p>" if opened["changed_since_index"] else ""
+        cmd = f"poneglyph open {opened['key']}"
+        copy_bar = (f"<div class=copy-bar><code>{_e(cmd)}</code>"
+                    f"<button type=button class=copy-btn data-copy='{_e(cmd)}' aria-label='Copy open command'>Copy</button></div>")
         body = (f"<p class=back><a href='/'>← Back to all entries</a></p>"
                 f"<h2>{_e(opened['title'])}</h2><p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · "
-                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{note}<pre>{_e(opened['content'])}</pre>")
+                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{copy_bar}{note}<pre>{_e(opened['content'])}</pre>")
         self._html(opened["id"], body, index=index, head_only=head_only)
 
 

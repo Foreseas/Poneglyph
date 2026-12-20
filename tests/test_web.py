@@ -159,5 +159,29 @@ class WebTests(IndexTestCase):
         self.assertIn("weak match", html_out)
 
 
+    def test_csp_uses_exact_script_hash_without_unsafe_inline_scripts(self):
+        import base64
+        import hashlib
+        import re
+        with urllib.request.urlopen(self.base + "/", timeout=10) as response:
+            csp = response.headers["Content-Security-Policy"]
+            body = response.read().decode("utf-8")
+        self.assertNotIn("script-src 'unsafe-inline'", csp)
+        script_match = re.search(r"<script>(.*?)</script>", body, re.DOTALL)
+        self.assertIsNotNone(script_match)
+        expected_hash = base64.b64encode(hashlib.sha256(script_match.group(1).encode("utf-8")).digest()).decode("ascii")
+        self.assertIn(f"script-src 'sha256-{expected_hash}'", csp)
+
+    def test_accessibility_attributes_and_copy_command_on_skill_page(self):
+        _, _, home = self.get("/?category=handbook")
+        self.assertIn("role=search", home)
+        self.assertIn("aria-label='Browse filters'", home)
+        self.assertIn("aria-current=page", home)
+        self.assertIn("id=q", home)
+        _, _, skill = self.get("/skill/workflows/routine-cheap-gate-and-backoff")
+        self.assertIn("poneglyph open workflows/routine-cheap-gate-and-backoff", skill)
+        self.assertIn("data-copy='poneglyph open workflows/routine-cheap-gate-and-backoff'", skill)
+
+
 if __name__ == "__main__":
     unittest.main()
