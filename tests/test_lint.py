@@ -199,6 +199,26 @@ class RunnerTests(LintCase):
         self.assertEqual(code, 2)
         self.assertIn("no skills found", err)
 
+    def test_usage_errors_json_on_stdout(self):
+        for argv, needle in (
+            (("--json", str(self.root / "missing")), "does not exist"),
+            (("--json", str(self.root)), "no skills found"),
+        ):
+            code, out, err = self.run_cli(*argv)
+            self.assertEqual(code, 2)
+            self.assertEqual(err, "")
+            payload = json.loads(out)
+            self.assertEqual(set(payload), {"error"})
+            self.assertIn(needle, payload["error"])
+        random_file = self.root / "notes.txt"
+        random_file.write_text("hello\n", encoding="utf-8")
+        code, out, err = self.run_cli("--json", str(random_file))
+        self.assertEqual(code, 2)
+        self.assertEqual(err, "")
+        payload = json.loads(out)
+        self.assertEqual(set(payload), {"error"})
+        self.assertIn("not a skill folder or SKILL.md", payload["error"])
+
     def test_every_rule_is_documented(self):
         doc = (Path(__file__).resolve().parents[1] / "docs" / "lint.md").read_text(encoding="utf-8")
         for rule in lint.RULES:

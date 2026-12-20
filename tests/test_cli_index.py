@@ -134,6 +134,17 @@ class CliTests(IndexTestCase):
             code, _, err = self.run_cli("update", "--pull")
         self.assertEqual((code, err.strip()), (2, "error: git pull failed: fatal: diverged"))
 
+    def test_update_pull_failure_json_on_stdout(self):
+        from unittest.mock import patch
+
+        with patch("poneglyph.cli._git_pull", return_value=(False, "fatal: diverged")):
+            code, out, err = self.run_cli("update", "--pull", "--json")
+        self.assertEqual(code, 2)
+        self.assertEqual(err, "")
+        payload = json.loads(out)
+        self.assertEqual(set(payload), {"error"})
+        self.assertEqual(payload["error"], "git pull failed: fatal: diverged")
+
     def test_validate_strict_library(self):
         root = self.tmp / "strict"
         self.write(root / "good-skill" / "SKILL.md",

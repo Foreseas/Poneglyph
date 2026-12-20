@@ -18,7 +18,7 @@ A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one sk
 - Score: 100, minus 25 per error and 8 per warning, never below 0.
 - Status per skill: `clean` (no findings), `warning` or `error`.
 - Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`), 2 for bad arguments (missing path, no skills found).
-- `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length.
+- `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length. With exit code 2, `--json` prints `{"error": "..."}` on stdout instead.
 
 ## Rules
 

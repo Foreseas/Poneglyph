@@ -381,8 +381,7 @@ def _run_update(args: argparse.Namespace) -> int:
         ok, message = _git_pull()
         pull = {"ok": ok, "message": message}
         if not ok and "skipped" not in message and "not a git" not in message:
-            _error(f"git pull failed: {message}")
-            return 2
+            return _fail(args, f"git pull failed: {message}")
     old = read_stored()
     sources = load_sources(args.extra_sources)
     written = not any(s.origin == "adhoc" for s in sources)  # --source / PONEGLYPH_EXTRA_SOURCES
@@ -499,8 +498,7 @@ def _run_lint(args: argparse.Namespace) -> int:
     try:
         results = lint.lint_paths(args.paths)
     except (lint.LintError, SourceError) as error:
-        _error(str(error))
-        return 2
+        return _fail(args, error)
     if args.json:
         _print_json({"skills": results, "summary": lint.summarize(results)})
     else:
