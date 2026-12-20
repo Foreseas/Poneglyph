@@ -422,6 +422,8 @@ def _run_sources(args: argparse.Namespace) -> int:
             return 0
         sources = load_sources()
     except SourceError as error:
+        if args.sources_command is None:
+            return _fail(args, error)
         _error(str(error))
         return 2
     if args.json:
@@ -469,12 +471,8 @@ def _run_lock(args: argparse.Namespace) -> int:
                      f"from {len(current['sources'])} sources")
             return 0
         report = lockfile.compare(lockfile.load_lock(path), current)
-    except (lockfile.LockError, SourceError) as error:
-        if args.json:
-            _print_json({"error": str(error)})
-        else:
-            _error(str(error))
-        return 2
+    except (lockfile.LockError, SourceError, OSError) as error:
+        return _fail(args, error)
     if args.json:
         _print_json({"lockfile": str(path), **report})
     elif report["in_sync"]:
@@ -497,7 +495,7 @@ def _run_lint(args: argparse.Namespace) -> int:
     from poneglyph.sources import SourceError
     try:
         results = lint.lint_paths(args.paths)
-    except (lint.LintError, SourceError) as error:
+    except (lint.LintError, SourceError, OSError) as error:
         return _fail(args, error)
     if args.json:
         _print_json({"skills": results, "summary": lint.summarize(results)})

@@ -407,12 +407,18 @@ def split_compound(token: str, known) -> list[str] | None:
 # -- ranker -----------------------------------------------------------------
 
 class _Doc:
-    __slots__ = ("key", "id", "fields", "body_counts", "factor", "id_words", "id_text", "tag_factor", "shadowed", "lead")
+    __slots__ = ("key", "id", "fields", "body_counts", "factor", "id_words", "id_stems", "id_text",
+                 "all_meta_stems", "tag_factor", "shadowed", "lead")
 
     def __init__(self, key, id_, fields, body_counts, factor, id_words):
         self.key, self.id, self.fields, self.body_counts, self.factor = key, id_, fields, body_counts, factor
         self.id_words = id_words
+        self.id_stems = tuple(stem(w) for w in id_words)
         self.id_text = " ".join(id_words)
+        all_stems: set[str] = set()
+        for _, stems in fields.values():
+            all_stems |= stems
+        self.all_meta_stems = frozenset(all_stems)
         self.tag_factor = 1.0
         self.shadowed = False
         self.lead = ""
@@ -470,6 +476,11 @@ class IndexRanker:
             if tag_count > TAG_LIST_SIZE:
                 doc.tag_factor = max(MIN_TAG_FACTOR, math.sqrt(TAG_LIST_SIZE / tag_count))
             self._bodies[entry["key"]] = (entry.get("body") or "")[:MAX_BODY_CHARS]
+        meta_df: dict[str, int] = {}
+        for doc in self.docs.values():
+            for item in doc.all_meta_stems:
+                meta_df[item] = meta_df.get(item, 0) + 1
+        self._meta_df = meta_df
         self._idf_cache: dict[str, float] = {}
         self._generic_stems: frozenset | None = None
         self._direct_vocab: tuple | None = None
@@ -556,7 +567,7 @@ class IndexRanker:
         value = self._idf_cache.get(stem_)
         if value is None:
             n = len(self.docs)
-            df = sum(1 for d in self.docs.values() if any(stem_ in f[1] for f in d.fields.values()))
+            df = self._meta_df.get(stem_, 0)
             if df == 0:
                 df = sum(1 for d in self.docs.values() if stem_ in self._body(d))
             value = math.log(1 + (n - df + 0.5) / (df + 0.5))
@@ -567,22 +578,24 @@ class IndexRanker:
 
     def _alt_score(self, doc: _Doc, alt: _Alt) -> tuple[float, bool]:
         """Best weighted field score of one alternative and whether it came from metadata."""
-        best = others = 0.0
-        for name, (exact, stems) in doc.fields.items():
-            if alt.token in exact:
-                points = WEIGHTS[name]
-            elif alt.stem in stems:
-                points = WEIGHTS[name] * STEM_FACTOR
-            else:
-                continue
-            if name == "tags":
-                points *= doc.tag_factor
-            others += points
-            best = max(best, points)
-        if alt.token == doc.lead and alt.kind == "query":
-            best = max(best, WEIGHTS["id"])
-        if best:
-            return (best + MULTI_FIELD_BONUS * (others - best)) * alt.factor, True
+        if alt.stem in doc.all_meta_stems:
+            best = others = 0.0
+            for name, (exact, stems) in doc.fields.items():
+                if alt.token in exact:
+                    points = WEIGHTS[name]
+                elif alt.stem in stems:
+                    points = WEIGHTS[name] * STEM_FACTOR
+                else:
+                    continue
+                if name == "tags":
+                    points *= doc.tag_factor
+                others += points
+                if points > best:
+                    best = points
+            if alt.token == doc.lead and alt.kind == "query" and WEIGHTS["id"] > best:
+                best = WEIGHTS["id"]
+            if best:
+                return (best + MULTI_FIELD_BONUS * (others - best)) * alt.factor, True
         body = self._body(doc)
         count = body.get(alt.stem, 0)
         if count:
@@ -653,19 +666,19 @@ class IndexRanker:
         # a curated term, not a word that is merely part of some entry's name
         return topic[0].text in doc.fields["synonym"][0]
 
-    def _phrase_match(self, doc: _Doc, terms: list) -> bool:
+    def _phrase_match(self, doc: _Doc, terms: list, term_stems: list | None = None) -> bool:
         """The query spells a run of consecutive id words of the entry ("cross site scriptng" for
         prevent-cross-site-scripting), none of them a common verb or filler. Words that are individually
         too common to name a topic still name the entry together."""
-        ids = doc.id_words
-        if len(ids) < PHRASE_MIN_WORDS or len(terms) < PHRASE_MIN_WORDS:
+        id_stems = doc.id_stems
+        if len(id_stems) < PHRASE_MIN_WORDS or len(terms) < PHRASE_MIN_WORDS:
             return False
-        id_stems = [stem(w) for w in ids]
-        term_stems = [{a.stem for a in t.alts if a.kind != "glossary"} for t in terms]
+        if term_stems is None:
+            term_stems = [{a.stem for a in t.alts if a.kind != "glossary"} for t in terms]
         for i in range(len(terms)):
-            for j in range(len(ids)):
+            for j in range(len(id_stems)):
                 k = 0
-                while (i + k < len(terms) and j + k < len(ids) and id_stems[j + k] in term_stems[i + k]
+                while (i + k < len(terms) and j + k < len(id_stems) and id_stems[j + k] in term_stems[i + k]
                        and id_stems[j + k] not in _GENERIC_WORD_STEMS):
                     k += 1
                 if k >= PHRASE_MIN_WORDS:
@@ -734,6 +747,8 @@ class IndexRanker:
         generic = self._generic()
         specific_terms = [t for t in terms if stem(t.text) not in generic]
         foreign = sum(1 for t in specific_terms if self._is_foreign(t, generic))
+        term_alts = [(term, [(alt, self._idf_for(alt.stem)) for alt in term.alts]) for term in terms]
+        phrase_stems = [{a.stem for a in t.alts if a.kind != "glossary"} for t in terms]
         hits = []
         for key in keys:
             doc = self.docs[key]
@@ -741,14 +756,16 @@ class IndexRanker:
             covered = 0.0
             matched: list[str] = []
             meta_hit = False
-            for term in terms:
+            for term, alts_with_idf in term_alts:
                 best = 0.0
-                for alt in term.alts:
+                for alt, idf in alts_with_idf:
                     points, from_meta = self._alt_score(doc, alt)
-                    points *= self._idf_for(alt.stem)
-                    if points > best:
-                        best = points
-                    meta_hit = meta_hit or (from_meta and points > 0)
+                    if points:
+                        points *= idf
+                        if points > best:
+                            best = points
+                        if from_meta:
+                            meta_hit = True
                 if best:
                     score += best * term.weight
                     covered += term.weight
@@ -763,7 +780,8 @@ class IndexRanker:
             elif len(doc.id_words) > 1 and set(doc.id_words) <= query_set:
                 score *= 1.5
             score *= doc.factor
-            extra = {"named_alone": self._names_alone(doc, terms), "phrase": self._phrase_match(doc, terms),
+            extra = {"named_alone": self._names_alone(doc, terms),
+                     "phrase": self._phrase_match(doc, terms, phrase_stems),
                      "supported": specific == 1 and self._supported(doc, terms, generic)}
             hits.append((key, score, sorted(matched), meta_hit, specific, key in exact or doc.id in exact, extra))
         if len(terms) > 1 and hits:

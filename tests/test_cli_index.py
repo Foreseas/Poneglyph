@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import unittest
+import unittest.mock
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
@@ -159,6 +160,33 @@ class CliTests(IndexTestCase):
     def test_tools_export(self):
         code, out, _ = self.run_cli("tools", "export", "--format", "mcp")
         self.assertEqual([t["name"] for t in json.loads(out)["tools"]], ["skill_list", "skill_search", "skill_open"])
+
+
+    def test_sources_list_json_emits_json_error_on_bad_config(self):
+        cfg_dir = self.tmp / "bad-cfg"
+        cfg_dir.mkdir()
+        (cfg_dir / "sources.json").write_text("{not valid json", encoding="utf-8")
+        with unittest.mock.patch.dict(os.environ, {"PONEGLYPH_CONFIG_DIR": str(cfg_dir)}):
+            code, out, err = self.run_cli("sources", "--json")
+        self.assertEqual(code, 2)
+        self.assertEqual(err, "")
+        self.assertIn("error", json.loads(out))
+
+    def test_lock_json_emits_json_error_on_oserror(self):
+        target_dir = self.tmp / "a-directory"
+        target_dir.mkdir()
+        code, out, err = self.run_cli("lock", "--json", "--out", str(target_dir))
+        self.assertEqual(code, 2)
+        self.assertEqual(err, "")
+        self.assertIn("error", json.loads(out))
+
+    def test_lint_json_emits_json_error_on_oserror(self):
+        from poneglyph import lint
+        with unittest.mock.patch.object(lint, "lint_paths", side_effect=PermissionError("denied")):
+            code, out, err = self.run_cli("lint", "--json", str(self.tmp))
+        self.assertEqual(code, 2)
+        self.assertEqual(err, "")
+        self.assertEqual(json.loads(out), {"error": "denied"})
 
 
 if __name__ == "__main__":
