@@ -96,5 +96,68 @@ class WebTests(IndexTestCase):
                     make_server(host, 0)
 
 
+    def test_filter_preservation_active_nav_and_kinds(self):
+        status, _, body = self.get("/?category=handbook&source=handbooks")
+        self.assertEqual(status, 200)
+        self.assertIn("<input type=hidden name=category value='handbook'>", body)
+        self.assertIn("<input type=hidden name=source value='handbooks'>", body)
+        self.assertIn("class=filter-chip", body)
+        self.assertIn("Clear filters", body)
+        self.assertIn("class=active", body)
+        self.assertIn("<b>Kinds</b>", body)
+
+    def test_skill_page_has_back_link_and_clickable_categories(self):
+        status, _, body = self.get("/skill/workflows/routine-cheap-gate-and-backoff")
+        self.assertEqual(status, 200)
+        self.assertIn("Back to all entries", body)
+        self.assertIn("<a class=chip href='/?category=workflow'>workflow</a>", body)
+
+    def test_api_sources_and_invalid_limit(self):
+        status, ctype, body = self.get("/api/sources")
+        self.assertEqual((status, ctype), (200, "application/json; charset=utf-8"))
+        names = [s["name"] for s in json.loads(body)]
+        self.assertIn("workflows", names)
+        self.assertIn("handbooks", names)
+        status, ctype, body = self.get("/api/search?q=backoff&limit=abc")
+        self.assertEqual((status, ctype), (400, "application/json; charset=utf-8"))
+        self.assertIn("invalid limit", json.loads(body)["error"])
+
+    def test_head_requests_and_security_headers(self):
+        req = urllib.request.Request(self.base + "/", method="HEAD")
+        with urllib.request.urlopen(req, timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.read(), b"")
+            self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+            self.assertIn("default-src 'none'", response.headers["Content-Security-Policy"])
+
+    def test_api_returns_json_500_when_index_loader_fails(self):
+        def broken_loader():
+            raise RuntimeError("corrupt cache")
+
+        server = make_server("127.0.0.1", 0, index_loader=broken_loader)
+        serve_in_thread(server)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(base + "/api/search?q=test", timeout=10)
+        self.assertEqual(ctx.exception.code, 500)
+        self.assertEqual(ctx.exception.headers["Content-Type"], "application/json; charset=utf-8")
+        self.assertIn("corrupt cache", json.loads(ctx.exception.read().decode("utf-8"))["error"])
+
+    def test_weak_match_renders_badge(self):
+        from poneglyph.web import _hit_html
+        html_out = _hit_html({
+            "key": "lib/demo", "id": "demo", "source": "lib", "kind": "skill",
+            "categories": ["general"], "description": "Demo skill",
+            "score": 320, "low_confidence": True, "snippet": "",
+        })
+        self.assertIn("badge-weak", html_out)
+        self.assertIn("weak match", html_out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,10 +2,11 @@
 
     poneglyph serve [--port 8765]
 
-Pages: / (search box, categories, results for ?q=, ?category=, ?source=),
-/skill/<key> (full text). JSON: /api/search?q=..., /api/entry/<key>,
-/api/categories. Standard library only (http.server); every value is HTML
-escaped; nothing on disk is written by a request.
+Pages: / (search box, categories, sources, kinds, results for ?q=, ?category=,
+?source=, ?kind=), /skill/<key> (full text). JSON: /api/search?q=...,
+/api/entry/<key>, /api/categories, /api/sources. Standard library only
+(http.server); every value is HTML escaped; nothing on disk is written by a
+request.
 """
 
 from __future__ import annotations
@@ -14,10 +15,9 @@ import html
 import ipaddress
 import json
 import threading
-from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable
-from urllib.parse import parse_qs, quote, unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
 from poneglyph import __version__
 from poneglyph.index import NO_MATCH_HINT, NO_MATCH_MESSAGE, Ambiguous, Index, IndexError_, NotFound, load_index
@@ -30,24 +30,37 @@ def _load_index() -> Index:
     """Index for one request: read the stored file, or build it in memory, and never write it."""
     return load_index(write=False)
 
+
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
 
 _STYLE = """
 body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f6f5f1;color:#222}
 header{background:#1d3557;color:#fff;padding:12px 20px}header a{color:#fff;text-decoration:none;font-weight:600}
 main{display:flex;gap:24px;padding:20px;max-width:1200px;margin:auto}
-nav{min-width:220px}nav a{display:block;color:#1d3557;text-decoration:none;padding:2px 0}
+nav{min-width:220px}nav a{display:block;color:#1d3557;text-decoration:none;padding:2px 6px;border-radius:4px}
+nav a.active{background:#e7ecf3;font-weight:600}
 nav .n{color:#888;font-size:12px}section{flex:1;min-width:0}
 form input[type=text]{width:70%;padding:8px;font-size:16px}form button{padding:8px 14px}
+.filters{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-chip{display:inline-block;background:#dce6f2;color:#1d3557;border-radius:12px;padding:2px 10px;font-size:12px;text-decoration:none}
+.filter-clear{font-size:12px;color:#555;margin-left:4px}
 .hit{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 14px;margin:10px 0}
 .hit a{font-weight:600;color:#1d3557}.meta{color:#777;font-size:12px}.snip{color:#444;font-size:13px}
+.badge{display:inline-block;border-radius:10px;padding:0 7px;font-size:11px;font-weight:600;margin-left:4px}
+.badge-weak{background:#fff3cd;color:#856404;border:1px solid #f0d78c}
+.back{margin:0 0 10px;font-size:13px}.back a{color:#1d3557;text-decoration:none}
 pre{white-space:pre-wrap;word-wrap:break-word;background:#fff;border:1px solid #ddd;padding:16px;border-radius:6px}
-.chip{display:inline-block;background:#e7ecf3;border-radius:10px;padding:0 8px;margin-right:4px;font-size:12px}
+.chip{display:inline-block;background:#e7ecf3;color:#1d3557;border-radius:10px;padding:0 8px;margin-right:4px;font-size:12px;text-decoration:none}
 """
 
 
 def _e(value: Any) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def _url(**params: str | None) -> str:
+    clean = [(k, v) for k, v in params.items() if v]
+    return "/?" + urlencode(clean) if clean else "/"
 
 
 def _page(title: str, body: str, nav: str = "") -> bytes:
@@ -65,14 +78,34 @@ def _entry_link(entry: dict) -> str:
 
 
 def _hit_html(entry: dict) -> str:
-    chips = "".join(f"<span class=chip>{_e(c)}</span>" for c in entry["categories"])
+    chips = "".join(
+        f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in entry["categories"]
+    )
     score = f" · score {entry['score']}" if "score" in entry else ""
-    if entry.get("low_confidence"):
-        score += " · weak match"
+    weak = "<span class='badge badge-weak'>weak match</span>" if entry.get("low_confidence") else ""
     snippet = f"<div class=snip>{_e(entry['snippet'])}</div>" if entry.get("snippet") else ""
     return (f"<div class=hit><a href='{_e(_entry_link(entry))}'>{_e(entry['id'])}</a> "
-            f"<span class=meta>{_e(entry['source'])} · {_e(entry['kind'])}{score}</span><br>"
+            f"<span class=meta>{_e(entry['source'])} · {_e(entry['kind'])}{score}</span>{weak}<br>"
             f"{chips}<div>{_e(entry['description'])}</div>{snippet}</div>")
+
+
+def _kinds(index: Index) -> list[dict[str, Any]]:
+    counts: dict[str, int] = {}
+    for entry in index.entries:
+        kind = entry.get("kind") or ""
+        if kind:
+            counts[kind] = counts.get(kind, 0) + 1
+    return [{"kind": k, "entries": n} for k, n in sorted(counts.items(), key=lambda i: (-i[1], i[0]))]
+
+
+def _parse_limit(raw: str | None, default: int = 20) -> int:
+    if raw is None or raw == "":
+        return default
+    try:
+        value = int(raw)
+    except ValueError as error:
+        raise ValueError(f"invalid limit {raw!r}: must be an integer") from error
+    return max(1, min(100, value))
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -82,45 +115,82 @@ class _Handler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:  # quiet by default
         pass
 
-    def _send(self, status: int, body: bytes, content_type: str) -> None:
+    def _send(self, status: int, body: bytes, content_type: str, *, head_only: bool = False) -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'")
         self.end_headers()
-        self.wfile.write(body)
+        if not head_only:
+            self.wfile.write(body)
 
-    def _json(self, payload: Any, status: int = 200) -> None:
-        self._send(status, json.dumps(payload, ensure_ascii=False).encode("utf-8", errors="backslashreplace"), "application/json; charset=utf-8")
+    def _json(self, payload: Any, status: int = 200, *, head_only: bool = False) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8", errors="backslashreplace")
+        self._send(status, body, "application/json; charset=utf-8", head_only=head_only)
 
-    def _html(self, title: str, body: str, status: int = 200, index: Index | None = None) -> None:
+    def _html(self, title: str, body: str, status: int = 200, index: Index | None = None,
+              active: dict[str, str | None] | None = None, *, head_only: bool = False) -> None:
         nav = ""
         if index is not None:
+            act = active or {}
+            q = act.get("q")
+            cat_active = act.get("category")
+            src_active = act.get("source")
+            kind_active = act.get("kind")
+
+            def _nav_link(href: str, label: str, count: int, is_active: bool) -> str:
+                cls = " class=active" if is_active else ""
+                return f"<a{cls} href='{_e(href)}'>{_e(label)} <span class=n>{count}</span></a>"
+
             nav = "<b>Categories</b>" + "".join(
-                f"<a href='/?category={quote(c['category'])}'>{_e(c['category'])} <span class=n>{c['entries']}</span></a>"
-                for c in index.categories())
+                _nav_link(_url(q=q, category=c["category"], source=src_active, kind=kind_active),
+                          c["category"], c["entries"], cat_active == c["category"])
+                for c in index.categories()
+            )
             nav += "<br><b>Sources</b>" + "".join(
-                f"<a href='/?source={quote(s['name'])}'>{_e(s['name'])} <span class=n>{s['entries']}</span></a>"
-                for s in index.data["sources"])
-        self._send(status, _page(title, body, nav), "text/html; charset=utf-8")
+                _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active),
+                          s["name"], s["entries"], src_active == s["name"])
+                for s in index.data["sources"]
+            )
+            kinds = _kinds(index)
+            if kinds:
+                nav += "<br><b>Kinds</b>" + "".join(
+                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=k["kind"]),
+                              k["kind"], k["entries"], kind_active == k["kind"])
+                    for k in kinds
+                )
+        self._send(status, _page(title, body, nav), "text/html; charset=utf-8", head_only=head_only)
+
+    def do_HEAD(self) -> None:  # noqa: N802
+        self._dispatch(head_only=True)
 
     def do_GET(self) -> None:  # noqa: N802
+        self._dispatch(head_only=False)
+
+    def _dispatch(self, *, head_only: bool) -> None:
         parts = urlsplit(self.path)
         params = {k: v[0] for k, v in parse_qs(parts.query).items()}
         path = unquote(parts.path)
         try:
             index = type(self).index_loader()
         except Exception as error:  # pragma: no cover - surfaced to the browser
-            self._send(500, f"index error: {error}".encode(), "text/plain; charset=utf-8")
+            if path.startswith("/api/"):
+                self._json({"error": f"index error: {error}"}, 500, head_only=head_only)
+            else:
+                self._send(500, f"index error: {error}".encode("utf-8", errors="backslashreplace"),
+                           "text/plain; charset=utf-8", head_only=head_only)
             return
         try:
             if path == "/":
-                self._home(index, params)
+                self._home(index, params, head_only=head_only)
             elif path.startswith("/skill/"):
-                self._entry(index, path[len("/skill/"):])
+                self._entry(index, path[len("/skill/"):], head_only=head_only)
             elif path == "/api/search":
-                limit = max(1, min(100, int(params.get("limit", "20"))))
+                limit = _parse_limit(params.get("limit"))
                 results = index.search(params.get("q", ""), limit=limit, category=params.get("category"),
                                        source=params.get("source"), kind=params.get("kind"))
                 payload = {"query": params.get("q", ""), "results": results}
@@ -130,41 +200,62 @@ class _Handler(BaseHTTPRequestHandler):
                                        source=params.get("source"), kind=params.get("kind"))
                 if guide is not None:
                     payload["guidance"] = guide
-                self._json(payload)
+                self._json(payload, head_only=head_only)
             elif path.startswith("/api/entry/"):
-                self._json(index.open(path[len("/api/entry/"):]))
+                self._json(index.open(path[len("/api/entry/"):]), head_only=head_only)
             elif path == "/api/categories":
-                self._json(index.categories())
+                self._json(index.categories(), head_only=head_only)
+            elif path == "/api/sources":
+                self._json(index.data["sources"], head_only=head_only)
             else:
-                self._html("Not found", "<p>Not found.</p>", 404, index)
+                self._html("Not found", "<p>Not found.</p>", 404, index, head_only=head_only)
         except Ambiguous as error:
             if path.startswith("/api/"):
-                self._json({"error": str(error), "ambiguous": True, "candidates": error.candidates}, 409)
+                self._json({"error": str(error), "ambiguous": True, "candidates": error.candidates}, 409,
+                           head_only=head_only)
             else:
-                items = "".join(f"<li><a href='/skill/{_e(c['key'])}'>{_e(c['key'])}</a> "
+                items = "".join(f"<li><a href='/skill/{_e(quote(c['key'], safe='/'))}'>{_e(c['key'])}</a> "
                                 f"<span class=meta>{_e(c['path'])}</span></li>" for c in error.candidates)
-                self._html("Ambiguous", f"<p>{_e(str(error).splitlines()[0])}</p><ul>{items}</ul>", 409, index)
+                self._html("Ambiguous", f"<p>{_e(str(error).splitlines()[0])}</p><ul>{items}</ul>", 409, index,
+                           head_only=head_only)
         except IndexError_ as error:
             if path.startswith("/api/"):
-                self._json({"error": str(error)}, 503)
+                self._json({"error": str(error)}, 503, head_only=head_only)
             else:
-                self._html("Read failed", f"<p>{_e(str(error))}</p>", 503, index)
+                self._html("Read failed", f"<p>{_e(str(error))}</p>", 503, index, head_only=head_only)
         except NotFound as error:
             if path.startswith("/api/"):
-                self._json({"error": str(error)}, 404)
+                self._json({"error": str(error)}, 404, head_only=head_only)
             else:
-                self._html("Not found", f"<p>{_e(error)}</p>", 404, index)
+                self._html("Not found", f"<p>{_e(error)}</p>", 404, index, head_only=head_only)
         except (QueryError, ValueError) as error:
             if path.startswith("/api/"):
-                self._json({"error": str(error)}, 400)
+                self._json({"error": str(error)}, 400, head_only=head_only)
             else:
-                self._html("Bad request", f"<p>{_e(error)}</p>", 400, index)
+                self._html("Bad request", f"<p>{_e(error)}</p>", 400, index, head_only=head_only)
 
-    def _home(self, index: Index, params: dict) -> None:
+    def _home(self, index: Index, params: dict, *, head_only: bool = False) -> None:
         query = params.get("q", "").strip()
         filters = {k: params.get(k) or None for k in ("category", "source", "kind")}
+        hidden = "".join(
+            f"<input type=hidden name={k} value='{_e(v)}'>" for k, v in filters.items() if v
+        )
         form = (f"<form action='/' method=get><input type=text name=q value='{_e(query)}' "
-                "placeholder='Search skills, guides, knowledge' autofocus> <button>Search</button></form>")
+                f"placeholder='Search skills, guides, knowledge' autofocus>{hidden} <button>Search</button></form>")
+        active_chips = []
+        for k, v in filters.items():
+            if v:
+                drop = {**filters, k: None}
+                active_chips.append(
+                    f"<a class=filter-chip href='{_e(_url(q=query or None, **drop))}'>{_e(k)}={_e(v)} ×</a>"
+                )
+        filter_bar = ""
+        if active_chips:
+            clear_href = _url(q=query or None) if query else "/"
+            filter_bar = (
+                "<div class=filters>" + "".join(active_chips)
+                + f"<a class=filter-clear href='{_e(clear_href)}'>Clear filters</a></div>"
+            )
         if query:
             try:
                 hits = index.search(query, limit=50, **filters)
@@ -185,16 +276,20 @@ class _Handler(BaseHTTPRequestHandler):
             if guide is not None:
                 guide_html = "<h3>Query guide</h3>" + "".join(
                     f"<p>{_e(line)}</p>" for line in guide["text"].splitlines())
-        body = form + heading + "".join(_hit_html(hit) for hit in hits) + guide_html
-        self._html("Poneglyph", body, index=index)
+        body = form + filter_bar + heading + "".join(_hit_html(hit) for hit in hits) + guide_html
+        self._html("Poneglyph", body, index=index, active={"q": query or None, **filters}, head_only=head_only)
 
-    def _entry(self, index: Index, key: str) -> None:
+    def _entry(self, index: Index, key: str, *, head_only: bool = False) -> None:
         opened = index.open(key)
-        chips = "".join(f"<span class=chip>{_e(c)}</span>" for c in opened["categories"] + opened["tags"])
+        cat_chips = "".join(
+            f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in opened["categories"]
+        )
+        tag_chips = "".join(f"<span class=chip>{_e(t)}</span>" for t in opened["tags"])
         note = "<p class=meta>File changed since the last index build.</p>" if opened["changed_since_index"] else ""
-        body = (f"<h2>{_e(opened['title'])}</h2><p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · "
-                f"{_e(opened['path'])}</p>{chips}{note}<pre>{_e(opened['content'])}</pre>")
-        self._html(opened["id"], body, index=index)
+        body = (f"<p class=back><a href='/'>← Back to all entries</a></p>"
+                f"<h2>{_e(opened['title'])}</h2><p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · "
+                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{note}<pre>{_e(opened['content'])}</pre>")
+        self._html(opened["id"], body, index=index, head_only=head_only)
 
 
 def _check_host(host: str) -> str:
