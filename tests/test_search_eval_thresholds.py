@@ -25,7 +25,7 @@ HOLDOUT_SHA256 = "b37beeb0cada1cf3a4190298cc190336cb4bb5c9e8cf1215a03264a5c6a70e
 NEGATIVES_MIN = 90.0
 NEGATIVES_HOLDOUT_FLOOR = 60.0  # measured 62.2; a regression guard, not a target
 NEGATIVES_HOLDOUT = FIXTURES / "negatives-holdout.jsonl"
-NEGATIVES_HOLDOUT_SHA256 = "42dbfd4b5a71d37b7b28d0e00ed58db83f2d2bae3c62b5bb6c61f670e8386f17"
+NEGATIVES_HOLDOUT_SHA256 = "2535ea6be4e1a8d8279c295f6899ac697da0704f464e963e24d49749d854402f"
 THRESHOLDS = {"holdout-public.jsonl": (85.0, 95.0), "devset-public.jsonl": (90.0, 95.0),
               "devset-keywords.jsonl": (95.0, 95.0)}
 DEV_NEGATIVES_MIN = {"devset-negatives-everyday.jsonl": 90.0, "devset-negatives-tech.jsonl": 70.0}
