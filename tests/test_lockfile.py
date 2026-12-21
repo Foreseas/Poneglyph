@@ -172,6 +172,107 @@ class DriftTests(LockCase):
 
 
 
+class AtomicWriteTests(LockCase):
+    def test_failed_write_preserves_previous_lockfile_and_cleans_up(self):
+        from unittest.mock import patch
+
+        self.run_cli()
+        path = lockfile.default_path()
+        original = path.read_bytes()
+        lock = lockfile.load_lock(path)
+        lock["entries"] = []  # force a different payload if replace ran
+
+        with patch.object(lockfile.os, "replace", side_effect=OSError(28, "No space left")):
+            with self.assertRaises(lockfile.LockError):
+                lockfile.write_lock(path, lock)
+        self.assertEqual(path.read_bytes(), original)
+        temps = list(path.parent.glob(f".{path.name}.*.tmp"))
+        self.assertEqual(temps, [])
+
+
+class SchemaValidationTests(LockCase):
+    def _write_lock(self, body: dict) -> Path:
+        path = self.config / "poneglyph.lock.json"
+        path.write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8")
+        return path
+
+    def _minimal_valid(self) -> dict:
+        lock = lockfile.build_lock()
+        lock["entries"] = [{
+            "source": "mine", "key": "alpha", "path": "alpha", "kind": "skill", "sha256": "abc",
+        }]
+        return lock
+
+    def test_load_lock_rejects_boolean_version(self):
+        body = self._minimal_valid()
+        body["lockfile_version"] = True
+        path = self._write_lock(body)
+        with self.assertRaises(lockfile.LockError):
+            lockfile.load_lock(path)
+
+    def test_check_exits_2_on_boolean_version(self):
+        body = self._minimal_valid()
+        body["lockfile_version"] = True
+        path = self.base / "bool-version.lock.json"
+        path.write_text(json.dumps(body), encoding="utf-8")
+        code, _, err = self.run_cli("--check", "--out", str(path))
+        self.assertEqual(code, 2)
+        self.assertIn("lockfile_version", err)
+        code, out, _ = self.run_cli("--check", "--out", str(path), "--json")
+        self.assertEqual(code, 2)
+        self.assertIn("lockfile_version", json.loads(out)["error"])
+
+    def test_invalid_sources(self):
+        base = self._minimal_valid()
+        cases = [
+            ("sources not a list (int)", {**base, "sources": 123}),
+            ("sources not a list (str)", {**base, "sources": "mine"}),
+            ("source item not dict", {**base, "sources": [1]}),
+            ("source missing name", {**base, "sources": [{"kind": "skill"}]}),
+            ("source name not string", {**base, "sources": [{"name": 1}]}),
+            ("source empty name", {**base, "sources": [{"name": ""}]}),
+        ]
+        for label, body in cases:
+            with self.subTest(label):
+                path = self._write_lock(body)
+                with self.assertRaises(lockfile.LockError):
+                    lockfile.load_lock(path)
+                self.assertEqual(self.run_cli("--check", "--out", str(path))[0], 2)
+                code, out, _ = self.run_cli("--check", "--out", str(path), "--json")
+                self.assertEqual(code, 2)
+                self.assertIn("error", json.loads(out))
+
+    def test_malformed_entries(self):
+        base = self._minimal_valid()
+        entry = base["entries"][0]
+        cases = [
+            ("entries not a list", {"lockfile_version": 1, "entries": {}}),
+            ("entry not dict", {"lockfile_version": 1, "entries": [1]}),
+            ("missing source", {"lockfile_version": 1, "entries": [{**entry, "source": None}]}),
+            ("empty source", {"lockfile_version": 1, "entries": [{**entry, "source": ""}]}),
+            ("source not string", {"lockfile_version": 1, "entries": [{**entry, "source": 1}]}),
+            ("missing path", {"lockfile_version": 1, "entries": [{**entry, "path": None}]}),
+            ("empty path", {"lockfile_version": 1, "entries": [{**entry, "path": ""}]}),
+            ("path not string", {"lockfile_version": 1, "entries": [{**entry, "path": 1}]}),
+            ("missing sha256", {"lockfile_version": 1, "entries": [{**entry, "sha256": None}]}),
+            ("empty sha256", {"lockfile_version": 1, "entries": [{**entry, "sha256": ""}]}),
+            ("sha256 not string", {"lockfile_version": 1, "entries": [{**entry, "sha256": 1}]}),
+            ("duplicate source/path", {
+                "lockfile_version": 1,
+                "entries": [entry, dict(entry)],
+            }),
+        ]
+        for label, body in cases:
+            with self.subTest(label):
+                path = self._write_lock(body)
+                with self.assertRaises(lockfile.LockError):
+                    lockfile.load_lock(path)
+                self.assertEqual(self.run_cli("--check", "--out", str(path))[0], 2)
+                code, out, _ = self.run_cli("--check", "--out", str(path), "--json")
+                self.assertEqual(code, 2)
+                self.assertIn("error", json.loads(out))
+
+
 class IncompleteScanTests(LockCase):
     def test_a_folder_over_the_file_limit_fails_instead_of_hashing_a_prefix(self):
         from unittest.mock import patch

@@ -11,6 +11,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import stat
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -112,11 +114,65 @@ def dumps(lock: dict[str, Any]) -> str:
     return json.dumps(lock, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
+def _validate_sources(sources: Any, path: Path) -> None:
+    if not isinstance(sources, list):
+        raise LockError(f"invalid sources in {path}: expected a list")
+    for item in sources:
+        if not isinstance(item, dict):
+            raise LockError(f"invalid source entry in {path}: expected a dict")
+        name = item.get("name")
+        if not isinstance(name, str) or not name:
+            raise LockError(f"invalid source entry in {path}: missing or empty name")
+
+
+def _validate_entries(entries: Any, path: Path) -> None:
+    if not isinstance(entries, list):
+        raise LockError(f"not a Poneglyph lockfile: {path}")
+    seen: set[tuple[str, str]] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise LockError(f"invalid lock entry in {path}: expected a dict")
+        source = entry.get("source")
+        rel = entry.get("path")
+        sha = entry.get("sha256")
+        if not isinstance(source, str) or not source:
+            raise LockError(f"invalid lock entry in {path}: missing or empty source")
+        if not isinstance(rel, str) or not rel:
+            raise LockError(f"invalid lock entry in {path}: missing or empty path")
+        if not isinstance(sha, str) or not sha:
+            raise LockError(f"invalid lock entry in {path}: missing or empty sha256")
+        key = (source, rel)
+        if key in seen:
+            raise LockError(f"duplicate lock entry in {path}: {source}/{rel}")
+        seen.add(key)
+
+
 def write_lock(path: Path, lock: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = dumps(lock).encode("utf-8")  # bytes: no newline translation on Windows
+    mode = stat.S_IMODE(path.stat().st_mode) if path.is_file() else 0o644
+    tmp_path: str | None = None
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(dumps(lock).encode("utf-8"))  # bytes: no newline translation on Windows
+        with tempfile.NamedTemporaryFile(
+            mode="wb",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp:
+            tmp.write(payload)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            tmp_path = tmp.name
+        os.chmod(tmp_path, mode)
+        os.replace(tmp_path, path)
+        tmp_path = None
     except OSError as error:
+        if tmp_path is not None:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
         raise LockError(f"cannot write lockfile {path}: {error}") from error
 
 
@@ -125,12 +181,16 @@ def load_lock(path: Path) -> dict[str, Any]:
         data = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise LockError(f"lockfile not found: {path}; write one with: poneglyph lock") from None
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         raise LockError(f"cannot read lockfile {path}: {error}") from error
-    if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+    if not isinstance(data, dict):
         raise LockError(f"not a Poneglyph lockfile: {path}")
-    if data.get("lockfile_version") != LOCK_VERSION:
-        raise LockError(f"unsupported lockfile_version {data.get('lockfile_version')!r} in {path}")
+    version = data.get("lockfile_version")
+    if isinstance(version, bool) or not isinstance(version, int) or version != LOCK_VERSION:
+        raise LockError(f"unsupported lockfile_version {version!r} in {path}")
+    _validate_entries(data.get("entries"), path)
+    if "sources" in data:
+        _validate_sources(data["sources"], path)
     return data
 
 
