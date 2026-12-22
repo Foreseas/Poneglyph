@@ -189,5 +189,73 @@ class CliTests(IndexTestCase):
         self.assertEqual(json.loads(out), {"error": "denied"})
 
 
+    def test_list_tag_filter_sort_limit_and_count(self):
+        # Single tag filter (case-insensitive)
+        code, out, err = self.run_cli("list", "--tag", "RETRIES", "--json")
+        self.assertEqual((code, err), (0, ""))
+        data = json.loads(out)
+        self.assertEqual(data["total"], 1)
+        self.assertEqual([e["id"] for e in data["entries"]], ["design-backoff-and-timeouts"])
+
+        # Repeatable --tag requires all requested tags
+        code, out, _ = self.run_cli("list", "--tag", "retries", "--tag", "resilience", "--json")
+        self.assertEqual(code, 0)
+        self.assertEqual([e["id"] for e in json.loads(out)["entries"]], ["design-backoff-and-timeouts"])
+        code, out, _ = self.run_cli("list", "--tag", "retries", "--tag", "missing-tag", "--json")
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["entries"], [])
+
+        # Unknown tag reports a helpful note on stderr
+        code, out, err = self.run_cli("list", "--tag", "no-such-tag")
+        self.assertEqual(code, 0)
+        self.assertIn("no entry has the tag 'no-such-tag'", err)
+        self.assertIn("poneglyph categories --tags", err)
+
+        # Sorting by key, title, source, kind
+        for field in ("key", "title", "source", "kind"):
+            code, out, err = self.run_cli("list", "--sort", field, "--json")
+            self.assertEqual((code, err), (0, ""))
+            entries = json.loads(out)["entries"]
+            self.assertEqual(len(entries), 3)
+            if field == "title":
+                titles = [e["title"].casefold() for e in entries]
+                self.assertEqual(titles, sorted(titles))
+            elif field == "kind":
+                kinds = [e["kind"].casefold() for e in entries]
+                self.assertEqual(kinds, sorted(kinds))
+            elif field == "source":
+                sources = [e["source"].casefold() for e in entries]
+                self.assertEqual(sources, sorted(sources))
+            elif field == "key":
+                keys = [e["key"].casefold() for e in entries]
+                self.assertEqual(keys, sorted(keys))
+
+        # --limit truncates output and keeps total accurate
+        code, out, _ = self.run_cli("list", "--limit", "2")
+        self.assertEqual(code, 0)
+        self.assertEqual(out.splitlines()[-1], "showing 2 of 3 entries")
+        self.assertEqual(len(out.splitlines()), 3)
+
+        code, out, _ = self.run_cli("list", "--limit", "2", "--json")
+        self.assertEqual(code, 0)
+        limited = json.loads(out)
+        self.assertEqual(limited["total"], 3)
+        self.assertEqual(len(limited["entries"]), 2)
+
+        # Invalid/negative --limit rejected cleanly in text and JSON
+        for bad in ("0", "-1", "-5"):
+            code, _, err = self.run_cli("list", "--limit", bad)
+            self.assertEqual(code, 2)
+            self.assertIn("--limit must be a positive integer", err)
+            code, out, err = self.run_cli("list", "--limit", bad, "--json")
+            self.assertEqual((code, err), (2, ""))
+            self.assertIn("--limit must be a positive integer", json.loads(out)["error"])
+
+        # --count in text and JSON
+        code, out, _ = self.run_cli("list", "--count")
+        self.assertEqual((code, out.strip()), (0, "3"))
+        code, out, _ = self.run_cli("list", "--tag", "retries", "--count", "--json")
+        self.assertEqual((code, json.loads(out)), (0, {"count": 1}))
+
 if __name__ == "__main__":
     unittest.main()

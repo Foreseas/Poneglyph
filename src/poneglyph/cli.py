@@ -104,6 +104,12 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--explain", action="store_true",
                    help="Show parsed query terms, expansions, matched fields and confidence gate decisions.")
     p = sub.add_parser("list", parents=[indexed, filters], help="List indexed entries.")
+    p.add_argument("--tag", action="append", dest="tags", metavar="TAG",
+                   help="Only entries with this tag (case-insensitive, repeatable).")
+    p.add_argument("--sort", choices=("key", "title", "source", "kind"), default=None,
+                   help="Sort entries by key, title, source or kind.")
+    p.add_argument("--limit", type=int, default=None, help="Maximum number of entries to print.")
+    p.add_argument("--count", action="store_true", help="Print only the number of matching entries.")
     p = sub.add_parser("open", parents=[indexed], help="Print one entry in full.")
     p.add_argument("id", help="Full key source/id (a bare id only if it names one entry), or a file path.")
     p.add_argument("--raw", action="store_true", help="Only the file content, no header line.")
@@ -204,6 +210,11 @@ def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
         known = {c.casefold() for e in index.entries for c in e["categories"] + e["tags"]}
         if category.casefold() not in known:
             print(f"note: no entry has the category or tag '{escape_terminal(category)}'; run 'poneglyph categories' to see the valid ones.",
+                  file=sys.stderr)
+    for tag in getattr(args, "tags", None) or ():
+        known_tags = {t.casefold() for e in index.entries for t in e["tags"]}
+        if tag.strip() and tag.strip().casefold() not in known_tags:
+            print(f"note: no entry has the tag '{escape_terminal(tag)}'; run 'poneglyph categories --tags' to see the valid ones.",
                   file=sys.stderr)
     if source and source not in {e["source"] for e in index.entries}:
         print(f"note: no source named '{escape_terminal(source)}'; run 'poneglyph sources' to see the registered ones.", file=sys.stderr)
@@ -323,18 +334,31 @@ def _print_guidance(guide: dict | None) -> None:
 
 
 def _run_list(args: argparse.Namespace) -> int:
+    if args.limit is not None and args.limit < 1:
+        return _fail(args, "--limit must be a positive integer")
     index = _index(args)
     _warn_unknown_filters(index, args)
-    entries = index.list(**_filters(args))
-    if args.json:
-        _print_json({"total": len(entries), "entries": entries and [
-            {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")} for e in entries]})
+    entries = index.list(**_filters(args), tags=args.tags, sort=args.sort)
+    total = len(entries)
+    if args.count:
+        if args.json:
+            _print_json({"count": total})
+        else:
+            _out(str(total))
         return 0
-    width = max((len(e["key"]) for e in entries), default=0)
-    for entry in entries:
+    shown = entries[: args.limit] if args.limit is not None else entries
+    if args.json:
+        _print_json({"total": total, "entries": shown and [
+            {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")} for e in shown]})
+        return 0
+    width = max((len(e["key"]) for e in shown), default=0)
+    for entry in shown:
         name = entry["key"]
         _out(f"{name:<{width}}  [{entry['source']}]  {_short(entry['description'], 90)}")
-    _out(f"{len(entries)} entries")
+    if args.limit is not None and len(shown) < total:
+        _out(f"showing {len(shown)} of {total} entries")
+    else:
+        _out(f"{len(shown)} entries")
     return 0
 
 

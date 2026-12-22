@@ -25,7 +25,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from poneglyph import __version__
 from poneglyph.frontmatter import first_heading, first_paragraph, parse_lenient
@@ -260,17 +260,33 @@ class Index:
         self._ranker: IndexRanker | None = None
 
     def _filter(self, category: str | None = None, source: str | None = None,
-                kind: str | None = None) -> list[dict[str, Any]]:
+                kind: str | None = None, tags: Sequence[str] | None = None) -> list[dict[str, Any]]:
+        wanted_tags = [tag.strip().casefold() for tag in (tags or ()) if tag and tag.strip()]
         def keep(entry: dict[str, Any]) -> bool:
             if category and category.casefold() not in {c.casefold() for c in entry["categories"] + entry["tags"]}:
                 return False
+            if wanted_tags:
+                entry_tags = {t.casefold() for t in entry["tags"]}
+                if not all(tag in entry_tags for tag in wanted_tags):
+                    return False
             if source and entry["source"] != source:
                 return False
             return not kind or entry["kind"] == kind
         return [entry for entry in self.entries if keep(entry)]
 
-    def list(self, **filters: Any) -> list[dict[str, Any]]:
-        return sorted(self._filter(**filters), key=lambda e: (e["source"], e["id"]))
+    def list(self, *, sort: str | None = None, **filters: Any) -> list[dict[str, Any]]:
+        entries = self._filter(**filters)
+        if sort is None:
+            return sorted(entries, key=lambda e: (e["source"], e["id"]))
+        sort_keys = {
+            "key": lambda e: (e["key"].casefold(), e["key"]),
+            "title": lambda e: (e["title"].casefold(), e["key"]),
+            "source": lambda e: (e["source"].casefold(), e["id"].casefold(), e["key"]),
+            "kind": lambda e: (e["kind"].casefold(), e["source"].casefold(), e["id"].casefold(), e["key"]),
+        }
+        if sort not in sort_keys:
+            raise ValueError(f"unknown sort field: {sort}")
+        return sorted(entries, key=sort_keys[sort])
 
     def search(self, query: str, *, limit: int = 10, **filters: Any) -> list[dict[str, Any]]:
         return self.search_variants(query, limit=limit, **filters)[0]
