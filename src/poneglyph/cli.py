@@ -145,6 +145,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--check", action="store_true", help="Compare the sources with the lockfile; exit 1 on drift.")
     p.add_argument("--json", action="store_true", help="Machine-readable output.")
 
+    p = sub.add_parser("doctor", help="Check installation, sources, index freshness and lockfile health.")
+    p.add_argument("--json", action="store_true", help="Machine-readable output.")
+
     p_skills = sub.add_parser("skills", help="The MCP skill catalog as JSON (0.2 compatible).")
     skill_sub = p_skills.add_subparsers(dest="skill_command", required=True)
     for operation in ("list", "search", "open", "validate", "index"):
@@ -528,6 +531,16 @@ def _run_lock(args: argparse.Namespace) -> int:
     return 0 if report["in_sync"] else 1
 
 
+def _run_doctor(args: argparse.Namespace) -> int:
+    from poneglyph import doctor
+    report = doctor.run_doctor()
+    if args.json:
+        _print_json(report)
+    else:
+        _out(doctor.render_text(report, escape_terminal))
+    return doctor.exit_code(report)
+
+
 def _run_lint(args: argparse.Namespace) -> int:
     from poneglyph import lint
     from poneglyph.sources import SourceError
@@ -641,6 +654,8 @@ def _main(argv: Sequence[str] | None = None) -> int:
         return _run_lint(args)
     if command == "lock":
         return _run_lock(args)
+    if command == "doctor":
+        return _run_doctor(args)
     if command == "skills":
         return _run_skills(args)
     if command == "mcp":
