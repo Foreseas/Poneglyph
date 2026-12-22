@@ -49,7 +49,29 @@ DEFAULT_PATTERNS = {
     "knowledge": ["*/SKILL.md", "SKILL.md", "*.md"],
 }
 _NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}\Z")
+_MAX_SOURCE_NAME_LEN = 64
 MAX_INDEX_FILE_BYTES = 2 * 1024 * 1024
+
+
+def _normalize_slug(text: str, *, fallback: str) -> str:
+    slug = re.sub(r"[^a-z0-9._-]+", "-", text.casefold()).strip("-._")
+    while slug and slug[0] not in "abcdefghijklmnopqrstuvwxyz0123456789":
+        slug = slug[1:]
+    slug = slug[:_MAX_SOURCE_NAME_LEN].rstrip("-._")
+    if not slug or not _NAME.fullmatch(slug):
+        return fallback
+    return slug
+
+
+def _string_list(values: object, *, origin: str, name: str, label: str,
+                 allow_empty: bool) -> tuple[str, ...]:
+    if not isinstance(values, (list, tuple)):
+        raise SourceError(f"{origin}: source {name} {label} must be a list of non-empty strings")
+    if not allow_empty and len(values) == 0:
+        raise SourceError(f"{origin}: source {name} {label} must be a list of non-empty strings")
+    if not all(isinstance(p, str) and p.strip() and "\0" not in p for p in values):
+        raise SourceError(f"{origin}: source {name} {label} must be a list of non-empty strings")
+    return tuple(values)
 
 
 class SourceError(ValueError):
@@ -117,28 +139,60 @@ def local_sources_path() -> Path:
 def _source_from(data: dict, origin: str) -> Source:
     if not isinstance(data, dict):
         raise SourceError(f"{origin}: each source must be an object")
-    name = str(data.get("name", "")).strip()
+    raw_name = data.get("name")
+    if not isinstance(raw_name, str):
+        raise SourceError(f"{origin}: source name must be a string")
+    name = raw_name.strip()
     if not _NAME.fullmatch(name):
         raise SourceError(f"{origin}: invalid source name {name!r} (use [a-z0-9._-], max 64)")
-    path = str(data.get("path", "")).strip()
-    if not path:
+    raw_path = data.get("path")
+    if not isinstance(raw_path, str):
+        raise SourceError(f"{origin}: source {name} path must be a string")
+    path = raw_path.strip()
+    if not path or "\0" in path:
         raise SourceError(f"{origin}: source {name} has no path")
-    kind = str(data.get("kind", "knowledge"))
+    if "kind" in data and data["kind"] is not None:
+        kind = data["kind"]
+        if not isinstance(kind, str):
+            raise SourceError(f"{origin}: source {name} kind must be a string")
+    else:
+        kind = "knowledge"
     if kind not in KINDS:
         raise SourceError(f"{origin}: source {name} kind must be one of {', '.join(KINDS)}")
-    patterns = data.get("patterns") or DEFAULT_PATTERNS[kind]
-    exclude = data.get("exclude") or []
-    for label, values in (("patterns", patterns), ("exclude", exclude)):
-        if not isinstance(values, (list, tuple)) or not all(
-                isinstance(p, str) and p.strip() and "\0" not in p for p in values):
-            raise SourceError(f"{origin}: source {name} {label} must be a list of non-empty strings")
+    if "category" in data and data["category"] is not None:
+        category_value = data["category"]
+        if not isinstance(category_value, str):
+            raise SourceError(f"{origin}: source {name} category must be a string")
+        category = category_value.strip() or name
+    else:
+        category = name
+    if "description" in data and data["description"] is not None:
+        description = data["description"]
+        if not isinstance(description, str):
+            raise SourceError(f"{origin}: source {name} description must be a string")
+    else:
+        description = ""
+    if "drop_revisions" in data and data["drop_revisions"] is not None:
+        drop_revisions = data["drop_revisions"]
+        if not isinstance(drop_revisions, bool):
+            raise SourceError(f"{origin}: source {name} drop_revisions must be a boolean")
+    else:
+        drop_revisions = False
+    if "patterns" not in data or data["patterns"] is None:
+        patterns = tuple(DEFAULT_PATTERNS[kind])
+    else:
+        patterns = _string_list(data["patterns"], origin=origin, name=name, label="patterns", allow_empty=False)
+    if "exclude" not in data or data["exclude"] is None:
+        exclude: tuple[str, ...] = ()
+    else:
+        exclude = _string_list(data["exclude"], origin=origin, name=name, label="exclude", allow_empty=True)
     for pattern in patterns:
         parts = Path(pattern).parts
         if not parts or Path(pattern).anchor or ".." in parts or any("**" in p and p != "**" for p in parts):
             raise SourceError(f"{origin}: source {name} has an invalid relative glob {pattern!r}")
-    return Source(name=name, path=path, kind=kind, category=str(data.get("category") or name),
-                  patterns=tuple(patterns), exclude=tuple(exclude), origin=origin,
-                  description=str(data.get("description", "")), drop_revisions=data.get("drop_revisions") is True)
+    return Source(name=name, path=path, kind=kind, category=category,
+                  patterns=patterns, exclude=exclude, origin=origin,
+                  description=description, drop_revisions=drop_revisions)
 
 
 def _read_list(path: Path, origin: str) -> list[Source]:
@@ -146,7 +200,7 @@ def _read_list(path: Path, origin: str) -> list[Source]:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         return []
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         raise SourceError(f"cannot read {path}: {error}") from error
     items = raw.get("sources") if isinstance(raw, dict) else raw
     if not isinstance(items, list):
@@ -156,8 +210,12 @@ def _read_list(path: Path, origin: str) -> list[Source]:
 
 def adhoc_source(path: str, index: int = 0) -> Source:
     root = expand_path(path).absolute()
-    slug = re.sub(r"[^a-z0-9._-]+", "-", root.name.casefold()).strip("-.") or "extra"
-    return Source(name=f"extra-{slug}"[:64] if index == 0 else f"extra{index}-{slug}"[:64],
+    slug = _normalize_slug(root.name, fallback="extra")
+    prefix = "extra-" if index == 0 else f"extra{index}-"
+    combined = f"{prefix}{slug}"[:_MAX_SOURCE_NAME_LEN]
+    if not _NAME.fullmatch(combined):
+        combined = _normalize_slug(combined, fallback="extra")
+    return Source(name=combined,
                   path=str(root), kind="knowledge", category="extra",
                   patterns=("*/SKILL.md", "SKILL.md", "*.md"), origin="adhoc")
 
@@ -249,7 +307,7 @@ def add_local_source(path: str, *, name: str | None = None, kind: str = "knowled
     if not root.is_dir():
         raise SourceError(f"not a directory: {root}")
     if name is None:
-        name = re.sub(r"[^a-z0-9._-]+", "-", root.name.casefold()).strip("-.") or "source"
+        name = _normalize_slug(root.name, fallback="source")
     data = {"name": name, "path": str(root), "kind": kind, "category": category or name}
     if patterns:
         data["patterns"] = patterns

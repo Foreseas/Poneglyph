@@ -16,7 +16,14 @@ from index_helpers import NESTED_SKILL, IndexTestCase  # noqa: E402
 from poneglyph import sources as sources_module  # noqa: E402
 from poneglyph.index import Ambiguous, NotFound, build_index, diff, index_path, load_index  # noqa: E402
 from poneglyph.search import QueryError  # noqa: E402
-from poneglyph.sources import SourceError, add_local_source, load_sources, remove_local_source  # noqa: E402
+from poneglyph.sources import (  # noqa: E402
+    SourceError,
+    _source_from,
+    add_local_source,
+    adhoc_source,
+    load_sources,
+    remove_local_source,
+)
 
 
 class SourceTests(IndexTestCase):
@@ -102,7 +109,7 @@ class SourceTests(IndexTestCase):
 
     def test_invalid_config(self):
         for bad, message in (([{"name": "Bad Name", "path": "/x"}], "invalid source name"),
-                             ([{"name": "a"}], "has no path"),
+                             ([{"name": "a"}], "path must be a string"),
                              ([{"name": "a", "path": "/x", "kind": "other"}], "kind must be"),
                              ([{"name": "a", "path": "/x"}, {"name": "a", "path": "/y"}], "duplicate source name")):
             with self.subTest(message=message):
@@ -116,6 +123,67 @@ class SourceTests(IndexTestCase):
     def test_add_rejects_missing_directory(self):
         with self.assertRaisesRegex(SourceError, "not a directory"):
             add_local_source(str(self.tmp / "nope"))
+
+    def test_add_local_source_derives_valid_names(self):
+        for dirname, expected in (("_notes", "notes"), ("___", "source")):
+            with self.subTest(dirname=dirname):
+                folder = self.tmp / dirname
+                folder.mkdir()
+                self.write(folder / "note.md", "# note\n")
+                source = add_local_source(str(folder))
+                self.assertEqual(source.name, expected)
+                remove_local_source(source.name)
+
+        long_name = "a" * 80
+        folder = self.tmp / long_name
+        folder.mkdir()
+        self.write(folder / "note.md", "# note\n")
+        source = add_local_source(str(folder))
+        self.assertLessEqual(len(source.name), 64)
+        self.assertRegex(source.name, r"^[a-z0-9][a-z0-9._-]*$")
+        remove_local_source(source.name)
+
+    def test_adhoc_source_slug_normalization(self):
+        root = self.tmp / "___adhoc-dir"
+        root.mkdir()
+        source = adhoc_source(str(root))
+        self.assertLessEqual(len(source.name), 64)
+        self.assertRegex(source.name, r"^extra[a-z0-9-]*$")
+
+    def test_source_from_strict_field_types(self):
+        base = {"name": "demo", "path": "/tmp/demo"}
+        cases = [
+            ({"name": None, "path": "/x"}, "name must be a string"),
+            ({"name": 1, "path": "/x"}, "name must be a string"),
+            ({"name": "ok", "path": 2}, "path must be a string"),
+            ({"name": "ok", "path": "  "}, "has no path"),
+            ({"name": "ok", "path": "/x\0y"}, "has no path"),
+            ({"name": "ok", "path": "/x", "kind": 1}, "kind must be a string"),
+            ({"name": "ok", "path": "/x", "category": []}, "category must be a string"),
+            ({"name": "ok", "path": "/x", "description": False}, "description must be a string"),
+            ({"name": "ok", "path": "/x", "drop_revisions": "true"}, "drop_revisions must be a boolean"),
+            ({"name": "ok", "path": "/x", "drop_revisions": 1}, "drop_revisions must be a boolean"),
+            ({"name": "ok", "path": "/x", "patterns": []}, "patterns must be"),
+            ({"name": "ok", "path": "/x", "patterns": False}, "patterns must be"),
+            ({"name": "ok", "path": "/x", "patterns": ""}, "patterns must be"),
+            ({"name": "ok", "path": "/x", "exclude": False}, "exclude must be"),
+            ({"name": "ok", "path": "/x", "exclude": 0}, "exclude must be"),
+        ]
+        for data, message in cases:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(SourceError, message):
+                    _source_from({**base, **data}, "test")
+        empty_exclude = _source_from({**base, "exclude": []}, "test")
+        self.assertEqual(empty_exclude.exclude, ())
+
+    def test_deeply_nested_sources_json_raises_source_error(self):
+        depth = 10_000
+        nested = "[" * depth + "1" + "]" * depth
+        bad = self.tmp / "nested.json"
+        bad.write_text(f'{{"sources": {nested}}}', encoding="utf-8")
+        with patch.dict(os.environ, {"PONEGLYPH_CONFIG": str(bad)}, clear=False):
+            with self.assertRaisesRegex(SourceError, "cannot read"):
+                load_sources()
 
 
 class IndexTests(IndexTestCase):
