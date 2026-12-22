@@ -145,6 +145,10 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Skill folder, SKILL.md or skills root (default: the configured skill sources).")
     p.add_argument("--json", action="store_true", help="Machine-readable output.")
     p.add_argument("--strict", action="store_true", help="Exit non-zero on warnings too.")
+    p.add_argument("--min-score", type=int, default=None, metavar="N",
+                   help="Exit non-zero if any skill scores below N (0-100).")
+    p.add_argument("--summary-only", action="store_true",
+                   help="Print only the aggregate summary without per-skill details.")
 
     p = sub.add_parser("lock", help="Write a lockfile of content hashes for the configured sources, or check it.")
     p.add_argument("--out", type=Path, help="Lockfile path (default: <config dir>/poneglyph.lock.json).")
@@ -568,15 +572,19 @@ def _run_doctor(args: argparse.Namespace) -> int:
 def _run_lint(args: argparse.Namespace) -> int:
     from poneglyph import lint
     from poneglyph.sources import SourceError
+    if args.min_score is not None and not 0 <= args.min_score <= 100:
+        return _fail(args, "--min-score must be from 0 to 100")
     try:
         results = lint.lint_paths(args.paths)
     except (lint.LintError, SourceError, OSError) as error:
         return _fail(args, error)
+    summary = lint.summarize(results, min_score=args.min_score)
     if args.json:
-        _print_json({"skills": results, "summary": lint.summarize(results)})
+        payload = {"summary": summary} if args.summary_only else {"skills": results, "summary": summary}
+        _print_json(payload)
     else:
-        _out(lint.render_text(results, escape_terminal))
-    return lint.exit_code(results, args.strict)
+        _out(lint.render_text(results, escape_terminal, summary_only=args.summary_only, min_score=args.min_score))
+    return lint.exit_code(results, args.strict, min_score=args.min_score)
 
 
 def _run_skills(args: argparse.Namespace) -> int:

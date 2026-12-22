@@ -245,5 +245,61 @@ class RunnerTests(LintCase):
             self.assertIn("link-outside", [f["rule"] for f in result["findings"]])
 
 
+    def test_min_score_and_summary_only_cli(self):
+        # Create one clean skill (score 100) and one warning-only skill (score 90, no errors)
+        clean = self.root / "clean-one"
+        clean.mkdir()
+        (clean / "SKILL.md").write_text(
+            "---\nname: clean-one\ndescription: A clean skill for min-score testing.\n---\n\n# Clean\n\nSteps.\n",
+            encoding="utf-8",
+        )
+        warned = self.root / "warned-one"
+        warned.mkdir()
+        (warned / "SKILL.md").write_text(
+            "---\nname: warned-one\ndescription: Too short.\n---\n\n# Warned\n\nSteps.\n",
+            encoding="utf-8",
+        )
+
+        # Passing --min-score when threshold is <= warned skill's score (90)
+        code, out, err = self.run_cli("--min-score", "85", str(self.root))
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("min score 85: all skills meet threshold", out)
+
+        # Failing --min-score when threshold is above warned skill's score
+        code, out, err = self.run_cli("--min-score", "95", str(self.root))
+        self.assertEqual((code, err), (1, ""))
+        self.assertIn("min score 95: 1 skill below threshold", out)
+
+        # --min-score with --json reports min_score and below_min_score
+        code, out, err = self.run_cli("--min-score", "95", "--json", str(self.root))
+        self.assertEqual((code, err), (1, ""))
+        payload = json.loads(out)
+        self.assertEqual(payload["summary"]["min_score"], 95)
+        self.assertEqual(payload["summary"]["below_min_score"], 1)
+        self.assertIn("skills", payload)
+
+        # --summary-only omits per-skill lines in text and omits skills list in JSON
+        code, out, err = self.run_cli("--summary-only", "--min-score", "95", str(self.root))
+        self.assertEqual((code, err), (1, ""))
+        self.assertNotIn("clean-one", out)
+        self.assertNotIn("warned-one", out)
+        self.assertIn("2 skills:", out)
+        self.assertIn("min score 95: 1 skill below threshold", out)
+
+        code, out, err = self.run_cli("--summary-only", "--json", str(self.root))
+        self.assertEqual((code, err), (0, ""))
+        payload = json.loads(out)
+        self.assertEqual(set(payload), {"summary"})
+        self.assertNotIn("min_score", payload["summary"])
+
+        # Out-of-range --min-score rejected cleanly (exit 2) in text and JSON
+        for bad in ("-1", "101"):
+            code, _, err = self.run_cli("--min-score", bad, str(self.root))
+            self.assertEqual(code, 2)
+            self.assertIn("--min-score must be from 0 to 100", err)
+            code, out, err = self.run_cli("--min-score", bad, "--json", str(self.root))
+            self.assertEqual((code, err), (2, ""))
+            self.assertIn("--min-score must be from 0 to 100", json.loads(out)["error"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -352,13 +352,13 @@ def lint_paths(paths: Sequence[str | Path] | None = None) -> list[dict[str, Any]
     return results
 
 
-def summarize(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
+def summarize(results: Sequence[dict[str, Any]], *, min_score: int | None = None) -> dict[str, Any]:
     rules: dict[str, int] = {}
     for result in results:
         for finding in result["findings"]:
             rules[finding["rule"]] = rules.get(finding["rule"], 0) + 1
     count = len(results)
-    return {
+    summary: dict[str, Any] = {
         "skills": count,
         "clean": sum(r["status"] == "clean" for r in results),
         "with_warnings": sum(r["status"] == "warning" for r in results),
@@ -366,26 +366,48 @@ def summarize(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "average_score": round(sum(r["score"] for r in results) / count, 1) if count else 0,
         "rules": dict(sorted(rules.items(), key=lambda item: (-item[1], item[0]))),
     }
+    if min_score is not None:
+        summary["min_score"] = min_score
+        summary["below_min_score"] = sum(r["score"] < min_score for r in results)
+    return summary
 
 
-def exit_code(results: Sequence[dict[str, Any]], strict: bool = False) -> int:
-    summary = summarize(results)
+def exit_code(results: Sequence[dict[str, Any]], strict: bool = False, *, min_score: int | None = None) -> int:
+    summary = summarize(results, min_score=min_score)
     if summary["with_errors"]:
         return 1
-    return 1 if strict and summary["with_warnings"] else 0
+    if strict and summary["with_warnings"]:
+        return 1
+    if min_score is not None and summary["below_min_score"]:
+        return 1
+    return 0
 
 
-def render_text(results: Sequence[dict[str, Any]], escape=lambda text: text) -> str:
+def render_text(
+    results: Sequence[dict[str, Any]],
+    escape=lambda text: text,
+    *,
+    summary_only: bool = False,
+    min_score: int | None = None,
+) -> str:
     lines: list[str] = []
-    for result in results:
-        lines.append(f"{result['score']:3d}  {escape(result['name'])}  [{result['status']}]")
-        for finding in result["findings"]:
-            where = finding["file"] + (f":{finding['line']}" if finding["line"] else "")
-            lines.append(f"       {finding['severity']:7} {escape(where)}  {finding['rule']}: {escape(finding['message'])}")
-    summary = summarize(results)
-    lines.append("")
+    if not summary_only:
+        for result in results:
+            lines.append(f"{result['score']:3d}  {escape(result['name'])}  [{result['status']}]")
+            for finding in result["findings"]:
+                where = finding["file"] + (f":{finding['line']}" if finding["line"] else "")
+                lines.append(f"       {finding['severity']:7} {escape(where)}  {finding['rule']}: {escape(finding['message'])}")
+        lines.append("")
+    summary = summarize(results, min_score=min_score)
     lines.append(f"{summary['skills']} skills: {summary['clean']} clean, {summary['with_warnings']} with warnings, "
                  f"{summary['with_errors']} with errors; average score {summary['average_score']}")
     if summary["rules"]:
         lines.append("findings by rule: " + ", ".join(f"{rule} {count}" for rule, count in summary["rules"].items()))
+    if min_score is not None:
+        below = summary["below_min_score"]
+        if below:
+            noun = "skill" if below == 1 else "skills"
+            lines.append(f"min score {min_score}: {below} {noun} below threshold")
+        else:
+            lines.append(f"min score {min_score}: all skills meet threshold")
     return "\n".join(lines)
