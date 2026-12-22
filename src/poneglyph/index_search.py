@@ -479,12 +479,19 @@ class IndexRanker:
                 doc.tag_factor = max(MIN_TAG_FACTOR, math.sqrt(TAG_LIST_SIZE / tag_count))
             self._bodies[entry["key"]] = (entry.get("body") or "")[:MAX_BODY_CHARS]
         self.meta_vocab = {t for t in self.meta_vocab if t.isalpha()}
-        meta_df: dict[str, int] = {}
+        meta_postings: dict[str, set[str]] = {}
         for doc in self.docs.values():
+            key = doc.key
             for item in doc.all_meta_stems:
-                meta_df[item] = meta_df.get(item, 0) + 1
-        self._meta_df = meta_df
+                posting = meta_postings.get(item)
+                if posting is None:
+                    meta_postings[item] = {key}
+                else:
+                    posting.add(key)
+        self._meta_postings = meta_postings
+        self._meta_df = {item: len(keys) for item, keys in meta_postings.items()}
         self._idf_cache: dict[str, float] = {}
+        self._body_postings_cache: dict[str, dict[str, int]] = {}
         self._folded_bodies: dict[str, str] = {}
         self._generic_stems: frozenset | None = None
         self._direct_vocab: tuple | None = None
@@ -510,14 +517,34 @@ class IndexRanker:
 
     def _body(self, doc: _Doc) -> dict[str, int]:
         if doc.body_counts is None:
+            folded = self._folded_bodies.get(doc.key)
+            if folded is None:
+                raw = self._bodies.get(doc.key, "")
+                folded = raw.lower() if raw.isascii() else fold(raw)
+                self._folded_bodies[doc.key] = folded
             counts: dict[str, int] = {}
-            for token, n in Counter(words(self._bodies.get(doc.key, ""))).items():
+            for token, n in Counter(_WORD.findall(folded)).items():
                 if token in STOPWORDS:
                     continue
                 key = stem(token)
                 counts[key] = counts.get(key, 0) + n
             doc.body_counts = counts
         return doc.body_counts
+
+    def _body_hits_for_stem(self, stem_: str) -> dict[str, int]:
+        """Cached mapping of doc key -> body stem count for all docs whose body contains stem_."""
+        cached = self._body_postings_cache.get(stem_)
+        if cached is not None:
+            return cached
+        hits: dict[str, int] = {}
+        for key, doc in self.docs.items():
+            count = self._body_count(doc, stem_)
+            if count:
+                hits[key] = count
+        if len(self._body_postings_cache) >= IDF_CACHE_LIMIT:
+            self._body_postings_cache.clear()
+        self._body_postings_cache[stem_] = hits
+        return hits
 
     def _in_bodies(self, token: str) -> bool:
         """A real word somewhere in the index is not treated as a typo."""
@@ -586,7 +613,7 @@ class IndexRanker:
             n = len(self.docs)
             df = self._meta_df.get(stem_, 0)
             if df == 0:
-                df = sum(1 for d in self.docs.values() if self._body_count(d, stem_))
+                df = len(self._body_hits_for_stem(stem_))
             value = math.log(1 + (n - df + 0.5) / (df + 0.5))
             if len(self._idf_cache) >= IDF_CACHE_LIMIT:
                 self._idf_cache.clear()
@@ -775,19 +802,39 @@ class IndexRanker:
         generic = self._generic()
         specific_terms = [t for t in terms if stem(t.text) not in generic]
         foreign = sum(1 for t in specific_terms if self._is_foreign(t, generic))
-        term_alts = [(term, [(alt, self._idf_for(alt.stem)) for alt in term.alts]) for term in terms]
+        term_alts = [
+            (term, [(alt, self._idf_for(alt.stem), self._meta_postings.get(alt.stem), self._body_hits_for_stem(alt.stem))
+                    for alt in term.alts])
+            for term in terms
+        ]
+        active: set[str] = set()
+        for _, alts_info in term_alts:
+            for _, _, meta_keys, body_hits in alts_info:
+                if meta_keys:
+                    active.update(meta_keys)
+                if body_hits:
+                    active.update(body_hits)
+        if candidates is not None:
+            active &= set(keys)
         phrase_stems = [{a.stem for a in t.alts if a.kind != "glossary"} for t in terms]
         hits = []
-        for key in keys:
+        for key in active:
             doc = self.docs[key]
             score = 0.0
             covered = 0.0
             matched: list[str] = []
             meta_hit = False
-            for term, alts_with_idf in term_alts:
+            for term, alts_info in term_alts:
                 best = 0.0
-                for alt, idf in alts_with_idf:
-                    points, from_meta = self._alt_score(doc, alt)
+                for alt, idf, meta_keys, body_hits in alts_info:
+                    if meta_keys is not None and key in meta_keys:
+                        points, from_meta = self._alt_score(doc, alt)
+                    else:
+                        count = body_hits.get(key, 0)
+                        if not count:
+                            continue
+                        saturation = min(1.0, math.log1p(count) / math.log1p(BODY_SATURATION))
+                        points, from_meta = WEIGHTS["body"] * (0.5 + 0.5 * saturation) * alt.factor, False
                     if points:
                         points *= idf
                         if points > best:

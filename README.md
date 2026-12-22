@@ -11,7 +11,7 @@ MCP tools `skill_list`, `skill_search` and `skill_open`.
 
 ```console
 $ poneglyph search "password hashing" --limit 3
-3 results for "password hashing" (541 entries indexed)
+3 results for "password hashing" (743 entries indexed)
  1. library/store-and-verify-passwords  [library · skill · score 792]
     Use this when designing sign-up or login, choosing or tuning a password hash (Argon2id, scrypt, bcrypt, PBKDF…
     > # Store and verify passwords
@@ -37,7 +37,7 @@ name: store-and-verify-passwords
   tasks, an agent with the skill browser won 22 tasks against the same agent without it (13 losses,
   3 ties; mean score 18.1 vs. 17.7 out of 20), and on the 8 tasks without a matching skill it opened
   no skill and was not worse.
-- **541 general skills included.** Security, APIs, distributed systems, data, testing and front end,
+- **743 general skills included.** Security, APIs, distributed systems, data, testing and front end,
   plus your own folders of skills and notes.
 - **Nothing to run but Python.** Pure standard library: no runtime dependencies, no network calls
   and no model calls at search time.
@@ -90,7 +90,7 @@ Details: [MCP contract](docs/mcp-contract.md).
 
 | Command | What it does |
 | --- | --- |
-| `search QUERY` | Ranked hits for a query; says "No matching skill found" when nothing fits. |
+| `search QUERY` | Ranked hits for a query (`--explain` shows term expansions, matched fields and gate decisions); says "No matching skill found" when nothing fits. |
 | `list` | All indexed entries. |
 | `open ID` | One entry in full, by its full key `<source>/<id>`. |
 | `categories` | Categories (or tags) with entry counts. |
@@ -100,6 +100,7 @@ Details: [MCP contract](docs/mcp-contract.md).
 | `validate` | Check skill packages against the strict library format. |
 | `lint` | Score skills 0-100 and scan them for risky content ([details](docs/lint.md)). |
 | `lock` | Write a lockfile of content hashes for the sources, or check it for drift with `--check` ([details](docs/lockfile.md)). |
+| `doctor` | Check installation, sources, index freshness, lockfile status and MCP availability (`--json` supported). |
 | `skills list` | The MCP skill catalog as JSON (same payloads as the MCP tools); subcommands `list`, `search`, `open`, `validate`, `index`. |
 | `mcp` | Run the MCP stdio server. |
 | `tools export --format mcp` | Tool definitions for other runtimes (`--format` openai, anthropic, mcp or openapi). |

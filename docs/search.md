@@ -105,6 +105,10 @@ standard library only; no model or network call happens per search.
 The MCP tools keep their own 0.2 ranker (`poneglyph.search`) for ordering; the gate above only decides
 whether `skill_search` returns its hits or an empty list.
 
+Diagnostics: `poneglyph search QUERY --explain` (with or without `--json`) prints the parsed
+query terms, glossary/fuzzy/compound alternatives, matched fields per candidate and the exact
+confidence gate decision.
+
 Quality checks (read-only): `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py SET.jsonl` measures Top-1/Top-3 on a
 JSONL query set (`{"q", "expect": [ids], "lang"}`); `python3 tools/delivery_test.py` runs
 `search` and `open --raw` in fresh processes for every real skill and compares the delivered
@@ -118,11 +122,11 @@ poneglyph serve --port 8765
 # open http://127.0.0.1:8765/
 ```
 
-Pages: `/` (search box with `/` and `Esc` keyboard shortcuts, categories, sources,
-kinds, active filter chips, results for `?q=`, `?category=`, `?source=`, `?kind=`)
-and `/skill/<key>` (full text with a copyable `poneglyph open` command bar). JSON:
-`/api/search?q=`, `/api/entry/<key>`, `/api/categories`, `/api/sources` (plus
-`HEAD` support). The server only binds loopback addresses
+Pages: `/` (search box with `/`, `Esc` and `j`/`k` result navigation shortcuts, matched term
+highlighting, categories, sources, kinds, active filter chips, results for `?q=`, `?category=`,
+`?source=`, `?kind=`) and `/skill/<key>` (full text with a copyable `poneglyph open` command bar).
+JSON: `/api/search?q=`, `/api/entry/<key>`, `/api/categories`, `/api/sources`, `/api/stats`
+(plus `HEAD` and `ETag`/`If-None-Match` 304 support). The server only binds loopback addresses
 (`127.0.0.1`, `::1`, `localhost`) and refuses anything else. It is read-only, escapes
 all content and runs until stopped (Ctrl+C or kill); it is not started
 automatically.
