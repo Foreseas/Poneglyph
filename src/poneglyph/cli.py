@@ -101,6 +101,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("search", parents=[indexed, filters, context], help="Search the skill index.")
     p.add_argument("query", nargs="+")
     p.add_argument("--limit", type=int, default=10)
+    p.add_argument("--explain", action="store_true",
+                   help="Show parsed query terms, expansions, matched fields and confidence gate decisions.")
     p = sub.add_parser("list", parents=[indexed, filters], help="List indexed entries.")
     p = sub.add_parser("open", parents=[indexed], help="Print one entry in full.")
     p.add_argument("id", help="Full key source/id (a bare id only if it names one entry), or a file path.")
@@ -225,6 +227,8 @@ def _run_search(args: argparse.Namespace) -> int:
             payload["guidance"] = guide
         if notes:
             payload["variants"] = notes
+        if args.explain:
+            payload["explanation"] = index.explain(query, limit=args.limit, **_filters(args))
         _print_json(payload)
         return 0
     guide = index.guidance(query, hits, **_filters(args))
@@ -233,6 +237,8 @@ def _run_search(args: argparse.Namespace) -> int:
         if guide is None:
             _out(NO_MATCH_HINT)
         _print_guidance(guide)
+        if args.explain:
+            _print_explanation(index.explain(query, limit=min(args.limit, 5), **_filters(args)))
         return 0
     _out(f"{len(hits)} result{'s' if len(hits) != 1 else ''} for \"{query}\" ({len(index.entries)} entries indexed)")
     for number, hit in enumerate(hits, start=1):
@@ -246,7 +252,39 @@ def _run_search(args: argparse.Namespace) -> int:
     if hits:
         _out(f"Read one with: poneglyph open {hits[0]['key']}")
     _print_guidance(guide)
+    if args.explain:
+        _print_explanation(index.explain(query, limit=min(args.limit, 5), **_filters(args)))
     return 0
+
+
+def _print_explanation(explanation: dict[str, Any]) -> None:
+    _out("")
+    _out(f"Explanation (docs={explanation['total_docs']}, considered={explanation['candidates_considered']}, "
+         f"scale={explanation['score_scale']}):")
+    _out("  Terms:")
+    for item in explanation["terms"]:
+        flags = ["topic" if item["is_topic"] else "generic"]
+        if item["is_foreign"]:
+            flags.append("foreign")
+        if item["weight"] < 1.0:
+            flags.append(f"compound:{item['weight']}")
+        alts = [f"{a['kind']}:{a['token']}" for a in item["alternatives"] if a["kind"] != "query"]
+        alt_text = f" -> {', '.join(alts[:6])}" if alts else ""
+        _out(f"    - {item['term']} (stem={item['stem']}, {', '.join(flags)}){alt_text}")
+    candidates = explanation["top_candidates"]
+    if not candidates:
+        _out("  Candidates: none matched any query term")
+        return
+    _out("  Top candidates:")
+    for cand in candidates:
+        gate = "pass" if cand["confident"] else "reject"
+        weak = ", weak" if cand["weak"] else ""
+        _out(f"    - {cand['key']}  score={cand['score']} (scaled={cand['scaled_score']})  "
+             f"gate={gate}:{cand['confidence_reason']}{weak}  "
+             f"topics={cand['specific_hits']}/{cand['specific_terms']}")
+        for match in cand["term_matches"]:
+            via = f" via {match['kind']}:{match['via']}" if match["kind"] != "query" else ""
+            _out(f"        {match['term']}{via} -> {', '.join(match['fields'])}")
 
 
 def _context(args: argparse.Namespace) -> str:

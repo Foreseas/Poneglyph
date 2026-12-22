@@ -309,6 +309,13 @@ class Index:
                 results[-1]["variant"] = entry["variant"]
         return results, notes
 
+    def explain(self, query: str, *, limit: int = 5, **filters: Any) -> dict[str, Any]:
+        """Explain query parsing, expansions, top candidate scoring and confidence gate decisions."""
+        if self._ranker is None:
+            self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
+        allowed = [entry["key"] for entry in self._filter(**filters)]
+        return self._ranker.explain(query, allowed, limit=limit)
+
     def guidance(self, query: str, results: list[dict[str, Any]], **filters: Any) -> dict[str, Any] | None:
         """The query guide when the search found nothing or only weak matches, otherwise None."""
         from poneglyph import guidance as guide

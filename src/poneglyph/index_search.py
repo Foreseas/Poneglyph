@@ -713,6 +713,35 @@ class IndexRanker:
             return math.log(1 + (max(entries, 1) - 0.5) / 1.5)
         return rare(len(self.docs)) / rare(REFERENCE_ENTRIES)
 
+    def confidence_reason(self, hit: Mapping[str, Any]) -> tuple[bool, str]:
+        """Evaluate the confidence gate and return (passed, reason_code)."""
+        if hit.get("exact"):
+            return True, "exact_id"
+        if len(self.docs) < GATE_MIN_ENTRIES:
+            return True, "small_index"
+        if hit.get("named_alone"):
+            return True, "named_alone"
+        if hit.get("phrase"):
+            return True, "phrase_match"
+        found, total = hit.get("specific_hits", 0), hit.get("specific_terms", 0)
+        score = hit["score"] / self._score_scale()
+        if total == 0:
+            return (True, "no_topic_high_score") if score >= NO_TOPIC_MIN_SCORE else (False, "no_topic_below_floor")
+        if found < 1:
+            return False, "no_topic_match"
+        if found >= 2:
+            floor = LONG_QUERY_MIN_SCORE if total >= LONG_QUERY_TERMS and found == 2 else TWO_MATCH_MIN_SCORE
+            return (True, "two_plus_topics") if score >= floor else (False, "two_plus_topics_below_floor")
+        if total == 1:
+            return (True, "single_topic_score") if score >= SINGLE_TERM_MIN_SCORE else (False, "single_topic_below_floor")
+        if score >= ONE_MATCH_MIN_SCORE:
+            return True, "one_topic_high_score"
+        if score >= SUPPORT_MIN_SCORE and hit.get("supported"):
+            return True, "supported_topic"
+        if total >= LONG_QUERY_TERMS and score >= LONG_QUERY_MIN_SCORE:
+            return True, "long_query_topic"
+        return False, "below_confidence_floor"
+
     def is_confident(self, hit: Mapping[str, Any]) -> bool:
         """Whether the best hit is a real answer rather than a coincidental word overlap.
 
@@ -722,24 +751,7 @@ class IndexRanker:
         such as a generic verb ("schreiben" -> "write"). One topic word is enough only when it is the whole query and scores high;
         with several topic words the hit needs two of them or a high score. An entry named by id always
         counts. Hits that fail are not returned by Index.search."""
-        if hit.get("exact") or len(self.docs) < GATE_MIN_ENTRIES or hit.get("named_alone") or hit.get("phrase"):
-            return True
-        found, total = hit.get("specific_hits", 0), hit.get("specific_terms", 0)
-        score = hit["score"] / self._score_scale()
-        if total == 0:
-            return score >= NO_TOPIC_MIN_SCORE
-        if found < 1:
-            return False
-        if found >= 2:
-            floor = LONG_QUERY_MIN_SCORE if total >= LONG_QUERY_TERMS and found == 2 else TWO_MATCH_MIN_SCORE
-            return score >= floor
-        if total == 1:
-            return score >= SINGLE_TERM_MIN_SCORE
-        if score >= ONE_MATCH_MIN_SCORE:
-            return True
-        if score >= SUPPORT_MIN_SCORE and hit.get("supported"):
-            return True
-        return total >= LONG_QUERY_TERMS and score >= LONG_QUERY_MIN_SCORE
+        return self.confidence_reason(hit)[0]
 
     def is_weak(self, hit: Mapping[str, Any]) -> bool:
         """Whether a returned hit is only a weak match.
@@ -815,3 +827,88 @@ class IndexRanker:
             found.extend(alt.token for alt in term.alts)
             found.extend(alt.stem for alt in term.alts)
         return list(dict.fromkeys(w for w in found if len(w) >= 2))
+
+    def _explain_doc_terms(self, doc: _Doc, terms: list[_Term]) -> list[dict[str, Any]]:
+        """Per-term field match breakdown for one candidate document (used only by explain())."""
+        matches: list[dict[str, Any]] = []
+        for term in terms:
+            best_points = 0.0
+            best_alt: _Alt | None = None
+            best_fields: list[str] = []
+            for alt in term.alts:
+                idf = self._idf_for(alt.stem)
+                points, from_meta = self._alt_score(doc, alt)
+                if not points:
+                    continue
+                weighted = points * idf
+                if weighted > best_points:
+                    best_points = weighted
+                    best_alt = alt
+                    fields: list[str] = []
+                    if from_meta:
+                        for name, (exact, stems) in doc.fields.items():
+                            if alt.token in exact:
+                                fields.append(f"{name}:exact")
+                            elif alt.stem in stems:
+                                fields.append(f"{name}:stem")
+                    else:
+                        fields.append("body")
+                    best_fields = fields
+            if best_alt is not None:
+                matches.append({
+                    "term": term.text,
+                    "via": best_alt.token,
+                    "kind": best_alt.kind,
+                    "fields": best_fields,
+                })
+        return matches
+
+    def explain(self, query: str, candidates: Sequence[str] | None = None, limit: int = 5) -> dict[str, Any]:
+        """Explain query parsing, term expansions, candidate scoring and confidence gate decisions."""
+        terms = self._terms(query)
+        keys = list(self.docs) if candidates is None else [k for k in candidates if k in self.docs]
+        generic = self._generic()
+        scale = self._score_scale()
+        ranked = self.rank(query, keys)
+        term_rows = []
+        for term in terms:
+            term_stem = stem(term.text)
+            is_topic = term_stem not in generic
+            term_rows.append({
+                "term": term.text,
+                "stem": term_stem,
+                "weight": round(term.weight, 3),
+                "is_topic": is_topic,
+                "is_foreign": is_topic and self._is_foreign(term, generic),
+                "alternatives": [
+                    {"token": alt.token, "stem": alt.stem, "kind": alt.kind, "factor": round(alt.factor, 3)}
+                    for alt in term.alts
+                ],
+            })
+        top_candidates = []
+        for hit in ranked[:max(1, limit)]:
+            confident, reason = self.confidence_reason(hit)
+            top_candidates.append({
+                "key": hit["key"],
+                "score": hit["score"],
+                "scaled_score": round(hit["score"] / scale, 1),
+                "confident": confident,
+                "confidence_reason": reason,
+                "weak": self.is_weak(hit),
+                "exact": bool(hit.get("exact")),
+                "named_alone": bool(hit.get("named_alone")),
+                "phrase": bool(hit.get("phrase")),
+                "supported": bool(hit.get("supported")),
+                "specific_hits": hit["specific_hits"],
+                "specific_terms": hit["specific_terms"],
+                "matched_terms": hit["matched_terms"],
+                "term_matches": self._explain_doc_terms(self.docs[hit["key"]], terms),
+            })
+        return {
+            "query": query,
+            "total_docs": len(self.docs),
+            "candidates_considered": len(keys),
+            "score_scale": round(scale, 4),
+            "terms": term_rows,
+            "top_candidates": top_candidates,
+        }
