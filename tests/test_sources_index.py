@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from index_helpers import NESTED_SKILL, IndexTestCase  # noqa: E402
 from poneglyph import sources as sources_module  # noqa: E402
-from poneglyph.index import Ambiguous, NotFound, build_index, diff, index_path, load_index  # noqa: E402
+from poneglyph.index import Ambiguous, NotFound, build_index, diff, index_path, load_index, read_stored  # noqa: E402
 from poneglyph.search import QueryError  # noqa: E402
 from poneglyph.sources import (  # noqa: E402
     SourceError,
@@ -301,30 +301,64 @@ class IndexTests(IndexTestCase):
         self.assertNotIn("hidden", ids)
 
 
-    def test_corrupt_or_malformed_stored_index_rebuilds_cleanly(self):
-        from poneglyph.index import index_path, load_index, read_stored
+    def _write_stored_index(self, mutate):
         idx = load_index(refresh=True)
         stored = index_path()
         self.assertTrue(stored.is_file())
-        # Truncated JSON
+        payload = json.loads(stored.read_text(encoding="utf-8"))
+        mutate(payload)
+        stored.write_text(json.dumps(payload), encoding="utf-8")
+        return idx, stored
+
+    def test_fresh_stored_index_passes_read_stored_including_variant(self):
+        idx = load_index(refresh=True)
+        stored = index_path()
+        payload = json.loads(stored.read_text(encoding="utf-8"))
+        entry = next(e for e in payload["entries"] if e["id"] == "wardrobe")
+        entry["variant"] = {"family": "ui-visual-style", "name": "retro", "default": True}
+        stored.write_text(json.dumps(payload), encoding="utf-8")
+        reread = read_stored()
+        self.assertIsNotNone(reread)
+        self.assertEqual(reread, payload)
+        self.assertEqual(len(load_index().entries), len(idx.entries))
+
+    def test_corrupt_or_malformed_stored_index_rebuilds_cleanly(self):
+        idx = load_index(refresh=True)
+        stored = index_path()
+        self.assertTrue(stored.is_file())
         stored.write_text('{"schema": 4, "entries": [', encoding="utf-8")
         self.assertIsNone(read_stored())
-        rebuilt = load_index()
-        self.assertEqual(len(rebuilt.entries), len(idx.entries))
-        # Malformed entry field types (categories not a list)
-        bad = json.loads(stored.read_text(encoding="utf-8"))
-        bad["entries"][0]["categories"] = "not-a-list"
-        stored.write_text(json.dumps(bad), encoding="utf-8")
-        self.assertIsNone(read_stored())
-        rebuilt2 = load_index()
-        self.assertEqual(len(rebuilt2.entries), len(idx.entries))
-        # Malformed sources entry
-        bad2 = json.loads(stored.read_text(encoding="utf-8"))
-        bad2["sources"] = ["not-a-dict"]
-        stored.write_text(json.dumps(bad2), encoding="utf-8")
-        self.assertIsNone(read_stored())
-        rebuilt3 = load_index()
-        self.assertEqual(len(rebuilt3.entries), len(idx.entries))
+        self.assertEqual(len(load_index().entries), len(idx.entries))
+
+        cases = [
+            lambda p: p.update({"schema": True}),
+            lambda p: p["sources"].__setitem__(0, {"name": "x", "path": "/x", "entries": True, "exists": True}),
+            lambda p: p["sources"].__setitem__(0, {"name": "x", "exists": True, "entries": 0}),
+            lambda p: p["sources"].__setitem__(0, {"name": "x", "path": "/x", "entries": 0}),
+            lambda p: p["sources"].__setitem__(0, {"name": "x", "path": "/x", "entries": 0, "exists": "yes"}),
+            lambda p: p["entries"][0].__setitem__("categories", ["ok", 1]),
+            lambda p: p["entries"][0].__setitem__("tags", [False]),
+            lambda p: p["entries"][0].__setitem__("path", 99),
+            lambda p: p["entries"][0].__setitem__("sha256", []),
+            lambda p: p["entries"][0].__setitem__("modified", {}),
+            lambda p: p["entries"][0].__setitem__("version", True),
+            lambda p: p["entries"][0].__setitem__("shadowed_by", 123),
+            lambda p: p["entries"][0].__setitem__("variant", {"family": "a"}),
+            lambda p: p["entries"][0].__setitem__("variant", {"family": "a", "name": "b", "default": "yes"}),
+            lambda p: p.__setitem__("body_vocabulary", "words"),
+            lambda p: p.__setitem__("body_vocabulary", ["a", None]),
+            lambda p: p.__setitem__("problems", [{"source": "x"}, "bad"]),
+            lambda p: p["entries"].append(dict(p["entries"][0], key=p["entries"][0]["key"])),
+        ]
+        for mutate in cases:
+            with self.subTest(mutate=mutate.__doc__ or mutate):
+                idx2, stored_path = self._write_stored_index(mutate)
+                self.assertIsNone(read_stored())
+                self.assertEqual(len(load_index().entries), len(idx2.entries))
+
+        with patch("poneglyph.index.json.loads", side_effect=RecursionError):
+            self.assertIsNone(read_stored())
+        self.assertEqual(len(load_index().entries), len(idx.entries))
 
     def test_lazy_body_count_matches_full_body_for_y_stems(self):
         from poneglyph.index_search import IndexRanker, stem

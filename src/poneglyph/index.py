@@ -453,6 +453,62 @@ def diff(old: dict[str, Any] | None, new: dict[str, Any]) -> dict[str, list[str]
 
 _REQUIRED_ENTRY_KEYS = frozenset({"id", "key", "path", "sha256", "source", "kind", "categories", "tags",
                                   "title", "description", "body", "modified", "version", "shadowed_by"})
+_ENTRY_STR_FIELDS = ("id", "key", "path", "sha256", "source", "kind", "title", "description", "body", "modified")
+
+
+def _int_not_bool(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _str_list(value: Any) -> bool:
+    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
+def _optional_str(value: Any) -> bool:
+    return value is None or isinstance(value, str)
+
+
+def _valid_variant(value: Any) -> bool:
+    if value is None:
+        return True
+    if not isinstance(value, dict):
+        return False
+    if not isinstance(value.get("family"), str) or not isinstance(value.get("name"), str):
+        return False
+    if "default" in value and not isinstance(value["default"], bool):
+        return False
+    return True
+
+
+def _valid_stored_source(record: Any) -> bool:
+    if not isinstance(record, dict):
+        return False
+    return (isinstance(record.get("name"), str) and isinstance(record.get("path"), str)
+            and _int_not_bool(record.get("entries")) and isinstance(record.get("exists"), bool))
+
+
+def _valid_stored_entry(entry: Any) -> bool:
+    if not isinstance(entry, dict) or not _REQUIRED_ENTRY_KEYS <= entry.keys():
+        return False
+    if not all(isinstance(entry[field], str) for field in _ENTRY_STR_FIELDS):
+        return False
+    if not _optional_str(entry.get("version")) or not _optional_str(entry.get("shadowed_by")):
+        return False
+    if "example_task" in entry and not _optional_str(entry["example_task"]):
+        return False
+    if not _str_list(entry["categories"]) or not _str_list(entry["tags"]):
+        return False
+    for key in ("synonyms", "expansions"):
+        if key in entry and not _str_list(entry[key]):
+            return False
+    for key in ("draft", "superseded"):
+        if key in entry and not isinstance(entry[key], bool):
+            return False
+    if "bytes" in entry and not _int_not_bool(entry["bytes"]):
+        return False
+    if "variant" in entry and not _valid_variant(entry["variant"]):
+        return False
+    return True
 
 
 def read_stored() -> dict[str, Any] | None:
@@ -461,22 +517,35 @@ def read_stored() -> dict[str, Any] | None:
         data = json.loads(index_path().read_text(encoding="utf-8"))
     except (OSError, ValueError, RecursionError):
         return None
-    if not isinstance(data, dict) or not isinstance(data.get("entries"), list) \
-            or not isinstance(data.get("sources"), list):
+    if not isinstance(data, dict):
         return None
-    if not all(isinstance(s, dict) and isinstance(s.get("name"), str) for s in data["sources"]):
+    if not _int_not_bool(data.get("schema")):
         return None
-    if not all(
-        isinstance(e, dict)
-        and _REQUIRED_ENTRY_KEYS <= e.keys()
-        and isinstance(e["id"], str)
-        and isinstance(e["key"], str)
-        and isinstance(e["categories"], list)
-        and isinstance(e["tags"], list)
-        and isinstance(e["body"], str)
-        for e in data["entries"]
-    ):
+    if "signature" in data and not isinstance(data["signature"], str):
         return None
+    if "lexicon" in data and not isinstance(data["lexicon"], str):
+        return None
+    vocabulary = data.get("body_vocabulary")
+    if vocabulary is not None and not _str_list(vocabulary):
+        return None
+    if "problems" in data:
+        problems = data["problems"]
+        if not isinstance(problems, list) or not all(isinstance(item, dict) for item in problems):
+            return None
+    sources = data.get("sources")
+    entries = data.get("entries")
+    if not isinstance(sources, list) or not isinstance(entries, list):
+        return None
+    if not all(_valid_stored_source(source) for source in sources):
+        return None
+    seen: set[str] = set()
+    for entry in entries:
+        if not _valid_stored_entry(entry):
+            return None
+        key = entry["key"]
+        if key in seen:
+            return None
+        seen.add(key)
     return data
 
 
