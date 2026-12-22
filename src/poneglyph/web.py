@@ -4,7 +4,7 @@
 
 Pages: / (search box, categories, sources, kinds, results for ?q=, ?category=,
 ?source=, ?kind=), /skill/<key> (full text). JSON: /api/search?q=...,
-/api/entry/<key>, /api/categories, /api/sources. Standard library only
+/api/entry/<key>, /api/categories, /api/sources, /api/stats. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
 request.
 """
@@ -16,6 +16,7 @@ import hashlib
 import html
 import ipaddress
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable
@@ -57,6 +58,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1d35
 .copy-bar{display:flex;align-items:center;gap:8px;margin:10px 0;background:#eef2f7;border:1px solid #d5dee9;border-radius:6px;padding:6px 10px;font-size:13px}
 .copy-bar code{flex:1;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .copy-btn{padding:4px 10px;font-size:12px;border:1px solid #1d3557;border-radius:4px;background:#fff;color:#1d3557;cursor:pointer}
+mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 """
 
 
@@ -72,12 +74,18 @@ def _url(**params: str | None) -> str:
 _SCRIPT = (
     "document.addEventListener('keydown',function(e){"
     "var inp=document.getElementById('q');"
-    "if(!inp)return;"
-    "if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){"
     "var t=document.activeElement;var tag=t&&t.tagName;"
-    "if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'){e.preventDefault();inp.focus();inp.select();}}"
-    "else if(e.key==='Escape'&&document.activeElement===inp){"
+    "var inInput=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';"
+    "if(e.key==='/'&&inp&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!inInput){"
+    "e.preventDefault();inp.focus();inp.select();}"
+    "else if(e.key==='Escape'&&inp&&t===inp){"
     "if(inp.value){inp.value='';}else{inp.blur();}}"
+    "else if((e.key==='j'||e.key==='k')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!inInput){"
+    "var links=Array.prototype.slice.call(document.querySelectorAll('.hit>a'));"
+    "if(!links.length)return;"
+    "var idx=links.indexOf(t);"
+    "var next=e.key==='j'?(idx<links.length-1?idx+1:0):(idx>0?idx-1:links.length-1);"
+    "e.preventDefault();links[next].focus();links[next].scrollIntoView({block:'nearest'});}"
     "});"
     "document.addEventListener('click',function(e){"
     "var btn=e.target&&e.target.closest&&e.target.closest('[data-copy]');"
@@ -105,16 +113,29 @@ def _entry_link(entry: dict) -> str:
     return f"/skill/{quote(entry['key'], safe='/')}"
 
 
-def _hit_html(entry: dict) -> str:
+def _highlight(text: Any, terms: list[str] | None) -> str:
+    raw = str(text if text is not None else "")
+    if not raw or not terms:
+        return _e(raw)
+    clean = sorted({t for t in terms if len(t) >= 2}, key=len, reverse=True)
+    if not clean:
+        return _e(raw)
+    pattern = re.compile("(" + "|".join(re.escape(t) for t in clean) + ")", re.IGNORECASE)
+    parts = pattern.split(raw)
+    return "".join(f"<mark>{_e(part)}</mark>" if idx % 2 == 1 else _e(part) for idx, part in enumerate(parts))
+
+
+def _hit_html(entry: dict, highlight_terms: list[str] | None = None) -> str:
     chips = "".join(
         f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in entry["categories"]
     )
     score = f" · score {entry['score']}" if "score" in entry else ""
     weak = "<span class='badge badge-weak'>weak match</span>" if entry.get("low_confidence") else ""
-    snippet = f"<div class=snip>{_e(entry['snippet'])}</div>" if entry.get("snippet") else ""
-    return (f"<div class=hit><a href='{_e(_entry_link(entry))}'>{_e(entry['id'])}</a> "
+    terms = highlight_terms or entry.get("matched_terms") or None
+    snippet = f"<div class=snip>{_highlight(entry['snippet'], terms)}</div>" if entry.get("snippet") else ""
+    return (f"<div class=hit><a href='{_e(_entry_link(entry))}'>{_highlight(entry['id'], terms)}</a> "
             f"<span class=meta>{_e(entry['source'])} · {_e(entry['kind'])}{score}</span>{weak}<br>"
-            f"{chips}<div>{_e(entry['description'])}</div>{snippet}</div>")
+            f"{chips}<div>{_highlight(entry['description'], terms)}</div>{snippet}</div>")
 
 
 def _kinds(index: Index) -> list[dict[str, Any]]:
@@ -143,10 +164,33 @@ class _Handler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:  # quiet by default
         pass
 
+    def _etag_matches(self, etag: str) -> bool:
+        header = self.headers.get("If-None-Match")
+        if not header:
+            return False
+        for token in header.split(","):
+            candidate = token.strip()
+            if candidate == "*" or candidate == etag or candidate == f"W/{etag}":
+                return True
+        return False
+
     def _send(self, status: int, body: bytes, content_type: str, *, head_only: bool = False) -> None:
+        etag = f'"{hashlib.sha256(body).hexdigest()[:32]}"' if status == 200 else None
+        if etag is not None and self._etag_matches(etag):
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Security-Policy", _CSP)
+            self.end_headers()
+            return
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
+        if etag is not None:
+            self.send_header("ETag", etag)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
@@ -235,6 +279,17 @@ class _Handler(BaseHTTPRequestHandler):
                 self._json(index.categories(), head_only=head_only)
             elif path == "/api/sources":
                 self._json(index.data["sources"], head_only=head_only)
+            elif path == "/api/stats":
+                self._json({
+                    "version": __version__,
+                    "schema": index.data.get("schema"),
+                    "built": index.data.get("built"),
+                    "entries": len(index.entries),
+                    "sources": len(index.data["sources"]),
+                    "categories": len(index.categories()),
+                    "tags": len(index.tags()),
+                    "kinds": _kinds(index),
+                }, head_only=head_only)
             else:
                 self._html("Not found", "<p>Not found.</p>", 404, index, head_only=head_only)
         except Ambiguous as error:
@@ -305,7 +360,8 @@ class _Handler(BaseHTTPRequestHandler):
             if guide is not None:
                 guide_html = "<h3>Query guide</h3>" + "".join(
                     f"<p>{_e(line)}</p>" for line in guide["text"].splitlines())
-        body = form + filter_bar + heading + "".join(_hit_html(hit) for hit in hits) + guide_html
+        query_terms = [t for t in re.findall(r"[A-Za-z0-9]+", query) if len(t) >= 2] if query else None
+        body = form + filter_bar + heading + "".join(_hit_html(hit, query_terms) for hit in hits) + guide_html
         self._html("Poneglyph", body, index=index, active={"q": query or None, **filters}, head_only=head_only)
 
     def _entry(self, index: Index, key: str, *, head_only: bool = False) -> None:

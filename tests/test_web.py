@@ -183,5 +183,48 @@ class WebTests(IndexTestCase):
         self.assertIn("data-copy='poneglyph open workflows/routine-cheap-gate-and-backoff'", skill)
 
 
+    def test_api_stats_endpoint(self):
+        status, ctype, body = self.get("/api/stats")
+        self.assertEqual((status, ctype), (200, "application/json; charset=utf-8"))
+        stats = json.loads(body)
+        self.assertEqual(stats["entries"], 4)
+        self.assertEqual(stats["sources"], 4)
+        self.assertGreaterEqual(stats["categories"], 1)
+        self.assertIsInstance(stats["kinds"], list)
+        self.assertIn("version", stats)
+
+    def test_etag_and_if_none_match_returns_304(self):
+        with urllib.request.urlopen(self.base + "/api/stats", timeout=10) as response:
+            etag = response.headers["ETag"]
+            self.assertTrue(etag and etag.startswith('"') and etag.endswith('"'))
+        req = urllib.request.Request(self.base + "/api/stats", headers={"If-None-Match": etag})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+        self.assertEqual(ctx.exception.headers["ETag"], etag)
+        self.assertEqual(ctx.exception.headers["X-Content-Type-Options"], "nosniff")
+        # Non-matching ETag still returns 200
+        req2 = urllib.request.Request(self.base + "/api/stats", headers={"If-None-Match": '"different"'})
+        with urllib.request.urlopen(req2, timeout=10) as response:
+            self.assertEqual(response.status, 200)
+
+    def test_search_highlights_matched_terms_safely(self):
+        status, _, body = self.get("/?q=cheap+gate")
+        self.assertEqual(status, 200)
+        self.assertIn("<mark>cheap</mark>", body)
+        self.assertIn("<mark>gate</mark>", body)
+        # XSS payload must remain escaped even when highlighted
+        status, _, body = self.get("/?q=Danger")
+        self.assertEqual(status, 200)
+        self.assertIn("<mark>Danger</mark>", body)
+        self.assertNotIn("<script>alert(1)</" "script>", body)
+        self.assertIn("&lt;b&gt;bold&lt;/b&gt;", body)
+
+    def test_keyboard_navigation_script_present(self):
+        _, _, home = self.get("/")
+        self.assertIn(".hit>a", home)
+        self.assertIn("e.key==='j'", home)
+        self.assertIn("e.key==='k'", home)
+
 if __name__ == "__main__":
     unittest.main()
