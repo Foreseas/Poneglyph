@@ -74,6 +74,7 @@
 {"en":"download","de":["herunterladen","download"]},
 {"en":"archive","de":["archiv"]},
 {"en":"save","de":["speichern"]},
+{"en":"store","de":["speichern"]},
 {"en":"write","de":["schreiben"]},
 {"en":"read","de":["lesen"]},
 {"en":"crash","de":["absturz"]},
