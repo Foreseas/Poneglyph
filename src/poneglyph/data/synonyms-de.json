@@ -12,6 +12,13 @@
   "histogramm fotobearbeitung",
   "farbkorrektur bilder"
  ],
+ "align-cross-functional-stakeholders-on-projects": [
+  "abstimmen kreuzkontamination",
+  "kreuzkontamination stakeholder",
+  "abstimmen projekte",
+  "stakeholder projekte",
+  "abstimmen"
+ ],
  "analyze-competitors": [
   "wettbewerbsanalyse",
   "konkurrenzanalyse",
@@ -76,6 +83,34 @@
   "lesefluss",
   "typografisch"
  ],
+ "apply-for-disability-or-chronic-illness-accommodations": [
+  "beantragen behinderung",
+  "behinderung chronisch",
+  "beantragen nachteilsausgleich",
+  "chronisch krankheit",
+  "beantragen"
+ ],
+ "apply-for-housing-benefit-or-rent-subsidies": [
+  "beantragen wohngeld",
+  "wohngeld leistung",
+  "beantragen zuschuesse",
+  "leistung miete",
+  "beantragen"
+ ],
+ "apply-for-parental-allowance-and-child-benefits": [
+  "beantragen elterngeld",
+  "elterngeld elternzeit",
+  "beantragen leistungen",
+  "elternzeit kindergeld",
+  "beantragen"
+ ],
+ "apply-for-university-credit-transfer": [
+  "beantragen hochschule",
+  "hochschule gutschrift",
+  "beantragen anerkennung",
+  "gutschrift anerkennung",
+  "beantragen"
+ ],
  "apply-german-record-retention-periods": [
   "aufbewahrungsfristen",
   "aufbewahrungspflicht belege",
@@ -114,11 +149,60 @@
   "evidenzqualitaet einschaetzen",
   "forschungspapier analysieren"
  ],
+ "archive-and-name-digital-documents": [
+  "archivieren benennen",
+  "benennen digital",
+  "archivieren dokumente",
+  "digital dokumente",
+  "archivieren"
+ ],
+ "assemble-an-essential-home-basic-tool-kit": [
+  "zusammenstellen grundausstattung",
+  "grundausstattung haushalt",
+  "zusammenstellen werkzeugkoffer",
+  "haushalt basis",
+  "zusammenstellen"
+ ],
+ "audit-dependency-licenses-and-sboms": [
+  "pruefen abhaengigkeiten",
+  "abhaengigkeiten lizenzen",
+  "pruefen sbom",
+  "lizenzen sbom",
+  "pruefen"
+ ],
+ "audit-git-history-for-leaked-secrets": [
+  "pruefen git",
+  "git historie",
+  "pruefen zugangsdaten",
+  "historie geleakte",
+  "pruefen"
+ ],
+ "audit-recurring-household-utility-meter-readings": [
+  "pruefen laufende",
+  "laufende haushalt",
+  "pruefen ablesen",
+  "haushalt nebenkosten",
+  "pruefen"
+ ],
  "audit-spreadsheet-formulas-for-errors": [
   "excel formeln pruefen",
   "tabellenkalkulation fehler",
   "zirkelbezug finden",
   "formelpruefung tabelle"
+ ],
+ "automate-accessibility-testing-in-ci": [
+  "automatisieren barrierefreiheit",
+  "barrierefreiheit testen",
+  "automatisieren pipeline",
+  "testen pipeline",
+  "automatisieren"
+ ],
+ "automate-local-backups-with-restic": [
+  "automatisieren lokal",
+  "lokal datensicherung",
+  "automatisieren restic",
+  "datensicherung restic",
+  "automatisieren"
  ],
  "automate-semantic-versioning-and-releases": [
   "versionsnummer automatisch",
@@ -199,6 +283,13 @@
   "3 2 1 backup",
   "fotos backup einrichten"
  ],
+ "benchmark-cli-commands-with-hyperfine": [
+  "messen kommandozeile",
+  "kommandozeile befehle",
+  "messen hyperfine",
+  "befehle hyperfine",
+  "messen"
+ ],
  "benchmark-code-correctly": [
   "benchmark",
   "leistung messen",
@@ -207,17 +298,80 @@
   "laufzeit vergleichen",
   "performance messen"
  ],
+ "benchmark-http-services-with-load-tests": [
+  "messen http",
+  "http dienste",
+  "messen tests",
+  "dienste lasttest",
+  "messen"
+ ],
+ "bleed-and-balance-hydronic-radiators": [
+  "entlueften abgleich",
+  "abgleich heizkoerper",
+  "entlueften heizung",
+  "heizkoerper heizung",
+  "entlueften"
+ ],
  "book-and-verify-group-travel": [
   "gruppenreise planen",
   "gruppenbuchung koordinieren",
   "reisekosten teilen gruppe",
   "ferienhaus gruppe buchen"
  ],
+ "brush-a-dog-or-cat-coat-and-check-for-ticks": [
+  "buersten hund",
+  "hund katze",
+  "buersten zecken",
+  "katze fellpflege",
+  "buersten"
+ ],
  "build-a-basic-home-first-aid-kit": [
   "hausapotheke zusammenstellen",
   "erste hilfe kasten haushalt",
   "verbandskasten pruefen",
   "notfallapotheke zuhause"
+ ],
+ "build-a-home-emergency-preparedness-kit": [
+  "erstellen haushalt",
+  "haushalt werkzeugkoffer",
+  "erstellen werkzeugkoffer",
+  "erstellen",
+  "haushalt"
+ ],
+ "build-a-personal-insurance-coverage-audit": [
+  "erstellen persoenlich",
+  "persoenlich versicherung",
+  "erstellen pruefen",
+  "versicherung deckung",
+  "erstellen"
+ ],
+ "build-a-raised-vegetable-bed": [
+  "erstellen hochbeet",
+  "hochbeet gemuese",
+  "erstellen beet",
+  "gemuese beet",
+  "erstellen"
+ ],
+ "build-a-safe-home-workspace-lighting-plan": [
+  "erstellen sicher",
+  "sicher haushalt",
+  "erstellen planen",
+  "haushalt arbeitsplatz",
+  "erstellen"
+ ],
+ "build-a-simple-sinking-fund-budget": [
+  "erstellen einfach",
+  "einfach ruecklagen",
+  "erstellen budget",
+  "ruecklagen spartopf",
+  "erstellen"
+ ],
+ "build-a-weekly-personal-review-routine": [
+  "erstellen woechentlich",
+  "woechentlich persoenlich",
+  "erstellen routine",
+  "persoenlich rueckblick",
+  "erstellen"
  ],
  "build-accessible-custom-widgets": [
   "barrierefreie komponenten",
@@ -226,6 +380,13 @@
   "aria rollen",
   "modal dialog barrierefrei",
   "tabs barrierefrei"
+ ],
+ "build-and-maintain-a-home-compost": [
+  "erstellen pflegen",
+  "pflegen haushalt",
+  "erstellen kompost",
+  "haushalt kompost",
+  "erstellen"
  ],
  "build-cash-flow-forecasts-for-small-businesses": [
   "liquiditaetsplanung",
@@ -238,6 +399,13 @@
   "ruecklage haushalt",
   "notfallreserve sparen",
   "eiserne reserve"
+ ],
+ "build-financial-and-scenario-models-in-spreadsheets": [
+  "erstellen finanzmodell",
+  "finanzmodell szenario",
+  "erstellen tabellenkalkulation",
+  "szenario modell",
+  "erstellen"
  ],
  "build-html-emails": [
   "html email programmieren",
@@ -383,6 +551,20 @@
   "gelbe blaetter zimmerpflanze",
   "trauermuecken bekaempfen"
  ],
+ "care-for-mattresses-linens-and-duvets": [
+  "pflege matratze",
+  "matratze bettwaesche",
+  "pflege bettdecke",
+  "bettwaesche bettdecke",
+  "pflege"
+ ],
+ "check-a-used-bicycle-before-buying": [
+  "pruefen gebraucht",
+  "gebraucht fahrrad",
+  "pruefen kauf",
+  "fahrrad kauf",
+  "pruefen"
+ ],
  "check-ai-generated-drafts": [
   "ki text pruefen",
   "ki entwurf gegenlesen",
@@ -394,6 +576,27 @@
   "urteile verifizieren",
   "aktenzeichen pruefen",
   "gesetzeszitate kontrollieren"
+ ],
+ "check-and-top-up-car-engine-oil-and-fluids": [
+  "pruefen nachfuellen",
+  "nachfuellen auto",
+  "pruefen fluessigkeiten",
+  "auto motor",
+  "pruefen"
+ ],
+ "check-build-artifact-freshness-before-rendering": [
+  "pruefen erstellen",
+  "erstellen artefakt",
+  "pruefen rendering",
+  "artefakt aktualitaet",
+  "pruefen"
+ ],
+ "check-clothing-care-labels-before-washing": [
+  "pruefen kleidung",
+  "kleidung pflege",
+  "pruefen waschen",
+  "pflege pflegeetikett",
+  "pruefen"
  ],
  "check-employment-contracts-before-signing": [
   "arbeitsvertrag pruefen",
@@ -428,6 +631,13 @@
   "zwischenstand speichern",
   "checkpointing lange laeufe",
   "fortschritt protokolle"
+ ],
+ "choose-and-fit-a-bike-helmet": [
+  "auswaehlen anpassen",
+  "anpassen fahrradhelm",
+  "auswaehlen helm",
+  "fahrradhelm helm",
+  "auswaehlen"
  ],
  "choose-and-license-fonts-for-projects": [
   "schriftlizenz",
@@ -500,6 +710,13 @@
   "aehnlichkeitssuche",
   "pgvector"
  ],
+ "claim-dental-and-vision-insurance-reimbursements": [
+  "abrechnen zahnversicherung",
+  "zahnversicherung brillenversicherung",
+  "abrechnen erstattung",
+  "brillenversicherung versicherung",
+  "abrechnen"
+ ],
  "claim-eu-flight-delay-compensation": [
   "flugverspaetung entschaedigung",
   "fluggastrechte",
@@ -513,17 +730,92 @@
   "pir meldung flughafen",
   "montrealer uebereinkommen"
  ],
+ "claim-the-german-commuter-allowance": [
+  "abrechnen deutsch",
+  "deutsch pendlerpauschale",
+  "abrechnen elternzeit",
+  "pendlerpauschale elternzeit",
+  "abrechnen"
+ ],
  "claim-warranty-for-defects": [
   "gewaehrleistung reklamieren",
   "sachmangel nacherfuellung",
   "garantie unterschied gewaehrleistung",
   "defektes produkt reklamieren"
  ],
+ "clean-a-camera-lens-and-sensor-safely": [
+  "reinigen kamera",
+  "kamera objektiv",
+  "reinigen sicher",
+  "objektiv sensor",
+  "reinigen"
+ ],
+ "clean-a-dishwasher-filter-and-spray-arms": [
+  "reinigen geschirrspueler",
+  "geschirrspueler sieb",
+  "reinigen spuelmaschine",
+  "sieb sprueharm",
+  "reinigen"
+ ],
+ "clean-a-front-loading-washing-machine": [
+  "reinigen frontlader",
+  "frontlader waschmaschine",
+  "reinigen maschine",
+  "waschmaschine waschen",
+  "reinigen"
+ ],
+ "clean-a-kitchen-range-hood-grease-filter": [
+  "reinigen kueche",
+  "kueche dunstabzugshaube",
+  "reinigen sieb",
+  "dunstabzugshaube abzugshaube",
+  "reinigen"
+ ],
+ "clean-and-condition-leather-shoes-and-boots": [
+  "reinigen pflegen",
+  "pflegen leder",
+  "reinigen stiefel",
+  "leder lederschuhe",
+  "reinigen"
+ ],
+ "clean-and-maintain-a-vacuum-cleaner": [
+  "reinigen pflegen",
+  "reinigen",
+  "pflegen"
+ ],
+ "clean-and-reconcile-csv-exports": [
+  "reinigen abgleichen",
+  "abgleichen csv",
+  "reinigen export",
+  "csv export",
+  "reinigen"
+ ],
  "clean-spreadsheet-data": [
   "tabellendaten bereinigen",
   "csv daten aufraeumen",
   "duplikate excel entfernen",
   "datumsformate vereinheitlichen"
+ ],
+ "clip-dog-and-cat-claws-without-stress": [
+  "schneiden hund",
+  "hund katze",
+  "schneiden stressfrei",
+  "katze krallen",
+  "schneiden"
+ ],
+ "collect-and-use-rainwater-in-a-small-garden": [
+  "sammeln regenwasser",
+  "regenwasser klein",
+  "sammeln garten",
+  "klein garten",
+  "sammeln"
+ ],
+ "compare-car-leasing-vs-financing-offers": [
+  "vergleichen auto",
+  "auto leasing",
+  "vergleichen angebote",
+  "leasing finanzierung",
+  "vergleichen"
  ],
  "compare-energy-and-internet-tariffs": [
   "stromtarif vergleichen",
@@ -553,6 +845,13 @@
   "restschuldversicherung",
   "kreditkosten berechnen"
  ],
+ "compare-mattresses-before-buying": [
+  "vergleichen matratze",
+  "matratze kauf",
+  "vergleichen kauf",
+  "vergleichen",
+  "matratze"
+ ],
  "compare-products-before-buying": [
   "produkte vergleichen kauf",
   "kaufentscheidung tabelle",
@@ -577,6 +876,13 @@
   "unterschiede tabelle finden",
   "bestandslisten vergleichen"
  ],
+ "compress-and-archive-with-tar-and-zstd": [
+  "komprimieren archivieren",
+  "archivieren tar",
+  "komprimieren zstd",
+  "tar zstd",
+  "komprimieren"
+ ],
  "compress-http-responses": [
   "http komprimierung",
   "gzip",
@@ -590,6 +896,20 @@
   "webp avif konvertieren",
   "bildgroesse reduzieren",
   "exif daten entfernen"
+ ],
+ "conduct-apartment-handover-inspection": [
+  "durchfuehren wohnung",
+  "wohnung uebergabeprotokoll",
+  "durchfuehren abnahme",
+  "uebergabeprotokoll abnahme",
+  "durchfuehren"
+ ],
+ "conduct-structured-exit-interviews": [
+  "durchfuehren strukturiert",
+  "strukturiert austritt",
+  "durchfuehren gespraech",
+  "austritt gespraech",
+  "durchfuehren"
  ],
  "conduct-structured-hiring-interviews": [
   "vorstellungsgespraech fuehren",
@@ -651,6 +971,13 @@
   "dienste verschluesseln",
   "service mesh zertifikate"
  ],
+ "configure-postgresql-connection-pooling": [
+  "konfigurieren postgresql",
+  "postgresql verbindung",
+  "konfigurieren pooling",
+  "verbindung pooling",
+  "konfigurieren"
+ ],
  "configure-python-logging-correctly": [
   "python logging",
   "logger konfigurieren",
@@ -666,6 +993,13 @@
   "redis neustart datenverlust",
   "snapshot redis",
   "redis speichern"
+ ],
+ "configure-reproducible-software-builds": [
+  "konfigurieren reproduzierbar",
+  "reproduzierbar software",
+  "konfigurieren build",
+  "software build",
+  "konfigurieren"
  ],
  "configure-reverse-proxy-timeouts": [
   "reverse proxy timeout",
@@ -729,6 +1063,20 @@
   "mp4 umwandeln kommandozeile",
   "video schneiden ffmpeg"
  ],
+ "cook-dried-beans-and-legumes-safely": [
+  "kochen getrocknet",
+  "getrocknet bohnen",
+  "kochen sicher",
+  "bohnen huelsenfruechte",
+  "kochen"
+ ],
+ "coordinate-multi-caregiver-family-schedules": [
+  "koordinieren mehrere",
+  "mehrere pflegekraft",
+  "koordinieren dienstplan",
+  "pflegekraft familie",
+  "koordinieren"
+ ],
  "copy-edit-before-publishing": [
   "text lektorieren",
   "korrekturlesen veroeffentlichung",
@@ -753,6 +1101,13 @@
   "arbeitsblatt druckfertig",
   "merkblatt a4 gestalten"
  ],
+ "de-escalate-angry-customer-or-client-situations": [
+  "deeskalieren veraergert",
+  "veraergert kunde",
+  "deeskalieren beschwerde",
+  "kunde mandant",
+  "deeskalieren"
+ ],
  "debug-crashlooping-kubernetes-pods": [
   "pod startet staendig neu",
   "crashloopbackoff",
@@ -770,6 +1125,13 @@
   "service erreichbar dns",
   "ndots"
  ],
+ "debug-memory-leaks-in-python-programs": [
+  "analysieren speicher",
+  "speicher speicherleck",
+  "analysieren programme",
+  "speicherleck python",
+  "analysieren"
+ ],
  "debug-processes-with-strace-and-lsof": [
   "strace",
   "lsof",
@@ -778,6 +1140,20 @@
   "prozess haengt",
   "offene dateien prozess",
   "linux prozess analysieren"
+ ],
+ "debug-tls-handshakes-with-openssl": [
+  "analysieren tls",
+  "tls handshake",
+  "analysieren openssl",
+  "handshake openssl",
+  "analysieren"
+ ],
+ "declutter-and-digitize-family-photo-archives": [
+  "aussortieren digitalisieren",
+  "digitalisieren familie",
+  "aussortieren fotoarchiv",
+  "familie fotos",
+  "aussortieren"
  ],
  "deduplicate-event-streams": [
   "doppelte ereignisse",
@@ -818,6 +1194,13 @@
   "exit codes",
   "cli parameter",
   "terminal programm"
+ ],
+ "design-effective-customer-and-user-surveys": [
+  "gestalten wirksam",
+  "wirksam kunde",
+  "gestalten umfrage",
+  "kunde nutzer",
+  "gestalten"
  ],
  "design-fillable-feedback-and-intake-forms": [
   "online formular erstellen",
@@ -888,6 +1271,13 @@
   "stichprobe umfrage",
   "fehlertoleranz umfrage"
  ],
+ "design-zero-downtime-blue-green-deployments": [
+  "gestalten ausfallfrei",
+  "ausfallfrei unterbrechungsfrei",
+  "gestalten deployment",
+  "unterbrechungsfrei blue",
+  "gestalten"
+ ],
  "detect-data-races": [
   "datenwettlauf",
   "data race",
@@ -895,6 +1285,13 @@
   "nebenlaeufigkeit fehler",
   "thread sicherheit",
   "sporadische abstuerze threads"
+ ],
+ "diagnose-and-prevent-indoor-mold": [
+  "erkennen vorbeugen",
+  "vorbeugen innenraum",
+  "erkennen schimmel",
+  "innenraum schimmel",
+  "erkennen"
  ],
  "diagnose-disk-space-exhaustion": [
   "speicherplatz voll",
@@ -905,6 +1302,13 @@
   "inodes voll",
   "du df",
   "speicher server voll"
+ ],
+ "diagnose-dns-resolution-with-dig": [
+  "erkennen dns",
+  "dns namensaufloesung",
+  "erkennen dig",
+  "namensaufloesung dig",
+  "erkennen"
  ],
  "diagnose-file-descriptor-exhaustion": [
   "viele offene dateien",
@@ -922,6 +1326,13 @@
   "blockierende abfrage",
   "pg locks",
   "transaktion haengt"
+ ],
+ "digitize-vinyl-records-and-cassettes": [
+  "digitalisieren schallplatte",
+  "schallplatte platten",
+  "digitalisieren kassetten",
+  "platten kassetten",
+  "digitalisieren"
  ],
  "disclose-influencer-partnerships": [
   "werbung kennzeichnen influencer",
@@ -949,11 +1360,32 @@
   "endpunkte dokumentation",
   "schnittstellen doku beispiele"
  ],
+ "drill-safely-into-walls-and-avoid-hidden-cables": [
+  "bohren sicher",
+  "sicher wand",
+  "bohren stromleitung",
+  "wand vermeiden",
+  "bohren"
+ ],
+ "drive-safely-in-heavy-rain-fog-and-snow": [
+  "fahren sicher",
+  "sicher starkregen",
+  "fahren schnee",
+  "starkregen regen",
+  "fahren"
+ ],
  "edit-short-videos-for-clarity": [
   "kurzvideo schneiden",
   "videoschnitt workflow",
   "j cut l cut schnitt",
   "tonspur video abmischen"
+ ],
+ "estimate-a-statutory-pension-gap": [
+  "berechnen gesetzlich",
+  "gesetzlich rente",
+  "berechnen kompetenzluecke",
+  "rente kompetenzluecke",
+  "berechnen"
  ],
  "estimate-figures-on-tax-and-agency-forms": [
   "gewinn schaetzen fragebogen",
@@ -973,6 +1405,13 @@
   "dreipunktschaetzung",
   "zeitplan puffer",
   "projektplanung zeitschaetzung"
+ ],
+ "evaluate-home-solar-and-heat-pump-quotes": [
+  "bewerten haushalt",
+  "haushalt photovoltaik",
+  "bewerten angebote",
+  "photovoltaik waermepumpe",
+  "bewerten"
  ],
  "evaluate-llm-outputs-with-blind-comparisons": [
   "llm bewerten",
@@ -1004,11 +1443,32 @@
   "kreativitaetsworkshop planen",
   "ideenfindung gruppe"
  ],
+ "facilitate-decision-and-alignment-workshops": [
+  "moderieren entscheidung",
+  "entscheidung abstimmung",
+  "moderieren workshop",
+  "abstimmung workshop",
+  "moderieren"
+ ],
  "fact-check-claims": [
   "faktencheck durchfuehren",
   "behauptung pruefen quelle",
   "primaerquelle verifizieren",
   "falschmeldung erkennen"
+ ],
+ "file-property-and-liability-insurance-claims": [
+  "melden sachschaden",
+  "sachschaden haftpflicht",
+  "melden schadensmeldung",
+  "haftpflicht versicherung",
+  "melden"
+ ],
+ "fix-a-running-toilet-cistern": [
+  "reparieren laufend",
+  "laufend toilette",
+  "reparieren spuelkasten",
+  "toilette spuelkasten",
+  "reparieren"
  ],
  "fix-rust-borrow-checker-errors": [
   "borrow checker",
@@ -1091,6 +1551,13 @@
   "rueckmeldung gespraech fuehren",
   "kritik sachlich aeussern",
   "mitarbeiter feedback"
+ ],
+ "handle-acute-household-water-damage-first-response": [
+  "handeln akut",
+  "akut haushalt",
+  "handeln massnahme",
+  "haushalt wasserschaden",
+  "handeln"
  ],
  "handle-async-cancellation": [
   "abbruch asynchron",
@@ -1177,6 +1644,13 @@
   "modell antwort leer",
   "pipeline fehler klassifizieren"
  ],
+ "handle-lost-or-stolen-passport-and-cards-abroad": [
+  "handeln verloren",
+  "verloren gestohlen",
+  "handeln ausland",
+  "gestohlen reisepass",
+  "handeln"
+ ],
  "handle-mobile-app-background-execution": [
   "app hintergrund",
   "hintergrundausfuehrung",
@@ -1219,6 +1693,13 @@
   "sqlite mehrere schreiber",
   "sqlite busy"
  ],
+ "handle-tenancy-deposit-and-move-out-disputes": [
+  "handeln mietrecht",
+  "mietrecht mietkaution",
+  "handeln streit",
+  "mietkaution auszug",
+  "handeln"
+ ],
  "handle-windows-paths-and-file-locks": [
   "windows pfade",
   "datei gesperrt",
@@ -1227,6 +1708,13 @@
   "backslash",
   "datei wird verwendet",
   "laufwerksbuchstabe"
+ ],
+ "hang-heavy-mirrors-and-shelves-on-hollow-walls": [
+  "aufhaengen starkregen",
+  "starkregen spiegel",
+  "aufhaengen wand",
+  "spiegel regal",
+  "aufhaengen"
  ],
  "harden-container-runtime-security": [
   "container absichern",
@@ -1322,11 +1810,72 @@
   "fault injection",
   "ausfallsicherheit pruefen"
  ],
+ "inspect-network-sockets-and-ports-with-ss": [
+  "pruefen netzwerk",
+  "netzwerk sockets",
+  "pruefen ss",
+  "sockets ports",
+  "pruefen"
+ ],
  "inspect-structured-run-logs": [
   "json logs auswerten",
   "jsonl protokoll pruefen",
   "jq fehler zaehlen",
   "laufprotokolle analysieren"
+ ],
+ "inspect-used-cars-before-buying": [
+  "pruefen gebraucht",
+  "gebraucht gebrauchtwagen",
+  "pruefen kauf",
+  "gebrauchtwagen kauf",
+  "pruefen"
+ ],
+ "install-and-test-smoke-and-co-alarms": [
+  "installieren testen",
+  "testen rauchmelder",
+  "installieren warnmelder",
+  "rauchmelder kohlenmonoxid",
+  "installieren"
+ ],
+ "instrument-distributed-tracing-with-opentelemetry": [
+  "instrumentieren verteilt",
+  "verteilt tracing",
+  "instrumentieren opentelemetry",
+  "tracing opentelemetry",
+  "instrumentieren"
+ ],
+ "introduce-a-new-cat-to-the-household": [
+  "eingewoehnen neu",
+  "neu katze",
+  "eingewoehnen haushalt",
+  "katze haushalt",
+  "eingewoehnen"
+ ],
+ "issue-compliant-invoices-and-credit-notes": [
+  "ausstellen rechtskonform",
+  "rechtskonform rechnung",
+  "ausstellen stornorechnung",
+  "rechnung gutschrift",
+  "ausstellen"
+ ],
+ "jump-start-a-car-battery-safely": [
+  "starthilfe ueberbruecken",
+  "ueberbruecken auto",
+  "starthilfe sicher",
+  "auto autobatterie",
+  "starthilfe"
+ ],
+ "keep-enum-registries-single-source": [
+  "halten enum",
+  "enum verzeichnis",
+  "halten quelle",
+  "verzeichnis einzeln",
+  "halten"
+ ],
+ "learn-a-language-with-comprehensible-input": [
+  "learn",
+  "language",
+  "with"
  ],
  "learn-with-active-recall": [
   "aktives abrufen lernen",
@@ -1339,6 +1888,13 @@
   "uebergabe budget bots",
   "multi agent koordination",
   "endlosschleife agenten"
+ ],
+ "lint-shell-scripts-with-shellcheck": [
+  "pruefen shell",
+  "shell skript",
+  "pruefen shellcheck",
+  "skript shellcheck",
+  "pruefen"
  ],
  "load-web-fonts-efficiently": [
   "schriftarten laden",
@@ -1363,6 +1919,34 @@
   "bremsen reifendruck pruefen",
   "fahrrad sicherheitscheck"
  ],
+ "maintain-household-coffee-and-espresso-machines": [
+  "pflegen haushalt",
+  "haushalt kaffee",
+  "pflegen kaffeemaschine",
+  "kaffee espressomaschine",
+  "pflegen"
+ ],
+ "maintain-negative-eval-fixtures": [
+  "pflegen negativ",
+  "negativ evaluation",
+  "pflegen testdaten",
+  "evaluation testdaten",
+  "pflegen"
+ ],
+ "maintain-wooden-furniture-and-cutting-boards": [
+  "pflegen holz",
+  "holz holzmoebel",
+  "pflegen holzbrett",
+  "holzmoebel schneidebrett",
+  "pflegen"
+ ],
+ "make-lacto-fermented-vegetables-at-home": [
+  "herstellen milchsauer",
+  "milchsauer fermentieren",
+  "herstellen haushalt",
+  "fermentieren gemuese",
+  "herstellen"
+ ],
  "make-ml-training-reproducible": [
   "reproduzierbares modelltraining",
   "seed setzen",
@@ -1384,6 +1968,20 @@
   "libreoffice pdf formular",
   "pdf formular abflachen"
  ],
+ "manage-a-fever-at-home-and-spot-red-flags": [
+  "verwalten fieber",
+  "fieber haushalt",
+  "verwalten notfall",
+  "haushalt erkennen",
+  "verwalten"
+ ],
+ "manage-academic-bibliographies-and-citation-managers": [
+  "verwalten wissenschaftlich",
+  "wissenschaftlich literaturverzeichnis",
+  "verwalten literaturverwaltung",
+  "literaturverzeichnis zitation",
+  "verwalten"
+ ],
  "manage-blazor-server-circuits-and-state": [
   "blazor circuit",
   "blazor zustand",
@@ -1392,11 +1990,25 @@
   "signalr verbindung",
   "circuit verloren"
  ],
+ "manage-childcare-and-school-enrollment-applications": [
+  "verwalten kita",
+  "kita schule",
+  "verwalten antrag",
+  "schule anmeldung",
+  "verwalten"
+ ],
  "manage-citations-with-reference-managers": [
   "literaturverwaltung zotero",
   "quellen automatisch zitieren",
   "bibtex exportieren",
   "zotero datenbank sichern"
+ ],
+ "manage-copyright-and-media-permissions": [
+  "verwalten urheberrecht",
+  "urheberrecht medien",
+  "verwalten bildrechte",
+  "medien bildrechte",
+  "verwalten"
  ],
  "manage-dotfiles-across-machines": [
   "dotfiles synchronisieren",
@@ -1415,6 +2027,13 @@
   "dotenv datei strukturieren",
   "env example geheimnisse",
   "konfiguration start validieren"
+ ],
+ "manage-estate-and-inheritance-admin": [
+  "verwalten nachlass",
+  "nachlass erbe",
+  "verwalten abwicklung",
+  "erbe abwicklung",
+  "verwalten"
  ],
  "manage-everyday-stress": [
   "alltagsstress bewaeltigen",
@@ -1456,12 +2075,38 @@
   "kubernetes paket",
   "helm fehler"
  ],
+ "manage-household-food-allergies-and-cross-contact": [
+  "verwalten haushalt",
+  "haushalt lebensmittel",
+  "verwalten kontaktbogen",
+  "lebensmittel allergie",
+  "verwalten"
+ ],
  "manage-httpclient-lifetimes-in-dotnet": [
   "httpclient lebensdauer",
   "httpclientfactory",
   "socket erschoepfung dotnet",
   "dns aenderung httpclient",
   "httpclient wiederverwenden"
+ ],
+ "manage-long-distance-and-international-pet-travel": [
+  "verwalten langstrecke",
+  "langstrecke reise",
+  "verwalten reisen",
+  "reise international",
+  "verwalten"
+ ],
+ "manage-noise-and-neighbor-disputes": [
+  "verwalten streit",
+  "verwalten",
+  "streit"
+ ],
+ "manage-nonprofit-board-meetings-and-minutes": [
+  "verwalten verein",
+  "verein vorstand",
+  "verwalten protokoll",
+  "vorstand mitgliederversammlung",
+  "verwalten"
  ],
  "manage-personal-subscriptions-audit": [
   "abos ueberpruefen",
@@ -1475,6 +2120,13 @@
   "risikoanalyse planen",
   "gegenmassnahmen projekt"
  ],
+ "manage-public-incident-and-crisis-communications": [
+  "verwalten oeffentlich",
+  "oeffentlich vorfall",
+  "verwalten krisenkommunikation",
+  "vorfall krise",
+  "verwalten"
+ ],
  "manage-python-dependencies-with-lockfiles": [
   "python abhaengigkeiten",
   "lockfile",
@@ -1483,6 +2135,20 @@
   "poetry uv",
   "reproduzierbare installation",
   "pakete festschreiben"
+ ],
+ "manage-seasonal-pollen-allergies-at-home": [
+  "verwalten saisonal",
+  "saisonal pollenallergie",
+  "verwalten haushalt",
+  "pollenallergie allergie",
+  "verwalten"
+ ],
+ "manage-student-loan-repayment-and-refinancing": [
+  "verwalten studienkredit",
+  "studienkredit bafoeg",
+  "verwalten umschuldung",
+  "bafoeg rueckzahlung",
+  "verwalten"
  ],
  "manage-tls-certificates": [
   "zertifikat erneuern",
@@ -1527,11 +2193,41 @@
   "data warehouse historie",
   "stammdaten historisieren"
  ],
+ "moderate-panel-discussions-and-q-and-a": [
+  "moderate",
+  "panel",
+  "discussions"
+ ],
+ "move-houseplants-and-aquariums-safely": [
+  "auszug zimmerpflanzen",
+  "zimmerpflanzen aquarium",
+  "auszug sicher",
+  "aquarium sicher",
+  "auszug"
+ ],
  "name-brands-and-products": [
   "markennamen finden",
   "produktname entwickeln",
   "markenrecherche dpma",
   "namensfindung unternehmen"
+ ],
+ "negotiate-a-lower-bank-or-card-fee": [
+  "verhandeln bank",
+  "verhandeln"
+ ],
+ "negotiate-commercial-or-office-leases": [
+  "verhandeln gewerbemietvertrag",
+  "gewerbemietvertrag buero",
+  "verhandeln mietvertrag",
+  "buero mietvertrag",
+  "verhandeln"
+ ],
+ "normalize-audio-loudness-for-streaming": [
+  "normalisieren audio",
+  "audio lautheit",
+  "normalisieren streaming",
+  "lautheit streaming",
+  "normalisieren"
  ],
  "normalize-line-endings-with-gitattributes": [
   "zeilenenden",
@@ -1563,17 +2259,48 @@
   "core web vitals laden",
   "pagespeed"
  ],
+ "organize-charitable-estate-and-in-kind-donations": [
+  "organisieren spende",
+  "spende nachlass",
+  "organisieren spenden",
+  "nachlass sachspende",
+  "organisieren"
+ ],
  "organize-digital-photo-libraries": [
   "fotosammlung ordnen",
   "digitale fotos sortieren",
   "fotoarchiv struktur",
   "doppelte fotos bereinigen"
  ],
+ "organize-home-moving-and-address-changes": [
+  "organisieren haushalt",
+  "haushalt umzug",
+  "organisieren ummeldung",
+  "umzug adresse",
+  "organisieren"
+ ],
  "organize-personal-documents": [
   "private unterlagen ordnen",
   "dokumentenablage haushalt",
   "ordnerstruktur papierkram",
   "aufbewahrungsfristen privat"
+ ],
+ "organize-personal-medical-and-vaccination-records": [
+  "organisieren persoenlich",
+  "persoenlich medizinisch",
+  "organisieren platten",
+  "medizinisch impfpass",
+  "organisieren"
+ ],
+ "organize-pet-care-and-vet-records": [
+  "organisieren haustier",
+  "haustier pflege",
+  "organisieren platten",
+  "pflege platten",
+  "organisieren"
+ ],
+ "overseed-and-repair-a-patchy-lawn": [
+  "reparieren"
  ],
  "pack-carry-on-luggage": [
   "handgepaeck packen flug",
@@ -1590,6 +2317,27 @@
   "pypi vorbereiten",
   "setup py"
  ],
+ "paint-interior-walls-without-streaks": [
+  "streichen innenwand",
+  "innenwand wand",
+  "streichen streifenfrei",
+  "wand streifenfrei",
+  "streichen"
+ ],
+ "parse-and-transform-json-with-jq": [
+  "parsen umwandeln",
+  "umwandeln json",
+  "parsen jq",
+  "json jq",
+  "parsen"
+ ],
+ "parse-command-line-arguments-with-argparse": [
+  "parsen kommandozeile",
+  "kommandozeile parameter",
+  "parsen argparse",
+  "parameter argumente",
+  "parsen"
+ ],
  "partition-large-postgres-tables": [
   "tabelle partitionieren",
   "postgres partitionen",
@@ -1604,11 +2352,28 @@
   "dynamische waehrungsumrechnung",
   "geld abheben ausland"
  ],
+ "photograph-documents-and-receipts-clearly-with-a-phone": [
+  "dokumente"
+ ],
  "photograph-products-for-shops": [
   "produktfotos erstellen",
   "artikel fotografieren onlineshop",
   "beleuchtung produktfotografie",
   "hintergrund produktbilder"
+ ],
+ "plan-a-career-change-with-a-skill-gap-analysis": [
+  "planen berufswechsel",
+  "berufswechsel aenderung",
+  "planen analyse",
+  "aenderung faehigkeiten",
+  "planen"
+ ],
+ "plan-a-charity-fundraiser-or-donation-drive": [
+  "planen spendenaktion",
+  "spendenaktion spendenkampagne",
+  "planen fahren",
+  "spendenkampagne fahren",
+  "planen"
  ],
  "plan-a-house-move": [
   "umzug planen checkliste",
@@ -1624,11 +2389,25 @@
   "budget planen",
   "notgroschen"
  ],
+ "plan-a-small-home-dinner-party-timeline": [
+  "planen klein",
+  "klein haushalt",
+  "planen zeitplan",
+  "haushalt abendessen",
+  "planen"
+ ],
  "plan-accessible-trips": [
   "barrierefrei reisen planen",
   "urlaub rollstuhl mobilitaet",
   "mobilitaetsservice bahn flug",
   "barrierefreie unterkunft"
+ ],
+ "plan-and-run-employee-onboarding": [
+  "planen ausfuehren",
+  "ausfuehren mitarbeiter",
+  "planen einarbeitung",
+  "mitarbeiter einarbeitung",
+  "planen"
  ],
  "plan-balanced-weekly-meals": [
   "wochenplan essen erstellen",
@@ -1641,6 +2420,13 @@
   "laufplan anfaenger",
   "kardio trainingsplan",
   "belastungssteuerung ausdauer"
+ ],
+ "plan-community-and-in-person-events": [
+  "planen veranstaltung",
+  "veranstaltung praesenz",
+  "planen event",
+  "praesenz event",
+  "planen"
  ],
  "plan-days-with-time-blocking": [
   "tagesplan zeitbloecke",
@@ -1662,6 +2448,13 @@
   "dns migration",
   "nameserver wechsel",
   "dns planen"
+ ],
+ "plan-eldercare-and-care-level-applications": [
+  "planen pflege",
+  "pflege pflegegrad",
+  "planen antrag",
+  "pflegegrad antrag",
+  "planen"
  ],
  "plan-email-welcome-sequences": [
   "willkommensmails planen",
@@ -1686,6 +2479,20 @@
   "renovierung kostenvoranschlag",
   "leistungsbeschreibung bau",
   "abnahmeprotokoll handwerker"
+ ],
+ "plan-sabbatical-or-unpaid-career-break-finances": [
+  "planen sabbatical",
+  "sabbatical unbezahlt",
+  "planen finanzen",
+  "unbezahlt berufswechsel",
+  "planen"
+ ],
+ "plan-safe-medication-schedules-and-refills": [
+  "planen sicher",
+  "sicher medikamente",
+  "planen rezept",
+  "medikamente dienstplan",
+  "planen"
  ],
  "plan-shared-household-finances": [
   "gemeinsame finanzen paar",
@@ -1712,11 +2519,51 @@
   "webinar technik check",
   "online workshop durchfuehren"
  ],
+ "prepare-a-car-for-seasonal-weather-and-inspection": [
+  "vorbereiten auto",
+  "auto saisonal",
+  "vorbereiten abnahme",
+  "saisonal wetter",
+  "vorbereiten"
+ ],
+ "prepare-a-car-rental-inspection-and-return": [
+  "vorbereiten auto",
+  "auto abnahme",
+  "vorbereiten abnahme",
+  "vorbereiten",
+  "abnahme"
+ ],
+ "prepare-a-german-income-tax-receipt-folder": [
+  "vorbereiten deutsch",
+  "vorbereiten",
+  "deutsch"
+ ],
+ "prepare-and-record-podcast-episodes": [
+  "vorbereiten aufnehmen",
+  "aufnehmen podcast",
+  "vorbereiten folge",
+  "podcast folge",
+  "vorbereiten"
+ ],
  "prepare-and-rehearse-talks": [
   "vortrag vorbereiten proben",
   "praesentation ueben",
   "rede strukturieren lampenfieber",
   "konferenzvortrag planen"
+ ],
+ "prepare-apostille-and-document-legalization": [
+  "vorbereiten apostille",
+  "apostille urkunde",
+  "vorbereiten beglaubigung",
+  "urkunde beglaubigung",
+  "vorbereiten"
+ ],
+ "prepare-customs-declarations-for-international-shipping": [
+  "vorbereiten zoll",
+  "zoll zollerklaerung",
+  "vorbereiten versand",
+  "zollerklaerung international",
+  "vorbereiten"
  ],
  "prepare-cut-contour-files-for-print": [
   "konturschnitt",
@@ -1725,11 +2572,58 @@
   "stanzkontur",
   "sticker schnittlinie"
  ],
+ "prepare-for-a-blood-test-and-read-lab-reports": [
+  "vorbereiten blutabnahme",
+  "blutabnahme testen",
+  "vorbereiten befund",
+  "testen laborwerte",
+  "vorbereiten"
+ ],
+ "prepare-for-condo-and-hoa-owner-meetings": [
+  "vorbereiten eigentuemerversammlung",
+  "eigentuemerversammlung weg",
+  "vorbereiten mitgliederversammlung",
+  "weg eigentuemer",
+  "vorbereiten"
+ ],
+ "prepare-for-extreme-heatwaves-and-cold-snaps": [
+  "vorbereiten extrem",
+  "extrem hitzewelle",
+  "vorbereiten frost",
+  "hitzewelle kaeltewelle",
+  "vorbereiten"
+ ],
+ "prepare-for-job-termination-and-severance-negotiation": [
+  "vorbereiten kuendigung",
+  "kuendigung aufhebungsvertrag",
+  "vorbereiten verhandlung",
+  "aufhebungsvertrag abfindung",
+  "vorbereiten"
+ ],
+ "prepare-for-media-and-journalist-interviews": [
+  "vorbereiten medien",
+  "medien gespraech",
+  "vorbereiten gespraech",
+  "vorbereiten",
+  "medien"
+ ],
  "prepare-for-negotiations": [
   "verhandlung vorbereiten",
   "gehaltsverhandlung strategie",
   "batna verhandlungsspielraum",
   "preisverhandlung argumente"
+ ],
+ "prepare-for-notary-appointments-and-deeds": [
+  "vorbereiten notar",
+  "notar notartermin",
+  "vorbereiten kaufvertrag",
+  "notartermin kaufvertrag",
+  "vorbereiten"
+ ],
+ "prepare-for-oral-exams": [
+  "vorbereiten klausur",
+  "vorbereiten",
+  "klausur"
  ],
  "prepare-for-oral-exams-and-defenses": [
   "muendliche pruefung vorbereiten",
@@ -1737,11 +2631,32 @@
   "kolloquium fragen ueben",
   "disputation vortrag"
  ],
+ "prepare-for-planned-hospital-stay-and-discharge": [
+  "vorbereiten geplant",
+  "geplant krankenhaus",
+  "vorbereiten entlassung",
+  "krankenhaus klinikaufenthalt",
+  "vorbereiten"
+ ],
  "prepare-for-power-outages": [
   "stromausfall vorsorge",
   "notvorrat haushalt blackouts",
   "notfallausruestung stromausfall",
   "kochen heizen stromausfall"
+ ],
+ "prepare-for-sun-and-uv-protection-outdoors": [
+  "vorbereiten sonnenschutz",
+  "sonnenschutz uv",
+  "vorbereiten draussen",
+  "uv schutz",
+  "vorbereiten"
+ ],
+ "prepare-power-of-attorney-and-advance-directives": [
+  "vorbereiten vorsorgevollmacht",
+  "vorsorgevollmacht vollmacht",
+  "vorbereiten verfuegung",
+  "vollmacht patientenverfuegung",
+  "vorbereiten"
  ],
  "prepare-print-ready-pdfs": [
   "druckdaten",
@@ -1756,6 +2671,27 @@
   "steuerunterlagen sortieren",
   "quittungen steuerberater",
   "steuerordner jahresabschluss"
+ ],
+ "prepare-relocation-abroad-checklist": [
+  "vorbereiten auswandern",
+  "auswandern ausland",
+  "vorbereiten checkliste",
+  "ausland checkliste",
+  "vorbereiten"
+ ],
+ "prepare-travel-health-and-vaccination-checklists": [
+  "vorbereiten reisen",
+  "reisen reisemedizin",
+  "vorbereiten impfung",
+  "reisemedizin impfpass",
+  "vorbereiten"
+ ],
+ "prevent-and-control-common-household-pests": [
+  "vorbeugen bekaempfen",
+  "bekaempfen haeufig",
+  "vorbeugen schaedlinge",
+  "haeufig haushalt",
+  "vorbeugen"
  ],
  "prevent-application-deadlocks": [
   "verklemmung",
@@ -1775,6 +2711,11 @@
   "modell gut",
   "gute metriken"
  ],
+ "prevent-digital-eye-strain-and-desk-fatigue": [
+  "vorbeugen digital",
+  "vorbeugen",
+  "digital"
+ ],
  "prevent-email-header-injection": [
   "mail header injection",
   "email injection",
@@ -1782,6 +2723,13 @@
   "kontaktformular missbrauch",
   "header einschleusen",
   "spam formular"
+ ],
+ "prevent-frozen-water-pipes-in-winter": [
+  "vorbeugen eingefroren",
+  "eingefroren wasserschaden",
+  "vorbeugen winter",
+  "wasserschaden wasserleitung",
+  "vorbeugen"
  ],
  "prevent-goroutine-leaks": [
   "goroutine leck",
@@ -1835,6 +2783,27 @@
   "thumbnails erzeugen",
   "nutzerbilder"
  ],
+ "profile-and-fix-memory-leaks-in-services": [
+  "analysieren reparieren",
+  "reparieren speicher",
+  "analysieren dienste",
+  "speicher speicherleck",
+  "analysieren"
+ ],
+ "profile-sql-queries-with-explain-analyze": [
+  "analysieren sql",
+  "sql abfragen",
+  "analysieren ausfuehrungsplan",
+  "abfragen explain",
+  "analysieren"
+ ],
+ "protect-hearing-at-concerts-work-and-with-headphones": [
+  "schuetzen gehoerschutz",
+  "gehoerschutz konzert",
+  "schuetzen kopfhoerer",
+  "konzert arbeit",
+  "schuetzen"
+ ],
  "protect-spreadsheet-cells-and-sheets": [
   "excel zellen schuetzen",
   "blattschutz formeln sperren",
@@ -1850,6 +2819,9 @@
   "refresh token mobil",
   "secure storage"
  ],
+ "prune-fruit-trees-in-late-winter": [
+  "winter"
+ ],
  "publish-npm-packages-correctly": [
   "npm paket veroeffentlichen",
   "npm publish",
@@ -1857,6 +2829,13 @@
   "package json exports",
   "npm bibliothek",
   "paketmanager veroeffentlichen"
+ ],
+ "query-csv-and-parquet-with-duckdb": [
+  "abfragen csv",
+  "csv parquet",
+  "abfragen duckdb",
+  "parquet duckdb",
+  "abfragen"
  ],
  "query-geospatial-data-with-postgis": [
   "postgis",
@@ -1874,6 +2853,11 @@
   "gin index",
   "json abfragen datenbank",
   "dokumente postgres"
+ ],
+ "read-and-summarize-dense-nonfiction-books": [
+  "read",
+  "and",
+  "summarize"
  ],
  "read-laundry-care-labels": [
   "waschsymbole bedeutung",
@@ -1920,11 +2904,25 @@
   "gefaelschte sms links",
   "verdachtige nachricht melden"
  ],
+ "recognize-stroke-signs-and-act-fast": [
+  "erkennen schlaganfall",
+  "schlaganfall symptome",
+  "erkennen notruf",
+  "symptome handeln",
+  "erkennen"
+ ],
  "record-clean-screen-demos": [
   "bildschirmaufnahme tutorial",
   "screencast sauber aufnehmen",
   "produktdemo aufzeichnen",
   "software demo video"
+ ],
+ "record-clean-spoken-audio-in-a-home-room": [
+  "aufnehmen reinigen",
+  "reinigen sprache",
+  "aufnehmen raum",
+  "sprache audio",
+  "aufnehmen"
  ],
  "record-talking-head-videos": [
   "kamera vortrag aufnehmen",
@@ -1941,6 +2939,13 @@
   "sensible daten log",
   "maskieren"
  ],
+ "redact-sensitive-data-in-pdfs": [
+  "schwaerzen sensibel",
+  "sensibel daten",
+  "schwaerzen pdf",
+  "daten pdf",
+  "schwaerzen"
+ ],
  "reduce-cumulative-layout-shift": [
   "layout springt",
   "cls",
@@ -1949,6 +2954,13 @@
   "springende elemente",
   "bilder groesse",
   "layout verschiebt sich"
+ ],
+ "reduce-home-heating-and-electricity-waste": [
+  "sparen haushalt",
+  "haushalt heizkosten",
+  "sparen energie",
+  "heizkosten stromsparen",
+  "sparen"
  ],
  "reduce-jet-lag": [
   "jetlag reduzieren",
@@ -1970,6 +2982,20 @@
   "churn rate reduzieren",
   "kundenbindung abonnement",
   "zahlungsausfall abo retten"
+ ],
+ "register-a-change-of-vehicle-address-and-insurance": [
+  "ummelden aenderung",
+  "aenderung kfz",
+  "ummelden versicherung",
+  "kfz adresse",
+  "ummelden"
+ ],
+ "register-a-vehicle-and-transfer-plates": [
+  "ummelden kfz",
+  "kfz anerkennung",
+  "ummelden kennzeichen",
+  "anerkennung kennzeichen",
+  "ummelden"
  ],
  "reindex-search-without-downtime": [
   "suchindex neu aufbauen",
@@ -2000,6 +3026,27 @@
   "uebernahmeprotokoll mietwagen",
   "tankregelung kaution"
  ],
+ "repair-buttons-hems-and-small-tears-in-clothing": [
+  "reparieren knoepfe",
+  "knoepfe saum",
+  "reparieren kleidung",
+  "saum klein",
+  "reparieren"
+ ],
+ "repair-small-holes-in-drywall-and-plaster": [
+  "reparieren klein",
+  "klein loecher",
+  "reparieren putz",
+  "loecher trockenbau",
+  "reparieren"
+ ],
+ "replace-silicone-sealant-around-baths-and-showers": [
+  "erneuern silikonfuge",
+  "silikonfuge dichtstoff",
+  "erneuern dusche",
+  "dichtstoff badewanne",
+  "erneuern"
+ ],
  "replace-text-across-codebases-safely": [
   "suchen ersetzen",
   "massenaenderung code",
@@ -2015,6 +3062,20 @@
   "basiswert prozentrechnung",
   "wachstumsrate cagr"
  ],
+ "request-a-certified-copy-or-apostille-of-documents": [
+  "beantragen beglaubigt",
+  "beglaubigt kopie",
+  "beantragen dokumente",
+  "kopie apostille",
+  "beantragen"
+ ],
+ "request-official-records-and-certificates": [
+  "beantragen amtlich",
+  "amtlich platten",
+  "beantragen urkunden",
+  "platten urkunden",
+  "beantragen"
+ ],
  "rerun-etl-jobs-safely": [
   "etl wiederholen",
   "job erneut ausfuehren",
@@ -2023,6 +3084,20 @@
   "datenpipeline wiederholen",
   "airflow wiederholen",
   "nachladen"
+ ],
+ "reset-tripped-circuit-breakers-and-rcds": [
+  "zuruecksetzen ausgeloest",
+  "ausgeloest sicherung",
+  "zuruecksetzen fehlerstrom",
+  "sicherung sicherungskasten",
+  "zuruecksetzen"
+ ],
+ "resolve-cli-tools-reliably-under-minimal-path": [
+  "aufloesen kommandozeile",
+  "kommandozeile werkzeuge",
+  "aufloesen pfad",
+  "werkzeuge zuverlaessig",
+  "aufloesen"
  ],
  "resolve-esm-and-commonjs-interop": [
   "esm commonjs",
@@ -2041,6 +3116,13 @@
   "konfliktmarker",
   "mergekonflikt"
  ],
+ "respond-to-choking-in-adults-and-children": [
+  "helfen verschlucken",
+  "verschlucken erwachsene",
+  "helfen kinder",
+  "erwachsene kinder",
+  "helfen"
+ ],
  "restrict-traffic-with-network-policies": [
   "netzwerkrichtlinien",
   "kubernetes netzwerk einschraenken",
@@ -2055,6 +3137,11 @@
   "retoure ruecksendung frist",
   "widerrufsrecht 14 tage",
   "rueckerstattung onlineshop"
+ ],
+ "review-and-redline-commercial-contracts": [
+  "rueckblick gewerbemietvertrag",
+  "rueckblick",
+  "gewerbemietvertrag"
  ],
  "review-official-government-forms": [
   "behoerdenformular pruefen",
@@ -2077,6 +3164,13 @@
   "rebase interaktiv",
   "history bereinigen",
   "commits zusammenfassen"
+ ],
+ "rotate-logs-with-logrotate": [
+  "rotieren protokolle",
+  "protokolle logrotate",
+  "rotieren logrotate",
+  "rotieren",
+  "protokolle"
  ],
  "route-traffic-with-kubernetes-ingress": [
   "ingress",
@@ -2122,6 +3216,13 @@
   "entscheidungsmeeting fuehren",
   "sitzung zeitboxen"
  ],
+ "run-effective-one-on-one-check-ins": [
+  "ausfuehren wirksam",
+  "wirksam eins",
+  "ausfuehren feedback",
+  "eins pruefen",
+  "ausfuehren"
+ ],
  "run-large-data-backfills-safely": [
   "backfill",
   "daten nachtraeglich befuellen",
@@ -2146,11 +3247,21 @@
   "testabdeckung aussagekraeftig",
   "stryker pitest"
  ],
+ "run-openapi-contract-testing": [
+  "ausfuehren openapi",
+  "openapi vertragstest",
+  "ausfuehren testen",
+  "vertragstest testen",
+  "ausfuehren"
+ ],
  "run-personal-kanban-boards": [
   "persoenliches kanban board",
   "wip limit aufgaben",
   "aufgaben visuell steuern",
   "kanban alltag"
+ ],
+ "run-post-project-retrospectives-and-lessons-learned": [
+  "ausfuehren"
  ],
  "run-python-cpu-work-in-parallel": [
   "python parallel",
@@ -2160,6 +3271,18 @@
   "prozesspool",
   "python schneller mehrere kerne",
   "parallelisieren"
+ ],
+ "run-root-cause-analysis-with-five-whys-and-fishbone": [
+  "ausfuehren analyse",
+  "ausfuehren",
+  "analyse"
+ ],
+ "run-safe-postgresql-schema-migrations": [
+  "ausfuehren sicher",
+  "sicher postgresql",
+  "ausfuehren migration",
+  "postgresql schema",
+  "ausfuehren"
  ],
  "run-scheduled-jobs-safely": [
   "geplante jobs",
@@ -2214,6 +3337,9 @@
   "bedienbarkeit testen aufgaben",
   "think aloud test"
  ],
+ "run-vendor-and-procurement-evaluations": [
+  "ausfuehren"
+ ],
  "run-weekly-reviews": [
   "wochenrueckblick durchfuehren",
   "woechentliche planung routine",
@@ -2241,6 +3367,13 @@
   "richtig lueften heizen",
   "standby stromverbrauch reduzieren"
  ],
+ "schedule-jobs-with-systemd-timers": [
+  "planen aufgaben",
+  "aufgaben systemd",
+  "planen timer",
+  "systemd timer",
+  "planen"
+ ],
  "scope-cloud-iam-least-privilege": [
   "iam",
   "minimale rechte cloud",
@@ -2259,11 +3392,25 @@
   "berechtigungen cluster",
   "kubernetes zugriff beschraenken"
  ],
+ "screen-product-photos-with-a-contact-sheet": [
+  "pruefen produktfotos",
+  "produktfotos bilder",
+  "pruefen uebersicht",
+  "bilder kontaktbogen",
+  "pruefen"
+ ],
  "script-short-videos": [
   "kurzvideo skript schreiben",
   "reel tiktok drehbuch",
   "hook video einstieg",
   "shorts skript struktur"
+ ],
+ "search-code-fast-with-ripgrep-and-fd": [
+  "suchen quellcode",
+  "quellcode notruf",
+  "suchen fd",
+  "notruf ripgrep",
+  "suchen"
  ],
  "secure-electron-apps": [
   "electron",
@@ -2306,6 +3453,13 @@
   "websocket sicherheit",
   "cswsh",
   "echtzeit verbindung"
+ ],
+ "sell-a-used-car-privately-and-safely": [
+  "verkaufen gebraucht",
+  "gebraucht auto",
+  "verkaufen sicher",
+  "auto privat",
+  "verkaufen"
  ],
  "sell-used-items-online-safely": [
   "gebraucht sicher verkaufen",
@@ -2356,6 +3510,13 @@
   "strom ereignissen",
   "echtzeit aktualisierung"
  ],
+ "set-camera-white-balance-for-mixed-light": [
+  "einrichten kamera",
+  "kamera weissabgleich",
+  "einrichten licht",
+  "weissabgleich abgleich",
+  "einrichten"
+ ],
  "set-container-resource-limits": [
   "container ressourcen",
   "speicher begrenzen container",
@@ -2402,6 +3563,23 @@
   "http header sicherheit",
   "antwort header"
  ],
+ "set-up-a-privacy-first-local-smart-home": [
+  "einrichten datenschutz",
+  "datenschutz erste",
+  "einrichten haushalt",
+  "erste lokal",
+  "einrichten"
+ ],
+ "set-up-an-ergonomic-sitting-and-standing-desk": [
+  "einrichten"
+ ],
+ "set-up-content-security-policy-with-hashes-or-nonces": [
+  "einrichten inhalt",
+  "inhalt sicherheit",
+  "einrichten nonce",
+  "sicherheit csp",
+  "einrichten"
+ ],
  "set-up-ergonomic-workstation": [
   "arbeitsplatz ergonomisch einrichten",
   "bildschirmhoehe stuhl einstellen",
@@ -2416,6 +3594,13 @@
   "lint commit",
   "automatische pruefung commit",
   "hooks einrichten"
+ ],
+ "set-up-small-business-bookkeeping-workflow": [
+  "einrichten klein",
+  "klein kleingewerbe",
+  "einrichten ablauf",
+  "kleingewerbe buchhaltung",
+  "einrichten"
  ],
  "ship-mobile-app-releases-safely": [
   "app release",
@@ -2461,6 +3646,13 @@
   "namen trennen tabelle",
   "trennzeichen spalten excel"
  ],
+ "spot-and-respond-to-a-bank-chargeback-or-fraud": [
+  "erkennen helfen",
+  "helfen bank",
+  "erkennen betrug",
+  "bank rueckbuchung",
+  "erkennen"
+ ],
  "spot-fake-reviews": [
   "fake bewertungen erkennen",
   "gefaelschte rezensionen pruefen",
@@ -2476,6 +3668,13 @@
   "pods knoten verteilen",
   "hochverfuegbarkeit kubernetes"
  ],
+ "stick-to-physical-therapy-and-rehab-routines": [
+  "dranbleiben physiotherapie",
+  "physiotherapie therapie",
+  "dranbleiben uebungen",
+  "therapie reha",
+  "dranbleiben"
+ ],
  "store-and-format-telephone-numbers": [
   "telefonnummer ablegen",
   "telefonnummer format",
@@ -2489,6 +3688,9 @@
   "mindesthaltbarkeit verbrauchsdatum",
   "lebensmittelverschwendung vermeiden"
  ],
+ "store-fresh-herbs-and-produce-to-last-longer": [
+  "einlagern"
+ ],
  "store-large-files-with-git-lfs": [
   "git lfs",
   "grosse dateien git",
@@ -2496,6 +3698,13 @@
   "repository gross",
   "lfs",
   "grosse dateien versionieren"
+ ],
+ "store-winter-clothing-and-wool-against-moths": [
+  "einlagern winter",
+  "winter kleidung",
+  "einlagern kleidermotten",
+  "kleidung wolle",
+  "einlagern"
  ],
  "stream-large-http-responses": [
   "grosse antworten streamen",
@@ -2517,11 +3726,32 @@
   "dehnprogramm buero sitzen",
   "gelenke mobilisieren"
  ],
+ "strip-and-repaint-wooden-window-frames": [
+  "abschleifen streichen",
+  "streichen holz",
+  "abschleifen fensterrahmen",
+  "holz holzfenster",
+  "abschleifen"
+ ],
+ "structure-long-form-books-and-guides": [
+  "strukturieren langstrecke",
+  "langstrecke langform",
+  "strukturieren ratgeber",
+  "langform buch",
+  "strukturieren"
+ ],
  "structure-slide-decks": [
   "praesentation strukturieren",
   "folien aufbau storyline",
   "slide deck gliedern",
   "vortragsfolien planen"
+ ],
+ "study-for-multiple-choice-exams-effectively": [
+  "lernen multiple",
+  "multiple pruefung",
+  "lernen klausur",
+  "pruefung klausur",
+  "lernen"
  ],
  "summarize-books": [
   "buch zusammenfassen",
@@ -2587,6 +3817,13 @@
   "sleep tests",
   "asynchrone tests flaky"
  ],
+ "test-database-concurrency-and-deadlocks": [
+  "testen datenbank",
+  "datenbank nebenlaeufigkeit",
+  "testen deadlock",
+  "nebenlaeufigkeit deadlock",
+  "testen"
+ ],
  "track-application-errors": [
   "fehler verfolgen",
   "fehlerberichte",
@@ -2609,11 +3846,46 @@
   "kontoauszuege kategorisieren",
   "sparrate ueberblick"
  ],
+ "train-a-dog-to-walk-on-a-loose-leash": [
+  "trainieren hund",
+  "hund spaziergang",
+  "trainieren leine",
+  "spaziergang locker",
+  "trainieren"
+ ],
+ "treat-a-minor-cut-or-scrape-safely": [
+  "versorgen klein",
+  "klein schnittwunde",
+  "versorgen sicher",
+  "schnittwunde schuerfwunde",
+  "versorgen"
+ ],
+ "treat-sprains-and-strains-at-home": [
+  "versorgen verstauchung",
+  "verstauchung zerrung",
+  "versorgen haushalt",
+  "zerrung haushalt",
+  "versorgen"
+ ],
  "triage-email-inbox": [
   "postfach aufraeumen routine",
   "email flut bearbeiten",
   "inbox zero methode",
   "email filter regeln"
+ ],
+ "troubleshoot-home-wi-fi-dead-zones-and-interference": [
+  "beheben haushalt",
+  "haushalt wlan",
+  "beheben stoerung",
+  "wlan wifi",
+  "beheben"
+ ],
+ "troubleshoot-washing-machine-and-dishwasher-faults": [
+  "beheben waschen",
+  "waschen maschine",
+  "beheben stoerung",
+  "maschine geschirrspueler",
+  "beheben"
  ],
  "troubleshoot-windows-background-programs": [
   "windows hintergrundprogramme pruefen",
@@ -2713,6 +3985,13 @@
   "konflikt beim speichern",
   "412"
  ],
+ "use-git-worktrees-for-parallel-branches": [
+  "git worktree",
+  "worktree parallel",
+  "git branch",
+  "parallel branch",
+  "worktree"
+ ],
  "use-http-status-codes-consistently": [
   "http statuscodes waehlen",
   "401 403 unterschied",
@@ -2786,6 +4065,13 @@
   "ssh absichern",
   "ssh tunnel"
  ],
+ "use-tmux-for-persistent-sessions": [
+  "tmux dauerhaft",
+  "dauerhaft sitzung",
+  "tmux sitzung",
+  "dauerhaft",
+  "sitzung"
+ ],
  "use-workload-identity-instead-of-static-keys": [
   "workload identity",
   "statische schluessel vermeiden",
@@ -2804,6 +4090,13 @@
   "anomalien daten",
   "datenform aenderung"
  ],
+ "validate-numeric-env-vars-in-shell-scripts": [
+  "validieren numerisch",
+  "numerisch umgebung",
+  "validieren skript",
+  "umgebung variablen",
+  "validieren"
+ ],
  "validate-request-payloads-strictly": [
   "eingaben validieren",
   "benutzereingaben validieren",
@@ -2813,6 +4106,20 @@
   "unbekannte felder",
   "eingabepruefung",
   "jsonschema"
+ ],
+ "verify-container-image-signatures-with-cosign": [
+  "pruefen container",
+  "container image",
+  "pruefen cosign",
+  "image signatur",
+  "pruefen"
+ ],
+ "verify-downloads-with-checksums-and-signatures": [
+  "pruefen download",
+  "download pruefsumme",
+  "pruefen signatur",
+  "pruefsumme signatur",
+  "pruefen"
  ],
  "verify-email-attachments-before-sending": [
   "email anhang pruefen",
@@ -2838,6 +4145,13 @@
   "audit punkte gegenchecken",
   "kritikpunkte belegen"
  ],
+ "verify-search-ranker-optimizations-by-equivalence": [
+  "pruefen suchen",
+  "suchen ranking",
+  "pruefen aequivalenz",
+  "ranking optimierung",
+  "pruefen"
+ ],
  "version-static-assets-with-content-hashes": [
   "statische dateien versionieren",
   "cache busting",
@@ -2861,6 +4175,34 @@
   "hot reload",
   "dateisystem ereignisse",
   "fsnotify"
+ ],
+ "water-bath-can-high-acid-preserves": [
+  "wasserschaden wasserbad",
+  "wasserbad einmachen",
+  "wasserschaden marmelade",
+  "einmachen sauer",
+  "wasserschaden"
+ ],
+ "winterize-outdoor-plumbing-and-gardens": [
+  "winterfest aussen",
+  "aussen wasserhahn",
+  "winterfest garten",
+  "wasserhahn garten",
+  "winterfest"
+ ],
+ "wrap-up-work-before-a-hard-deadline": [
+  "abschliessen arbeit",
+  "arbeit frist",
+  "abschliessen frist",
+  "abschliessen",
+  "arbeit"
+ ],
+ "write-a-clear-agenda-for-recurring-meetings": [
+  "schreiben klar",
+  "klar tagesordnung",
+  "schreiben mitgliederversammlung",
+  "tagesordnung laufende",
+  "schreiben"
  ],
  "write-about-pages": [
   "about page texten",
@@ -2979,6 +4321,13 @@
   "histogram quantile",
   "metriken abfragen"
  ],
+ "write-cron-expressions-correctly": [
+  "schreiben cronjob",
+  "cronjob zeitplan",
+  "schreiben zeitplan",
+  "schreiben",
+  "cronjob"
+ ],
  "write-customer-support-replies": [
   "kundenservice antwort schreiben",
   "support ticket beantworten",
@@ -3042,6 +4391,13 @@
   "lernkarten formulieren",
   "lueckentext karten cloze",
   "anki import csv"
+ ],
+ "write-fuzz-tests-for-parsers-and-decoders": [
+  "schreiben fuzzing",
+  "fuzzing tests",
+  "schreiben decoder",
+  "tests parser",
+  "schreiben"
  ],
  "write-github-issue-and-pr-templates": [
   "github issue vorlage",
@@ -3254,6 +4610,13 @@
   "testdaten fixtures erstellen",
   "idempotente seeds entwicklung",
   "synthetische testdaten"
+ ],
+ "write-safe-sqlite-schema-migrations": [
+  "schreiben sicher",
+  "sicher sqlite",
+  "schreiben migration",
+  "sqlite schema",
+  "schreiben"
  ],
  "write-semantic-html": [
   "semantisches html schreiben",
