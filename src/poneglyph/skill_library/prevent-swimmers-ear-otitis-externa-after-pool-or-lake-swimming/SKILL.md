@@ -3,8 +3,10 @@ name: prevent-swimmers-ear-otitis-externa-after-pool-or-lake-swimming
 description: "use this when swimming frequently in pools, lakes, or oceans and wanting evidence-based ear-drying habits to prevent acute otitis externa (swimmer's ear) and clear criteria for when to see a doctor. Not for treating active ear infections, ear discharge, or perforated eardrums."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared post-swim ear draining, earlobe tugging, low/cool hair dryer, keeping earwax, avoiding cotton swabs, ear-drop exclusions, and symptoms against CDC Preventing Swimmer's Ear"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, swimming, ears, prevention, first-aid"
   example-task: "Follow a post-swim ear-drying routine after daily lap swimming without irritating the ear canal with cotton swabs."
