@@ -834,10 +834,13 @@ def _run_lint(args: argparse.Namespace) -> int:
     if args.list_rules:
         if fmt == "sarif":
             return _fail(args, "--list-rules cannot be combined with --format sarif")
-        if fmt == "json":
-            _print_json({"rules": lint.list_rules()})
-        else:
-            _out(lint.render_rules_text())
+        try:
+            if fmt == "json":
+                _print_json({"rules": lint.list_rules(include_rules=args.rules, ignore_rules=args.ignore_rules)})
+            else:
+                _out(lint.render_rules_text(include_rules=args.rules, ignore_rules=args.ignore_rules))
+        except lint.LintError as error:
+            return _fail(args, error)
         return 0
     if args.min_score is not None and not 0 <= args.min_score <= 100:
         return _fail(args, "--min-score must be from 0 to 100")

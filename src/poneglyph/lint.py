@@ -13,7 +13,7 @@ from typing import Any, Iterable, Sequence
 
 from poneglyph import __version__, frontmatter
 
-__all__ = ["RULES", "list_rules", "render_rules_text", "lint_paths", "lint_skill", "render_text", "render_sarif", "summarize", "exit_code", "LintError"]
+__all__ = ["RULES", "RULE_CATEGORIES", "list_rules", "render_rules_text", "lint_paths", "lint_skill", "render_text", "render_sarif", "summarize", "exit_code", "LintError"]
 
 MAX_FILE_BYTES = 256 * 1024
 MAX_PACKAGE_BYTES = 2 * 1024 * 1024
@@ -56,6 +56,37 @@ RULES: dict[str, tuple[str, str]] = {
     "variant-invalid": ("error", "a variant value is not a lowercase hyphenated slug, or variant-default is not true or false"),
     "variant-unknown": ("warning", "variant family or variant has no search vocabulary, so a query cannot name it"),
     "variant-default-conflict": ("warning", "more than one linted skill is the default variant of the same family"),
+}
+
+RULE_CATEGORIES: dict[str, str] = {
+    "frontmatter-missing": "metadata",
+    "frontmatter-invalid": "metadata",
+    "name-missing": "metadata",
+    "description-missing": "metadata",
+    "name-mismatch": "metadata",
+    "description-short": "metadata",
+    "description-long": "metadata",
+    "body-empty": "structure",
+    "size-file": "structure",
+    "size-package": "structure",
+    "size-files": "structure",
+    "size-long": "structure",
+    "broken-link": "structure",
+    "link-outside": "structure",
+    "heading-duplicate": "structure",
+    "heading-empty-section": "structure",
+    "pipe-to-shell": "security",
+    "rm-rf-root": "security",
+    "secret-aws-key": "security",
+    "secret-private-key": "security",
+    "secret-generic": "security",
+    "base64-blob": "security",
+    "agent-injection": "security",
+    "script-network": "security",
+    "variant-incomplete": "variant",
+    "variant-invalid": "variant",
+    "variant-unknown": "variant",
+    "variant-default-conflict": "variant",
 }
 
 _SCRIPT_SUFFIXES = {".sh", ".bash", ".zsh", ".py", ".js", ".mjs", ".ts", ".rb", ".pl", ".ps1", ".bat", ".cmd"}
@@ -527,24 +558,44 @@ def render_text(
     return "\n".join(lines)
 
 
-def list_rules() -> list[dict[str, str]]:
-    """Return all lint rules from RULES as structured dicts."""
-    return [
-        {"code": code, "severity": severity, "description": description}
-        for code, (severity, description) in RULES.items()
-    ]
+def list_rules(
+    *,
+    include_rules: Sequence[str] | None = None,
+    ignore_rules: Sequence[str] | None = None,
+) -> list[dict[str, str]]:
+    """Return lint rules from RULES as structured dicts, optionally filtered by code."""
+    include = _validate_rule_codes(include_rules)
+    ignore = _validate_rule_codes(ignore_rules)
+    items: list[dict[str, str]] = []
+    for code, (severity, description) in RULES.items():
+        if include and code not in include:
+            continue
+        if ignore and code in ignore:
+            continue
+        items.append({
+            "code": code,
+            "severity": severity,
+            "category": RULE_CATEGORIES[code],
+            "description": description,
+        })
+    return items
 
 
-def render_rules_text() -> str:
-    """Render all lint rules in a human-readable list."""
-    rules = list_rules()
+def render_rules_text(
+    *,
+    include_rules: Sequence[str] | None = None,
+    ignore_rules: Sequence[str] | None = None,
+) -> str:
+    """Render lint rules in a human-readable list, optionally filtered by code."""
+    rules = list_rules(include_rules=include_rules, ignore_rules=ignore_rules)
     width = max((len(rule["code"]) for rule in rules), default=0)
+    cat_width = max((len(rule["category"]) for rule in rules), default=0)
     lines = [
-        f"{rule['code']:<{width}}  {rule['severity']:7}  {rule['description']}"
+        f"{rule['code']:<{width}}  {rule['severity']:7}  {rule['category']:<{cat_width}}  {rule['description']}"
         for rule in rules
     ]
     lines.append("")
-    lines.append(f"{len(rules)} rules")
+    lines.append(f"{len(rules)} {'rule' if len(rules) == 1 else 'rules'}")
     return "\n".join(lines)
 
 def _sarif_uri(skill_path: str, rel_file: str) -> str:
@@ -564,6 +615,7 @@ def render_sarif(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
             "id": code,
             "shortDescription": {"text": description},
             "defaultConfiguration": {"level": "error" if severity == "error" else "warning"},
+            "properties": {"category": RULE_CATEGORIES[code]},
         }
         for code, (severity, description) in RULES.items()
     ]

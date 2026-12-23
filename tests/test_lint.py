@@ -504,5 +504,57 @@ class RunnerTests(LintCase):
         self.assertEqual(result_rules, {"heading-duplicate", "heading-empty-section"})
 
 
+    def test_list_rules_filtering_and_categories_and_sarif_properties(self):
+        # Every rule has a valid category in RULE_CATEGORIES
+        valid_categories = {"metadata", "structure", "security", "variant"}
+        self.assertEqual(set(lint.RULE_CATEGORIES.keys()), set(lint.RULES.keys()))
+        self.assertTrue(set(lint.RULE_CATEGORIES.values()) <= valid_categories)
+
+        all_rules = lint.list_rules()
+        for entry in all_rules:
+            self.assertEqual(entry["category"], lint.RULE_CATEGORIES[entry["code"]])
+
+        # --list-rules --rule <CODE> (repeatable) filters text and --json
+        code, out, err = self.run_cli("--list-rules", "--rule", "broken-link", "--rule", "secret-aws-key")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("broken-link", out)
+        self.assertIn("structure", out)
+        self.assertIn("secret-aws-key", out)
+        self.assertIn("security", out)
+        self.assertIn("2 rules", out)
+        self.assertNotIn("frontmatter-missing", out)
+
+        code, out, err = self.run_cli(
+            "--list-rules", "--rule", "broken-link", "--rule", "secret-aws-key",
+            "--ignore-rule", "secret-aws-key", "--json",
+        )
+        self.assertEqual((code, err), (0, ""))
+        filtered = json.loads(out)["rules"]
+        self.assertEqual([r["code"] for r in filtered], ["broken-link"])
+        self.assertEqual(filtered[0]["category"], "structure")
+
+        # --list-rules --ignore-rule excludes specified rules
+        code, out, err = self.run_cli("--list-rules", "--ignore-rule", "base64-blob", "--json")
+        self.assertEqual((code, err), (0, ""))
+        kept_codes = {r["code"] for r in json.loads(out)["rules"]}
+        self.assertNotIn("base64-blob", kept_codes)
+        self.assertEqual(len(kept_codes), len(lint.RULES) - 1)
+
+        # Unknown rule code with --list-rules exits 2 cleanly in text and --json
+        code, _, err = self.run_cli("--list-rules", "--rule", "no-such-rule")
+        self.assertEqual(code, 2)
+        self.assertIn("unknown lint rule(s): no-such-rule", err)
+
+        code, out, err = self.run_cli("--list-rules", "--ignore-rule", "no-such-rule", "--json")
+        self.assertEqual((code, err), (2, ""))
+        self.assertIn("unknown lint rule(s): no-such-rule", json.loads(out)["error"])
+
+        # SARIF rule objects include properties.category
+        sarif = lint.render_sarif([])
+        sarif_rules = sarif["runs"][0]["tool"]["driver"]["rules"]
+        self.assertEqual(len(sarif_rules), len(lint.RULES))
+        for rule in sarif_rules:
+            self.assertEqual(rule["properties"]["category"], lint.RULE_CATEGORIES[rule["id"]])
+
 if __name__ == "__main__":
     unittest.main()

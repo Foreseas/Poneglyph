@@ -14,7 +14,8 @@ poneglyph lint --min-score 90                     # fail if any skill scores bel
 poneglyph lint --summary-only                     # aggregate counts and average score only
 poneglyph lint --rule broken-link                 # run only specific rule(s) (repeatable)
 poneglyph lint --ignore-rule description-short    # skip specific rule(s) (repeatable)
-poneglyph lint --list-rules                       # print all rule codes, severities and descriptions
+poneglyph lint --list-rules                       # print rule codes, severities, categories and descriptions
+poneglyph lint --list-rules --rule broken-link    # filter the rule catalog by --rule / --ignore-rule
 poneglyph lint --list-rules --json                # rule catalog as JSON
 ```
 
@@ -27,7 +28,7 @@ A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one sk
 - Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`, or any skill below `--min-score N`), 2 for bad arguments (missing path, no skills found, out-of-range `--min-score`, or unknown `--rule` / `--ignore-rule` code).
 - `--summary-only` omits per-skill lines in text output and returns `{"summary": {...}}` with `--json`.
 - `--rule CODE` and `--ignore-rule CODE` are repeatable filters; scores and statuses are recalculated from the kept findings.
-- `--list-rules` prints every rule code, severity and description from `lint.RULES` without needing a target path (`{"rules": [{"code", "severity", "description"}, ...]}` with `--json`).
+- `--list-rules` prints rule codes, severities, categories (`metadata`, `structure`, `security`, `variant`) and descriptions from `lint.RULES` without needing a target path (`{"rules": [{"code", "severity", "category", "description"}, ...]}` with `--json`), and accepts `--rule CODE` / `--ignore-rule CODE` filters. `--format sarif` exposes each rule's category under `properties.category`.
 - `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length. With exit code 2, `--json` prints `{"error": "..."}` on stdout instead.
 
 ## Rules
