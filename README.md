@@ -42,6 +42,8 @@ name: store-and-verify-passwords
 - **Nothing to run but Python.** Pure standard library: no runtime dependencies, no network calls
   and no model calls at search time.
 
+Skills are not systematically verified against their cited sources. Health and first-aid content is not a substitute for professional advice; check the original source before relying on it.
+
 ## Quickstart
 
 You need Python 3.10 or newer and git.
