@@ -1,15 +1,17 @@
 # Dispose of expired medications and sharps safely: background
 
 ## Notes
-High-temperature incineration via pharmacy take-back or sealed residual waste (where locally approved) protects both children and municipal water supplies.
+Proper disposal via take-back or incinerated residual waste protects children, pets, and water supplies. In Germany, UBA explicitly notes outer cardboard boxes can go in paper recycling while liquid medicines stay in their bottles in residual waste rather than being poured down the drain.
 
 ## Result format
-A clean, safely disposed medicine cabinet with sharps, pills, and pressurized inhalers routed to the right waste stream.
+Unused/expired medicines routed to take-back or country-appropriate trash/Flush-List disposal with personal labels obscured, and all sharps sealed in puncture-resistant containers.
 
 ## Failure cases
-- Unsure whether your city burns residual waste (*Restmuell*) or landfills it: ask your local pharmacy or check your municipal waste-disposal website (e.g. `arzneimittelentsorgung.de` in Germany).
-- Used EpiPen or glass ampoule broke: sweep shards carefully with cardboard/tongs (never bare hands) into a rigid puncture-proof container.
+- Unsure which disposal route applies in your German municipality: check by postal code at arzneimittelentsorgung.de (UBA).
+- No FDA-cleared sharps container available right away: use a heavy-duty plastic household container (such as a laundry detergent container) as an alternative until proper sharps drop-off (FDA).
 
 ## Sources
-- US FDA: Flush List & Safely Using Sharps at Home, Work, and Travel (https://www.fda.gov/drugs/disposal-unused-medicines-what-you-should-know/drug-disposal-fdas-flush-list-certain-medicines ; https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel)
-- Umweltbundesamt (UBA): Umweltbewusste Entsorgung von Medikamentenresten (https://www.umweltbundesamt.de/umweltbewusste-entsorgung-von-medikamentenresten)
+- US FDA — Disposal of Unused Medicines: What You Should Know: https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know
+- US FDA — Drug Disposal: FDA's Flush List for Certain Medicines: https://www.fda.gov/drugs/disposal-unused-medicines-what-you-should-know/drug-disposal-fdas-flush-list-certain-medicines
+- US FDA — Safely Using Sharps (Needles and Syringes) at Home, Work and Travel: https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel
+- Umweltbundesamt (UBA) — Umweltbewusste Entsorgung von Medikamentenresten: https://www.umweltbundesamt.de/umweltbewusste-entsorgung-von-medikamentenresten

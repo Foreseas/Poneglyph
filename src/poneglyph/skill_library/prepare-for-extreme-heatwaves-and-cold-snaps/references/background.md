@@ -15,3 +15,4 @@ Two-part weather-alert action card: Heatwave Protocol (ventilation schedule, coo
 - Bundeszentrale für gesundheitliche Aufklärung (BZgA), Klima-Mensch-Gesundheit Hitzeschutz (klima-mensch-gesundheit.de)
 - CDC, Extreme Heat & Winter Weather Health Safety (cdc.gov)
 - Primary guidance reference: https://www.redcross.org/take-a-class/resources/learn-first-aid/frostbite
+- NHS — Heatwave: how to cope in hot weather: https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/

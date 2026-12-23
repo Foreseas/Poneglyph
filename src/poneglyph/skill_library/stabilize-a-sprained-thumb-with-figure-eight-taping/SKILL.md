@@ -3,8 +3,9 @@ name: stabilize-a-sprained-thumb-with-figure-eight-taping
 description: "use this when a mild, clinician-cleared thumb MCP joint sprain needs temporary movement restriction during recovery or sport using a figure-eight thumb spica tape wrap while keeping circulation intact. Not for complete ulnar collateral ligament tears ('skier's thumb') or fractures."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "NHS Sprains and strains (nhs.uk/conditions/sprains-and-strains/): acute sprain exclusions and fracture/circulation red flags"
+  not-checked: "examples were not executed; UCL/skier's-thumb screening, anatomical snuffbox check, and specific figure-eight thumb spica wrap geometry not verified because Physio-pedia URL returned 404"
   resources: "references/background.md"
   tags: "health, sports, taping, first-aid, hand-injury"
   example-task: "Apply a 2.5 cm zinc-oxide figure-eight thumb spica wrap around the wrist and thumb base to stop painful backward hyperextension during basketball."

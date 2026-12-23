@@ -3,8 +3,9 @@ name: prepare-travel-health-and-vaccination-checklists
 description: "use this when preparing health precautions for international trips to tropical, developing or high-altitude destinations: checking official vaccination and malaria advisories 6–8 weeks out, verifying yellow-fever entry certificates, packing prescription carry letters and a tailored travel health kit, and confirming medical-evacuation insurance. Not for general vacation packing."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "NHS Travel vaccination advice (nhs.uk/vaccinations/travel-vaccinations/travel-vaccination-advice/): advance travel-health consultation (NHS advises at least 4-6 weeks; skill says 6-8 weeks)"
+  not-checked: "examples were not executed; yellow-fever entry certificate rules, malaria prophylaxis, high-altitude precautions, and medical-evacuation insurance details not verified"
   resources: "references/background.md"
   tags: "travel, health, vaccinations, safety, checklist, international"
   example-task: "Build an 8-week travel health prep checklist and compact medical kit list for a 3-week trip to Thailand and Vietnam."

@@ -1,7 +1,7 @@
 # Set up and maintain an odor-free home worm compost bin (vermicompost): background
 
 ## Notes
-Harvest finished dark, crumbly **worm castings** after 3–6 months (by migrating worms into an upper feeding tray or sorting in bright light, since worms burrow away from light) and mix 10–20 % castings into potting soil.
+Harvest finished dark, crumbly **worm castings** after 3–6 months (by migrating worms into an upper feeding tray or sorting in bright light, since worms burrow away from light) and mix a small share of castings into potting soil.
 
 ## Result format
 Balanced, odor-free worm bin at wrung-out-sponge moisture yielding rich worm castings.

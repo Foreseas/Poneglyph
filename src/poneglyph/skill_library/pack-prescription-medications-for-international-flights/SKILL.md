@@ -3,8 +3,9 @@ name: pack-prescription-medications-for-international-flights
 description: "use this when flying internationally with prescription drugs, controlled medications, or medical devices (syringes, EpiPens, inhalers) and needing compliant documentation, carry-on packing, and customs checks before departure. Not for shipping commercial pharmaceuticals."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "NHS / NaTHNaC Medicines and travel (nhs.uk/common-health-questions/medicines/can-i-take-my-medicine-abroad/): advance checks, original pharmacy packaging, prescriber letter, and carry-on packing"
+  not-checked: "examples were not executed; country-specific import permit names (Japan Yunyu Kakunin-sho, Singapore HSA, Schengen Article 75) and 5-7 day supply buffer not verified"
   resources: "references/background.md"
   tags: "health, travel, medication, customs, flights"
   example-task: "Prepare original labeled bottles, a signed physician letter, and destination controlled-substance clearance for a 3-week flight to Japan and Singapore."

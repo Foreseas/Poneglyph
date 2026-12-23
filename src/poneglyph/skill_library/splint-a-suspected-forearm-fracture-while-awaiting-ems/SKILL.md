@@ -3,8 +3,10 @@ name: splint-a-suspected-forearm-fracture-while-awaiting-ems
 description: "use this when immobilizing a suspected closed forearm or wrist fracture to reduce pain and prevent further tissue damage while waiting for EMS or during remote evacuation. Not for attempting to set/straighten bones or treating open fractures without EMS."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared fracture emergency red flags, jewelry removal, no-food/drink rule, position-found immobilization, trained splinting above/below fracture, wrapped ice, and shock care against NHS, Red Cross, and Mayo Clinic"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, fracture, splinting, emergency"
   example-task: "Immobilize a hiker's swollen, painful lower forearm in the position found using a padded splint and triangular sling."
@@ -12,19 +14,19 @@ metadata:
 # Splint a suspected forearm fracture while awaiting EMS
 
 ## When to use / not
-- A person falls on an outstretched arm with localized bone pain, swelling, tenderness, or deformity and must be stabilized before transport.
-- EMS is arriving soon and the patient can hold the arm still comfortably (rigid splinting should be limited to trained responders when EMS is delayed or transport is necessary—otherwise simply support the arm gently in the position found).
+- A person has a suspected broken arm or wrist and needs safe support while awaiting medical assessment or emergency services.
+- Call emergency services (999 / 112 / 911) or go to A&E IMMEDIATELY (do NOT drive yourself) if bone pierces the skin, bleeding is heavy, the arm/hand is bent or at an odd angle, fingertips are numb/tingling/discolored, or the person is unresponsive/not breathing (start CPR if no breathing; NHS/Mayo).
 
 ## Steps
-1. Call emergency services (112 / 911 / 999) immediately if bone pierces skin (open fracture), the hand turns pale/blue/cold/numb, or severe pain/deformity prevents safe transport; for open fractures, cover the wound gently with sterile gauze without pushing bone back in.
-2. Remove rings, watches, and tight bracelets from the injured hand/wrist immediately BEFORE swelling traps them.
-3. Check distal CMS (Circulation, Motion, Sensation) BEFORE splinting: compare hand warmth/color/capillary refill, gentle finger wiggle, and light touch sensation against the uninjured hand.
-4. Support the limb strictly IN THE POSITION FOUND (never pull or straighten an angled bone); remove rings/bracelets ONLY if they slide off without force and keep fingertips visible for circulation checks. Only if trained and EMS is delayed/transport is needed, apply a padded rigid splint spanning both wrist and elbow joints.
-5. Secure the splint with wide cloth ties or cohesive bandage above and below the injury site (never tightly directly over the fracture), support the forearm in a comfortable sling across the chest, and RE-CHECK distal CMS immediately and every 15 minutes—loosen wraps at once if fingers turn pale, cold, or tingly.
+1. **Call emergency services immediately** for any open fracture, heavy bleeding, odd angle/deformity, numbness/tingling/color change, or suspected head/neck/back fracture; **do NOT eat or drink anything** in case surgery is needed (NHS).
+2. **Stop any bleeding** by applying pressure to the wound with a sterile bandage, clean pad, or clean cloth—**never try to realign the bone or push a protruding bone back in** (Mayo/NHS).
+3. **Remove rings, watches, or jewelry** from the injured hand/wrist before swelling traps them (NHS).
+4. **Keep the injured arm still in the position found:** do not move or straighten it (Red Cross/Mayo). Use a towel as a sling to support the affected arm (NHS). **Only if trained and medical help is not immediately available**, apply a padded splint to the area **above and below the fracture site** (Mayo).
+5. **Apply wrapped cold for closed injuries:** gently hold an ice pack or bag of frozen peas wrapped in a tea towel/dry cloth over the injury for **up to 20 minutes** (NHS: every 2 to 3 hours; Red Cross: no more than 20 minutes, wait 20 minutes before reapplying)—never place ice directly on skin.
 
 ## Pitfalls
-- Attempting to 'snap' or straighten a crooked forearm back into alignment—this risks severing radial/ulnar arteries or nerves.
-- Wrapping elastic bandages too tightly without re-checking capillary refill and tingling, causing dangerous compartment/circulation loss.
-- Leaving rings on fingers until swelling makes cutting them off in the ER necessary.
+- Trying to realign or straighten a crooked forearm or push a protruding bone back in (Mayo/Red Cross).
+- Eating or drinking before hospital assessment when surgery may be needed, or leaving rings/watches on a swelling wrist/hand (NHS).
+- Applying bare ice directly onto skin (Mayo/NHS/Red Cross).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).

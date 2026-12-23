@@ -23,7 +23,7 @@ metadata:
 5. If unauthorized debits repeat from the same Creditor ID, ask your bank to **block that Creditor ID** (Lastschriftsperre).
 
 ## Pitfalls
-- Reversing a legitimate invoice out of frustration without disputing the underlying claim — leaves you liable for return-debit bank fees (~€3–10) and collection costs.
+- Reversing a legitimate invoice out of frustration without disputing the underlying claim — can leave you owing the actual return-debit bank costs and collection costs.
 - Confusing SEPA Core (`Basislastschrift`) with SEPA B2B (`Firmenlastschrift`) on a business account — B2B mandates waive the 8-week refund right.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).

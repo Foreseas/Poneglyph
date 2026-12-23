@@ -1,15 +1,16 @@
 # Manage minor kitchen burns and know when to seek urgent care: background
 
 ## Notes
-20 minutes of cool running water (effective even up to 3 hours after injury) is the single highest-impact evidence-based burn first-aid intervention.
+Immediate cooling with cool (not cold) running water is the key first-aid step: NHS recommends 20 minutes (within 3 hours of injury), while Mayo Clinic recommends about 10 minutes.
 
 ## Result format
-Clear step-by-step minor-burn first aid paired with explicit emergency escalation criteria.
+Step-by-step minor thermal burn first aid paired with explicit emergency escalation criteria.
 
 ## Failure cases
-- Hot oil splash to face/eye, or **electrical / chemical burn**: skip home thermal-burn care and **call emergency services immediately**. For **electrical injury**, ensure the power source is safely isolated before touching the person. For **dry chemical powders**, protect yourself with gloves, brush off loose powder first, then irrigate per product/poison-control guidance.
-- Blister breaks on its own: gently wash with mild soap and cool water, leave the loose skin flap in place if clean, apply plain petroleum jelly, and cover with sterile non-stick gauze.
+- **Acid or chemical burn:** call emergency services immediately, wear gloves if possible, carefully remove contaminated clothing, carefully brush dry chemicals off the skin, and rinse under cool or lukewarm running water (or pour lots of water) for about 1 hour (NHS Acid and chemical burns).
+- **Electrical burn:** make sure the power source is turned off before touching the person (Mayo Clinic), and call emergency services or go to A&E immediately (do not drive yourself; NHS).
 
 ## Sources
-- NHS: Burns & Scalds, Acid & Chemical Burns, and First Aid (https://www.nhs.uk/conditions/Burns-and-scalds/ ; https://www.nhs.uk/conditions/acid-and-chemical-burns/ ; https://www.nhs.uk/tests-and-treatments/first-aid/)
-- American Burn Association / Mayo Clinic: First Aid for Burns (https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649)
+- NHS — Burns and scalds: https://www.nhs.uk/conditions/Burns-and-scalds/
+- NHS — Acid and chemical burns: https://www.nhs.uk/conditions/acid-and-chemical-burns/
+- Mayo Clinic — Burns: First aid: https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649

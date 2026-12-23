@@ -15,3 +15,4 @@ Outdoor UV action guide: UVI threshold table, sunscreen dosing cheat sheet, miss
 - Bundesamt für Strahlenschutz (DE), UV-Schutz & UV-Index (bfs.de)
 - American Academy of Dermatology, Sunscreen FAQs (aad.org)
 - Primary guidance reference: https://www.aad.org/media/stats-sunscreen
+- NHS — Sunscreen and sun safety: https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/

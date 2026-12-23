@@ -13,4 +13,5 @@ Enrollment tracker (facility, hours, closure days, monthly fee, portal/waitlist 
 ## Sources
 - Familienportal des Bundes (DE), Kinderbetreuung, Rechtsanspruch & Kita-Anmeldung (familienportal.de)
 - Bundesministerium für Gesundheit (DE), Masernschutzgesetz — Nachweispflicht für Kita und Schule (masernschutz.de)
+- nifbe (DE), Berliner Eingewöhnungsmodell, settling-in period of two to four weeks: https://nifbe.de/fachbeitraege/berliner-eingewoehnungsmodell/
 - Primary guidance reference: https://familienportal.de/familienportal/lebenslagen/ausbildung-beruf/kinderbetreuung/betreuung-fuer-kleinkinder-125514

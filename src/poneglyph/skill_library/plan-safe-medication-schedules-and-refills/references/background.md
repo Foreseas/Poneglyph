@@ -13,3 +13,4 @@ Daily dosing chart (anchor time, drug/generic, strength, food/spacing rule, purp
 ## Sources
 - Kassenärztliche Bundesvereinigung (DE), Bundeseinheitlicher Medikationsplan (kbv.de)
 - US Food and Drug Administration (FDA), Strategies for Managing Multiple Medications Safely (fda.gov)
+- CDC — Medication Safety and Your Health: https://www.cdc.gov/medication-safety/about/index.html

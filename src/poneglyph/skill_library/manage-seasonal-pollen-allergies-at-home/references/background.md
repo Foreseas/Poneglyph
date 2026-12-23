@@ -14,3 +14,4 @@ Pollen-season home plan: urban/rural ventilation schedule, evening bedroom routi
 - Deutscher Wetterdienst (DWD) & Stiftung Deutscher Polleninformationsdienst, Pollenflug-Vorhersage & Alltagstipps (dwd.de)
 - AAFA (Asthma and Allergy Foundation of America), Controlling Indoor Pollen Allergens (aafa.org)
 - Primary guidance reference: https://www.nhs.uk/symptoms/shortness-of-breath/
+- NHS — Hay fever: https://www.nhs.uk/conditions/hay-fever/

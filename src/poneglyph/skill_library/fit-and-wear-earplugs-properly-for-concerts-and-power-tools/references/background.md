@@ -13,3 +13,4 @@ Correctly chosen and seal-verified hearing protection for loud events or worksho
 ## Sources
 - NIOSH / CDC: Hearing Protection & Double Protection (https://www.cdc.gov/niosh/noise/prevent/ppe.html)
 - NIDCD (NIH): Sudden Deafness — Urgent Medical Evaluation (https://www.nidcd.nih.gov/health/sudden-deafness)
+- CDC / NIOSH — About Occupational Hearing Loss: https://www.cdc.gov/niosh/noise/about/index.html

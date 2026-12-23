@@ -3,8 +3,9 @@ name: manage-mild-motion-sickness-during-car-or-boat-trips
 description: "use this when preventing or easing mild travel nausea in cars, buses, boats, or planes using seating choices, visual anchoring, airflow, and properly timed OTC options. Not for persistent vomiting, head injury, or vertigo disorders."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "NHS Motion sickness (nhs.uk/conditions/motion-sickness/): front-car/mid-boat seating, horizon gaze, fresh air, avoiding screens/heavy meals/alcohol, journey breaks, and pharmacist remedies"
+  not-checked: "examples were not executed; specific OTC drug names (dimenhydrinate/meclizine/scopolamine) and 30-60 minute pre-departure dosing window not verified"
   resources: "references/background.md"
   tags: "health, travel-health, motion-sickness, prevention, comfort"
   example-task: "Set up seating, gaze anchoring, and pre-departure prevention steps to avoid car sickness on winding mountain roads."

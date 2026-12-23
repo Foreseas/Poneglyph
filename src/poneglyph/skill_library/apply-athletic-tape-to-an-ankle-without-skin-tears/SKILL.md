@@ -3,8 +3,9 @@ name: apply-athletic-tape-to-an-ankle-without-skin-tears
 description: "use this when providing short-term mechanical support to a mildly sprained or recovering ankle during sport using foam pre-wrap and rigid zinc-oxide athletic tape (basketweave + figure-eight) while protecting skin and circulation. Not for acute severe sprains or suspected fractures."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "NHS Sprains and strains (nhs.uk/conditions/sprains-and-strains/): acute sprain exclusions and fracture/circulation red flags"
+  not-checked: "examples were not executed; Ottawa Ankle Rules criteria and specific basketweave/figure-eight tape-wrap geometry not verified against an opened taping manual"
   resources: "references/background.md"
   tags: "health, sports, taping, first-aid, injury-prevention"
   example-task: "Tape a recovering mild lateral ankle sprain with foam pre-wrap, anchors, stirrups, and figure-eights before returning to court practice."

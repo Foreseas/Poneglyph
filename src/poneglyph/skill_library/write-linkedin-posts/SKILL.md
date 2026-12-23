@@ -21,7 +21,7 @@ Use for public posts in a professional feed. Siblings: X or Twitter -> write-x-t
 
 ## Shape of a good post
 
-1. Hook in the first one or two lines (roughly the first 200 characters, before "...see more" cuts it): a specific result, a surprising fact or a concrete situation, not "I'm excited to announce".
+1. Hook in the first one or two lines (what readers see before "...see more" cuts it; LinkedIn does not document a fixed cut-off): a specific result, a surprising fact or a concrete situation, not "I'm excited to announce".
 2. Body: the story or argument in short paragraphs (1-3 sentences each). Real paragraphs, not one sentence per line for the whole post.
 3. One takeaway the reader can use, stated plainly.
 4. Optional close: a genuine question or a single call to action.

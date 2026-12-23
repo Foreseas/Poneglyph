@@ -3,8 +3,9 @@ name: prepare-for-sun-and-uv-protection-outdoors
 description: "use this when planning reliable UV sun protection for outdoor work, hiking, beach/water trips, high-altitude skiing or kids' outdoor play: reading the daily UV Index, applying correct sunscreen amounts (broad-spectrum SPF 30–50+ with UVA protection), layering UPF clothing and UV400 eyewear, timing shade around solar noon and avoiding common missed spots. Not for treating severe blistering burns."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "NHS Sunscreen and sun safety (nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/): UV Index >=3, 11:00-15:00 shade, clothing/sunglasses, SPF 30+ with UVA protection, and infant <6 months sun safety"
+  not-checked: "examples were not executed; 80% cloud/snow UV reflection, 10% per 1,000 m altitude increase, and 97% UVB blocking percentages not verified"
   resources: "references/background.md"
   tags: "health, sun-safety, uv, outdoors, skincare, prevention"
   example-task: "Create a practical UV-protection checklist and sunscreen-dosing guide for a family hiking and lake trip in July."

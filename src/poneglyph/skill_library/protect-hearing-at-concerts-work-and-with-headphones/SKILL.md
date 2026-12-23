@@ -3,8 +3,9 @@ name: protect-hearing-at-concerts-work-and-with-headphones
 description: "use this when preventing noise-induced hearing loss and tinnitus at live concerts, clubs, workshops, power-tool DIY or daily headphone listening: applying WHO/NIOSH safe decibel-duration limits, selecting flat-attenuation musician earplugs vs foam/earmuffs, fitting earplugs properly, setting headphone dB caps and knowing when to seek prompt ENT care for sudden ringing or hearing drop. Not medical diagnosis."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "CDC / NIOSH About Occupational Hearing Loss (cdc.gov/niosh/noise/about/index.html): 85 dBA hazardous-noise threshold and noise-induced hearing-loss/tinnitus prevention"
+  not-checked: "examples were not executed; WHO headphone decibel-duration limits not verified because WHO page timed out"
   resources: "references/background.md"
   tags: "health, hearing, safety, audio, concerts, prevention"
   example-task: "Build a practical hearing-protection guide comparing foam vs musician earplugs and safe headphone listening limits for a regular concertgoer."

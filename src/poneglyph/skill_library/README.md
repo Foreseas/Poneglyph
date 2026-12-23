@@ -105,7 +105,7 @@ the same Markdown or JSON and decide how to apply it.
 
 Validation checks metadata, identity, declared resource existence, regular files,
 and package bounds. Links/reparse points are rejected. Limits are 256 KiB per file,
-2 MiB and 64 files per package, 128 filesystem entries per package, and 1,000 skills
+2 MiB and 64 files per package, 128 filesystem entries per package, and 5,000 skills
 per catalog. Invalid configured packages return an error; callers can continue
 their task without skill retrieval. Validation does not prove instruction quality,
 check arbitrary Markdown link syntax, or attest that bundled scripts are safe.

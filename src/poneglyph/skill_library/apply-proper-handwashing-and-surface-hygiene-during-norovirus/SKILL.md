@@ -3,8 +3,10 @@ name: apply-proper-handwashing-and-surface-hygiene-during-norovirus
 description: "use this when preventing household spread of norovirus (stomach bug) using soap-and-water handwashing, bleach-based surface disinfection, and safe laundry handling. Not for diagnosing severe dehydration or replacing medical care."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared 20-second soap-and-water handwashing, hand sanitizer limitation, 1,000-5,000 ppm bleach with >=5-minute contact time, ventilation and never-mix bleach safety, 60 C/hot laundry, 48-hour exclusion, and >2d vomiting/>7d diarrhoea escalation against CDC Norovirus, CDC Bleach Safety, and NHS Norovirus"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, hygiene, norovirus, disinfection, infection-control"
   example-task: "Follow CDC-aligned cleaning, bleach dilution, and handwashing steps after a household member develops norovirus."
@@ -13,19 +15,18 @@ metadata:
 
 ## When to use / not
 - Someone in the home has acute vomiting or diarrhea consistent with norovirus and you need to stop household transmission.
-- Severe dehydration (dizziness, minimal urination, confusion, bloody stool, high fever, or affected infants/elderly)—seek urgent medical care.
+- Severe dehydration, vomiting lasting more than 2 days, diarrhoea lasting more than 7 days (NHS), or vulnerable infants/older adults—seek medical advice promptly.
 
 ## Steps
-1. Wash hands thoroughly with soap and running water for at least 20 seconds after toilet use, cleaning, and before eating—alcohol-based hand sanitizers alone do NOT reliably inactivate norovirus.
-2. Put on disposable gloves and a mask before cleaning vomit or diarrhea; blot solids gently with paper towels and seal them immediately in a plastic trash bag.
-3. Before mixing, ventilate the room, wear disposable gloves, and NEVER mix bleach with ammonia, vinegar, or other cleaners; then disinfect non-porous surfaces using either a freshly prepared chlorine bleach solution calculated from your exact product label's sodium hypochlorite percentage to reach 1,000–5,000 ppm (observe the required wet contact time, typically >=5 minutes) or an EPA List G / EN 14476 product explicitly labeled effective against norovirus on that surface type.
-4. Leave the disinfectant visibly wet on the surface for the full label contact time (at least 5 minutes for bleach), then rinse food-contact surfaces with clean water.
-5. Handle soiled laundry without shaking it; wash immediately on the hottest fabric-safe cycle with detergent and machine-dry on high heat.
-6. Keep the ill person from preparing food for others until at least 48 hours after all symptoms have completely stopped.
+1. Wash hands thoroughly with soap and running water for at least **20 seconds** after toilet use, cleaning, and before eating—alcohol-based hand sanitizers/gels do NOT kill or work well against norovirus (CDC/NHS).
+2. Put on rubber or disposable gloves before cleaning vomit or diarrhea; wipe the entire area with paper towels and throw them in a plastic trash bag (CDC).
+3. Ensure good indoor ventilation (open windows and doors), wear disposable gloves, and **NEVER mix household chlorine bleach with any other cleaners or disinfectants** (this can release dangerous vapors to breathe in; CDC); disinfect surfaces using a chlorine bleach solution at **1,000 to 5,000 ppm** (5 to 25 tablespoons of 5%–8% household bleach per gallon of water per CDC) or an EPA-registered product effective against norovirus.
+4. Leave the bleach disinfectant on the affected area for **at least 5 minutes**, then clean the entire area again with soap and hot water (CDC).
+5. Immediately remove soiled clothes or linens while wearing gloves; wash separately with detergent on the hottest/maximum cycle (**60 °C** per NHS) and machine-dry at the highest heat setting (CDC).
+6. Do NOT prepare or handle food for others—and stay off work, school, nursery, and hospital/care-home visits—until at least **2 days (48 hours)** after symptoms have stopped (CDC/NHS).
 
 ## Pitfalls
-- Relying on alcohol hand rub or standard kitchen sprays that lack proven norovirus efficacy.
-- Mixing chlorine bleach with ammonia, vinegar, or acidic toilet cleaners—this releases toxic chlorine or chloramine gas.
-- Shaking soiled bedsheets, which aerosolizes viral particles onto nearby surfaces.
+- Relying on alcohol hand gel/sanitizer instead of soap-and-water handwashing—alcohol hand gels do not kill norovirus (NHS/CDC).
+- Mixing household chlorine bleach with any other cleaners or disinfectants—can release vapors that may be very dangerous to breathe in (CDC).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).

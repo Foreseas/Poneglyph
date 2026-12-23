@@ -3,8 +3,9 @@ name: manage-seasonal-pollen-allergies-at-home
 description: "use this when reducing indoor pollen load and seasonal hay-fever symptoms (birch, grass, ragweed) at home without sealing yourself off: timing window ventilation to urban vs rural pollen peaks, choosing true HEPA air purifiers sized by CADR, setting an evening hair/clothing decontamination habit, drying laundry indoors and preparing for a pharmacist or allergist visit. Not for medical prescribing."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "partial"
+  basis: "NHS Hay fever (nhs.uk/conditions/hay-fever/): shower/change clothes after outdoors, closed windows, indoor laundry drying, damp dusting, HEPA vacuum/car pollen filter, and pharmacist/immunotherapy options"
+  not-checked: "examples were not executed; HEPA H13/EN 1822 CADR 4-5x/h sizing, 60 C wash temperature, and thunderstorm pollen-burst details not verified"
   resources: "references/background.md"
   tags: "health, allergies, pollen, household, air-quality, prevention"
   example-task: "Create a spring birch- and grass-pollen home reduction plan and bedroom HEPA setup for an apartment allergy sufferer."
