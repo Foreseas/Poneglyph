@@ -3,8 +3,8 @@ name: generate-accessible-pdf-documents
 description: "use this when generating invoices or reports from HTML and checking PDF/UA-1. Preserve tagged headings, table headers, reading order, font embedding, Unicode text, language and title metadata through the final export."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "accessible-pdf, pdf-ua, tagged-pdf, weasyprint, verapdf, accessibility"

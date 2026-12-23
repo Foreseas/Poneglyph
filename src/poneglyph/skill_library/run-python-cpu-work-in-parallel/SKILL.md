@@ -3,8 +3,8 @@ name: run-python-cpu-work-in-parallel
 description: "use this when CPU-bound Python loops need several cores. Choose ProcessPoolExecutor, handle spawn and forkserver start methods, batch picklable work and avoid excessive native threads or queued results."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "python-multiprocessing, process-pool, pickling, parallelism, oversubscription"

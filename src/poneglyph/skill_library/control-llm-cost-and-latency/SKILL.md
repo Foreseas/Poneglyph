@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "llm-cost, latency, prompt-caching, model-routing, batch-api, tokens, llm-ops"
   example-task: "Our RAG assistant costs 4x the budget and p95 latency is 12s. Reduce both without hurting answer quality."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

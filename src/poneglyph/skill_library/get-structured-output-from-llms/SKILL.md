@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "structured-output, json-schema, llm, pydantic, extraction, function-calling, validation"
   example-task: "We extract invoice fields with an LLM by asking for JSON in the prompt; 5% of responses fail to parse or invent fields. Make it reliable."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -8,7 +8,7 @@ metadata:
   example-task: "Our CI uses pip --extra-index-url for a private index, pins GitHub Actions by @v4 tags, publishes to PyPI with a long-lived token, and a workflow uses pull_request_target with actions/checkout of the PR head to run tests against a private registry. Design hash-pinned lockfiles, sole-index or scoped resolution against dependency confusion, SHA-pinned actions, OIDC trusted publishing with provenance, pull_request vs privileged split to avoid pwn requests, and what SLSA/Sigstore verify vs what xz shows they cannot."
   resources: "references/supply-chain-integrity-tables.md, references/background.md"
   status: "unverified"
-  verified-by: "GitHub Actions secure-use and dependency-caching docs, npm package-lock.json and npm audit docs read 2026-12-12; earlier lab runs for the Python parts"
+  basis: "GitHub Actions secure-use and dependency-caching docs, npm package-lock.json and npm audit docs read 2026-12-12; earlier lab runs for the Python parts"
   not-checked: "Renovate and Dependabot cooldown option names; specific scanner detection rates; pnpm and yarn lockfile formats"
 ---
 # Secure software supply chain

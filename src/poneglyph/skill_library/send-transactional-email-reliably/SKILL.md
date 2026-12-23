@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "transactional-email, email-delivery, bounces, suppression-list, list-unsubscribe, esp, smtp"
   example-task: "Our app sends emails synchronously in request handlers; when the ESP is slow requests time out, some users get duplicates, and we keep emailing hard-bounced addresses. Fix the email pipeline."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

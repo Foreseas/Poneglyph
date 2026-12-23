@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, code-editing, test-execution"
   example-task: "This 600-line InvoiceService.process() has no tests, news up its own database client and calls a static TaxTable; I need to add a late-fee rule and fix a rounding bug without breaking the monthly reports finance builds on its output."
   resources: "references/dependency-breaking.md, references/background.md"
-  status: "verified"
-  verified-by: "previous library text (Feathers seams, Mikado, branch by abstraction, GitHub Scientist); mutation tool pages for Stryker, mutmut and PIT opened 2026-12-12; rollback guidance is engineering practice, not a cited source; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  basis: "previous library text (Feathers seams, Mikado, branch by abstraction, GitHub Scientist); mutation tool pages for Stryker, mutmut and PIT opened 2026-12-12; rollback guidance is engineering practice, not a cited source; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "current versions of the named testing tools; behaviour of approval tools' update flags"
 ---
 

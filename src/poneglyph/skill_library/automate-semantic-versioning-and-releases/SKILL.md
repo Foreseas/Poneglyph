@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "semver, release-automation, conventional-commits, changelog, release-please, changesets, versioning"
   example-task: "We publish an npm library and version by hand; changelogs are missing and we shipped a breaking change as a patch. Automate releases."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

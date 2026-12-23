@@ -3,8 +3,8 @@ name: track-application-errors
 description: "use this when browser errors arrive ungrouped, duplicated, minified or with sensitive context. Configure Sentry JavaScript error sampling, release IDs, fingerprints, source map upload and pre-send filtering."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "error-tracking, sentry, source-maps, sampling, grouping, data-scrubbing"

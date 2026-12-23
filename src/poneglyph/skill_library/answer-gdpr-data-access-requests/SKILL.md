@@ -3,8 +3,8 @@ name: answer-gdpr-data-access-requests
 description: "use this when an organisation, shop, club or freelancer receives a request from a person who wants to know what personal data is held about them and wants a copy (data subject access request under GDPR Art. 15), or when someone drafts such a request: deadline and extension, identity checks without over-collecting, what the answer must contain, the free first copy, protecting other people's data, and when a request may be refused. Not for deleting data or retention periods, and not for security breaches."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, gdpr, dsgvo, auskunftsersuchen, data-subject-access-request, art-15, datenauskunft, privacy, auskunft-personenbezogene-daten"

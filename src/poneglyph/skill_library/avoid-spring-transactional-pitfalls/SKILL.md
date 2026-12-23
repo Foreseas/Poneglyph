@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "spring-transactional, transactions, spring-boot, self-invocation, rollback, jpa, java"
   example-task: "A service method calls its own @Transactional method and nothing rolls back on errors; another transaction wraps an HTTP call and exhausts the connection pool. Fix them."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "reverse-proxy, nginx, timeouts, 502, 504, keepalive, load-balancer"
   example-task: "Users see random 502s behind ALB -> nginx -> gunicorn and large uploads fail with 413. Fix the timeouts and limits."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 14/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 14/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -8,7 +8,7 @@ metadata:
   example-task: "Payments went latent and filled our shared executor; catalog and cart APIs died too. Add per-dependency semaphore or thread-pool bulkheads so payments saturates only its compartment, reject when full, keep catalog healthy, and do not enlarge pools during the incident."
   resources: "references/bulkhead-tables.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (Nygard bulkheads, Azure bulkhead pattern); Resilience4j, Polly v8 and HTTP client pool behaviour from general knowledge, not re-read in this pass"
+  basis: "previous library text (Nygard bulkheads, Azure bulkhead pattern); Resilience4j, Polly v8 and HTTP client pool behaviour from general knowledge, not re-read in this pass"
   not-checked: "current default values of Resilience4j and Apache HttpClient pools"
 ---
 

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "go-modules, go-mod, semantic-import-versioning, goprivate, replace-directive, golang, dependencies"
   example-task: "We need to release v2 of our Go library with breaking changes, use a private GitHub module in CI, and pin the Go toolchain. How?"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "sql-null, three-valued-logic, not-in, not-exists, is-distinct-from, aggregates, sql"
   example-task: "Report 'customers without orders' returns zero rows since a NULL customer_id appeared in orders. Fix this and audit similar queries."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

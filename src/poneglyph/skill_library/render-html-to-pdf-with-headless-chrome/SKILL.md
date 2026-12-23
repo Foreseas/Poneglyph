@@ -3,8 +3,8 @@ name: render-html-to-pdf-with-headless-chrome
 description: "use this when generating PDFs such as invoices, reports or tickets from HTML with headless Chrome or Chromium through Puppeteer, Playwright or the DevTools printToPDF command: print media and @page size and margins, page breaks and repeating table headers, backgrounds and colours, header and footer templates with page numbers, waiting for fonts and data, fonts in containers, sandboxing untrusted HTML, and throughput. Not for PDF/UA accessibility validation (generate-accessible-pdf-documents) or print-shop files with bleed and CMYK (prepare-print-ready-pdfs)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pdf-generation, html-to-pdf, headless-chrome, chromium, puppeteer, playwright, print-css, page-breaks, invoice-pdf, reporting"

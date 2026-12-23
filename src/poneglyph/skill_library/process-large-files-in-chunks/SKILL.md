@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "large-files, streaming, chunking, pandas-chunksize, duckdb, polars, memory"
   example-task: "A 30 GB CSV needs aggregation by customer; pandas.read_csv runs out of memory on a 16 GB machine. Process it efficiently."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

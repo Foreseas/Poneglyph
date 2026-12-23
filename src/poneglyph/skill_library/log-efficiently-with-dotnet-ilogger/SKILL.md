@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "ilogger, dotnet-logging, structured-logging, loggermessage, serilog, log-levels, csharp"
   example-task: "Our .NET services log with $\"...\" interpolation everywhere, debug logs cost CPU even when disabled, and Seq shows no structured properties. Fix logging."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "asset-versioning, cache-busting, content-hash, cache-control-immutable, cdn, deploys, static-assets"
   example-task: "After each deploy some users get a blank page with ChunkLoadError, and our CSS is re-downloaded on every page view. Fix asset caching."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

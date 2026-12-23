@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "mutation-testing, stryker, pitest, mutmut, cargo-mutants, test-quality, coverage"
   example-task: "Coverage is 92% but bugs keep slipping through in pricing code. Measure test strength with mutation testing and fix weak tests."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

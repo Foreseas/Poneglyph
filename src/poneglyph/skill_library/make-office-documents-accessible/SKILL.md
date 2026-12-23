@@ -3,8 +3,8 @@ name: make-office-documents-accessible
 description: "use this when a Word document, PowerPoint deck or Excel workbook (or the PDF exported from it) must be usable with screen readers and keyboard, for example for public bodies, schools, customers or the European Accessibility Act: real heading styles, alt text, simple tables with header rows, slide titles and reading order, meaningful link text, colour and contrast, document language and title, running the built-in accessibility checker, and exporting a tagged PDF. Not for web pages or app widgets (build-accessible-custom-widgets) and not for PDFs generated from HTML code (generate-accessible-pdf-documents)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, accessibility, barrierefreiheit, word, powerpoint, excel, tagged-pdf, accessibility-checker, screen-reader"

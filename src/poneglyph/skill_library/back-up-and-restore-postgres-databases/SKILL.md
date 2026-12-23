@@ -3,8 +3,8 @@ name: back-up-and-restore-postgres-databases
 description: "use this when setting up, choosing or testing PostgreSQL backups and restores: pg_dump formats and what they leave out (roles, tablespaces), pg_dumpall globals, parallel dump and restore, version rules, restore options, physical base backups with WAL archiving for point-in-time recovery, incremental backups in PostgreSQL 17, backup tools, verification and regular restore drills. Not for major version upgrades (upgrade-postgres-major-versions) or anonymised copies for test environments (anonymize-data-for-non-production)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "postgres, postgresql, backup, restore, pg-dump, pg-restore, pitr, wal-archiving, pg-basebackup, disaster-recovery, database"

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "workload-identity, oidc, github-actions-oidc, irsa, federation, keyless, cloud-credentials"
   example-task: "Replace the AWS_ACCESS_KEY_ID secret in our GitHub Actions deploy workflow with OIDC federation, restricted to the main branch of our repo."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

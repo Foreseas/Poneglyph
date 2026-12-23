@@ -6,8 +6,8 @@ metadata:
   tags: "llm-evaluation, eval, pairwise-comparison, llm-grader, grader, blind-test, position-bias, length-bias, self-preference, holdout, sign-test, regression, prompt-change, model-comparison, ab-test"
   requires: "code-reading"
   example-task: "We changed the system prompt; the same model graded old and new answers 1-10 on 15 questions and the new prompt won 9. Is that convincing and how should we test instead?"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   sources: "MT-Bench / Chatbot Arena paper (Zheng et al. 2023) on position, verbosity and self-enhancement bias; binomial sign test arithmetic"
   not-checked: "grader-specific bias sizes for current models"
 ---

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "long-running-operation, async-api, 202-accepted, job-status, polling, retry-after"
   example-task: "Generating a PDF report takes 3 minutes and our gateway cuts requests at 30s. Redesign the endpoint as an async job API."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

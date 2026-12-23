@@ -8,7 +8,7 @@ metadata:
   example-task: "Our order service saves the order in Postgres and then publishes OrderPlaced to Kafka; sometimes shipping never hears about an order, and once it shipped an order whose transaction had rolled back. Make the event delivery reliable."
   resources: "references/relay-recipes.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text; Postgres sequence and replication-slot behaviour, Debezium outbox event router and Kafka producer idempotence from general knowledge, not re-read in this pass"
+  basis: "previous library text; Postgres sequence and replication-slot behaviour, Debezium outbox event router and Kafka producer idempotence from general knowledge, not re-read in this pass"
   not-checked: "Debezium configuration keys in the current release"
 ---
 

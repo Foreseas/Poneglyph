@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "streaming, chunked-transfer, http-streaming, backpressure, nginx-buffering, ndjson, export"
   example-task: "Our CSV export builds a 2 GB string in memory and the pod gets OOM-killed. Stream it from the database to the client."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

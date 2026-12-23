@@ -8,7 +8,7 @@ metadata:
   example-task: "Our orders list endpoint uses page and per_page with LIMIT/OFFSET sorted by created_at DESC. Deep pages take seconds, the mobile infinite scroll shows the same orders twice when new ones arrive, and the nightly export sometimes misses rows. Redesign the pagination so it is fast and complete."
   resources: "references/keyset-recipes.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (Winand, Use The Index, Luke); database behaviour from general knowledge of Postgres and MySQL docs and the Relay connection spec, not re-read in this pass"
+  basis: "previous library text (Winand, Use The Index, Luke); database behaviour from general knowledge of Postgres and MySQL docs and the Relay connection spec, not re-read in this pass"
   not-checked: "MySQL 8.x optimizer handling of row constructors per minor version"
 ---
 

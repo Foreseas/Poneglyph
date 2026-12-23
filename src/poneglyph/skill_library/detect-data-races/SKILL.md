@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "data-race, race-detector, threadsanitizer, go-race, concurrency-bugs, tsan, memory-model"
   example-task: "Our Go service sometimes panics with 'concurrent map writes' and counters are off. Find all races and fix them."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

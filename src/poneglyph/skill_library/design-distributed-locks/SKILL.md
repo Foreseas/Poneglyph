@@ -8,7 +8,7 @@ metadata:
   example-task: "Our nightly billing job takes a Redis SET NX lock with a 30 s TTL, but last month two workers both charged the same customers after one of them stalled; make the job safe to run on several nodes."
   resources: "references/fencing-protocols.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (Kleppmann fencing analysis, lease protocols); Redis, Postgres and PgBouncer behaviour from general knowledge, not re-read in this pass"
+  basis: "previous library text (Kleppmann fencing analysis, lease protocols); Redis, Postgres and PgBouncer behaviour from general knowledge, not re-read in this pass"
   not-checked: "current Redis and etcd client library helpers"
 ---
 

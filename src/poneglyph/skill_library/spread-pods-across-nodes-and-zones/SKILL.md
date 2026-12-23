@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "topology-spread, pod-anti-affinity, kubernetes-scheduling, availability-zones, taints-tolerations, pdb, high-availability"
   example-task: "All 3 replicas of our API landed on one node and a node drain took the service down. Make placement and drains safe."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

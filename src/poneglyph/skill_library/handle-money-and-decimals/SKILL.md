@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, test-execution"
   example-task: "Our shop stores prices as float in Postgres and computes cart totals in JavaScript numbers; finance reports invoices whose VAT does not equal the sum of line VAT, a three-way split payout that loses a cent, Japanese customers charged 100 times too little through Stripe, and partial refunds that do not match the original discount. Fix the representation, rounding rules, allocation and provider conversion, migrate existing data, and add tests that would have caught each bug."
   resources: "references/money-decision-tables.md, references/knowledge.md, references/method-and-failure-modes.md"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without and 19/20 with the previous version"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without and 19/20 with the previous version"
 ---
 
 # Handle money and decimals

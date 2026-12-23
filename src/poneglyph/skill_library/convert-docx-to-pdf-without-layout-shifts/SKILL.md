@@ -3,8 +3,8 @@ name: convert-docx-to-pdf-without-layout-shifts
 description: "use this when a Word or DOCX document must become a PDF that looks exactly like the original, or a PDF export shows wrong fonts, shifted lines, changed page breaks, missing pages or visible comments: font embedding and font licences, Save as PDF options including PDF/A, avoiding print-to-PDF drivers and online converters, LibreOffice headless conversion with metric-compatible fonts, and how to verify the result. Not for print-shop files with bleed (prepare-print-ready-pdfs) or generated accessible PDFs (generate-accessible-pdf-documents)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, docx, pdf-export, font-embedding, pdf-a, libreoffice, font-substitution, schriftart, pdf-konvertieren"

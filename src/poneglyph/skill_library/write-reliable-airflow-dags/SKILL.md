@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "airflow, dags, data-orchestration, catchup, backfill, sensors, xcom"
   example-task: "Our Airflow scheduler is slow, a DAG backfilled 300 runs after a start_date change, and tasks using datetime.now() produce wrong data on reruns. Fix the DAGs."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

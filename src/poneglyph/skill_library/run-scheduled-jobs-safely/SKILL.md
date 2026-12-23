@@ -6,8 +6,8 @@ metadata:
   tags: "cron, crontab, cronjob, kubernetes-cronjob, scheduler, scheduled-job, nightly-job, batch-job, concurrencypolicy, startingdeadlineseconds, overlap, flock, dst, daylight-saving, idempotent-job, missed-run, catch-up, heartbeat, dead-mans-switch"
   requires: "code-reading"
   example-task: "A nightly billing crontab runs on two servers at 02:00 Europe/Berlin and bills now minus 24 hours; customers were billed twice once and one March day was never billed. Redesign it as a Kubernetes CronJob."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   sources: "Kubernetes CronJob docs (concurrencyPolicy, startingDeadlineSeconds, timeZone, idempotency note), crontab(5) man page (day-of-month/day-of-week rule, percent sign), cronie DST handling"
   not-checked: "systemd timers in depth; cloud scheduler products"
 ---

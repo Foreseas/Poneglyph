@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "grpc, deadlines, retries, service-config, status-codes, keepalive, protobuf"
   example-task: "Our gRPC calls have no deadline and hang forever when a downstream stalls; retries are done in a loop on any error. Fix deadlines and retry policy."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

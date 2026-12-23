@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "audit-log, tamper-evident, hash-chain, append-only, compliance, worm, object-lock"
   example-task: "Compliance wants an audit log of all permission changes and payouts that admins cannot quietly edit. Design storage and verification."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -3,8 +3,8 @@ name: plan-a-household-budget
 description: "use this when someone wants to set up or fix a monthly household or personal budget: measuring real spending first, net income and irregular income, fixed versus variable costs, sinking funds for annual bills, choosing between the 50/30/20 split, zero-based budgeting, envelopes or pay-yourself-first, emergency fund and high-interest debt priorities, splitting shared costs, and a spreadsheet layout with monthly review. General money basics only; not tax filing, investment selection or writing invoices."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "personal-finance, household-budget, budgeting, 50-30-20, zero-based-budget, sinking-fund, emergency-fund, haushaltsbudget, haushaltsplan, finanzen"

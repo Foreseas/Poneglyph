@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "rsync, file-sync, backups, deploys, delete, dry-run, linux"
   example-task: "Our deploy script rsyncs build/ to the server with --delete; once it wiped the uploads folder. Make the sync safe."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

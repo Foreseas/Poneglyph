@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "websocket, cswsh, socket-io, origin-check, realtime, authentication, rate-limit"
   example-task: "Our chat uses cookies for the WebSocket handshake and no Origin check; a pentest showed another site can read messages. Fix it and add limits."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -3,8 +3,8 @@ name: analyze-split-test-results
 description: "use this when someone ran or plans an online experiment that compares two or more versions of a page, email, price or feature (split test, controlled experiment, conversion test) and asks whether the result is significant, how long to run it, or which variant won: sample size and minimum detectable effect, fixed horizon versus peeking, sample ratio mismatch, guardrail metrics, multiple variants and metrics, and how to report uncertainty. Not for general statistics on survey or lab data (choose-statistical-tests-for-comparisons) and not for setting up analytics links."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "data-analysis, split-test, experiment, conversion-rate, statistical-significance, sample-size, srm, experimentation, testauswertung"

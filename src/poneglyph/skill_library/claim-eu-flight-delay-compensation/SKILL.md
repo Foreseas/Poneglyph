@@ -3,8 +3,8 @@ name: claim-eu-flight-delay-compensation
 description: "use this when a flight was delayed, cancelled or overbooked and someone wants to know or claim their rights under EU Regulation 261/2004: whether the flight is covered, the 3-hour arrival delay rule, compensation of 250, 400 or 600 euros by distance, the 50 percent reduction after rerouting, extraordinary circumstances (weather, air traffic control, strikes, technical faults), care and refund rights, connecting flights, the written claim and where to escalate. Not for booking or comparing fares."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 17/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 17/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "air-travel, flight-delay, eu261, air-passenger-rights, compensation, cancellation, overbooking, flugverspaetung, entschaedigung, fluggastrechte"

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "ef-core, entity-framework, orm, n-plus-one, asnotracking, split-query, dotnet"
   example-task: "Our EF Core order list endpoint takes 4 seconds and the logs show hundreds of queries per request. Optimize the data access."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

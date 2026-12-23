@@ -3,8 +3,8 @@ name: diagnose-disk-space-exhaustion
 description: "use this when a Linux write fails with ENOSPC or No space left on device. Reconcile df and du, check inode pressure, find deleted files held open and measure the journal before reclaiming space."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "disk-space-exhaustion, enospc, linux, inodes, lsof, journald"
   example-task: "Writes fail under /var even though the visible files look small. Find what is holding the space."

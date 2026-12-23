@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "github-actions, workflows, reusable-workflows, composite-actions, matrix, ci-cd, yaml"
   example-task: "We copy the same 80-line build job into 12 repositories. Refactor into reusable workflows and fix our broken if: conditions."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "ci-cache, github-actions-cache, lockfile, docker-layer-cache, buildkit, restore-keys, ci-performance"
   example-task: "Our GitHub Actions workflow takes 14 minutes, mostly npm install and docker build. Add correct caching."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

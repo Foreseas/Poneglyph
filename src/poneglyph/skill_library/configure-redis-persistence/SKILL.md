@@ -3,8 +3,8 @@ name: configure-redis-persistence
 description: "use this when setting Redis RDB snapshots, append-only files or per-write durability. Convert a live RDB deployment safely, budget rewrite headroom and prove restart recovery with WAITAOF and a restore drill."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "redis-persistence, rdb, aof, fsync, recovery"
   example-task: "Which settings let us acknowledge orders only after local persistence while keeping hourly recovery copies?"

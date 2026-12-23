@@ -3,8 +3,8 @@ name: write-in-persuasive-tone
 description: "use this when text must convince someone to act: sales and promotional copy, fundraising appeals, proposals, pitches, offers, product pages, calls to action. Covers argument structure, proof and specificity, keeping claim conditions, and legal limits on fake urgency, price-reduction claims and reviews or testimonials (EU and US). Not for neutral instructions or relationship messages (sibling tones: plain technical, warm conversational); for a full page structure use the landing page copy skill."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "writing-tone"
   variant: "marketing"

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "go-gotchas, nil-interface, slices, loop-variable, defer, golang, code-review"
   example-task: "Code review of a Go service: an error check fails although no error occurred, appended slices change each other, and deferred file closes pile up. Explain and fix."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

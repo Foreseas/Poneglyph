@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "rag, retrieval, embeddings, vector-search, hybrid-search, reranking, chunking"
   example-task: "Our support chatbot answers from 20k help articles but often misses exact error codes and product names. Improve retrieval."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

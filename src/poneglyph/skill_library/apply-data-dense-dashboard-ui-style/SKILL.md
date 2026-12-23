@@ -3,8 +3,8 @@ name: apply-data-dense-dashboard-ui-style
 description: "use this when designing analytics or operations dashboards, admin consoles, trading screens and data tables that must show a lot of data at once: compact spacing, tabular numerals, KPI cards, chart and color rules, status without color alone, target sizes in dense layouts. Not for marketing pages or calm low-density tools (sibling styles: minimal Swiss, Material 3)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "ui-visual-style"
   variant: "dashboard-data-dense"

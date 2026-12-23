@@ -6,8 +6,8 @@ metadata:
   tags: "tls, ssl, certificate, x509, acme, lets-encrypt, certbot, renewal, certificate-expiry, private-ca, ca-bundle, certificate-chain, intermediate, san, wildcard, verify-false, insecureskipverify, truststore, caa, ari, short-lived-certificates"
   requires: "code-reading"
   example-task: "A developer fixed SSL errors with verify=False for calls to services on our private CA, and last year a silently failed certbot renewal took the public site down; design certificate management for 2026 and later."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   sources: "CA/Browser Forum ballot SC-081 (validity reduction schedule), Let's Encrypt announcements (end of expiry emails 2025, OCSP end 2025), RFC 8555 ACME, RFC 9773 ACME Renewal Information, Python requests and ssl docs, Node.js NODE_EXTRA_CA_CERTS docs"
   not-checked: "exact dates of future Let's Encrypt default lifetime changes; every language's trust store behaviour"
 ---

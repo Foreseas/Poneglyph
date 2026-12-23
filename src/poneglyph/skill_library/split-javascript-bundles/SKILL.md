@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "code-splitting, bundle-size, dynamic-import, tree-shaking, webpack, vite, web-performance"
   example-task: "Our React SPA's main bundle is 2.8 MB; the chart library and admin pages load for every visitor. Split the bundle."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -3,8 +3,8 @@ name: write-sql-window-functions-correctly
 description: "use this when writing or debugging SQL that uses window functions (OVER, PARTITION BY, ROW_NUMBER, RANK, LAG, LEAD, FIRST_VALUE, LAST_VALUE, running totals, moving averages, top-N per group, percent of total) in PostgreSQL, SQL Server, MySQL 8, SQLite, BigQuery, Snowflake or DuckDB and the results look wrong or duplicated: default frame behaviour with ORDER BY, ROWS versus RANGE, ties and deterministic ordering, filtering on window results, gaps in time series, NULL ordering, and indexes. Not for query plan tuning in general (tune-sql-indexes-and-query-plans)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, sql, window-functions, row-number, running-total, lag-lead, top-n-per-group, analytics-sql, fensterfunktionen"

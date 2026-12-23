@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "input-validation, zod, pydantic, schema-validation, json, api, coercion"
   example-task: "Our FastAPI endpoints accept extra fields and silently coerce '1' to True; a client set is_admin via an unknown field passed to the ORM. Make validation strict."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

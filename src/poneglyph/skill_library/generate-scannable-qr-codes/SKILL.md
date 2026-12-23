@@ -3,8 +3,8 @@ name: generate-scannable-qr-codes
 description: "use this when generating QR codes in code or graphics tools for print, packaging, posters, invoices, tickets, Wi-Fi access or screens and they must scan reliably: error correction levels, quiet zone, print size versus scanning distance, contrast and inverted colours, logos in the middle, vector output, static versus redirect codes, payload formats for URLs, Wi-Fi and contact cards, and the EPC payment QR code for SEPA transfers on invoices. Not for responsive image delivery (serve-responsive-images-efficiently)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "integrations, qr-code, error-correction, epc-qr, girocode, sepa-transfer, print-output, barcode, qr-code-erstellen"

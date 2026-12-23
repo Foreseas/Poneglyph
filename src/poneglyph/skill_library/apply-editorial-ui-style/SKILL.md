@@ -3,8 +3,8 @@ name: apply-editorial-ui-style
 description: "use this when reading content should look editorial or magazine-like: long-form articles, essays, case studies, newsletters on the web, publication homepages with strong serif typography, comfortable measure, figures, pull quotes and drop caps. Covers type and grid tokens, text-wrap, drop-cap support, pull-quote and reading-order accessibility. Not for app UIs, tools or analytics (sibling styles: Material 3, minimal Swiss, data-dense dashboard)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "ui-visual-style"
   variant: "editorial"

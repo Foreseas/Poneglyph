@@ -5,8 +5,8 @@ metadata:
   version: "1.0.2"
   tags: "aspnetcore-configuration, ioptions, user-secrets, environment-variables, key-vault, options-validation, dotnet, configuration-binder, fail-fast, startup-validation"
   example-task: "Our ASP.NET Core app keeps connection strings in appsettings.json in git, and misconfigured options only fail at the first request. Fix configuration."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without and 18/20 with the previous version"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without and 18/20 with the previous version"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

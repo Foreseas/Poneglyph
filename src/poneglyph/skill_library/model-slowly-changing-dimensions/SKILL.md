@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "scd, slowly-changing-dimensions, data-warehouse, dbt-snapshots, type-2, dimensional-modeling, history"
   example-task: "Revenue by customer segment changes retroactively when customers change segment. Model customer history correctly."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

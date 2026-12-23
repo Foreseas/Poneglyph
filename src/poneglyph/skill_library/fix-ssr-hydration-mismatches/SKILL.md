@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "hydration, ssr, nextjs, react, hydration-mismatch, server-rendering, nuxt"
   example-task: "Next.js logs 'Text content does not match server-rendered HTML' on pages showing relative times and the user's locale. Fix the mismatches."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

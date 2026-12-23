@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "backgroundservice, hosted-services, dotnet-worker, periodictimer, channels, graceful-shutdown, csharp"
   example-task: "Our BackgroundService crashed the whole web app after a transient DB error, and on shutdown in-flight jobs are cut. Rewrite it robustly."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

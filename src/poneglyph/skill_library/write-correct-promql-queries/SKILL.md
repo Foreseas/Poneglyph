@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "promql, prometheus, rate, alerting-rules, recording-rules, grafana, metrics-queries"
   example-task: "Our alert sum(rate(...)) fires randomly and the error ratio panel shows values over 100%. Fix the PromQL."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

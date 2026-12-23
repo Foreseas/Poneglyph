@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, test-execution"
   example-task: "Our app stores passwords as sha256(password + email), users can change their email, and we cannot force two million resets. Design the migration to Argon2id, the stored format, the login flow, reset-token storage and the tests."
   resources: "references/password-storage-tables.md, references/legacy-hash-migration.md, references/hashing-pitfalls.md"
-  status: "verified"
-  verified-by: "OWASP Password Storage and Forgot Password cheat sheets, pyca/bcrypt changelog, Spring Security password-storage docs, read 2026-12-12; earlier local measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without and 18/20 with the previous version"
+  status: "unverified"
+  basis: "OWASP Password Storage and Forgot Password cheat sheets, pyca/bcrypt changelog, Spring Security password-storage docs, read 2026-12-12; earlier local measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without and 18/20 with the previous version"
   not-checked: "library behaviour other than pyca/bcrypt 5.x and argon2-cffi 25.1.0; Django and ASP.NET Identity default iterations"
 ---
 

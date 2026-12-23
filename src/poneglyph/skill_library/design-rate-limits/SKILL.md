@@ -8,7 +8,7 @@ metadata:
   example-task: "One customer's runaway script keeps flooding our public API and slows it down for everyone; add per-key rate limits that don't break normal batch users."
   resources: "references/algorithm-math.md, references/background.md"
   status: "partial"
-  verified-by: "IETF draft-ietf-httpapi-ratelimit-headers-12 read 2026-12-12; previous library text (Stripe limiter layers, GCRA); nginx and Envoy behaviour from general knowledge"
+  basis: "IETF draft-ietf-httpapi-ratelimit-headers-12 read 2026-12-12; previous library text (Stripe limiter layers, GCRA); nginx and Envoy behaviour from general knowledge"
   not-checked: "nginx and Envoy documentation not re-read in this pass"
 ---
 

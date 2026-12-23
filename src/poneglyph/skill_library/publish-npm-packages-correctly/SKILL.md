@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "npm-publish, package-json, exports, peer-dependencies, provenance, typescript-library, nodejs"
   example-task: "Publish our internal TypeScript utility as a public npm package: correct ESM/CJS entry points and types, no source maps of private code or .env files, with provenance."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

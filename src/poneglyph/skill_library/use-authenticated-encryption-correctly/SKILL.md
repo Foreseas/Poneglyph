@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "authenticated-encryption, aead, aes-gcm, chacha20-poly1305, nonce, encryption, cryptography"
   example-task: "Encrypt the ssn column with a key from KMS; current code uses AES-CBC with a fixed IV and no MAC. Make it safe and allow future key rotation."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

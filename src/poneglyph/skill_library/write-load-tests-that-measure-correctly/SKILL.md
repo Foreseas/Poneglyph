@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "load-testing, k6, coordinated-omission, open-model, percentiles, gatling, performance-testing"
   example-task: "Our load test with 100 virtual users shows p99 of 200ms, but production at the same request rate has multi-second p99. Fix the load test."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

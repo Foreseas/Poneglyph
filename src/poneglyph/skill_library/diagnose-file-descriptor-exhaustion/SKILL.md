@@ -3,8 +3,8 @@ name: diagnose-file-descriptor-exhaustion
 description: "use this when open, socket or accept fails with Too many open files. Distinguish EMFILE from ENFILE, inspect the running worker's RLIMIT_NOFILE, separate leaks from demand and size a systemd limit."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "file-descriptor-exhaustion, emfile, enfile, linux, systemd, resource-limits"
   example-task: "After several hours the API stops accepting connections. Find the leaking resource or justify a higher limit."

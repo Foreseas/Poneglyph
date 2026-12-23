@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "mongodb, document-model, embedding, schema-design, esr-rule, shard-key, indexes"
   example-task: "Our MongoDB orders collection embeds all status events in an array; some documents near 16 MB and updates got slow. Redesign the schema and indexes."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

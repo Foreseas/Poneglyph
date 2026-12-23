@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "python-logging, logging-config, dictconfig, propagation, structured-logging, uvicorn, python"
   example-task: "Our FastAPI app logs every message twice, some module loggers print nothing, and stack traces are missing in errors. Fix logging setup."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

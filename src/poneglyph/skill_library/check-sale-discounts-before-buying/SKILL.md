@@ -3,8 +3,8 @@ name: check-sale-discounts-before-buying
 description: "use this when judging whether a sale, Black Friday deal, strike-through price or bulk pack is a real saving: the EU 30-day lowest prior price rule for announced reductions, what it does not cover (recommended retail price, competitor comparisons), unit prices per kilogram or litre, total price with shipping, price-history checks and a comparison table across shops. Not for choosing which product to buy on features and not for household budgeting (plan-a-household-budget)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, price-comparison, discount, sale, black-friday, unit-price, price-history, omnibus-directive, grundpreis, streichpreis, rabatt"

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "totp, 2fa, mfa, rfc6238, authenticator, recovery-codes, otp"
   example-task: "Add optional TOTP 2FA to our Flask app: enrollment with QR code, login challenge, recovery codes, and make sure a stolen password alone cannot get a session."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

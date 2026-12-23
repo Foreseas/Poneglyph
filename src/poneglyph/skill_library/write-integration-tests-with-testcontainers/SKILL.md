@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "testcontainers, integration-testing, docker, test-database, pytest, junit, ci"
   example-task: "Our repository tests use SQLite in-memory but production is PostgreSQL; a JSONB query bug reached production. Switch to Testcontainers."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

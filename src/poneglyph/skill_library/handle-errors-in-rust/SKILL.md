@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "rust-errors, thiserror, anyhow, result, error-handling, rust, error-context"
   example-task: "Our Rust CLI uses unwrap() everywhere and a library crate returns Box<dyn Error> strings. Restructure error handling."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -8,7 +8,7 @@ metadata:
   example-task: "We want to replace the boolean verified field on bank accounts with a status enum, rename customer_name to name and add pagination to the list endpoint, but mobile apps from last year and partner integrations still call the API and consume our webhooks. Plan and implement the change without breaking any of them."
   resources: "references/change-classification.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (AIP-180, Hyrum's law, Stripe versioning); tool commands and RFC 8594 / RFC 9745 from general knowledge, not re-read in this pass"
+  basis: "previous library text (AIP-180, Hyrum's law, Stripe versioning); tool commands and RFC 8594 / RFC 9745 from general knowledge, not re-read in this pass"
   not-checked: "current CLI flags of buf, oasdiff and GraphQL Inspector"
 ---
 

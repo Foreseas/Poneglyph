@@ -3,8 +3,8 @@ name: plan-strength-training-splits
 description: "use this when someone asks for a weight-training or muscle-building plan, a gym split such as push/pull/legs, upper/lower or full body, or how to fit training into 2-6 days a week: weekly sets per muscle, training each muscle about twice a week, rep ranges and effort near failure, rest times, progression, deloads, protein and when to get medical clearance. Not for running, cycling or endurance plans."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "fitness, strength-training, hypertrophy, workout-split, push-pull-legs, upper-lower, full-body, progressive-overload, trainingsplan, muskelaufbau, krafttraining"

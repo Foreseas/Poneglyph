@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, test-execution"
   example-task: "Our booking app stores every appointment as a UTC timestamp, runs reminder jobs from cron in Europe/Berlin and computes 'tomorrow' by adding 86400 seconds; users report reminders an hour off after the clock change, a nightly job that ran twice, and birthdays shown a day early in the US. Fix the data model, the arithmetic and the scheduler and add tests that would have caught it."
   resources: "references/time-decision-tables.md, references/background.md"
-  status: "verified"
-  verified-by: "Python datetime docs (aware arithmetic) read 2026-12-12 and zoneinfo behaviour measured on Python 3.13 the same day; earlier measurements and RFC 9557 notes unchanged; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  basis: "Python datetime docs (aware arithmetic) read 2026-12-12 and zoneinfo behaviour measured on Python 3.13 the same day; earlier measurements and RFC 9557 notes unchanged; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "pytz and dateutil tz behaviour; Temporal and Java behaviour not re-run; tzdata versions on other hosts"
 ---
 # Handle time and time zones

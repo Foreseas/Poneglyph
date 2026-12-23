@@ -6,8 +6,8 @@ metadata:
   tags: "csv, csv-export, csv-injection, formula-injection, excel, spreadsheet, rfc-4180, utf-8-bom, delimiter, semicolon, leading-zeros, xlsx, data-export, python-csv, newline"
   requires: "code-reading"
   example-task: "Our admin panel exports support tickets with subject, body, customer name, phone and order number as CSV for German finance staff using Excel; write the export and list what can go wrong."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 14/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 14/20 without"
   sources: "OWASP CSV Injection page, RFC 4180, Python csv module docs (newline=''), Microsoft Excel documentation on number precision and text import"
   not-checked: "Google Sheets IMPORT* function behaviour changes; Numbers on macOS"
 ---

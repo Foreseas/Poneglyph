@@ -3,8 +3,8 @@ name: prepare-cut-contour-files-for-print
 description: "use this when preparing stickers, labels, decals or sticker sheets for a printer with a cutting plotter or die: the cut line as a separate vector path on a named spot colour (for example CutContour), overprint, kiss cut versus through cut, offset and bleed around the shape, minimum corner radius and detail size, white ink for clear vinyl, and how to keep the spot colour in the exported PDF. Not for general flyer or poster print files (prepare-print-ready-pdfs)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "print-production, sticker, cut-contour, dieline, kiss-cut, die-cut, cutting-plotter, spot-colour, konturschnitt, aufkleber"

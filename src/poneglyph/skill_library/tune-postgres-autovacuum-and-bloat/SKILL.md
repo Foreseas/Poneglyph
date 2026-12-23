@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "postgres-vacuum, autovacuum, bloat, wraparound, pg-repack, dead-tuples, postgresql"
   example-task: "Our 500M-row events table grows 30% per month though rows are deleted; autovacuum never seems to finish. Diagnose and fix."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

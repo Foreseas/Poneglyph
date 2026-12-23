@@ -3,8 +3,8 @@ name: compare-loan-offers-by-effective-rate
 description: "use this when someone compares consumer credit or financing offers (personal loan, car financing, 0 % store financing, buy now pay later, overdraft versus instalment loan, mortgage offers) and wants to know which one really costs less: nominal versus effective annual rate, which costs the effective rate must include, optional insurance and fees, monthly payment and total cost calculations, early repayment and its fees, and the withdrawal right. General money basics, not regulated financial advice; not for household budgets (plan-a-household-budget)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, loan, effective-interest-rate, apr, kreditangebot, effektiver-jahreszins, annuity, consumer-credit, ratenkredit"

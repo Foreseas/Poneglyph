@@ -3,8 +3,8 @@ name: format-apa-7-references
 description: "use this when citing sources or building a reference list in APA Style 7th edition for a paper, thesis or report: in-text citations with et al., group authors and page numbers, reference formats for journal articles, books, chapters, web pages, reports and software, DOIs and URLs, missing dates or authors, secondary sources, ordering and the changes from the 6th edition. Not for other citation styles such as Harvard, MLA or Chicago and not for writing the research brief itself (write-research-briefs)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, citation, apa-7, references, bibliography, academic-writing, doi, in-text-citation, literaturverzeichnis, zitieren"

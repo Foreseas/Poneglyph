@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "i18n, localization, icu-messageformat, pluralization, intl, rtl, l10n"
   example-task: "Our app builds messages like count + ' item' + (count > 1 ? 's' : '') and formats prices with toFixed(2). Localize properly for German, Polish and Arabic."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "git-lfs, large-files, gitattributes, binary-assets, git, dvc, repository-size"
   example-task: "Our repo is 6 GB because of PSD and video files committed over years; clones take 20 minutes. Move them to LFS and keep the repo usable."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

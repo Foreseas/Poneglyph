@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "cli-design, exit-codes, stdout-stderr, json-output, tty, command-line, ux"
   example-task: "Our internal CLI prints progress and results mixed on stdout, always exits 0, and prompts even in CI. Fix the interface for scripting."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "redis, ttl, eviction, maxmemory-policy, cache, big-keys, expire"
   example-task: "Our Redis holds cache and sessions; at peak, sessions vanish and memory sits at 100%. Configure eviction and TTLs correctly."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

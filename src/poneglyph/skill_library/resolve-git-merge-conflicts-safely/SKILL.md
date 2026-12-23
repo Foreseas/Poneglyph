@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "git-merge-conflicts, rebase, rerere, zdiff3, mergetool, git, lockfiles"
   example-task: "During a rebase I took 'ours' for package-lock.json and lost upstream changes; I keep resolving the same conflicts on every rebase. How to do it right?"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

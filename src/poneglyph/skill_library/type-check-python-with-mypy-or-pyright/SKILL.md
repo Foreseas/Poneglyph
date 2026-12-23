@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "python-typing, mypy, pyright, type-hints, static-analysis, protocols, typeddict"
   example-task: "Add type checking to our 80k-line Python service without fixing 5000 errors at once, and make new code strict."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

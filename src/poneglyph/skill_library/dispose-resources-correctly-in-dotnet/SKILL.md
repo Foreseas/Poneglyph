@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "idisposable, iasyncdisposable, using, resource-management, dotnet, csharp, memory-leak"
   example-task: "Our service runs out of database connections and file handles over time; code returns streams and readers without clear ownership. Fix disposal."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

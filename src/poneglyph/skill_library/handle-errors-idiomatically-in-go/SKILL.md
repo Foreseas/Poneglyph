@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "go-errors, error-wrapping, errors-is, errors-as, sentinel-errors, golang, error-handling"
   example-task: "Our Go service compares error strings, logs every error at every layer, and loses the original cause. Refactor error handling."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

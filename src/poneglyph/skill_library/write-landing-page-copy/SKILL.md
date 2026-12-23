@@ -3,8 +3,8 @@ name: write-landing-page-copy
 description: "use this when writing or rewriting the words of a landing page, product page, sales page or signup page: headline and subheadline, value proposition, section order, proof, objections and FAQ, call-to-action labels, pricing wording. Covers how little visitors read and where attention goes, plus EU and US rules for urgency, prior prices and reviews. Not for visual layout and styling (website and ui-visual-style skills) or email and social channels (sibling channels)."
 metadata:
   version: "1.0.2"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "marketing-channel"
   variant: "landing-page"

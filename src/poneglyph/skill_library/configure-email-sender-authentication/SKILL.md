@@ -6,8 +6,8 @@ metadata:
   tags: "email, deliverability, spf, dkim, dmarc, alignment, return-path, envelope-from, bulk-sender, one-click-unsubscribe, rfc-8058, list-unsubscribe, spam, dns-txt, esp, transactional-email, newsletter"
   requires: "code-reading"
   example-task: "We send password resets through one email API and newsletters through another tool from our main domain, staff mail is on an office suite, our DNS has two SPF records and big mailbox providers now reject or spam our mail; design SPF, DKIM and DMARC."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
   sources: "RFC 7208 SPF, RFC 6376 DKIM, RFC 9989 DMARC (obsoletes RFC 7489), RFC 8058 one-click unsubscribe, Google email sender guidelines (2024 bulk sender rules), Yahoo sender requirements, Microsoft high-volume sender announcement (2025)"
   not-checked: "status of the DMARC revision (DMARCbis) as a published RFC; provider-specific thresholds after 2025"
 ---

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "kubernetes-dns, coredns, ndots, dns-latency, nodelocal-dnscache, conntrack, service-discovery"
   example-task: "Calls from our pods to api.stripe.com take an extra 5 seconds sometimes, and DNS QPS on CoreDNS is huge. Fix DNS."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -8,7 +8,7 @@ metadata:
   example-task: "Our on-call gets paged twenty times a night by error-rate and CPU alerts and still missed last week's checkout outage; replace them with alerts tied to our 99.9% availability and latency SLOs."
   resources: "references/burn-rate-math.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text and Google SRE Workbook alerting-on-SLOs burn-rate table from general knowledge, not re-read in this pass"
+  basis: "previous library text and Google SRE Workbook alerting-on-SLOs burn-rate table from general knowledge, not re-read in this pass"
   not-checked: "Sloth and Pyrra current rule output"
 ---
 

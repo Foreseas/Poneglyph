@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "pre-commit, git-hooks, husky, lint-staged, linting, formatting, secret-scanning"
   example-task: "Set up pre-commit hooks for our Python and TypeScript monorepo: formatting, linting and secret detection, enforced in CI too."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

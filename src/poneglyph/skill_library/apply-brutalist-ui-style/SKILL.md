@@ -3,8 +3,8 @@ name: apply-brutalist-ui-style
 description: "use this when a site or UI should look brutalist or neo-brutalist: raw, loud, thick black borders, hard offset shadows without blur, flat saturated colors, visible structure, system or monospace fonts. Covers tokens, CSS, contrast traps of pure primaries and motion or reading-order pitfalls. Not for calm rational layouts, nostalgic era looks or soft rounded fun (sibling styles: minimal Swiss, retro, playful)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "ui-visual-style"
   variant: "brutalism"

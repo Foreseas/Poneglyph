@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "dockerfile, multi-stage-build, docker-image, buildkit, distroless, layer-caching, container"
   example-task: "Our Node image is 1.4 GB, rebuilds everything on any code change, and bakes an npm token via ARG. Rewrite the Dockerfile."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

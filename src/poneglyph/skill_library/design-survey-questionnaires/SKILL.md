@@ -3,8 +3,8 @@ name: design-survey-questionnaires
 description: "use this when someone writes or reviews a questionnaire for customers, employees, members, students or research participants (online survey, feedback form, market research poll): question wording traps such as leading, loaded and double-barrelled items, balanced answer scales, neutral and don't-know options, question order effects, screening and branching, sample size and margin of error, response bias, pretesting, and consent and data minimisation. Not for analysing results with statistical tests (choose-statistical-tests-for-comparisons)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, survey-design, questionnaire, umfrage, fragebogen, likert-scale, sampling, margin-of-error, customer-feedback"

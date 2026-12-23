@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "kafka, partitioning, message-key, ordering, replication, min-insync-replicas, log-compaction"
   example-task: "Design topics for order events: per-order ordering needed, 20k msg/s peak, must not lose acknowledged writes."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

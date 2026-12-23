@@ -3,8 +3,8 @@ name: estimate-project-durations-with-ranges
 description: "use this when someone must say how long a project, renovation, thesis, event preparation, product launch or other multi-step piece of work will take, or when a deadline estimate keeps slipping: breaking work down, three-point and range estimates, reference-class data from past projects, why task padding fails and where to put buffers, adding up uncertain tasks, critical path and dependencies, and communicating dates as probabilities. Not for sprint mechanics of software teams and not for budgets in money."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 19/20 vs 15/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 19/20 vs 15/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, project-planning, estimation, three-point-estimate, pert, planning-fallacy, projektplanung, aufwandsschaetzung, buffer"

@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Flask app lets customers upload a profile picture, PDF invoices and a ZIP of product CSVs that we unpack into /srv/imports/<customer>. Files are saved under the original name in static/uploads and served from our main domain. A pen test overwrote a file via a ZIP entry, uploaded an SVG that ran script, and a 40 KB ZIP filled the disk. Redesign the upload, extraction, conversion and serving path and the tests."
   resources: "references/upload-tables.md, references/background.md"
-  status: "verified"
-  verified-by: "OWASP File Upload Cheat Sheet (antivirus or sandbox, decompressed-size limits) read 2026-12-12; earlier local measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  basis: "OWASP File Upload Cheat Sheet (antivirus or sandbox, decompressed-size limits) read 2026-12-12; earlier local measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "ClamAV and scanner behaviour on archives; O_NOFOLLOW semantics on Windows; limit values are starting points, not tuned"
 ---
 # Handle untrusted uploads and archives

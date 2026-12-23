@@ -3,8 +3,8 @@ name: apply-playful-illustrative-ui-style
 description: "use this when a product should feel playful, friendly or illustrative: rounded chunky shapes, bright palettes, mascots and illustrations, springy micro-animations, claymorphism, for consumer, learning, kids or onboarding experiences. Covers tokens, bright-color contrast traps, alt text for illustrations and reduced-motion handling. Not for raw high-attitude looks, nostalgia or premium restraint (sibling styles: brutalism, retro, luxury)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "ui-visual-style"
   variant: "playful"
