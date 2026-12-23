@@ -3,10 +3,9 @@ name: prepare-for-a-blood-test-and-read-lab-reports
 description: "use this when getting ready for a routine blood draw (fasting, hydration, meds, timing) or trying to understand lab report columns like units, reference ranges, flags and follow-up questions for a doctor. Not for diagnosing disease or changing medication doses."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "compared routine blood test preparation (fasting, hydration, medication list) and clinician review of results against NHS Blood tests guidance"
-  sources-checked: "2026-12-23"
-  not-checked: "examples were not executed"
+  status: "partial"
+  basis: "NHS Blood tests (nhs.uk/tests-and-treatments/blood-tests/): routine blood test purposes, common panels, and clinician-led booking/interpretation"
+  not-checked: "examples were not executed; 8-12 hour fasting window, 24-hour alcohol/exercise avoidance, and high-dose biotin assay interference not verified"
   resources: "references/background.md"
   tags: "health, blood-test, lab-report, preventive-care, medical-literacy"
   example-task: "Prepare properly for a fasting cholesterol and glucose blood panel and list clear questions about flagged values before your doctor visit."

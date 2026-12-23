@@ -3,10 +3,9 @@ name: prepare-for-extreme-heatwaves-and-cold-snaps
 description: "use this when preparing a household and vulnerable relatives for severe summer heatwaves (>32–35 °C) or winter arctic cold snaps (<-10 °C): passive home cooling/heating tactics, hydration and safe layering, checking on elderly neighbors, recognizing heat exhaustion vs heat stroke and frostbite vs hypothermia, and adjusting outdoor/medication routines. Not for building a 10-day blackout kit."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "compared vulnerable groups, heatwave cooling/hydration, and frostbite recognition/lukewarm rewarming (37-40 C) against NHS Heatwave and American Red Cross Frostbite guidance"
-  sources-checked: "2026-12-23"
-  not-checked: "examples were not executed"
+  status: "partial"
+  basis: "NHS Heatwave (nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/) and American Red Cross Frostbite (redcross.org/take-a-class/resources/learn-first-aid/frostbite): heatwave vulnerable groups, hydration/overheating risks, and frostbite recognition/lukewarm rewarming (37-40 C)"
+  not-checked: "examples were not executed; 35-38 C electric-fan cutoff and apartment window-timing schedule not verified"
   resources: "references/background.md"
   tags: "health, weather, safety, heatwave, winter, preparedness"
   example-task: "Create an apartment heatwave survival plan (without A/C) and emergency red-flag card for an elderly parent living on a top floor."

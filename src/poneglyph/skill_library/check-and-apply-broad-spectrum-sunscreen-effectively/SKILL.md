@@ -3,10 +3,9 @@ name: check-and-apply-broad-spectrum-sunscreen-effectively
 description: "use this when choosing an effective broad-spectrum sunscreen, applying the tested full-coverage dose, and timing reapplication during outdoor UV exposure to prevent sunburn and skin damage. Not for treating severe blistering sunburns."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "compared SPF 30+ broad-spectrum/UVA protection, UV Index >=3 trigger, PAO expiry symbol, generous application/reapplication, shade/clothing, and infant <6 months rule against NHS"
-  sources-checked: "2026-12-23"
-  not-checked: "examples were not executed"
+  status: "partial"
+  basis: "NHS Sunscreen and sun safety (nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/): SPF 30+, UVA protection/EU circle logo, PAO open-jar expiry symbol, UV Index >=3, shade, and keeping babies <6 months out of direct sun"
+  not-checked: "examples were not executed; 2 mg/cm2 test dose, 30 ml/1 oz full-body dose, 15-minute pre-application wait, and 80% cloud UV penetration figures not verified"
   resources: "references/background.md"
   tags: "health, sunscreen, uv-protection, skincare, prevention"
   example-task: "Calculate the right amount of SPF 30+ broad-spectrum sunscreen and reapplication schedule for a full day outdoors."

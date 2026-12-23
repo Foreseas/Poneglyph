@@ -3,10 +3,9 @@ name: prepare-for-planned-hospital-stay-and-discharge
 description: "use this when preparing for a scheduled surgery or inpatient hospital stay and organizing a smooth return home: assembling admission documents, medication/allergy lists and consent questions, packing smart hospital essentials, setting up home recovery beforehand and verifying discharge letters, prescriptions, wound-care instructions and follow-up appointments before leaving the ward. Not for acute emergencies."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "compared discharge planning, medication/follow-up verification, and home recovery arrangements against NHS hospital discharge guidance"
-  sources-checked: "2026-12-23"
-  not-checked: "examples were not executed"
+  status: "partial"
+  basis: "NHS Being discharged from hospital (nhs.uk/nhs-services/hospitals/going-into-hospital/being-discharged-from-hospital/): hospital discharge assessment, care-plan involvement, and minimal vs complex discharge planning"
+  not-checked: "examples were not executed; pre-admission document/packing checklist and home-recovery setup items not independently verified"
   resources: "references/background.md"
   tags: "health, hospital, surgery, discharge, caregiving, checklist"
   example-task: "Create a pre-admission checklist, hospital bag list and discharge-day verification sheet for a scheduled 3-day knee surgery."

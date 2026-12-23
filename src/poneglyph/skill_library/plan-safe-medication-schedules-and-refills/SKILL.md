@@ -3,10 +3,9 @@ name: plan-safe-medication-schedules-and-refills
 description: "use this when organizing multiple daily prescriptions, supplements or caregiver dosing routines without missed or double doses: aligning timing with meals and sleep, checking interaction gaps with a pharmacist, setting up pill organizers, automating refill buffers and adjusting schedules across time zones. Not for prescribing or altering doses without a clinician."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "compared master medication/supplement list, label and pharmacist timing checks, meal-aligned schedules, and safe dosing reminders against CDC (cdc.gov/medication-safety/about/index.html)"
-  sources-checked: "2026-12-23"
-  not-checked: "examples were not executed"
+  status: "partial"
+  basis: "CDC Medication Safety and Your Health (cdc.gov/medication-safety/about/index.html): master list of prescriptions/OTC/supplements, following label/pharmacist timing with meals, and dosing reminders"
+  not-checked: "examples were not executed; 10-14 day refill buffer, pill-organizer drug exclusions, and specific drug-food interaction examples not verified"
   resources: "references/background.md"
   tags: "health, medications, caregiving, safety, schedule, pharmacy"
   example-task: "Build a daily medication schedule and refill-buffer tracker for a caregiver managing 5 morning/evening prescriptions."

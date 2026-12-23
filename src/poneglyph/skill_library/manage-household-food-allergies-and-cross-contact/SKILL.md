@@ -3,10 +3,9 @@ name: manage-household-food-allergies-and-cross-contact
 description: "use this when setting up safe kitchen workflows, grocery label-reading routines, dining-out communication and emergency action plans for someone with IgE-mediated food allergies or celiac disease: separating prep surfaces, preventing allergen cross-contact, reading EU/US allergen declarations and verifying epinephrine auto-injector readiness. Not for diagnosing allergies."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "compared cross-contact vs cross-contamination, soapy-water cleaning, separate utensils/prep, restaurant chef cards, and anaphylaxis readiness against FARE (foodallergy.org/resources/avoiding-cross-contact) and NHS"
-  sources-checked: "2026-12-23"
-  not-checked: "examples were not executed"
+  status: "partial"
+  basis: "FARE Avoiding Cross-Contact (foodallergy.org/resources/avoiding-cross-contact) and NHS Anaphylaxis: cross-contact vs cross-contamination, soapy-water cleaning, separate utensils/prep, chef cards, and epinephrine readiness"
+  not-checked: "examples were not executed; EU 14-allergen (Reg. 1169/2011) and US 9-allergen (FALCPA/FASTER Act) labeling statute specifics not verified against legal text"
   resources: "references/background.md"
   tags: "health, food-allergies, kitchen-safety, celiac, caregiving, nutrition"
   example-task: "Create a kitchen cross-contact prevention protocol and restaurant dining card for a household with a severe peanut and sesame allergy."
