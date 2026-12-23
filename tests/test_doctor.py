@@ -293,5 +293,68 @@ class DoctorTests(IndexTestCase):
         self.assertEqual(code_strict, 1)
 
 
+    def test_doctor_integrity_unifies_check_sources_issues(self):
+        # Overlapping roots + missing path + unreadable (non-directory file) path
+        nested = self.guides / "nested"
+        nested.mkdir()
+        not_a_dir = self.tmp / "plain-file.txt"
+        not_a_dir.write_text("not a dir", encoding="utf-8")
+        missing_dir = self.tmp / "missing-root"
+        self.write_config([
+            {"name": "handbooks", "path": str(self.guides), "kind": "guide", "category": "handbook", "patterns": ["*.md"]},
+            {"name": "nested-handbooks", "path": str(nested), "kind": "guide", "category": "handbook", "patterns": ["*.md"]},
+            {"name": "not-dir", "path": str(not_a_dir), "kind": "guide", "category": "handbook"},
+            {"name": "missing-src", "path": str(missing_dir), "kind": "guide", "category": "handbook"},
+        ])
+
+        code, raw = self._cli("doctor", "--check", "integrity", "--json")
+        self.assertEqual(code, 1)
+        report = json.loads(raw)
+        self.assertFalse(report["healthy"])
+        integrity = report["checks"][0]
+        self.assertEqual(integrity["name"], "integrity")
+        self.assertEqual(integrity["status"], "warn")
+        details = integrity["details"]
+        self.assertEqual(len(details["overlapping_roots"]), 1)
+        self.assertEqual(details["overlapping_roots"][0]["source"], "handbooks")
+        self.assertEqual(details["overlapping_roots"][0]["other_source"], "nested-handbooks")
+        self.assertEqual(len(details["missing_paths"]), 1)
+        self.assertEqual(details["missing_paths"][0]["source"], "missing-src")
+        self.assertEqual(len(details["unreadable_paths"]), 1)
+        self.assertEqual(details["unreadable_paths"][0]["source"], "not-dir")
+        codes = {item["code"] for item in details["source_issues"]}
+        self.assertTrue({"overlapping_roots", "missing_directory", "unreadable_path"} <= codes)
+        self.assertIn("overlapping source root", integrity["summary"])
+        self.assertIn("missing source path", integrity["summary"])
+        self.assertIn("unreadable source path", integrity["summary"])
+
+        # --strict returns exit 1 as well
+        code_strict, _ = self._cli("doctor", "--check", "integrity", "--strict")
+        self.assertEqual(code_strict, 1)
+
+    def test_doctor_integrity_reports_duplicate_source_name(self):
+        extra_dir = self.tmp / "dup-dir"
+        extra_dir.mkdir()
+        self.write_config([
+            {"name": "dup-name", "path": str(self.guides), "kind": "guide", "category": "handbook"},
+            {"name": "dup-name", "path": str(extra_dir), "kind": "guide", "category": "handbook"},
+        ])
+        code, raw = self._cli("doctor", "--check", "integrity", "--json")
+        self.assertEqual(code, 1)
+        integrity = json.loads(raw)["checks"][0]
+        self.assertEqual(integrity["status"], "warn")
+        self.assertEqual(len(integrity["details"]["duplicate_names"]), 1)
+        self.assertEqual(integrity["details"]["duplicate_names"][0]["source"], "dup-name")
+        self.assertIn("duplicate source name", integrity["summary"])
+
+        # Default doctor run also surfaces both sources error and integrity warn
+        code_all, raw_all = self._cli("doctor", "--json")
+        self.assertEqual(code_all, 1)
+        checks = {c["name"]: c for c in json.loads(raw_all)["checks"]}
+        self.assertEqual(checks["sources"]["status"], "error")
+        self.assertEqual(checks["integrity"]["status"], "warn")
+        self.assertEqual(len(checks["integrity"]["details"]["duplicate_names"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

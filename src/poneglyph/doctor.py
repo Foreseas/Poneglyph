@@ -7,7 +7,6 @@ Never writes or modifies any file on disk.
 
 from __future__ import annotations
 
-import os
 import platform
 import shutil
 import sys
@@ -18,7 +17,7 @@ from poneglyph import __version__
 from poneglyph.frontmatter import parse_lenient
 from poneglyph.index import INDEX_SCHEMA, _slug, index_path, lexicon, read_stored
 from poneglyph import lockfile
-from poneglyph.sources import SourceError, config_dir, iter_source_files, load_sources, signature, var_dir
+from poneglyph.sources import SourceError, check_sources, config_dir, iter_source_files, load_sources, signature, var_dir
 
 __all__ = ["CHECK_NAMES", "DoctorError", "run_doctor", "render_text", "exit_code"]
 
@@ -267,7 +266,8 @@ def _check_clients() -> dict[str, Any]:
 
 
 def _entry_id_for_file(source: Any, path: Path) -> str:
-    raw = path.read_bytes()
+    with open(path, "rb") as fh:
+        raw = fh.read()
     meta, _ = parse_lenient(raw.decode("utf-8", errors="replace"))
     nested = meta.get("metadata") if isinstance(meta.get("metadata"), dict) else {}
     declared = ""
@@ -283,60 +283,76 @@ def _entry_id_for_file(source: Any, path: Path) -> str:
 
 
 def _check_integrity(sources: list[Any] | None) -> dict[str, Any]:
-    if sources is None:
+    try:
+        source_report = check_sources()
+    except SourceError as error:
         return {
             "name": "integrity",
             "status": "info",
             "summary": "skipped because source configuration could not be loaded",
-            "details": {"broken_symlinks": [], "unreadable_skills": [], "duplicate_keys": []},
+            "details": {
+                "error": str(error),
+                "broken_symlinks": [],
+                "unreadable_paths": [],
+                "missing_paths": [],
+                "overlapping_roots": [],
+                "duplicate_names": [],
+                "unreadable_skills": [],
+                "duplicate_keys": [],
+                "source_issues": [],
+            },
         }
-    broken_symlinks: list[dict[str, str]] = []
+
+    issues: list[dict[str, Any]] = list(source_report.get("issues") or [])
+    broken_symlinks = [
+        {"source": item["source"], "path": item["path"]}
+        for item in issues if item.get("code") == "broken_symlink"
+    ]
+    unreadable_paths = [
+        {"source": item["source"], "path": item["path"], "message": item["message"]}
+        for item in issues if item.get("code") == "unreadable_path"
+    ]
+    missing_paths = [
+        {"source": item["source"], "path": item["path"], "message": item["message"]}
+        for item in issues if item.get("code") == "missing_directory"
+    ]
+    overlapping_roots = [
+        {
+            "source": item["source"],
+            "other_source": item["other_source"],
+            "path": item["path"],
+            "other_path": item["other_path"],
+            "message": item["message"],
+        }
+        for item in issues if item.get("code") == "overlapping_roots"
+    ]
+    duplicate_names = [
+        {"source": item["source"], "path": item["path"], "message": item["message"]}
+        for item in issues if item.get("code") == "duplicate_name"
+    ]
+
     unreadable_skills: list[dict[str, str]] = []
-    unreadable_paths: set[str] = set()
+    unreadable_skill_paths: set[str] = set()
     by_full_key: dict[str, list[str]] = {}
     by_bare_id: dict[str, list[tuple[str, str]]] = {}
 
-    for source in sources:
-        root = source.root
-        if not root.is_dir():
-            continue
-        for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
-            kept_dirs: list[str] = []
-            for dname in sorted(dirnames):
-                if dname.startswith(".") or dname == "__pycache__":
+    if sources is not None:
+        for source in sources:
+            if not source.root.is_dir():
+                continue
+            for fpath in iter_source_files(source):
+                if str(fpath) in unreadable_skill_paths:
                     continue
-                dpath = Path(dirpath) / dname
-                if dpath.is_symlink() and not dpath.exists():
-                    broken_symlinks.append({"source": source.name, "path": str(dpath)})
-                else:
-                    kept_dirs.append(dname)
-            dirnames[:] = kept_dirs
-            for fname in sorted(filenames):
-                fpath = Path(dirpath) / fname
-                if fpath.is_symlink() and not fpath.exists():
-                    broken_symlinks.append({"source": source.name, "path": str(fpath)})
-                    continue
-                if fname == "SKILL.md":
-                    try:
-                        with open(fpath, "rb") as fh:
-                            fh.read(1)
-                    except OSError as error:
-                        unreadable_paths.add(str(fpath))
+                try:
+                    entry_id = _entry_id_for_file(source, fpath)
+                except OSError as error:
+                    if fpath.name == "SKILL.md":
+                        unreadable_skill_paths.add(str(fpath))
                         unreadable_skills.append({"source": source.name, "path": str(fpath), "error": str(error)})
-
-        for fpath in iter_source_files(source):
-            if str(fpath) in unreadable_paths:
-                continue
-            try:
-                entry_id = _entry_id_for_file(source, fpath)
-            except OSError as error:
-                if fpath.name == "SKILL.md":
-                    unreadable_paths.add(str(fpath))
-                    unreadable_skills.append({"source": source.name, "path": str(fpath), "error": str(error)})
-                continue
-            full_key = f"{source.name}/{entry_id}"
-            by_full_key.setdefault(full_key, []).append(str(fpath))
-            by_bare_id.setdefault(entry_id, []).append((source.name, str(fpath)))
+                    continue
+                full_key = f"{source.name}/{entry_id}"
+                by_full_key.setdefault(full_key, []).append(str(fpath))
+                by_bare_id.setdefault(entry_id, []).append((source.name, str(fpath)))
 
     duplicate_keys: list[dict[str, Any]] = []
     for full_key, paths in sorted(by_full_key.items()):
@@ -354,10 +370,27 @@ def _check_integrity(sources: list[Any] | None) -> dict[str, Any]:
 
     details = {
         "broken_symlinks": broken_symlinks,
+        "unreadable_paths": unreadable_paths,
+        "missing_paths": missing_paths,
+        "overlapping_roots": overlapping_roots,
+        "duplicate_names": duplicate_names,
         "unreadable_skills": unreadable_skills,
         "duplicate_keys": duplicate_keys,
+        "source_issues": issues,
     }
     parts: list[str] = []
+    if overlapping_roots:
+        n = len(overlapping_roots)
+        parts.append(f"{n} overlapping source root{'s' if n != 1 else ''}")
+    if duplicate_names:
+        n = len(duplicate_names)
+        parts.append(f"{n} duplicate source name{'s' if n != 1 else ''}")
+    if missing_paths:
+        n = len(missing_paths)
+        parts.append(f"{n} missing source path{'s' if n != 1 else ''}")
+    if unreadable_paths:
+        n = len(unreadable_paths)
+        parts.append(f"{n} unreadable source path{'s' if n != 1 else ''}")
     if broken_symlinks:
         n = len(broken_symlinks)
         parts.append(f"{n} broken symlink{'s' if n != 1 else ''}")
@@ -377,7 +410,7 @@ def _check_integrity(sources: list[Any] | None) -> dict[str, Any]:
     return {
         "name": "integrity",
         "status": "ok",
-        "summary": "no broken symlinks, unreadable SKILL.md files or duplicate keys",
+        "summary": "no source integrity issues, unreadable SKILL.md files or duplicate keys",
         "details": details,
     }
 
