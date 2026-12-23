@@ -1,7 +1,7 @@
 # Respond to a febrile seizure in an infant or toddler: background
 
 ## Notes
-Most febrile seizures last less than 1 to 2 minutes (usually under 5 minutes) and are unlikely to cause brain damage or long-term harm, though prompt medical evaluation—especially after a first seizure—is important to check the underlying cause of the fever.
+Febrile seizures usually last less than 5 minutes (NHS; NINDS notes simple febrile seizures last a few seconds up to 15 minutes) and are unlikely to cause brain damage or long-term harm, though prompt medical evaluation—especially after a first seizure—is important to check the underlying cause of the fever.
 
 ## Result format
 Child protected from injury, seizure start and end times recorded, EMS called immediately for a first seizure or any red-flag sign, recovery position used once breathing is normal, and medical evaluation arranged.
