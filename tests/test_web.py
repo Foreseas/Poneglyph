@@ -725,6 +725,18 @@ class WebTests(IndexTestCase):
             miss_404["available_sections"],
             ["Overview", "Setup Steps", "Verification", "Troubleshooting"],
         )
+        self.assertEqual(miss_404["suggested_sections"], [])
+
+        # Typo section -> 404 JSON includes fuzzy suggested_sections
+        st_typo, ctype_typo, bd_typo = self.get("/api/entry/handbooks/structured-guide?section=Troubleshotting")
+        self.assertEqual(st_typo, 404)
+        self.assertEqual(ctype_typo, "application/json; charset=utf-8")
+        miss_typo = json.loads(bd_typo)
+        self.assertEqual(miss_typo["suggested_sections"], ["Troubleshooting"])
+        self.assertEqual(
+            miss_typo["available_sections"],
+            ["Overview", "Setup Steps", "Verification", "Troubleshooting"],
+        )
 
         # Unknown section on an entry without headings -> 404 JSON with empty available_sections
         self.write(self.guides / "plain-note.md", "Just plain text with no headings.\n")
@@ -734,6 +746,7 @@ class WebTests(IndexTestCase):
         miss_empty = json.loads(bd_empty)
         self.assertEqual(miss_empty["key"], "handbooks/plain-note")
         self.assertEqual(miss_empty["available_sections"], [])
+        self.assertEqual(miss_empty["suggested_sections"], [])
 
         # Invalid / incompatible parameter combinations -> 400 JSON
         for bad_url in (
@@ -844,6 +857,14 @@ class WebTests(IndexTestCase):
         self.assertIn("Available sections", body_404)
         self.assertIn("href='/skill/handbooks/focus-guide?section=Setup+Steps'", body_404)
         self.assertIn("href='/skill/handbooks/focus-guide?section=Troubleshooting'", body_404)
+        self.assertNotIn("Did you mean...", body_404)
+
+        # Typo section -> 404 HTML includes Did you mean... suggestions
+        st_typo_html, ctype_typo_html, body_typo_html = self.get("/skill/handbooks/focus-guide?section=Setp+Steps")
+        self.assertEqual(st_typo_html, 404)
+        self.assertEqual(ctype_typo_html, "text/html; charset=utf-8")
+        self.assertIn("<h3>Did you mean...</h3>", body_typo_html)
+        self.assertIn("href='/skill/handbooks/focus-guide?section=Setup+Steps'", body_typo_html)
 
         # Unknown section on entry without headings -> 404 HTML with empty-headings note
         self.write(self.guides / "no-head-web.md", "Plain body without headings.\n")

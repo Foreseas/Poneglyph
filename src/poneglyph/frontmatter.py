@@ -20,14 +20,15 @@ No YAML is executed.
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
-from typing import Any
+from typing import Any, Sequence
 
 __all__ = [
     "FormatError", "NAME_PATTERN", "VERSION_PATTERN", "split_frontmatter",
     "parse_strict", "parse_lenient", "first_heading", "first_paragraph",
-    "extract_headings", "extract_section",
+    "extract_headings", "extract_section", "suggest_sections",
 ]
 
 NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -397,3 +398,47 @@ def extract_section(text: str, query: str) -> dict[str, Any] | None:
         "line": target["line"],
         "content": content,
     }
+
+def suggest_sections(
+    query: str,
+    headings: Sequence[str] | Sequence[dict[str, Any]],
+    limit: int = 3,
+) -> list[str]:
+    """Return up to limit suggested section titles matching query.
+
+    Uses difflib.get_close_matches first, then falls back to case-insensitive
+    substring matches (query in heading or heading in query), always returning
+    original heading titles without duplicates.
+    """
+    needle = query.strip().casefold()
+    if not needle or limit <= 0:
+        return []
+    folded_to_title: dict[str, str] = {}
+    folded_order: list[str] = []
+    for item in headings:
+        title = item["title"] if isinstance(item, dict) else str(item)
+        folded = title.casefold()
+        if folded and folded not in folded_to_title:
+            folded_to_title[folded] = title
+            folded_order.append(folded)
+    if not folded_order:
+        return []
+
+    suggestions: list[str] = []
+    seen: set[str] = set()
+    for match in difflib.get_close_matches(needle, folded_order, n=limit, cutoff=0.5):
+        if match not in seen:
+            seen.add(match)
+            suggestions.append(folded_to_title[match])
+            if len(suggestions) >= limit:
+                return suggestions
+
+    for folded in folded_order:
+        if folded in seen:
+            continue
+        if needle in folded or folded in needle:
+            seen.add(folded)
+            suggestions.append(folded_to_title[folded])
+            if len(suggestions) >= limit:
+                break
+    return suggestions

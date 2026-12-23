@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from poneglyph.frontmatter import (  # noqa: E402
-    FormatError, first_heading, first_paragraph, parse_lenient, parse_strict, split_frontmatter,
+    FormatError, first_heading, first_paragraph, parse_lenient, parse_strict, split_frontmatter, suggest_sections
 )
 
 STRICT_OK = """---
@@ -89,6 +89,29 @@ class StrictTests(unittest.TestCase):
             with self.subTest(case=label):
                 with self.assertRaisesRegex(FormatError, message):
                     parse_strict(text)
+
+
+
+class SuggestSectionsTests(unittest.TestCase):
+    def test_fuzzy_and_substring_suggestions(self):
+        headings = ["Main Title", "Setup Guide", "Details", "Troubleshooting", "Configuration Reference"]
+        # Close typo via difflib
+        self.assertEqual(suggest_sections("Setp Guide", headings), ["Setup Guide"])
+        self.assertEqual(suggest_sections("Troubleshotting", headings), ["Troubleshooting"])
+        # Case-insensitive substring fallback when difflib cutoff alone would miss
+        self.assertEqual(suggest_sections("ref", headings), ["Configuration Reference"])
+        # Reverse substring fallback (query longer than heading)
+        self.assertEqual(suggest_sections("Setup Guide Extra Notes", headings), ["Setup Guide"])
+        # Works with heading dicts too and preserves original casing
+        heading_dicts = [{"level": 2, "title": h, "line": i + 1} for i, h in enumerate(headings)]
+        self.assertEqual(suggest_sections("detials", heading_dicts), ["Details"])
+        # Respects limit and deduplicates case-insensitively
+        dup_headings = ["Setup Guide", "setup guide", "Setup Steps", "Setup Notes", "Setup FAQ"]
+        self.assertEqual(len(suggest_sections("Setup", dup_headings, limit=2)), 2)
+        self.assertEqual(suggest_sections("Setup", dup_headings, limit=0), [])
+        self.assertEqual(suggest_sections("   ", headings), [])
+        # Unrelated query returns empty list
+        self.assertEqual(suggest_sections("zzzzzz", headings), [])
 
 
 if __name__ == "__main__":

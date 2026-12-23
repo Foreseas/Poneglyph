@@ -495,7 +495,7 @@ def _print_metadata(meta: dict[str, Any]) -> None:
 
 
 def _run_open(args: argparse.Namespace) -> int:
-    from poneglyph.frontmatter import extract_headings, extract_section
+    from poneglyph.frontmatter import extract_headings, extract_section, suggest_sections
     from poneglyph.index import Ambiguous, NotFound
     if args.metadata and args.raw:
         return _fail(args, "--metadata cannot be combined with --raw")
@@ -558,6 +558,7 @@ def _run_open(args: argparse.Namespace) -> int:
         if section is None:
             headings = extract_headings(opened["content"])
             available = [h["title"] for h in headings]
+            suggested = suggest_sections(args.section, available)
             message = f"section not found in {opened['key']}: {args.section}"
             if args.json:
                 _print_json({
@@ -565,9 +566,12 @@ def _run_open(args: argparse.Namespace) -> int:
                     "key": opened["key"],
                     "headings": available,
                     "available_sections": available,
+                    "suggested_sections": suggested,
                 })
             else:
                 _error(message)
+                if suggested:
+                    print(f"did you mean: {escape_terminal(', '.join(suggested))}", file=sys.stderr)
                 if available:
                     print(f"available sections: {escape_terminal(', '.join(available))}", file=sys.stderr)
             return 1

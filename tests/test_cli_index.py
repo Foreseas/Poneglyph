@@ -595,6 +595,20 @@ class CliTests(IndexTestCase):
         self.assertEqual(missing["key"], "handbooks/toc-demo")
         self.assertEqual(missing["headings"], ["Main Title", "Setup Guide", "Details", "Troubleshooting"])
         self.assertEqual(missing["available_sections"], ["Main Title", "Setup Guide", "Details", "Troubleshooting"])
+        self.assertEqual(missing["suggested_sections"], [])
+
+        # --section typo surfaces fuzzy suggested_sections in stderr and JSON
+        code, out, err = self.run_cli("open", "handbooks/toc-demo", "--section", "Setp Guide")
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "")
+        self.assertIn("did you mean: Setup Guide", err)
+        self.assertIn("available sections: Main Title, Setup Guide, Details, Troubleshooting", err)
+
+        code, out, err = self.run_cli("open", "handbooks/toc-demo", "--section", "Setp Guide", "--json")
+        self.assertEqual((code, err), (1, ""))
+        typo_missing = json.loads(out)
+        self.assertEqual(typo_missing["suggested_sections"], ["Setup Guide"])
+        self.assertEqual(typo_missing["available_sections"], ["Main Title", "Setup Guide", "Details", "Troubleshooting"])
 
         # --section not found on an entry without headings omits text hint and returns [] in JSON
         self.write(self.guides / "no-headings.md", "Plain body text without markdown headings.\n")
@@ -609,6 +623,7 @@ class CliTests(IndexTestCase):
         missing_empty = json.loads(out)
         self.assertEqual(missing_empty["key"], "handbooks/no-headings")
         self.assertEqual(missing_empty["available_sections"], [])
+        self.assertEqual(missing_empty["suggested_sections"], [])
 
         # Incompatible combinations exit 2 cleanly in text and JSON
         for argv, msg in (

@@ -25,7 +25,7 @@ from typing import Any, Callable
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
 from poneglyph import __version__
-from poneglyph.frontmatter import extract_headings, extract_section
+from poneglyph.frontmatter import extract_headings, extract_section, suggest_sections
 from poneglyph.index import (
     INDEX_SCHEMA,
     NO_MATCH_HINT,
@@ -500,11 +500,13 @@ class _Handler(BaseHTTPRequestHandler):
                     section = extract_section(opened["content"], section_query or "")
                     if section is None:
                         available = [h["title"] for h in extract_headings(opened["content"])]
+                        suggested = suggest_sections(section_query or "", available)
                         self._json(
                             {
                                 "error": f"section {section_query!r} not found in {opened['key']}",
                                 "key": opened["key"],
                                 "available_sections": available,
+                                "suggested_sections": suggested,
                             },
                             404,
                             head_only=head_only,
@@ -708,6 +710,16 @@ class _Handler(BaseHTTPRequestHandler):
         if section_present:
             section = extract_section(opened["content"], section_query or "")
             if section is None:
+                available = [h["title"] for h in headings]
+                suggested = suggest_sections(section_query or "", available)
+                if suggested:
+                    sugg_items = "".join(
+                        f"<li><a href='{_e(entry_href)}?{_e(urlencode([('section', title)]))}'>{_e(title)}</a></li>"
+                        for title in suggested
+                    )
+                    sugg_html = f"<h3>Did you mean...</h3><ul>{sugg_items}</ul>"
+                else:
+                    sugg_html = ""
                 if headings:
                     avail_items = "".join(
                         f"<li><a href='{_e(entry_href)}?{_e(urlencode([('section', h['title'])]))}'>{_e(h['title'])}</a></li>"
@@ -722,7 +734,7 @@ class _Handler(BaseHTTPRequestHandler):
                     f"<h2>{_e(opened['title'])}</h2>"
                     f"<p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · {_e(opened['path'])}</p>"
                     f"<p>Section <code>{_e(section_query)}</code> was not found in <code>{_e(opened['key'])}</code>.</p>"
-                    f"{avail_html}"
+                    f"{sugg_html}{avail_html}"
                 )
                 self._html(f"{opened['id']} — Section not found", miss_body, 404, index=index, head_only=head_only)
                 return
