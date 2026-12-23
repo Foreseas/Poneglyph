@@ -682,3 +682,35 @@ def render_sarif(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
             }
         ],
     }
+
+
+def _escape_github_property(value: str) -> str:
+    return (
+        value.replace("%", "%25")
+        .replace("\r", "%0D")
+        .replace("\n", "%0A")
+        .replace(":", "%3A")
+        .replace(",", "%2C")
+    )
+
+
+def _escape_github_data(value: str) -> str:
+    return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def render_github_annotations(results: Sequence[dict[str, Any]]) -> str:
+    """Render lint findings as GitHub Actions workflow command annotations."""
+    lines: list[str] = []
+    for result in results:
+        skill_path = str(result.get("path", ""))
+        for finding in result.get("findings", []):
+            level = "error" if finding["severity"] == "error" else "warning"
+            file_uri = _escape_github_property(_sarif_uri(skill_path, str(finding.get("file", ""))))
+            props = [f"file={file_uri}"]
+            line = finding.get("line")
+            if isinstance(line, int) and line > 0:
+                props.append(f"line={line}")
+            props.append(f"title={_escape_github_property(str(finding['rule']))}")
+            message = _escape_github_data(str(finding["message"]))
+            lines.append(f"::{level} {','.join(props)}::{message}")
+    return "\n".join(lines)

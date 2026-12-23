@@ -177,8 +177,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("paths", nargs="*", metavar="PATH",
                    help="Skill folder, SKILL.md or skills root (default: the configured skill sources).")
     p.add_argument("--json", action="store_true", help="Machine-readable output.")
-    p.add_argument("--format", choices=("text", "json", "sarif"), default=None,
-                   help="Output format: text, json or sarif (SARIF 2.1.0).")
+    p.add_argument("--format", choices=("text", "json", "sarif", "github"), default=None,
+                   help="Output format: text, json, sarif (SARIF 2.1.0) or github (GitHub Actions annotations).")
     p.add_argument("--strict", action="store_true", help="Exit non-zero on warnings too.")
     p.add_argument("--min-score", type=int, default=None, metavar="N",
                    help="Exit non-zero if any skill scores below N (0-100).")
@@ -868,8 +868,8 @@ def _run_lint(args: argparse.Namespace) -> int:
         return _fail(args, f"--json cannot be combined with --format {fmt_arg}")
     fmt = fmt_arg or ("json" if args.json else "text")
     if args.list_rules:
-        if fmt == "sarif":
-            return _fail(args, "--list-rules cannot be combined with --format sarif")
+        if fmt in ("sarif", "github"):
+            return _fail(args, f"--list-rules cannot be combined with --format {fmt}")
         try:
             if fmt == "json":
                 _print_json({"rules": lint.list_rules(include_rules=args.rules, ignore_rules=args.ignore_rules, categories=args.categories)})
@@ -878,6 +878,8 @@ def _run_lint(args: argparse.Namespace) -> int:
         except lint.LintError as error:
             return _fail(args, error)
         return 0
+    if args.summary_only and fmt == "github":
+        return _fail(args, "--summary-only cannot be combined with --format github")
     if args.min_score is not None and not 0 <= args.min_score <= 100:
         return _fail(args, "--min-score must be from 0 to 100")
     try:
@@ -887,6 +889,10 @@ def _run_lint(args: argparse.Namespace) -> int:
     summary = lint.summarize(results, min_score=args.min_score)
     if fmt == "sarif":
         _print_json(lint.render_sarif(results))
+    elif fmt == "github":
+        rendered = lint.render_github_annotations(results)
+        if rendered:
+            _out(rendered)
     elif fmt == "json":
         payload = {"summary": summary} if args.summary_only else {"skills": results, "summary": summary}
         _print_json(payload)
