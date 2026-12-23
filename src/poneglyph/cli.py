@@ -177,6 +177,8 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Only run this lint rule code (repeatable).")
     p.add_argument("--ignore-rule", action="append", dest="ignore_rules", metavar="CODE",
                    help="Ignore findings from this lint rule code (repeatable).")
+    p.add_argument("--category", action="append", dest="categories", metavar="CAT",
+                   help="Only run lint rules in this category (repeatable: metadata, structure, security, variant).")
     p.add_argument("--list-rules", action="store_true",
                    help="List available lint rule codes, severities and descriptions, then exit.")
 
@@ -836,16 +838,16 @@ def _run_lint(args: argparse.Namespace) -> int:
             return _fail(args, "--list-rules cannot be combined with --format sarif")
         try:
             if fmt == "json":
-                _print_json({"rules": lint.list_rules(include_rules=args.rules, ignore_rules=args.ignore_rules)})
+                _print_json({"rules": lint.list_rules(include_rules=args.rules, ignore_rules=args.ignore_rules, categories=args.categories)})
             else:
-                _out(lint.render_rules_text(include_rules=args.rules, ignore_rules=args.ignore_rules))
+                _out(lint.render_rules_text(include_rules=args.rules, ignore_rules=args.ignore_rules, categories=args.categories))
         except lint.LintError as error:
             return _fail(args, error)
         return 0
     if args.min_score is not None and not 0 <= args.min_score <= 100:
         return _fail(args, "--min-score must be from 0 to 100")
     try:
-        results = lint.lint_paths(args.paths, include_rules=args.rules, ignore_rules=args.ignore_rules)
+        results = lint.lint_paths(args.paths, include_rules=args.rules, ignore_rules=args.ignore_rules, categories=args.categories)
     except (lint.LintError, SourceError, OSError) as error:
         return _fail(args, error)
     summary = lint.summarize(results, min_score=args.min_score)

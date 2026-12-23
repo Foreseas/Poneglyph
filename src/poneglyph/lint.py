@@ -13,7 +13,7 @@ from typing import Any, Iterable, Sequence
 
 from poneglyph import __version__, frontmatter
 
-__all__ = ["RULES", "RULE_CATEGORIES", "list_rules", "render_rules_text", "lint_paths", "lint_skill", "render_text", "render_sarif", "summarize", "exit_code", "LintError"]
+__all__ = ["RULES", "RULE_CATEGORIES", "VALID_CATEGORIES", "list_rules", "render_rules_text", "lint_paths", "lint_skill", "render_text", "render_sarif", "summarize", "exit_code", "LintError"]
 
 MAX_FILE_BYTES = 256 * 1024
 MAX_PACKAGE_BYTES = 2 * 1024 * 1024
@@ -88,6 +88,8 @@ RULE_CATEGORIES: dict[str, str] = {
     "variant-unknown": "variant",
     "variant-default-conflict": "variant",
 }
+
+VALID_CATEGORIES: tuple[str, ...] = ("metadata", "structure", "security", "variant")
 
 _SCRIPT_SUFFIXES = {".sh", ".bash", ".zsh", ".py", ".js", ".mjs", ".ts", ".rb", ".pl", ".ps1", ".bat", ".cmd"}
 _DOC_SUFFIXES = {".md", ".markdown", ".txt", ".rst"}
@@ -444,10 +446,40 @@ def _validate_rule_codes(codes: Sequence[str] | None) -> set[str]:
     return set(cleaned)
 
 
-def _apply_rule_filters(results: list[dict[str, Any]], include: set[str], ignore: set[str]) -> list[dict[str, Any]]:
-    if not include and not ignore:
+def _validate_categories(categories: Sequence[str] | None) -> set[str]:
+    if not categories:
+        return set()
+    cleaned = [cat.strip() for cat in categories]
+    unknown = sorted({cat for cat in cleaned if cat not in VALID_CATEGORIES})
+    if unknown:
+        valid = ", ".join(VALID_CATEGORIES)
+        raise LintError(f"unknown lint category(ies): {', '.join(unknown)} (valid categories: {valid})")
+    return set(cleaned)
+
+
+def _resolve_allowed_rules(
+    include_rules: Sequence[str] | None = None,
+    ignore_rules: Sequence[str] | None = None,
+    categories: Sequence[str] | None = None,
+) -> set[str] | None:
+    include = _validate_rule_codes(include_rules)
+    ignore = _validate_rule_codes(ignore_rules)
+    cats = _validate_categories(categories)
+    if not include and not ignore and not cats:
+        return None
+    allowed = set(RULES)
+    if cats:
+        allowed &= {code for code, cat in RULE_CATEGORIES.items() if cat in cats}
+    if include:
+        allowed &= include
+    if ignore:
+        allowed -= ignore
+    return allowed
+
+
+def _apply_rule_filters(results: list[dict[str, Any]], allowed: set[str] | None) -> list[dict[str, Any]]:
+    if allowed is None:
         return results
-    allowed = (set(include) if include else set(RULES)) - ignore
     for result in results:
         findings = [f for f in result["findings"] if f["rule"] in allowed]
         errors = sum(f["severity"] == "error" for f in findings)
@@ -465,10 +497,10 @@ def lint_paths(
     *,
     include_rules: Sequence[str] | None = None,
     ignore_rules: Sequence[str] | None = None,
+    categories: Sequence[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Lint folders, SKILL.md files or skill roots; with no paths, the configured skill sources."""
-    include = _validate_rule_codes(include_rules)
-    ignore = _validate_rule_codes(ignore_rules)
+    allowed = _resolve_allowed_rules(include_rules, ignore_rules, categories)
     roots: list[Path] = []
     if paths:
         for value in paths:
@@ -494,7 +526,7 @@ def lint_paths(
     results = [item[0] for item in paired]
     default_families = [item[1] for item in paired]
     _default_conflicts(results, folders, default_families)
-    return _apply_rule_filters(results, include, ignore)
+    return _apply_rule_filters(results, allowed)
 
 
 def summarize(results: Sequence[dict[str, Any]], *, min_score: int | None = None) -> dict[str, Any]:
@@ -562,15 +594,13 @@ def list_rules(
     *,
     include_rules: Sequence[str] | None = None,
     ignore_rules: Sequence[str] | None = None,
+    categories: Sequence[str] | None = None,
 ) -> list[dict[str, str]]:
-    """Return lint rules from RULES as structured dicts, optionally filtered by code."""
-    include = _validate_rule_codes(include_rules)
-    ignore = _validate_rule_codes(ignore_rules)
+    """Return lint rules from RULES as structured dicts, optionally filtered by code or category."""
+    allowed = _resolve_allowed_rules(include_rules, ignore_rules, categories)
     items: list[dict[str, str]] = []
     for code, (severity, description) in RULES.items():
-        if include and code not in include:
-            continue
-        if ignore and code in ignore:
+        if allowed is not None and code not in allowed:
             continue
         items.append({
             "code": code,
@@ -585,9 +615,10 @@ def render_rules_text(
     *,
     include_rules: Sequence[str] | None = None,
     ignore_rules: Sequence[str] | None = None,
+    categories: Sequence[str] | None = None,
 ) -> str:
-    """Render lint rules in a human-readable list, optionally filtered by code."""
-    rules = list_rules(include_rules=include_rules, ignore_rules=ignore_rules)
+    """Render lint rules in a human-readable list, optionally filtered by code or category."""
+    rules = list_rules(include_rules=include_rules, ignore_rules=ignore_rules, categories=categories)
     width = max((len(rule["code"]) for rule in rules), default=0)
     cat_width = max((len(rule["category"]) for rule in rules), default=0)
     lines = [
