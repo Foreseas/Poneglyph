@@ -1,7 +1,7 @@
 # Administer naloxone nasal spray during an opioid overdose: background
 
 ## Notes
-Naloxone blocks opioid effects and will not harm someone overdosing on drugs other than opioids, so give it whenever opioid overdose is suspected. Watch for opioid withdrawal signs (such as vomiting, irritability, restlessness, sweating, or fast heartbeat) and keep the airway clear.
+Naloxone blocks opioid effects and will not harm someone overdosing on drugs other than opioids, so give it whenever opioid overdose is suspected. CDC and FDA note prefilled naloxone nasal spray can be used by anyone without medical training (Red Cross and RCUK note administering if trained; follow the device packaging). Watch for opioid withdrawal signs (such as vomiting, irritability, restlessness, sweating, or fast heartbeat) and keep the airway clear.
 
 ## Result format
 EMS called, naloxone dose count and times noted, CPR/recovery position maintained, and person monitored until EMS handoff (or at least 4 hours per CDC).
@@ -13,7 +13,7 @@ EMS called, naloxone dose count and times noted, CPR/recovery position maintaine
 
 ## Sources
 - CDC — Lifesaving Naloxone: https://www.cdc.gov/stop-overdose/caring/naloxone.html
-- FDA — Information About Naloxone and Nalmefene: https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-about-naloxone-and-nalmefene
+- FDA — Opioid Overdose Reversal Medications: https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/opioid-overdose-reversal-medications
 - WHO — Opioid Overdose Fact Sheet: https://www.who.int/news-room/fact-sheets/detail/opioid-overdose
 - Resuscitation Council UK — First Aid Guidelines 2025 (Opiate/Opioid poisoning): https://www.resus.org.uk/cy/node/36662
 - American Red Cross — How to Respond to an Opioid Overdose: https://www.redcross.org/take-a-class/resources/learn-first-aid/opioid-overdose

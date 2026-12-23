@@ -1,10 +1,10 @@
 ---
 name: administer-naloxone-nasal-spray-during-an-opioid-overdose
-description: "use this when recognizing suspected opioid overdose signs and giving over-the-counter or prescribed naloxone (Narcan/Nyxoid) nasal spray immediately while calling emergency services and supporting breathing. Not a substitute for emergency medical care."
+description: "use this when recognizing suspected opioid overdose signs and giving over-the-counter or prescribed naloxone nasal spray immediately while calling emergency services and supporting breathing. Not a substitute for emergency medical care."
 metadata:
   version: "1.0.0"
   status: "verified"
-  verified-by: "compared overdose signs, CPR priority, nasal spray technique, redosing interval, and monitoring duration against CDC, Red Cross, RCUK First Aid 2025, and MedlinePlus"
+  verified-by: "compared overdose signs, CPR priority, nasal spray technique, redosing interval, and monitoring duration against CDC, FDA, WHO, Red Cross, RCUK First Aid 2025, and MedlinePlus"
   sources-checked: "2026-12-23"
   not-checked: "examples were not executed"
   resources: "references/background.md"
