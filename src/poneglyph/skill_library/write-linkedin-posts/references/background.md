@@ -1,7 +1,7 @@
 # Background: LinkedIn posts
 
 ## Notes
-In the feed, only the first lines are visible before the "see more" cut, so the opening carries the post. The exact cut-off depends on device and line breaks; treat about 200 characters or two to three short lines as the visible window.
+In the feed, only the first lines are visible before the "see more" cut, so the opening carries the post. The exact cut-off depends on device and line breaks; LinkedIn Help does not document a fixed number, so put the point in the first one or two short lines and check the preview on a phone.
 
 ## Result format
 Paste-ready post, character count, optional image or document outline, optional first comment.
