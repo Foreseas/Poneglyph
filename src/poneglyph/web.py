@@ -5,7 +5,7 @@
 Pages: / (search box, categories, sources, kinds, top tags, results for ?q=, ?category=,
 ?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>] (full or section text).
 JSON: /api/health, /api/list, /api/search?q=..., /api/explain?q=..., /api/entry/<key>[?metadata=1|toc=1|section=<heading>],
-/api/categories, /api/tags, /api/sources, /api/stats. Standard library only
+/api/categories, /api/tags, /api/sources, /api/stats, /api/doctor. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
 request.
 """
@@ -25,6 +25,7 @@ from typing import Any, Callable
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
 from poneglyph import __version__
+from poneglyph.doctor import exit_code as doctor_exit_code, run_doctor
 from poneglyph.frontmatter import extract_headings, extract_section, suggest_sections
 from poneglyph.index import (
     INDEX_SCHEMA,
@@ -551,6 +552,28 @@ class _Handler(BaseHTTPRequestHandler):
                     "kinds": _kinds(index),
                     **freshness,
                 }, head_only=head_only)
+            elif path == "/api/doctor":
+                raw_qs = parse_qs(parts.query, keep_blank_values=True)
+                checks: list[str] | None = None
+                if "check" in raw_qs:
+                    checks = []
+                    for raw_check in raw_qs["check"]:
+                        cleaned = raw_check.strip()
+                        if not cleaned:
+                            raise ValueError("check must not be empty")
+                        if "," in cleaned:
+                            raise ValueError(
+                                f"invalid check {raw_check!r}: repeat ?check=<name> instead of comma-separated values"
+                            )
+                        checks.append(cleaned)
+                strict = _parse_bool_flag(params.get("strict"), name="strict")
+                report = run_doctor(checks=checks)
+                payload = {
+                    **report,
+                    "strict": strict,
+                    "exit_code": doctor_exit_code(report, strict=strict),
+                }
+                self._json(payload, head_only=head_only)
             else:
                 self._html("Not found", "<p>Not found.</p>", 404, index, head_only=head_only)
         except Ambiguous as error:

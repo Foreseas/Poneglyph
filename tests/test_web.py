@@ -906,5 +906,73 @@ class WebTests(IndexTestCase):
             self.assertIn("section must not be empty", body_bad)
 
 
+    def test_api_doctor_filtering_strict_etag_head_errors_and_readonly(self):
+        # Record files in config/var before calling /api/doctor to prove zero disk writes
+        var_before = sorted(str(p.relative_to(self.guides.parent)) for p in self.guides.parent.rglob("*"))
+
+        with urllib.request.urlopen(self.base + "/api/doctor", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Content-Type"], "application/json; charset=utf-8")
+            self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(resp.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(resp.headers["Referrer-Policy"], "no-referrer")
+            self.assertEqual(resp.headers["Cache-Control"], "no-store")
+            self.assertIn("default-src 'none'", resp.headers["Content-Security-Policy"])
+            etag = resp.headers["ETag"]
+            self.assertTrue(etag)
+            report = json.loads(resp.read().decode("utf-8"))
+
+        self.assertIn("healthy", report)
+        self.assertIn("summary", report)
+        self.assertFalse(report["strict"])
+        self.assertIn(report["exit_code"], (0, 1))
+        self.assertEqual(
+            [c["name"] for c in report["checks"]],
+            ["runtime", "sources", "integrity", "index", "lockfile", "mcp", "clients"],
+        )
+
+        # Conditional GET with matching ETag -> 304 Not Modified
+        req_304 = urllib.request.Request(
+            self.base + "/api/doctor",
+            headers={"If-None-Match": etag},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req_304, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+        self.assertEqual(ctx.exception.headers["ETag"], etag)
+        self.assertEqual(ctx.exception.headers["X-Frame-Options"], "DENY")
+
+        # HEAD returns 200 with same ETag and empty body
+        req_head = urllib.request.Request(self.base + "/api/doctor", method="HEAD")
+        with urllib.request.urlopen(req_head, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.headers["ETag"], etag)
+            self.assertEqual(head_resp.read(), b"")
+
+        # Repeatable ?check=<name> and ?strict=1
+        st_sub, ctype_sub, bd_sub = self.get("/api/doctor?check=sources&check=runtime&strict=1")
+        self.assertEqual((st_sub, ctype_sub), (200, "application/json; charset=utf-8"))
+        sub = json.loads(bd_sub)
+        self.assertEqual([c["name"] for c in sub["checks"]], ["runtime", "sources"])
+        self.assertTrue(sub["strict"])
+        self.assertEqual(sub["exit_code"], 0 if sub["healthy"] else 1)
+
+        # Invalid / unknown / comma-joined / blank check and invalid strict -> 400 JSON
+        for bad_url in (
+            "/api/doctor?check=unknown_check",
+            "/api/doctor?check=runtime,sources",
+            "/api/doctor?check=",
+            "/api/doctor?check=%20%20",
+            "/api/doctor?strict=maybe",
+        ):
+            st_bad, ctype_bad, bd_bad = self.get(bad_url)
+            self.assertEqual(st_bad, 400, bad_url)
+            self.assertEqual(ctype_bad, "application/json; charset=utf-8", bad_url)
+            self.assertIn("error", json.loads(bd_bad), bad_url)
+
+        # Zero disk writes confirmed
+        var_after = sorted(str(p.relative_to(self.guides.parent)) for p in self.guides.parent.rglob("*"))
+        self.assertEqual(var_after, var_before)
+
 if __name__ == "__main__":
     unittest.main()
