@@ -14,3 +14,4 @@ Prep checklist, draw timestamp/fasting status, units check, trend notes and 2–
 - MedlinePlus Guide to Understanding Lab Tests (https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/)
 - NHS Chest Pain Emergency Guidance (https://www.nhs.uk/symptoms/chest-pain/)
 - FDA safety communication on biotin interference with lab tests (fda.gov)
+- NHS — Blood tests: https://www.nhs.uk/tests-and-treatments/blood-tests/
