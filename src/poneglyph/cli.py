@@ -243,6 +243,7 @@ def _build_parser() -> argparse.ArgumentParser:
     export.add_argument("--format", choices=("openai", "anthropic", "mcp", "openapi"), required=True,
                         help="openai/anthropic tool lists, MCP tools/list, or documentation-only OpenAPI 3.1.")
 
+    sub.add_parser("uninstall", help="Remove an installation made by tools/install.py (its program folder and skill files).")
     p_setup = sub.add_parser("setup", help="Connect Poneglyph to detected agent hosts.")
     p_setup.add_argument("--client", action="append",
                          choices=("auto", "kiro", "claude", "codex", "opencode", "agy"))
@@ -1060,6 +1061,28 @@ def _stdout_closed(error: OSError) -> bool:
     return False
 
 
+def _run_uninstall() -> int:
+    """Run the uninstaller kept in the program folder of an install made by tools/install.py."""
+    package = Path(__file__).resolve().parent
+    # <program>/versions/<version>/poneglyph
+    root = package.parent.parent.parent
+    if not (root / ".poneglyph-install").is_file():
+        print("This poneglyph was not installed by tools/install.py, so there is nothing for 'uninstall' to remove.",
+              file=sys.stderr)
+        print("If it was installed with pipx, uv or pip, remove it with that tool "
+              "(pipx uninstall poneglyph, uv tool uninstall poneglyph, or pip uninstall poneglyph).",
+              file=sys.stderr)
+        return 1
+    from poneglyph import installer as installer_module
+    namespace = vars(installer_module)
+    args = namespace["build_parser"]().parse_args(["--uninstall"])
+    try:
+        return namespace["do_uninstall"](args, root=root)
+    except namespace["InstallError"] as error:
+        print(f"poneglyph uninstall: {error}", file=sys.stderr)
+        return 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     try:
         code = _main(argv)
@@ -1118,6 +1141,8 @@ def _main(argv: Sequence[str] | None = None) -> int:
         from poneglyph.tool_export import export_tools
         _print_json(export_tools(args.format))
         return 0
+    if command == "uninstall":
+        return _run_uninstall()
     if command == "setup" and args.status:
         if args.dry_run or args.print_config is not None:
             parser.error("--status cannot be combined with --dry-run or --print-config")

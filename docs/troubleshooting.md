@@ -11,6 +11,11 @@
 | "No matching skill found" | Use 2-4 core terms, try English words, or browse with `poneglyph categories` and `poneglyph list`. No skill may exist for the task. |
 | `open` says the name is ambiguous | Two sources contain the same id. Open one of the listed candidates by its full key `<source>/<id>`. |
 | New or edited files do not show up | Reads rebuild the index on their own when files change; `poneglyph update` forces it and lists the changes. |
-| Where is the index stored? | In `var/` of a checkout, else `$XDG_STATE_HOME/poneglyph` or `~/.local/state/poneglyph`. Override with `PONEGLYPH_VAR`. |
+| Where is the index stored? | In `var/` of a checkout, in `state/` of the program folder for an installation by `tools/install.py`, else `$XDG_STATE_HOME/poneglyph` or `~/.local/state/poneglyph`. Override with `PONEGLYPH_VAR`. |
+| The installer stops with "already exists and was not written by this installer" | A `poneglyph/SKILL.md` from another source is in that skill folder. Nothing was changed. Move or rename the named file, or install for other agents with `--agent NAME`, then run the installer again. |
+| The installer says no supported agent folder was found | No `~/.agents`, `~/.claude`, `~/.grok`, `~/.cursor`, `~/.gemini` or `~/.codex` folder exists. The program is installed. Add the skill file with `python3 <program folder>/install.py --agent NAME`. |
+| The installer says the program folder was not created by this installer | Another installation uses that folder. Move it away, or choose another folder with `PONEGLYPH_HOME`. |
+| `uninstall` says this poneglyph was not installed by `tools/install.py` | Remove it with the tool that installed it: `pipx uninstall poneglyph`, `uv tool uninstall poneglyph` or `pip uninstall poneglyph`. |
+| An agent does not use Poneglyph after installation | Start a new session. Check that `poneglyph/SKILL.md` exists in the agent's skill folder (see the README). |
 | `pipx: command not found` or `poneglyph` is not found after `pipx install` | Run `pipx ensurepath` (Windows: `py -m pipx ensurepath`) and reopen the terminal. |
 | `pipx install git+https://...` fails | Check that git is installed and that GitHub is reachable, or use `git+ssh://git@github.com/Foreseas/Poneglyph.git`. |

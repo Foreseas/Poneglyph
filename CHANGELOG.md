@@ -4,6 +4,16 @@
 
 ### Added
 
+- One-sentence setup: `tools/install.py` installs Poneglyph in its own folder with its own virtual
+  environment, without pip, pipx, uv or git, and writes one skill file `poneglyph/SKILL.md` into the
+  skill folder of each detected agent (`~/.agents`, `~/.claude`, `~/.grok`, `~/.cursor`,
+  `~/.gemini`; `~/.codex` counts as `~/.agents`). It can run from a checkout, a ZIP or
+  `curl ... | python3`, accepts `--ref` and `--agent`, and changes no configuration file. An existing
+  `poneglyph/SKILL.md` that it did not write stops it before anything changes. Running it again updates
+  the program; a failed update leaves the previous version working. New command `poneglyph uninstall`
+  (or the installer with `--uninstall`) removes only the listed files and the program folder.
+- The README starts with the one-sentence setup; pipx and uv are under "Other ways to install".
+
 - Lint rule `verified-without-evidence` (warning, metadata): a skill with `status: verified` needs `verified-by` and a
   `sources-checked` date in `YYYY-MM-DD` form. The optional review fields are described in `docs/library-format.md`.
 - MIT license.

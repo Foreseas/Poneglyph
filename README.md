@@ -44,7 +44,75 @@ name: store-and-verify-passwords
 
 Skills are not systematically verified against their cited sources. Health and first-aid content is not a substitute for professional advice; check the original source before relying on it.
 
-## Quickstart
+## Set up with one sentence
+
+Copy this sentence to your AI agent:
+
+> Set up Poneglyph from https://github.com/Foreseas/Poneglyph
+
+The agent runs the installer below. It puts the program in its own folder and writes one skill file
+`poneglyph/SKILL.md` into the skill folder of each AI agent it finds on your computer, so later sessions
+know how to search and open skills. It needs Python 3.10 or newer, but no pip, pipx, uv or git, and it
+does not change any configuration file.
+
+### Set up yourself
+
+Linux and macOS:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Foreseas/Poneglyph/main/tools/install.py | python3
+```
+
+Windows (Command Prompt), if Python is installed as `py`:
+
+```bat
+curl -fsSL https://raw.githubusercontent.com/Foreseas/Poneglyph/main/tools/install.py -o "%TEMP%\poneglyph-install.py" && py "%TEMP%\poneglyph-install.py"
+```
+
+From a downloaded ZIP of the repository, on any system: `python tools/install.py` (Windows: `py tools\install.py`).
+
+| Agent | Skill file written when this folder exists |
+| --- | --- |
+| Grok CLI | `~/.grok/skills/poneglyph/SKILL.md` |
+| Claude Code | `~/.claude/skills/poneglyph/SKILL.md` |
+| Cursor | `~/.cursor/skills/poneglyph/SKILL.md` |
+| Gemini CLI | `~/.gemini/skills/poneglyph/SKILL.md` |
+| Codex, and any agent that reads the shared folder | `~/.agents/skills/poneglyph/SKILL.md` (also when only `~/.codex` exists) |
+
+An agent counts as present when its folder exists. If none is found, the program is still installed and
+the installer prints how to add the skill file for an agent with `--agent NAME`. If a
+`poneglyph/SKILL.md` already exists and was not written by this installer, nothing is changed and the
+installer names the file. Start a new agent session after installing.
+
+The program lives in `~/.local/share/poneglyph` (Linux), `~/Library/Application Support/Poneglyph` (macOS)
+or `%LOCALAPPDATA%\Poneglyph` (Windows). The skill file contains its full path, so `poneglyph` does not
+have to be on `PATH`. `--ref BRANCH` installs another branch or tag, for example `--ref dev`
+(`curl ... | python3 - --ref dev`).
+
+### Update
+
+Run the same install command again. It replaces the program and keeps the skill files. If an update fails,
+the previous version keeps working. A skill file that you edited after installation is left as it is.
+
+### Remove
+
+```sh
+~/.local/share/poneglyph/bin/poneglyph uninstall
+```
+
+On macOS use `~/Library/Application Support/Poneglyph/bin/poneglyph uninstall`, on Windows
+`"%LOCALAPPDATA%\Poneglyph\bin\poneglyph.cmd" uninstall`, or run the installer with `--uninstall`.
+Removal deletes only the files listed in the installer's manifest and the program folder. A listed skill
+file that changed since installation is kept and reported, and folders are removed only when empty.
+Your own source configuration in `~/.config/poneglyph` is kept.
+
+### What was tested
+
+Tested on Linux (Debian) with Python 3.13: installation from the checkout, from a ZIP and from the
+downloaded script, update, interrupted update and removal.
+Windows, macOS, Claude Code, Codex, Cursor and Gemini CLI were not tested.
+
+## Other ways to install
 
 You need Python 3.10 or newer and git.
 
@@ -108,6 +176,7 @@ Details: [MCP contract](docs/mcp-contract.md).
 | `mcp` | Run the MCP stdio server. |
 | `tools export --format mcp` | Tool definitions for other runtimes (`--format` openai, anthropic, mcp or openapi). |
 | `setup` | Register the MCP server with agent hosts (`--status [--json]` inspects client configs read-only). |
+| `uninstall` | Remove an installation made by `tools/install.py`: its program folder and the skill files it wrote. |
 
 Every command accepts `-h`. All options are listed in [Commands in detail](docs/development.md#commands-in-detail).
 

@@ -1,0 +1,366 @@
+"""Tests for tools/install.py and "poneglyph uninstall".
+
+Every test uses its own temporary HOME and XDG folders; nothing touches the real home.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+INSTALLER = ROOT / "tools" / "install.py"
+
+_spec = importlib.util.spec_from_file_location("poneglyph_installer_under_test", INSTALLER)
+installer = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(installer)
+
+POSIX = os.name != "nt"
+
+
+def snapshot(root: Path) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for path in sorted(root.rglob("*")):
+        rel = str(path.relative_to(root))
+        if path.is_symlink():
+            result[rel] = "link:" + os.readlink(path)
+        elif path.is_dir():
+            result[rel] = "dir"
+        else:
+            result[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return result
+
+
+class InstallerTestCase(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="poneglyph-installer-test-"))
+        self.home = self.tmp / "home"
+        self.home.mkdir()
+        self.env = {
+            "PATH": os.environ.get("PATH", ""),
+            "HOME": str(self.home),
+            "USERPROFILE": str(self.home),
+            "XDG_DATA_HOME": str(self.home / ".local" / "share"),
+            "XDG_CONFIG_HOME": str(self.home / ".config"),
+            "XDG_STATE_HOME": str(self.home / ".local" / "state"),
+            "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""),
+        }
+        self.program = self.home / ".local" / "share" / "poneglyph"
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_installer(self, *args: str, script: Path = INSTALLER, extra_env: dict | None = None,
+                      stdin: bool = False) -> subprocess.CompletedProcess:
+        env = dict(self.env)
+        env.update(extra_env or {})
+        if stdin:
+            return subprocess.run([sys.executable, "-"], input=script.read_bytes(), capture_output=True,
+                                  env=env, cwd=str(self.tmp), timeout=300)
+        return subprocess.run([sys.executable, str(script), *args], capture_output=True, env=env,
+                              cwd=str(self.tmp), timeout=300)
+
+    def install(self, *args: str, **kwargs) -> subprocess.CompletedProcess:
+        done = self.run_installer("--source", str(ROOT), *args, **kwargs)
+        self.assertEqual(done.returncode, 0, done.stderr.decode(errors="replace"))
+        return done
+
+    def launcher(self) -> Path:
+        return self.program / "bin" / ("poneglyph.cmd" if os.name == "nt" else "poneglyph")
+
+    def run_program(self, *args: str) -> subprocess.CompletedProcess:
+        command = [str(self.launcher()), *args]
+        if os.name == "nt":
+            command = ["cmd.exe", "/d", "/c", subprocess.list2cmdline(command)]
+        return subprocess.run(command, capture_output=True, env=dict(self.env), timeout=120)
+
+    def manifest(self) -> dict:
+        return json.loads((self.program / "manifest.json").read_text(encoding="utf-8"))
+
+    def agent(self, name: str) -> Path:
+        path = self.home / name
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+
+
+class TestInstall(InstallerTestCase):
+    def test_install_writes_one_skill_file_per_detected_agent_and_uninstall_restores(self) -> None:
+        grok = self.agent(".grok")
+        (grok / "config.toml").write_text("model = 'x'\n", encoding="utf-8")
+        claude = self.agent(".claude")
+        (claude / "skills" / "other").mkdir(parents=True)
+        (claude / "skills" / "other" / "SKILL.md").write_text("other\n", encoding="utf-8")
+        (claude / "CLAUDE.md").write_text("rules\n", encoding="utf-8")
+        before = snapshot(self.home)
+
+        self.install()
+        for folder in (grok / "skills", claude / "skills"):
+            skill = folder / "poneglyph" / "SKILL.md"
+            self.assertTrue(skill.is_file(), skill)
+            text = skill.read_text(encoding="utf-8")
+            self.assertIn(str(self.launcher()), text)
+            self.assertIn("search", text)
+            self.assertIn("never permission", text)
+        self.assertEqual((grok / "config.toml").read_text(encoding="utf-8"), "model = 'x'\n")
+        self.assertEqual((claude / "CLAUDE.md").read_text(encoding="utf-8"), "rules\n")
+        manifest = self.manifest()
+        self.assertEqual(len(manifest["files"]), 2)
+        self.assertTrue(all(len(entry["sha256"]) == 64 for entry in manifest["files"]))
+
+        search = self.run_program("search", "password hashing", "--limit", "1")
+        self.assertEqual(search.returncode, 0, search.stderr.decode(errors="replace"))
+        self.assertTrue((self.program / "state" / "index.json").is_file())
+        self.assertFalse((self.home / ".local" / "state").exists())
+
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode(errors="replace"))
+        self.assertEqual(snapshot(self.home), before)
+
+    def test_codex_folder_gets_the_shared_agents_skill_folder(self) -> None:
+        self.agent(".codex")
+        self.install()
+        self.assertTrue((self.home / ".agents" / "skills" / "poneglyph" / "SKILL.md").is_file())
+        self.assertFalse((self.home / ".codex" / "skills").exists())
+        self.assertEqual(self.run_program("uninstall").returncode, 0)
+        self.assertFalse((self.home / ".agents").exists())
+
+    def test_no_agents_detected_installs_program_only_and_explains_agent_option(self) -> None:
+        done = self.install()
+        out = done.stdout.decode()
+        self.assertIn("--agent", out)
+        self.assertTrue(self.launcher().exists())
+        self.assertEqual(self.manifest()["files"], [])
+        for name in (".agents", ".claude", ".grok", ".cursor", ".gemini"):
+            self.assertFalse((self.home / name).exists(), name)
+        again = self.run_installer("--source", str(ROOT), "--agent", "gemini")
+        self.assertEqual(again.returncode, 0, again.stderr.decode())
+        self.assertTrue((self.home / ".gemini" / "skills" / "poneglyph" / "SKILL.md").is_file())
+
+    def test_standalone_via_stdin_downloads_the_source(self) -> None:
+        self.agent(".grok")
+        archive = self.tmp / "source.zip"
+        shutil.make_archive(str(archive.with_suffix("")), "zip", root_dir=ROOT.parent,
+                            base_dir=ROOT.name)
+        # Use the local ZIP through --source, but run the script itself from stdin like "curl | python3".
+        env = dict(self.env)
+        done = subprocess.run([sys.executable, "-", "--source", str(archive)], input=INSTALLER.read_bytes(),
+                              capture_output=True, env=env, cwd=str(self.tmp), timeout=300)
+        self.assertEqual(done.returncode, 0, done.stderr.decode(errors="replace"))
+        self.assertTrue((self.home / ".grok" / "skills" / "poneglyph" / "SKILL.md").is_file())
+        self.assertEqual(self.run_program("--version").returncode, 0)
+
+    def test_rerun_updates_and_keeps_one_version(self) -> None:
+        self.agent(".grok")
+        self.install()
+        first = self.manifest()
+        done = self.install()
+        self.assertIn("Updated", done.stdout.decode())
+        versions = [p for p in (self.program / "versions").iterdir() if p.is_dir()]
+        self.assertEqual(len(versions), 1)
+        self.assertEqual(len(self.manifest()["files"]), len(first["files"]))
+        self.assertIn("(unchanged)", done.stdout.decode())
+        self.assertEqual(self.run_program("--version").returncode, 0)
+
+    def test_interrupted_update_keeps_old_version_working(self) -> None:
+        self.agent(".grok")
+        self.install()
+        current = (self.program / "versions" / "current").read_text(encoding="utf-8")
+        for stage in ("after-stage", "after-switch"):
+            done = self.run_installer("--source", str(ROOT),
+                                      extra_env={"PONEGLYPH_INSTALL_TEST_INTERRUPT": stage})
+            self.assertNotEqual(done.returncode, 0, stage)
+            search = self.run_program("search", "password hashing", "--limit", "1")
+            self.assertEqual(search.returncode, 0, stage + ": " + search.stderr.decode(errors="replace"))
+        self.assertEqual((self.program / "versions" / "current").read_text(encoding="utf-8"), current)
+        self.install()  # a later run cleans up leftovers
+        versions = [p for p in (self.program / "versions").iterdir() if p.is_dir()]
+        self.assertEqual(len(versions), 1)
+
+    def test_foreign_skill_file_aborts_with_nothing_changed(self) -> None:
+        grok = self.agent(".grok")
+        self.agent(".claude")
+        foreign = grok / "skills" / "poneglyph" / "SKILL.md"
+        foreign.parent.mkdir(parents=True)
+        foreign.write_text("---\nname: poneglyph\n---\nmine\n", encoding="utf-8")
+        before = snapshot(self.home)
+        done = self.run_installer("--source", str(ROOT))
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn(str(foreign), done.stderr.decode())
+        self.assertEqual(snapshot(self.home), before)
+        self.assertFalse(self.program.exists())
+
+    def test_skill_file_written_by_setup_aborts(self) -> None:
+        sys.path.insert(0, str(ROOT / "src"))
+        from poneglyph.setup import config
+        claude = self.agent(".claude")
+        target = claude / "skills" / "poneglyph" / "SKILL.md"
+        target.parent.mkdir(parents=True)
+        target.write_text(config._COMMAND_SKILL, encoding="utf-8")
+        before = snapshot(self.home)
+        done = self.run_installer("--source", str(ROOT))
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("poneglyph setup", done.stderr.decode())
+        self.assertEqual(snapshot(self.home), before)
+
+    def test_symlinked_skill_folder_is_followed_and_restored(self) -> None:
+        if not POSIX:
+            self.skipTest("symlinks")
+        grok = self.agent(".grok")
+        shared = self.tmp / "shared-skills"
+        shared.mkdir()
+        (shared / "keep.md").write_text("k\n", encoding="utf-8")
+        os.symlink(shared, grok / "skills")
+        before = snapshot(self.home)
+        self.install()
+        self.assertTrue((shared / "poneglyph" / "SKILL.md").is_file())
+        self.assertTrue((grok / "skills").is_symlink())
+        self.assertEqual(self.run_program("uninstall").returncode, 0)
+        self.assertEqual(snapshot(self.home), before)
+        self.assertTrue((grok / "skills").is_symlink())
+
+    def test_user_changed_skill_file_is_kept_on_update_and_uninstall(self) -> None:
+        grok = self.agent(".grok")
+        self.install()
+        skill = grok / "skills" / "poneglyph" / "SKILL.md"
+        skill.write_text(skill.read_text(encoding="utf-8") + "\nMy note.\n", encoding="utf-8")
+        done = self.install()
+        self.assertIn("changed after installation", done.stdout.decode())
+        self.assertTrue(skill.read_text(encoding="utf-8").endswith("My note.\n"))
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode())
+        self.assertIn("kept", removed.stdout.decode())
+        self.assertTrue(skill.is_file())
+        self.assertFalse(self.program.exists())
+
+    def test_paths_with_spaces_are_quoted(self) -> None:
+        spaced = self.tmp / "home with spaces"
+        self.home.rename(spaced)
+        self.home = spaced
+        for key in list(self.env):
+            self.env[key] = self.env[key].replace(str(self.tmp / "home"), str(spaced))
+        self.program = spaced / ".local" / "share" / "poneglyph"
+        self.agent(".grok")
+        self.install()
+        text = (spaced / ".grok" / "skills" / "poneglyph" / "SKILL.md").read_text(encoding="utf-8")
+        quoted = installer.quote_command(str(self.launcher()))
+        self.assertTrue(quoted.startswith(("'", '"')), quoted)
+        self.assertIn(quoted + " search", text)
+        search = self.run_program("search", "password hashing", "--limit", "1")
+        self.assertEqual(search.returncode, 0, search.stderr.decode(errors="replace"))
+        self.assertEqual(self.run_program("uninstall").returncode, 0)
+
+    def test_missing_venv_module_falls_back_to_this_python(self) -> None:
+        self.agent(".grok")
+        blocker = self.tmp / "blocker"
+        blocker.mkdir()
+        (blocker / "venv.py").write_text("raise ImportError('no venv')\n", encoding="utf-8")
+        done = self.run_installer("--source", str(ROOT), extra_env={"PYTHONPATH": str(blocker)})
+        self.assertEqual(done.returncode, 0, done.stderr.decode(errors="replace"))
+        self.assertIn("virtual environment could not be created", done.stdout.decode())
+        versions = [p for p in (self.program / "versions").iterdir() if p.is_dir()]
+        self.assertFalse((versions[0] / "venv").exists())
+        self.assertEqual(self.run_program("search", "password hashing", "--limit", "1").returncode, 0)
+
+    def test_tampered_manifest_is_rejected(self) -> None:
+        grok = self.agent(".grok")
+        self.install()
+        victim = self.home / ".bashrc"
+        victim.write_text("keep me\n", encoding="utf-8")
+        manifest = self.manifest()
+        manifest["files"].append({"path": str(victim), "sha256": hashlib.sha256(b"keep me\n").hexdigest()})
+        (self.program / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        removed = self.run_program("uninstall")
+        self.assertNotEqual(removed.returncode, 0)
+        self.assertIn("outside the agent skill folders", removed.stderr.decode())
+        self.assertTrue(victim.is_file())
+        self.assertTrue((grok / "skills" / "poneglyph" / "SKILL.md").is_file())
+        self.assertTrue(self.program.is_dir())
+        done = self.run_installer("--source", str(ROOT), "--uninstall")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertTrue(victim.is_file())
+
+    def test_unmanaged_program_folder_is_not_removed(self) -> None:
+        self.program.mkdir(parents=True)
+        (self.program / "something.txt").write_text("pipx\n", encoding="utf-8")
+        done = self.run_installer("--uninstall")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("pipx", done.stderr.decode())
+        self.assertTrue((self.program / "something.txt").is_file())
+        done = self.run_installer("--source", str(ROOT))
+        self.assertNotEqual(done.returncode, 0)
+        self.assertTrue((self.program / "something.txt").is_file())
+
+    def test_checkout_uninstall_explains_other_installers(self) -> None:
+        env = dict(self.env, PYTHONPATH=str(ROOT / "src"))
+        done = subprocess.run([sys.executable, "-m", "poneglyph", "uninstall"], capture_output=True, env=env,
+                              cwd=str(ROOT), timeout=60)
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("pipx", done.stderr.decode())
+
+    def test_user_source_list_is_kept_on_uninstall(self) -> None:
+        self.install()
+        state = self.program / "state"
+        state.mkdir(exist_ok=True)
+        (state / "sources.local.json").write_text("[]\n", encoding="utf-8")
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode())
+        self.assertEqual((self.home / ".config" / "poneglyph" / "sources.local.json").read_text(encoding="utf-8"), "[]\n")
+
+
+class TestPlatformPaths(unittest.TestCase):
+    def test_program_dir_per_platform(self) -> None:
+        home = os.path.abspath(os.sep + "users" + os.sep + "someone")
+        env = {"HOME": home, "USERPROFILE": home}
+        self.assertEqual(installer.program_dir(env, "linux"), Path(home) / ".local" / "share" / "poneglyph")
+        self.assertEqual(installer.program_dir(dict(env, XDG_DATA_HOME=os.path.join(home, "data")), "linux"),
+                         Path(home) / "data" / "poneglyph")
+        self.assertEqual(installer.program_dir(env, "macos"),
+                         Path(home) / "Library" / "Application Support" / "Poneglyph")
+        self.assertEqual(installer.program_dir(env, "windows"),
+                         Path(home) / "AppData" / "Local" / "Poneglyph")
+
+    def test_launcher_and_quoting(self) -> None:
+        root = Path("prog")
+        self.assertEqual(installer.launcher_path(root, "windows").name, "poneglyph.cmd")
+        self.assertEqual(installer.launcher_path(root, "linux").name, "poneglyph")
+        self.assertEqual(installer.quote_command("/home/a b/poneglyph", "linux"), "'/home/a b/poneglyph'")
+        self.assertEqual(installer.quote_command("/home/ab/poneglyph", "linux"), "/home/ab/poneglyph")
+        self.assertEqual(installer.quote_command("/home/a'b/poneglyph", "linux"), "'/home/a'\\''b/poneglyph'")
+        self.assertEqual(installer.quote_command("C:\\Users\\a b\\poneglyph.cmd", "windows"),
+                         '"C:\\Users\\a b\\poneglyph.cmd"')
+        windows_skill = installer.render_skill(Path("C:/Users/a b/Poneglyph/bin/poneglyph.cmd"), "windows").decode()
+        self.assertIn('"C:/Users/a b/Poneglyph/bin/poneglyph.cmd" search', windows_skill)
+
+    def test_ref_urls_are_https(self) -> None:
+        self.assertEqual(installer.ref_url("main"), "https://github.com/Foreseas/Poneglyph/archive/refs/heads/main.zip")
+        self.assertEqual(installer.ref_url("dev"), "https://github.com/Foreseas/Poneglyph/archive/refs/heads/dev.zip")
+        self.assertIn("/refs/tags/v1.2.3.zip", installer.ref_url("v1.2.3"))
+        self.assertIn("/archive/" + "a" * 40 + ".zip", installer.ref_url("a" * 40))
+        for bad in ("../x", "-x", "a b", ""):
+            with self.assertRaises(installer.InstallError):
+                installer.ref_url(bad)
+        with self.assertRaises(installer.InstallError):
+            installer.download("http://example.com/x.zip")
+
+    def test_skill_frontmatter(self) -> None:
+        text = installer.render_skill(Path("/p/bin/poneglyph"), "linux").decode()
+        self.assertTrue(text.startswith("---\nname: poneglyph\ndescription: "))
+        self.assertLessEqual(len(installer.SKILL_DESCRIPTION), 1024)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestInstallerCopy(unittest.TestCase):
+    def test_packaged_copy_is_identical(self) -> None:
+        self.assertEqual(INSTALLER.read_bytes(), (ROOT / "src" / "poneglyph" / "installer.py").read_bytes())

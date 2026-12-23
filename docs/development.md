@@ -15,6 +15,15 @@ pip install .
 Use `pip install -e .` to work on the code. The package ships the bundled skills with all their files
 (`references/`, scripts and so on) in both the wheel and the sdist; `tests/test_packaging.py` checks this.
 
+## The installer script
+
+`tools/install.py` installs Poneglyph without pip: it copies `src/poneglyph` into a version folder
+inside its own program folder, creates a virtual environment there without pip (`venv --without-pip`),
+and writes launchers and one `poneglyph/SKILL.md` per detected agent skill folder. It keeps a manifest
+of the files and folders it created. `src/poneglyph/installer.py` is an identical copy that
+`poneglyph uninstall` uses; `tests/test_installer.py` checks that both files are the same.
+Run installer tests only with a temporary `HOME`.
+
 ## Running without installing
 
 Without installing, a checkout also runs directly: `bin/poneglyph ...` on Linux and macOS, or
