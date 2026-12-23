@@ -3,8 +3,10 @@ name: measure-and-log-home-blood-pressure
 description: "use this when tracking blood pressure at home with a validated upper-arm oscillometric monitor so readings follow AHA/ESH posture, cuff-sizing, and logging standards for your doctor. Not for self-adjusting blood pressure medications or managing hypertensive emergencies."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared validated upper-arm cuff selection, posture, cuff sizing, preparation, logging, and no self-adjustment of medication against American Heart Association home BP guidance"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, blood-pressure, home-monitoring, cardiovascular, logging"
   example-task: "Your doctor asked for a 7-day morning-and-evening home blood pressure log before your next checkup; set up proper cuff sizing and measurement technique."
