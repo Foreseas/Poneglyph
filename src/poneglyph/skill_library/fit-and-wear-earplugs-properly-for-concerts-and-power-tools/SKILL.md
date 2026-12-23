@@ -3,8 +3,10 @@ name: fit-and-wear-earplugs-properly-for-concerts-and-power-tools
 description: "use this when attending loud concerts, clubs, or motorsports or using power tools (circular saws, leaf blowers, hammer drills) and needing to choose the right protection (foam vs. high-fidelity acoustic vs. earmuffs) and insert foam earplugs properly so they actually seal. Not for diagnosing tinnitus or hearing loss."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared 85 dBA hazardous-noise threshold and preventive hearing protection against CDC/NIOSH occupational hearing-loss guidance"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, hearing-protection, safety, diy, concerts, noise"
   example-task: "Insert disposable foam earplugs properly before operating a miter saw or choose high-fidelity musician earplugs for a 105 dB live concert."
