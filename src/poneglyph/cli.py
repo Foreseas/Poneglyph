@@ -1063,7 +1063,9 @@ def _stdout_closed(error: OSError) -> bool:
 
 def _run_uninstall() -> int:
     """Run the uninstaller kept in the program folder of an install made by tools/install.py."""
-    package = Path(__file__).resolve().parent
+    # absolute(), not resolve(): keep the path as installed, even if HOME is reached
+    # through a symbolic link (macOS /var -> /private/var), so it matches the manifest.
+    package = Path(__file__).absolute().parent
     # <program>/versions/<version>/poneglyph
     root = package.parent.parent.parent
     if not (root / ".poneglyph-install").is_file():

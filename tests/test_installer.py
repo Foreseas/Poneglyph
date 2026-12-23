@@ -87,7 +87,13 @@ class InstallerTestCase(unittest.TestCase):
             "XDG_STATE_HOME": str(self.home / ".local" / "state"),
             "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""),
         }
-        self.program = self.home / ".local" / "share" / "poneglyph"
+        if os.name == "nt":
+            self.env["LOCALAPPDATA"] = str(self.home / "AppData" / "Local")
+            self.program = self.home / "AppData" / "Local" / "Poneglyph"
+        elif sys.platform == "darwin":
+            self.program = self.home / "Library" / "Application Support" / "Poneglyph"
+        else:
+            self.program = self.home / ".local" / "share" / "poneglyph"
 
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -157,6 +163,32 @@ class TestInstall(InstallerTestCase):
         removed = self.run_program("uninstall")
         self.assertEqual(removed.returncode, 0, removed.stderr.decode(errors="replace"))
         self.assertEqual(snapshot(self.home), before)
+
+    def test_uninstall_works_when_home_is_reached_through_a_symlink(self) -> None:
+        if not POSIX:
+            self.skipTest("symlinks")
+        real = self.tmp / "real"
+        real.mkdir()
+        link = self.tmp / "link"
+        os.symlink(real, link)
+        home = link / "home"
+        (home / ".grok").mkdir(parents=True)
+        self.home = home
+        self.env["HOME"] = str(home)
+        self.env["USERPROFILE"] = str(home)
+        self.env["XDG_DATA_HOME"] = str(home / ".local" / "share")
+        self.env["XDG_CONFIG_HOME"] = str(home / ".config")
+        self.env["XDG_STATE_HOME"] = str(home / ".local" / "state")
+        if sys.platform == "darwin":
+            self.program = home / "Library" / "Application Support" / "Poneglyph"
+        else:
+            self.program = home / ".local" / "share" / "poneglyph"
+        before = snapshot(home)
+        self.install()
+        self.assertTrue(self.launcher().exists())
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode(errors="replace"))
+        self.assertEqual(snapshot(home), before)
 
     def test_codex_folder_gets_the_shared_agents_skill_folder(self) -> None:
         self.agent(".codex")
@@ -370,8 +402,9 @@ class TestPlatformPaths(unittest.TestCase):
         self.assertEqual(installer.quote_command("/home/a'b/poneglyph", "linux"), "'/home/a'\\''b/poneglyph'")
         self.assertEqual(installer.quote_command("C:\\Users\\a b\\poneglyph.cmd", "windows"),
                          '"C:\\Users\\a b\\poneglyph.cmd"')
-        windows_skill = installer.render_skill(Path("C:/Users/a b/Poneglyph/bin/poneglyph.cmd"), "windows").decode()
-        self.assertIn('"C:/Users/a b/Poneglyph/bin/poneglyph.cmd" search', windows_skill)
+        windows_command = Path("C:/Users/a b/Poneglyph/bin/poneglyph.cmd")
+        windows_skill = installer.render_skill(windows_command, "windows").decode()
+        self.assertIn('"' + str(windows_command) + '" search', windows_skill)
 
     def test_ref_urls_are_https(self) -> None:
         self.assertEqual(installer.ref_url("main"), "https://github.com/Foreseas/Poneglyph/archive/refs/heads/main.zip")

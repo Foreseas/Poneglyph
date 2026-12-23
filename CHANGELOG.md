@@ -4,6 +4,14 @@
 
 ### Fixed
 
+- `poneglyph uninstall` works when the home folder is reached through a symbolic link
+  (macOS `/var` -> `/private/var`): it no longer stops with "the install manifest names a
+  different program folder".
+- On Windows, the installer uses long path names, so a home or temporary folder given as an
+  8.3 short name (for example `RUNNER~1`) no longer makes the install fail with "the installed
+  program does not start". `poneglyph uninstall` no longer fails on Windows because the
+  running `python.exe` of its own virtual environment cannot delete itself.
+
 - The skill file `poneglyph/SKILL.md` written by `tools/install.py` now quotes its `description`,
   which contains `: `, so the frontmatter is valid YAML. An update replaces the earlier unquoted file
   written by this installer; a file edited by the user stays as it is.

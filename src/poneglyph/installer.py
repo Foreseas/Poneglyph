@@ -118,16 +118,33 @@ def platform_name(platform: str | None = None) -> str:
     return "linux"
 
 
+def long_path(path) -> Path:
+    """Windows: expand 8.3 short names such as RUNNER~1 to the long name.
+
+    A venv interpreter started through a short name reports "Actual environment
+    location may have moved" and exits, so the installer works with long names.
+    Paths that do not exist yet keep their short form."""
+    if os.name != "nt":
+        return Path(path)
+    try:
+        import ctypes
+        buffer = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetLongPathNameW(str(path), buffer, len(buffer))
+    except (ImportError, AttributeError, OSError):
+        return Path(path)
+    return Path(buffer.value) if length else Path(path)
+
+
 def home_dir(env=None) -> Path:
     env = os.environ if env is None else env
     if platform_name() == "windows":
         profile = env.get("USERPROFILE", "").strip()
         if profile and os.path.isabs(profile):
-            return Path(profile)
+            return long_path(profile)
     home = env.get("HOME", "").strip()
     if home and os.path.isabs(home):
-        return Path(home)
-    return Path.home()
+        return long_path(home)
+    return long_path(Path.home())
 
 
 def program_dir(env=None, platform: str | None = None) -> Path:
@@ -137,12 +154,12 @@ def program_dir(env=None, platform: str | None = None) -> Path:
     env = os.environ if env is None else env
     override = env.get("PONEGLYPH_HOME", "").strip()
     if override:
-        return Path(os.path.abspath(os.path.expanduser(override)))
+        return long_path(Path(os.path.abspath(os.path.expanduser(override))))
     home = home_dir(env)
     kind = platform_name(platform)
     if kind == "windows":
         local = env.get("LOCALAPPDATA", "").strip()
-        base = Path(local) if local and os.path.isabs(local) else home / "AppData" / "Local"
+        base = long_path(local) if local and os.path.isabs(local) else home / "AppData" / "Local"
         return base / "Poneglyph"
     if kind == "macos":
         return home / "Library" / "Application Support" / "Poneglyph"
@@ -937,9 +954,32 @@ def remove_program_dir(root: Path) -> None:
     )
 
 
+def hand_over_uninstall(root: Path) -> int | None:
+    """Windows: "poneglyph uninstall" runs with the venv's python.exe, which Windows
+    cannot delete while it runs. Continue in a Python outside the program folder."""
+    if os.name != "nt" or os.environ.get("PONEGLYPH_UNINSTALL_HANDOVER") == "1":
+        return None
+    if not _inside(Path(sys.executable), root):
+        return None
+    base = Path(getattr(sys, "_base_executable", None) or sys.executable)
+    if not base.is_file() or _inside(base, root):
+        candidates = [Path(sys.base_prefix) / "python.exe", Path(sys.executable).with_name("python.exe")]
+        base = next((c for c in candidates if c.is_file() and not _inside(c, root)), None)
+    installer = root / "install.py"
+    if base is None or not installer.is_file():
+        return None
+    env = dict(os.environ, PONEGLYPH_UNINSTALL_HANDOVER="1")
+    done = subprocess.run([str(base), "-I", "-B", str(installer), "--uninstall"], env=env,
+                          cwd=tempfile.gettempdir())
+    return done.returncode
+
+
 def do_uninstall(args: argparse.Namespace, env=None, root: Path | None = None) -> int:
     env = os.environ if env is None else env
     root = program_dir(env) if root is None else root
+    handed = hand_over_uninstall(root)
+    if handed is not None:
+        return handed
     if not root.exists():
         print(f"Poneglyph is not installed in {root}. Nothing to remove.", flush=True)
         print(other_install_hint(), flush=True)
