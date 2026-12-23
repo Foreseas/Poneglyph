@@ -14,3 +14,5 @@ Symptom log with timestamps, temperature + site, medications/doses taken, hydrat
 - NHS fever in adults and children advice (nhs.uk)
 - Mayo Clinic fever home care and emergency symptoms guide (mayoclinic.org)
 - Primary guidance reference: https://www.unicef.org/madagascar/media/1206/file/Facts%20for%20life%20%28EN%29.pdf#page=117
+- NHS — High temperature (fever) in adults: https://www.nhs.uk/symptoms/fever-in-adults/
+- NHS — High temperature (fever) in children: https://www.nhs.uk/symptoms/fever-in-children/
