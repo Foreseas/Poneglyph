@@ -68,6 +68,12 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .explain code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 .badge-pass{background:#d4edda;color:#155724;border:1px solid #b1dfbb}
 .badge-reject{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+.sort-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;font-size:13px;color:#555}
+.sort-link{display:inline-block;padding:2px 8px;border-radius:10px;border:1px solid #cdd8e4;background:#fff;color:#1d3557;text-decoration:none}
+.sort-link.active{background:#1d3557;color:#fff;border-color:#1d3557;font-weight:600}
+.meta-summary{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:13px}
+.meta-summary dt{font-weight:600;color:#1d3557}
+.meta-summary dd{margin:0;color:#333;word-break:break-word}
 """
 
 
@@ -202,6 +208,9 @@ def _kinds(index: Index) -> list[dict[str, Any]]:
     return [{"kind": k, "entries": n} for k, n in sorted(counts.items(), key=lambda i: (-i[1], i[0]))]
 
 
+_SORT_OPTIONS: tuple[str, ...] = ("key", "title", "source", "kind")
+
+
 def _parse_limit(raw: str | None, default: int = 20) -> int:
     if raw is None or raw == "":
         return default
@@ -270,32 +279,33 @@ class _Handler(BaseHTTPRequestHandler):
             kind_active = act.get("kind")
             tag_active = act.get("tag")
             explain_active = act.get("explain")
+            sort_active = act.get("sort")
 
             def _nav_link(href: str, label: str, count: int, is_active: bool) -> str:
                 cls = " class=active aria-current=page" if is_active else ""
                 return f"<a{cls} href='{_e(href)}'>{_e(label)} <span class=n>{count}</span></a>"
 
             nav = "<b>Categories</b>" + "".join(
-                _nav_link(_url(q=q, category=c["category"], source=src_active, kind=kind_active, tag=tag_active, explain=explain_active),
+                _nav_link(_url(q=q, category=c["category"], source=src_active, kind=kind_active, tag=tag_active, explain=explain_active, sort=sort_active),
                           c["category"], c["entries"], cat_active == c["category"])
                 for c in index.categories()
             )
             nav += "<br><b>Sources</b>" + "".join(
-                _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active, tag=tag_active, explain=explain_active),
+                _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active, tag=tag_active, explain=explain_active, sort=sort_active),
                           s["name"], s["entries"], src_active == s["name"])
                 for s in index.data["sources"]
             )
             kinds = _kinds(index)
             if kinds:
                 nav += "<br><b>Kinds</b>" + "".join(
-                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=k["kind"], tag=tag_active, explain=explain_active),
+                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=k["kind"], tag=tag_active, explain=explain_active, sort=sort_active),
                               k["kind"], k["entries"], kind_active == k["kind"])
                     for k in kinds
                 )
             top_tags = index.tags()[:15]
             if top_tags:
                 nav += "<br><b>Top Tags</b>" + "".join(
-                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=kind_active, tag=t, explain=explain_active),
+                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=kind_active, tag=t, explain=explain_active, sort=sort_active),
                               t, count, tag_active is not None and tag_active.casefold() == t.casefold())
                     for t, count in top_tags
                 )
@@ -352,7 +362,11 @@ class _Handler(BaseHTTPRequestHandler):
                                "kind": params.get("kind"), "tags": [tag] if tag else None}
                 self._json(index.explain(q, limit=limit, **api_filters), head_only=head_only)
             elif path.startswith("/api/entry/"):
-                self._json(index.open(path[len("/api/entry/"):]), head_only=head_only)
+                entry_key = path[len("/api/entry/"):]
+                if params.get("metadata", "").strip().lower() in ("1", "true", "on", "yes"):
+                    self._json(index.metadata(entry_key), head_only=head_only)
+                else:
+                    self._json(index.open(entry_key), head_only=head_only)
             elif path == "/api/categories":
                 self._json(index.categories(), head_only=head_only)
             elif path == "/api/tags":
@@ -400,6 +414,9 @@ class _Handler(BaseHTTPRequestHandler):
     def _home(self, index: Index, params: dict, *, head_only: bool = False) -> None:
         query = params.get("q", "").strip()
         explain = "1" if params.get("explain", "").strip().lower() in ("1", "true", "on", "yes") else None
+        raw_sort = params.get("sort", "").strip().lower()
+        current_sort = raw_sort if raw_sort in _SORT_OPTIONS else "key"
+        sort_param = current_sort if current_sort != "key" else None
         filters = {k: params.get(k) or None for k in ("category", "source", "kind", "tag")}
         index_filters = {
             "category": filters["category"],
@@ -410,6 +427,8 @@ class _Handler(BaseHTTPRequestHandler):
         hidden = "".join(
             f"<input type=hidden name={k} value='{_e(v)}'>" for k, v in filters.items() if v
         )
+        if sort_param:
+            hidden += f"<input type=hidden name=sort value='{_e(sort_param)}'>"
         checked = " checked" if explain else ""
         form = (f"<form action='/' method=get><div role=search><input id=q type=text name=q value='{_e(query)}' "
                 f"aria-label='Search skills' placeholder='Search skills, guides, knowledge (press /)' autofocus>"
@@ -421,18 +440,19 @@ class _Handler(BaseHTTPRequestHandler):
             if v:
                 drop = {**filters, k: None}
                 active_chips.append(
-                    f"<a class=filter-chip href='{_e(_url(q=query or None, explain=explain, **drop))}'>{_e(k)}={_e(v)} ×</a>"
+                    f"<a class=filter-chip href='{_e(_url(q=query or None, explain=explain, sort=sort_param, **drop))}'>{_e(k)}={_e(v)} ×</a>"
                 )
         filter_bar = ""
         if active_chips:
-            clear_href = _url(q=query or None, explain=explain) if query else _url(explain=explain)
+            clear_href = _url(q=query or None, explain=explain, sort=sort_param) if query else _url(explain=explain, sort=sort_param)
             filter_bar = (
                 "<div class=filters>" + "".join(active_chips)
                 + f"<a class=filter-clear href='{_e(clear_href)}'>Clear filters</a></div>"
             )
         explain_html = ""
+        sort_bar = ""
         if query:
-            toggle_href = _url(q=query, explain=None if explain else "1", **filters)
+            toggle_href = _url(q=query, explain=None if explain else "1", sort=sort_param, **filters)
             toggle_label = "Hide explanation" if explain else "Explain ranking"
             toggle_link = f" <a class=explain-toggle href='{_e(toggle_href)}'>{toggle_label}</a>"
             try:
@@ -444,9 +464,16 @@ class _Handler(BaseHTTPRequestHandler):
             except QueryError as error:
                 hits, heading = [], f"<p>{_e(error)}</p>"
         else:
-            hits = index.list(**index_filters)
+            hits = index.list(**index_filters, sort=current_sort)
             label = ", ".join(f"{k}={v}" for k, v in filters.items() if v) or "all entries"
             heading = f"<h3>{len(hits)} entries ({_e(label)})</h3>"
+            sort_links = "".join(
+                (f"<a class='sort-link active' aria-current='true' href='{_e(_url(sort=None if opt == 'key' else opt, **filters))}'>{opt}</a>"
+                 if opt == current_sort else
+                 f"<a class='sort-link' href='{_e(_url(sort=None if opt == 'key' else opt, **filters))}'>{opt}</a>")
+                for opt in _SORT_OPTIONS
+            )
+            sort_bar = f"<div class=sort-bar aria-label='Sort entries'>Sort: {sort_links}</div>"
         guide_html = ""
         if query:
             try:
@@ -457,17 +484,38 @@ class _Handler(BaseHTTPRequestHandler):
                 guide_html = "<h3>Query guide</h3>" + "".join(
                     f"<p>{_e(line)}</p>" for line in guide["text"].splitlines())
         query_terms = [t for t in re.findall(r"[A-Za-z0-9]+", query) if len(t) >= 2] if query else None
-        body = form + filter_bar + heading + explain_html + "".join(_hit_html(hit, query_terms) for hit in hits) + guide_html
-        self._html("Poneglyph", body, index=index, active={"q": query or None, "explain": explain, **filters},
+        body = form + filter_bar + heading + sort_bar + explain_html + "".join(_hit_html(hit, query_terms) for hit in hits) + guide_html
+        self._html("Poneglyph", body, index=index, active={"q": query or None, "explain": explain, "sort": sort_param, **filters},
                    head_only=head_only)
 
     def _entry(self, index: Index, key: str, *, head_only: bool = False) -> None:
         opened = index.open(key)
+        meta = index.metadata(key)
         cat_chips = "".join(
             f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in opened["categories"]
         )
         tag_chips = "".join(
             f"<a class='chip chip-tag' href='{_e(_url(tag=t))}'>{_e(t)}</a>" for t in opened["tags"]
+        )
+        summary_rows: list[tuple[str, str]] = [
+            ("Source", str(meta.get("source", opened["source"]))),
+            ("Kind", str(meta.get("kind", opened["kind"]))),
+            ("Categories", ", ".join(meta.get("categories", opened["categories"])) or "-"),
+            ("Tags", ", ".join(meta.get("tags", opened["tags"])) or "-"),
+            ("Path", str(meta.get("path", opened["path"]))),
+        ]
+        if meta.get("version"):
+            summary_rows.append(("Version", str(meta["version"])))
+        if meta.get("bytes") is not None:
+            summary_rows.append(("Size", f"{meta['bytes']} bytes"))
+        if meta.get("modified"):
+            summary_rows.append(("Modified", str(meta["modified"])))
+        if opened.get("fingerprint"):
+            summary_rows.append(("Fingerprint", str(opened["fingerprint"])))
+        meta_dl = (
+            "<dl class=meta-summary aria-label='Entry metadata'>"
+            + "".join(f"<dt>{_e(k)}</dt><dd>{_e(v)}</dd>" for k, v in summary_rows)
+            + "</dl>"
         )
         note = "<p class=meta>File changed since the last index build.</p>" if opened["changed_since_index"] else ""
         cmd = f"poneglyph open {opened['key']}"
@@ -475,7 +523,7 @@ class _Handler(BaseHTTPRequestHandler):
                     f"<button type=button class=copy-btn data-copy='{_e(cmd)}' aria-label='Copy open command'>Copy</button></div>")
         body = (f"<p class=back><a href='/'>← Back to all entries</a></p>"
                 f"<h2>{_e(opened['title'])}</h2><p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · "
-                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{copy_bar}{note}<pre>{_e(opened['content'])}</pre>")
+                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{meta_dl}{copy_bar}{note}<pre>{_e(opened['content'])}</pre>")
         self._html(opened["id"], body, index=index, head_only=head_only)
 
 

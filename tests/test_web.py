@@ -352,5 +352,52 @@ class WebTests(IndexTestCase):
         self.assertIn("&lt;script&gt;", xss)
 
 
+    def test_api_entry_metadata_query_param(self):
+        status, _, full_body = self.get("/api/entry/library/design-backoff-and-timeouts")
+        self.assertEqual(status, 200)
+        full = json.loads(full_body)
+        self.assertIn("content", full)
+
+        status, _, meta_body = self.get("/api/entry/library/design-backoff-and-timeouts?metadata=1")
+        self.assertEqual(status, 200)
+        meta = json.loads(meta_body)
+        self.assertEqual(meta["key"], "library/design-backoff-and-timeouts")
+        self.assertEqual(meta["source"], "library")
+        self.assertEqual(meta["kind"], "skill")
+        self.assertNotIn("content", meta)
+        self.assertIn("path", meta)
+
+    def test_browse_sort_selector_preserves_filters_and_ignores_invalid(self):
+        status, _, by_title = self.get("/?sort=title")
+        self.assertEqual(status, 200)
+        self.assertIn("aria-label='Sort entries'", by_title)
+        self.assertIn("class='sort-link active' aria-current='true' href='/?sort=title'", by_title)
+        # Filter links in sidebar preserve sort=title
+        self.assertIn("sort=title", by_title)
+
+        # Verify actual title ordering matches index.list(sort="title")
+        from poneglyph.index import load_index
+        expected_keys = [e["key"] for e in load_index().list(sort="title")]
+        positions = [by_title.index(f"/skill/{k}") for k in expected_keys]
+        self.assertEqual(positions, sorted(positions))
+
+        # Invalid sort parameter safely falls back to key
+        status, _, fallback = self.get("/?sort=invalid_field")
+        self.assertEqual(status, 200)
+        self.assertIn("class='sort-link active' aria-current='true' href='/'", fallback)
+
+    def test_entry_detail_metadata_summary_and_security_headers(self):
+        with urllib.request.urlopen(self.base + "/skill/library/design-backoff-and-timeouts", timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertIn("script-src 'sha256-", response.headers["Content-Security-Policy"])
+            self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+            page = response.read().decode("utf-8")
+        self.assertIn("aria-label='Entry metadata'", page)
+        self.assertIn("<dt>Source</dt><dd>library</dd>", page)
+        self.assertIn("<dt>Kind</dt><dd>skill</dd>", page)
+        self.assertIn("<dt>Path</dt><dd>", page)
+
+
 if __name__ == "__main__":
     unittest.main()
