@@ -15,3 +15,4 @@ Assessed stage, EMS called if moderate/severe, wet layers replaced with dry grou
 - CDC Prevent Hypothermia and Frostbite First Aid: https://www.cdc.gov/winter-weather/prevention/index.html
 - NHS Hypothermia Symptoms and Emergency Care: https://www.nhs.uk/conditions/hypothermia/
 - MedlinePlus Hypothermia Patient and First Aid Guide: https://medlineplus.gov/hypothermia.html
+- Resuscitation Council UK — First Aid Guidelines 2025 (Prevention of hypothermia): https://www.resus.org.uk/cy/node/36662
