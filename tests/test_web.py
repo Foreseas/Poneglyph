@@ -478,5 +478,91 @@ class WebTests(IndexTestCase):
             self.assertEqual(st, 400)
             self.assertIn("error", json.loads(bd))
 
+    def test_api_list_filters_sort_pagination_etag_and_head(self):
+        # Full list baseline with security headers and ETag
+        with urllib.request.urlopen(self.base + "/api/list?sort=key", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers.get("X-Content-Type-Options"), "nosniff")
+            self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
+            self.assertIn("script-src 'sha256-", resp.headers.get("Content-Security-Policy", ""))
+            etag = resp.headers.get("ETag")
+            self.assertTrue(etag)
+            body = resp.read().decode("utf-8")
+        data = json.loads(body)
+        all_keys = [e["key"] for e in data["entries"]]
+        self.assertGreaterEqual(len(all_keys), 3)
+        self.assertEqual(data["total"], len(all_keys))
+        self.assertIsNone(data["limit"])
+        self.assertEqual(data["offset"], 0)
+        # Internal fields stripped
+        self.assertNotIn("body", data["entries"][0])
+        self.assertNotIn("synonyms", data["entries"][0])
+        self.assertNotIn("expansions", data["entries"][0])
+
+        # ETag / If-None-Match -> 304 Not Modified
+        req_304 = urllib.request.Request(self.base + "/api/list?sort=key", headers={"If-None-Match": etag})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req_304, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+
+        # HEAD returns 200 with ETag and empty body
+        req_head = urllib.request.Request(self.base + "/api/list?sort=key", method="HEAD")
+        with urllib.request.urlopen(req_head, timeout=10) as resp_h:
+            self.assertEqual(resp_h.status, 200)
+            self.assertEqual(resp_h.headers.get("ETag"), etag)
+            self.assertEqual(resp_h.read(), b"")
+
+        # Pagination + sort
+        status_p, _, body_p = self.get("/api/list?sort=key&limit=2&offset=1")
+        self.assertEqual(status_p, 200)
+        page = json.loads(body_p)
+        self.assertEqual(page["total"], len(all_keys))
+        self.assertEqual(page["limit"], 2)
+        self.assertEqual(page["offset"], 1)
+        self.assertEqual([e["key"] for e in page["entries"]], all_keys[1:3])
+
+        # Filter by tag and kind
+        status_f, _, body_f = self.get("/api/list?tag=retries&kind=skill")
+        self.assertEqual(status_f, 200)
+        filtered = json.loads(body_f)
+        self.assertEqual(filtered["total"], 1)
+        self.assertEqual(filtered["entries"][0]["key"], "library/design-backoff-and-timeouts")
+
+        # Invalid sort / limit / offset -> 400 JSON error
+        for bad_url in ("/api/list?sort=bogus", "/api/list?limit=abc", "/api/list?offset=-1"):
+            st, _, bd = self.get(bad_url)
+            self.assertEqual(st, 400, bad_url)
+            self.assertIn("error", json.loads(bd))
+
+    def test_home_browse_pagination_preserves_filters_and_csp(self):
+        # First page with limit=2 and sort=title
+        with urllib.request.urlopen(self.base + "/?sort=title&limit=2", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertIn("script-src 'sha256-", resp.headers.get("Content-Security-Policy", ""))
+            html_body = resp.read().decode("utf-8")
+        self.assertIn("Showing 1–2 of", html_body)
+        self.assertIn("aria-label='Pagination'", html_body)
+        self.assertIn("rel=next", html_body)
+        self.assertIn("sort=title", html_body)
+        self.assertIn("offset=2", html_body)
+        self.assertNotIn("rel=prev", html_body)
+
+        # Second page with offset=2 has rel=prev
+        status2, _, html_body2 = self.get("/?sort=title&limit=2&offset=2")
+        self.assertEqual(status2, 200)
+        self.assertIn("rel=prev", html_body2)
+        self.assertIn("sort=title", html_body2)
+
+        # XSS-safe filter value in pagination links
+        status_xss, _, html_xss = self.get("/?category=%3Cscript%3E&limit=1&offset=1")
+        self.assertEqual(status_xss, 200)
+        self.assertNotIn("<script>alert", html_xss)
+        self.assertNotIn("category=<script>", html_xss)
+
+        # Invalid offset/limit on / -> 400 HTML
+        for bad in ("/?offset=-1", "/?limit=notanint"):
+            st, _, _ = self.get(bad)
+            self.assertEqual(st, 400)
+
 if __name__ == "__main__":
     unittest.main()

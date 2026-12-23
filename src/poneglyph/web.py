@@ -3,9 +3,9 @@
     poneglyph serve [--port 8765]
 
 Pages: / (search box, categories, sources, kinds, top tags, results for ?q=, ?category=,
-?source=, ?kind=, ?tag=, ?explain=1), /skill/<key> (full text). JSON: /api/health,
-/api/search?q=..., /api/explain?q=..., /api/entry/<key>, /api/categories, /api/tags,
-/api/sources, /api/stats. Standard library only
+?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key> (full text).
+JSON: /api/health, /api/list, /api/search?q=..., /api/explain?q=..., /api/entry/<key>,
+/api/categories, /api/tags, /api/sources, /api/stats. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
 request.
 """
@@ -74,6 +74,9 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .meta-summary{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:13px}
 .meta-summary dt{font-weight:600;color:#1d3557}
 .meta-summary dd{margin:0;color:#333;word-break:break-word}
+.pager{display:flex;gap:10px;align-items:center;margin:14px 0;font-size:13px}
+.pager-link{display:inline-block;padding:4px 10px;border-radius:4px;border:1px solid #cdd8e4;background:#fff;color:#1d3557;text-decoration:none;font-weight:600}
+.pager-info{color:#555}
 """
 
 
@@ -350,6 +353,28 @@ class _Handler(BaseHTTPRequestHandler):
             elif path == "/api/health":
                 self._json({"status": "ok", "entries": len(index.entries), "version": __version__},
                            head_only=head_only)
+            elif path == "/api/list":
+                raw_sort = params.get("sort", "").strip().lower()
+                if raw_sort and raw_sort not in _SORT_OPTIONS:
+                    raise ValueError(f"invalid sort {raw_sort!r}: must be one of {', '.join(_SORT_OPTIONS)}")
+                sort_by = raw_sort or None
+                limit = _parse_limit(params.get("limit")) if params.get("limit") else None
+                offset = _parse_nonneg_int(params.get("offset"), name="offset")
+                tag = params.get("tag") or None
+                api_filters = {"category": params.get("category"), "source": params.get("source"),
+                               "kind": params.get("kind"), "tags": [tag] if tag else None}
+                all_entries = index.list(**api_filters, sort=sort_by)
+                total = len(all_entries)
+                sliced = all_entries[offset:]
+                shown = sliced[:limit] if limit is not None else sliced
+                entries_out = [
+                    {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")}
+                    for e in shown
+                ]
+                self._json(
+                    {"total": total, "limit": limit, "offset": offset, "entries": entries_out},
+                    head_only=head_only,
+                )
             elif path == "/api/search":
                 q = params.get("q", "")
                 limit = _parse_limit(params.get("limit"))
@@ -491,17 +516,56 @@ class _Handler(BaseHTTPRequestHandler):
                     explain_html = _explain_html(index.explain(query, limit=10, **index_filters))
             except QueryError as error:
                 hits, heading = [], f"<p>{_e(error)}</p>"
-        else:
-            hits = index.list(**index_filters, sort=current_sort)
+        pager_html = ""
+        if not query:
+            page_limit = _parse_limit(params.get("limit")) if params.get("limit") else None
+            page_offset = _parse_nonneg_int(params.get("offset"), name="offset")
+            all_hits = index.list(**index_filters, sort=current_sort)
+            total = len(all_hits)
+            sliced = all_hits[page_offset:]
+            hits = sliced[:page_limit] if page_limit is not None else sliced
             label = ", ".join(f"{k}={v}" for k, v in filters.items() if v) or "all entries"
-            heading = f"<h3>{len(hits)} entries ({_e(label)})</h3>"
+            if page_limit is not None or page_offset > 0:
+                if hits:
+                    heading = (
+                        f"<h3>Showing {page_offset + 1}–{page_offset + len(hits)} of {total} "
+                        f"entries ({_e(label)})</h3>"
+                    )
+                else:
+                    heading = f"<h3>0 entries shown of {total} ({_e(label)})</h3>"
+            else:
+                heading = f"<h3>{total} entries ({_e(label)})</h3>"
+            limit_param = str(page_limit) if page_limit is not None else None
             sort_links = "".join(
-                (f"<a class='sort-link active' aria-current='true' href='{_e(_url(sort=None if opt == 'key' else opt, **filters))}'>{opt}</a>"
+                (f"<a class='sort-link active' aria-current='true' href='{_e(_url(sort=None if opt == 'key' else opt, limit=limit_param, **filters))}'>{opt}</a>"
                  if opt == current_sort else
-                 f"<a class='sort-link' href='{_e(_url(sort=None if opt == 'key' else opt, **filters))}'>{opt}</a>")
+                 f"<a class='sort-link' href='{_e(_url(sort=None if opt == 'key' else opt, limit=limit_param, **filters))}'>{opt}</a>")
                 for opt in _SORT_OPTIONS
             )
             sort_bar = f"<div class=sort-bar aria-label='Sort entries'>Sort: {sort_links}</div>"
+            has_prev = page_offset > 0
+            has_next = page_limit is not None and (page_offset + page_limit) < total
+            if has_prev or has_next:
+                parts: list[str] = []
+                if has_prev:
+                    prev_offset = max(0, page_offset - page_limit) if page_limit is not None else 0
+                    prev_href = _url(
+                        sort=sort_param,
+                        limit=limit_param,
+                        offset=str(prev_offset) if prev_offset > 0 else None,
+                        **filters,
+                    )
+                    parts.append(f"<a class=pager-link rel=prev href='{_e(prev_href)}'>← Previous</a>")
+                if hits:
+                    parts.append(f"<span class=pager-info>Showing {page_offset + 1}–{page_offset + len(hits)} of {total}</span>")
+                else:
+                    parts.append(f"<span class=pager-info>0 of {total}</span>")
+                if has_next:
+                    assert page_limit is not None
+                    next_offset = page_offset + page_limit
+                    next_href = _url(sort=sort_param, limit=limit_param, offset=str(next_offset), **filters)
+                    parts.append(f"<a class=pager-link rel=next href='{_e(next_href)}'>Next →</a>")
+                pager_html = "<nav class=pager aria-label='Pagination'>" + "".join(parts) + "</nav>"
         guide_html = ""
         if query:
             try:
@@ -512,7 +576,7 @@ class _Handler(BaseHTTPRequestHandler):
                 guide_html = "<h3>Query guide</h3>" + "".join(
                     f"<p>{_e(line)}</p>" for line in guide["text"].splitlines())
         query_terms = [t for t in re.findall(r"[A-Za-z0-9]+", query) if len(t) >= 2] if query else None
-        body = form + filter_bar + heading + sort_bar + explain_html + "".join(_hit_html(hit, query_terms) for hit in hits) + guide_html
+        body = form + filter_bar + heading + sort_bar + explain_html + "".join(_hit_html(hit, query_terms) for hit in hits) + pager_html + guide_html
         self._html("Poneglyph", body, index=index, active={"q": query or None, "explain": explain, "sort": sort_param, **filters},
                    head_only=head_only)
 
