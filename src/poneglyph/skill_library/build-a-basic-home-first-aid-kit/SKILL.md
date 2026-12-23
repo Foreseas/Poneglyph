@@ -4,7 +4,7 @@ description: "use this when assembling or checking a household first-aid kit for
 metadata:
   version: "1.0.0"
   status: "partial"
-  basis: "St John Ambulance first-aid kit contents guide (reached via nhs.uk/common-health-questions/accidents-first-aid-and-treatments/what-should-i-keep-in-my-first-aid-kit/): sterile wound dressings, fabric/waterproof/gel plasters, conforming/support roller bandages"
+  basis: "St John Ambulance first-aid kit contents guide (shop.sja.org.uk/pages/what-to-put-in-a-first-aid-kit): sterile wound dressings, fabric/waterproof/gel plasters, conforming/support roller bandages, triangular bandages"
   not-checked: "examples were not executed; DIN 13164 note, annual check schedule, bathroom humidity warning, cotton-wool fibre warning, emergency-numbers card, and medicine-storage details were not stated on the opened guide"
   resources: "references/background.md"
   tags: "health, first-aid-kit, home-safety, emergency, supplies, checklist"

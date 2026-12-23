@@ -11,4 +11,4 @@ Shopping & inventory checklist with quantities, storage rules, emergency-card te
 - Specific household risks (severe allergies): ensure prescribed emergency items (e.g. epinephrine auto-injector) are current and everyone knows where they are.
 
 ## Sources
-- St John Ambulance — What to put in a first aid kit (via NHS redirect): https://www.nhs.uk/common-health-questions/accidents-first-aid-and-treatments/what-should-i-keep-in-my-first-aid-kit/
+- St John Ambulance — What to put in a first aid kit: https://shop.sja.org.uk/pages/what-to-put-in-a-first-aid-kit
