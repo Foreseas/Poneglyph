@@ -581,11 +581,12 @@ class CliTests(IndexTestCase):
         self.assertNotIn("[poneglyph]", sec_only)
         self.assertEqual(sec_only.strip(), "## Troubleshooting\nCheck logs.")
 
-        # --section not found exits 1 cleanly in text and JSON
+        # --section not found exits 1 cleanly in text and JSON with available_sections
         code, out, err = self.run_cli("open", "handbooks/toc-demo", "--section", "Nonexistent Heading")
         self.assertEqual(code, 1)
         self.assertEqual(out, "")
         self.assertIn("section not found", err)
+        self.assertIn("available sections: Main Title, Setup Guide, Details, Troubleshooting", err)
 
         code, out, err = self.run_cli("open", "handbooks/toc-demo", "--section", "Nonexistent Heading", "--json")
         self.assertEqual((code, err), (1, ""))
@@ -593,6 +594,21 @@ class CliTests(IndexTestCase):
         self.assertIn("section not found", missing["error"])
         self.assertEqual(missing["key"], "handbooks/toc-demo")
         self.assertEqual(missing["headings"], ["Main Title", "Setup Guide", "Details", "Troubleshooting"])
+        self.assertEqual(missing["available_sections"], ["Main Title", "Setup Guide", "Details", "Troubleshooting"])
+
+        # --section not found on an entry without headings omits text hint and returns [] in JSON
+        self.write(self.guides / "no-headings.md", "Plain body text without markdown headings.\n")
+        code, out, err = self.run_cli("open", "handbooks/no-headings", "--section", "Anything")
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "")
+        self.assertIn("section not found", err)
+        self.assertNotIn("available sections:", err)
+
+        code, out, err = self.run_cli("open", "handbooks/no-headings", "--section", "Anything", "--json")
+        self.assertEqual((code, err), (1, ""))
+        missing_empty = json.loads(out)
+        self.assertEqual(missing_empty["key"], "handbooks/no-headings")
+        self.assertEqual(missing_empty["available_sections"], [])
 
         # Incompatible combinations exit 2 cleanly in text and JSON
         for argv, msg in (

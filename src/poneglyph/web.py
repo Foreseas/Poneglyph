@@ -486,8 +486,13 @@ class _Handler(BaseHTTPRequestHandler):
                     opened = index.open(entry_key)
                     section = extract_section(opened["content"], section_query or "")
                     if section is None:
+                        available = [h["title"] for h in extract_headings(opened["content"])]
                         self._json(
-                            {"error": f"section {section_query!r} not found in {opened['key']}"},
+                            {
+                                "error": f"section {section_query!r} not found in {opened['key']}",
+                                "key": opened["key"],
+                                "available_sections": available,
+                            },
                             404,
                             head_only=head_only,
                         )

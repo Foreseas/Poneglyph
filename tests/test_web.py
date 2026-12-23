@@ -714,11 +714,26 @@ class WebTests(IndexTestCase):
             self.assertEqual(head_resp.headers["ETag"], sec_etag)
             self.assertEqual(head_resp.read(), b"")
 
-        # Unknown section -> 404 JSON
+        # Unknown section -> 404 JSON with available_sections
         st_404, ctype_404, bd_404 = self.get("/api/entry/handbooks/structured-guide?section=nonexistent")
         self.assertEqual(st_404, 404)
         self.assertEqual(ctype_404, "application/json; charset=utf-8")
-        self.assertIn("not found", json.loads(bd_404)["error"].lower())
+        miss_404 = json.loads(bd_404)
+        self.assertIn("not found", miss_404["error"].lower())
+        self.assertEqual(miss_404["key"], "handbooks/structured-guide")
+        self.assertEqual(
+            miss_404["available_sections"],
+            ["Overview", "Setup Steps", "Verification", "Troubleshooting"],
+        )
+
+        # Unknown section on an entry without headings -> 404 JSON with empty available_sections
+        self.write(self.guides / "plain-note.md", "Just plain text with no headings.\n")
+        st_empty, ctype_empty, bd_empty = self.get("/api/entry/handbooks/plain-note?section=missing")
+        self.assertEqual(st_empty, 404)
+        self.assertEqual(ctype_empty, "application/json; charset=utf-8")
+        miss_empty = json.loads(bd_empty)
+        self.assertEqual(miss_empty["key"], "handbooks/plain-note")
+        self.assertEqual(miss_empty["available_sections"], [])
 
         # Invalid / incompatible parameter combinations -> 400 JSON
         for bad_url in (

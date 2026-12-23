@@ -557,15 +557,19 @@ def _run_open(args: argparse.Namespace) -> int:
         section = extract_section(opened["content"], args.section)
         if section is None:
             headings = extract_headings(opened["content"])
+            available = [h["title"] for h in headings]
             message = f"section not found in {opened['key']}: {args.section}"
             if args.json:
                 _print_json({
                     "error": message,
                     "key": opened["key"],
-                    "headings": [h["title"] for h in headings],
+                    "headings": available,
+                    "available_sections": available,
                 })
             else:
                 _error(message)
+                if available:
+                    print(f"available sections: {escape_terminal(', '.join(available))}", file=sys.stderr)
             return 1
         if args.json:
             payload = {k: v for k, v in opened.items() if k != "content"}
