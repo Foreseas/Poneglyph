@@ -3,8 +3,10 @@ name: triage-a-knocked-out-permanent-tooth-for-reimplantation
 description: "use this when a permanent adult tooth is completely knocked out (avulsed) in a fall or sports impact and immediate first-aid handling and transport within 30–60 minutes are needed to maximize survival of the root ligament cells. Not for knocked-out baby (primary) teeth."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared crown handling, rinsing, immediate reimplantation of permanent teeth only, storage media (milk/HBSS/saliva/saline), 30-60 min window, and tetanus check against NHS and IADT guidelines"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, dental, first-aid, emergency, trauma"
   example-task: "Safely pick up an avulsed adult front incisor by the crown, rinse briefly in cold milk, and transport it in milk to an emergency dentist within 30 minutes."
