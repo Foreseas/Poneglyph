@@ -13,3 +13,4 @@ Cause/time of injury, cleaning step, dressing type, tetanus currency check and d
 ## Sources
 - American Red Cross / NHS minor cuts and grazes first-aid guidance (nhs.uk, redcross.org)
 - German Red Cross (DRK) everyday wound first-aid basics (drk.de)
+- NHS — Cuts and grazes: https://www.nhs.uk/conditions/cuts-and-grazes/

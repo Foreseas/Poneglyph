@@ -3,8 +3,10 @@ name: treat-a-minor-cut-or-scrape-safely
 description: "use this when handling a small everyday kitchen cut, paper cut or knee scrape at home: stopping bleeding, clean rinsing, dressing selection and red flags needing medical care. Not for deep gaping wounds, animal bites, uncontrolled bleeding or embedded objects."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared handwashing, direct pressure, embedded-object rule, rinsing, dressing, and infection/tetanus red flags against NHS (nhs.uk/conditions/cuts-and-grazes/)"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, wound-care, cuts, safety"
   example-task: "Clean, stop bleeding and dress a shallow kitchen knife nick on a finger safely and know when to seek stitches or a tetanus check."
