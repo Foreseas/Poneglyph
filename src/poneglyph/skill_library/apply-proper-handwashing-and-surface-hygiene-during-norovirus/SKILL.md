@@ -3,8 +3,10 @@ name: apply-proper-handwashing-and-surface-hygiene-during-norovirus
 description: "use this when preventing household spread of norovirus (stomach bug) using soap-and-water handwashing, bleach-based surface disinfection, and safe laundry handling. Not for diagnosing severe dehydration or replacing medical care."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared 20-second soap-and-water handwashing, 1,000-5,000 ppm bleach with >=5-minute contact time, non-shaking hot laundry, and 48-hour food-handling exclusion against CDC Norovirus prevention"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, hygiene, norovirus, disinfection, infection-control"
   example-task: "Follow CDC-aligned cleaning, bleach dilution, and handwashing steps after a household member develops norovirus."
