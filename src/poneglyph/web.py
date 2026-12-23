@@ -3,8 +3,9 @@
     poneglyph serve [--port 8765]
 
 Pages: / (search box, categories, sources, kinds, results for ?q=, ?category=,
-?source=, ?kind=), /skill/<key> (full text). JSON: /api/search?q=...,
-/api/entry/<key>, /api/categories, /api/sources, /api/stats. Standard library only
+?source=, ?kind=, ?tag=), /skill/<key> (full text). JSON: /api/search?q=...,
+/api/explain?q=..., /api/entry/<key>, /api/categories, /api/tags, /api/sources,
+/api/stats. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
 request.
 """
@@ -54,6 +55,7 @@ form input[type=text]{width:70%;padding:8px;font-size:16px}form button{padding:8
 .back{margin:0 0 10px;font-size:13px}.back a{color:#1d3557;text-decoration:none}
 pre{white-space:pre-wrap;word-wrap:break-word;background:#fff;border:1px solid #ddd;padding:16px;border-radius:6px}
 .chip{display:inline-block;background:#e7ecf3;color:#1d3557;border-radius:10px;padding:0 8px;margin-right:4px;font-size:12px;text-decoration:none}
+.chip-tag{background:#f0ece2;color:#4a3f2d}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1d3557;outline-offset:2px}
 .copy-bar{display:flex;align-items:center;gap:8px;margin:10px 0;background:#eef2f7;border:1px solid #d5dee9;border-radius:6px;padding:6px 10px;font-size:13px}
 .copy-bar code{flex:1;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -128,6 +130,8 @@ def _highlight(text: Any, terms: list[str] | None) -> str:
 def _hit_html(entry: dict, highlight_terms: list[str] | None = None) -> str:
     chips = "".join(
         f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in entry["categories"]
+    ) + "".join(
+        f"<a class='chip chip-tag' href='{_e(_url(tag=t))}'>{_e(t)}</a>" for t in (entry.get("tags") or ())
     )
     score = f" · score {entry['score']}" if "score" in entry else ""
     weak = "<span class='badge badge-weak'>weak match</span>" if entry.get("low_confidence") else ""
@@ -213,25 +217,26 @@ class _Handler(BaseHTTPRequestHandler):
             cat_active = act.get("category")
             src_active = act.get("source")
             kind_active = act.get("kind")
+            tag_active = act.get("tag")
 
             def _nav_link(href: str, label: str, count: int, is_active: bool) -> str:
                 cls = " class=active aria-current=page" if is_active else ""
                 return f"<a{cls} href='{_e(href)}'>{_e(label)} <span class=n>{count}</span></a>"
 
             nav = "<b>Categories</b>" + "".join(
-                _nav_link(_url(q=q, category=c["category"], source=src_active, kind=kind_active),
+                _nav_link(_url(q=q, category=c["category"], source=src_active, kind=kind_active, tag=tag_active),
                           c["category"], c["entries"], cat_active == c["category"])
                 for c in index.categories()
             )
             nav += "<br><b>Sources</b>" + "".join(
-                _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active),
+                _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active, tag=tag_active),
                           s["name"], s["entries"], src_active == s["name"])
                 for s in index.data["sources"]
             )
             kinds = _kinds(index)
             if kinds:
                 nav += "<br><b>Kinds</b>" + "".join(
-                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=k["kind"]),
+                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=k["kind"], tag=tag_active),
                               k["kind"], k["entries"], kind_active == k["kind"])
                     for k in kinds
                 )
@@ -263,20 +268,33 @@ class _Handler(BaseHTTPRequestHandler):
                 self._entry(index, path[len("/skill/"):], head_only=head_only)
             elif path == "/api/search":
                 limit = _parse_limit(params.get("limit"))
-                results = index.search(params.get("q", ""), limit=limit, category=params.get("category"),
-                                       source=params.get("source"), kind=params.get("kind"))
+                tag = params.get("tag") or None
+                api_filters = {"category": params.get("category"), "source": params.get("source"),
+                               "kind": params.get("kind"), "tags": [tag] if tag else None}
+                results = index.search(params.get("q", ""), limit=limit, **api_filters)
                 payload = {"query": params.get("q", ""), "results": results}
                 if not results:
                     payload["message"] = NO_MATCH_MESSAGE
-                guide = index.guidance(params.get("q", ""), results, category=params.get("category"),
-                                       source=params.get("source"), kind=params.get("kind"))
+                guide = index.guidance(params.get("q", ""), results, **api_filters)
                 if guide is not None:
                     payload["guidance"] = guide
                 self._json(payload, head_only=head_only)
+            elif path == "/api/explain":
+                q = params.get("q", "").strip()
+                if not q:
+                    self._json({"error": "missing required query parameter: q"}, 400, head_only=head_only)
+                    return
+                limit = _parse_limit(params.get("limit"), default=5)
+                tag = params.get("tag") or None
+                api_filters = {"category": params.get("category"), "source": params.get("source"),
+                               "kind": params.get("kind"), "tags": [tag] if tag else None}
+                self._json(index.explain(q, limit=limit, **api_filters), head_only=head_only)
             elif path.startswith("/api/entry/"):
                 self._json(index.open(path[len("/api/entry/"):]), head_only=head_only)
             elif path == "/api/categories":
                 self._json(index.categories(), head_only=head_only)
+            elif path == "/api/tags":
+                self._json([{"tag": tag, "entries": count} for tag, count in index.tags()], head_only=head_only)
             elif path == "/api/sources":
                 self._json(index.data["sources"], head_only=head_only)
             elif path == "/api/stats":
@@ -319,7 +337,13 @@ class _Handler(BaseHTTPRequestHandler):
 
     def _home(self, index: Index, params: dict, *, head_only: bool = False) -> None:
         query = params.get("q", "").strip()
-        filters = {k: params.get(k) or None for k in ("category", "source", "kind")}
+        filters = {k: params.get(k) or None for k in ("category", "source", "kind", "tag")}
+        index_filters = {
+            "category": filters["category"],
+            "source": filters["source"],
+            "kind": filters["kind"],
+            "tags": [filters["tag"]] if filters["tag"] else None,
+        }
         hidden = "".join(
             f"<input type=hidden name={k} value='{_e(v)}'>" for k, v in filters.items() if v
         )
@@ -342,19 +366,19 @@ class _Handler(BaseHTTPRequestHandler):
             )
         if query:
             try:
-                hits = index.search(query, limit=50, **filters)
+                hits = index.search(query, limit=50, **index_filters)
                 heading = (f"<h3>{len(hits)} results for “{_e(query)}”</h3>" if hits else
                            f"<h3>{_e(NO_MATCH_MESSAGE)} for “{_e(query)}”</h3><p>{_e(NO_MATCH_HINT)}</p>")
             except QueryError as error:
                 hits, heading = [], f"<p>{_e(error)}</p>"
         else:
-            hits = index.list(**filters)
+            hits = index.list(**index_filters)
             label = ", ".join(f"{k}={v}" for k, v in filters.items() if v) or "all entries"
             heading = f"<h3>{len(hits)} entries ({_e(label)})</h3>"
         guide_html = ""
         if query:
             try:
-                guide = index.guidance(query, hits, **filters)
+                guide = index.guidance(query, hits, **index_filters)
             except QueryError:
                 guide = None
             if guide is not None:
@@ -369,7 +393,9 @@ class _Handler(BaseHTTPRequestHandler):
         cat_chips = "".join(
             f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in opened["categories"]
         )
-        tag_chips = "".join(f"<span class=chip>{_e(t)}</span>" for t in opened["tags"])
+        tag_chips = "".join(
+            f"<a class='chip chip-tag' href='{_e(_url(tag=t))}'>{_e(t)}</a>" for t in opened["tags"]
+        )
         note = "<p class=meta>File changed since the last index build.</p>" if opened["changed_since_index"] else ""
         cmd = f"poneglyph open {opened['key']}"
         copy_bar = (f"<div class=copy-bar><code>{_e(cmd)}</code>"

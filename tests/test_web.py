@@ -226,5 +226,76 @@ class WebTests(IndexTestCase):
         self.assertIn("e.key==='j'", home)
         self.assertIn("e.key==='k'", home)
 
+    def test_api_tags_endpoint_and_etag(self):
+        with urllib.request.urlopen(self.base + "/api/tags", timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers["Content-Type"], "application/json; charset=utf-8")
+            self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+            etag = response.headers["ETag"]
+            tags = json.loads(response.read().decode("utf-8"))
+        self.assertTrue(etag and etag.startswith('"'))
+        names = [item["tag"] for item in tags]
+        self.assertIn("retries", names)
+        # Sorted by frequency desc, then name asc
+        expected = sorted(tags, key=lambda item: (-item["entries"], item["tag"]))
+        self.assertEqual(tags, expected)
+        req = urllib.request.Request(self.base + "/api/tags", headers={"If-None-Match": etag})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+
+    def test_tag_filter_clickable_pills_and_xss_safety(self):
+        # Clickable tag pills on home and skill detail views
+        status, _, home = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn("href='/?tag=retries'", home)
+        status, _, detail = self.get("/skill/library/design-backoff-and-timeouts")
+        self.assertEqual(status, 200)
+        self.assertIn("href='/?tag=retries'", detail)
+
+        # ?tag= filters entries and shows active filter chip + hidden form input
+        status, _, filtered = self.get("/?tag=retries")
+        self.assertEqual(status, 200)
+        self.assertIn("design-backoff-and-timeouts", filtered)
+        self.assertNotIn("routine-cheap-gate-and-backoff", filtered)
+        self.assertIn("tag=retries ×", filtered)
+        self.assertIn("<input type=hidden name=tag value='retries'>", filtered)
+
+        # /api/search respects ?tag=
+        status, _, api_body = self.get("/api/search?q=backoff&tag=retries")
+        self.assertEqual(status, 200)
+        self.assertEqual([r["id"] for r in json.loads(api_body)["results"]], ["design-backoff-and-timeouts"])
+
+        # XSS payload in ?tag= is escaped
+        status, _, xss = self.get("/?tag=%3Cscript%3Ealert(1)%3C/script%3E")
+        self.assertEqual(status, 200)
+        self.assertNotIn("<script>alert(1)</" "script>", xss)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", xss)
+
+    def test_api_explain_endpoint(self):
+        with urllib.request.urlopen(self.base + "/api/explain?q=backoff+jitter", timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers["Content-Type"], "application/json; charset=utf-8")
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+            self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+            data = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(data["query"], "backoff jitter")
+        self.assertIn("terms", data)
+        self.assertIn("top_candidates", data)
+        self.assertGreaterEqual(len(data["top_candidates"]), 1)
+        self.assertEqual(data["top_candidates"][0]["key"], "library/design-backoff-and-timeouts")
+
+        # Missing or empty q returns HTTP 400 JSON error
+        for path in ("/api/explain", "/api/explain?q=", "/api/explain?q=+++"):
+            status, ctype, body = self.get(path)
+            self.assertEqual((status, ctype), (400, "application/json; charset=utf-8"))
+            self.assertIn("error", json.loads(body))
+
+        # Punctuation-only q returns HTTP 400 JSON error (QueryError)
+        status, ctype, body = self.get("/api/explain?q=!!!")
+        self.assertEqual((status, ctype), (400, "application/json; charset=utf-8"))
+        self.assertIn("error", json.loads(body))
+
 if __name__ == "__main__":
     unittest.main()
