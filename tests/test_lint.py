@@ -452,5 +452,57 @@ class RunnerTests(LintCase):
                 self.assertIn(expected_rule, rules)
 
 
+    def test_heading_structure_rules_catalog_and_sarif(self):
+        # Clean skill with container heading followed by subheading and same title under different parents
+        clean_dir = self.root / "clean-headings"
+        clean_dir.mkdir()
+        (clean_dir / "SKILL.md").write_text(
+            "---\nname: clean-headings\ndescription: A clean skill with valid nested headings.\n---\n\n"
+            "# Guide\n\n"
+            "## Part One\n\n"
+            "### Examples\n\nFirst example.\n\n"
+            "## Part Two\n\n"
+            "### Examples\n\nSecond example.\n\n"
+            "```markdown\n## Part Two\n```\n",
+            encoding="utf-8",
+        )
+        clean_res = lint.lint_skill(clean_dir)
+        self.assertEqual(clean_res["status"], "clean")
+        self.assertEqual(clean_res["findings"], [])
+
+        # Duplicate sibling headings + empty leaf section (both mid-file and EOF)
+        bad_dir = self.root / "bad-headings"
+        bad_dir.mkdir()
+        (bad_dir / "SKILL.md").write_text(
+            "---\nname: bad-headings\ndescription: A skill with duplicate and empty headings.\n---\n\n"
+            "# Guide\n\nIntro.\n\n"
+            "## Setup\n\n"
+            "## Setup\n\nRun install.\n\n"
+            "## Trailing Empty\n",
+            encoding="utf-8",
+        )
+        bad_res = lint.lint_skill(bad_dir)
+        rules_hit = [f["rule"] for f in bad_res["findings"]]
+        self.assertEqual(rules_hit.count("heading-duplicate"), 1)
+        self.assertEqual(rules_hit.count("heading-empty-section"), 2)
+
+        # Exposed in --list-rules --json
+        code_lr, out_lr, err_lr = self.run_cli("--list-rules", "--json")
+        self.assertEqual((code_lr, err_lr), (0, ""))
+        codes = {r["code"] for r in json.loads(out_lr)["rules"]}
+        self.assertIn("heading-duplicate", codes)
+        self.assertIn("heading-empty-section", codes)
+
+        # Exposed in --format sarif
+        code_s, out_s, err_s = self.run_cli("--format", "sarif", str(bad_dir))
+        self.assertEqual((code_s, err_s), (0, ""))
+        sarif = json.loads(out_s)
+        sarif_rule_ids = {r["id"] for r in sarif["runs"][0]["tool"]["driver"]["rules"]}
+        self.assertIn("heading-duplicate", sarif_rule_ids)
+        self.assertIn("heading-empty-section", sarif_rule_ids)
+        result_rules = {r["ruleId"] for r in sarif["runs"][0]["results"]}
+        self.assertEqual(result_rules, {"heading-duplicate", "heading-empty-section"})
+
+
 if __name__ == "__main__":
     unittest.main()

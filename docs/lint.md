@@ -50,6 +50,8 @@ Structure checks:
 | `size-long` | warning | SKILL.md body longer than 800 lines |
 | `broken-link` | error | a relative Markdown link to a file that does not exist |
 | `link-outside` | warning | a relative link that leaves the skill folder |
+| `heading-duplicate` | warning | duplicate sibling Markdown heading under the same parent section |
+| `heading-empty-section` | warning | Markdown heading with no body content or subheadings before the next section |
 | `variant-incomplete` | error | `metadata.variant-family` without `variant` or the other way round; `variant-default` without both ([variants](variants.md)) |
 | `variant-invalid` | error | a variant value that is not a lowercase hyphenated slug, or `variant-default` that is not true or false |
 | `variant-unknown` | warning | a variant family or variant the search vocabulary does not know, so a query cannot name it |

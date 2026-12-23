@@ -42,6 +42,8 @@ RULES: dict[str, tuple[str, str]] = {
     "size-long": ("warning", f"SKILL.md body longer than {MAX_BODY_LINES} lines"),
     "broken-link": ("error", "relative Markdown link to a file that does not exist"),
     "link-outside": ("warning", "relative Markdown link that leaves the skill folder"),
+    "heading-duplicate": ("warning", "duplicate sibling Markdown heading under the same parent section"),
+    "heading-empty-section": ("warning", "Markdown heading with no body content or subheadings before the next section"),
     "pipe-to-shell": ("warning", "curl or wget piped into a shell (script: error)"),
     "rm-rf-root": ("warning", "rm -rf on /, ~ or $HOME (script: error)"),
     "secret-aws-key": ("error", "AWS access key id (AKIA/ASIA + 16 characters)"),
@@ -205,6 +207,46 @@ def _security(text: str, rel: str, path: Path) -> Iterable[dict[str, Any]]:
             yield _finding("script-network", rel, _line_of(text, match.start()), f"network call in an executable script: {match.group(0).strip()}")
 
 
+def _check_headings(text: str) -> Iterable[dict[str, Any]]:
+    """Flag duplicate sibling headings under the same parent and empty leaf sections."""
+    headings = frontmatter.extract_headings(text)
+    if not headings:
+        return
+    stack: list[tuple[int, str]] = []
+    seen_under_parent: dict[tuple[Any, ...], int] = {}
+    for heading in headings:
+        level = heading["level"]
+        key_title = heading["title"].casefold()
+        while stack and stack[-1][0] >= level:
+            stack.pop()
+        sibling_key = (tuple(stack), level, key_title)
+        first_line = seen_under_parent.get(sibling_key)
+        if first_line is not None:
+            yield _finding(
+                "heading-duplicate",
+                "SKILL.md",
+                heading["line"],
+                f"duplicate sibling heading {heading['title']!r} (first seen at line {first_line})",
+            )
+        else:
+            seen_under_parent[sibling_key] = heading["line"]
+        stack.append((level, key_title))
+
+    lines = text.splitlines()
+    for idx, heading in enumerate(headings):
+        next_same_or_higher = (idx + 1 == len(headings)) or (headings[idx + 1]["level"] <= heading["level"])
+        if not next_same_or_higher:
+            continue
+        end_line = headings[idx + 1]["line"] - 1 if idx + 1 < len(headings) else len(lines)
+        if not "".join(lines[heading["line"]:end_line]).strip():
+            yield _finding(
+                "heading-empty-section",
+                "SKILL.md",
+                heading["line"],
+                f"empty section under heading {heading['title']!r}",
+            )
+
+
 def _check_variant(metadata: Any) -> list[dict[str, Any]]:
     """Shape of the optional variant keys (docs/variants.md); a skill without them is fine."""
     from poneglyph.variants import KEYS, SLUG, canonical, vocabulary
@@ -308,8 +350,10 @@ def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | 
                 default_family = variant.family
             if not body.strip():
                 findings.append(_finding("body-empty", "SKILL.md", None, "nothing after the frontmatter"))
-            elif body.count("\n") + 1 > MAX_BODY_LINES:
-                findings.append(_finding("size-long", "SKILL.md", None, f"{body.count(chr(10)) + 1} lines"))
+            else:
+                if body.count("\n") + 1 > MAX_BODY_LINES:
+                    findings.append(_finding("size-long", "SKILL.md", None, f"{body.count(chr(10)) + 1} lines"))
+                findings.extend(_check_headings(entry_text))
     files = _skill_files(folder)
     total = 0
     if len(files) > MAX_PACKAGE_FILES:
