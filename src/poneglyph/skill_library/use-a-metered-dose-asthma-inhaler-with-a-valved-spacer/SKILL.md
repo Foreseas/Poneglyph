@@ -3,8 +3,10 @@ name: use-a-metered-dose-asthma-inhaler-with-a-valved-spacer
 description: "use this when taking a pressurized metered-dose inhaler (pMDI) for asthma or COPD through a valved holding chamber (spacer) to maximize deep lung delivery, reduce throat irritation, and maintain the spacer cleanly. Not for dry-powder inhalers (DPIs), which must never be used with a spacer."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared MDI vs DPI spacer compatibility, single-breath and tidal techniques, whistle warning, 30-60s puff spacing, and air-drying against Asthma + Lung UK spacer guidance"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, asthma, respiratory, medication, safety"
   example-task: "Deliver two puffs of a controller pMDI through a valved holding chamber one puff at a time, then rinse and spit to prevent oral thrush."
