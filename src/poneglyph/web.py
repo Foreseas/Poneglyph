@@ -640,12 +640,14 @@ class _Handler(BaseHTTPRequestHandler):
                     cats = cats[:_parse_limit(params.get("limit"))]
                 self._json(cats, head_only=head_only)
             elif path == "/api/tags":
-                tags = [{"tag": tag, "entries": count} for tag, count in index.tags()]
                 min_entries = _parse_nonneg_int(params.get("min_entries"), name="min_entries")
-                if min_entries:
-                    tags = [t for t in tags if t["entries"] >= min_entries]
-                if params.get("limit"):
-                    tags = tags[:_parse_limit(params.get("limit"))]
+                limit = _parse_limit(params.get("limit")) if params.get("limit") else None
+                tags = index.tag_counts(
+                    min_entries=min_entries or None,
+                    limit=limit,
+                    source=params.get("source") or None,
+                    category=params.get("category") or None,
+                )
                 self._json(tags, head_only=head_only)
             elif path == "/api/sources":
                 self._json(index.data["sources"], head_only=head_only)

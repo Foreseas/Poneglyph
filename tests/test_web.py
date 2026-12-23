@@ -1107,5 +1107,15 @@ class WebTests(IndexTestCase):
         self.assertEqual(st_h2, 404)
         self.assertNotIn("Did you mean...", bd_h2)
 
+    def test_api_tags_source_and_category_filters(self) -> None:
+        st, ctype, bd = self.get("/api/tags?source=library")
+        self.assertEqual((st, ctype), (200, "application/json; charset=utf-8"))
+        lib_tags = {t["tag"] for t in json.loads(bd)}
+        self.assertIn("retries", lib_tags)
+
+        st2, _, bd2 = self.get("/api/tags?category=handbook")
+        self.assertEqual(st2, 200)
+        self.assertNotIn("retries", {t["tag"] for t in json.loads(bd2)})
+
 if __name__ == "__main__":
     unittest.main()

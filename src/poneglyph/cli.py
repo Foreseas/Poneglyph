@@ -133,6 +133,17 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Only include categories or tags with at least N entries.")
     p.add_argument("--limit", type=int, default=None, metavar="N",
                    help="Maximum number of categories or tags to print.")
+    p = sub.add_parser("tags", help="List tags with entry counts.")
+    p.add_argument("--min-entries", type=int, default=None, metavar="N",
+                   help="Only include tags with at least N entries.")
+    p.add_argument("--limit", type=int, default=None, metavar="N",
+                   help="Maximum number of tags to print.")
+    p.add_argument("--source", dest="source_filter", default=None, metavar="SOURCE",
+                   help="Only count tags from entries in this source.")
+    p.add_argument("--category", default=None, metavar="CATEGORY",
+                   help="Only count tags from entries in this category.")
+    p.add_argument("--json", action="store_true", help="Machine-readable output.")
+    p.set_defaults(extra_sources=None)
     p = sub.add_parser("update", parents=[indexed], help="Rebuild the index (after adding skills).")
     p.add_argument("--pull", action="store_true", help="git pull --ff-only the install first.")
     p.add_argument("--check", action="store_true",
@@ -622,16 +633,12 @@ def _run_categories(args: argparse.Namespace) -> int:
         return _fail(args, "--limit must be a positive integer")
     index = _index(args)
     if args.tags:
-        tags = index.tags()
-        if args.min_entries is not None:
-            tags = [(t, n) for t, n in tags if n >= args.min_entries]
-        if args.limit is not None:
-            tags = tags[: args.limit]
+        tags = index.tag_counts(min_entries=args.min_entries, limit=args.limit)
         if args.json:
-            _print_json([{"tag": t, "entries": n} for t, n in tags])
+            _print_json(tags)
         else:
-            for tag, count in tags:
-                _out(f"{count:4}  {tag}")
+            for item in tags:
+                _out(f"{item['entries']:4}  {item['tag']}")
         return 0
     categories = index.categories()
     if args.min_entries is not None:
@@ -646,6 +653,26 @@ def _run_categories(args: argparse.Namespace) -> int:
     for item in categories:
         _out(f"{item['category']:<{width}}  {item['entries']:7}  {', '.join(item['sources'])}")
     _out(f"{len(categories)} categories, {len(index.entries)} entries")
+    return 0
+
+
+def _run_tags(args: argparse.Namespace) -> int:
+    if args.min_entries is not None and args.min_entries < 1:
+        return _fail(args, "--min-entries must be a positive integer")
+    if args.limit is not None and args.limit < 1:
+        return _fail(args, "--limit must be a positive integer")
+    index = _index(args)
+    items = index.tag_counts(
+        min_entries=args.min_entries,
+        limit=args.limit,
+        source=args.source_filter,
+        category=args.category,
+    )
+    if args.json:
+        _print_json(items)
+    else:
+        for item in items:
+            _out(f"{item['entries']:4}  {item['tag']}")
     return 0
 
 
@@ -944,7 +971,7 @@ def _main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     command = args.command
     index_commands = {"search": _run_search, "list": _run_list, "open": _run_open,
-             "categories": _run_categories, "update": _run_update, "sources": _run_sources}
+             "categories": _run_categories, "tags": _run_tags, "update": _run_update, "sources": _run_sources}
     if command in index_commands:
         from poneglyph.index import IndexError_
         from poneglyph.sources import SourceError

@@ -761,5 +761,49 @@ class CliTests(IndexTestCase):
         self.assertEqual((code, err), (2, ""))
         self.assertEqual(json.loads(out)["suggested_keys"], [])
 
+    def test_tags_subcommand_filters_and_validation(self):
+        # Basic text & JSON output
+        code, out, err = self.run_cli("tags", "--json")
+        self.assertEqual((code, err), (0, ""))
+        all_tags = json.loads(out)
+        self.assertIn({"tag": "retries", "entries": 1}, all_tags)
+
+        code, out_txt, err = self.run_cli("tags")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("retries", out_txt)
+
+        # --limit and --min-entries
+        code, out, err = self.run_cli("tags", "--limit", "1", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(len(json.loads(out)), 1)
+
+        code, out, err = self.run_cli("tags", "--min-entries", "5", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(out), [])
+
+        # --source and --category filters
+        code, out, err = self.run_cli("tags", "--source", "library", "--json")
+        self.assertEqual((code, err), (0, ""))
+        lib_tags = {t["tag"] for t in json.loads(out)}
+        self.assertIn("retries", lib_tags)
+
+        code, out, err = self.run_cli("tags", "--category", "handbook", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertNotIn("retries", {t["tag"] for t in json.loads(out)})
+
+        # Invalid --min-entries / --limit exit 2 cleanly in text and --json
+        for bad_args in (
+            ("tags", "--min-entries", "0"),
+            ("tags", "--min-entries", "-2", "--json"),
+            ("tags", "--limit", "0"),
+            ("tags", "--limit", "-1", "--json"),
+        ):
+            code, out_b, err_b = self.run_cli(*bad_args)
+            self.assertEqual(code, 2, bad_args)
+            if "--json" in bad_args:
+                self.assertIn("error", json.loads(out_b))
+            else:
+                self.assertIn("positive integer", err_b)
+
 if __name__ == "__main__":
     unittest.main()

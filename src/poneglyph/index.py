@@ -508,12 +508,34 @@ class Index:
         return [dict(item, sources=sorted(item["sources"]))
                 for item in sorted(counts.values(), key=lambda i: (-i["entries"], i["category"]))]
 
-    def tags(self) -> list[tuple[str, int]]:
+    def tag_counts(
+        self,
+        *,
+        min_entries: int | None = None,
+        limit: int | None = None,
+        source: str | None = None,
+        category: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Aggregate tag entry counts, optionally filtered by source, category, min_entries and limit."""
         counts: dict[str, int] = {}
         for entry in self.entries:
+            if source is not None and entry["source"] != source:
+                continue
+            if category is not None and category not in entry["categories"]:
+                continue
             for tag in entry["tags"]:
                 counts[tag] = counts.get(tag, 0) + 1
-        return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+        items = [
+            {"tag": tag, "entries": count}
+            for tag, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+            if min_entries is None or count >= min_entries
+        ]
+        if limit is not None:
+            items = items[:limit]
+        return items
+
+    def tags(self) -> list[tuple[str, int]]:
+        return [(item["tag"], item["entries"]) for item in self.tag_counts()]
 
 
 def _variant(entry: dict[str, Any]) -> Variant | None:
