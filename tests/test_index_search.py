@@ -275,5 +275,48 @@ class LazyBodyCountEquivalence(unittest.TestCase):
         self.assertEqual(first[0]["key"], "lib/alpha")
         self.assertIn(stem("password"), ranker._meta_postings)
 
+
+    def test_german_ascii_umlaut_transliteration_and_english_preservation(self):
+        # ASCII transliterations (ae/oe/ue/ss) fold identically to German umlauts
+        pairs = [
+            ("Passwörter", "Passwoerter"),
+            ("Änderung", "Aenderung"),
+            ("Prüfung", "Pruefung"),
+            ("Größe", "Groesse"),
+            ("Straße", "Strasse"),
+            ("Kündigung", "Kuendigung"),
+            ("Verträge", "Vertraege"),
+        ]
+        for umlaut, ascii_form in pairs:
+            self.assertEqual(fold(umlaut), fold(ascii_form))
+            self.assertEqual(stem(fold(umlaut)), stem(fold(ascii_form)))
+
+        # English words with ae/oe/ue/ss are never corrupted
+        for word in ("queue", "blue", "issue", "true", "class", "pass"):
+            self.assertEqual(fold(word), word)
+
+    def test_german_compound_parts_receive_glossary_translation(self):
+        lex = Lexicon(translations={
+            stem("passwort"): {"password"},
+            stem("richtlinie"): {"policy"},
+        })
+        entries = [
+            entry("lib/password-policy", title="Enforce password policy", description="Rules for password policy",
+                  expansions=["passwort", "richtlinie"]),
+            *[entry(f"lib/other-{i}", title=f"Unrelated topic {i}", description=f"Notes on subject {i}") for i in range(12)],
+        ]
+        keys = [e["key"] for e in entries]
+        ranker = IndexRanker(entries, lexicon=lex)
+        hits = ranker.rank("Passwortrichtlinie", keys)
+        self.assertTrue(hits)
+        self.assertEqual(hits[0]["key"], "lib/password-policy")
+        explained = ranker.explain("Passwortrichtlinie", keys)
+        alt_tokens = {
+            t["term"]: {a["token"] for a in t["alternatives"]}
+            for t in explained["terms"]
+        }
+        self.assertIn("password", alt_tokens.get("passwort", set()))
+        self.assertIn("policy", alt_tokens.get("richtlinie", set()))
+
 if __name__ == "__main__":
     unittest.main()

@@ -645,7 +645,16 @@ class IndexRanker:
                     parts = split_compound(token, self._known)
                     if parts:
                         for part in parts:
-                            terms.append(_Term(part, COMPOUND_FACTOR, [_Alt(part, stem(part), 1.0)]))
+                            part_alts = [_Alt(part, stem(part), 1.0)]
+                            for translated in sorted(self.lexicon.translate(part)):
+                                if translated != part:
+                                    part_alts.append(_Alt(translated, stem(translated), GLOSSARY_FACTOR, kind="glossary"))
+                            part_seen: dict[tuple, _Alt] = {}
+                            for alt in part_alts:
+                                key = (alt.token, alt.stem)
+                                if key not in part_seen or part_seen[key].factor < alt.factor:
+                                    part_seen[key] = alt
+                            terms.append(_Term(part, COMPOUND_FACTOR, list(part_seen.values())))
                         continue
             for alt in list(alts):
                 for translated in sorted(self.lexicon.translate(alt.token)):
