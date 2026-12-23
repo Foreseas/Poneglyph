@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - Use for routine spontaneous anterior nosebleeds (dry air, minor irritation, nose-blowing).
-- Seek IMMEDIATE emergency medical care (go to A&E / call emergency services; do not drive yourself) if bleeding follows a **blow to the head/facial trauma**, is excessive, causes swallowing a large amount of blood that leads to vomiting, causes weakness/dizziness or breathing difficulty, or **lasts longer than 10–15 minutes** of continuous firm pinching (per NHS guidance; US AAO-HNS/ENT Health cites 30 minutes for calling a doctor).
+- Seek IMMEDIATE emergency medical care (go to A&E / call emergency services; do not drive yourself) if bleeding follows a **blow to the head/facial trauma**, is excessive, causes swallowing a large amount of blood that leads to vomiting, causes weakness/dizziness or breathing difficulty, or **lasts longer than 10–15 minutes** of continuous firm pinching (per NHS guidance: >10–15 minutes; AAO-HNS/ENT Health treatment steps also advise seeking medical care after 5 + 10 = 15 minutes of pinching, while its prevention tips mention calling a doctor after 30 minutes).
 - See a doctor/GP non-urgently for any nosebleed in a **child under 2 years old**, regular nosebleeds, symptoms of anaemia, blood-thinning medications (such as warfarin), or clotting disorders (such as haemophilia).
 
 ## Steps
