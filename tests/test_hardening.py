@@ -275,5 +275,46 @@ class TransportHardeningTest(IndexTestCase):
         self.assertEqual((messages[1]["id"], messages[1]["result"]), (9, {}))
 
 
+    def test_update_pull_missing_git_and_timeout_fail_cleanly(self):
+        import io
+        import subprocess
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest.mock import patch
+        from poneglyph.cli import main
+
+        for side_effect, expected in (
+            (FileNotFoundError("git"), "git executable not found"),
+            (subprocess.TimeoutExpired(["git"], 30), "timed out"),
+        ):
+            out, err = io.StringIO(), io.StringIO()
+            with patch("poneglyph.cli.subprocess.run", side_effect=side_effect), \
+                 redirect_stdout(out), redirect_stderr(err):
+                code = main(["update", "--pull", "--json"])
+            self.assertEqual((code, err.getvalue()), (2, ""))
+            payload = json.loads(out.getvalue())
+            self.assertIn(expected, payload["error"])
+
+    def test_sources_list_json_error_and_invalid_adhoc_paths(self):
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        from poneglyph.cli import main
+        from poneglyph.sources import SourceError, add_local_source, adhoc_source
+
+        # Corrupt sources.json -> sources list --json returns valid JSON error on stdout
+        self.write(self.config, "{bad json")
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = main(["sources", "--json", "list"])
+        self.assertEqual((code, err.getvalue()), (2, ""))
+        self.assertIn("error", json.loads(out.getvalue()))
+
+        # Empty or null-byte paths rejected as SourceError (not uncaught ValueError)
+        for bad in ("", "   ", "foo\x00bar"):
+            with self.assertRaises(SourceError):
+                adhoc_source(bad)
+            with self.assertRaises(SourceError):
+                add_local_source(bad)
+
+
 if __name__ == "__main__":
     unittest.main()

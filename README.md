@@ -90,9 +90,9 @@ Details: [MCP contract](docs/mcp-contract.md).
 
 | Command | What it does |
 | --- | --- |
-| `search QUERY` | Ranked hits for a query (`--explain` shows term expansions, matched fields and gate decisions); says "No matching skill found" when nothing fits. |
+| `search QUERY` | Ranked hits for a query (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows term expansions, matched fields and gate decisions); says "No matching skill found" when nothing fits. |
 | `list` | All indexed entries. |
-| `open ID` | One entry in full, by its full key `<source>/<id>`. |
+| `open ID` | One entry in full, by its full key `<source>/<id>` (`--metadata` prints structured metadata without the body). |
 | `categories` | Categories (or tags) with entry counts. |
 | `update` | Rebuild the index and list what changed. |
 | `sources` | List, add or remove index sources. |
@@ -100,7 +100,7 @@ Details: [MCP contract](docs/mcp-contract.md).
 | `validate` | Check skill packages against the strict library format. |
 | `lint` | Score skills 0-100 and scan them for risky content ([details](docs/lint.md)). |
 | `lock` | Write a lockfile of content hashes for the sources, or check it for drift with `--check` ([details](docs/lockfile.md)). |
-| `doctor` | Check installation, sources, index freshness, lockfile status and MCP availability (`--json` supported). |
+| `doctor` | Read-only check of runtime, sources, integrity (broken symlinks, unreadable `SKILL.md`, duplicate keys), index freshness, lockfile and MCP (`--json` supported). |
 | `skills list` | The MCP skill catalog as JSON (same payloads as the MCP tools); subcommands `list`, `search`, `open`, `validate`, `index`. |
 | `mcp` | Run the MCP stdio server. |
 | `tools export --format mcp` | Tool definitions for other runtimes (`--format` openai, anthropic, mcp or openapi). |

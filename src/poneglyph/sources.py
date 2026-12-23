@@ -209,6 +209,8 @@ def _read_list(path: Path, origin: str) -> list[Source]:
 
 
 def adhoc_source(path: str, index: int = 0) -> Source:
+    if not isinstance(path, str) or not path.strip() or "\0" in path:
+        raise SourceError("source path must be a non-empty string without null bytes")
     root = expand_path(path).absolute()
     slug = _normalize_slug(root.name, fallback="extra")
     prefix = "extra-" if index == 0 else f"extra{index}-"
@@ -303,6 +305,8 @@ def _write_local(sources: list[Source]) -> None:
 @_local_write_lock()
 def add_local_source(path: str, *, name: str | None = None, kind: str = "knowledge",
                      category: str | None = None, patterns: list[str] | None = None) -> Source:
+    if not isinstance(path, str) or not path.strip() or "\0" in path:
+        raise SourceError("source path must be a non-empty string without null bytes")
     root = expand_path(path).absolute()
     if not root.is_dir():
         raise SourceError(f"not a directory: {root}")

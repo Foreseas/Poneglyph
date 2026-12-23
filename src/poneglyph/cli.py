@@ -481,12 +481,22 @@ def _git_pull() -> tuple[bool, str]:
     from poneglyph.sources import INSTALL_ROOT
     if not (INSTALL_ROOT / ".git").exists():
         return False, f"not a git checkout: {INSTALL_ROOT}"
-    upstream = subprocess.run(["git", "-C", str(INSTALL_ROOT), "rev-parse", "--abbrev-ref", "@{upstream}"],
-                              capture_output=True, text=True)
+    try:
+        upstream = subprocess.run(["git", "-C", str(INSTALL_ROOT), "rev-parse", "--abbrev-ref", "@{upstream}"],
+                                  capture_output=True, text=True, timeout=30)
+    except FileNotFoundError:
+        return False, "git executable not found on PATH"
+    except subprocess.TimeoutExpired:
+        return False, "git upstream check timed out"
     if upstream.returncode != 0:
         return False, "no upstream branch configured; pull skipped"
-    result = subprocess.run(["git", "-C", str(INSTALL_ROOT), "pull", "--ff-only"],
-                            capture_output=True, text=True)
+    try:
+        result = subprocess.run(["git", "-C", str(INSTALL_ROOT), "pull", "--ff-only"],
+                                capture_output=True, text=True, timeout=60)
+    except FileNotFoundError:
+        return False, "git executable not found on PATH"
+    except subprocess.TimeoutExpired:
+        return False, "git pull timed out"
     text = (result.stdout + result.stderr).strip()
     return result.returncode == 0, text or "git pull done"
 
@@ -540,7 +550,7 @@ def _run_sources(args: argparse.Namespace) -> int:
             return 0
         sources = load_sources()
     except SourceError as error:
-        if args.sources_command is None:
+        if args.sources_command in (None, "list"):
             return _fail(args, error)
         _error(str(error))
         return 2

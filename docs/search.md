@@ -123,11 +123,12 @@ poneglyph serve --port 8765
 ```
 
 Pages: `/` (search box with `/`, `Esc` and `j`/`k` result navigation shortcuts, matched term
-highlighting, categories, sources, kinds, clickable tag pills, active filter chips, results for
-`?q=`, `?category=`, `?source=`, `?kind=`, `?tag=`) and `/skill/<key>` (full text with clickable
-tag pills and a copyable `poneglyph open` command bar).
-JSON: `/api/search?q=`, `/api/explain?q=`, `/api/entry/<key>`, `/api/categories`, `/api/tags`,
-`/api/sources`, `/api/stats` (plus `HEAD` and `ETag`/`If-None-Match` 304 support). The server only binds loopback addresses
+highlighting, categories, sources, kinds, Top Tags sidebar, clickable tag pills, active filter chips,
+results for `?q=`, `?category=`, `?source=`, `?kind=`, `?tag=`, and an optional `?explain=1` toggle
+rendering matched terms, expansions, field matches and confidence gate decisions) and `/skill/<key>`
+(full text with clickable tag pills and a copyable `poneglyph open` command bar).
+JSON: `/api/health`, `/api/search?q=`, `/api/explain?q=`, `/api/entry/<key>`, `/api/categories`,
+`/api/tags`, `/api/sources`, `/api/stats` (plus `HEAD` and `ETag`/`If-None-Match` 304 support). The server only binds loopback addresses
 (`127.0.0.1`, `::1`, `localhost`) and refuses anything else. It is read-only, escapes
 all content and runs until stopped (Ctrl+C or kill); it is not started
 automatically.
