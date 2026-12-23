@@ -1,0 +1,163 @@
+"""Tests for read-only 'poneglyph setup --status [--json]' and corrupted host-config hardening."""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from poneglyph import cli  # noqa: E402
+from poneglyph.setup import config as setup_config  # noqa: E402
+
+
+class SetupStatusTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.home = self.root / "home"
+        self.home.mkdir()
+        self.env = {
+            "HOME": str(self.home),
+            "USERPROFILE": str(self.home),
+            "KIRO_HOME": str(self.root / "kiro"),
+            "CLAUDE_CONFIG_DIR": str(self.root / "claude"),
+            "CODEX_HOME": str(self.root / "codex"),
+            "OPENCODE_CONFIG_DIR": str(self.root / "opencode"),
+            "GEMINI_HOME": str(self.root / "gemini"),
+        }
+
+    def test_status_is_strictly_read_only_when_no_configs_exist(self):
+        with patch.dict(os.environ, self.env, clear=False):
+            report = setup_config.inspect_setup_status()
+        self.assertEqual(len(report["clients"]), 5)
+        self.assertEqual(report["summary"]["not_configured"], 5)
+        for item in report["clients"]:
+            self.assertEqual(item["status"], "not_configured")
+            self.assertFalse(item["exists"])
+        # Must not create any client directories or lockfiles
+        for key in ("KIRO_HOME", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "OPENCODE_CONFIG_DIR", "GEMINI_HOME"):
+            self.assertFalse(Path(self.env[key]).exists(), f"{key} should not be created")
+
+    def test_configured_and_stale_command_detection(self):
+        kiro_cfg = Path(self.env["KIRO_HOME"]) / "settings" / "mcp.json"
+        kiro_cfg.parent.mkdir(parents=True)
+        kiro_cfg.write_text(
+            json.dumps({"mcpServers": {"poneglyph": {"command": sys.executable, "args": ["-m", "poneglyph.mcp"]}}}),
+            encoding="utf-8",
+        )
+
+        claude_cfg = Path(self.env["CLAUDE_CONFIG_DIR"]) / ".claude.json"
+        claude_cfg.parent.mkdir(parents=True)
+        claude_cfg.write_text(
+            json.dumps({"mcpServers": {"poneglyph": {"command": "/nonexistent/venv/bin/python", "args": []}}}),
+            encoding="utf-8",
+        )
+
+        opencode_cfg = Path(self.env["OPENCODE_CONFIG_DIR"]) / "opencode.json"
+        opencode_cfg.parent.mkdir(parents=True)
+        opencode_cfg.write_text(
+            json.dumps({"mcp": {"poneglyph": {"type": "local", "command": [sys.executable, "-m", "poneglyph.mcp"]}}}),
+            encoding="utf-8",
+        )
+
+        codex_cfg = Path(self.env["CODEX_HOME"]) / "config.toml"
+        codex_cfg.parent.mkdir(parents=True)
+        escaped_exe = sys.executable.replace("\\", "\\\\")
+        codex_cfg.write_text(f'[mcp_servers.poneglyph]\ncommand = "{escaped_exe}"\nargs = ["-m", "poneglyph.mcp"]\n', encoding="utf-8")
+
+        with patch.dict(os.environ, self.env, clear=False):
+            report = setup_config.inspect_setup_status()
+        by_client = {item["client"]: item for item in report["clients"]}
+        self.assertEqual(by_client["kiro"]["status"], "configured")
+        self.assertEqual(by_client["opencode"]["status"], "configured")
+        self.assertEqual(by_client["codex"]["status"], "configured")
+        self.assertEqual(by_client["claude"]["status"], "stale_command")
+        self.assertEqual(by_client["agy"]["status"], "not_configured")
+
+    def test_corrupted_json_and_non_dict_roots_produce_invalid_config(self):
+        cases = [
+            "{broken json",
+            "[]",
+            "42",
+            json.dumps({"mcpServers": []}),
+            json.dumps({"mcpServers": {"poneglyph": "not-an-object"}}),
+            "[" * 2000 + "]" * 2000,
+        ]
+        agy_cfg = Path(self.env["GEMINI_HOME"]) / "config" / "mcp_config.json"
+        agy_cfg.parent.mkdir(parents=True)
+        for payload in cases:
+            agy_cfg.write_text(payload, encoding="utf-8")
+            with patch.dict(os.environ, self.env, clear=False):
+                report = setup_config.inspect_setup_status(["agy"])
+            self.assertEqual(report["clients"][0]["status"], "invalid_config", msg=payload[:40])
+
+    def test_corrupted_codex_toml_produces_invalid_config(self):
+        codex_cfg = Path(self.env["CODEX_HOME"]) / "config.toml"
+        codex_cfg.parent.mkdir(parents=True)
+        codex_cfg.write_text("[mcp_servers.poneglyph\nbroken = [\n", encoding="utf-8")
+        with patch.dict(os.environ, self.env, clear=False):
+            report = setup_config.inspect_setup_status(["codex"])
+        self.assertEqual(report["clients"][0]["status"], "invalid_config")
+
+    def test_permission_error_is_handled_cleanly_without_traceback(self):
+        kiro_cfg = Path(self.env["KIRO_HOME"]) / "settings" / "mcp.json"
+        kiro_cfg.parent.mkdir(parents=True)
+        kiro_cfg.write_text("{}", encoding="utf-8")
+        with patch.dict(os.environ, self.env, clear=False), \
+             patch("poneglyph.setup.config._read_regular_file", side_effect=setup_config.SetupError("permission denied")):
+            report = setup_config.inspect_setup_status(["kiro"])
+        self.assertEqual(report["clients"][0]["status"], "unreadable")
+        self.assertIn("permission denied", report["clients"][0]["detail"])
+
+        # Direct _read_regular_file PermissionError raises SetupError, not raw PermissionError
+        with patch.object(Path, "lstat", side_effect=PermissionError("denied")):
+            with self.assertRaises(setup_config.SetupError):
+                setup_config._read_regular_file(kiro_cfg)
+
+    def test_cli_setup_status_text_and_json_and_exit_codes(self):
+        kiro_cfg = Path(self.env["KIRO_HOME"]) / "settings" / "mcp.json"
+        kiro_cfg.parent.mkdir(parents=True)
+        kiro_cfg.write_text(
+            json.dumps({"mcpServers": {"poneglyph": {"command": sys.executable, "args": ["-m", "poneglyph.mcp"]}}}),
+            encoding="utf-8",
+        )
+        stdout = io.StringIO()
+        with patch.dict(os.environ, self.env, clear=False), redirect_stdout(stdout):
+            rc = cli.main(["setup", "--status", "--client", "kiro", "--json"])
+        self.assertEqual(rc, 0)
+        parsed = json.loads(stdout.getvalue())
+        self.assertEqual(len(parsed["clients"]), 1)
+        self.assertEqual(parsed["clients"][0]["status"], "configured")
+
+        # Corrupted config -> exit code 1
+        kiro_cfg.write_text("{bad", encoding="utf-8")
+        stdout2 = io.StringIO()
+        with patch.dict(os.environ, self.env, clear=False), redirect_stdout(stdout2):
+            rc2 = cli.main(["setup", "--status", "--client", "kiro"])
+        self.assertEqual(rc2, 1)
+        self.assertIn("kiro: invalid_config", stdout2.getvalue())
+
+    def test_cli_setup_status_rejects_incompatible_flags(self):
+        for argv in (
+            ["setup", "--status", "--dry-run"],
+            ["setup", "--status", "--print-config"],
+            ["setup", "--json"],
+        ):
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                with self.assertRaises(SystemExit) as ctx:
+                    cli.main(argv)
+            self.assertEqual(ctx.exception.code, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

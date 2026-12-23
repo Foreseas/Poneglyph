@@ -208,6 +208,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p_setup.add_argument("--client", action="append",
                          choices=("auto", "kiro", "claude", "codex", "opencode", "agy"))
     p_setup.add_argument("--dry-run", action="store_true", help="Report changes without modifying configuration.")
+    p_setup.add_argument("--status", action="store_true",
+                         help="Inspect supported MCP client config locations read-only and report status.")
+    p_setup.add_argument("--json", action="store_true", help="Output status as JSON (requires --status).")
     p_setup.add_argument("--print-config", nargs="?", const="all", metavar="CLIENT",
                          choices=("all", "generic", "kiro", "claude", "codex", "opencode", "agy"),
                          help="Print the MCP registration setup would create and write nothing.")
@@ -795,6 +798,13 @@ def _main(argv: Sequence[str] | None = None) -> int:
         from poneglyph.tool_export import export_tools
         _print_json(export_tools(args.format))
         return 0
+    if command == "setup" and args.status:
+        if args.dry_run or args.print_config is not None:
+            parser.error("--status cannot be combined with --dry-run or --print-config")
+        from poneglyph.setup.config import run_setup_status
+        return run_setup_status(args.client or ["auto"], as_json=args.json)
+    if command == "setup" and args.json:
+        parser.error("--json is only supported with --status")
     if command == "setup" and args.print_config is not None:
         if args.client or args.dry_run:
             parser.error("--print-config cannot be combined with --client or --dry-run")

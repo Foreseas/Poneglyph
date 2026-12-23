@@ -382,6 +382,8 @@ def _read_regular_file(path: Path) -> bytes | None:
         before = path.lstat()
     except FileNotFoundError:
         return None
+    except PermissionError as error:
+        raise SetupError(f"permission denied reading config target: {path}") from error
     if _is_link_or_reparse(before) or not stat.S_ISREG(before.st_mode):
         raise SetupConflict(f"refusing non-regular or symlink config target: {path}")
     if before.st_size > _MAX_FILE_BYTES:
@@ -399,6 +401,8 @@ def _read_regular_file(path: Path) -> bytes | None:
             payload = stream.read(_MAX_FILE_BYTES + 1)
     except FileNotFoundError as error:
         raise SetupConflict(f"config target changed while being read: {path}") from error
+    except PermissionError as error:
+        raise SetupError(f"permission denied reading config target: {path}") from error
     if len(payload) > _MAX_FILE_BYTES:
         raise SetupConflict(f"config target is larger than {_MAX_FILE_BYTES} bytes: {path}")
     try:
@@ -1000,7 +1004,7 @@ def _kiro_plan(
     else:
         try:
             config = strict_json_loads(_decode_utf8(original, config_path))
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             raise SetupConflict(
                 f"config target contains malformed JSON: {config_path}"
             ) from error
@@ -1133,7 +1137,7 @@ def _opencode_plan(
             continue
         try:
             value = strict_json_loads(_decode_utf8(content, path))
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             detail = " with comments or trailing commas" if path.suffix == ".jsonc" else ""
             raise SetupConflict(
                 f"cannot safely update OpenCode config{detail}; preserving it: {path}"
@@ -1369,7 +1373,7 @@ def verify_server(
             continue
         try:
             value = strict_json_loads(line)
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             raise SetupError("Poneglyph MCP returned invalid JSON during verification") from error
         if isinstance(value, dict) and "id" in value:
             responses[value["id"]] = value
@@ -1430,7 +1434,7 @@ def verify_server(
             raise SetupError("Poneglyph MCP skill_list verification failed")
         try:
             skills = strict_json_loads(skill_result["content"][0]["text"])
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             raise SetupError("Poneglyph MCP skill_list returned invalid JSON") from error
         if (
             not isinstance(skills, dict)
@@ -1783,7 +1787,7 @@ def _claude_authoritative_entry(name: str) -> dict[str, Any] | None:
         return None
     try:
         config = strict_json_loads(_decode_utf8(original, path))
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, RecursionError) as error:
         raise SetupConflict(
             f"Claude user registration contains malformed JSON: {path}"
         ) from error
@@ -1918,7 +1922,7 @@ def _load_migration_journal(
         return None
     try:
         value = strict_json_loads(_decode_utf8(content, path))
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, RecursionError) as error:
         raise SetupConflict(
             f"malformed Poneglyph migration journal; preserving it: {path}"
         ) from error
@@ -2318,7 +2322,7 @@ def _agy_read_servers(path: Path) -> tuple[bytes | None, dict[str, Any], dict[st
     else:
         try:
             config = strict_json_loads(_decode_utf8(original, path))
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             raise SetupConflict(
                 f"config target contains malformed JSON: {path}"
             ) from error
@@ -2490,7 +2494,7 @@ def _verified_codex_target(
     )
     try:
         parsed = strict_json_loads(result.stdout)
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, RecursionError) as error:
         raise SetupConflict(
             "Codex did not return the intended secure target"
         ) from error
@@ -2853,7 +2857,7 @@ def _configure_codex_once(
             raise SetupError("codex mcp get failed")
         try:
             parsed_payload = strict_json_loads(get_result.stdout)
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             raise SetupConflict(
                 "could not verify existing Codex MCP server 'poneglyph'; preserving it"
             ) from error
@@ -2995,7 +2999,7 @@ def _configure_codex_once(
             )
             try:
                 current_payload = strict_json_loads(current_result.stdout)
-            except (TypeError, ValueError) as error:
+            except (TypeError, ValueError, RecursionError) as error:
                 raise SetupConflict("Codex target changed before upgrade") from error
             if (
                 current_result.returncode != 0
@@ -3202,7 +3206,7 @@ def _discover_setup_curation_spec(
             return None
         try:
             config = strict_json_loads(_decode_utf8(original, path))
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             raise SetupConflict(f"config target contains malformed JSON: {path}") from error
         if not isinstance(config, dict):
             raise SetupConflict(f"config target must contain a JSON object: {path}")
@@ -3255,7 +3259,7 @@ def _discover_setup_curation_spec(
     else:
         try:
             parsed = strict_json_loads(result.stdout)
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, RecursionError) as error:
             raise SetupConflict(
                 f"could not verify existing Codex MCP server '{name}'; preserving it"
             ) from error
@@ -3310,7 +3314,7 @@ def _remove_kiro_profile(
         return False
     try:
         config = strict_json_loads(_decode_utf8(original, path))
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, RecursionError) as error:
         raise SetupConflict(f"config target contains malformed JSON: {path}") from error
     if not isinstance(config, dict):
         raise SetupConflict(f"config target must contain a JSON object: {path}")
@@ -3354,7 +3358,7 @@ def _remove_agy_profile(
         return False
     try:
         config = strict_json_loads(_decode_utf8(original, path))
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, RecursionError) as error:
         raise SetupConflict(f"config target contains malformed JSON: {path}") from error
     if not isinstance(config, dict):
         raise SetupConflict(f"config target must contain a JSON object: {path}")
@@ -3442,7 +3446,7 @@ def _remove_codex_profile(
         return False
     try:
         parsed = strict_json_loads(result.stdout)
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, RecursionError) as error:
         raise SetupConflict(
             f"could not verify existing Codex MCP server '{name}'; preserving it"
         ) from error
@@ -3598,3 +3602,379 @@ def run_setup(clients: Sequence[str], *, dry_run: bool = False) -> int:
     except (SetupError, OSError) as error:
         print(f"setup error: {escape_terminal(str(error))}", file=sys.stderr)
         return 1
+
+
+def _command_exists(command: str) -> bool:
+    """Return True if command resolves to an existing file or executable on PATH."""
+    text = command.strip()
+    if not text or "\0" in text:
+        return False
+    if os.path.sep in text or (os.path.altsep and os.path.altsep in text) or Path(text).is_absolute():
+        candidate = Path(text).expanduser()
+        try:
+            return candidate.is_file()
+        except OSError:
+            return False
+    return shutil.which(text) is not None
+
+
+def _extract_json_status(
+    client: str,
+    path: Path,
+    *,
+    section_key: str,
+    command_as_list: bool = False,
+) -> dict[str, Any]:
+    try:
+        raw = _read_regular_file(path)
+    except SetupConflict as error:
+        return {
+            "client": client,
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": str(error),
+        }
+    except (SetupError, OSError) as error:
+        return {
+            "client": client,
+            "status": "unreadable",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": str(error),
+        }
+
+    if raw is None:
+        return {
+            "client": client,
+            "status": "not_configured",
+            "config_path": str(path),
+            "exists": False,
+            "command": None,
+            "detail": "config file not found",
+        }
+
+    try:
+        config = strict_json_loads(_decode_utf8(raw, path))
+    except (SetupConflict, TypeError, ValueError, RecursionError) as error:
+        return {
+            "client": client,
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": f"malformed JSON: {error}",
+        }
+
+    if not isinstance(config, dict):
+        return {
+            "client": client,
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": "config root must be a JSON object",
+        }
+
+    servers = config.get(section_key)
+    if servers is None:
+        return {
+            "client": client,
+            "status": "not_configured",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": f"no {section_key}.poneglyph entry",
+        }
+    if not isinstance(servers, dict):
+        return {
+            "client": client,
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": f"{section_key} must be a JSON object",
+        }
+
+    entry = servers.get("poneglyph")
+    if entry is None:
+        return {
+            "client": client,
+            "status": "not_configured",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": f"no {section_key}.poneglyph entry",
+        }
+    if not isinstance(entry, dict):
+        return {
+            "client": client,
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": f"{section_key}.poneglyph must be a JSON object",
+        }
+
+    raw_cmd = entry.get("command")
+    command: str | None = None
+    if command_as_list and isinstance(raw_cmd, list):
+        if raw_cmd and all(isinstance(part, str) and part.strip() for part in raw_cmd):
+            command = raw_cmd[0].strip()
+    elif isinstance(raw_cmd, str) and raw_cmd.strip():
+        command = raw_cmd.strip()
+
+    if not command:
+        return {
+            "client": client,
+            "status": "stale_command",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": "missing or empty command",
+        }
+    if not _command_exists(command):
+        return {
+            "client": client,
+            "status": "stale_command",
+            "config_path": str(path),
+            "exists": True,
+            "command": command,
+            "detail": f"command not found: {command}",
+        }
+    return {
+        "client": client,
+        "status": "configured",
+        "config_path": str(path),
+        "exists": True,
+        "command": command,
+        "detail": f"command: {command}",
+    }
+
+
+def _parse_codex_toml_command(text: str) -> tuple[bool, str | None, str | None]:
+    """Return (found, command, parse_error) for [mcp_servers.poneglyph] in Codex config.toml."""
+    try:
+        import tomllib
+    except ModuleNotFoundError:  # Python 3.10 fallback
+        tomllib = None
+
+    if tomllib is not None:
+        try:
+            data = tomllib.loads(text)
+        except Exception as error:
+            return False, None, f"malformed TOML: {error}"
+        if not isinstance(data, dict):
+            return False, None, "config root must be a TOML table"
+        servers = data.get("mcp_servers")
+        if servers is None:
+            return False, None, None
+        if not isinstance(servers, dict):
+            return False, None, "mcp_servers must be a TOML table"
+        entry = servers.get("poneglyph")
+        if entry is None:
+            return False, None, None
+        if not isinstance(entry, dict):
+            return False, None, "mcp_servers.poneglyph must be a TOML table"
+        cmd = entry.get("command")
+        return True, cmd.strip() if isinstance(cmd, str) and cmd.strip() else None, None
+
+    # Minimal section scanner for Python 3.10
+    in_section = False
+    found = False
+    for raw_line in text.splitlines():
+        line = raw_line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            header = line[1:-1].strip()
+            in_section = header in {"mcp_servers.poneglyph", 'mcp_servers."poneglyph"'}
+            if in_section:
+                found = True
+            continue
+        if in_section and "=" in line:
+            key, _, val = line.partition("=")
+            if key.strip() == "command":
+                cleaned = val.strip().strip('"').strip("'")
+                return True, cleaned or None, None
+    return found, None, None
+
+
+def _inspect_codex_status() -> dict[str, Any]:
+    path = _config_home("CODEX_HOME", ".codex") / "config.toml"
+    try:
+        raw = _read_regular_file(path)
+    except SetupConflict as error:
+        return {
+            "client": "codex",
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": str(error),
+        }
+    except (SetupError, OSError) as error:
+        return {
+            "client": "codex",
+            "status": "unreadable",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": str(error),
+        }
+
+    if raw is None:
+        return {
+            "client": "codex",
+            "status": "not_configured",
+            "config_path": str(path),
+            "exists": False,
+            "command": None,
+            "detail": "config file not found",
+        }
+
+    try:
+        text = _decode_utf8(raw, path)
+    except SetupConflict as error:
+        return {
+            "client": "codex",
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": str(error),
+        }
+
+    found, command, parse_error = _parse_codex_toml_command(text)
+    if parse_error is not None:
+        return {
+            "client": "codex",
+            "status": "invalid_config",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": parse_error,
+        }
+    if not found:
+        return {
+            "client": "codex",
+            "status": "not_configured",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": "no mcp_servers.poneglyph entry",
+        }
+    if not command:
+        return {
+            "client": "codex",
+            "status": "stale_command",
+            "config_path": str(path),
+            "exists": True,
+            "command": None,
+            "detail": "missing or empty command",
+        }
+    if not _command_exists(command):
+        return {
+            "client": "codex",
+            "status": "stale_command",
+            "config_path": str(path),
+            "exists": True,
+            "command": command,
+            "detail": f"command not found: {command}",
+        }
+    return {
+        "client": "codex",
+        "status": "configured",
+        "config_path": str(path),
+        "exists": True,
+        "command": command,
+        "detail": f"command: {command}",
+    }
+
+
+def _inspect_opencode_status() -> dict[str, Any]:
+    root = _opencode_root()
+    candidates = (root / "opencode.jsonc", root / "opencode.json", root / "config.json")
+    existing_results: list[dict[str, Any]] = []
+    for path in candidates:
+        result = _extract_json_status("opencode", path, section_key="mcp", command_as_list=True)
+        if result["exists"]:
+            existing_results.append(result)
+            if result["status"] in {"configured", "stale_command", "invalid_config", "unreadable"}:
+                return result
+    if existing_results:
+        return existing_results[0]
+    return {
+        "client": "opencode",
+        "status": "not_configured",
+        "config_path": str(root / "opencode.json"),
+        "exists": False,
+        "command": None,
+        "detail": "config file not found",
+    }
+
+
+def inspect_setup_status(clients: Sequence[str] | None = None) -> dict[str, Any]:
+    """Inspect supported MCP client config locations read-only and report per-client status."""
+    requested = list(clients or ("auto",))
+    if not requested or "auto" in requested:
+        selected = list(_CLIENTS)
+    else:
+        selected = []
+        for client in requested:
+            if client not in _CLIENTS:
+                raise SetupError(f"unsupported client: {client}")
+            if client not in selected:
+                selected.append(client)
+
+    records: list[dict[str, Any]] = []
+    for client in selected:
+        if client == "kiro":
+            path = _config_home("KIRO_HOME", ".kiro") / "settings" / "mcp.json"
+            records.append(_extract_json_status("kiro", path, section_key="mcpServers"))
+        elif client == "claude":
+            records.append(_extract_json_status("claude", _claude_registration_path(), section_key="mcpServers"))
+        elif client == "codex":
+            records.append(_inspect_codex_status())
+        elif client == "opencode":
+            records.append(_inspect_opencode_status())
+        elif client == "agy":
+            records.append(_extract_json_status("agy", _agy_mcp_path(), section_key="mcpServers"))
+
+    summary = {
+        "configured": 0,
+        "not_configured": 0,
+        "stale_command": 0,
+        "invalid_config": 0,
+        "unreadable": 0,
+    }
+    for item in records:
+        status = item["status"]
+        summary[status] = summary.get(status, 0) + 1
+    return {"clients": records, "summary": summary}
+
+
+def run_setup_status(clients: Sequence[str] | None = None, *, as_json: bool = False) -> int:
+    """CLI handler for read-only 'poneglyph setup --status [--json]'."""
+    try:
+        report = inspect_setup_status(clients)
+    except (SetupError, OSError) as error:
+        print(f"setup error: {escape_terminal(str(error))}", file=sys.stderr)
+        return 1
+    if as_json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        for item in report["clients"]:
+            line = f"{item['client']}: {item['status']} ({item['config_path']})"
+            if item.get("detail"):
+                line += f" — {item['detail']}"
+            print(escape_terminal(line))
+    summary = report["summary"]
+    has_issues = (
+        summary.get("stale_command", 0) > 0
+        or summary.get("invalid_config", 0) > 0
+        or summary.get("unreadable", 0) > 0
+    )
+    return 1 if has_issues else 0
