@@ -1,16 +1,14 @@
 # Treat a minor cut or scrape safely: background
 
 ## Notes
-Moist, covered minor wounds generally heal faster and with less scarring than dry open scabs.
+Most minor cuts and grazes heal within a few days when bleeding is stopped, the wound is rinsed clean with water, and it is covered with a clean plaster or dressing; a clinician may recommend a tetanus booster or antibiotics if infection risk is present (NHS).
 
 ## Result format
-Cause/time of injury, cleaning step, dressing type, tetanus currency check and day-2/day-4 healing note.
+Bleeding controlled, wound rinsed cleanly with water, sterile plaster/dressing applied, bandage circulation verified (if wrapped), and infection/tetanus check noted.
 
 ## Failure cases
-- Bleeding soaks through gauze or remains uncontrolled: add fresh gauze on top without lifting, maintain firm continuous pressure, and call emergency services / go to the ER immediately.
-- Sudden loss of movement or numbness/sensation past the cut: seek emergency medical evaluation immediately (possible tendon or nerve injury); for spreading red streaks, pus or fever later, see a clinician promptly.
+- Blood comes through the cloth or spurts bright red and is hard to control: add another cloth/bandage on top while keeping firm pressure and call emergency services / go to A&E (do not drive yourself; NHS).
+- Wound contains soil, pus, or body fluids, remains dirty after cleaning, or becomes swollen, red, increasingly painful, or drains pus: get urgent medical advice (GP / NHS 111; NHS).
 
 ## Sources
-- American Red Cross / NHS minor cuts and grazes first-aid guidance (nhs.uk, redcross.org)
-- German Red Cross (DRK) everyday wound first-aid basics (drk.de)
 - NHS — Cuts and grazes: https://www.nhs.uk/conditions/cuts-and-grazes/
