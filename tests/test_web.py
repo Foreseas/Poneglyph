@@ -1208,5 +1208,94 @@ class WebTests(IndexTestCase):
         self.assertNotIn(xss, body_xss)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", body_xss)
 
+    def test_api_entry_and_skill_page_multi_section_parity(self):
+        self.write(
+            self.guides / "multi-sec.md",
+            "---\nname: multi-sec\ndescription: Multi section guide.\ncategories: [handbook]\n---\n\n"
+            "# Overview\n\nIntro text.\n\n"
+            "## Setup Steps\n\nRun step one.\n\n"
+            "## Troubleshooting\n\nCheck logs.\n\n"
+            "## Appendix\n\nExtra notes.\n",
+        )
+        # /api/entry with repeatable ?section= returns sections list + combined content, ETag/304 & HEAD
+        url = self.base + "/api/entry/handbooks/multi-sec?section=setup&section=troubleshooting"
+        with urllib.request.urlopen(url, timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Content-Type"], "application/json; charset=utf-8")
+            etag = resp.headers["ETag"]
+            self.assertTrue(etag)
+            payload = json.loads(resp.read().decode("utf-8"))
+        self.assertNotIn("section", payload)
+        self.assertEqual([s["title"] for s in payload["sections"]], ["Setup Steps", "Troubleshooting"])
+        self.assertIn("## Setup Steps", payload["content"])
+        self.assertIn("## Troubleshooting", payload["content"])
+        self.assertNotIn("## Appendix", payload["content"])
+
+        # ETag 304 and HEAD on multi-section /api/entry
+        req_304 = urllib.request.Request(url, headers={"If-None-Match": etag})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req_304, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+
+        req_head = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req_head, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.headers["ETag"], etag)
+            self.assertEqual(head_resp.read(), b"")
+
+        # Empty second ?section= -> 400 JSON
+        st_400, ctype_400, bd_400 = self.get("/api/entry/handbooks/multi-sec?section=setup&section=")
+        self.assertEqual(st_400, 400)
+        self.assertEqual(ctype_400, "application/json; charset=utf-8")
+        self.assertIn("empty", json.loads(bd_400)["error"].lower())
+
+        # Miss on second ?section= -> 404 JSON with suggested_sections & available_sections
+        st_404, ctype_404, bd_404 = self.get("/api/entry/handbooks/multi-sec?section=setup&section=troubleshootng")
+        self.assertEqual(st_404, 404)
+        self.assertEqual(ctype_404, "application/json; charset=utf-8")
+        miss = json.loads(bd_404)
+        self.assertIn("Troubleshooting", miss["suggested_sections"])
+        self.assertEqual(miss["available_sections"], ["Overview", "Setup Steps", "Troubleshooting", "Appendix"])
+
+        # /skill/<key> with repeatable ?section= renders focused multi-section HTML, active TOC, strict CSP, HEAD
+        skill_url = self.base + "/skill/handbooks/multi-sec?section=setup&section=appendix"
+        with urllib.request.urlopen(skill_url, timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Content-Type"], "text/html; charset=utf-8")
+            csp = resp.headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", csp)
+            self.assertNotIn("'unsafe-eval'", csp)
+            skill_etag = resp.headers["ETag"]
+            html_body = resp.read().decode("utf-8")
+        self.assertIn("Viewing 2 sections:", html_body)
+        self.assertIn("<strong>Setup Steps</strong>", html_body)
+        self.assertIn("<strong>Appendix</strong>", html_body)
+        self.assertIn("Show full entry", html_body)
+        self.assertIn("--section &#x27;Setup Steps&#x27; --section Appendix", html_body)
+        # Both selected sections highlighted as active in TOC; unselected section is not active
+        self.assertEqual(html_body.count("aria-current='true'"), 2)
+        self.assertIn("## Setup Steps", html_body)
+        self.assertIn("## Appendix", html_body)
+        self.assertNotIn("Check logs.", html_body)
+
+        # HEAD on multi-section /skill/<key>
+        head_skill = urllib.request.Request(skill_url, method="HEAD")
+        with urllib.request.urlopen(head_skill, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.headers["ETag"], skill_etag)
+            self.assertEqual(head_resp.read(), b"")
+
+        # Empty second ?section= on /skill/<key> -> 400 HTML
+        st_s400, ctype_s400, _ = self.get("/skill/handbooks/multi-sec?section=setup&section=%20")
+        self.assertEqual(st_s400, 400)
+        self.assertIn("text/html", ctype_s400)
+
+        # XSS-safe 404 on multi-section miss
+        xss = "<script>alert(1)</script>"
+        st_xss, _, bd_xss = self.get(f"/skill/handbooks/multi-sec?section=setup&section={urllib.parse.quote(xss)}")
+        self.assertEqual(st_xss, 404)
+        self.assertNotIn(xss, bd_xss)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", bd_xss)
+
 if __name__ == "__main__":
     unittest.main()

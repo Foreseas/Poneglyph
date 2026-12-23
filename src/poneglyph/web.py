@@ -529,11 +529,11 @@ class _Handler(BaseHTTPRequestHandler):
             elif path.startswith("/skill/"):
                 raw_qs = parse_qs(parts.query, keep_blank_values=True)
                 section_present = "section" in raw_qs
-                section_query = raw_qs["section"][0] if section_present else None
+                section_queries = raw_qs["section"] if section_present else []
                 self._entry(
                     index,
                     path[len("/skill/"):],
-                    section_query=section_query,
+                    section_queries=section_queries,
                     section_present=section_present,
                     head_only=head_only,
                 )
@@ -602,14 +602,14 @@ class _Handler(BaseHTTPRequestHandler):
                 want_metadata = _parse_bool_flag(raw_qs.get("metadata", [None])[0], name="metadata")
                 want_toc = _parse_bool_flag(raw_qs.get("toc", [None])[0], name="toc")
                 section_present = "section" in raw_qs
-                section_query = raw_qs["section"][0] if section_present else None
+                section_queries = raw_qs["section"] if section_present else []
                 if want_metadata and want_toc:
                     raise ValueError("metadata cannot be combined with toc")
                 if want_metadata and section_present:
                     raise ValueError("metadata cannot be combined with section")
                 if want_toc and section_present:
                     raise ValueError("toc cannot be combined with section")
-                if section_present and not (section_query or "").strip():
+                if section_present and (not section_queries or any(not s.strip() for s in section_queries)):
                     raise ValueError("section must not be empty")
                 if want_metadata:
                     self._json(index.metadata(entry_key), head_only=head_only)
@@ -620,23 +620,30 @@ class _Handler(BaseHTTPRequestHandler):
                     self._json(payload, head_only=head_only)
                 elif section_present:
                     opened = index.open(entry_key)
-                    section = extract_section(opened["content"], section_query or "")
-                    if section is None:
-                        available = [h["title"] for h in extract_headings(opened["content"])]
-                        suggested = suggest_sections(section_query or "", available)
-                        self._json(
-                            {
-                                "error": f"section {section_query!r} not found in {opened['key']}",
-                                "key": opened["key"],
-                                "available_sections": available,
-                                "suggested_sections": suggested,
-                            },
-                            404,
-                            head_only=head_only,
-                        )
-                        return
+                    extracted: list[dict[str, Any]] = []
+                    for query in section_queries:
+                        sec = extract_section(opened["content"], query)
+                        if sec is None:
+                            available = [h["title"] for h in extract_headings(opened["content"])]
+                            suggested = suggest_sections(query, available)
+                            self._json(
+                                {
+                                    "error": f"section {query!r} not found in {opened['key']}",
+                                    "key": opened["key"],
+                                    "available_sections": available,
+                                    "suggested_sections": suggested,
+                                },
+                                404,
+                                head_only=head_only,
+                            )
+                            return
+                        extracted.append(sec)
                     payload = {k: v for k, v in opened.items() if k != "content"}
-                    payload["section"] = section
+                    if len(extracted) == 1:
+                        payload["section"] = extracted[0]
+                    else:
+                        payload["sections"] = extracted
+                        payload["content"] = "\n\n".join(sec["content"].rstrip("\n") for sec in extracted)
                     self._json(payload, head_only=head_only)
                 else:
                     self._json(index.open(entry_key), head_only=head_only)
@@ -981,50 +988,52 @@ class _Handler(BaseHTTPRequestHandler):
         index: Index,
         key: str,
         *,
-        section_query: str | None = None,
+        section_queries: list[str] | None = None,
         section_present: bool = False,
         head_only: bool = False,
     ) -> None:
-        if section_present and not (section_query or "").strip():
+        queries = section_queries or []
+        if section_present and (not queries or any(not s.strip() for s in queries)):
             raise ValueError("section must not be empty")
         opened = index.open(key)
         meta = index.metadata(key)
         entry_href = _entry_link(opened)
         headings = extract_headings(opened["content"])
 
+        extracted: list[dict[str, Any]] = []
         if section_present:
-            section = extract_section(opened["content"], section_query or "")
-            if section is None:
-                available = [h["title"] for h in headings]
-                suggested = suggest_sections(section_query or "", available)
-                if suggested:
-                    sugg_items = "".join(
-                        f"<li><a href='{_e(entry_href)}?{_e(urlencode([('section', title)]))}'>{_e(title)}</a></li>"
-                        for title in suggested
+            for query in queries:
+                sec = extract_section(opened["content"], query)
+                if sec is None:
+                    available = [h["title"] for h in headings]
+                    suggested = suggest_sections(query, available)
+                    if suggested:
+                        sugg_items = "".join(
+                            f"<li><a href='{_e(entry_href)}?{_e(urlencode([('section', title)]))}'>{_e(title)}</a></li>"
+                            for title in suggested
+                        )
+                        sugg_html = f"<h3>Did you mean...</h3><ul>{sugg_items}</ul>"
+                    else:
+                        sugg_html = ""
+                    if headings:
+                        avail_items = "".join(
+                            f"<li><a href='{_e(entry_href)}?{_e(urlencode([('section', h['title'])]))}'>{_e(h['title'])}</a></li>"
+                            for h in headings
+                        )
+                        avail_html = f"<h3>Available sections</h3><ul>{avail_items}</ul>"
+                    else:
+                        avail_html = "<p class=meta>This entry has no Markdown headings.</p>"
+                    miss_body = (
+                        f"<p class=back><a href='/'>← Back to all entries</a> · "
+                        f"<a href='{_e(entry_href)}'>Show full entry</a></p>"
+                        f"<h2>{_e(opened['title'])}</h2>"
+                        f"<p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · {_e(opened['path'])}</p>"
+                        f"<p>Section <code>{_e(query)}</code> was not found in <code>{_e(opened['key'])}</code>.</p>"
+                        f"{sugg_html}{avail_html}"
                     )
-                    sugg_html = f"<h3>Did you mean...</h3><ul>{sugg_items}</ul>"
-                else:
-                    sugg_html = ""
-                if headings:
-                    avail_items = "".join(
-                        f"<li><a href='{_e(entry_href)}?{_e(urlencode([('section', h['title'])]))}'>{_e(h['title'])}</a></li>"
-                        for h in headings
-                    )
-                    avail_html = f"<h3>Available sections</h3><ul>{avail_items}</ul>"
-                else:
-                    avail_html = "<p class=meta>This entry has no Markdown headings.</p>"
-                miss_body = (
-                    f"<p class=back><a href='/'>← Back to all entries</a> · "
-                    f"<a href='{_e(entry_href)}'>Show full entry</a></p>"
-                    f"<h2>{_e(opened['title'])}</h2>"
-                    f"<p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · {_e(opened['path'])}</p>"
-                    f"<p>Section <code>{_e(section_query)}</code> was not found in <code>{_e(opened['key'])}</code>.</p>"
-                    f"{sugg_html}{avail_html}"
-                )
-                self._html(f"{opened['id']} — Section not found", miss_body, 404, index=index, head_only=head_only)
-                return
-        else:
-            section = None
+                    self._html(f"{opened['id']} — Section not found", miss_body, 404, index=index, head_only=head_only)
+                    return
+                extracted.append(sec)
 
         cat_chips = "".join(
             f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in opened["categories"]
@@ -1053,24 +1062,39 @@ class _Handler(BaseHTTPRequestHandler):
             + "</dl>"
         )
         note = "<p class=meta>File changed since the last index build.</p>" if opened["changed_since_index"] else ""
-        if section is not None:
-            cmd = f"poneglyph open {opened['key']} --section {shlex.quote(section['title'])}"
+        if extracted:
+            sec_flags = " ".join(f"--section {shlex.quote(sec['title'])}" for sec in extracted)
+            cmd = f"poneglyph open {opened['key']} {sec_flags}"
         else:
             cmd = f"poneglyph open {opened['key']}"
         copy_bar = (f"<div class=copy-bar><code>{_e(cmd)}</code>"
                     f"<button type=button class=copy-btn data-copy='{_e(cmd)}' aria-label='Copy open command'>Copy</button></div>")
 
-        if section is not None:
-            section_banner = (
-                "<div class=section-banner role=region aria-label='Focused section'>"
-                f"<span>Viewing section: <strong>{_e(section['title'])}</strong></span>"
-                f"<a href='{_e(entry_href)}'>Show full entry</a>"
-                "</div>"
-            )
+        if extracted:
+            if len(extracted) == 1:
+                section_banner = (
+                    "<div class=section-banner role=region aria-label='Focused section'>"
+                    f"<span>Viewing section: <strong>{_e(extracted[0]['title'])}</strong></span>"
+                    f"<a href='{_e(entry_href)}'>Show full entry</a>"
+                    "</div>"
+                )
+                content_html = _e(extracted[0]["content"])
+                page_title = f"{opened['id']} · {extracted[0]['title']}"
+            else:
+                titles_html = ", ".join(f"<strong>{_e(sec['title'])}</strong>" for sec in extracted)
+                section_banner = (
+                    "<div class=section-banner role=region aria-label='Focused sections'>"
+                    f"<span>Viewing {len(extracted)} sections: {titles_html}</span>"
+                    f"<a href='{_e(entry_href)}'>Show full entry</a>"
+                    "</div>"
+                )
+                content_html = _e("\n\n".join(sec["content"].rstrip("\n") for sec in extracted))
+                page_title = f"{opened['id']} · " + " + ".join(sec["title"] for sec in extracted)
             if headings:
+                active_lines = {sec["line"] for sec in extracted}
                 toc_items: list[str] = []
                 for h in headings:
-                    is_active = h["line"] == section["line"]
+                    is_active = h["line"] in active_lines
                     cls = f"toc-link toc-l{min(h['level'], 6)}" + (" active" if is_active else "")
                     aria = " aria-current='true'" if is_active else ""
                     sec_href = f"{entry_href}?{urlencode([('section', h['title'])])}"
@@ -1081,8 +1105,6 @@ class _Handler(BaseHTTPRequestHandler):
                 )
             else:
                 toc_html = ""
-            content_html = _e(section["content"])
-            page_title = f"{opened['id']} · {section['title']}"
         else:
             section_banner = ""
             if len(headings) >= 2:
