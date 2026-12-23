@@ -1,16 +1,17 @@
 # Drill safely into walls and avoid hidden cables: background
 
 ## Notes
-Load ratings depend on wall material; heavy loads on drywall need fixing into studs or special anchors.
+Load ratings depend on wall material; heavy loads on drywall need fixing into studs or rated cavity anchors, and heavy loads in perforated brick (*Hochlochziegel*) require injection mortar with sieve/anchor sleeves (*Ankerhülse*) rather than pure expansion plugs.
 
 ## Result format
-Wall type, scan result, bit/plug choice, hole depth, load check.
+Wall type, live-scan result (performed before isolation), circuit isolation status, bit/plug choice, manufacturer minimum hole depth, load check.
 
 ## Failure cases
-- Plug spins in hole: hole too large; use a larger plug or injection mortar.
-- Breaker trips while drilling: stop, leave circuit off, call an electrician.
+- Plug spins in hole: hole too large or webs shattered; switch to a larger rated anchor or injection mortar with sieve sleeve.
+- Breaker trips while drilling: stop immediately, leave circuit off, and call a licensed electrician.
 
 ## Sources
-- DIN 18015-3 installation zones summary (VDE / elektro.net)
-- fischer, Plug selection guides by building material (fischer.de)
-- Primary guidance reference: https://www.gira.de/g-pulse-magazin/bauplanung/installationszonen-elektro
+- Gira (DE): Elektroinstallationszonen Regeln nach DIN 18015-3 (https://www.gira.de/g-pulse-magazin/bauplanung/installationszonen-elektro)
+- fischer (DE): Dübel für Hochziegel und Lochstein (https://www.fischer.de/de-de/service/ratgeber/duebelratgeber/duebel-material/hochziegel-und-lochstein)
+- fischer (DE): Montagelexikon Hochlochziegel (no hammer drilling) (https://www.fischer.de/de-de/service/ratgeber/montagelexikon/hochlochziegel)
+- fischer (DE): DuoPower mit Schraube (product dimensions & min. hole depth table) (https://www.fischer.de/de-de/produkte/standardbefestigungen/kunststoffduebel/duopower/duopower-mit-schraube-2-komponenten-universalduebel-mit-schraube)
