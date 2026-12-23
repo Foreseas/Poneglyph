@@ -116,6 +116,12 @@ class InstallerTestCase(unittest.TestCase):
     def launcher(self) -> Path:
         return self.program / "bin" / ("poneglyph.cmd" if os.name == "nt" else "poneglyph")
 
+    def launcher_spellings(self) -> list[Path]:
+        """The launcher path, plus its resolved form (Windows: long name instead of RUNNER~1)."""
+        launcher = self.launcher()
+        resolved = launcher.resolve()
+        return [launcher] if resolved == launcher else [launcher, resolved]
+
     def run_program(self, *args: str) -> subprocess.CompletedProcess:
         command = [str(self.launcher()), *args]
         if os.name == "nt":
@@ -146,7 +152,7 @@ class TestInstall(InstallerTestCase):
             skill = folder / "poneglyph" / "SKILL.md"
             self.assertTrue(skill.is_file(), skill)
             text = skill.read_text(encoding="utf-8")
-            self.assertIn(str(self.launcher()), text)
+            self.assertTrue(any(str(item) in text for item in self.launcher_spellings()), text)
             self.assertIn("search", text)
             self.assertIn("never permission", text)
         self.assertEqual((grok / "config.toml").read_text(encoding="utf-8"), "model = 'x'\n")
@@ -317,13 +323,18 @@ class TestInstall(InstallerTestCase):
         self.home = spaced
         for key in list(self.env):
             self.env[key] = self.env[key].replace(str(self.tmp / "home"), str(spaced))
-        self.program = spaced / ".local" / "share" / "poneglyph"
+        if os.name == "nt":
+            self.program = spaced / "AppData" / "Local" / "Poneglyph"
+        elif sys.platform == "darwin":
+            self.program = spaced / "Library" / "Application Support" / "Poneglyph"
+        else:
+            self.program = spaced / ".local" / "share" / "poneglyph"
         self.agent(".grok")
         self.install()
         text = (spaced / ".grok" / "skills" / "poneglyph" / "SKILL.md").read_text(encoding="utf-8")
-        quoted = installer.quote_command(str(self.launcher()))
-        self.assertTrue(quoted.startswith(("'", '"')), quoted)
-        self.assertIn(quoted + " search", text)
+        candidates = [installer.quote_command(str(item)) for item in self.launcher_spellings()]
+        self.assertTrue(all(item.startswith(("'", '"')) for item in candidates), candidates)
+        self.assertTrue(any(item + " search" in text for item in candidates), text)
         search = self.run_program("search", "password hashing", "--limit", "1")
         self.assertEqual(search.returncode, 0, search.stderr.decode(errors="replace"))
         self.assertEqual(self.run_program("uninstall").returncode, 0)
@@ -473,8 +484,9 @@ class TestGeneratedFrontmatter(unittest.TestCase):
 class TestUpdateFromUnquotedSkill(InstallerTestCase):
     """An install made by the earlier installer wrote the description unquoted."""
 
-    def old_content(self) -> bytes:
-        new = installer.render_skill(self.launcher())
+    def old_content(self, new: bytes | None = None) -> bytes:
+        if new is None:
+            new = installer.render_skill(self.launcher())
         quoted = json.dumps(installer.SKILL_DESCRIPTION, ensure_ascii=False).encode("utf-8")
         old = new.replace(b"description: " + quoted, b"description: " + installer.SKILL_DESCRIPTION.encode("utf-8"))
         self.assertNotEqual(old, new)
@@ -484,7 +496,8 @@ class TestUpdateFromUnquotedSkill(InstallerTestCase):
         grok = self.agent(".grok")
         self.install()
         skill = grok / "skills" / "poneglyph" / "SKILL.md"
-        old = self.old_content()
+        # Start from the file as installed, so the command path keeps its spelling.
+        old = self.old_content(skill.read_bytes())
         skill.write_bytes(old)
         manifest = self.manifest()
         for entry in manifest["files"]:
