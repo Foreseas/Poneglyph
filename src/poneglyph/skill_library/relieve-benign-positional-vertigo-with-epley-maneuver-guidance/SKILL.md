@@ -3,8 +3,10 @@ name: relieve-benign-positional-vertigo-with-epley-maneuver-guidance
 description: "use this when a clinician has diagnosed posterior-canal BPPV (benign paroxysmal positional vertigo — brief spinning triggered by rolling in bed or looking up) and you need clear, step-by-step home Epley maneuver positioning and red-flag stroke screening. Not for undiagnosed dizziness or continuous vertigo."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared clinician diagnosis of affected ear, shoulder pillow placement, 45/90/90-degree head-and-body turns, and 30-second holds against Johns Hopkins Medicine home Epley maneuver guidance"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, vertigo, bppv, self-care, neurology, recovery"
   example-task: "Your doctor confirmed right-ear BPPV after brief spinning spells when rolling over in bed; follow the exact 30-second-per-position Epley sequence safely."
