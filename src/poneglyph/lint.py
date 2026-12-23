@@ -6,6 +6,7 @@ Rules are listed in RULES (and in docs/lint.md). Findings are warnings or errors
 
 from __future__ import annotations
 
+import datetime
 import os
 import re
 from pathlib import Path
@@ -56,6 +57,7 @@ RULES: dict[str, tuple[str, str]] = {
     "variant-invalid": ("error", "a variant value is not a lowercase hyphenated slug, or variant-default is not true or false"),
     "variant-unknown": ("warning", "variant family or variant has no search vocabulary, so a query cannot name it"),
     "variant-default-conflict": ("warning", "more than one linted skill is the default variant of the same family"),
+    "verified-without-evidence": ("warning", "metadata status is verified but verified-by or a YYYY-MM-DD sources-checked date is missing"),
 }
 
 RULE_CATEGORIES: dict[str, str] = {
@@ -87,6 +89,7 @@ RULE_CATEGORIES: dict[str, str] = {
     "variant-invalid": "variant",
     "variant-unknown": "variant",
     "variant-default-conflict": "variant",
+    "verified-without-evidence": "metadata",
 }
 
 VALID_CATEGORIES: tuple[str, ...] = ("metadata", "structure", "security", "variant")
@@ -338,6 +341,35 @@ def _default_conflicts(results: list[dict[str, Any]], folders: list[Path],
                 result["status"] = "warning"
 
 
+def _is_calendar_date(value: Any) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value.strip()):
+        return False
+    try:
+        datetime.date.fromisoformat(value.strip())
+    except ValueError:
+        return False
+    return True
+
+
+def _check_verified(metadata: Any) -> list[dict[str, Any]]:
+    """A skill marked verified must name who checked it and when the cited sources were checked."""
+    if not isinstance(metadata, dict):
+        return []
+    status = metadata.get("status")
+    if not isinstance(status, str) or status.strip().casefold() != "verified":
+        return []
+    missing = []
+    verified_by = metadata.get("verified-by")
+    if not isinstance(verified_by, str) or not verified_by.strip():
+        missing.append("verified-by")
+    if not _is_calendar_date(metadata.get("sources-checked")):
+        missing.append("sources-checked (a YYYY-MM-DD date)")
+    if not missing:
+        return []
+    return [_finding("verified-without-evidence", "SKILL.md", 1,
+                     "status is verified but " + " and ".join(missing) + " is missing or invalid")]
+
+
 def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | None]:
     """Lint one skill folder and return (result, default_variant_family_or_None)."""
     from poneglyph.variants import variant_from
@@ -378,6 +410,7 @@ def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | 
             elif len(description.strip()) > MAX_DESCRIPTION:
                 findings.append(_finding("description-long", "SKILL.md", 1, f"{len(description.strip())} characters"))
             findings.extend(_check_variant(meta.get("metadata")))
+            findings.extend(_check_verified(meta.get("metadata")))
             variant = variant_from(meta.get("metadata"))
             if variant is not None and variant.default:
                 default_family = variant.family

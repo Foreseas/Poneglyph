@@ -60,6 +60,7 @@ Structure checks:
 | `variant-invalid` | error | a variant value that is not a lowercase hyphenated slug, or `variant-default` that is not true or false |
 | `variant-unknown` | warning | a variant family or variant the search vocabulary does not know, so a query cannot name it |
 | `variant-default-conflict` | warning | several linted skills claim the default variant of the same family |
+| `verified-without-evidence` | warning | `metadata.status` is `verified` (case-insensitive) but `metadata.verified-by` is missing or blank, or `metadata.sources-checked` is not a real `YYYY-MM-DD` date |
 
 Security scan (all text files in the skill folder; binary files are skipped; links and code spans inside fenced blocks are ignored only for the link checks):
 

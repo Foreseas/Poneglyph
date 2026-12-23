@@ -766,5 +766,70 @@ class RunnerTests(LintCase):
             self.assertEqual((code, err), (2, ""))
             self.assertIn("--json cannot be combined with --format github", json.loads(out)["error"])
 
+class VerifiedWithoutEvidenceTests(unittest.TestCase):
+    def _lint(self, metadata_lines):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "demo"
+            folder.mkdir()
+            meta = "".join(f"  {line}\n" for line in metadata_lines)
+            head = f"---\nname: demo\ndescription: {GOOD_DESCRIPTION}\n" + (f"metadata:\n{meta}" if metadata_lines else "") + "---\n\n# Demo\n\nDo the thing.\n"
+            (folder / "SKILL.md").write_text(head, encoding="utf-8")
+            return [f for f in lint.lint_skill(folder)["findings"] if f["rule"] == "verified-without-evidence"]
+
+    def test_complete_evidence_is_clean(self):
+        self.assertEqual(self._lint(['status: "Verified "', 'verified-by: "A. Reviewer"', 'sources-checked: "2026-12-01"']), [])
+
+    def test_missing_verified_by(self):
+        found = self._lint(['status: "verified"', 'sources-checked: "2026-12-01"'])
+        self.assertEqual(len(found), 1)
+        self.assertIn("verified-by", found[0]["message"])
+        self.assertEqual(found[0]["severity"], "warning")
+
+    def test_blank_verified_by(self):
+        found = self._lint(['status: "verified"', 'verified-by: "  "', 'sources-checked: "2026-12-01"'])
+        self.assertEqual(len(found), 1)
+        self.assertIn("verified-by", found[0]["message"])
+
+    def test_missing_sources_checked(self):
+        found = self._lint(['status: "verified"', 'verified-by: "A. Reviewer"'])
+        self.assertEqual(len(found), 1)
+        self.assertIn("sources-checked", found[0]["message"])
+
+    def test_impossible_or_malformed_date(self):
+        for value in ("2026-02-30", "2026-13-01", "01.12.2026", "2026-1-5"):
+            with self.subTest(value=value):
+                found = self._lint(['status: "verified"', 'verified-by: "A. Reviewer"', f'sources-checked: "{value}"'])
+                self.assertEqual(len(found), 1)
+                self.assertIn("sources-checked", found[0]["message"])
+
+    def test_both_missing_is_one_finding(self):
+        found = self._lint(['status: "verified"'])
+        self.assertEqual(len(found), 1)
+        self.assertIn("verified-by", found[0]["message"])
+        self.assertIn("sources-checked", found[0]["message"])
+
+    def test_other_status_values_do_not_fire(self):
+        for lines in (['status: "unverified"'], ['status: "partial"'], ['version: "1.0.0"'], []):
+            with self.subTest(lines=lines):
+                self.assertEqual(self._lint(lines), [])
+
+    def test_non_mapping_or_non_string_metadata_does_not_crash(self):
+        from poneglyph.lint import _check_verified
+        for metadata in (None, "verified", ["status"], 3, {"status": 1}, {"status": ["verified"]},
+                         {"status": "verified", "verified-by": 5, "sources-checked": 20261201}):
+            with self.subTest(metadata=metadata):
+                result = _check_verified(metadata)
+                self.assertIsInstance(result, list)
+        self.assertEqual(len(_check_verified({"status": "verified", "verified-by": 5, "sources-checked": 20261201})), 1)
+
+    def test_rule_is_listed_categorized_and_in_sarif(self):
+        self.assertEqual(lint.RULE_CATEGORIES["verified-without-evidence"], "metadata")
+        codes = [r["code"] for r in lint.list_rules(categories=["metadata"])]
+        self.assertIn("verified-without-evidence", codes)
+        sarif = lint.render_sarif([])
+        ids = [rule["id"] for rule in sarif["runs"][0]["tool"]["driver"]["rules"]]
+        self.assertIn("verified-without-evidence", ids)
+
+
 if __name__ == "__main__":
     unittest.main()

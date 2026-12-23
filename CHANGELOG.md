@@ -4,6 +4,8 @@
 
 ### Added
 
+- Lint rule `verified-without-evidence` (warning, metadata): a skill with `status: verified` needs `verified-by` and a
+  `sources-checked` date in `YYYY-MM-DD` form. The optional review fields are described in `docs/library-format.md`.
 - MIT license.
 - Query guide for searches with no match or only weak matches: CLI text block, `"guidance"` object in
   `--json`, `/api/search` and, as an additive last field, the MCP `skill_search`.
