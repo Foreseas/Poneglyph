@@ -37,6 +37,12 @@ class DoctorTests(IndexTestCase):
         )
         env_patch.start()
         self.addCleanup(env_patch.stop)
+        # HOMEDRIVE/HOMEPATH of the host would name a different home than this one.
+        host_home_patch = patch.dict(os.environ)
+        host_home_patch.start()
+        self.addCleanup(host_home_patch.stop)
+        os.environ.pop("HOMEDRIVE", None)
+        os.environ.pop("HOMEPATH", None)
         # Override fixture config to only existing directories so healthy cases start clean.
         self.write_config([
             {"name": "workflows", "path": str(self.workflows), "kind": "skill", "category": "workflow"},

@@ -179,6 +179,9 @@ class OpenCodeConfigRootTests(unittest.TestCase):
         }
         environment["HOME"] = str(self.home)
         environment["USERPROFILE"] = str(self.home)
+        # HOMEDRIVE/HOMEPATH of the host would name a different home than this one.
+        environment.pop("HOMEDRIVE", None)
+        environment.pop("HOMEPATH", None)
         for key, value in overrides.items():
             if value is None:
                 environment.pop(key, None)

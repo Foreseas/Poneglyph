@@ -259,7 +259,11 @@ class TestInstall(InstallerTestCase):
         before = snapshot(self.home)
         done = self.run_installer("--source", str(ROOT))
         self.assertNotEqual(done.returncode, 0)
-        self.assertIn(str(foreign), done.stderr.decode())
+        message = done.stderr.decode()
+        self.assertTrue(
+            str(foreign) in message or str(foreign.resolve()) in message,
+            message,
+        )
         self.assertEqual(snapshot(self.home), before)
         self.assertFalse(self.program.exists())
 
@@ -269,7 +273,8 @@ class TestInstall(InstallerTestCase):
         claude = self.agent(".claude")
         target = claude / "skills" / "poneglyph" / "SKILL.md"
         target.parent.mkdir(parents=True)
-        target.write_text(config._COMMAND_SKILL, encoding="utf-8")
+        # Bytes, so Windows does not turn the line ends into CRLF.
+        target.write_bytes(config._COMMAND_SKILL.encode("utf-8"))
         before = snapshot(self.home)
         done = self.run_installer("--source", str(ROOT))
         self.assertNotEqual(done.returncode, 0)

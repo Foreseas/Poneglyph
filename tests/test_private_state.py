@@ -172,7 +172,9 @@ class AtomicWriteAndConfigHardeningTests(unittest.TestCase):
         env = {"PONEGLYPH_CONFIG_DIR": str(cfg_dir), "PONEGLYPH_VAR": str(self.root / "var")}
         with patch.dict(os.environ, env):
             added = add_local_source(str(uni_dir), kind="knowledge")
-            self.assertEqual(added.root, uni_dir.resolve())
+            # samefile: on Windows the temp folder can be an 8.3 short name (RUNNER~1)
+            # while resolve() returns the long name.
+            self.assertTrue(os.path.samefile(added.root, uni_dir.resolve()), added.root)
             names = [s.name for s in load_sources()]
             self.assertIn(added.name, names)
             loaded = load_index(refresh=True)

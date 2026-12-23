@@ -13,6 +13,11 @@
   running `python.exe` of its own virtual environment cannot delete itself.
 - On Windows, the installer no longer reports "the installed program does not start"
   when the program folder path contains spaces.
+- On Windows, setup no longer reports "USERPROFILE and HOMEDRIVE/HOMEPATH resolve to
+  different homes" when both name the same folder, one with an 8.3 short name
+  (for example `RUNNER~1`) and one with the long name.
+- On Python 3.10, `setup --status` reports a Codex `config.toml` with an unclosed table
+  header as an invalid configuration instead of "not configured".
 
 - The skill file `poneglyph/SKILL.md` written by `tools/install.py` now quotes its `description`,
   which contains `: `, so the frontmatter is valid YAML. An update replaces the earlier unquoted file

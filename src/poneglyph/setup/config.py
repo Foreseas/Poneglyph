@@ -280,8 +280,34 @@ def _configured_absolute_path(variable: str) -> Path | None:
     return Path(os.path.normpath(str(path)))
 
 
+def _windows_long_path(path: Path) -> Path:
+    """Expand 8.3 short names such as RUNNER~1; parts that do not exist stay as they are."""
+    existing = path
+    missing: list[str] = []
+    while not existing.exists() and existing.parent != existing:
+        missing.append(existing.name)
+        existing = existing.parent
+    try:
+        import ctypes
+
+        buffer = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetLongPathNameW(str(existing), buffer, len(buffer))
+    except (ImportError, AttributeError, OSError):
+        return path
+    if not length:
+        return path
+    return Path(buffer.value).joinpath(*reversed(missing))
+
+
 def _same_path(left: Path, right: Path) -> bool:
-    return os.path.normcase(str(left)) == os.path.normcase(str(right))
+    if os.path.normcase(str(left)) == os.path.normcase(str(right)):
+        return True
+    if os.name == "nt":
+        # The same folder can be spelled with a short name (RUNNER~1) and a long name.
+        return os.path.normcase(str(_windows_long_path(left))) == os.path.normcase(
+            str(_windows_long_path(right))
+        )
+    return False
 
 
 def _user_home() -> Path:
@@ -3782,6 +3808,12 @@ def _parse_codex_toml_command(text: str) -> tuple[bool, str | None, str | None]:
         return True, cmd.strip() if isinstance(cmd, str) and cmd.strip() else None, None
 
     # Minimal section scanner for Python 3.10
+    for raw_line in text.splitlines():
+        line = raw_line.split("#", 1)[0].strip()
+        if line.startswith("[") and not line.endswith("]"):
+            return False, None, f"malformed TOML: unclosed table header {line!r}"
+        if line.count('[') != line.count(']') and line.startswith("["):
+            return False, None, f"malformed TOML: unclosed table header {line!r}"
     in_section = False
     found = False
     for raw_line in text.splitlines():
