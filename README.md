@@ -110,7 +110,7 @@ Your own source configuration in `~/.config/poneglyph` is kept.
 
 Tested on Linux (Debian) with Python 3.13: installation from the checkout, from a ZIP and from the
 downloaded script, update, interrupted update and removal. Also tested there: Grok CLI set up Poneglyph
-from the sentence above (with the link to the `dev` branch), and new Grok CLI sessions then searched and
+from the sentence above, and new Grok CLI sessions then searched and
 opened skills for ordinary tasks without being told to.
 Windows, macOS, Claude Code, Codex, Cursor and Gemini CLI were not tested.
 
