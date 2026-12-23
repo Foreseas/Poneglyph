@@ -3,8 +3,10 @@ name: position-an-unresponsive-breathing-person-in-recovery-posture
 description: "use this when placing an unconscious person who is breathing normally onto their side to keep the airway open and prevent choking on vomit while awaiting EMS. Not for someone who is NOT breathing normally (start CPR immediately)."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared recovery position steps, agonal-breathing CPR distinction, and spinal-injury precautions against St John Ambulance and RCUK First Aid 2025"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, airway, emergency, cpr"
   example-task: "Place an unresponsive but steadily breathing fainting or intoxicated bystander into the stable side recovery position."
