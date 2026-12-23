@@ -1,15 +1,14 @@
 # Clean and disinfect reusable nebulizers and CPAP masks: background
 
 ## Notes
-People with cystic fibrosis must clean and disinfect reusable nebulizer parts after EVERY use per CFF guidance, using sterile water (not plain distilled or tap water) for any post-chemical-disinfection rinse; keep CPAP and nebulizer supplies and workflows completely separate.
+People with cystic fibrosis should clean and disinfect reusable nebulizer parts after every use per CFF guidance, using a method recommended by the equipment manufacturer; keep CPAP and nebulizer cleaning workflows separate.
 
 ## Result format
-A posted daily/weekly cleaning checklist, confirmed distilled-water supply, and a filter/cushion replacement calendar.
+A daily/post-use cleaning and disinfection checklist following FDA CPAP and CFF nebulizer steps, plus a manufacturer filter/part replacement schedule.
 
 ## Failure cases
-- Mesh nebulizer clogs or slows down—follow the manufacturer's specific distilled-water rinse/soak cycle; never poke the micro-mesh with needles or cotton swabs.
-- CPAP mask develops silicone odor or irritation—replace the silicone cushion and switch to dye-free, unscented soap.
-- Visible mold inside tubing or chamber—discard and replace the affected tubing/chamber immediately.
+- Using an eFlow / Altera / eRapid nebulizer—do not use antibacterial soap or white liquid dish soap (like Ivory), do not place the aerosol head face down on a paper towel, and do not use a microwave (CFF).
+- Unsure whether a CPAP add-on device is safe—check whether it is FDA-authorized and remember an add-on device never replaces regular manufacturer-recommended mild soap-and-water cleaning (FDA).
 
 ## Sources
 - FDA — Do You Need a Device That Claims to Clean a CPAP Machine?: https://www.fda.gov/consumers/consumer-updates/do-you-need-device-claims-clean-cpap-machine
