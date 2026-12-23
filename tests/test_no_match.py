@@ -224,5 +224,44 @@ class LargeCatalogScalingTests(unittest.TestCase):
         self.assertEqual(hits[0]["specific_hits"], 1)
 
 
+class ConfidenceAndTieBreakRefinementTests(unittest.TestCase):
+    def _catalog(self, size: int = 35):
+        return [
+            {"key": f"lib/skill-{i}", "id": f"skill-{i}", "title": f"Skill {i}",
+             "description": f"Topic {i}", "tags": [f"tag{i}"], "categories": ["general"],
+             "kind": "skill", "body": ""}
+            for i in range(size)
+        ]
+
+    def test_tie_break_prefers_shorter_id_over_alphabetical_key(self):
+        from poneglyph.index_search import IndexRanker
+        entries = [
+            {"key": "lib/alpha-daemon-hardening-for-linux-services", "id": "alpha-daemon-hardening-for-linux-services",
+             "title": "Alpha Daemon Hardening", "description": "Harden daemon.", "tags": ["daemon"],
+             "categories": ["general"], "kind": "skill", "body": ""},
+            {"key": "lib/write-daemon-services", "id": "write-daemon-services",
+             "title": "Write Daemon Services", "description": "Write daemon.", "tags": ["daemon"],
+             "categories": ["general"], "kind": "skill", "body": ""},
+        ]
+        hits = IndexRanker(entries).rank("daemon")
+        self.assertEqual(hits[0]["key"], "lib/write-daemon-services")
+
+    def test_long_query_topic_rejects_queries_with_foreign_terms(self):
+        from poneglyph.index_search import IndexRanker, LONG_QUERY_MIN_SCORE
+        ranker = IndexRanker(self._catalog())
+        scale = ranker._score_scale()
+        base = {"score": int((LONG_QUERY_MIN_SCORE + 20) * scale), "specific_hits": 1, "specific_terms": 4}
+        self.assertTrue(ranker.is_confident({**base, "foreign_terms": 0}))
+        self.assertFalse(ranker.is_confident({**base, "foreign_terms": 1}))
+
+    def test_one_topic_high_score_requires_strong_field_match(self):
+        from poneglyph.index_search import IndexRanker, ONE_MATCH_MIN_SCORE
+        ranker = IndexRanker(self._catalog())
+        scale = ranker._score_scale()
+        base = {"score": int((ONE_MATCH_MIN_SCORE + 20) * scale), "specific_hits": 1, "specific_terms": 2}
+        self.assertTrue(ranker.is_confident({**base, "strong_topic": True}))
+        self.assertFalse(ranker.is_confident({**base, "strong_topic": False}))
+
+
 if __name__ == "__main__":
     unittest.main()

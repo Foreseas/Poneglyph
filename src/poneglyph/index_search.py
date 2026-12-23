@@ -774,15 +774,16 @@ class IndexRanker:
         exact, stems = self._direct_words()
         return not any(alt.token in exact or alt.stem in stems for alt in term.alts if alt.kind != "glossary")
 
-    def _direct_match(self, doc: _Doc, term: _Term, generic: frozenset) -> bool:
+    def _direct_match(self, doc: _Doc, term: _Term, generic: frozenset, *, strong_only: bool = False) -> bool:
         """True when a topic word of the query (or its typo repair or glossary translation) is one of the
         entry's own words. Common words never count, nor do the entry's generated expansion words or the
         words of its example task (an illustration such as "a laptop in Berlin", not its topic). A typo
         repair counts only in the id, title, tags or synonyms: "wetter" is not "setter" in a description."""
+        fields = STRONG_FIELDS if strong_only else DIRECT_FIELDS
         for alt in term.alts:
             if alt.stem in generic:
                 continue
-            for name in DIRECT_FIELDS:
+            for name in fields:
                 if name == "example" or (alt.kind == "fuzzy" and name not in STRONG_FIELDS):
                     continue
                 exact, stems = doc.fields[name]
@@ -857,11 +858,11 @@ class IndexRanker:
             return (True, "two_plus_topics") if score >= floor else (False, "two_plus_topics_below_floor")
         if total == 1:
             return (True, "single_topic_score") if score >= SINGLE_TERM_MIN_SCORE else (False, "single_topic_below_floor")
-        if score >= ONE_MATCH_MIN_SCORE:
+        if score >= ONE_MATCH_MIN_SCORE and hit.get("strong_topic", True):
             return True, "one_topic_high_score"
         if score >= SUPPORT_MIN_SCORE and hit.get("supported"):
             return True, "supported_topic"
-        if total >= LONG_QUERY_TERMS and score >= LONG_QUERY_MIN_SCORE:
+        if total >= LONG_QUERY_TERMS and score >= LONG_QUERY_MIN_SCORE and not hit.get("foreign_terms"):
             return True, "long_query_topic"
         return False, "below_confidence_floor"
 
@@ -963,17 +964,20 @@ class IndexRanker:
             score *= doc.factor
             extra = {"named_alone": self._names_alone(doc, terms),
                      "phrase": self._phrase_match(doc, terms, phrase_stems),
-                     "supported": specific == 1 and self._supported(doc, terms, generic)}
+                     "supported": specific == 1 and self._supported(doc, terms, generic),
+                     "strong_topic": specific >= 1 and any(
+                         self._direct_match(doc, t, generic, strong_only=True) for t in specific_terms
+                     )}
             rounded = int(round(score * 10))
-            hits.append((key, score, rounded, field_evidence, sorted(matched), meta_hit, specific, key in exact or doc.id in exact, extra))
+            hits.append((key, score, rounded, field_evidence, len(doc.id_words), sorted(matched), meta_hit, specific, key in exact or doc.id in exact, extra))
         if len(terms) > 1 and hits:
             best_score = max(h[1] for h in hits)
-            hits = [h for h in hits if h[5] or h[1] >= best_score * BODY_ONLY_CUTOFF]
-        hits.sort(key=lambda h: (-h[2], -h[3], -h[1], h[0]))
+            hits = [h for h in hits if h[6] or h[1] >= best_score * BODY_ONLY_CUTOFF]
+        hits.sort(key=lambda h: (-h[2], -h[3], -h[1], h[4], h[0]))
         return [{"key": key, "score": rounded, "matched_terms": matched,
                  "specific_hits": specific, "specific_terms": len(specific_terms), "foreign_terms": foreign,
                  "exact": named, **extra}
-                for key, _, rounded, _, matched, _, specific, named, extra in hits]
+                for key, _, rounded, _, _, matched, _, specific, named, extra in hits]
 
     def snippet_words(self, query: str) -> list[str]:
         found = []
