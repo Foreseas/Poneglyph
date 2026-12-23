@@ -604,7 +604,7 @@ def write_launchers(root: Path, runtime: Path) -> None:
                 "set \"PONEGLYPH_BASE=\"\r\n"
                 "set /p PONEGLYPH_BASE=<\"%~dp0base-runtime.txt\"\r\n"
                 "if not exist \"%PONEGLYPH_BASE%\" goto run\r\n"
-                "\"%PONEGLYPH_BASE%\" -I -B \"%~dp0..\\install.py\" --uninstall & exit /b !ERRORLEVEL!\r\n"
+                "(\"%PONEGLYPH_BASE%\" -I -B \"%~dp0..\\install.py\" --uninstall & exit /b !ERRORLEVEL!)\r\n"
                 "\r\n:run\r\n"
                 "\"%PONEGLYPH_RUNTIME%\" -I -B \"%~dp0launch.py\" %*\r\n"
                 "exit /b %ERRORLEVEL%\r\n") if name == "poneglyph" else "")
