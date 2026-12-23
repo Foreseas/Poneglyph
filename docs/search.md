@@ -62,7 +62,7 @@ standard library only; no model or network call happens per search.
 - Stems: a light English and German suffix stemmer (`retries`/`retry`, `zeitzonen`/`zeitzone`).
 - Typos: a word that occurs nowhere in the index is matched against the metadata vocabulary
   with Damerau-Levenshtein (OSA) distance 1, or 2 for words of 8+ letters (`klediung` finds `kleidung`).
-- German compounds: an unknown long word is split into two known parts (`kleidungsstil`).
+- German compounds: an unknown long word is split into two known parts (`kleidungsstil`), and each part receives glossary translations.
 - Synonyms and translations: `src/poneglyph/data/synonyms*.json` lists search terms per entry
   id and `glossary*.json` English/German word pairs (more files of the same names can be placed in
   `<config dir>/lexicon/`). `update` stores each entry's synonym words
@@ -128,8 +128,8 @@ browse sorting via `?sort=key|title|source|kind`, results for `?q=`, `?category=
 `?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, expansions, field
 matches and confidence gate decisions) and `/skill/<key>` (metadata summary, clickable tag pills,
 copyable `poneglyph open` command bar and full text).
-JSON: `/api/health`, `/api/search?q=`, `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
-for structured metadata without the body), `/api/categories`, `/api/tags`, `/api/sources`,
+JSON: `/api/health`, `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
+for structured metadata without the body), `/api/categories` (with optional `min_entries`/`limit`), `/api/tags`, `/api/sources`,
 `/api/stats` (plus `HEAD` and `ETag`/`If-None-Match` 304 support). The server only binds loopback addresses
 (`127.0.0.1`, `::1`, `localhost`) and refuses anything else. It is read-only, escapes
 all content and runs until stopped (Ctrl+C or kill); it is not started

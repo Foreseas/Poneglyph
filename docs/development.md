@@ -82,7 +82,7 @@ registration). `skills.py` re-exports `library` for code that imports the 0.2 pa
 | `skills list/search/open/validate/index` | The MCP catalog as JSON, same payloads as the MCP tools (0.2 CLI). |
 | `mcp` | Run the MCP stdio server (also `bin/poneglyph-mcp` and `python -m poneglyph.mcp`). |
 | `tools export --format openai/anthropic/mcp/openapi` | MCP tool definitions for other runtimes. |
-| `setup [--client ...] [--dry-run] [--print-config]` | Register the MCP server with agent hosts (unchanged). |
+| `setup [--client ...] [--dry-run] [--status [--json]] [--print-config]` | Register the MCP server with agent hosts, or inspect supported client configs read-only with `--status [--json]`. |
 
 Every index command also takes `--source DIR` (repeatable) to include a directory
 for that one call without registering it.

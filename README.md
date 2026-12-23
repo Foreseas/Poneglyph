@@ -104,7 +104,7 @@ Details: [MCP contract](docs/mcp-contract.md).
 | `skills list` | The MCP skill catalog as JSON (same payloads as the MCP tools); subcommands `list`, `search`, `open`, `validate`, `index`. |
 | `mcp` | Run the MCP stdio server. |
 | `tools export --format mcp` | Tool definitions for other runtimes (`--format` openai, anthropic, mcp or openapi). |
-| `setup` | Register the MCP server with agent hosts. |
+| `setup` | Register the MCP server with agent hosts (`--status [--json]` inspects client configs read-only). |
 
 Every command accepts `-h`. All options are listed in [Commands in detail](docs/development.md#commands-in-detail).
 

@@ -399,5 +399,84 @@ class WebTests(IndexTestCase):
         self.assertIn("<dt>Path</dt><dd>", page)
 
 
+
+    def test_api_categories_sorting_etag_head_headers_and_filters(self):
+        with urllib.request.urlopen(self.base + "/api/categories", timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers["Content-Type"], "application/json; charset=utf-8")
+            self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+            self.assertIn("default-src 'none'", response.headers["Content-Security-Policy"])
+            etag = response.headers["ETag"]
+            cats = json.loads(response.read().decode("utf-8"))
+        self.assertTrue(etag and etag.startswith('"'))
+        self.assertIsInstance(cats, list)
+        self.assertTrue(cats)
+        # Sorted by count desc, category name asc
+        self.assertEqual(cats, sorted(cats, key=lambda c: (-c["entries"], c["category"])))
+
+        # ETag 304
+        req304 = urllib.request.Request(self.base + "/api/categories", headers={"If-None-Match": etag})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req304, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+
+        # HEAD support
+        head_req = urllib.request.Request(self.base + "/api/categories", method="HEAD")
+        with urllib.request.urlopen(head_req, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.read(), b"")
+            self.assertEqual(head_resp.headers["ETag"], etag)
+            self.assertEqual(head_resp.headers["X-Content-Type-Options"], "nosniff")
+
+        # Optional min_entries and limit filters
+        status_lim, _, body_lim = self.get("/api/categories?limit=1")
+        self.assertEqual(status_lim, 200)
+        self.assertEqual(len(json.loads(body_lim)), 1)
+
+        status_min, _, body_min = self.get("/api/categories?min_entries=9999")
+        self.assertEqual(status_min, 200)
+        self.assertEqual(json.loads(body_min), [])
+
+        # Invalid min_entries -> 400
+        status_bad, _, body_bad = self.get("/api/categories?min_entries=-1")
+        self.assertEqual(status_bad, 400)
+        self.assertIn("error", json.loads(body_bad))
+
+    def test_api_search_pagination_limit_and_offset(self):
+        status_all, _, body_all = self.get("/api/search?q=backoff&limit=10")
+        self.assertEqual(status_all, 200)
+        all_data = json.loads(body_all)
+        self.assertIn("total", all_data)
+        self.assertEqual(all_data["limit"], 10)
+        self.assertEqual(all_data["offset"], 0)
+        self.assertEqual(all_data["total"], len(all_data["results"]))
+        self.assertGreaterEqual(all_data["total"], 1)
+
+        # Page with limit=1 and offset=0
+        status_p0, _, body_p0 = self.get("/api/search?q=backoff&limit=1&offset=0")
+        self.assertEqual(status_p0, 200)
+        p0 = json.loads(body_p0)
+        self.assertEqual(p0["total"], all_data["total"])
+        self.assertEqual(p0["limit"], 1)
+        self.assertEqual(p0["offset"], 0)
+        self.assertEqual(p0["results"], all_data["results"][:1])
+
+        # Offset beyond total: empty results, accurate total, no false no-match message
+        status_past, _, body_past = self.get("/api/search?q=backoff&limit=5&offset=999")
+        self.assertEqual(status_past, 200)
+        past = json.loads(body_past)
+        self.assertEqual(past["total"], all_data["total"])
+        self.assertEqual(past["offset"], 999)
+        self.assertEqual(past["results"], [])
+        self.assertNotIn("message", past)
+
+        # Invalid offset -> 400 JSON error
+        for bad_offset in ("-1", "abc"):
+            st, _, bd = self.get(f"/api/search?q=backoff&offset={bad_offset}")
+            self.assertEqual(st, 400)
+            self.assertIn("error", json.loads(bd))
+
 if __name__ == "__main__":
     unittest.main()

@@ -221,6 +221,18 @@ def _parse_limit(raw: str | None, default: int = 20) -> int:
     return max(1, min(100, value))
 
 
+def _parse_nonneg_int(raw: str | None, *, name: str) -> int:
+    if raw is None or raw == "":
+        return 0
+    try:
+        value = int(raw)
+    except ValueError as error:
+        raise ValueError(f"invalid {name} {raw!r}: must be a non-negative integer") from error
+    if value < 0:
+        raise ValueError(f"invalid {name} {raw!r}: must be a non-negative integer")
+    return value
+
+
 class _Handler(BaseHTTPRequestHandler):
     server_version = f"Poneglyph/{__version__}"
     index_loader: Callable[[], Index] = staticmethod(_load_index)
@@ -339,15 +351,25 @@ class _Handler(BaseHTTPRequestHandler):
                 self._json({"status": "ok", "entries": len(index.entries), "version": __version__},
                            head_only=head_only)
             elif path == "/api/search":
+                q = params.get("q", "")
                 limit = _parse_limit(params.get("limit"))
+                offset = _parse_nonneg_int(params.get("offset"), name="offset")
                 tag = params.get("tag") or None
                 api_filters = {"category": params.get("category"), "source": params.get("source"),
                                "kind": params.get("kind"), "tags": [tag] if tag else None}
-                results = index.search(params.get("q", ""), limit=limit, **api_filters)
-                payload = {"query": params.get("q", ""), "results": results}
-                if not results:
+                all_results = index.search(q, limit=max(len(index.entries), 1), **api_filters)
+                total = len(all_results)
+                results = all_results[offset : offset + limit]
+                payload: dict[str, Any] = {
+                    "query": q,
+                    "results": results,
+                    "total": total,
+                    "limit": limit,
+                    "offset": offset,
+                }
+                if total == 0:
                     payload["message"] = NO_MATCH_MESSAGE
-                guide = index.guidance(params.get("q", ""), results, **api_filters)
+                guide = index.guidance(q, all_results, **api_filters)
                 if guide is not None:
                     payload["guidance"] = guide
                 self._json(payload, head_only=head_only)
@@ -368,7 +390,13 @@ class _Handler(BaseHTTPRequestHandler):
                 else:
                     self._json(index.open(entry_key), head_only=head_only)
             elif path == "/api/categories":
-                self._json(index.categories(), head_only=head_only)
+                cats = index.categories()
+                min_entries = _parse_nonneg_int(params.get("min_entries"), name="min_entries")
+                if min_entries:
+                    cats = [c for c in cats if c["entries"] >= min_entries]
+                if params.get("limit"):
+                    cats = cats[:_parse_limit(params.get("limit"))]
+                self._json(cats, head_only=head_only)
             elif path == "/api/tags":
                 self._json([{"tag": tag, "entries": count} for tag, count in index.tags()], head_only=head_only)
             elif path == "/api/sources":
