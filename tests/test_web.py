@@ -640,5 +640,128 @@ class WebTests(IndexTestCase):
             self.assertIs(data["stale"], True)
         self.assertEqual(index_path().read_bytes(), stored_before)
 
+    def test_api_entry_toc_and_section_with_etag_head_and_errors(self):
+        self.write(
+            self.guides / "structured-guide.md",
+            "---\nname: structured-guide\ndescription: Structured guide.\ncategories: [handbook]\n---\n\n"
+            "# Overview\n\nIntro text.\n\n"
+            "## Setup Steps\n\nRun step one.\n\n"
+            "### Verification\n\nCheck output.\n\n"
+            "~~~markdown\n## Ignored In Fence\n~~~\n\n"
+            "## Troubleshooting\n\nCheck logs.\n",
+        )
+        # ?toc=1 returns headings JSON without raw content, with ETag/304, HEAD, and security headers
+        with urllib.request.urlopen(self.base + "/api/entry/handbooks/structured-guide?toc=1", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(resp.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(resp.headers["Referrer-Policy"], "no-referrer")
+            self.assertIn("default-src 'none'", resp.headers["Content-Security-Policy"])
+            toc_etag = resp.headers["ETag"]
+            self.assertTrue(toc_etag)
+            toc_payload = json.loads(resp.read().decode("utf-8"))
+        self.assertNotIn("content", toc_payload)
+        self.assertEqual(
+            [h["title"] for h in toc_payload["headings"]],
+            ["Overview", "Setup Steps", "Verification", "Troubleshooting"],
+        )
+        self.assertEqual([h["level"] for h in toc_payload["headings"]], [1, 2, 3, 2])
+
+        # ETag 304 and HEAD on ?toc=1
+        req_304 = urllib.request.Request(
+            self.base + "/api/entry/handbooks/structured-guide?toc=1",
+            headers={"If-None-Match": toc_etag},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req_304, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+
+        req_head = urllib.request.Request(
+            self.base + "/api/entry/handbooks/structured-guide?toc=1",
+            method="HEAD",
+        )
+        with urllib.request.urlopen(req_head, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.headers["ETag"], toc_etag)
+            self.assertEqual(head_resp.read(), b"")
+
+        # ?section= returns matched section JSON (case-insensitive / substring) with nested subheading
+        with urllib.request.urlopen(self.base + "/api/entry/handbooks/structured-guide?section=setup", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            sec_etag = resp.headers["ETag"]
+            sec_payload = json.loads(resp.read().decode("utf-8"))
+        self.assertNotIn("content", sec_payload)
+        self.assertEqual(sec_payload["section"]["title"], "Setup Steps")
+        self.assertEqual(sec_payload["section"]["level"], 2)
+        self.assertIn("### Verification", sec_payload["section"]["content"])
+        self.assertNotIn("## Troubleshooting", sec_payload["section"]["content"])
+
+        # ETag 304 and HEAD on ?section=
+        req_sec_304 = urllib.request.Request(
+            self.base + "/api/entry/handbooks/structured-guide?section=setup",
+            headers={"If-None-Match": sec_etag},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req_sec_304, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+
+        req_sec_head = urllib.request.Request(
+            self.base + "/api/entry/handbooks/structured-guide?section=setup",
+            method="HEAD",
+        )
+        with urllib.request.urlopen(req_sec_head, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.headers["ETag"], sec_etag)
+            self.assertEqual(head_resp.read(), b"")
+
+        # Unknown section -> 404 JSON
+        st_404, ctype_404, bd_404 = self.get("/api/entry/handbooks/structured-guide?section=nonexistent")
+        self.assertEqual(st_404, 404)
+        self.assertEqual(ctype_404, "application/json; charset=utf-8")
+        self.assertIn("not found", json.loads(bd_404)["error"].lower())
+
+        # Invalid / incompatible parameter combinations -> 400 JSON
+        for bad_url in (
+            "/api/entry/handbooks/structured-guide?toc=1&section=Overview",
+            "/api/entry/handbooks/structured-guide?toc=1&metadata=1",
+            "/api/entry/handbooks/structured-guide?metadata=1&section=Overview",
+            "/api/entry/handbooks/structured-guide?section=",
+            "/api/entry/handbooks/structured-guide?section=%20%20",
+            "/api/entry/handbooks/structured-guide?toc=maybe",
+            "/api/entry/handbooks/structured-guide?metadata=maybe",
+        ):
+            st, ctype, bd = self.get(bad_url)
+            self.assertEqual(st, 400, bad_url)
+            self.assertEqual(ctype, "application/json; charset=utf-8", bad_url)
+            self.assertIn("error", json.loads(bd), bad_url)
+
+    def test_skill_page_toc_navigation_xss_safe_and_csp(self):
+        # Single-heading page should NOT render a TOC bar
+        st_single, _, body_single = self.get("/skill/xss")
+        self.assertEqual(st_single, 200)
+        self.assertNotIn("aria-label='Table of contents'", body_single)
+
+        # Multi-heading page with XSS payload in heading renders escaped TOC anchor bar + line anchors
+        self.write(
+            self.guides / "toc-xss.md",
+            "# <img src=x onerror=alert(1)> Intro\n\nBody.\n\n## <script>boom()</" "script> Details\n\nMore.\n",
+        )
+        with urllib.request.urlopen(self.base + "/skill/handbooks/toc-xss", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            csp = resp.headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", csp)
+            self.assertIn("script-src 'sha256-", csp)
+            body = resp.read().decode("utf-8")
+
+        self.assertIn("aria-label='Table of contents'", body)
+        self.assertIn("href='#toc-1'", body)
+        self.assertIn("href='#toc-2'", body)
+        self.assertIn("id='toc-1'", body)
+        self.assertIn("id='toc-2'", body)
+        self.assertNotIn("<img src=x", body)
+        self.assertNotIn("<script>boom()", body)
+        self.assertIn("&lt;img src=x onerror=alert(1)&gt; Intro", body)
+        self.assertIn("&lt;script&gt;boom()&lt;/script&gt; Details", body)
+
 if __name__ == "__main__":
     unittest.main()
