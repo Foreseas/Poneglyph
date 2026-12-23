@@ -879,5 +879,62 @@ class CliTests(IndexTestCase):
         self.assertEqual(code, 2)
         self.assertIn("--section must not be empty", err)
 
+    def test_sources_check_and_update_check_format_github(self):
+        # Default fixture includes a missing source -> ::error ... title=missing_directory:: and exit 1
+        code_init, out_init, err_init = self.run_cli("sources", "check", "--format", "github")
+        self.assertEqual((code_init, err_init), (1, ""))
+        self.assertIn("::error ", out_init)
+        self.assertIn("title=missing_directory::missing:", out_init)
+
+        # Create the missing directory -> clean sources check --format github emits empty output, exit 0
+        (self.tmp / "does-not-exist").mkdir()
+        code, out, err = self.run_cli("sources", "check", "--format", "github")
+        self.assertEqual((code, out.strip(), err), (0, "", ""))
+
+        # Incompatible --json --format github on sources check -> exit 2
+        code_bad_src, _, err_bad_src = self.run_cli("sources", "check", "--json", "--format", "github")
+        self.assertEqual(code_bad_src, 2)
+        self.assertIn("--json cannot be combined with --format github", err_bad_src)
+
+        # Missing index -> update --check --format github emits ::error title=index-check:: and exits 1
+        code_miss, out_miss, err_miss = self.run_cli("update", "--check", "--format", "github")
+        self.assertEqual((code_miss, err_miss), (1, ""))
+        self.assertIn("::error ", out_miss)
+        self.assertIn("title=index-check::", out_miss)
+        self.assertIn("missing", out_miss)
+
+        # Build index -> update --check --format github is clean (empty stdout, exit 0)
+        code_upd, _, err_upd = self.run_cli("update")
+        self.assertEqual((code_upd, err_upd), (0, ""))
+        code_ok, out_ok, err_ok = self.run_cli("update", "--check", "--format", "github")
+        self.assertEqual((code_ok, out_ok.strip(), err_ok), (0, "", ""))
+
+        # Mutate source -> stale index emits ::error title=index-check:: with +1 diff and exits 1
+        (self.guides / "gh-stale-note.md").write_text("# Stale Note\n\nTriggers drift.\n", encoding="utf-8")
+        code_stale, out_stale, err_stale = self.run_cli("update", "--check", "--format", "github")
+        self.assertEqual((code_stale, err_stale), (1, ""))
+        self.assertIn("title=index-check::index: stale (+1 ~0 -0", out_stale)
+
+        # Incompatible flag combos on update -> exit 2
+        code_no_chk, _, err_no_chk = self.run_cli("update", "--format", "github")
+        self.assertEqual(code_no_chk, 2)
+        self.assertIn("--format requires --check", err_no_chk)
+
+        code_bad_upd, out_bad_upd, _ = self.run_cli("update", "--check", "--json", "--format", "github")
+        self.assertEqual(code_bad_upd, 2)
+        self.assertIn("--json cannot be combined with --format github", json.loads(out_bad_upd)["error"])
+
+        # Broken source directory -> sources check --format github emits ::error ... title=missing_directory:: and exits 1
+        missing_dir = self.tmp / "vanished-source"
+        missing_dir.mkdir()
+        code_add, _, err_add = self.run_cli("sources", "add", str(missing_dir), "--name", "vanished")
+        self.assertEqual((code_add, err_add), (0, ""))
+        missing_dir.rmdir()
+
+        code_chk, out_chk, err_chk = self.run_cli("sources", "check", "--format", "github")
+        self.assertEqual((code_chk, err_chk), (1, ""))
+        self.assertIn("::error ", out_chk)
+        self.assertIn("title=missing_directory::vanished:", out_chk)
+
 if __name__ == "__main__":
     unittest.main()

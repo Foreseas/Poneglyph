@@ -95,13 +95,13 @@ Details: [MCP contract](docs/mcp-contract.md).
 | `open ID` | One entry in full, by its full key `<source>/<id>` (`--metadata`, `--toc`, repeatable `--section HEADING` for single or multi-section extraction with fuzzy `suggested_sections` and `available_sections` on miss; fuzzy `suggested_keys` on unknown key). |
 | `categories` | Categories (or `--tags`) with entry counts (`--min-entries`, `--limit`, `--source`). |
 | `tags` | List tags with entry counts (`--min-entries`, `--limit`, `--source`, `--category`, `--json`). |
-| `update` | Rebuild the index and list what changed (`--check [--json]` runs a read-only dry-run diff without writing). |
-| `sources` | List, add, remove or validate (`sources check [--json]`) index sources. |
-| `serve` | Local web UI on http://127.0.0.1:8765/ (full-page TOC quick-focus links, `/skill/<key>?section=<heading>` focused views with fuzzy section and key suggestions, read-only `/tags` tag explorer and `/doctor` HTML status pages, and JSON API including `/api/categories?source=`, `/api/tags`, and `/api/doctor`). |
+| `update` | Rebuild the index and list what changed (`--check [--format text\|json\|github] [--json]` runs a read-only dry-run diff without writing). |
+| `sources` | List, add, remove or validate (`sources check [--format text\|json\|github] [--json]`) index sources. |
+| `serve` | Local web UI on http://127.0.0.1:8765/ (full-page TOC quick-focus links, repeatable `/skill/<key>?section=...` & `/api/entry/<key>?section=...` single/multi-section views with fuzzy suggestions, read-only `/categories`, `/tags`, and `/doctor` HTML pages, and JSON API including `/api/categories?source=`, `/api/tags`, and `/api/doctor`). |
 | `validate` | Check skill packages against the strict library format. |
 | `lint` | Score skills 0-100 and scan them for risky content (`--category`, `--rule`/`--ignore-rule`, `--list-rules` with rule categories, `--format text\|json\|sarif\|github`, [details](docs/lint.md)). |
 | `lock` | Write a lockfile of content hashes for the sources, or check it for drift with `--check` ([details](docs/lockfile.md)). |
-| `doctor` | Read-only check of runtime, sources, unified source integrity (overlapping roots, duplicate names, missing/unreadable paths, broken symlinks, unreadable `SKILL.md`, duplicate keys), index freshness and read-only diff counts (`added`/`modified`/`removed`, `metadata_drift`), lockfile, MCP and client setups (`--check NAME`, `--strict`, `--json`). |
+| `doctor` | Read-only check of runtime, sources, unified source integrity (overlapping roots, duplicate names, missing/unreadable paths, broken symlinks, unreadable `SKILL.md`, duplicate keys), index freshness and read-only diff counts (`added`/`modified`/`removed`, `metadata_drift`), lockfile, MCP and client setups (`--check NAME`, `--strict`, `--format text\|json\|github`, `--json`). |
 | `skills list` | The MCP skill catalog as JSON (same payloads as the MCP tools); subcommands `list`, `search`, `open`, `validate`, `index`. |
 | `mcp` | Run the MCP stdio server. |
 | `tools export --format mcp` | Tool definitions for other runtimes (`--format` openai, anthropic, mcp or openapi). |

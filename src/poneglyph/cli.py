@@ -152,6 +152,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--pull", action="store_true", help="git pull --ff-only the install first.")
     p.add_argument("--check", action="store_true",
                    help="Check whether the stored index matches current sources without writing it.")
+    p.add_argument("--format", choices=("text", "json", "github"), default=None,
+                   help="Output format for --check: text, json or github (GitHub Actions annotations).")
 
     p = sub.add_parser("sources", help="List, add or remove index sources.")
     p.add_argument("--json", action="store_true")
@@ -168,6 +170,8 @@ def _build_parser() -> argparse.ArgumentParser:
     ssub.add_parser("list", help="List sources (default).")
     c = ssub.add_parser("check", help="Validate configured sources (read-only).")
     c.add_argument("--json", action="store_true", dest="check_json", help="Machine-readable output.")
+    c.add_argument("--format", choices=("text", "json", "github"), default=None, dest="check_format",
+                   help="Output format: text, json or github (GitHub Actions annotations).")
 
     p = sub.add_parser("serve", help="Local web UI (loopback only).")
     p.add_argument("--host", default="127.0.0.1")
@@ -742,17 +746,54 @@ def _git_pull() -> tuple[bool, str]:
 
 
 def _run_update(args: argparse.Namespace) -> int:
+    from poneglyph.github_actions import format_github_annotation
     from poneglyph.index import build_index, check_index, diff, index_path, read_stored
     from poneglyph.sources import expand_path, load_sources
+    fmt_arg = getattr(args, "format", None)
+    if not args.check and fmt_arg is not None:
+        return _fail(args, "--format requires --check")
     if args.check:
         if args.pull:
             return _fail(args, "--check cannot be combined with --pull")
+        if args.json and fmt_arg is not None and fmt_arg != "json":
+            return _fail(args, f"--json cannot be combined with --format {fmt_arg}")
+        fmt = fmt_arg or ("json" if args.json else "text")
         sources = load_sources(args.extra_sources)
         report = check_index(sources)
-        if args.json:
+        if fmt == "json":
             _print_json(report)
             return 0 if report["up_to_date"] else 1
         counts = report["counts"]
+        if fmt == "github":
+            lines: list[str] = []
+            if not report["up_to_date"]:
+                if report["status"] in ("missing", "corrupt"):
+                    msg = f"index: {report['status']} ({report['entries']} entries in sources; run 'poneglyph update')"
+                else:
+                    drift = f", metadata drift: {', '.join(report['metadata_drift'])}" if report["metadata_drift"] else ""
+                    msg = (
+                        f"index: stale (+{counts['added']} ~{counts['modified']} -{counts['removed']}"
+                        f"{drift}; run 'poneglyph update')"
+                    )
+                lines.append(
+                    format_github_annotation(
+                        "error",
+                        msg,
+                        title="index-check",
+                        file=str(report["index"]) if report.get("index") else None,
+                    )
+                )
+            for problem in report["problems"]:
+                lines.append(
+                    format_github_annotation(
+                        "warning",
+                        f"{problem['source']}: {problem['error']}",
+                        title="source-problem",
+                    )
+                )
+            if lines:
+                _out("\n".join(lines))
+            return 0 if report["up_to_date"] else 1
         if report["up_to_date"]:
             _out(f"index: up to date ({report['entries']} entries, {report['index']})")
         elif report["status"] in ("missing", "corrupt"):
@@ -814,9 +855,26 @@ def _run_sources(args: argparse.Namespace) -> int:
             _out(f"removed source {source.name}; run 'poneglyph update' to drop its entries")
             return 0
         if args.sources_command == "check":
+            from poneglyph.github_actions import format_github_annotation
+            fmt_arg = getattr(args, "check_format", None)
+            if use_json and fmt_arg is not None and fmt_arg != "json":
+                return _fail(args, f"--json cannot be combined with --format {fmt_arg}")
+            fmt = fmt_arg or ("json" if use_json else "text")
             report = check_sources()
-            if use_json:
+            if fmt == "json":
                 _print_json(report)
+            elif fmt == "github":
+                lines = [
+                    format_github_annotation(
+                        "error",
+                        f"{issue['source']}: {issue['message']}",
+                        title=str(issue["code"]),
+                        file=str(issue["path"]) if issue.get("path") else None,
+                    )
+                    for issue in report["issues"]
+                ]
+                if lines:
+                    _out("\n".join(lines))
             elif report["ok"]:
                 _out(f"ok: {report['sources_checked']} source(s) healthy, 0 issues")
             else:
