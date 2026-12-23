@@ -256,6 +256,9 @@ def _norm(path) -> str:
 
 
 def _inside(path, parent) -> bool:
+    if os.name == "nt":
+        # Compare long names: the same folder can be spelled RUNNER~1 or runneradmin.
+        path, parent = long_path(path), long_path(parent)
     child, root = _norm(path), _norm(parent)
     return child == root or child.startswith(root.rstrip(os.sep) + os.sep)
 
@@ -335,7 +338,12 @@ def is_managed_install(root: Path) -> bool:
 
 def validate_manifest(root: Path, data: dict, env=None) -> tuple[list[dict], list[str]]:
     """Reject a manifest that points outside the expected places."""
-    if _norm(data.get("program_dir", "")) != _norm(root):
+    recorded_root = data.get("program_dir", "")
+    if os.name == "nt":
+        same_root = _norm(long_path(recorded_root)) == _norm(long_path(root))
+    else:
+        same_root = _norm(recorded_root) == _norm(root)
+    if not same_root:
         raise InstallError("the install manifest names a different program folder; refusing to use it")
     files = data.get("files", [])
     dirs = data.get("dirs", [])

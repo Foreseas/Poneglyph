@@ -1068,6 +1068,10 @@ def _run_uninstall() -> int:
     package = Path(__file__).absolute().parent
     # <program>/versions/<version>/poneglyph
     root = package.parent.parent.parent
+    if sys.platform == "win32":
+        # Use the long name, as the installer records it in the manifest.
+        from poneglyph.installer import long_path
+        root = long_path(root)
     if not (root / ".poneglyph-install").is_file():
         print("This poneglyph was not installed by tools/install.py, so there is nothing for 'uninstall' to remove.",
               file=sys.stderr)

@@ -503,9 +503,12 @@ class TestUpdateFromUnquotedSkill(InstallerTestCase):
         done = self.install()
         self.assertIn("(updated)", done.stdout.decode())
         new = skill.read_bytes()
-        self.assertEqual(new, installer.render_skill(self.launcher()))
+        launcher = self.launcher()
+        expected = {installer.render_skill(launcher), installer.render_skill(launcher.resolve())}
+        self.assertIn(new, expected)
         self.assertEqual(frontmatter_problems(new.decode("utf-8")), [])
-        entry = next(e for e in self.manifest()["files"] if e["path"] == str(skill))
+        entry = next(e for e in self.manifest()["files"]
+                     if os.path.normcase(str(Path(e["path"]).resolve())) == os.path.normcase(str(skill.resolve())))
         self.assertEqual(entry["sha256"], hashlib.sha256(new).hexdigest())
         removed = self.run_program("uninstall")
         self.assertEqual(removed.returncode, 0, removed.stderr.decode())

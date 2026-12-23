@@ -229,7 +229,9 @@ def main(argv: list[str] | None = None) -> int:
             if not check.ok(command is not None, "skill file names the program"):
                 continue
             parts = split_command(command)
-            check.ok(Path(parts[0]) == launcher, f"skill file names the installed launcher: {command}")
+            named = Path(parts[0])
+            same = named == launcher or (named.exists() and launcher.exists() and os.path.samefile(named, launcher))
+            check.ok(same, f"skill file names the installed launcher: {command}")
             if WINDOWS:
                 called = subprocess.run(subprocess.list2cmdline([parts[0], "--version"]), shell=True, env=env,
                                         capture_output=True, timeout=120)
