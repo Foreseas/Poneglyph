@@ -11,7 +11,7 @@ MCP tools `skill_list`, `skill_search` and `skill_open`.
 
 ```console
 $ poneglyph search "password hashing" --limit 3
-3 results for "password hashing" (940 entries indexed)
+3 results for "password hashing" (1172 entries indexed)
  1. library/store-and-verify-passwords  [library · skill · score 792]
     Use this when designing sign-up or login, choosing or tuning a password hash (Argon2id, scrypt, bcrypt, PBKDF…
     > # Store and verify passwords
@@ -37,7 +37,7 @@ name: store-and-verify-passwords
   tasks, an agent with the skill browser won 22 tasks against the same agent without it (13 losses,
   3 ties; mean score 18.1 vs. 17.7 out of 20), and on the 8 tasks without a matching skill it opened
   no skill and was not worse.
-- **940 general skills included.** Security, APIs, distributed systems, data, testing and front end,
+- **1,172 general skills included.** Security, APIs, distributed systems, data, testing and front end,
   plus your own folders of skills and notes.
 - **Nothing to run but Python.** Pure standard library: no runtime dependencies, no network calls
   and no model calls at search time.
