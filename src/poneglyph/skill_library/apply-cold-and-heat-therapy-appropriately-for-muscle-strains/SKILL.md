@@ -3,8 +3,10 @@ name: apply-cold-and-heat-therapy-appropriately-for-muscle-strains
 description: "use this when deciding whether to apply cold packs or gentle heat to minor acute muscle strains, sprains, or chronic stiffness, with safe skin-barrier and time limits. Not for severe trauma, fractures, or open wounds."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared <=20-minute wrapped cold intervals in the first 48 hours, avoiding early heat, later gentle heat for stiffness, and neuropathy burn precautions against NHS and Johns Hopkins Medicine"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, cold-therapy, heat-therapy, muscle-strain"
   example-task: "Apply safe cold-pack intervals after a mild ankle twist and switch to gentle heat once acute swelling subsides."
