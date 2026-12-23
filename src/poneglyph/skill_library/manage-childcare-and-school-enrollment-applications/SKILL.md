@@ -20,12 +20,12 @@ metadata:
 2. **Verify catchment area (Einzugsgebiet / school district) and choice rules**: confirm which public schools are assigned by address vs lottery/application, and note sibling-priority or language/pedagogy track rules.
 3. **Build one ready-to-upload Document Packet**: birth certificate, residence registration (Meldebescheinigung), parental IDs, proof of required vaccinations (e.g. measles proof under DE Masernschutzgesetz), employer start-date/hours letters (often needed for extended hours) and income statements for sliding-scale fee calculation.
 4. **Apply broadly and track statuses in a comparison sheet**: register for 5–10 realistic childcare facilities (mix of municipal, non-profit and licensed childminders / Tagespflege) logging opening hours, closure days, meal fees, distance and waitlist confirmation dates.
-5. **Prepare 6 practical tour questions**: staff-to-child ratio (and real-world sick-cover plan), settling-in model (e.g. Berliner Eingewöhnungsmodell, plan 3–6 weeks!), daily outdoor time, allergy/nap handling, parent communication and total monthly fees.
+5. **Prepare 6 practical tour questions**: staff-to-child ratio (and real-world sick-cover plan), settling-in model (e.g. Berliner Eingewöhnungsmodell, plan 2–4 weeks of parent availability; the actual duration depends on the child), daily outdoor time, allergy/nap handling, parent communication and total monthly fees.
 6. **Apply for childcare vouchers and fee subsidies on time**: submit voucher/subsidy forms (e.g. DE Kita-Gutschein / Jugendamt fee reduction, US Dependent Care FSA / state subsidies) 2–4 months before start date.
 7. **Follow up politely on waitlists and document rejections**: check in briefly before main allocation rounds (often spring for autumn intake); if no statutory spot is offered in time, keep dated written proof of applications and contact the municipal youth office (Jugendamt) early.
 
 ## Pitfalls
 - Waiting until parental leave almost ends to start searching for daycare.
-- Forgetting to budget 3–6 weeks of flexible parent availability for the gentle daycare settling-in phase (Eingewöhnung).
+- Forgetting to budget 2–4 weeks of flexible parent availability for the gentle daycare settling-in phase (Eingewöhnung).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
