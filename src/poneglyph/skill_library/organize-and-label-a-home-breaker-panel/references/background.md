@@ -19,7 +19,6 @@ Printed, legible circuit legend mounted on/inside the breaker cabinet door (or a
 ## Sources
 - Electrical Safety First (UK): How Safe Is Your Home? (2025 edition, Consumer Unit & RCD Testing) (https://www.electricalsafetyfirst.org.uk/media/0dupqu3p/how-safe-is-your-home-2025-edition.pdf)
 - IET (UK): Consumer units — safe fuse-box upgrades for modern homes (https://electrical.theiet.org/courses-resources-and-career-for-electrical-professionals/free-resources/consumer-guidance/consumer-units/)
-- NFPA (US): All signs point to required labeling in electrical work (https://www.nfpa.org/news-blogs-and-articles/blogs/2022/03/08/all-signs-point-to-required-labeling-as-a-major-ally-in-the-pursuit-of-safety-of-electrical-work)
 - NEC 408.4(A) Circuit Directory or Circuit Identification summary (US) (https://www.electricallicenserenewal.com/Electrical-Continuing-Education-Courses/NEC-Content.php?sectionID=914.1)
 - US CPSC: GFCI Fact Sheet 099 (https://www.cpsc.gov/s3fs-public/099_0.pdf)
 - DIN VDE 0100-410 overview (DE, 30 mA RCD personal protection) (https://www.elektrikerwissen.de/din-vde-0100-410-fi-schutzschalter-pflicht/)
