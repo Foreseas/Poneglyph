@@ -826,5 +826,58 @@ class CliTests(IndexTestCase):
         self.assertEqual((code, err), (0, ""))
         self.assertEqual(json.loads(empty_raw), [])
 
+    def test_open_repeatable_section_order_raw_json_and_missing(self):
+        note_path = self.guides / "multi-sec.md"
+        note_path.write_text(
+            "# Multi Section\n\n"
+            "## Alpha\nFirst body.\n\n"
+            "## Beta\nSecond body.\n\n"
+            "## Gamma\nThird body.\n",
+            encoding="utf-8",
+        )
+        code, _, err = self.run_cli("update")
+        self.assertEqual((code, err), (0, ""))
+
+        # Multi-section text output preserves requested order (Gamma then Alpha)
+        code, out, err = self.run_cli("open", "handbooks/multi-sec", "--section", "Gamma", "--section", "Alpha")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("[poneglyph] handbooks/multi-sec · sections: Gamma, Alpha", out)
+        self.assertLess(out.index("## Gamma"), out.index("## Alpha"))
+        self.assertNotIn("## Beta", out)
+
+        # Multi-section --raw omits header
+        code, raw_out, err = self.run_cli("open", "handbooks/multi-sec", "--section", "Gamma", "--section", "Alpha", "--raw")
+        self.assertEqual((code, err), (0, ""))
+        self.assertNotIn("[poneglyph]", raw_out)
+        self.assertEqual(raw_out.strip(), "## Gamma\nThird body.\n\n## Alpha\nFirst body.")
+
+        # Multi-section --json returns "sections" list in requested order + combined "content"
+        code, json_out, err = self.run_cli("open", "handbooks/multi-sec", "--section", "Gamma", "--section", "Alpha", "--json")
+        self.assertEqual((code, err), (0, ""))
+        data = json.loads(json_out)
+        self.assertNotIn("section", data)
+        self.assertEqual([s["title"] for s in data["sections"]], ["Gamma", "Alpha"])
+        self.assertIn("Third body.", data["sections"][0]["content"])
+        self.assertIn("First body.", data["sections"][1]["content"])
+        self.assertLess(data["content"].index("## Gamma"), data["content"].index("## Alpha"))
+
+        # Missing second section fails with Exit 1 + suggested_sections & available_sections
+        code, out, err = self.run_cli("open", "handbooks/multi-sec", "--section", "Alpha", "--section", "Gama")
+        self.assertEqual((code, out), (1, ""))
+        self.assertIn("section not found in handbooks/multi-sec: Gama", err)
+        self.assertIn("did you mean: Gamma", err)
+        self.assertIn("available sections: Multi Section, Alpha, Beta, Gamma", err)
+
+        code, json_err, err = self.run_cli("open", "handbooks/multi-sec", "--section", "Alpha", "--section", "Gama", "--json")
+        self.assertEqual((code, err), (1, ""))
+        err_data = json.loads(json_err)
+        self.assertIn("Gamma", err_data["suggested_sections"])
+        self.assertEqual(err_data["available_sections"], ["Multi Section", "Alpha", "Beta", "Gamma"])
+
+        # Empty second --section exits 2 cleanly
+        code, _, err = self.run_cli("open", "handbooks/multi-sec", "--section", "Alpha", "--section", "   ")
+        self.assertEqual(code, 2)
+        self.assertIn("--section must not be empty", err)
+
 if __name__ == "__main__":
     unittest.main()

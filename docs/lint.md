@@ -9,6 +9,7 @@ poneglyph lint                                    # every skill source in the in
 poneglyph lint path/to/my-skill                   # one skill folder (or its SKILL.md)
 poneglyph lint path/to/skills --json              # a whole skills root, machine-readable
 poneglyph lint path/to/skills --format sarif      # SARIF 2.1.0 report for code scanning
+poneglyph lint path/to/skills --format github     # GitHub Actions workflow command annotations
 poneglyph lint --strict                           # warnings fail too
 poneglyph lint --min-score 90                     # fail if any skill scores below 90
 poneglyph lint --summary-only                     # aggregate counts and average score only
@@ -28,7 +29,8 @@ A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one sk
 - Status per skill: `clean` (no findings), `warning` or `error`.
 - Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`, or any skill below `--min-score N`), 2 for bad arguments (missing path, no skills found, out-of-range `--min-score`, or unknown `--category` / `--rule` / `--ignore-rule` value).
 - `--summary-only` omits per-skill lines in text output and returns `{"summary": {...}}` with `--json`.
-- `--category CAT` (`metadata`, `structure`, `security`, `variant`), `--rule CODE` and `--ignore-rule CODE` are repeatable filters that compose cleanly across text, `--json`, `--format sarif`, `--summary-only`, and `--list-rules`; scores and statuses are recalculated from the kept findings.
+- `--category CAT` (`metadata`, `structure`, `security`, `variant`), `--rule CODE` and `--ignore-rule CODE` are repeatable filters that compose cleanly across text, `--json`, `--format sarif`, `--format github`, `--summary-only`, and `--list-rules`; scores and statuses are recalculated from the kept findings.
+- `--format github` emits percent-escaped GitHub Actions `::error` / `::warning` annotations (with `file`, optional `line`, and `title=<rule>`) and composes with `--strict`, `--min-score`, `--category`, `--rule`, and `--ignore-rule` (combining with `--list-rules`, `--summary-only`, or `--json` exits 2).
 - `--list-rules` prints rule codes, severities, categories (`metadata`, `structure`, `security`, `variant`) and descriptions from `lint.RULES` without needing a target path (`{"rules": [{"code", "severity", "category", "description"}, ...]}` with `--json`), and accepts `--category CAT` / `--rule CODE` / `--ignore-rule CODE` filters. `--format sarif` exposes each rule's category under `properties.category`.
 - `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length. With exit code 2, `--json` prints `{"error": "..."}` on stdout instead.
 

@@ -125,8 +125,8 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Print structured entry metadata without the file content.")
     p.add_argument("--toc", action="store_true",
                    help="Print the entry's Markdown headings as a table of contents.")
-    p.add_argument("--section", default=None, metavar="HEADING",
-                   help="Print only the Markdown section matching HEADING.")
+    p.add_argument("--section", action="append", dest="sections", metavar="HEADING",
+                   help="Print only the Markdown section(s) matching HEADING (repeatable).")
     p = sub.add_parser("categories", help="Categories with entry counts.")
     p.add_argument("--tags", action="store_true", help="List tags instead of categories.")
     p.add_argument("--min-entries", type=int, default=None, metavar="N",
@@ -520,11 +520,12 @@ def _run_open(args: argparse.Namespace) -> int:
         return _fail(args, "--toc cannot be combined with --metadata")
     if args.toc and args.raw:
         return _fail(args, "--toc cannot be combined with --raw")
-    if args.toc and args.section is not None:
+    sections = getattr(args, "sections", None)
+    if args.toc and sections:
         return _fail(args, "--toc cannot be combined with --section")
-    if args.section is not None and args.metadata:
+    if sections and args.metadata:
         return _fail(args, "--section cannot be combined with --metadata")
-    if args.section is not None and not args.section.strip():
+    if sections and any(not s.strip() for s in sections):
         return _fail(args, "--section must not be empty")
     index = _index(args)
     try:
@@ -535,7 +536,7 @@ def _run_open(args: argparse.Namespace) -> int:
             else:
                 _print_metadata(meta)
             return 0
-        if args.raw and args.section is None and not args.json and not is_terminal(sys.stdout):
+        if args.raw and not sections and not args.json and not is_terminal(sys.stdout):
             # --raw into a pipe or file: the file's bytes exactly, without a header or added newline.
             _, raw = index.read_entry(args.id)
             stream = getattr(sys.stdout, "buffer", None)
@@ -577,45 +578,74 @@ def _run_open(args: argparse.Namespace) -> int:
             indent = "  " * (heading["level"] - 1)
             _out(f"{indent}{'#' * heading['level']} {heading['title']}")
         return 0
-    if args.section is not None:
-        section = extract_section(opened["content"], args.section)
-        if section is None:
-            headings = extract_headings(opened["content"])
-            available = [h["title"] for h in headings]
-            suggested = suggest_sections(args.section, available)
-            message = f"section not found in {opened['key']}: {args.section}"
+    if sections:
+        extracted: list[dict[str, Any]] = []
+        for query in sections:
+            sec = extract_section(opened["content"], query)
+            if sec is None:
+                headings = extract_headings(opened["content"])
+                available = [h["title"] for h in headings]
+                suggested = suggest_sections(query, available)
+                message = f"section not found in {opened['key']}: {query}"
+                if args.json:
+                    _print_json({
+                        "error": message,
+                        "key": opened["key"],
+                        "headings": available,
+                        "available_sections": available,
+                        "suggested_sections": suggested,
+                    })
+                else:
+                    _error(message)
+                    if suggested:
+                        print(f"did you mean: {escape_terminal(', '.join(suggested))}", file=sys.stderr)
+                    if available:
+                        print(f"available sections: {escape_terminal(', '.join(available))}", file=sys.stderr)
+                return 1
+            extracted.append(sec)
+        if len(extracted) == 1:
+            section = extracted[0]
             if args.json:
-                _print_json({
-                    "error": message,
-                    "key": opened["key"],
-                    "headings": available,
-                    "available_sections": available,
-                    "suggested_sections": suggested,
-                })
-            else:
-                _error(message)
-                if suggested:
-                    print(f"did you mean: {escape_terminal(', '.join(suggested))}", file=sys.stderr)
-                if available:
-                    print(f"available sections: {escape_terminal(', '.join(available))}", file=sys.stderr)
-            return 1
+                payload = {k: v for k, v in opened.items() if k != "content"}
+                payload["section"] = {
+                    "level": section["level"],
+                    "title": section["title"],
+                    "line": section["line"],
+                }
+                payload["content"] = section["content"]
+                _print_json(payload)
+                return 0
+            if not args.raw:
+                categories = ", ".join(opened["categories"])
+                _out(f"[poneglyph] {opened['key']} · section: {section['title']} · {categories} · {opened['path']}")
+                if opened["changed_since_index"]:
+                    _out("[poneglyph] note: file changed since the last index build; run 'poneglyph update'")
+                _out()
+            _out(section["content"].rstrip("\n"))
+            return 0
+        combined = "\n\n".join(sec["content"].rstrip("\n") for sec in extracted)
         if args.json:
             payload = {k: v for k, v in opened.items() if k != "content"}
-            payload["section"] = {
-                "level": section["level"],
-                "title": section["title"],
-                "line": section["line"],
-            }
-            payload["content"] = section["content"]
+            payload["sections"] = [
+                {
+                    "level": sec["level"],
+                    "title": sec["title"],
+                    "line": sec["line"],
+                    "content": sec["content"],
+                }
+                for sec in extracted
+            ]
+            payload["content"] = combined + "\n"
             _print_json(payload)
             return 0
         if not args.raw:
             categories = ", ".join(opened["categories"])
-            _out(f"[poneglyph] {opened['key']} · section: {section['title']} · {categories} · {opened['path']}")
+            titles = ", ".join(sec["title"] for sec in extracted)
+            _out(f"[poneglyph] {opened['key']} · sections: {titles} · {categories} · {opened['path']}")
             if opened["changed_since_index"]:
                 _out("[poneglyph] note: file changed since the last index build; run 'poneglyph update'")
             _out()
-        _out(section["content"].rstrip("\n"))
+        _out(combined)
         return 0
     if args.json:
         _print_json(opened)
