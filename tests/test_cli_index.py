@@ -737,5 +737,29 @@ class CliTests(IndexTestCase):
         self.assertIn("--check cannot be combined with --pull", json.loads(out)["error"])
 
 
+    def test_open_unknown_key_suggested_keys(self):
+        # Fuzzy typo returns suggested_keys in --json and preserves exit code 2
+        code, out, err = self.run_cli("open", "wardrob", "--json")
+        self.assertEqual((code, err), (2, ""))
+        data = json.loads(out)
+        self.assertIn("no entry named", data["error"])
+        self.assertEqual(data["suggested_keys"], ["handbooks/wardrobe"])
+
+        # Substring fallback finds close keys even when difflib cutoff misses
+        code, out, err = self.run_cli("open", "backoff", "--json")
+        self.assertEqual((code, err), (2, ""))
+        data = json.loads(out)
+        self.assertIn("workflows/routine-cheap-gate-and-backoff", data["suggested_keys"])
+
+        code, _, err = self.run_cli("open", "backoff")
+        self.assertEqual(code, 2)
+        self.assertIn("did you mean:", err)
+        self.assertIn("workflows/routine-cheap-gate-and-backoff", err)
+
+        # Completely unrelated key returns empty suggested_keys list
+        code, out, err = self.run_cli("open", "zzzz-no-match-9999", "--json")
+        self.assertEqual((code, err), (2, ""))
+        self.assertEqual(json.loads(out)["suggested_keys"], [])
+
 if __name__ == "__main__":
     unittest.main()

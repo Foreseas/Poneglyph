@@ -690,10 +690,19 @@ class _Handler(BaseHTTPRequestHandler):
             else:
                 self._html("Read failed", f"<p>{_e(str(error))}</p>", 503, index, head_only=head_only)
         except NotFound as error:
+            suggested = index.suggest_keys(getattr(error, "query", ""), limit=3)
             if path.startswith("/api/"):
-                self._json({"error": str(error)}, 404, head_only=head_only)
+                self._json({"error": str(error), "suggested_keys": suggested}, 404, head_only=head_only)
             else:
-                self._html("Not found", f"<p>{_e(error)}</p>", 404, index, head_only=head_only)
+                if suggested:
+                    sugg_items = "".join(
+                        f"<li><a href='/skill/{_e(quote(key, safe='/'))}'>{_e(key)}</a></li>"
+                        for key in suggested
+                    )
+                    sugg_html = f"<h3>Did you mean...</h3><ul>{sugg_items}</ul>"
+                else:
+                    sugg_html = ""
+                self._html("Not found", f"<p>{_e(error)}</p>{sugg_html}", 404, index, head_only=head_only)
         except (QueryError, ValueError) as error:
             if path.startswith("/api/"):
                 self._json({"error": str(error)}, 400, head_only=head_only)

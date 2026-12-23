@@ -1080,5 +1080,32 @@ class WebTests(IndexTestCase):
         var_after = sorted(str(p.relative_to(self.guides.parent)) for p in self.guides.parent.rglob("*"))
         self.assertEqual(var_after, var_before)
 
+    def test_unknown_entry_key_suggested_keys_json_and_html(self) -> None:
+        # /api/entry/<unknown> returns 404 JSON with suggested_keys (fuzzy + substring fallback)
+        st, ctype, bd = self.get("/api/entry/wardrob")
+        self.assertEqual((st, ctype), (404, "application/json; charset=utf-8"))
+        payload = json.loads(bd)
+        self.assertIn("handbooks/wardrobe", payload["suggested_keys"])
+        self.assertLessEqual(len(payload["suggested_keys"]), 3)
+
+        st_sub, _, bd_sub = self.get("/api/entry/backoff")
+        self.assertEqual(st_sub, 404)
+        self.assertIn("workflows/routine-cheap-gate-and-backoff", json.loads(bd_sub)["suggested_keys"])
+
+        st_none, _, bd_none = self.get("/api/entry/zzzz-no-match-9999")
+        self.assertEqual(st_none, 404)
+        self.assertEqual(json.loads(bd_none)["suggested_keys"], [])
+
+        # /skill/<unknown> returns 404 HTML with "Did you mean..." links
+        st_h, ctype_h, bd_h = self.get("/skill/backoff")
+        self.assertEqual((st_h, ctype_h), (404, "text/html; charset=utf-8"))
+        self.assertIn("Did you mean...", bd_h)
+        self.assertIn("href='/skill/workflows/routine-cheap-gate-and-backoff'", bd_h)
+
+        # Unrelated key omits "Did you mean..." block
+        st_h2, _, bd_h2 = self.get("/skill/zzzz-no-match-9999")
+        self.assertEqual(st_h2, 404)
+        self.assertNotIn("Did you mean...", bd_h2)
+
 if __name__ == "__main__":
     unittest.main()

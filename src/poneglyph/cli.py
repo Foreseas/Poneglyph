@@ -542,7 +542,14 @@ def _run_open(args: argparse.Namespace) -> int:
                 print(escape_terminal(line), file=sys.stderr)
         return 2
     except NotFound as error:
-        return _fail(args, error)
+        suggested = index.suggest_keys(args.id, limit=3)
+        if args.json:
+            _print_json({"error": str(error), "suggested_keys": suggested})
+        else:
+            _error(str(error))
+            if suggested and "did you mean:" not in str(error):
+                print(f"did you mean: {escape_terminal(', '.join(suggested))}", file=sys.stderr)
+        return 2
     if args.toc:
         headings = extract_headings(opened["content"])
         if args.json:

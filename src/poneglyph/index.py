@@ -61,6 +61,7 @@ class NotFound(LookupError):
     def __init__(self, query: str, suggestions: list[str]):
         hint = f"; did you mean: {', '.join(suggestions)}" if suggestions else ""
         super().__init__(f"no entry named {query!r}{hint}")
+        self.query = query
         self.suggestions = suggestions
 
 
@@ -417,6 +418,57 @@ class Index:
             pool = list(self.by_id) + list(self.by_key)
             raise NotFound(text, difflib.get_close_matches(_slug(text), pool, n=5, cutoff=0.5))
         return entry
+
+    def suggest_keys(self, query: str, limit: int = 3) -> list[str]:
+        """Return up to `limit` close canonical entry keys for an unknown key/id query."""
+        raw = query.strip()
+        if not raw or limit <= 0 or not self.entries:
+            return []
+        folded = raw.casefold()
+        slugged = _slug(raw)
+        id_to_keys: dict[str, list[str]] = {}
+        keys: list[str] = []
+        for entry in self.entries:
+            key = entry["key"]
+            keys.append(key)
+            id_to_keys.setdefault(entry["id"], []).append(key)
+
+        suggestions: list[str] = []
+        seen: set[str] = set()
+
+        def _add(key: str) -> None:
+            if key not in seen and len(suggestions) < limit:
+                seen.add(key)
+                suggestions.append(key)
+
+        pool = keys + list(id_to_keys)
+        for variant in (folded, slugged):
+            for match in difflib.get_close_matches(variant, pool, n=limit * 2, cutoff=0.5):
+                if match in self.by_key:
+                    _add(match)
+                else:
+                    for key in id_to_keys.get(match, ()):
+                        _add(key)
+                if len(suggestions) >= limit:
+                    return suggestions
+
+        sub_matches: list[tuple[int, int, str]] = []
+        for entry in self.entries:
+            key = entry["key"]
+            if key in seen:
+                continue
+            key_cf = key.casefold()
+            id_cf = entry["id"].casefold()
+            if folded in id_cf or slugged in id_cf:
+                sub_matches.append((0, len(key), key))
+            elif folded in key_cf or slugged in key_cf:
+                sub_matches.append((1, len(key), key))
+        sub_matches.sort()
+        for _, _, key in sub_matches:
+            _add(key)
+            if len(suggestions) >= limit:
+                break
+        return suggestions
 
     def read_entry(self, name: str) -> tuple[dict[str, Any], bytes]:
         """The entry and the exact bytes of its file; IndexError_ if the file cannot be read."""
