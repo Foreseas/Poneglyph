@@ -999,6 +999,8 @@ class IndexRanker:
                     "via": best_alt.token,
                     "kind": best_alt.kind,
                     "fields": best_fields,
+                    "matched_fields": [f.split(":", 1)[0] for f in best_fields],
+                    "field_count": len(best_fields),
                 })
         return matches
 
@@ -1027,10 +1029,16 @@ class IndexRanker:
         top_candidates = []
         for hit in ranked[:max(1, limit)]:
             confident, reason = self.confidence_reason(hit)
+            term_matches = self._explain_doc_terms(self.docs[hit["key"]], terms)
+            field_evidence = sum(m["field_count"] for m in term_matches)
+            matched_fields = sorted({field for m in term_matches for field in m["matched_fields"]})
             top_candidates.append({
                 "key": hit["key"],
                 "score": hit["score"],
                 "scaled_score": round(hit["score"] / scale, 1),
+                "field_evidence": field_evidence,
+                "distinct_field_count": len(matched_fields),
+                "matched_fields": matched_fields,
                 "confident": confident,
                 "confidence_reason": reason,
                 "weak": self.is_weak(hit),
@@ -1041,7 +1049,7 @@ class IndexRanker:
                 "specific_hits": hit["specific_hits"],
                 "specific_terms": hit["specific_terms"],
                 "matched_terms": hit["matched_terms"],
-                "term_matches": self._explain_doc_terms(self.docs[hit["key"]], terms),
+                "term_matches": term_matches,
             })
         return {
             "query": query,

@@ -370,6 +370,7 @@ def _print_explanation(explanation: dict[str, Any]) -> None:
         gate = "pass" if cand["confident"] else "reject"
         weak = ", weak" if cand["weak"] else ""
         _out(f"    - {cand['key']}  score={cand['score']} (scaled={cand['scaled_score']})  "
+             f"fields={cand['distinct_field_count']} (evidence={cand['field_evidence']})  "
              f"gate={gate}:{cand['confidence_reason']}{weak}  "
              f"topics={cand['specific_hits']}/{cand['specific_terms']}")
         for match in cand["term_matches"]:

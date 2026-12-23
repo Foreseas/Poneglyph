@@ -763,5 +763,22 @@ class WebTests(IndexTestCase):
         self.assertIn("&lt;img src=x onerror=alert(1)&gt; Intro", body)
         self.assertIn("&lt;script&gt;boom()&lt;/script&gt; Details", body)
 
+    def test_api_explain_and_html_expose_field_evidence(self):
+        st, ctype, bd = self.get("/api/explain?q=cheap+gate&limit=3")
+        self.assertEqual((st, ctype), (200, "application/json; charset=utf-8"))
+        payload = json.loads(bd)
+        top = payload["top_candidates"][0]
+        self.assertGreaterEqual(top["distinct_field_count"], 1)
+        self.assertEqual(top["distinct_field_count"], len(top["matched_fields"]))
+        self.assertEqual(top["field_evidence"], sum(m["field_count"] for m in top["term_matches"]))
+        for tm in top["term_matches"]:
+            self.assertEqual(tm["field_count"], len(tm["fields"]))
+            self.assertEqual(tm["matched_fields"], [f.split(":", 1)[0] for f in tm["fields"]])
+
+        st_html, _, html_body = self.get("/?q=cheap+gate&explain=1")
+        self.assertEqual(st_html, 200)
+        self.assertIn(f"fields={top['distinct_field_count']} (evidence={top['field_evidence']})", html_body)
+
+
 if __name__ == "__main__":
     unittest.main()

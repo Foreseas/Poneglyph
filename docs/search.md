@@ -105,9 +105,10 @@ standard library only; no model or network call happens per search.
 The MCP tools keep their own 0.2 ranker (`poneglyph.search`) for ordering; the gate above only decides
 whether `skill_search` returns its hits or an empty list.
 
-Diagnostics: `poneglyph search QUERY --explain` (with or without `--json`) prints the parsed
-query terms, glossary/fuzzy/compound alternatives, matched fields per candidate and the exact
-confidence gate decision.
+Diagnostics: `poneglyph search QUERY --explain` (with or without `--json`) and `/api/explain?q=`
+report the parsed query terms, glossary/fuzzy/compound alternatives, per-term matched fields,
+field-evidence tie-break metadata (`field_evidence`, `distinct_field_count`, `matched_fields`) and
+the exact confidence gate decision.
 
 Quality checks (read-only): `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py SET.jsonl` measures Top-1/Top-3 on a
 JSONL query set (`{"q", "expect": [ids], "lang"}`); `python3 tools/delivery_test.py` runs
@@ -127,9 +128,9 @@ highlighting, categories, sources, kinds, Top Tags sidebar, clickable tag pills,
 browse sorting via `?sort=key|title|source|kind`, optional browse pagination via `?limit=` and `?offset=`, results for `?q=`, `?category=`, `?source=`,
 `?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, expansions, field
 matches and confidence gate decisions) and `/skill/<key>` (metadata summary, clickable tag pills,
-copyable `poneglyph open` command bar and full text).
+copyable `poneglyph open` command bar, a table-of-contents anchor bar for multi-heading entries and full text).
 JSON: `/api/health` (with read-only `index_fresh`/`stale` metadata), `/api/list` (with optional `category`, `source`, `kind`, `tag`, `sort`, `limit`, `offset`), `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
-for structured metadata without the body), `/api/categories` and `/api/tags` (both with optional `min_entries`/`limit`), `/api/sources`,
+for structured metadata, `?toc=1` for Markdown headings, or `?section=<heading>` for one section without the full body), `/api/categories` and `/api/tags` (both with optional `min_entries`/`limit`), `/api/sources`,
 `/api/stats` (with read-only `index_fresh`/`stale` metadata; all endpoints support `HEAD` and `ETag`/`If-None-Match` 304). The server only binds loopback addresses
 (`127.0.0.1`, `::1`, `localhost`) and refuses anything else. It is read-only, escapes
 all content and runs until stopped (Ctrl+C or kill); it is not started

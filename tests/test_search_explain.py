@@ -125,5 +125,38 @@ class SearchExplainTests(IndexTestCase):
             self.assertTrue(reason)
 
 
+    def test_explain_exposes_field_evidence_without_changing_ranking(self):
+        index = load_index(write=False)
+        before_hits = index.search("cheap gate", limit=5)
+        info = index.explain("cheap gate", limit=5)
+        after_hits = index.search("cheap gate", limit=5)
+        self.assertEqual(
+            [(h["key"], h["score"]) for h in before_hits],
+            [(h["key"], h["score"]) for h in after_hits],
+        )
+        top = info["top_candidates"][0]
+        self.assertGreaterEqual(top["distinct_field_count"], 1)
+        self.assertEqual(top["distinct_field_count"], len(top["matched_fields"]))
+        self.assertEqual(
+            top["field_evidence"],
+            sum(m["field_count"] for m in top["term_matches"]),
+        )
+        for tm in top["term_matches"]:
+            self.assertEqual(tm["field_count"], len(tm["fields"]))
+            self.assertEqual(tm["matched_fields"], [f.split(":", 1)[0] for f in tm["fields"]])
+
+        # CLI text and JSON include field-evidence diagnostics
+        code, text = self._cli("search", "cheap", "gate", "--explain")
+        self.assertEqual(code, 0)
+        self.assertIn(f"fields={top['distinct_field_count']} (evidence={top['field_evidence']})", text)
+
+        code, raw = self._cli("search", "cheap", "gate", "--explain", "--json")
+        self.assertEqual(code, 0)
+        cand = json.loads(raw)["explanation"]["top_candidates"][0]
+        self.assertEqual(cand["field_evidence"], top["field_evidence"])
+        self.assertEqual(cand["distinct_field_count"], top["distinct_field_count"])
+        self.assertEqual(cand["matched_fields"], top["matched_fields"])
+
+
 if __name__ == "__main__":
     unittest.main()

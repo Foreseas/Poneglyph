@@ -227,6 +227,7 @@ def _explain_html(explanation: dict[str, Any]) -> str:
         cand_items.append(
             f"<li><a href='/skill/{_e(quote(cand['key'], safe='/'))}'>{_e(cand['key'])}</a> "
             f"<span class=meta>score={_e(cand['score'])} (scaled={_e(cand['scaled_score'])}) · "
+            f"fields={_e(cand['distinct_field_count'])} (evidence={_e(cand['field_evidence'])}) · "
             f"topics={_e(cand['specific_hits'])}/{_e(cand['specific_terms'])}</span> "
             f"<span class='badge {gate_cls}'>{gate_label}: {_e(cand['confidence_reason'])}</span>{weak}"
             f"{fields_html}</li>"
