@@ -584,6 +584,9 @@ def write_launchers(root: Path, runtime: Path) -> None:
     bin_dir.mkdir(parents=True, exist_ok=True)
     (bin_dir / "launch.py").write_text(LAUNCH_PY, encoding="utf-8")
     (bin_dir / "runtime.txt").write_text(str(runtime) + "\n", encoding="utf-8")
+    base = Path(getattr(sys, "_base_executable", None) or sys.executable)
+    if os.name == "nt" and base.is_file() and not _inside(base, root):
+        (bin_dir / "base-runtime.txt").write_text(str(base) + "\n", encoding="utf-8")
     for name in ("poneglyph", "poneglyph-mcp"):
         cmd = bin_dir / f"{name}.cmd"
         cmd.write_bytes((
@@ -591,9 +594,19 @@ def write_launchers(root: Path, runtime: Path) -> None:
             "setlocal\r\n"
             "set \"PONEGLYPH_RUNTIME=\"\r\n"
             "if exist \"%~dp0runtime.txt\" set /p PONEGLYPH_RUNTIME=<\"%~dp0runtime.txt\"\r\n"
-            + ("set \"PONEGLYPH_LAUNCH_MODE=mcp\"\r\n" if name.endswith("-mcp") else "") +
-            "\"%PONEGLYPH_RUNTIME%\" -I -B \"%~dp0launch.py\" %*\r\n"
+            + ("set \"PONEGLYPH_LAUNCH_MODE=mcp\"\r\n" if name.endswith("-mcp") else "")
+            + ("if /i \"%~1\"==\"uninstall\" if exist \"%~dp0base-runtime.txt\" "
+               "if exist \"%~dp0..\\install.py\" goto uninstall\r\n" if name == "poneglyph" else "")
+            + "\"%PONEGLYPH_RUNTIME%\" -I -B \"%~dp0launch.py\" %*\r\n"
             "exit /b %ERRORLEVEL%\r\n"
+            + (("\r\n:uninstall\r\n"
+                "set \"PONEGLYPH_BASE=\"\r\n"
+                "set /p PONEGLYPH_BASE=<\"%~dp0base-runtime.txt\"\r\n"
+                "if not exist \"%PONEGLYPH_BASE%\" goto run\r\n"
+                "\"%PONEGLYPH_BASE%\" -I -B \"%~dp0..\\install.py\" --uninstall & exit /b %ERRORLEVEL%\r\n"
+                "\r\n:run\r\n"
+                "\"%PONEGLYPH_RUNTIME%\" -I -B \"%~dp0launch.py\" %*\r\n"
+                "exit /b %ERRORLEVEL%\r\n") if name == "poneglyph" else "")
         ).encode("utf-8"))
         sh = bin_dir / name
         sh.write_text(
@@ -987,9 +1000,15 @@ def hand_over_uninstall(root: Path) -> int | None:
     installer = root / "install.py"
     if base is None or not installer.is_file():
         return None
-    env = dict(os.environ, PONEGLYPH_UNINSTALL_HANDOVER="1")
-    done = subprocess.run([str(base), "-I", "-B", str(installer), "--uninstall"], env=env,
-                          cwd=tempfile.gettempdir())
+    # Run a copy outside the program folder, so the running script is not deleted with it.
+    work = Path(tempfile.mkdtemp(prefix="poneglyph-uninstall-"))
+    try:
+        copy = work / "install.py"
+        shutil.copyfile(installer, copy)
+        env = dict(os.environ, PONEGLYPH_UNINSTALL_HANDOVER="1")
+        done = subprocess.run([str(base), "-I", "-B", str(copy), "--uninstall"], env=env, cwd=str(work))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
     return done.returncode
 
 
@@ -1049,6 +1068,13 @@ def do_uninstall(args: argparse.Namespace, env=None, root: Path | None = None) -
         shutil.copy2(candidate, target)
         saved.append(str(target))
 
+    if os.name == "nt":
+        # A current folder inside the program folder would keep it from being deleted.
+        try:
+            if _inside(Path.cwd(), root):
+                os.chdir(tempfile.gettempdir())
+        except OSError:
+            pass
     remove_program_dir(root)
     skill_dirs = [skill_folder(agent, env) for agent in ("agents", "claude", "grok", "cursor", "gemini")]
     parents = [Path(item) for item in dirs if not any(_inside(Path(item), folder) for folder in skill_dirs)]

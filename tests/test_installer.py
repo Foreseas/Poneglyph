@@ -125,7 +125,8 @@ class InstallerTestCase(unittest.TestCase):
     def run_program(self, *args: str) -> subprocess.CompletedProcess:
         command = [str(self.launcher()), *args]
         if os.name == "nt":
-            command = ["cmd.exe", "/d", "/c", subprocess.list2cmdline(command)]
+            # /s keeps the quotes around a launcher path with spaces.
+            command = 'cmd.exe /d /s /c "' + subprocess.list2cmdline(command) + '"'
         return subprocess.run(command, capture_output=True, env=dict(self.env), timeout=120)
 
     def manifest(self) -> dict:
