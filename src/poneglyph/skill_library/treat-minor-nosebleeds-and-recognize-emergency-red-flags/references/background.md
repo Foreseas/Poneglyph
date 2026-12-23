@@ -1,15 +1,15 @@
 # Treat minor nosebleeds and recognize emergency red flags: background
 
 ## Notes
-Over 90% of nosebleeds originate in the anterior septum (Kiesselbach's plexus) and stop reliably when firm, uninterrupted pressure is applied to the soft lower nose.
+Most nosebleeds are anterior (front of the nasal septum) and stop with steady pinching. Posterior nosebleeds flow down the back of the mouth and throat and do not respond well to external pinching; seek prompt medical care if bleeding does not stop.
 
 ## Result format
-Correct forward-leaning pressure protocol, post-clot care tips, and unambiguous emergency red-flag thresholds.
+Correct forward-leaning posture, 10–15 minute continuous soft-nose pinching, explicit 24-hour post-care rules, and clear emergency red flags.
 
 ## Failure cases
-- Bleeding does not stop after **10–15 minutes** of uninterrupted firm pinching (or follows head injury, is excessive, causes breathing difficulty, or person takes anticoagulants): seek urgent/emergency medical care immediately.
-- Frequent recurring nosebleeds on the same side: book a routine ENT or primary-care appointment to check blood pressure, nasal dryness, or fragile vessels.
+- Bleeding continues after 10–15 minutes of continuous firm pinching (or follows a head injury): go to A&E or call emergency services immediately (do not drive yourself).
+- Frequent recurrent nosebleeds, nosebleed in a child under 2, or patient on anticoagulants (such as warfarin) / clotting disorder: arrange GP or ENT specialist evaluation.
 
 ## Sources
-- NHS: Nosebleed — How to Stop a Nosebleed and When to Get Help (https://www.nhs.uk/conditions/nosebleed/)
-- American Academy of Otolaryngology (AAO-HNS): Clinical Practice Guideline for Nosebleeds (Epistaxis) (https://www.enthealth.org/conditions/nosebleeds/)
+- NHS — Nosebleed: https://www.nhs.uk/conditions/nosebleed/
+- AAO-HNS / ENT Health — Nosebleeds: https://www.enthealth.org/conditions/nosebleeds/
