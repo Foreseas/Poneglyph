@@ -3,8 +3,10 @@ name: recognize-anaphylaxis-and-use-an-epinephrine-auto-injector
 description: "use this when recognizing life-threatening allergic reactions (anaphylaxis) and giving a prescribed epinephrine (adrenaline) auto-injector promptly while summoning emergency medical services. Not a substitute for emergency medical care."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared symptoms, auto-injector use, positioning, emergency call, and 5-minute repeat dose against NHS (nhs.uk/conditions/anaphylaxis/) and RCUK First Aid 2025"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, anaphylaxis, epinephrine, emergency"
   example-task: "Follow emergency steps to recognize anaphylaxis symptoms and administer an EpiPen/Jext auto-injector safely."
