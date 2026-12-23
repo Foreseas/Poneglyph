@@ -3,8 +3,10 @@ name: clean-and-disinfect-reusable-nebulizers-and-cpap-masks
 description: "use this when setting up a safe daily cleaning and periodic disinfection routine for reusable home nebulizer cups and CPAP masks/humidifiers using manufacturer-approved methods to prevent respiratory infections. Not for clinical hospital sterilization."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; reviewed against cited FDA/CFF clinical guides on 2026-12-23"
+  status: "verified"
+  verified-by: "compared mild soap-and-water CPAP cleaning, FDA caution on unapproved ozone/UV cleaners, and CFF nebulizer heat/cold disinfection methods and sterile-water rinse against FDA and Cystic Fibrosis Foundation"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, medical-devices, cpap, nebulizer, hygiene"
   example-task: "Follow FDA- and Cystic Fibrosis Foundation-aligned steps to wash, disinfect, and air-dry a reusable home nebulizer and CPAP mask."
