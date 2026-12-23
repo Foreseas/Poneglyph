@@ -1,15 +1,14 @@
 # Prevent swimmer's ear (otitis externa) after pool or lake swimming: background
 
 ## Notes
-Swimmer's ear is an infection of the outer ear canal skin, distinct from middle-ear infections (otitis media); keeping canals dry and unscratched prevents most cases.
+Swimmer's ear is an outer ear canal infection distinct from middle ear infections and cannot be spread from person to person (CDC).
 
 ## Result format
-A safe post-swim ear-drying routine with clear contraindications and medical red flags.
+Safe post-swim ear-draining and drying routine with clear ear-drop exclusions and symptoms requiring medical care.
 
 ## Failure cases
-- Water feels stuck for >24 hours with fullness or pain: stop self-treating and have a clinician examine the canal for impacted wax or early infection.
-- Recurrent swimmer's ear despite drying: fit custom or soft silicone swimmer's earplugs and wear a swim cap over the ears.
+- Ear pain (especially when tugging the outer ear or pressing the tragus), itchiness, drainage, or redness/swelling develops: see a healthcare provider promptly for evaluation and possible antibiotic ear drops (CDC).
 
 ## Sources
-- CDC — Preventing Swimmer's Ear (Otitis Externa): https://www.cdc.gov/healthy-swimming/prevention/preventing-swimmers-ear.html
+- CDC — Preventing Swimmer's Ear: https://www.cdc.gov/healthy-swimming/prevention/preventing-swimmers-ear.html
 - AAO-HNS — Clinical Practice Guideline: Acute Otitis Externa: https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/aoe/
