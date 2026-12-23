@@ -1,15 +1,15 @@
 # Measure and log home blood pressure accurately: background
 
 ## Notes
-In clinical guidelines (ESH/AHA), home blood pressure averages are evaluated across multi-day logs (often discarding day 1's habituation readings per ESH protocol) rather than single isolated spikes.
+AHA blood pressure categories: Normal (<120 and <80), Elevated (120–129 and <80), Stage 2 Hypertension (140 or higher or 90 or higher), Severe Hypertension (>180 and/or >120 without symptoms—call your healthcare professional), Hypertensive Emergency (>180 and/or >120 with symptoms—call emergency services immediately).
 
 ## Result format
-7-day structured BP log (date, AM/PM, reading 1 & 2, pulse, notes) ready for clinician review.
+Structured home BP log (date, time, two readings 1 minute apart) and device brought to medical appointments for clinician review.
 
 ## Failure cases
-- Monitor repeatedly shows error or erratic readings with irregular pulse: note possible arrhythmia (e.g., atrial fibrillation) and ask your doctor to check manually.
-- Reading with systolic >180 mmHg OR diastolic >120 mmHg (nonpregnant adult) and **no** emergency symptoms: wait at least 1 minute (up to 5 minutes quietly) and recheck; if still severely elevated, contact a clinician promptly.
+- Reading is higher than 180 systolic and/or higher than 120 diastolic WITH chest pain, shortness of breath, back pain, numbness, weakness, vision change, or difficulty speaking: call emergency services (911 / 112 / 999) immediately (AHA).
+- Reading is higher than 180 and/or 120 WITHOUT emergency symptoms: call your healthcare professional (AHA).
 
 ## Sources
-- American Heart Association (AHA), Monitoring Your Blood Pressure at Home (https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home)
-- European Society of Hypertension (ESH) & STRIDE BP, Validated Home Blood Pressure Monitors (https://www.stridebp.org/)
+- American Heart Association (AHA) — Home Blood Pressure Monitoring: https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home
+- STRIDE BP — Validated Blood Pressure Monitors: https://www.stridebp.org/
