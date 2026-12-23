@@ -158,6 +158,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("paths", nargs="*", metavar="PATH",
                    help="Skill folder, SKILL.md or skills root (default: the configured skill sources).")
     p.add_argument("--json", action="store_true", help="Machine-readable output.")
+    p.add_argument("--format", choices=("text", "json", "sarif"), default=None,
+                   help="Output format: text, json or sarif (SARIF 2.1.0).")
     p.add_argument("--strict", action="store_true", help="Exit non-zero on warnings too.")
     p.add_argument("--min-score", type=int, default=None, metavar="N",
                    help="Exit non-zero if any skill scores below N (0-100).")
@@ -713,8 +715,14 @@ def _run_doctor(args: argparse.Namespace) -> int:
 def _run_lint(args: argparse.Namespace) -> int:
     from poneglyph import lint
     from poneglyph.sources import SourceError
+    fmt_arg = getattr(args, "format", None)
+    if args.json and fmt_arg is not None and fmt_arg != "json":
+        return _fail(args, f"--json cannot be combined with --format {fmt_arg}")
+    fmt = fmt_arg or ("json" if args.json else "text")
     if args.list_rules:
-        if args.json:
+        if fmt == "sarif":
+            return _fail(args, "--list-rules cannot be combined with --format sarif")
+        if fmt == "json":
             _print_json({"rules": lint.list_rules()})
         else:
             _out(lint.render_rules_text())
@@ -726,7 +734,9 @@ def _run_lint(args: argparse.Namespace) -> int:
     except (lint.LintError, SourceError, OSError) as error:
         return _fail(args, error)
     summary = lint.summarize(results, min_score=args.min_score)
-    if args.json:
+    if fmt == "sarif":
+        _print_json(lint.render_sarif(results))
+    elif fmt == "json":
         payload = {"summary": summary} if args.summary_only else {"skills": results, "summary": summary}
         _print_json(payload)
     else:

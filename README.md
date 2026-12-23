@@ -91,16 +91,16 @@ Details: [MCP contract](docs/mcp-contract.md).
 | Command | What it does |
 | --- | --- |
 | `search QUERY` | Ranked hits for a query (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows term expansions, matched fields and gate decisions; `--keys-only` prints one key per line); says "No matching skill found" when nothing fits. |
-| `list` | All indexed entries (`--sort`, `--limit`, `--count`, `--keys-only`). |
+| `list` | All indexed entries (`--sort`, `--limit`, `--offset`, `--count`, `--keys-only`). |
 | `open ID` | One entry in full, by its full key `<source>/<id>` (`--metadata` prints structured metadata without the body). |
 | `categories` | Categories (or `--tags`) with entry counts (`--min-entries`, `--limit`). |
 | `update` | Rebuild the index and list what changed. |
 | `sources` | List, add or remove index sources. |
 | `serve` | Local web UI on http://127.0.0.1:8765/. |
 | `validate` | Check skill packages against the strict library format. |
-| `lint` | Score skills 0-100 and scan them for risky content ([details](docs/lint.md)). |
+| `lint` | Score skills 0-100 and scan them for risky content (`--format text\|json\|sarif`, [details](docs/lint.md)). |
 | `lock` | Write a lockfile of content hashes for the sources, or check it for drift with `--check` ([details](docs/lockfile.md)). |
-| `doctor` | Read-only check of runtime, sources, integrity (broken symlinks, unreadable `SKILL.md`, duplicate keys), index freshness, lockfile and MCP (`--check NAME` and `--json` supported). |
+| `doctor` | Read-only check of runtime, sources, integrity (broken symlinks, unreadable `SKILL.md`, duplicate keys), index freshness, lockfile, MCP and client setups (`--check NAME`, `--strict`, `--json`). |
 | `skills list` | The MCP skill catalog as JSON (same payloads as the MCP tools); subcommands `list`, `search`, `open`, `validate`, `index`. |
 | `mcp` | Run the MCP stdio server. |
 | `tools export --format mcp` | Tool definitions for other runtimes (`--format` openai, anthropic, mcp or openapi). |

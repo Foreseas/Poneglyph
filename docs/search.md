@@ -124,11 +124,11 @@ poneglyph serve --port 8765
 
 Pages: `/` (search box with `/`, `Esc` and `j`/`k` result navigation shortcuts, matched term
 highlighting, categories, sources, kinds, Top Tags sidebar, clickable tag pills, active filter chips,
-browse sorting via `?sort=key|title|source|kind`, results for `?q=`, `?category=`, `?source=`,
+browse sorting via `?sort=key|title|source|kind`, optional browse pagination via `?limit=` and `?offset=`, results for `?q=`, `?category=`, `?source=`,
 `?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, expansions, field
 matches and confidence gate decisions) and `/skill/<key>` (metadata summary, clickable tag pills,
 copyable `poneglyph open` command bar and full text).
-JSON: `/api/health`, `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
+JSON: `/api/health`, `/api/list` (with optional `category`, `source`, `kind`, `tag`, `sort`, `limit`, `offset`), `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
 for structured metadata without the body), `/api/categories` (with optional `min_entries`/`limit`), `/api/tags`, `/api/sources`,
 `/api/stats` (plus `HEAD` and `ETag`/`If-None-Match` 304 support). The server only binds loopback addresses
 (`127.0.0.1`, `::1`, `localhost`) and refuses anything else. It is read-only, escapes

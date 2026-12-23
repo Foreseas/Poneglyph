@@ -11,9 +11,9 @@ import re
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-from poneglyph import frontmatter
+from poneglyph import __version__, frontmatter
 
-__all__ = ["RULES", "list_rules", "render_rules_text", "lint_paths", "lint_skill", "render_text", "summarize", "exit_code", "LintError"]
+__all__ = ["RULES", "list_rules", "render_rules_text", "lint_paths", "lint_skill", "render_text", "render_sarif", "summarize", "exit_code", "LintError"]
 
 MAX_FILE_BYTES = 256 * 1024
 MAX_PACKAGE_BYTES = 2 * 1024 * 1024
@@ -466,3 +466,56 @@ def render_rules_text() -> str:
     lines.append("")
     lines.append(f"{len(rules)} rules")
     return "\n".join(lines)
+
+def _sarif_uri(skill_path: str, rel_file: str) -> str:
+    base = Path(skill_path)
+    target = base if not rel_file or rel_file == "." else base / rel_file
+    try:
+        rel = target.resolve().relative_to(Path.cwd().resolve())
+        return rel.as_posix()
+    except (ValueError, OSError):
+        return target.as_posix()
+
+
+def render_sarif(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Render lint results as a SARIF 2.1.0 report dict."""
+    rules = [
+        {
+            "id": code,
+            "shortDescription": {"text": description},
+            "defaultConfiguration": {"level": "error" if severity == "error" else "warning"},
+        }
+        for code, (severity, description) in RULES.items()
+    ]
+    sarif_results: list[dict[str, Any]] = []
+    for result in results:
+        skill_path = str(result.get("path", ""))
+        for finding in result.get("findings", []):
+            uri = _sarif_uri(skill_path, str(finding.get("file", "")))
+            physical: dict[str, Any] = {"artifactLocation": {"uri": uri}}
+            line = finding.get("line")
+            if isinstance(line, int) and line > 0:
+                physical["region"] = {"startLine": line}
+            sarif_results.append({
+                "ruleId": finding["rule"],
+                "level": "error" if finding["severity"] == "error" else "warning",
+                "message": {"text": finding["message"]},
+                "locations": [{"physicalLocation": physical}],
+            })
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "poneglyph",
+                        "version": __version__,
+                        "informationUri": "https://github.com/Foreseas/Poneglyph",
+                        "rules": rules,
+                    }
+                },
+                "results": sarif_results,
+            }
+        ],
+    }

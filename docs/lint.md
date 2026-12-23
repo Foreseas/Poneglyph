@@ -8,6 +8,7 @@
 poneglyph lint                                    # every skill source in the index configuration
 poneglyph lint path/to/my-skill                   # one skill folder (or its SKILL.md)
 poneglyph lint path/to/skills --json              # a whole skills root, machine-readable
+poneglyph lint path/to/skills --format sarif      # SARIF 2.1.0 report for code scanning
 poneglyph lint --strict                           # warnings fail too
 poneglyph lint --min-score 90                     # fail if any skill scores below 90
 poneglyph lint --summary-only                     # aggregate counts and average score only

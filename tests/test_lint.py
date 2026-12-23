@@ -371,5 +371,68 @@ class RunnerTests(LintCase):
         self.assertEqual(payload, {"rules": rules})
 
 
+    def test_lint_format_sarif_and_conflicts(self):
+        folder = self.root / "sarif-test"
+        folder.mkdir()
+        (folder / "SKILL.md").write_text(
+            "---\nname: wrong-name\ndescription: Short.\n---\n\n# Body\n\nSee [missing](nope.md).\n",
+            encoding="utf-8",
+        )
+
+        # --format sarif produces valid SARIF 2.1.0 with rules from RULES and findings with locations
+        code, out, err = self.run_cli("--format", "sarif", str(folder))
+        self.assertEqual((code, err), (1, ""))
+        sarif = json.loads(out)
+        self.assertEqual(sarif["version"], "2.1.0")
+        self.assertEqual(sarif["$schema"], "https://json.schemastore.org/sarif-2.1.0.json")
+        self.assertEqual(len(sarif["runs"]), 1)
+        run = sarif["runs"][0]
+        driver = run["tool"]["driver"]
+        self.assertEqual(driver["name"], "poneglyph")
+        rule_ids = [r["id"] for r in driver["rules"]]
+        self.assertEqual(rule_ids, list(lint.RULES.keys()))
+        results = run["results"]
+        found_rules = {r["ruleId"] for r in results}
+        self.assertIn("name-mismatch", found_rules)
+        self.assertIn("description-short", found_rules)
+        self.assertIn("broken-link", found_rules)
+        for item in results:
+            self.assertIn(item["level"], ("error", "warning"))
+            self.assertTrue(item["message"]["text"])
+            loc = item["locations"][0]["physicalLocation"]
+            self.assertTrue(loc["artifactLocation"]["uri"].endswith("SKILL.md"))
+        broken = next(r for r in results if r["ruleId"] == "broken-link")
+        self.assertEqual(broken["locations"][0]["physicalLocation"]["region"]["startLine"], 8)
+
+        # Clean skill -> SARIF with empty results and exit 0
+        clean = self.root / "sarif-clean"
+        clean.mkdir()
+        (clean / "SKILL.md").write_text(
+            "---\nname: sarif-clean\ndescription: Clean skill with a clear description for SARIF.\n---\n\n# Clean\n\nSteps.\n",
+            encoding="utf-8",
+        )
+        code, out, err = self.run_cli("--format", "sarif", str(clean))
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(out)["runs"][0]["results"], [])
+
+        # --format json works identically to --json; --json --format json is accepted
+        code_f, out_f, err_f = self.run_cli("--format", "json", str(clean))
+        code_b, out_b, err_b = self.run_cli("--json", "--format", "json", str(clean))
+        self.assertEqual((code_f, err_f), (0, ""))
+        self.assertEqual((code_b, err_b), (0, ""))
+        self.assertEqual(json.loads(out_f), json.loads(out_b))
+
+        # Conflicting --json with --format text or sarif exits 2
+        for bad_fmt in ("text", "sarif"):
+            code, out, err = self.run_cli("--json", "--format", bad_fmt, str(clean))
+            self.assertEqual((code, err), (2, ""))
+            self.assertIn(f"--json cannot be combined with --format {bad_fmt}", json.loads(out)["error"])
+
+        # --list-rules --format sarif exits 2
+        code, _, err = self.run_cli("--list-rules", "--format", "sarif")
+        self.assertEqual(code, 2)
+        self.assertIn("--list-rules cannot be combined with --format sarif", err)
+
+
 if __name__ == "__main__":
     unittest.main()
