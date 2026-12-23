@@ -7,8 +7,9 @@ FDA notes nasal irrigation devices (neti pots, bulb syringes, squeeze bottles) a
 Nasal passages rinsed with safe distilled/sterile/boiled-and-cooled saline using open-mouth breathing and level forehead/chin tilt, followed by thorough device cleaning and air-drying.
 
 ## Failure cases
+- Headache, fever, confusion, or vomiting develops after nasal rinsing: seek medical attention right away (CDC; FDA also advises returning to a healthcare provider for fever, nosebleeds, or headaches).
 - Liquid flows into your mouth during rinsing: keep forehead and chin roughly level over the sink while breathing through your open mouth (FDA).
-- Unsure whether nasal irrigation is safe for a child or medical condition: consult a healthcare provider first (FDA).
+- Unsure whether nasal irrigation is safe for a child or if your immune system is not working properly: consult a healthcare provider first (FDA).
 
 ## Sources
 - U.S. FDA — Is Rinsing Your Sinuses With Neti Pots Safe?: https://www.fda.gov/consumers/consumer-updates/rinsing-your-sinuses-neti-pots-safe

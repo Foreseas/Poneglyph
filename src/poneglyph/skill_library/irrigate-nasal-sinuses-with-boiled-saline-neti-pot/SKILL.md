@@ -1,10 +1,10 @@
 ---
 name: irrigate-nasal-sinuses-with-boiled-saline-neti-pot
-description: "use this when flushing nasal congestion from seasonal allergies or mild viral colds with a neti pot or saline squeeze bottle while strictly following FDA/CDC safe-water rules to prevent rare fatal amoebic infections. Not for completely blocked nostrils, active ear infections, or infants."
+description: "use this when flushing nasal congestion from seasonal allergies or mild viral colds with a neti pot or saline squeeze bottle while strictly following FDA/CDC safe-water rules to prevent rare fatal amoebic infections. Not for infants or people with impaired immunity without healthcare provider advice."
 metadata:
   version: "1.0.0"
   status: "verified"
-  verified-by: "compared safe-water rules (distilled/sterile or boiled-and-cooled tap water), Naegleria fowleri/Acanthamoeba warning, head-tilt technique, and device cleaning against CDC and FDA"
+  verified-by: "compared safe-water rules (distilled/sterile or boiled-and-cooled tap water), Naegleria fowleri/Acanthamoeba warning, emergency post-rinse red flags, immunocompromised caution, head-tilt technique, and device cleaning against CDC and FDA"
   sources-checked: "2026-12-23"
   not-checked: "examples were not executed"
   resources: "references/background.md"
@@ -14,8 +14,8 @@ metadata:
 # Irrigate nasal sinuses with boiled saline in a neti pot
 
 ## When to use / not
-- Use to rinse nasal passages and relieve congestion from sinus infections, allergies, colds, or dry indoor air (FDA).
-- **NEVER use plain untreated tap or faucet water**—even treated municipal tap water can contain *Naegleria fowleri* or *Acanthamoeba* amoebas that can cause rare, nearly always fatal brain infections when introduced into the nose (CDC/FDA).
+- Use to rinse nasal passages and relieve congestion from sinus infections, allergies, colds, or dry indoor air (FDA); consult a healthcare provider first if your immune system is not working properly or before use in young children (FDA).
+- **NEVER use plain untreated tap or faucet water**—even treated municipal tap water can contain *Naegleria fowleri* or *Acanthamoeba* amoebas that can cause rare, nearly always fatal brain infections when introduced into the nose (CDC/FDA). **Seek medical attention right away** if a headache, fever, confusion, or vomiting develops after nasal rinsing (CDC).
 
 ## Steps
 1. **Use ONLY safe water—NEVER plain tap water (CDC/FDA):** choose (1) store-bought water labeled **distilled** or **sterile**, (2) tap water **boiled and cooled to lukewarm** (CDC: rolling boil for **1 minute**, or **3 minutes** above 6,500 ft / 2,000 m; FDA: boil **3 to 5 minutes** and store unused boiled water in a clean, closed container for use within **24 hours**), or (3) water passed through a filter specifically designed to trap infectious organisms per CDC.
