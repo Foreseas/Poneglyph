@@ -15,3 +15,4 @@ Entry vaccine rules depend not only on your destination but also on countries yo
 - CDC, Travelers' Health Destination Advisories (wwwnc.cdc.gov/travel)
 - WHO, International Travel and Health (who.int)
 - Primary guidance reference: https://wwwnc.cdc.gov/travel/page/icvp
+- NHS — Travel vaccination advice: https://www.nhs.uk/vaccinations/travel-vaccinations/travel-vaccination-advice/
