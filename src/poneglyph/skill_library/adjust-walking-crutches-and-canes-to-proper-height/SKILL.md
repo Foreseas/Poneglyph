@@ -3,8 +3,10 @@ name: adjust-walking-crutches-and-canes-to-proper-height
 description: "use this when fitting underarm crutches, forearm crutches, or a single-point walking cane to a person's height and arm length so weight is borne through the hands—not the armpits—to prevent nerve injury and falls. Not for complex gait rehabilitation."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; reviewed against cited clinical guides on 2026-12-23"
+  status: "verified"
+  verified-by: "compared crutch armpit clearance (1-2 inches below armpits), handgrip height, slight elbow bend, weight-through-hands rule, and home fall-safety against AAOS OrthoInfo"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, mobility-aids, crutches, walking-cane, physical-therapy"
   example-task: "Adjust underarm crutches and a standard walking cane to safe height and handgrip position before discharge."
