@@ -4,7 +4,7 @@ description: "use this when deciding whether to apply cold packs or gentle heat 
 metadata:
   version: "1.0.0"
   status: "verified"
-  verified-by: "compared <=20-minute wrapped cold intervals in the first 48 hours, avoiding early heat, later gentle heat for stiffness, and neuropathy burn precautions against NHS and Johns Hopkins Medicine"
+  verified-by: "compared <=20-minute wrapped cold intervals in the first 2-3 days, avoiding heat for the first 48 hours, later warm-compress use for stiffness, neuropathy burn precautions, and red flags against NHS, Johns Hopkins Medicine, and BJSM PEACE & LOVE"
   sources-checked: "2026-12-23"
   not-checked: "examples were not executed"
   resources: "references/background.md"
@@ -14,20 +14,19 @@ metadata:
 # Apply cold and heat therapy appropriately for muscle strains
 
 ## When to use / not
-- Managing minor, uncomplicated soft-tissue soreness, mild sprains/strains, or lingering muscle tightness at home.
-- Inability to bear weight, visible deformity, numbness, severe swelling, open wounds, deep vein thrombosis symptoms, or impaired skin sensation (e.g., diabetic neuropathy)—seek medical evaluation.
+- Managing minor, uncomplicated sprains, strains, or muscle stiffness at home.
+- Call 999 / go to A&E if the injured body part is numb, tingling, has pins and needles, or skin turns blue, grey, or cold to touch; get urgent advice (NHS 111 / clinician) for large or worsening swelling/bruising, inability to bear weight, or fever/shivering.
 
 ## Steps
-1. Screen for red flags first: if there is severe pain, joint deformity, inability to move/bear weight, or numbness/tingling, stop self-care and seek urgent medical assessment.
-2. Rule out impaired circulation, numbness/neuropathy, or open wounds before applying either cold or heat; for fresh acute injuries (first 2 to 3 days), use COLD therapy for short-term pain relief.
-3. Always wrap ice or a cold pack in a cloth barrier (never directly on bare skin) and apply for up to 20 minutes every 2 to 3 hours during the first 2 to 3 days.
-4. For lingering muscle stiffness, tension, or chronic soreness AFTER acute swelling and heat have subsided: use gentle HEAT therapy (warm compress or heating pad on low/medium) for 15 to 20 minutes.
-5. Check skin every 5 minutes during both cold and heat sessions; stop immediately if skin turns pale/blanched, numb, blistered, or excessively red.
-6. Never sleep on an electric heating pad, and combine gentle protected movement as pain allows rather than prolonged rigid immobilization.
+1. Screen for red flags first: if there is numbness, tingling, skin color change (blue/grey/cold), inability to bear weight, or severe worsening swelling, seek medical evaluation immediately.
+2. For fresh acute sprains or strains (**first 2 to 3 days**), follow PRICE (Protect, Rest, Ice, Compression, Elevation per NHS) and **avoid heat** (hot baths, heat packs), alcohol, and massage for the first 48 hours / couple of days.
+3. Wrap an ice pack or bag of frozen vegetables in a **cloth or damp towel** (never apply ice directly to bare skin) and apply for **up to 20 minutes every 2 to 3 hours** during the first 2 to 3 days (NHS).
+4. Once acute swelling has settled (after the first 48 hours), use **gentle heat** (a warm—not scalding—damp towel or protected heating pad) to reduce joint stiffness, ease muscle spasm, or soothe sore muscles after exercise (Johns Hopkins).
+5. Always keep a barrier between any heating pad and your skin and take extra burn precautions if you have **nerve damage (such as from diabetes)** (Johns Hopkins).
+6. When you can move the injured area without pain stopping you, resume gentle movement so the joint or muscle does not stiffen (NHS; BJSM PEACE & LOVE notes minimizing prolonged rest after 1–3 days of protection).
 
 ## Pitfalls
-- Applying heat to a freshly swollen, bruised acute sprain—heat increases blood flow and can worsen swelling.
-- Putting ice directly on skin or leaving it on for 45+ minutes, risking cold burn (frostbite) or superficial nerve injury.
-- Using heating pads on areas with poor circulation or reduced sensation (such as diabetic neuropathy), causing painless deep burns.
+- Applying heat during the first 48 hours after an acute injury—heat brings more blood to the area and can worsen swelling.
+- Putting ice or a heating pad directly on bare skin, risking skin injury or burns (especially with diabetic nerve damage).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
