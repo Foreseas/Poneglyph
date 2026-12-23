@@ -3,8 +3,10 @@ name: respond-to-choking-in-adults-and-children
 description: "use this when a person is choking on food or an object and you need the correct sequence of encouraging coughing, back blows, abdominal thrusts (or chest thrusts for infants) and CPR if they become unresponsive. Not for allergic reactions or asthma attacks, and not a substitute for a certified first-aid course."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared adult and pediatric choking sequences, infant two-thumb chest thrusts, and CPR transition against ERC 2025 PLS, RCUK First Aid 2025, and St John Ambulance"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, choking, emergency, child-safety"
   example-task: "Know what to do if a toddler chokes on a grape at dinner."
