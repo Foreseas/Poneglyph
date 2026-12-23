@@ -1,16 +1,15 @@
 # Recognize stroke signs and act fast: background
 
 ## Notes
-Clot-busting treatment is time-critical (usually within 4.5 hours).
+Emergency hospital assessment is time-critical; call emergency services immediately even if symptoms resolve.
 
 ## Result format
 Symptom list, onset time, call time, medications list for paramedics.
 
 ## Failure cases
-- Symptoms resolve quickly (possible TIA): **still call 112/emergency services immediately**—never wait for a routine same-day appointment.
-- Unresponsive and not breathing normally (or not breathing at all): call 112 and start CPR immediately.
+- Symptoms resolve quickly (possible TIA): **still call 112/999/911 immediately**—never wait for a routine appointment.
+- Unresponsive and not breathing normally (or not breathing at all): call emergency services and start CPR immediately.
 
 ## Sources
-- Deutsche Schlaganfall-Hilfe, FAST test (schlaganfall-hilfe.de)
-- American Stroke Association, BE FAST (stroke.org)
-- Primary guidance reference: https://www.resus.org.uk/cy/node/36437
+- NHS — Symptoms of a stroke: https://www.nhs.uk/conditions/stroke/symptoms/
+- Resuscitation Council UK — First Aid Guidelines 2025 (Stroke): https://www.resus.org.uk/cy/node/36662
