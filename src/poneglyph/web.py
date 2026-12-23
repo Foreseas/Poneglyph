@@ -118,6 +118,9 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .toc-link:hover{background:#e7ecf3}
 .toc-target:target{background:#fff0a6;border-radius:2px}
 .toc-link.active{background:#1d3557;color:#fff;border-color:#1d3557;font-weight:600}
+.toc-item{display:inline-flex;align-items:center;gap:2px}
+.toc-focus{display:inline-block;padding:2px 5px;border-radius:10px;background:#fff;border:1px solid #cdd8e4;color:#4a607a;text-decoration:none;font-size:11px;line-height:1.2}
+.toc-focus:hover{background:#1d3557;color:#fff;border-color:#1d3557}
 .section-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff8e1;border:1px solid #f0d78c;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:13px}
 .section-banner a{color:#1d3557;font-weight:600}
 """
@@ -801,13 +804,20 @@ class _Handler(BaseHTTPRequestHandler):
         else:
             section_banner = ""
             if len(headings) >= 2:
-                toc_links = "".join(
-                    f"<a class='toc-link toc-l{min(h['level'], 6)}' href='#toc-{idx}'>{_e(h['title'])}</a>"
-                    for idx, h in enumerate(headings, start=1)
-                )
+                toc_parts: list[str] = []
+                for idx, h in enumerate(headings, start=1):
+                    sec_href = f"{entry_href}?{urlencode([('section', h['title'])])}"
+                    escaped_title = _e(h["title"])
+                    toc_parts.append(
+                        "<span class=toc-item>"
+                        f"<a class='toc-link toc-l{min(h['level'], 6)}' href='#toc-{idx}'>{escaped_title}</a>"
+                        f"<a class=toc-focus href='{_e(sec_href)}' title='Focus section: {escaped_title}' "
+                        f"aria-label='Focus section: {escaped_title}'>&#8599;</a>"
+                        "</span>"
+                    )
                 toc_html = (
                     "<div class=toc role=navigation aria-label='Table of contents'>"
-                    f"<span class=toc-label>Contents</span>{toc_links}</div>"
+                    f"<span class=toc-label>Contents</span>{''.join(toc_parts)}</div>"
                 )
                 line_to_anchor = {h["line"]: f"toc-{idx}" for idx, h in enumerate(headings, start=1)}
                 content_parts: list[str] = []

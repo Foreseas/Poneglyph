@@ -790,6 +790,31 @@ class WebTests(IndexTestCase):
         self.assertNotIn("<script>boom()", body)
         self.assertIn("&lt;img src=x onerror=alert(1)&gt; Intro", body)
         self.assertIn("&lt;script&gt;boom()&lt;/script&gt; Details", body)
+        # Quick-focus links next to each TOC item open focused section view without JS and stay XSS-safe
+        self.assertIn("class=toc-item", body)
+        self.assertIn("class=toc-focus", body)
+        self.assertIn(
+            "href='/skill/handbooks/toc-xss?section=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+Intro'",
+            body,
+        )
+        self.assertIn(
+            "href='/skill/handbooks/toc-xss?section=%3Cscript%3Eboom%28%29%3C%2Fscript%3E+Details'",
+            body,
+        )
+        self.assertIn("aria-label='Focus section: &lt;img src=x onerror=alert(1)&gt; Intro'", body)
+
+        # Following a quick-focus link from a normal multi-heading page opens the focused section view
+        self.write(
+            self.guides / "toc-focus-demo.md",
+            "# Overview\n\nIntro.\n\n## Setup Steps\n\nDo setup.\n",
+        )
+        st_full, _, full_body = self.get("/skill/handbooks/toc-focus-demo")
+        self.assertEqual(st_full, 200)
+        self.assertIn("href='#toc-2'", full_body)
+        self.assertIn("href='/skill/handbooks/toc-focus-demo?section=Setup+Steps'", full_body)
+        st_foc, _, foc_body = self.get("/skill/handbooks/toc-focus-demo?section=Setup+Steps")
+        self.assertEqual(st_foc, 200)
+        self.assertIn("Viewing section: <strong>Setup Steps</strong>", foc_body)
 
     def test_api_explain_and_html_expose_field_evidence(self):
         st, ctype, bd = self.get("/api/explain?q=cheap+gate&limit=3")
