@@ -4,7 +4,7 @@ description: "use this when performing immediate emergency eye irrigation after 
 metadata:
   version: "1.0.0"
   status: "verified"
-  verified-by: "compared immediate irrigation duration (>=20 min), contact lens handling, impaled-object warning, and emergency care criteria against NHS (nhs.uk/conditions/eye-injuries/) and Mayo Clinic"
+  verified-by: "compared immediate >=20-minute lukewarm water irrigation, handwashing, contact lens removal, no-rubbing/no-drops rule, and emergency care criteria against Mayo Clinic, NHS, and AAO"
   sources-checked: "2026-12-23"
   not-checked: "examples were not executed"
   resources: "references/background.md"
@@ -14,19 +14,19 @@ metadata:
 # Flush chemical or debris splashes from an eye immediately
 
 ## When to use / not
-- A liquid chemical, soap, battery acid, lime/cement dust, or loose grit enters the eye.
-- An object is visibly impaled/penetrating the eyeball or the globe appears cut/ruptured—do NOT flush or press; cover lightly with a rigid shield (paper cup) and call EMS immediately.
+- A chemical splash (acid, alkali such as lye/bleach/oven or drain cleaner/concrete/mortar) or loose dust/debris enters the eye.
+- Something has pierced, cut, or become embedded in the eyeball—do NOT rub or apply any pressure; seek emergency medical/ophthalmology care immediately (AAO/NHS).
 
 ## Steps
-1. Start flushing within SECONDS—do not waste time hunting for special eyewash if clean, lukewarm tap water, a shower, or sterile saline is closer.
-2. Hold the eyelids wide open with clean fingers and direct a gentle, continuous stream of water from the inner corner (near the nose) outward across the eye so runoff never washes chemical into the unaffected eye.
-3. Remove contact lenses as soon as practical during flushing if they do not pop out automatically—never delay starting irrigation to remove lenses first.
-4. Flush continuously with fresh running water for AT LEAST 20 minutes—and for strong alkalis or corrosive chemicals (bleach, drain/oven cleaner, wet cement/lime), keep flushing continuously until emergency medical care takes over—rolling the eyeball in all directions.
-5. Have a bystander call emergency services / Poison Control IN PARALLEL while flushing (do not stop irrigation to call if help is nearby) and bring the chemical container to the ER (do not drive yourself to A&E); NEVER rub the eye or put anything except clean water or saline rinse in it.
+1. **Wash your hands thoroughly with soap and water** first so no chemical or soap remains on them, and **remove contact lenses** if wearing them (Mayo Clinic; NHS also advises not wearing contact lenses until the eye is better).
+2. **Start flushing IMMEDIATELY with clean, lukewarm (not hot) running water for AT LEAST 20 minutes** (Mayo Clinic/NHS)—use whichever is quickest: a shower aimed gently on your forehead over the affected eye (or on the bridge of your nose if both eyes are affected), a gently running faucet with head turned to the side, bottled water if away from home, or a work-site eyewash station.
+3. **Hold the eyelids of the affected eye(s) open** while flushing with a gentle, not-too-strong stream of water; for strong chemicals like oven cleaner or bleach, keep rinsing while waiting for medical help (NHS).
+4. **Seek emergency medical care immediately** (call 999 / 911 / 112 or go to A&E—do NOT drive yourself to A&E per NHS), and **take the chemical container or exact product name** with you (wear sunglasses if readily available to reduce light sensitivity per Mayo Clinic).
+5. **NEVER rub the eye** and **do NOT put anything except clean water or contact-lens saline rinse in the eye** (no eye drops unless emergency personnel instruct you to per Mayo Clinic).
 
 ## Pitfalls
-- Putting anything except clean water or saline rinse in the eye (such as neutralizing agents or unapproved eye drops)—only use water or saline unless emergency personnel instruct otherwise.
-- Stopping after 1–2 minutes because the stinging eases—alkali chemicals continue penetrating corneal tissue deep below the surface.
-- Rubbing the eye when grit or glass dust is present, which scratches the cornea.
+- Rubbing the eye—can cause further corneal damage, especially with metal, glass, or chemical splashes (Mayo Clinic/AAO).
+- Putting eye drops or anything other than water or saline rinse in the eye without emergency medical instruction (Mayo Clinic).
+- Stopping rinsing early before at least 20 minutes or driving yourself to A&E.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
