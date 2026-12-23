@@ -204,6 +204,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("doctor", help="Check installation, sources, index freshness and lockfile health.")
     p.add_argument("--json", action="store_true", help="Machine-readable output.")
+    p.add_argument("--format", choices=("text", "json", "github"), default=None,
+                   help="Output format: text, json or github (GitHub Actions annotations).")
     p.add_argument("--check", action="append", dest="checks", metavar="NAME",
                    help="Only run this health check (repeatable: runtime, sources, integrity, index, lockfile, mcp, clients).")
     p.add_argument("--strict", action="store_true",
@@ -888,12 +890,20 @@ def _run_lock(args: argparse.Namespace) -> int:
 
 def _run_doctor(args: argparse.Namespace) -> int:
     from poneglyph import doctor
+    fmt_arg = getattr(args, "format", None)
+    if args.json and fmt_arg is not None and fmt_arg != "json":
+        return _fail(args, f"--json cannot be combined with --format {fmt_arg}")
+    fmt = fmt_arg or ("json" if args.json else "text")
     try:
         report = doctor.run_doctor(checks=args.checks)
     except doctor.DoctorError as error:
         return _fail(args, error)
-    if args.json:
+    if fmt == "json":
         _print_json(report)
+    elif fmt == "github":
+        rendered = doctor.render_github_annotations(report)
+        if rendered:
+            _out(rendered)
     else:
         _out(doctor.render_text(report, escape_terminal))
     return doctor.exit_code(report, strict=bool(getattr(args, "strict", False)))

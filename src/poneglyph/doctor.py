@@ -488,3 +488,26 @@ def render_text(report: dict[str, Any], escape: Any = lambda s: s) -> str:
     status = "healthy" if report["healthy"] else "issues found"
     lines.append(f"doctor: {status} ({s['ok']} ok, {s['info']} info, {s['warn']} warn, {s['error']} error)")
     return "\n".join(lines)
+
+
+def render_github_annotations(report: dict[str, Any]) -> str:
+    """Render doctor warnings and errors as GitHub Actions annotations."""
+    from poneglyph.github_actions import format_github_annotation
+
+    lines: list[str] = []
+    for check in report.get("checks", []):
+        status = check.get("status")
+        if status == "error":
+            level = "error"
+        elif status == "warn":
+            level = "warning"
+        else:
+            continue
+        lines.append(
+            format_github_annotation(
+                level,
+                str(check.get("summary", "")),
+                title=str(check.get("name", "doctor")),
+            )
+        )
+    return "\n".join(lines)

@@ -418,5 +418,69 @@ class DoctorTests(IndexTestCase):
         self.assertEqual(index_path().read_bytes(), lex_before)
 
 
+    def test_doctor_render_github_annotations_unit_and_escaping(self):
+        from poneglyph.doctor import render_github_annotations
+
+        # Healthy / info-only report produces empty annotation string
+        clean_report = {
+            "healthy": True,
+            "summary": {"ok": 1, "info": 1, "warn": 0, "error": 0},
+            "checks": [
+                {"name": "runtime", "status": "ok", "summary": "Python 3.12"},
+                {"name": "mcp", "status": "info", "summary": "not on PATH"},
+            ],
+        }
+        self.assertEqual(render_github_annotations(clean_report), "")
+
+        # Warn & error checks emit ::warning / ::error with percent-escaping
+        mixed_report = {
+            "healthy": False,
+            "summary": {"ok": 1, "info": 0, "warn": 1, "error": 1},
+            "checks": [
+                {"name": "runtime", "status": "ok", "summary": "ok"},
+                {"name": "index", "status": "warn", "summary": "stale 100%\nnext line\rcr"},
+                {"name": "sources:a,b", "status": "error", "summary": "missing: 50%"},
+            ],
+        }
+        rendered = render_github_annotations(mixed_report)
+        self.assertEqual(
+            rendered.splitlines(),
+            [
+                "::warning title=index::stale 100%25%0Anext line%0Dcr",
+                "::error title=sources%3Aa%2Cb::missing: 50%25",
+            ],
+        )
+
+    def test_doctor_cli_format_github_flags_and_strict(self):
+        # Clean check -> empty stdout and exit 0
+        code_ok, out_ok = self._cli("doctor", "--check", "runtime", "--format", "github")
+        self.assertEqual(code_ok, 0)
+        self.assertEqual(out_ok.strip(), "")
+
+        # Warning check (stale index) -> ::warning title=index::... and exit 1
+        load_index(write=True)
+        self.write(self.guides / "gh-drift.md", "# GH Drift\n\nTriggers stale index.\n")
+        code_warn, out_warn = self._cli("doctor", "--check", "index", "--format", "github")
+        self.assertEqual(code_warn, 1)
+        self.assertTrue(out_warn.strip().startswith("::warning title=index::"))
+
+        # --strict with --format github also exits 1
+        code_strict, out_strict = self._cli("doctor", "--check", "index", "--strict", "--format", "github")
+        self.assertEqual(code_strict, 1)
+        self.assertTrue(out_strict.strip().startswith("::warning title=index::"))
+
+        # Error check (broken sources config) -> ::error title=sources::... and exit 1
+        self.write_config([
+            {"name": "dup-gh", "path": str(self.guides), "kind": "guide", "category": "handbook"},
+            {"name": "dup-gh", "path": str(self.guides), "kind": "guide", "category": "handbook"},
+        ])
+        code_err, out_err = self._cli("doctor", "--check", "sources", "--format", "github")
+        self.assertEqual(code_err, 1)
+        self.assertTrue(out_err.strip().startswith("::error title=sources::"))
+
+        # Incompatible --json --format github -> exit 2
+        code_bad, _ = self._cli("doctor", "--json", "--format", "github")
+        self.assertEqual(code_bad, 2)
+
 if __name__ == "__main__":
     unittest.main()
