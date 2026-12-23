@@ -125,7 +125,7 @@ poneglyph serve --port 8765
 
 Pages: `/` (search box with `/`, `Esc` and `j`/`k` result navigation shortcuts, matched term
 highlighting, categories, sources, kinds, Top Tags sidebar, clickable tag pills, active filter chips,
-browse sorting via `?sort=key|title|source|kind`, optional browse pagination via `?limit=` and `?offset=`, results for `?q=`, `?category=`, `?source=`,
+browse sorting via `?sort=key|title|source|kind`, browse pagination (100 entries per page by default, `?limit=` up to 100 and `?offset=`, previous/next links keep the active filters), results for `?q=`, `?category=`, `?source=`,
 `?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, expansions, field
 matches and confidence gate decisions) and `/skill/<key>` (metadata summary, clickable tag pills,
 copyable `poneglyph open` command bar, a table-of-contents anchor bar for multi-heading entries and full text).

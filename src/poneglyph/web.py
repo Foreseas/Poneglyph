@@ -280,6 +280,9 @@ def _kinds(index: Index) -> list[dict[str, Any]]:
 _SORT_OPTIONS: tuple[str, ...] = ("key", "title", "source", "kind")
 
 
+BROWSE_PAGE_SIZE = 100  # default page size of the browse list on / (an explicit ?limit= overrides it)
+
+
 def _parse_limit(raw: str | None, default: int = 20) -> int:
     if raw is None or raw == "":
         return default
@@ -994,14 +997,15 @@ class _Handler(BaseHTTPRequestHandler):
                 hits, heading = [], f"<p>{_e(error)}</p>"
         pager_html = ""
         if not query:
-            page_limit = _parse_limit(params.get("limit")) if params.get("limit") else None
+            explicit_limit = bool(params.get("limit"))
+            page_limit = _parse_limit(params.get("limit")) if explicit_limit else BROWSE_PAGE_SIZE
             page_offset = _parse_nonneg_int(params.get("offset"), name="offset")
             all_hits = index.list(**index_filters, sort=current_sort)
             total = len(all_hits)
             sliced = all_hits[page_offset:]
             hits = sliced[:page_limit] if page_limit is not None else sliced
             label = ", ".join(f"{k}={v}" for k, v in filters.items() if v) or "all entries"
-            if page_limit is not None or page_offset > 0:
+            if page_offset > 0 or len(hits) < total:
                 if hits:
                     heading = (
                         f"<h3>Showing {page_offset + 1}–{page_offset + len(hits)} of {total} "
@@ -1011,7 +1015,7 @@ class _Handler(BaseHTTPRequestHandler):
                     heading = f"<h3>0 entries shown of {total} ({_e(label)})</h3>"
             else:
                 heading = f"<h3>{total} entries ({_e(label)})</h3>"
-            limit_param = str(page_limit) if page_limit is not None else None
+            limit_param = str(page_limit) if explicit_limit else None
             sort_links = "".join(
                 (f"<a class='sort-link active' aria-current='true' href='{_e(_url(sort=None if opt == 'key' else opt, limit=limit_param, **filters))}'>{opt}</a>"
                  if opt == current_sort else
