@@ -76,7 +76,7 @@ break existing integrations.
 
 | Tool | Arguments | Required |
 | --- | --- | --- |
-| `skill_list` | `tags` (array of at most 20 strings, each 1–100 chars), `limit` (1–100, default 20), `offset` (0–1000, default 0) | none |
+| `skill_list` | `tags` (array of at most 20 strings, each 1–100 chars), `limit` (1–100, default 20), `offset` (0–5000, default 0) | none |
 | `skill_search` | `query` (1–1000 chars, containing at least one word or number), plus `tags`, `limit`, `offset`, and the optional `context` (at most 4000 chars, added after 0.2.3; see [Variants](variants.md)) | `query` |
 | `skill_open` | `id` (lowercase hyphenated skill name, max 64 chars), `fingerprint` (64 lowercase hex), `resource` (exact path from the skill's `resources`; `SKILL.md` is not a resource) | `id` |
 

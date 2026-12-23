@@ -183,5 +183,46 @@ class TwoMatchFloorAndContractionTests(unittest.TestCase):
         }))
 
 
+class LargeCatalogScalingTests(unittest.TestCase):
+    def test_effective_docs_damps_idf_and_score_scale_above_1000_entries(self):
+        from poneglyph.index_search import IDF_DAMPING_START, IndexRanker
+        entries = [
+            {"key": f"lib/skill-{i}", "id": f"skill-{i}", "title": f"Skill {i}",
+             "description": f"Domain {i} workflow", "tags": [f"tag{i}"], "categories": ["general"],
+             "kind": "skill", "body": ""}
+            for i in range(1200)
+        ]
+        ranker = IndexRanker(entries)
+        self.assertLess(ranker._effective_docs(), len(entries))
+        self.assertGreater(ranker._effective_docs(), IDF_DAMPING_START)
+        self.assertGreater(ranker._idf_for("tag0"), ranker._idf_for("workflow"))
+
+    def test_fuzzy_typo_repairs_do_not_chain_into_glossary_translations(self):
+        from poneglyph.index_search import IndexRanker, Lexicon
+        entries = [
+            {"key": "lib/book-rooms", "id": "book-rooms", "title": "Book Rooms",
+             "description": "Manage transaction bookings.", "tags": ["buchen", "transaction"],
+             "categories": ["general"], "kind": "skill", "body": ""},
+        ]
+        lex = Lexicon(translations={"buch": {"transaction"}})
+        ranker = IndexRanker(entries, lex)
+        terms = ranker._terms("kuchen")
+        alt_tokens = {a.token for a in terms[0].alts}
+        self.assertIn("buchen", alt_tokens)
+        self.assertNotIn("transaction", alt_tokens)
+
+    def test_duplicate_topic_stems_count_once_in_specific_hits(self):
+        from poneglyph.index_search import IndexRanker
+        entries = [
+            {"key": "lib/tire-chains", "id": "tire-chains", "title": "Tire Chains",
+             "description": "Install snow chains on tires.", "tags": ["reifen", "winter"],
+             "categories": ["general"], "kind": "skill", "body": ""},
+        ]
+        ranker = IndexRanker(entries)
+        hits = ranker.rank("reifen reifen")
+        self.assertEqual(hits[0]["specific_terms"], 1)
+        self.assertEqual(hits[0]["specific_hits"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

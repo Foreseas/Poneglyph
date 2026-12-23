@@ -36,7 +36,7 @@ MAX_FILE_BYTES = 256 * 1024
 MAX_PACKAGE_BYTES = 2 * 1024 * 1024
 MAX_PACKAGE_FILES = 64
 MAX_SKILLS = 5000
-MAX_OFFSET = 1000  # skill_list offset bound; part of the published MCP tool schema
+MAX_OFFSET = MAX_SKILLS  # skill_list/skill_search offset bound; part of the published MCP tool schema
 MAX_CONTEXT = 4000  # skill_search context characters (variant signals, docs/variants.md)
 OPERATIONS = {"list": "skill_list", "search": "skill_search", "open": "skill_open"}
 

@@ -212,6 +212,25 @@ class SearchEdgeCaseTests(unittest.TestCase):
                 with self.assertRaises(SkillError):
                     self.fixture.browse(query=query)
 
+    def test_large_catalog_preserves_rare_vs_common_idf_contrast(self):
+        from poneglyph.search import Document, Ranker, query_terms
+        docs = [
+            Document(id="specific-target", tags=("raretopic", "layout"),
+                     description="Build raretopic layouts.", example="Build a raretopic page."),
+            Document(id="commontopic-generic", tags=("commontopic", "api"),
+                     description="Commontopic for keys.", example="Commontopic keys.", body="commontopic"),
+        ]
+        for i in range(119):
+            docs.append(Document(id=f"other-common-{i}", tags=("misc", "commontopic"), description="Commontopic item."))
+        for i in range(12):
+            docs.append(Document(id=f"other-rare-{i}", tags=("misc", "raretopic"), description="Raretopic item."))
+        for i in range(1400):
+            docs.append(Document(id=f"unrelated-domain-{i}", tags=(f"domain{i}",), description=f"Unrelated topic {i}."))
+        ranker = Ranker(docs)
+        hits = ranker.rank(query_terms("raretopic commontopic"))
+        self.assertEqual(hits[0].id, "specific-target")
+
+
 
 DETERMINISM_SCRIPT = """
 import json, sys

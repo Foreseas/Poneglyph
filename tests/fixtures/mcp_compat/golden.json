@@ -638,7 +638,7 @@
     "result": {
      "content": [
       {
-       "text": "offset must be an integer from 0 to 1000",
+       "text": "offset must be an integer from 0 to 5000",
        "type": "text"
       }
      ],
@@ -724,7 +724,7 @@
        },
        "offset": {
         "default": 0,
-        "maximum": 1000,
+        "maximum": 5000,
         "minimum": 0,
         "type": "integer"
        },
@@ -760,7 +760,7 @@
        },
        "offset": {
         "default": 0,
-        "maximum": 1000,
+        "maximum": 5000,
         "minimum": 0,
         "type": "integer"
        },

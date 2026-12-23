@@ -59,6 +59,9 @@ FIELD_ORDER = ("id", "tags", "description", "example", "body")
 METADATA_FIELDS = 3  # id, tags, description count for coverage
 PRIMARY_BONUS = 2
 BODY_ONLY_CUTOFF = 0.5
+# Above this catalog size, effective N for IDF grows with sqrt(N) so multi-domain
+# growth does not compress rare-vs-common term contrast toward 1.0.
+IDF_REFERENCE_DOCS = 200
 
 
 class QueryError(ValueError):
@@ -217,7 +220,10 @@ class Ranker:
                 any(field.match(token, token_stem) for field in fields[:-1])
                 for fields in self._fields.values()
             )
-            rarity = round(100 * (1 + math.log((len(self._fields) + 1) / (frequency + 1))))
+            total = len(self._fields)
+            effective = float(total) if total <= IDF_REFERENCE_DOCS else math.sqrt(IDF_REFERENCE_DOCS * total)
+            effective = max(effective, float(frequency))
+            rarity = round(100 * (1 + math.log((effective + 1) / (frequency + 1))))
             self._rarity[token_stem] = rarity
         return rarity
 

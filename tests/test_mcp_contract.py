@@ -49,7 +49,7 @@ _BROWSE_PROPERTIES = {
         "maxItems": 20,
     },
     "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20},
-    "offset": {"type": "integer", "minimum": 0, "maximum": 1000, "default": 0},
+    "offset": {"type": "integer", "minimum": 0, "maximum": 5000, "default": 0},
 }
 REFERENCE_INPUT_SCHEMAS = {
     "skill_list": {
@@ -249,6 +249,11 @@ class McpContractTests(unittest.TestCase):
         self.assertEqual(first["next_offset"], 1 if first["total"] > 1 else None)
         last = self.payload("skill_list", {"offset": first["total"] - 1})
         self.assertIsNone(last["next_offset"])
+        beyond_thousand = self.payload("skill_list", {"offset": 1001, "limit": 10})
+        self.assertEqual(beyond_thousand["offset"], 1001)
+        self.assertEqual(beyond_thousand["total"], listed["total"])
+        at_max = self.payload("skill_list", {"offset": 5000, "limit": 10})
+        self.assertEqual((at_max["skills"], at_max["offset"], at_max["next_offset"]), ([], 5000, None))
 
     def test_list_tag_filter_is_case_insensitive_and_fixture_summary_shape(self):
         listed = self.payload("skill_list", {"tags": [FIXTURE_TAG.upper(), "Testing"]})
@@ -332,7 +337,7 @@ class McpContractTests(unittest.TestCase):
             ("skill_list", {"limit": 0}, "limit must be an integer from 1 to 100"),
             ("skill_list", {"limit": 101}, "limit must be an integer from 1 to 100"),
             ("skill_list", {"limit": "5"}, "limit must be an integer from 1 to 100"),
-            ("skill_list", {"offset": 1001}, "offset must be an integer from 0 to 1000"),
+            ("skill_list", {"offset": 5001}, "offset must be an integer from 0 to 5000"),
             ("skill_list", {"limit": None}, "limit cannot be null"),
             ("skill_search", {"query": FIXTURE_TERM, "tags": None}, "tags cannot be null"),
             ("skill_open", {"id": FIXTURE_ID, "fingerprint": None}, "fingerprint cannot be null"),

@@ -106,6 +106,9 @@ GENERIC_WORDS = (
 # scaled to the size of the actual index because the IDF part of a score grows with it.
 GATE_MIN_ENTRIES = 30  # a smaller index has too few entries to confuse: every ranked hit is returned
 REFERENCE_ENTRIES = 149
+# Above this index size, effective N for IDF and _score_scale grows with sqrt(N)
+# so multi-domain growth preserves rare-vs-common contrast and no-match gate calibration.
+IDF_DAMPING_START = 700
 SINGLE_TERM_MIN_SCORE = 500  # a lone topic word must name the entry (id, title, tags)
 ONE_MATCH_MIN_SCORE = 450  # several topic words but only one of them names the entry
 LONG_QUERY_TERMS = 4  # longer questions routinely contain words no entry uses
@@ -673,6 +676,8 @@ class IndexRanker:
                             terms.append(_Term(part, COMPOUND_FACTOR, list(part_seen.values())))
                         continue
             for alt in list(alts):
+                if alt.kind == "fuzzy":
+                    continue
                 for translated in sorted(self.lexicon.translate(alt.token)):
                     if translated != alt.token:
                         alts.append(_Alt(translated, stem(translated), alt.factor * GLOSSARY_FACTOR, kind="glossary"))
@@ -693,12 +698,16 @@ class IndexRanker:
             self._meta_postings[stem_] = cached
         return cached
 
+    def _effective_docs(self) -> float:
+        total = len(self.docs)
+        return float(total) if total <= IDF_DAMPING_START else math.sqrt(IDF_DAMPING_START * total)
+
     def _idf_for(self, stem_: str) -> float:
         value = self._idf_cache.get(stem_)
         if value is None:
-            n = len(self.docs)
             meta_hits = self._meta_hits_for_stem(stem_)
             df = len(meta_hits) if meta_hits is not None else len(self._body_hits_for_stem(stem_))
+            n = max(self._effective_docs(), float(df))
             value = math.log(1 + (n - df + 0.5) / (df + 0.5))
             if len(self._idf_cache) >= IDF_CACHE_LIMIT:
                 self._idf_cache.clear()
@@ -823,9 +832,9 @@ class IndexRanker:
 
     def _score_scale(self) -> float:
         """Size of one rare word's IDF in this index relative to the reference index."""
-        def rare(entries: int) -> float:
-            return math.log(1 + (max(entries, 1) - 0.5) / 1.5)
-        return rare(len(self.docs)) / rare(REFERENCE_ENTRIES)
+        def rare(entries: float) -> float:
+            return math.log(1 + (max(entries, 1.0) - 0.5) / 1.5)
+        return rare(self._effective_docs()) / rare(REFERENCE_ENTRIES)
 
     def confidence_reason(self, hit: Mapping[str, Any]) -> tuple[bool, str]:
         """Evaluate the confidence gate and return (passed, reason_code)."""
@@ -887,7 +896,13 @@ class IndexRanker:
             exact.add("-".join(words(query)))
         query_set = {t.text for t in terms}
         generic = self._generic()
-        specific_terms = [t for t in terms if stem(t.text) not in generic]
+        seen_specific: set[str] = set()
+        specific_terms: list[_Term] = []
+        for term in terms:
+            term_stem = stem(term.text)
+            if term_stem not in generic and term_stem not in seen_specific:
+                seen_specific.add(term_stem)
+                specific_terms.append(term)
         foreign = sum(1 for t in specific_terms if self._is_foreign(t, generic))
         term_alts = [
             (term, [(alt, self._idf_for(alt.stem), self._meta_hits_for_stem(alt.stem), self._body_hits_for_stem(alt.stem))

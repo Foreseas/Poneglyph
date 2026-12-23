@@ -125,7 +125,7 @@ class ValidateAllTests(unittest.TestCase):
     def test_skill_limit_default_leaves_headroom(self):
         import poneglyph.library as library
         self.assertEqual(library.MAX_SKILLS, 5000)
-        self.assertEqual(library.MAX_OFFSET, 1000)
+        self.assertEqual(library.MAX_OFFSET, 5000)
 
     def test_skill_limit_stays_a_hard_error(self):
         write_skill(self.root, "good-skill")

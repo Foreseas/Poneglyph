@@ -11,7 +11,7 @@ import copy
 from typing import Any, Callable
 
 from poneglyph import library
-from poneglyph.library import SkillCatalog, SkillError, load_skill_catalog
+from poneglyph.library import MAX_OFFSET, SkillCatalog, SkillError, load_skill_catalog
 from poneglyph.mcp.core.server import Tool, ToolError
 
 __all__ = ["SkillToolset", "tool_definitions"]
@@ -19,7 +19,7 @@ __all__ = ["SkillToolset", "tool_definitions"]
 _BROWSE = {
     "tags": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 100}, "maxItems": 20},
     "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20},
-    "offset": {"type": "integer", "minimum": 0, "maximum": 1000, "default": 0},
+    "offset": {"type": "integer", "minimum": 0, "maximum": MAX_OFFSET, "default": 0},
 }
 _CONTEXT = {"type": "string", "maxLength": 4000,
             "description": "Optional project context, such as framework names or the target channel or style; "
