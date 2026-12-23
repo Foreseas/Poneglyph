@@ -4,7 +4,7 @@ description: "use this when configuring `pam_faillock` on modern Linux servers (
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "security, linux, pam, faillock, authentication"
   example-task: "Configure `/etc/security/faillock.conf` for 5-attempt lockout with a 15-minute auto-unlock and safe root/admin handling."

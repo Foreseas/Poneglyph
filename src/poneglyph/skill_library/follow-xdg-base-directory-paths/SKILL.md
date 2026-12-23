@@ -4,7 +4,7 @@ description: "use this when designing where a command-line tool or local applica
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "programming, xdg, cli, configuration, filesystem, cross-platform"
   example-task: "Refactor a Python CLI that writes everything into ~/.myapp so it follows XDG directories and degrades gracefully when read-only."

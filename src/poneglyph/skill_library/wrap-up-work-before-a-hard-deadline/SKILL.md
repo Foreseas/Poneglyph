@@ -4,7 +4,7 @@ description: "use this when work must stop at a fixed time (shift end, submissio
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, time-management, deadlines, scope-control, handover"
   example-task: "A batch of 80 items is planned but only 20 minutes remain before a hard cutoff; ship the 40 finished items cleanly."

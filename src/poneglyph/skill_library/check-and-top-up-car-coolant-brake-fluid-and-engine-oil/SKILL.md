@@ -4,7 +4,7 @@ description: "use this when performing a routine pre-trip under-hood fluid check
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, car, maintenance, safety, diy, automotive"
   example-task: "Before a 1,000 km highway trip, check your car's engine oil, coolant, and brake fluid safely and top up only with the exact manufacturer spec."

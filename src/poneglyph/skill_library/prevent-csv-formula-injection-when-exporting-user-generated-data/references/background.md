@@ -10,6 +10,6 @@ A hardened CSV/XLSX export helper with unit tests and spreadsheet reopen checks 
 - Users complain the leading `'` character shows up in a downstream script parsing the CSV: offer two separate formats — a raw JSON/machine API for scripts and a sanitized CSV/XLSX for spreadsheet users.
 - Attacker embeds a newline inside a multi-line address followed by `=1+1`: ensure your CSV serializer properly wraps multi-line cells in RFC 4180 double quotes and escapes internal quotes as `""`.
 
-## Sources (checked 2026-12-23)
+## Sources
 - OWASP: CSV Injection Attack & Prevention (https://community.owasp.org/attacks/CSV_Injection)
 - MITRE CWE-1236: Improper Neutralization of Formula Elements in a CSV File (https://cwe.mitre.org/data/definitions/1236.html)

@@ -11,7 +11,7 @@ Centralized sanitizer wrapper with explicit tag/attribute/protocol allowlist, un
 - Sanitizer strips legitimate `target="_blank"` links—hook `afterSanitizeAttributes` in DOMPurify to allow `target="_blank"` ONLY alongside `rel="noopener noreferrer"`.
 - Rich-text email preview needs isolated CSS—render inside a sandboxed `<iframe sandbox="" srcdoc="...">` (no `allow-scripts` and no `allow-same-origin`).
 
-## Sources (checked 2026-12-23)
+## Sources
 - OWASP Cross Site Scripting Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 - DOMPurify Official Repository and Security Configuration Docs: https://github.com/cure53/DOMPurify
 - MDN Web Docs Trusted Types API and XSS Mitigation: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API

@@ -10,7 +10,7 @@ Line-by-line check table (item | billed | prior year | allocation key | status |
 - Lease missing: locate the lease first to see which cost types and keys were agreed.
 - Landlord refuses invoice inspection: consult a tenant association or lawyer.
 
-## Sources (checked 2026-12-20)
+## Sources
 - German Civil Code § 556 BGB and Operating Costs Ordinance BetrKV (gesetze-im-internet.de)
 - Heizkostenverordnung (gesetze-im-internet.de/heizkostenv)
 - Deutscher Mieterbund, checking service-charge bills (mieterbund.de)

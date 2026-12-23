@@ -10,6 +10,6 @@ Calm, work-free evenings and instant morning momentum on your highest-leverage t
 - Urgent late-day message derails shutdown: spend 2 minutes deciding if it is truly a same-night emergency; if not, log it as Tomorrow #1 and close anyway.
 - Habit slips on busy days: shrink to a 3-minute 'mini-shutdown' (write Tomorrow #1 + close work tabs) rather than skipping completely.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Masicampo & Baumeister (2011), Consider It Done! Plan Making Eliminates Cognitive Interference from Unfulfilled Goals, PubMed (https://pubmed.ncbi.nlm.nih.gov/21688924/)
 - Cal Newport, Deep Work — The Shutdown Ritual Protocol

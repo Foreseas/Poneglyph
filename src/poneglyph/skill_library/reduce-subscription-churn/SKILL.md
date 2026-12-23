@@ -4,7 +4,7 @@ description: "use this when a subscription business wants to understand and lowe
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, churn, retention, subscription, saas, customer-success"
   example-task: "Our monthly churn went from 4 % to 6 %; build an analysis and action plan."

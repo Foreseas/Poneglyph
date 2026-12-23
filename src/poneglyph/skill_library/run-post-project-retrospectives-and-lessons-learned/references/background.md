@@ -10,6 +10,6 @@ Two concrete, owned process tweaks that actually stick beat twenty eloquent insi
 - Team is quiet and reluctant to speak up about sensitive failures: run anonymous sticky-note input (or pre-meeting 3-question anonymous survey) and have a neutral facilitator from another team run the session.
 - Same complaint appears three retrospectives in a row: stop re-discussing it as a team wish — escalate a crisp 1-page problem + proposed fix memo to leadership or explicitly accept it as a known external constraint.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Norm Kerth, Project Retrospectives — The Retrospective Prime Directive (retrospectives.com)
 - Atlassian Team Playbook, 4Ls & Retrospective Playbook (atlassian.com/team-playbook/plays/retrospective)

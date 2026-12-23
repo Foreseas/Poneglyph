@@ -10,6 +10,6 @@ Evidence matrix table, theme-by-theme synthesis with inline source IDs, contradi
 - Sources define terms differently: note the definitions explicitly before comparing numbers.
 - Too many sources (> 50): group by sub-topic or filter to highest-quality/most recent first.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Purdue OWL, synthesis matrix guides (owl.purdue.edu)
 - Cochrane Handbook, synthesising and presenting findings (training.cochrane.org/handbook)

@@ -4,7 +4,7 @@ description: "use this when leaving a German employer (or changing managers inte
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "career, germany, arbeitszeugnis, employment, hr, rights"
   example-task: "You are leaving a German company and received a draft Arbeitszeugnis; verify mandatory sections, decode the hidden grade phrasing, and ask for missing achievements."

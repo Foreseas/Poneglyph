@@ -4,7 +4,7 @@ description: "use this when auditing Linux servers and developer workstations fo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, security, ssh, linux, ops, key-rotation"
   example-task: "A security audit flagged legacy 2048-bit RSA keys and departed-contractor entries in `authorized_keys`; rotate to Ed25519 safely."

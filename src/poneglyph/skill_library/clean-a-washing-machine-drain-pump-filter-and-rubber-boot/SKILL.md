@@ -4,7 +4,7 @@ description: "use this when a front-loading washing machine smells musty, drains
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, appliances, laundry, washing-machine, maintenance, cleaning"
   example-task: "Clear a slow-draining front-load washer by draining the bottom service hose into a tray, removing lint and coins from the pump filter, and running a 60-90 C maintenance wash."

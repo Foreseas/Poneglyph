@@ -11,6 +11,6 @@ The edited text with tracked changes or a change list (location | original | cha
 - Legal or medical statements: flag for expert review.
 - Conflicting style decisions: follow the client's guide, note the conflict.
 
-## Sources (checked 2026-12-17)
+## Sources
 - The Chicago Manual of Style, editing guidance (chicagomanualofstyle.org)
 - Duden, German spelling rules (duden.de)

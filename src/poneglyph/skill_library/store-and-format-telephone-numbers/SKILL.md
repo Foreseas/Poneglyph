@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "backend, telephone-numbers, e164, libphonenumber, telefonnummer, international-format, sms-verification, data-quality, crm"
   example-task: "Our CRM stores telephone numbers as BIGINT and free text like '0171 1234567' or '+49 (0)30 123456'; SMS reminders fail for foreign customers. Define parsing and storage."

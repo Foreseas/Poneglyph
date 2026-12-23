@@ -4,7 +4,7 @@ description: "use this when a domain fails to resolve, points to an old IP after
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, dns, networking, debugging, sysadmin"
   example-task: "Verify whether a new CNAME and TXT record propagated to authoritative nameservers and why one local resolver still returns the old IP."

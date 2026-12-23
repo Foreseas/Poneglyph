@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, survey-design, questionnaire, umfrage, fragebogen, likert-scale, sampling, margin-of-error, customer-feedback"
   example-task: "A gym wants to survey its 2,000 members about new opening hours and a price increase; review its draft questions and say how many answers it needs."

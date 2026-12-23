@@ -10,6 +10,6 @@ Smooth, documented role transfer, zero orphaned accounts, and preserved professi
 - No replacement has been hired before your last day: assign every active item to your manager or an interim team owner in writing so nothing silently drops.
 - Manager keeps adding new projects in your final week: point calmly to the agreed Week 1 transition list and ask which existing handover item they want dropped instead.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Harvard Business Review: How to Leave a Job Without Burning Bridges (https://hbr.org/)
 - SHRM / CIPD Employee Offboarding & Knowledge Transfer Best Practices (https://www.cipd.org/)

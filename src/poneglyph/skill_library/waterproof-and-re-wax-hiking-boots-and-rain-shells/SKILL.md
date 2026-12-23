@@ -4,7 +4,7 @@ description: "use this when a Gore-Tex/membrane rain jacket stops beading water 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "outdoors, hiking, gear, waterproofing, maintenance, clothing"
   example-task: "Your hardshell rain jacket feels clammy and darkens in rain even though it has no holes, and your leather boots soak through; restore both properly."

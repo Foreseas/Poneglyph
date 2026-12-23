@@ -4,7 +4,7 @@ description: "use this when you need a German birth, marriage, or death certific
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, standesamt, certificates, travel, bureaucracy"
   example-task: "You need your German birth certificate for a marriage or residence permit in France or Spain; order a CIEC multilingual certificate directly from your birth Standesamt."

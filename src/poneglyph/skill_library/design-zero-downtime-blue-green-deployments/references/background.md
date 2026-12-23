@@ -10,6 +10,6 @@ Blue-green release runbook: compatibility checklist, pre-cutover smoke checks, t
 - Rollback fails because Green wrote a new cache/session format Blue cannot deserialize: version cache keys (`v2:user:123`) and make session/event decoders tolerate unknown fields.
 - Background workers or cron jobs double-fire across Blue and Green: gate schedulers behind a single active-environment flag or distributed leader lock.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Martin Fowler, Blue-Green Deployment (martinfowler.com/bliki/BlueGreenDeployment.html)
 - AWS Whitepaper, Blue/Green Deployments on AWS (docs.aws.amazon.com)

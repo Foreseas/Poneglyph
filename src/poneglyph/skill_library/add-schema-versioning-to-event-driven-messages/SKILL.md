@@ -4,7 +4,7 @@ description: "use this when evolving JSON, Avro, or Protobuf events published to
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, event-driven, schemas, versioning, kafka, architecture"
   example-task: "You need to rename `price` (float) to `amount_cents` (integer) on an `order.created` event consumed by 4 independent services without downtime."

@@ -4,7 +4,7 @@ description: "use this when resuming running after 3+ weeks off (vacation, busy 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, running, fitness, injury-prevention, training"
   example-task: "You took 6 weeks off from running and want a 4-week ramp-up plan that avoids shin splints and runner's knee."

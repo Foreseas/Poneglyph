@@ -4,7 +4,7 @@ description: "use this when preparing a factual, evidence-backed Plan of Action 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, ecommerce, marketplace, compliance, appeals"
   example-task: "Compile authorized distributor invoices and a concise 3-part Plan of Action to reinstate a falsely flagged ASIN."

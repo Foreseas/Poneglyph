@@ -10,6 +10,6 @@ A 13-week (one quarter) weekly forecast is short enough to be accurate and long 
 - Opening balance does not match bank: reconcile before forecasting.
 - Negative balance projected: accelerate collections, pause discretionary spend, negotiate terms or arrange a credit line before the crunch.
 
-## Sources (checked 2026-12-20)
+## Sources
 - U.S. Small Business Administration, manage your finances and cash flow (sba.gov)
 - Existenzgründungsportal BMWK, Liquiditätsplanung (existenzgruendungsportal.de)

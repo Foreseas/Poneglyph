@@ -11,7 +11,7 @@ Verified dry plumbing, raised waterproof tray, tested leak sensor, unobstructed 
 - Shutoff valve is stuck or corroded—do not force it with pliers (risk of snapping the stem); have a plumber replace it with a quarter-turn ball valve.
 - Cabinet smells musty despite dry pipes—check for old moisture damage in the particleboard base, dry thoroughly with airflow, and seal/replace damaged wood.
 
-## Sources (checked 2026-12-23)
+## Sources
 - EPA Fix a Leak Week Household Plumbing Inspection Guide: https://www.epa.gov/watersense/fix-leak-week
 - US CPSC — Poison Prevention Information Center (Safe Storage of Household Cleaners): https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Poison-Prevention-Information-Center
 - IBHS Water Damage Prevention and Leak Detection Guidance: https://ibhs.org/water-damage/plumbing-supply-lines/

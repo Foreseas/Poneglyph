@@ -11,6 +11,6 @@ A risk register table, a probability-impact matrix, top risks with responses, an
 - Too many risks: focus on top scores and near-term risks.
 - Risk becomes issue: move to issue log and execute fallback.
 
-## Sources (checked 2026-12-18)
+## Sources
 - ISO 31000:2018 Risk management — Guidelines (iso.org)
 - PMI, PMBOK Guide, project risk management (pmi.org)

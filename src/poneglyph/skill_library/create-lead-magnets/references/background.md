@@ -11,6 +11,6 @@ A one-page plan: audience, problem, format, title options, outline of the resour
 - Legal uncertainty about consent in a specific country: have the consent text reviewed.
 - Low conversion: test the title and the preview first, not the resource.
 
-## Sources (checked 2026-12-17)
+## Sources
 - GDPR Art. 4(11) and Art. 7 on consent (eur-lex.europa.eu/eli/reg/2016/679/oj)
 - EDPB Guidelines 05/2020 on consent (edpb.europa.eu)

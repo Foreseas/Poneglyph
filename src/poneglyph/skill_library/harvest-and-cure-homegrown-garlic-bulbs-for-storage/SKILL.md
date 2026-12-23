@@ -4,7 +4,7 @@ description: "use this when homegrown hardneck or softneck garlic foliage begins
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, garlic, vegetables, harvesting, storage"
   example-task: "Dig hardneck garlic when the bottom 40 % of leaves turn brown, cure airy in shade for 3 weeks, and store trimmed bulbs dry at 15–18 C."

@@ -4,7 +4,7 @@ description: "use this when doing a gentle 8-minute post-work mobility routine t
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, mobility, ergonomics, stretching, desk"
   example-task: "Follow an 8-minute floor and doorway mobility routine after 8 hours of seated computer work."

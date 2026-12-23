@@ -4,7 +4,7 @@ description: "use this when comparing supermarket brands, 'family-size' bulk pac
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, groceries, budgeting, consumer, unit-pricing, finance"
   example-task: "Compare a '20% Free' 420 g cereal box, a 'Family Pack' 750 g box, and a store-brand 500 g bag using normalized price per kilogram to pick the real bargain."

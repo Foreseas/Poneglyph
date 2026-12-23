@@ -4,7 +4,7 @@ description: "use this when checking a repository (current files plus past commi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, security, git, secrets, incident-response"
   example-task: "Scan a repository's full git history with gitleaks, rotate an exposed API token immediately, and rewrite history safely before adding a pre-commit secret check."

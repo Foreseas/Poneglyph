@@ -4,7 +4,7 @@ description: "use this when comparing job offers that include stock options, RSU
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "career, compensation, equity, rsu, options, negotiation"
   example-task: "A startup offers €80k base plus 0.25 % VSOP over 4 years while a public company offers €92k base plus €20k/year in RSUs; compare them apples-to-apples."

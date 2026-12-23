@@ -10,7 +10,7 @@ Unit files, next run time, test journal excerpt.
 - Timer listed but never runs: service fails; check journal.
 - User timer stops after logout: enable linger.
 
-## Sources (checked 2026-12-21)
+## Sources
 - systemd.timer(5) (freedesktop.org/software/systemd/man)
 - systemd.time(7), calendar events (freedesktop.org)
 - Primary guidance reference: https://man7.org/linux/man-pages/man5/systemd.timer.5%40%40systemd.html

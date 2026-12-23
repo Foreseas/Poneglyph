@@ -4,7 +4,7 @@ description: "use this when readying a passenger vehicle for winter, summer road
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, automotive, maintenance, winter, inspection, safety"
   example-task: "Run a pre-winter and pre-HU/TÜV inspection checklist for a 6-year-old compact hatchback."

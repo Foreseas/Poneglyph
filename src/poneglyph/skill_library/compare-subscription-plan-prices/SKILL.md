@@ -4,7 +4,7 @@ description: "use this when comparing or quoting prices of subscription plans su
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, subscriptions, price-comparison, plans, renewal, budget"
   example-task: "Compare monthly vs annual plans of three cloud storage services for 2 TB, including what happens after the first year."

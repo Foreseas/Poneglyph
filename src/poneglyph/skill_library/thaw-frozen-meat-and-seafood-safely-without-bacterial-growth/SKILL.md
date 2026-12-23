@@ -4,7 +4,7 @@ description: "use this when defrosting frozen chicken, ground beef, steaks, or v
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, food-safety, thawing, meat, seafood, cooking"
   example-task: "Thaw a 1 kg frozen pork shoulder or vacuum-sealed salmon fillets safely for tonight's dinner without warm outer surfaces."

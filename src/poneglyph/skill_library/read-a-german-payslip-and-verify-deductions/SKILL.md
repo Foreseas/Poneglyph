@@ -4,7 +4,7 @@ description: "use this when checking a monthly German employee payslip (Lohn-/Ge
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, germany, payslip, payroll, taxes, social-security"
   example-task: "Your first payslip at a new job in Germany shows Steuerklasse VI and much lower net pay than expected; identify the error and have HR correct it."

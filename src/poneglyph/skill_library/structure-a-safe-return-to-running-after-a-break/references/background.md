@@ -10,6 +10,6 @@ Consistent low-intensity volume builds durable running form far faster than boom
 - Focal bone pain (e.g., pinpoint shin/foot tenderness) or joint/Achilles pain lingering >24 h: **do not retry running through focal bone pain**—stop running and get a clinical/physiotherapy assessment (to rule out stress injury) before resuming.
 - Persistent chest pressure/pain, severe breathlessness, or collapse: **stop immediately and call emergency services (112 / 911)**; for milder dizziness or unusual exertional symptoms, stop and seek prompt medical evaluation.
 
-## Sources (checked 2026-12-23)
+## Sources
 - NHS: Chest Pain — When to Call Emergency Services (https://www.nhs.uk/symptoms/chest-pain/)
 - NHS: Couch to 5K & Returning to Exercise Safely (https://www.nhs.uk/live-well/exercise/)

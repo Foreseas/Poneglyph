@@ -10,7 +10,7 @@ Wall type, scan result, bit/plug choice, hole depth, load check.
 - Plug spins in hole: hole too large; use a larger plug or injection mortar.
 - Breaker trips while drilling: stop, leave circuit off, call an electrician.
 
-## Sources (checked 2026-12-21)
+## Sources
 - DIN 18015-3 installation zones summary (VDE / elektro.net)
 - fischer, Plug selection guides by building material (fischer.de)
 - Primary guidance reference: https://www.gira.de/g-pulse-magazin/bauplanung/installationszonen-elektro

@@ -4,7 +4,7 @@ description: "use this when breaking in new shoes or hiking long distances and w
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, hiking, feet, blisters, self-care"
   example-task: "You feel a burning hot spot on your heel 3 km into a hike (or already have a fluid-filled blister); protect it properly so it heals cleanly."

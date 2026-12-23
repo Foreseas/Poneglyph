@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel-rules, schengen, 90-180-rule, short-stay, entry-exit-system, ees, etias, passport-validity, einreise-schengen"
   example-task: "A Canadian spent 10-30 March and 1 May-15 June in France and Spain and wants to come back to Italy from 20 August for six weeks. Is that allowed?"

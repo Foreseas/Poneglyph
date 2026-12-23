@@ -4,7 +4,7 @@ description: "use this when a counterparty sends back a revised contract, propos
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, contracts, word, pdf, redlining, proofreading"
   example-task: "Compare your original vendor MSA .docx against the counterparty's returned .docx where Track Changes was turned off, and produce a clean redline summary."

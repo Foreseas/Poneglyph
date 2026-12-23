@@ -4,7 +4,7 @@ description: "use this when testing whether people can use a web app, site, form
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, usability-testing, user-research, think-aloud, prototype, ux"
   example-task: "Test the checkout of an online shop with five users and list the top problems."

@@ -4,7 +4,7 @@ description: "use this when setting up a new home or facing a burst pipe, electr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, emergency, safety, utilities, plumbing, electrical"
   example-task: "Locate and tag the main water shutoff, sub-panel breakers, and gas meter valve in a new apartment so every household member can act in 30 seconds."

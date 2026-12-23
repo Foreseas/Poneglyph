@@ -10,7 +10,7 @@ Step-by-step radiator checklist (room, pre-bleed symptom, air/water result, valv
 - Pressure drops to zero after bleeding in a rented apartment: contact building management to top up the central heating circuit.
 - Dark muddy water or cold bottom half persists: system likely needs flushing and corrosion inhibitor by an HVAC technician.
 
-## Sources (checked 2026-12-20)
+## Sources
 - co2online (DE), Heizung entlüften — Schritt-für-Schritt-Anleitung (co2online.de)
 - Energy Saving Trust (UK), Bleeding and balancing radiators (energysavingtrust.org.uk)
 - Primary guidance reference: https://www.viessmann.co.uk/en/heating-advice/boilers/how-to-bleed-a-radiator.html

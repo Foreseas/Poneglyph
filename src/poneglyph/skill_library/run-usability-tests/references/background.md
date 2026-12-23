@@ -11,6 +11,6 @@ Test plan (goals, tasks, participants), session script, results table (task | su
 - Prototype breaks: have a backup path or skip the task.
 - Stakeholders disagree: show recordings of the issue.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Nielsen Norman Group, usability testing 101 and why you only need to test with 5 users (nngroup.com)
 - usability.gov / Digital.gov, usability testing guidance (digital.gov)

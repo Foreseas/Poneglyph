@@ -11,6 +11,6 @@ A results log (item | output file | sha256 | status | time) and resumable script
 - Checksum mismatch: the file changed or is truncated; regenerate.
 - Background job orphaned: record its PID and check it before starting another.
 
-## Sources (checked 2026-12-17)
+## Sources
 - GNU coreutils manual, nohup and sha256sum (gnu.org/software/coreutils/manual)
 - General operational and practitioner experience

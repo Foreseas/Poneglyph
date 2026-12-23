@@ -11,6 +11,6 @@ Token table, component examples (card, button, input, nav) with default/hover/ac
 - Client wants "raw" but the audience is conservative (finance, health): suggest the minimal Swiss variant.
 - Layout uses CSS transforms for collage effects: test keyboard order and zoom to 400%.
 
-## Sources (checked 2026-12-13)
+## Sources
 - WCAG 2.2: SC 1.3.2, 1.4.1, 1.4.3, 1.4.10, 1.4.11, 2.2.2, 2.3.1 (https://www.w3.org/TR/WCAG22/).
 - Contrast ratios computed with the WCAG relative luminance formula.

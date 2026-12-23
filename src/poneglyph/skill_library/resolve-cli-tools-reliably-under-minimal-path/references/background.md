@@ -10,6 +10,6 @@ Context, PATH seen, resolved tool path, version, fix applied.
 - Tool exists but wrong version first: order PATH entries.
 - Shim requires init: call the binary directly.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Python docs, shutil.which (docs.python.org)
 - rustup book, toolchain overrides (rust-lang.github.io/rustup)

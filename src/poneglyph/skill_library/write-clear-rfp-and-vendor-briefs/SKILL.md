@@ -4,7 +4,7 @@ description: "use this when you need to invite several suppliers, agencies or so
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, rfp, procurement, vendor-selection, requirements, bidding"
   example-task: "Write a concise RFP to select a payroll and HR software vendor for a 60-person company."

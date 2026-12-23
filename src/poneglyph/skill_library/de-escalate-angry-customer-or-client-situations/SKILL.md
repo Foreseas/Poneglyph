@@ -4,7 +4,7 @@ description: "use this when responding to an upset, frustrated or escalating cus
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, customer-support, de-escalation, conflict, client-management, service"
   example-task: "Draft a de-escalating response and recovery plan for a furious B2B client whose payroll export failed right before payday."

@@ -11,6 +11,6 @@ A mind map (image or structured outline) with main branches and sub-branches, pl
 - Team brainstorming: collect ideas first, then structure.
 - Need sequence/time: use a timeline or flowchart.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Tony Buzan, The Mind Map Book (reference)
 - Open University, mind mapping study skills (open.ac.uk)

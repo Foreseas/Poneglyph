@@ -10,6 +10,6 @@ Prep list, primer yes/no, paint coverage class, coats, time between coats.
 - Stripes visible after drying: uneven roller pressure; sand lightly and recoat the whole wall.
 - Paint peels off old surface: incompatible layer (e.g. oil or distemper); remove or use bonding primer.
 
-## Sources (checked 2026-12-21)
+## Sources
 - EN 13300 classification of wall paints (summary by Verband der deutschen Lack- und Druckfarbenindustrie)
 - Paint manufacturer application guides (e.g. Caparol, Alpina technical sheets)

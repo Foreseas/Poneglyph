@@ -4,7 +4,7 @@ description: "use this when frost is forecast and you need to protect water pipe
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, plumbing, winter, frost-protection, homeowner"
   example-task: "Winterize the outdoor tap and garage pipes before a week of -10 °C and thaw a frozen kitchen supply line safely."

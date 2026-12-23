@@ -11,6 +11,6 @@ Essay outline, thesis statement, draft, citation check list, and revision checkl
 - Not enough sources: broaden search terms or databases.
 - Word limit exceeded: cut examples, keep analysis.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Purdue OWL, developing a thesis and essay writing (owl.purdue.edu)
 - University writing centre guides (e.g. Harvard, UNC writing center)

@@ -4,7 +4,7 @@ description: "use this when you want to catch quoting bugs, word splitting, unsa
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shellcheck, bash, linting, ci, code-quality"
   example-task: "Add ShellCheck to CI for 30 deploy scripts and fix the most dangerous warnings first."

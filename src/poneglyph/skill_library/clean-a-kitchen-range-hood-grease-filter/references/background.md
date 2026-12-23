@@ -10,6 +10,6 @@ Filter material (stainless vs aluminum vs charcoal), cleaning date, method used 
 - Persistent stickiness after one soak: repeat with hotter water and fresh washing-up liquid before scrubbing harder.
 - Weak suction after refitting clean filters: check the exterior damper flap or replace saturated charcoal filters.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Miele & Bosch cooker hood maintenance manuals (miele.com, bosch-home.com)
 - National Fire Protection Association kitchen fire safety guidance (nfpa.org)

@@ -4,7 +4,7 @@ description: "use this when folding, piercing, and hand-sewing a flat-lying sing
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "crafts, bookbinding, paper, diy, stationery"
   example-task: "Sew a 32-page A5 sketchbook from 8 sheets of short-grain 120 gsm paper and a cardstock cover using waxed linen thread."

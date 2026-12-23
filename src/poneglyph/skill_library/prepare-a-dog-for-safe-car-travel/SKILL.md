@@ -4,7 +4,7 @@ description: "use this when setting up a car to transport a dog safely and legal
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dogs, car-travel, road-safety, stvo"
   example-task: "You are driving 5 hours on the Autobahn with a 25 kg dog and need a crash-tested restraint setup and safe break schedule."

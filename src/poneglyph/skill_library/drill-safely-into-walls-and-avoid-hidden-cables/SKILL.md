@@ -4,7 +4,7 @@ description: "use this when you need to drill holes in masonry, concrete or dryw
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, drilling, wall-anchors, electrical-safety"
   example-task: "Mount a 25 kg TV bracket on a plastered brick wall next to a socket without hitting the cable."

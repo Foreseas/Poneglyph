@@ -11,7 +11,7 @@ A backup plan table (data | location | copy 1 | copy 2 | off-site | schedule | l
 - Old drive failing: copy data off immediately, then replace.
 - Forgotten encryption key: data is lost — store keys safely before encrypting.
 
-## Sources (checked 2026-12-17)
+## Sources
 - CISA, data backup options (cisa.gov)
 - BSI, Datensicherung (bsi.bund.de)
 - Apple Support, Time Machine; Microsoft Support, File History (support.apple.com, support.microsoft.com)

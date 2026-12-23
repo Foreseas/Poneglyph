@@ -4,7 +4,7 @@ description: "use this when Grafana dashboards or multi-window SLO alerts time o
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "observability, prometheus, promql, monitoring, performance"
   example-task: "Pre-compute `job:http_request_duration_seconds:p99_5m` and `job:http_requests:rate5m` every 30 s to reduce dashboard query latency."

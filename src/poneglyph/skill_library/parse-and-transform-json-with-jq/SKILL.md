@@ -4,7 +4,7 @@ description: "use this when inspecting, filtering, reshaping or converting JSON 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, json, jq, cli, data-processing"
   example-task: "Extract active user emails from a paginated JSON log, convert them cleanly to CSV with @csv and safely pass shell variables via --arg."

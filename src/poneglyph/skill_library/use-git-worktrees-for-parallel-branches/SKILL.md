@@ -4,7 +4,7 @@ description: "use this when you need to work on several branches at the same tim
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "git, worktree, branching, developer-workflow, code-review"
   example-task: "Fix a production bug on main while a long feature-branch build keeps running in the original checkout."

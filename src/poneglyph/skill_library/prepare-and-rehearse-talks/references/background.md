@@ -11,6 +11,6 @@ Speaker notes, rehearsal log (date, duration, changes), Q&A list, tech checklist
 - Time cut short: present the three key points and the conclusion.
 - Hostile question: acknowledge, answer briefly, offer to continue later.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Toastmasters International, speaking resources (toastmasters.org)
 - TED, speaker guide (ted.com/participate/organize-a-local-tedx-event and speaker guide pages)

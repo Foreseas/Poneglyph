@@ -11,7 +11,7 @@ A pre-trip prevention checklist (seat choice, cool airflow, bland snack, pharmac
 - Nausea continues for hours after leaving the vehicle—rest, hydrate with small sips of oral rehydration solution, and consult a clinician if vertigo or vomiting persists.
 - Symptoms include double vision, slurred speech, or one-sided weakness—treat as a medical emergency, not motion sickness.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CDC Travelers' Health Motion Sickness Prevention: https://wwwnc.cdc.gov/travel/page/motion-sickness
 - NHS Motion Sickness Prevention and Treatments: https://www.nhs.uk/conditions/motion-sickness/
 - MedlinePlus Motion Sickness Patient Guide: https://medlineplus.gov/motionsickness.html

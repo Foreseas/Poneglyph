@@ -4,7 +4,7 @@ description: "use this when simmering homemade chicken, beef, or vegetable stock
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, stock, soup, technique, fundamentals"
   example-task: "Your homemade chicken stock always turns murky gray and greasy; adjust heat, skimming, and straining for a clear, flavorful broth."

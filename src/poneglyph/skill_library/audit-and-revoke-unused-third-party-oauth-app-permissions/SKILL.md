@@ -4,7 +4,7 @@ description: "use this when your Google, Microsoft, Apple, GitHub, or Slack acco
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, security, privacy, oauth, accounts, digital-hygiene"
   example-task: "Audit connected third-party apps across your Google, Microsoft, and GitHub accounts and safely revoke 20 stale OAuth grants without breaking active calendar sync."

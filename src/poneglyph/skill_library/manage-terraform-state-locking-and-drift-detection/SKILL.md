@@ -4,7 +4,7 @@ description: "use this when configuring encrypted remote Terraform/OpenTofu stat
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, terraform, opentofu, infrastructure-as-code, state-management"
   example-task: "Configure S3/GCS remote state with locking and a nightly read-only `plan -detailed-exitcode` drift alert in CI."

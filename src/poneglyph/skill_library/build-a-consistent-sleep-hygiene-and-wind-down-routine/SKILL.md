@@ -4,7 +4,7 @@ description: "use this when struggling to fall asleep on time, waking groggy, or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, sleep, habits, recovery, circadian-rhythm, wellbeing"
   example-task: "Design a practical 4-week weekday/weekend sleep routine for a desk worker who struggles to fall asleep before 01:30 AM and feels exhausted at 07:30."

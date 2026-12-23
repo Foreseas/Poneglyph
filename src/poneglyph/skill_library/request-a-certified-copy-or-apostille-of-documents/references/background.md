@@ -10,6 +10,6 @@ Requirement check, authority/office address, sequence checklist, appointment dat
 - Apostille office rejects an old/unrecognized signature: request a newly signed extract from the issuing institution or county office first.
 - Foreign recipient rejects a domestic translator: confirm whether a locally sworn translator in the destination country is mandatory.
 
-## Sources (checked 2026-12-22)
+## Sources
 - HCCH Hague Apostille Convention official status table & authorities (hcch.net)
 - German Federal Foreign Office (Auswärtiges Amt) legalization and apostille guide (auswaertiges-amt.de)

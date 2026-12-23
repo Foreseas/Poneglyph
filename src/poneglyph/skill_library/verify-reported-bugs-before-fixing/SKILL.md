@@ -4,7 +4,7 @@ description: "use this when someone reports a software bug, symptom or suspected
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "debugging, triage, reproduction, root-cause, verification, engineering"
   example-task: "A user says 'the scanner skips hosts with an empty homepage'; verify before changing anything."

@@ -4,7 +4,7 @@ description: "use this when soaking and cooking dried beans, chickpeas or lentil
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, legumes, food-safety, meal-prep"
   example-task: "Soak and boil dried kidney beans and chickpeas safely so they turn creamy without staying chalky or causing lectin upset."

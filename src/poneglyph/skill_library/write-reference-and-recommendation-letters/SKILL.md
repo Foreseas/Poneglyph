@@ -4,7 +4,7 @@ description: "use this when writing a voluntary professional or academic letter 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "careers, recommendation-letter, reference, writing, hiring, academia"
   example-task: "Write a LinkedIn recommendation and formal PDF reference letter for a project manager applying to an MBA programme."

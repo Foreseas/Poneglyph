@@ -4,7 +4,7 @@ description: "use this when preventing lost updates on concurrent read-modify-wr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, sql, concurrency, optimistic-locking, transactions"
   example-task: "Prevent lost updates in a REST API PATCH endpoint using a `version` column, `If-Match` ETag header (HTTP 412), and HTTP 409 conflict handling."

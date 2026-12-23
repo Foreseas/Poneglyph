@@ -4,7 +4,7 @@ description: "use this when permanently leaving Germany to move abroad and needi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, abmeldung, relocation, bureaucracy, residency"
   example-task: "You are moving from Berlin to Spain next month; complete your German Abmeldung and use the certificate to cancel statutory health insurance and ARD/ZDF."

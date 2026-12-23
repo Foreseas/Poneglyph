@@ -10,6 +10,6 @@ Evenly cooked, tender, non-scorched rice with distinct fluffy grains (long-grain
 - Rice is still slightly crunchy after rest: sprinkle 2 tbsp boiling water over the top, cover, and steam on lowest heat for 3–4 more minutes.
 - Bottom scorched: burner's lowest setting runs too hot; use a smaller burner or place a thin heat diffuser under the pot.
 
-## Sources (checked 2026-12-23)
+## Sources
 - NHS / UK Food Standards Agency: Reheating and Storing Cooked Rice Safely (Bacillus cereus) (https://www.nhs.uk/common-health-questions/food-and-diet/can-reheating-rice-cause-food-poisoning/)
 - America's Test Kitchen / Serious Eats: Stovetop Rice Ratios & Absorption Science (https://www.seriouseats.com/)

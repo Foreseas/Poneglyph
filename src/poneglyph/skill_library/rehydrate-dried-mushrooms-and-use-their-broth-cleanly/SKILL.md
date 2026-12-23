@@ -4,7 +4,7 @@ description: "use this when rehydrating dried porcini, shiitake, or morel mushro
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, mushrooms, umami, technique, fundamentals"
   example-task: "You want to add dried porcini and their soaking liquid to a mushroom risotto without ruining the dish with crunchy sand."

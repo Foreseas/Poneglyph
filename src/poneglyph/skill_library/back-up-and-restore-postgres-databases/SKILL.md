@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "postgres, postgresql, backup, restore, pg-dump, pg-restore, pitr, wal-archiving, pg-basebackup, disaster-recovery, database"
   example-task: "Our only Postgres backup is a nightly plain SQL pg_dump of the app database; design a backup that lets us restore to any minute of the last 7 days and prove it works."

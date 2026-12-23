@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "data-analysis, statistics, t-test, welch, mann-whitney, chi-square, effect-size, p-value, statistischer-test, signifikanztest"
   example-task: "A teacher compares exam scores of 18 students taught with a new method and 22 with the old one; she ran a Shapiro-Wilk test, then a Student t-test, and wants to report that the new method works."

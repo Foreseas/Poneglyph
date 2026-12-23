@@ -4,7 +4,7 @@ description: "use this when doing a first-pass business review of a mutual or on
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, contracts, nda, legal-checklist, freelancing"
   example-task: "Review a prospective client's one-way NDA to spot overly broad confidentiality terms, perpetual obligations, or hidden IP clauses."

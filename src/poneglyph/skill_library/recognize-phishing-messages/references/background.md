@@ -11,7 +11,7 @@ A verdict (likely phishing / likely real / unsure) with the signs found, the saf
 - Account already taken over: follow the provider's recovery process immediately.
 - Money transferred: banks can sometimes recall payments only if contacted very fast.
 
-## Sources (checked 2026-12-17)
+## Sources
 - BSI, Phishing erkennen (bsi.bund.de)
 - Verbraucherzentrale NRW, Phishing-Radar (verbraucherzentrale.de)
 - FTC, how to recognize and avoid phishing scams (consumer.ftc.gov)

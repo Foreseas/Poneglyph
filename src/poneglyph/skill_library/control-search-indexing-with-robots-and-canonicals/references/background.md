@@ -11,7 +11,7 @@ A table of URL patterns with the chosen control (robots rule, noindex, canonical
 - JavaScript-inserted noindex or canonical: Google may skip rendering when the raw HTML has noindex, and may index before rendering; put the directives in the server HTML.
 - Parameter duplicates: canonical to the clean URL and avoid linking to parameter versions internally.
 
-## Sources (checked 2026-12-14)
+## Sources
 - RFC 9309, Robots Exclusion Protocol (2022).
 - Google Search Central documentation: robots.txt introduction and specification, block indexing with noindex, robots meta tag and X-Robots-Tag, build and submit a sitemap, consolidate duplicate URLs, localized versions (hreflang), Removals tool.
 - sitemaps.org protocol.

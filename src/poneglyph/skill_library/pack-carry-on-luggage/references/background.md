@@ -11,7 +11,7 @@ A packing list split into cabin bag, personal item and worn items, with a pre-fl
 - Item confiscated: ask whether it can be checked in instead.
 - Medical devices: carry a doctor's letter.
 
-## Sources (checked 2026-12-17)
+## Sources
 - European Commission, security rules for air passengers (transport.ec.europa.eu)
 - IATA, lithium batteries passenger guidance (iata.org)
 - German Federal Police, hand luggage information (bundespolizei.de)

@@ -11,6 +11,6 @@ A preparation sheet (goal, facts, stories, feelings, their view, options) and op
 - Power imbalance or harassment: involve HR or a mediator.
 - Safety concerns: do not continue alone; seek support.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Program on Negotiation, difficult conversations resources (pon.harvard.edu)
 - Stone, Patton, Heen, Difficult Conversations (1999, rev. 2010)

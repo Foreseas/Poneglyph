@@ -11,7 +11,7 @@ A checklist per account (password manager entry, passkey/2FA type, recovery set,
 - Older person overwhelmed: start with email and banking only.
 - Shared family devices: separate user profiles.
 
-## Sources (checked 2026-12-17)
+## Sources
 - NIST SP 800-63B Digital Identity Guidelines (pages.nist.gov/800-63-4)
 - BSI für Bürger, Passwörter und Zwei-Faktor-Authentisierung (bsi.bund.de)
 - UK NCSC, Cyber Aware advice (ncsc.gov.uk)

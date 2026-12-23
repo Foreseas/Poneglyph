@@ -4,7 +4,7 @@ description: "use this when designing a one- or two-page printable checklist, wo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, handout, checklist, print-layout, worksheet, typography"
   example-task: "Design a 1-page printable onboarding checklist for new volunteers at a community centre."

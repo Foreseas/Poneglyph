@@ -4,7 +4,7 @@ description: "use this when shortening dress trousers, chinos, or wool slacks by
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, sewing, tailoring, clothing, alterations"
   example-task: "Shorten a pair of wool dress trousers by 3 cm by hand with matching thread and a blind hem stitch that leaves no visible line on the front."

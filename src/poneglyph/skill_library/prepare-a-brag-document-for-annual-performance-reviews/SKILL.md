@@ -4,7 +4,7 @@ description: "use this when tracking your work achievements throughout the year 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "career, performance-review, promotion, productivity, workplace, writing"
   example-task: "Your annual review is in 6 months and you always forget what you shipped in Q1–Q2; set up a 10-minute biweekly brag doc that converts straight into self-review bullets."

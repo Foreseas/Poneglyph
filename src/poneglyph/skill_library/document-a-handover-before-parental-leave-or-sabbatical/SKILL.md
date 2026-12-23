@@ -4,7 +4,7 @@ description: "use this when preparing for an extended work absence (parental lea
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "career, handover, parental-leave, sabbatical, productivity, management"
   example-task: "You are starting 6 months of parental leave in 4 weeks and need to hand over 3 active projects, 5 recurring workflows, and vendor contacts cleanly."

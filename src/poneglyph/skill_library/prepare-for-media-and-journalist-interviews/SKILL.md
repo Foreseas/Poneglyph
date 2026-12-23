@@ -4,7 +4,7 @@ description: "use this when preparing as a spokesperson, founder or expert to sp
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, media-training, pr, interviews, journalism, spokesperson"
   example-task: "Prepare a 1-page message map, 5 anticipated tough Q&As and bridging lines for a founder's 20-minute trade-press interview."

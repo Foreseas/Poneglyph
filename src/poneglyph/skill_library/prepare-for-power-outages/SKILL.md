@@ -4,7 +4,7 @@ description: "use this when a household wants to prepare for a longer power cut 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, emergency-preparedness, power-outage, supplies, safety, checklist"
   example-task: "Make a checklist so a family of four can manage three days without electricity."

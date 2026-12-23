@@ -11,7 +11,7 @@ A set of retrieval questions with answers, a review schedule, and a list of weak
 - Too many questions: focus on core concepts and exam objectives.
 - Illusions of knowing: always write answers before checking.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Dunlosky et al. 2013, Psychological Science in the Public Interest 14(1)
 - Roediger & Karpicke 2006, Test-enhanced learning, Psychological Science 17(3)
 - The Learning Scientists (learningscientists.org)

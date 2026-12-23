@@ -4,7 +4,7 @@ description: "use this when shopping for a new mattress and cutting through vagu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, mattress, sleep, buying-guide, consumer-rights"
   example-task: "Compare two pocket-spring mattresses and one cold-foam mattress objectively by body weight, side-sleeping pressure relief and real return terms."

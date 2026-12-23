@@ -4,7 +4,7 @@ description: "use this when validating that a running HTTP API implementation ma
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "testing, openapi, contract-testing, api, ci, schemas"
   example-task: "Set up a CI job using Schemathesis to verify all GET/POST endpoints of a FastAPI service against openapi.yaml without hitting production data."

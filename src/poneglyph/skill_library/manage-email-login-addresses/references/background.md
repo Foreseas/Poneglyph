@@ -11,6 +11,6 @@ Identified login address, evidence (message from service), and stored reference.
 - Account locked: follow provider recovery.
 - Old address inaccessible: use provider recovery options.
 
-## Sources (checked 2026-12-18)
+## Sources
 - General operational and practitioner experience
 - General account recovery guidance from major providers (support.google.com, support.microsoft.com)

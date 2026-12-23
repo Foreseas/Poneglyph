@@ -10,6 +10,6 @@ Form blueprint (section | field | type | required | validation | branch rule), p
 - Responses messy after launch: avoid renaming or deleting live questions (it shifts spreadsheet columns); add new questions or freeze and clone.
 - Spam submissions: enable rate limits or CAPTCHA where supported.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Google Docs Editors Help, create and configure forms (support.google.com/docs)
 - Microsoft Support, create a form with Microsoft Forms (support.microsoft.com)

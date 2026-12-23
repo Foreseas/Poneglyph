@@ -11,6 +11,6 @@ An annotated explanation of each line, a check of gross → net calculation, and
 - Suspected error: contact payroll with specifics; keep payslips.
 - Tax questions: tax adviser or tax office.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Gewerbeordnung § 108 payslip (gesetze-im-internet.de/gewo)
 - German Federal Ministry of Labour, payslip information (bmas.de)

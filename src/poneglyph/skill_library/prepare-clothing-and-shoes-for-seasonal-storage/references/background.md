@@ -10,6 +10,6 @@ Cleaned, completely dry, properly supported seasonal wardrobe stored in labeled 
 - Active clothes moths spotted in closet: empty and vacuum all closet corners/crevices, wash or deep-freeze affected woolens, and place pheromone monitoring traps (traps only catch adult males—they monitor, not eradicate).
 - Down jacket feels flat after storage: **check the care label first**—only tumble-dry on low heat with clean wool dryer balls if the garment's care label permits tumble drying.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Canadian Conservation Institute (CCI): Pest Response Methods & Low-Temperature Treatment (https://www.canada.ca/en/conservation-institute/services/agents-deterioration/pests/response-methods.html)
 - Umweltbundesamt (UBA), Kleidermotten vorbeugen und bekämpfen (https://www.umweltbundesamt.de/)

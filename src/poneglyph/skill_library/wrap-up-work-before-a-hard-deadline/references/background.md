@@ -10,6 +10,6 @@ Status note: planned, done, deferred, checks passed, time used.
 - Alarm missed: update the index and status first, and explicitly mark any unchecked items as **pending / unchecked** (never label unchecked work as passed or done, even if indexed).
 - Deadline moved earlier: re-plan buffer immediately.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Project Management Institute, PMBOK Guide timeboxing and scope control (pmi.org)
 - Scrum Guide 2020, timeboxed events (scrumguides.org)

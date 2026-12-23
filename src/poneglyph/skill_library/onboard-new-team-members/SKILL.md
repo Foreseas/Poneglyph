@@ -4,7 +4,7 @@ description: "use this when welcoming a new employee, contractor or volunteer to
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, employee-onboarding, management, 30-60-90-plan, hr, teamwork"
   example-task: "Build a 30-60-90 day onboarding plan for a new operations coordinator joining a 15-person company."

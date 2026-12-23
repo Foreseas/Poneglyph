@@ -4,7 +4,7 @@ description: "use this when someone wants a plan to pay off consumer debts such 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, debt-payoff, avalanche, snowball, budgeting, consumer-credit"
   example-task: "Make a payoff plan for three debts: a credit card, an overdraft and an instalment loan."

@@ -4,7 +4,7 @@ description: "use this when someone wants to check their credit report before ap
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, credit-report, credit-score, consumer-rights, gdpr, banking"
   example-task: "Request my free credit data copy in Germany, check it for errors and dispute an already-paid entry."

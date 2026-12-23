@@ -4,7 +4,7 @@ description: "use this when setting PostgreSQL statement_timeout, lock_timeout, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, postgresql, databases, migrations, reliability, timeouts"
   example-task: "A schema migration queued behind a long reporting query blocked every subsequent SELECT on the orders table for 15 minutes."

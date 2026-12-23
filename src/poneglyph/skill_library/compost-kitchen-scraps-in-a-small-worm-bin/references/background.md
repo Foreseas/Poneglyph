@@ -10,6 +10,6 @@ Balanced, odor-free worm bin at wrung-out-sponge moisture yielding rich worm cas
 - Sour smell or fruit flies appear: stop feeding for 7–10 days, mix in generous dry shredded cardboard, fluff gently for oxygen, and keep food buried under a hemp mat or cardboard cover.
 - Worms climbing the walls to escape: check for excess moisture, overheating, acidic overfeeding, or vibration; leave a bright light on over the open bin briefly while fixing bedding.
 
-## Sources (checked 2026-12-23)
+## Sources
 - U.S. EPA, Composting at Home (https://www.epa.gov/recycle/composting-home)
 - NC State Extension, Vermicomposting — Worms Can Recycle Your Garbage (https://content.ces.ncsu.edu/worms-can-recycle-your-garbage)

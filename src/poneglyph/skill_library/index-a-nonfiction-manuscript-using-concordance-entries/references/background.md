@@ -11,7 +11,7 @@ Alphabetized 2-level index in locked-proof pagination with verified `See` / `See
 - Same concept appears under two terms ('car' and 'automobile')—pick the reader's most common term as main entry and point the other with `See`.
 - eBook reflowable EPUB edition—link index entries to anchor IDs or section headings instead of fixed print page numbers.
 
-## Sources (checked 2026-12-23)
+## Sources
 - American Society for Indexing (ASI) Best Practices for Indexing: https://www.asindexing.org/best-indexing-practices/
 - Chicago Manual of Style Online — Indexes Q&A (17th ed., Ch. 16 / 18th ed., Ch. 15): https://www.chicagomanualofstyle.org/qanda/data/faq/topics/Indexes.html
 - LibreOffice Writer Creating Alphabetical Indexes and Concordance Files: https://help.libreoffice.org/latest/en-US/text/swriter/guide/indices_index.html

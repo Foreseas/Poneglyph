@@ -11,7 +11,7 @@ EMS activated, bleeding visibly stopped via sustained direct pressure / wound pa
 - Direct pressure gauze soaks through—avoid stacking thick, spongy layers that diffuse pressure; maintain focused, firm pressure directly over the bleeding source (and apply a tourniquet promptly for uncontrolled extremity bleeding).
 - Object is impaled in the wound—do NOT pull the impaled object out; pack firmly around the object to stabilize it and control surrounding bleeding.
 
-## Sources (checked 2026-12-23)
+## Sources
 - American College of Surgeons STOP THE BLEED Official Steps: https://www.stopthebleed.org/training/
 - American Red Cross First Aid for Severe Bleeding: https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external
 - AHA / Red Cross — 2024 First Aid Guidelines (Life-Threatening Bleeding): https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines

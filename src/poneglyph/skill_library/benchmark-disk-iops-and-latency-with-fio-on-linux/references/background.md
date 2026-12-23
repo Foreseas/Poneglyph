@@ -11,7 +11,7 @@ JSON/text `fio` summary reporting sustained IOPS, MB/s bandwidth, and p50/p95/p9
 - Write IOPS collapse after 20 seconds—you hit SSD SLC cache exhaustion or cloud EBS burst-credit depletion; report sustained post-ramp numbers.
 - Benchmark disrupts live production queries—never run heavy write `fio` jobs on an active production database volume; test on an identical provisioned scratch volume.
 
-## Sources (checked 2026-12-23)
+## Sources
 - fio Official Documentation (HOWTO and Parameters): https://fio.readthedocs.io/en/latest/fio_doc.html
 - AWS EBS Benchmarking Volumes with fio Guidance: https://docs.aws.amazon.com/ebs/latest/userguide/benchmark_procedures.html
 - Google Cloud Persistent Disk Performance Benchmarking with fio: https://cloud.google.com/compute/docs/disks/benchmarking-pd-performance

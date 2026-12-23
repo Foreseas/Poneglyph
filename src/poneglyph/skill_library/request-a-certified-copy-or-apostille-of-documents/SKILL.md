@@ -4,7 +4,7 @@ description: "use this when an authority, university, employer or foreign countr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, documents, certification, apostille, bureaucracy"
   example-task: "Get a university degree certified for a domestic application and plan the sequence for a Hague Apostille and sworn translation abroad."

@@ -11,7 +11,7 @@ A formula-driven spreadsheet with a Task Table, visual Gantt timeline, status co
 - Weekend days inflate working-day durations—use `NETWORKDAYS(Start, End)` for effort tracking while keeping calendar dates for the visual bar.
 - Tasks shift and dependencies break—link dependent start dates via `=D2+1` so downstream bars cascade automatically.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Microsoft Support Present Data in a Gantt Chart in Excel: https://support.microsoft.com/en-us/office/present-your-data-in-a-gantt-chart-in-excel-f8910ab4-ceda-4521-8207-f0fb34d9e2b6
 - Google Docs Editors Conditional Formatting Rules: https://support.google.com/docs/answer/78413
 - LibreOffice Calc Bar Charts Documentation: https://help.libreoffice.org/latest/en-US/text/schart/01/type_column_bar.html

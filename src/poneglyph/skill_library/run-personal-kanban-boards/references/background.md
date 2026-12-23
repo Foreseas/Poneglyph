@@ -11,6 +11,6 @@ A board setup (columns, WIP limits, card template, labels) and a routine for dai
 - Cards stuck: split large tasks or clarify next step.
 - Team board conflicts: agree definitions of columns.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Kanban University, Kanban guides (kanban.university)
 - Personal Kanban, Jim Benson and Tonianne DeMaria Barry (personalkanban.com)

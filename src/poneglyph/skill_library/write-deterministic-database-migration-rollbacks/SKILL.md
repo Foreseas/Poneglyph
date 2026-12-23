@@ -4,7 +4,7 @@ description: "use this when structuring forward-and-backward SQL schema migratio
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, migrations, sql, expand-contract, rollback"
   example-task: "Split a column rename and type change into safe expand, backfill, switch, and contract migrations with reversible steps."

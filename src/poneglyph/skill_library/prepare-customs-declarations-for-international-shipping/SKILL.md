@@ -4,7 +4,7 @@ description: "use this when shipping commercial goods, returns or personal parce
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "logistics, customs, shipping, international, trade, ecommerce"
   example-task: "Prepare a complete commercial invoice and CN23 customs declaration for shipping 4 handmade ceramic mugs from Germany to Switzerland."

@@ -11,6 +11,6 @@ A comparison table, TCO calculation per model with assumptions, weighted score t
 - Prices fluctuate: note the date and shop.
 - Missing energy data: check the manufacturer spec sheet or EU EPREL database for measured consumption rather than guessing kWh from the energy class letter alone; if unavailable, mark energy cost as unknown.
 
-## Sources (checked 2026-12-17)
+## Sources
 - EU energy label (energy-efficient-products.ec.europa.eu / european-union.europa.eu energy labelling)
 - Stiftung Warentest (test.de)

@@ -13,7 +13,7 @@ The cut spec (spot name, stroke, offset, bleed, cut type), the steps for the use
 - Raster artwork with soft edges or shadows: trace a simplified outline and keep the shadow inside the cut or extend it into the bleed.
 - The PDF shows no cut plate: the swatch was process, not spot, or the exporter converted spots; fix the swatch and re-export.
 
-## Sources (checked 2026-12-14)
+## Sources
 - Adobe Illustrator help: Offset Path, Pathfinder, spot colours, overprint (Attributes panel).
 - Roland DG VersaWorks documentation on the CutContour spot colour for print-and-cut.
 - Printer data sheets for sticker products (common rules: 0.25 pt stroke, overprint, 1.5-3 mm offset); prefer the specific shop's sheet.

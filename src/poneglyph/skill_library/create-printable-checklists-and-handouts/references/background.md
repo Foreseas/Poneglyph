@@ -10,6 +10,6 @@ Layout spec (paper size, margins, fonts, sections), PDF export checklist and mon
 - Overflow onto an extra page: tighten margins slightly (not below 12 mm) or switch to two columns for short checklist items.
 - Blurry logos: use vector (SVG/PDF) or 300 dpi images.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Nielsen Norman Group, designing for print vs screen basics (nngroup.com)
 - ISO 216 paper sizes (A4: 210 × 297 mm)

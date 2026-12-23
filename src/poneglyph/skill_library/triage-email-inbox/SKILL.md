@@ -4,7 +4,7 @@ description: "use this when someone is overwhelmed by email and wants a repeatab
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, email, inbox, triage, filters, routine"
   example-task: "Help clean a work inbox with 2,000 unread messages and set a daily routine."

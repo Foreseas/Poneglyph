@@ -4,7 +4,7 @@ description: "use this when digitizing shoeboxes of old paper photographs, negat
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, archiving, scanning, preservation, metadata, family-history"
   example-task: "Digitize 300 family photo prints from 1965-1995 into archival master TIFF/PNGs and shareable JPEGs with embedded dates, locations, and people's names."

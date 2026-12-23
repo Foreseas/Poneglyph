@@ -4,7 +4,7 @@ description: "use this when altering live production PostgreSQL tables (adding c
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, postgresql, database, migrations, reliability"
   example-task: "Add a NOT NULL constraint and a new index on a 50M-row PostgreSQL table online without stalling incoming API queries."

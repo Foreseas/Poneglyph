@@ -11,6 +11,6 @@ Stories with title, story sentence, acceptance criteria (rules or scenarios), ou
 - Too big to estimate: split or run a spike.
 - Conflicting rules from stakeholders: list both and get a decision.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Agile Alliance glossary: user stories, INVEST, acceptance testing (agilealliance.org/glossary)
 - Cucumber documentation, Gherkin reference (cucumber.io/docs/gherkin/reference)

@@ -4,7 +4,7 @@ description: "use this when bathroom or kitchen faucets spray unevenly or lose w
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, cleaning, descaling, limescale, plumbing-maintenance"
   example-task: "Your kitchen tap sprays sideways and the rain showerhead has half-blocked nozzles; safely descale both with citric acid."

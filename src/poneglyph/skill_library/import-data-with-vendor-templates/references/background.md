@@ -11,6 +11,6 @@ Mapping table, filled template, import report summary, verification of counts an
 - Duplicates: check vendor duplicate detection; remove duplicates if possible.
 - Template changed: download again.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Vendor import documentation (check the specific service's help pages)
 - General operational and practitioner experience

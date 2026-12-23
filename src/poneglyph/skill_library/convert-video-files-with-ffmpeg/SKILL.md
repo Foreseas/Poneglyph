@@ -4,7 +4,7 @@ description: "use this when converting, compressing, trimming, resizing or extra
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "media, ffmpeg, video-conversion, codecs, compression, command-line"
   example-task: "Convert a MOV screen recording to a smaller MP4 for sharing."

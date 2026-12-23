@@ -4,7 +4,7 @@ description: "use this when establishing a minimal, non-irritating morning and e
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, skincare, dermatology, daily-routine, sun-protection"
   example-task: "You want a simple 3-step routine for combination, blemish-prone skin without buying ten conflicting serums."

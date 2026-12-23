@@ -4,7 +4,7 @@ description: "use this when testing background job workers or webhook handlers (
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "testing, webhooks, queues, distributed-systems, idempotency, reliability"
   example-task: "Write integration tests verifying a billing webhook consumer safely ignores a duplicate `invoice.paid` event and does not overwrite a `canceled` subscription with a delayed `active` event."

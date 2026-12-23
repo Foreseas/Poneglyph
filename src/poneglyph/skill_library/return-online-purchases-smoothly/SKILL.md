@@ -4,7 +4,7 @@ description: "use this when returning an item bought online in the EU or Germany
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, returns, withdrawal-right, ecommerce, consumer-rights, refunds"
   example-task: "Return two defective items from different online orders while keeping proof of dispatch and refund tracking."

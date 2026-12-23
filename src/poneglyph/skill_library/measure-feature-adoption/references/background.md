@@ -11,6 +11,6 @@ Metric definitions with formulas, a tracking-plan table, a funnel and cohort vie
 - Bots or internal users inflating numbers: filter them.
 - Small numbers: report counts, not only rates.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Amplitude / Mixpanel documentation on tracking plans and event naming (amplitude.com/docs, docs.mixpanel.com)
 - EDPB guidelines on consent and ePrivacy (edpb.europa.eu)

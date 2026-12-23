@@ -11,6 +11,6 @@ Plan table: essential monthly costs, target months, target amount, starter goal,
 - Irregular income: save a percentage of each payment.
 - Existing high-interest debt: balance debt payoff and fund.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Consumer Financial Protection Bureau, emergency fund and savings resources (consumerfinance.gov)
 - Verbraucherzentrale, emergency reserves (verbraucherzentrale.de)

@@ -4,7 +4,7 @@ description: "use this when switching from one German statutory health insurer (
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, health-insurance, gkv, krankenkasse, sgb-v"
   example-task: "Your German statutory insurer raised its Zusatzbeitrag by 0.6 percentage points and you want to switch to a cheaper GKV fund using Sonderkündigungsrecht."

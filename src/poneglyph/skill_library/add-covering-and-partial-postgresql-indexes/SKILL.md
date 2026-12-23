@@ -4,7 +4,7 @@ description: "use this when hot PostgreSQL queries still perform expensive heap 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, postgresql, indexing, performance, sql"
   example-task: "Create a `CONCURRENTLY` partial covering index `ON orders (customer_id, created_at) INCLUDE (total_cents) WHERE status = 'open'` aiming for a measured ~90% index-size reduction and Index-Only Scans."

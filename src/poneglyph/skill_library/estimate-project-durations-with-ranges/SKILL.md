@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 19/20 vs 15/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, project-planning, estimation, three-point-estimate, pert, planning-fallacy, projektplanung, aufwandsschaetzung, buffer"
   example-task: "A team must tell management when a 9-step office move will be done; each step owner gave one optimistic number and management wants a single date."

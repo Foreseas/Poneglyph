@@ -4,7 +4,7 @@ description: "use this when preparing an anxious indoor cat for veterinary check
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, cats, veterinary, carrier-training, animal-welfare"
   example-task: "Your cat hides under the bed and panics the moment the plastic carrier comes out of the closet; build a calm routine before the annual vaccination."

@@ -10,6 +10,6 @@ Verified safe under-hood fluid levels with exact OEM specifications before highw
 - Milky beige froth under the oil filler cap + dropping coolant level: potential head-gasket coolant leak into oil — do not drive; tow to a mechanic.
 - Car has no physical oil dipstick: use the vehicle's onboard infotainment/instrument-cluster electronic oil-level measurement procedure per the owner's manual.
 
-## Sources (checked 2026-12-23)
+## Sources
 - ADAC Technik-Ratgeber: Motoröl, Kühlwasser und Bremsflüssigkeit richtig prüfen (https://www.adac.de/rund-ums-fahrzeug/reparatur-pflege-wartung/wartung-inspektion/)
 - Vehicle Owner's Manual Reference (e.g., Volvo S80 Coolant & Brake Fluid Safety) (https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/blt8e3c1c175362a784/68596631c4877563e5612dfb/S80_OM_US_MY09-web.pdf?branch=prod_alias#page=112)

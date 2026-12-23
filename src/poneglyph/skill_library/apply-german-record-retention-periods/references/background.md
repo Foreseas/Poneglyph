@@ -15,7 +15,7 @@ Short answer first (what may go, what stays, until when), then the table from th
 - Mixed folders (vouchers and ledgers together): the longest period in the folder decides.
 - E-invoice only kept as PDF printout: archive the XML now if still obtainable; note the gap.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Abgabenordnung § 147 (1)-(5) and § 147a, gesetze-im-internet.de (fetched 2026-12-17).
 - Handelsgesetzbuch § 257 (1)-(5), gesetze-im-internet.de (fetched 2026-12-17).
 - BMF, GoBD letter (principles for proper keeping and storage of books and records in electronic form).

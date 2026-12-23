@@ -4,7 +4,7 @@ description: "use this when you code or debug an HTML email template for newslet
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "email, html-email, email-template, responsive-email, dark-mode, frontend"
   example-task: "Build a responsive order-confirmation email that renders in Gmail, Apple Mail and classic Outlook."

@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "search-reindexing, elasticsearch, opensearch, aliases, mappings, change-data-capture"
   example-task: "Change the catalog analyzer while queries and product updates continue, with a way back."
 ---

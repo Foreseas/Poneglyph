@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, docx, pdf-export, font-embedding, pdf-a, libreoffice, font-substitution, schriftart, pdf-konvertieren"
   example-task: "Our CV in Word looks fine on my laptop but the PDF from the shared PC has different line breaks and a two-page overflow; make the PDF match."

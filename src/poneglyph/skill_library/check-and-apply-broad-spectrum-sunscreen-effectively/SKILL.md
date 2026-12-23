@@ -4,7 +4,7 @@ description: "use this when choosing an effective broad-spectrum sunscreen, appl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, sunscreen, uv-protection, skincare, prevention"
   example-task: "Calculate the right amount of SPF 30+ broad-spectrum sunscreen and reapplication schedule for a full day outdoors."

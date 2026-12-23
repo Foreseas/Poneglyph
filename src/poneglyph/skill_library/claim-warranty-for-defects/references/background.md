@@ -11,7 +11,7 @@ A claim letter or email ready to send (with placeholders for missing data), a de
 - Seller insolvent: try the manufacturer's guarantee.
 - Other EU country: contact the European Consumer Centre (ECC-Net).
 
-## Sources (checked 2026-12-17)
+## Sources
 - BGB §§ 434, 437, 439, 477 (gesetze-im-internet.de/bgb)
 - Directive (EU) 2019/771 on contracts for the sale of goods (eur-lex.europa.eu)
 - Your Europe, guarantees and returns (europa.eu/youreurope)

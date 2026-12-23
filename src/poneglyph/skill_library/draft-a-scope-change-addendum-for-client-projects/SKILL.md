@@ -4,7 +4,7 @@ description: "use this when documenting out-of-scope client requests in a writte
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "careers, freelance, contracts, scope, client"
   example-task: "Write a 1-page change order adding three extra landing pages and a 10-day timeline extension to a fixed-fee contract."

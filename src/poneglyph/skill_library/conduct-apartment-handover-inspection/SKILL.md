@@ -4,7 +4,7 @@ description: "use this when moving into or out of a rental apartment or house: p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "housing, rental, handover, tenancy, inspection, protocol"
   example-task: "Create a room-by-room move-out handover checklist and Übergabeprotokoll template for a 3-room apartment in Germany."

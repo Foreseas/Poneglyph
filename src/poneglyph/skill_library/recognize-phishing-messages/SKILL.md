@@ -4,7 +4,7 @@ description: "use this when checking whether an email, text message, call or cha
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, phishing, scams, email-security, fraud, consumer"
   example-task: "A text says my parcel is held and asks me to pay 1.99 euros by link; is it real?"

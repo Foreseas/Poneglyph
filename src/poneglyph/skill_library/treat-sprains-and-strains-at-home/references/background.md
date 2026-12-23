@@ -10,6 +10,6 @@ Injury time, rule check, care plan, review date.
 - Swelling increases after 3 days: see doctor.
 - Joint unstable: ligament tear; see doctor.
 
-## Sources (checked 2026-12-21)
+## Sources
 - NHS, Sprains and strains (nhs.uk)
 - Stiell IG et al., Ottawa ankle rules, JAMA 1993

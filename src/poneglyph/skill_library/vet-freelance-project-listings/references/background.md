@@ -11,6 +11,6 @@ A screened table (project key | listings | status | rate/remote per mirror | dec
 - Conflicting facts: confirm in writing.
 - Status unclear: contact the poster or skip.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Deutsche Rentenversicherung, status determination procedure (deutsche-rentenversicherung.de)
 - General operational and practitioner experience

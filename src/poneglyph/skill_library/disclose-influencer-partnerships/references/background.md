@@ -11,7 +11,7 @@ A creator brief (sections 1–7) with exact disclosure wording per platform and 
 - Unclear target market: identify the audience countries first, verify local advertising-disclosure rules, and flag any unresolved local requirements before publishing.
 - Claims about health or results: require evidence or drop them.
 
-## Sources (checked 2026-12-17)
+## Sources
 - FTC, Disclosures 101 for Social Media Influencers (ftc.gov/business-guidance)
 - FTC Endorsement Guides, 16 CFR Part 255 (ecfr.gov)
 - German UWG § 5a (gesetze-im-internet.de/uwg_2004/__5a.html)

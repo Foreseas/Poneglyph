@@ -11,7 +11,7 @@ Compressed images, before/after sizes, format choice and quality notes.
 - Transparency lost: use PNG/WebP/AVIF.
 - Colour shifts: keep colour profile or convert to sRGB.
 
-## Sources (checked 2026-12-18)
+## Sources
 - web.dev, image optimization and use WebP/AVIF (web.dev)
 - ImageMagick documentation (imagemagick.org)
 - Google WebP documentation (developers.google.com/speed/webp)

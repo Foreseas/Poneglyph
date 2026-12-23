@@ -4,7 +4,7 @@ description: "use this when evaluating or negotiating a commercial office, retai
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, real-estate, commercial-lease, negotiation, offices, contracts"
   example-task: "Create a negotiation checklist and term-sheet counter-proposal for a 3-year 120 m² office lease with index-linked rent."

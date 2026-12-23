@@ -4,7 +4,7 @@ description: "use this when attending loud concerts, clubs, or motorsports or us
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, hearing-protection, safety, diy, concerts, noise"
   example-task: "Insert disposable foam earplugs properly before operating a miter saw or choose high-fidelity musician earplugs for a 105 dB live concert."

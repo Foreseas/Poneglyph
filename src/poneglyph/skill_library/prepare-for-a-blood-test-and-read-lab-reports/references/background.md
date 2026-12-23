@@ -10,7 +10,7 @@ Prep checklist, draw timestamp/fasting status, units check, trend notes and 2–
 - Active suspected cardiac chest pain, fainting, severe shortness of breath or severe weakness: call emergency services immediately (do not wait for a routine callback); for a critical lab flag without emergency symptoms, contact the ordering clinic urgently.
 - Conflicting lab values without symptoms: ask the doctor whether a repeat confirmation draw is appropriate.
 
-## Sources (checked 2026-12-22)
+## Sources
 - MedlinePlus Guide to Understanding Lab Tests (https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/)
 - NHS Chest Pain Emergency Guidance (https://www.nhs.uk/symptoms/chest-pain/)
 - FDA safety communication on biotin interference with lab tests (fda.gov)

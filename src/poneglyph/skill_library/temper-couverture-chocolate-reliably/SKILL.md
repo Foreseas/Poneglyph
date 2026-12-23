@@ -4,7 +4,7 @@ description: "use this when coating pralines, molding chocolate bars, or making 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, baking, chocolate, tempering, pastry"
   example-task: "You want to dip homemade truffles in dark 70 % couverture chocolate so they set shiny and snappy at room temperature."

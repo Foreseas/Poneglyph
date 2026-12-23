@@ -4,7 +4,7 @@ description: "use this when you need to explore, join, aggregate or convert loca
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "duckdb, sql, data-analysis, parquet, csv"
   example-task: "Join a 2 GB CSV export with a Parquet lookup table and write monthly totals to Parquet."

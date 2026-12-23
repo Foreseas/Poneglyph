@@ -10,6 +10,6 @@ Immutable, auditable workflow dependencies resistant to upstream tag mutation.
 - Action fails to resolve after pinning: confirm you used the commit SHA (`git rev-parse <tag>^{commit}`), not the tag object hash.
 - Pinned SHAs go stale: pair SHA pinning with automated PR updates so security patches still flow.
 
-## Sources (checked 2026-12-23)
+## Sources
 - GitHub Docs: Secure Use Reference for GitHub Actions (https://docs.github.com/en/actions/reference/security/secure-use)
 - OpenSSF Scorecard Pinned-Dependencies Check (https://github.com/ossf/scorecard/blob/main/docs/checks.md#pinned-dependencies)

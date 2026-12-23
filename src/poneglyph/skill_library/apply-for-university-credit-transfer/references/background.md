@@ -10,6 +10,6 @@ Course-mapping table (source course, credits/grade, target module, outcome match
 - Old module handbook is no longer online: contact the previous department's examination office for an archived PDF from your enrollment year.
 - Credits are slightly lower (e.g. 4 vs 5 ECTS): propose bundling a related seminar or applying the credits to the free-elective pool.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Council of Europe / UNESCO, Lisbon Recognition Convention (coe.int)
 - HRK nexus (DE), Anerkennung von Studien- und Prüfungsleistungen (hrk-nexus.de)

@@ -4,7 +4,7 @@ description: "use this when an API endpoint or GraphQL resolver issues one datab
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, databases, orm, performance, sql, graphql"
   example-task: "Loading 50 orders triggers 51 SQL queries because each order template lazily fetches its customer row; collapse it to 2 queries."

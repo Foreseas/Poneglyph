@@ -4,7 +4,7 @@ description: "use this when a gravity-tank toilet continuously trickles, phantom
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, plumbing, diy, water-saving, toilet, repairs"
   example-task: "Stop a toilet that phantom-flushes every 10 minutes by running a dye test, replacing the warped rubber flapper, and setting the float water line."

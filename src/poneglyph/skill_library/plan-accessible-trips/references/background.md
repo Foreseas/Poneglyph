@@ -11,7 +11,7 @@ Needs list, accessibility checklist per transport and accommodation with answers
 - Assistance fails: complain to operator and national enforcement body.
 - Equipment damaged: document and claim.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Regulation (EC) No 1107/2006 on rights of disabled persons and persons with reduced mobility when travelling by air (eur-lex.europa.eu)
 - Deutsche Bahn Mobility Service Centre (bahn.de)
 - Regulation (EU) 2021/782 on rail passengers' rights (eur-lex.europa.eu)

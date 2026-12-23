@@ -10,6 +10,6 @@ Complete RFP document, requirements table, pricing sheet template, evaluation sc
 - Too few bids received: scope may be unclear or timeline too tight — ask declined vendors why.
 - Bids vary wildly in price: check for misunderstood scope or missing mandatory items.
 
-## Sources (checked 2026-12-20)
+## Sources
 - UK Government Commercial Function, Sourcing Playbook and RFP guidance (gov.uk)
 - CIPS procurement guidance (cips.org)

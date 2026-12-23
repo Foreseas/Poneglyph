@@ -10,6 +10,6 @@ Rehab adherence sheet: exercise cue table (sets/reps/tempo/target feel), daily c
 - Exercise causes lingering pain >24 hours later: pause that specific movement, drop load/range per your PT's guidance and message/bring the exact symptom note to your next visit.
 - Prescribed 12-exercise sheet feels overwhelming and gets skipped: ask your PT to prioritize the top 3–4 non-negotiable exercises so daily compliance hits >80 %.
 
-## Sources (checked 2026-12-20)
+## Sources
 - American Physical Therapy Association (APTA), Patient Rehab & Adherence Guides (choosept.com)
 - NHS (UK), Physiotherapy & Safe Home Exercise Recovery Guidance (nhs.uk)

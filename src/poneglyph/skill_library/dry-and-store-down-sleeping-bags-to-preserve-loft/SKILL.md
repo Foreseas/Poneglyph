@@ -4,7 +4,7 @@ description: "use this when airing out, washing, drying, and storing goose or du
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "outdoors, camping, gear, down, maintenance"
   example-task: "Air-dry and loft-store a 3-season 800-fill down sleeping bag after a damp 5-day backpacking trip."

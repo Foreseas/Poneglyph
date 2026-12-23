@@ -4,7 +4,7 @@ description: "use this when debugging why a Linux binary fails to open config fi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, linux, strace, debugging, syscalls"
   example-task: "Use filtered `strace -f -e trace=file` to discover which missing config path or EACCES permission causes a daemon to fail on startup."

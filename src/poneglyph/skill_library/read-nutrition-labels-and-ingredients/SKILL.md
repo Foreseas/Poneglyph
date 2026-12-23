@@ -4,7 +4,7 @@ description: "use this when comparing packaged foods at the supermarket using th
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, nutrition-labels, groceries, ingredients, food-shopping, consumer"
   example-task: "Compare three breakfast granolas using their nutrition tables and ingredient lists to pick the healthiest everyday option."

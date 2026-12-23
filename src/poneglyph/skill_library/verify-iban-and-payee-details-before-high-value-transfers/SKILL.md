@@ -4,7 +4,7 @@ description: "use this when sending a large irreversible bank transfer (e.g. apa
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, banking, security, sepa, fraud-prevention, payments"
   example-task: "You received a €12,000 PDF invoice by email with 'updated bank details'; verify the IBAN safely before sending an irreversible SEPA transfer."

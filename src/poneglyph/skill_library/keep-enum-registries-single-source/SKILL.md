@@ -4,7 +4,7 @@ description: "use this when adding or maintaining a set of known variants (parse
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, architecture, enums, refactoring, reliability"
   example-task: "Consolidate duplicated format name lists in CLI help, FromStr parsing, doctor checks and JSON schemas into one canonical ALL registry guarded by tests."

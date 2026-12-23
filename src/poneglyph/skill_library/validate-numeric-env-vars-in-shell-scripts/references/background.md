@@ -10,6 +10,6 @@ List of validated variables, regex, range, test cases with expected exit codes.
 - Legit large values rejected: widen the digit count deliberately, keep it bounded.
 - Script runs under sh not bash: [[ ]] fails; use case patterns.
 
-## Sources (checked 2026-12-21)
+## Sources
 - GNU Bash Reference Manual, Shell Arithmetic (gnu.org/software/bash/manual)
 - ShellCheck wiki, SC2004 and arithmetic notes (shellcheck.net)

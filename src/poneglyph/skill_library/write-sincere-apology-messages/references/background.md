@@ -10,5 +10,5 @@ Concise apology message ready to send, plus a check against non-apology phrases.
 - Potential legal or insurance claim (accident, major financial loss): check with a lawyer or insurer before admitting legal liability in writing.
 - Very serious breach: deliver the apology by phone or in person first, then follow up in writing.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Lewicki, Polin & Lount 2016, An exploration of the structure of effective apologies, Negotiation and Conflict Management Research 9(2)

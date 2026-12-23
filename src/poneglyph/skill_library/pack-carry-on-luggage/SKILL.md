@@ -4,7 +4,7 @@ description: "use this when packing hand luggage for a flight: airline size and 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, carry-on, packing-list, airport-security, liquids, batteries"
   example-task: "Pack for a 5-day city trip with carry-on only, including a laptop and power bank."

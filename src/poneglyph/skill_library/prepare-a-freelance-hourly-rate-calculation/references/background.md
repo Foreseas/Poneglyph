@@ -10,6 +10,6 @@ One-page rate worksheet: target net, overhead, tax buffer, billable hours, cost 
 - Client pushes back on hourly rate: offer a clearly scoped fixed-price package or phased milestone instead of discounting below your cost floor.
 - Utilization drops below 50 %: review lead pipeline and raise emergency cash reserve to 6 months of fixed costs.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Gewerbesteuergesetz (GewStG) § 11 Steuermesszahl und Freibetrag (https://www.gesetze-im-internet.de/gewstg/__11.html)
 - BMWK Existenzgründungsportal: Stundensatzkalkulation (https://www.existenzgruendungsportal.de/)

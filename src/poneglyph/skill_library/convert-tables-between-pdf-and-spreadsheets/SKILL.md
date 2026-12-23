@@ -4,7 +4,7 @@ description: "use this when you need to extract structured tables from digital P
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, pdf-tables, data-extraction, spreadsheet, power-query, tabula"
   example-task: "Extract a 12-page supplier price list from a digital PDF into Excel and verify all row counts."

@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "error-tracking, sentry, source-maps, sampling, grouping, data-scrubbing"
   example-task: "Group checkout crashes across releases and show original source lines without sending customer data."

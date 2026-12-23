@@ -10,6 +10,6 @@ Root-cause diagnosis (chain/SAN/expiry/SNI/trust-store) and verified `Verify ret
 - Expired certificate on an automated Let's Encrypt host: check renewal timer/cron logs, port 80/DNS challenge reachability, and reload the web server after renewal.
 - Cross-signed legacy chain fails on old clients: verify preferred chain settings with your CA.
 
-## Sources (checked 2026-12-23)
+## Sources
 - OpenSSL Documentation, `openssl-s_client(1)` (https://docs.openssl.org/3.5/man1/openssl-s_client/)
 - IETF RFC 8446 (TLS 1.3) & RFC 6066 (SNI) (https://datatracker.ietf.org/doc/html/rfc8446 ; https://datatracker.ietf.org/doc/html/rfc6066)

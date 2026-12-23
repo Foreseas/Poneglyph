@@ -4,7 +4,7 @@ description: "use this when a consumer in Germany wants to end a subscription or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, cancellation, subscription, consumer-contract, notice-period, letter"
   example-task: "Cancel a gym contract signed in 2023 with a 12-month initial term; when can I leave and how?"

@@ -11,7 +11,7 @@ The cleaned table plus a cleaning log (step | column | rule | rows affected) and
 - Duplicates with conflicting data: keep both, flag for a person to decide.
 - Very large files: use Power Query or a database instead of formulas.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Support, top ten ways to clean your data (support.microsoft.com)
 - Microsoft Learn, Power Query documentation (learn.microsoft.com/power-query)
 - Microsoft Support, Excel specifications and limits (precision 15 digits)

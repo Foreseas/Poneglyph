@@ -4,7 +4,7 @@ description: "use this when adding FOREIGN KEY, CHECK, or NOT NULL constraints t
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, postgresql, databases, migrations, zero-downtime, sql"
   example-task: "You need to add a NOT NULL constraint and a foreign key to a 50-million-row `orders` table in production without downtime."

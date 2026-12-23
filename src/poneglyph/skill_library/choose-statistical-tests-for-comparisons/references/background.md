@@ -15,7 +15,7 @@ Test choice, justification by outcome type and design, assumption checks (plots,
 - Clustered data (pupils in classes, patients in clinics): ordinary tests understate uncertainty; use mixed models or cluster-level analysis.
 - Likert scales summed over many items can be treated as roughly continuous; single items are ordinal.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Wasserstein and Lazar (2016), The ASA Statement on p-Values, The American Statistician.
 - Delacre, Lakens and Leys (2017), Why psychologists should by default use Welch's t-test.
 - Divine et al. (2018), The Wilcoxon-Mann-Whitney procedure fails as a test of medians.

@@ -4,7 +4,7 @@ description: "use this when you estimate how big a market is for a business idea
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, market-sizing, tam-sam-som, research, business-plan, estimation"
   example-task: "Estimate the market for a dog-walking app in German cities with over 100,000 inhabitants."

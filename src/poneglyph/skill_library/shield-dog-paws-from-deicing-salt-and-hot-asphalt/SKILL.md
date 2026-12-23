@@ -4,7 +4,7 @@ description: "use this when walking a dog on winter sidewalks treated with rock 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dogs, walking, winter, summer, safety"
   example-task: "Protect a city dog's paw pads in January with food-safe paw wax before walks and lukewarm towel-rinsing afterward to prevent salt burns and ingestion."

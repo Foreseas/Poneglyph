@@ -4,7 +4,7 @@ description: "use this when you review a pull request or merge request from a co
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "code-review, pull-request, collaboration, quality, git, engineering"
   example-task: "Review a 400-line PR that adds a payment retry feature and write the comments."

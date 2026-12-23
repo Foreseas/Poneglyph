@@ -11,6 +11,6 @@ A table per objective: KR | baseline | target | data source | owner | initiative
 - Outcome outside the team's influence: pick a leading indicator they control.
 - Conflicting OKRs across teams: resolve in a joint review before the period starts.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Google re:Work, set goals with OKRs (rework.withgoogle.com)
 - John Doerr, Measure What Matters (whatmatters.com resources)

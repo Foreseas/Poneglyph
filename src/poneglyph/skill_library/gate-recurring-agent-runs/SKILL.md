@@ -4,7 +4,7 @@ description: "use this when a scheduled job or recurring AI agent run is expensi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "automation, scheduled-jobs, cost-control, ai-agents, heartbeat, polling"
   example-task: "An hourly agent summarises new issues but usually there are none; cut its cost without losing alerts."

@@ -4,7 +4,7 @@ description: "use this when a houseplant's roots circle tightly out of drainage 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, houseplants, repotting, plant-care, indoor-gardening"
   example-task: "Your indoor ficus and pothos dry out every two days with roots poking through the bottom; repot them cleanly in spring."

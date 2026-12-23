@@ -10,6 +10,6 @@ Formal minutes in the order above, or team notes with the table sections; an act
 - Transcript is ambiguous about a vote result: mark it "[result to be confirmed]" and list it as a question; never guess a result.
 - Legal requirements for company or association minutes (signatures, attendance, retention): follow the bylaws and applicable law first.
 
-## Sources (checked 2026-12-13)
+## Sources
 - Robert's Rules of Order, official FAQ (minutes record what was done, not what was said; RONR 12th ed. 48:2): https://robertsrules.com/frequently-asked-questions/
 - Robert's Rules of Order Newly Revised, 12th edition, section 48 (content of the minutes).

@@ -4,7 +4,7 @@ description: "use this when financing a 2–12 month sabbatical, unpaid leave or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, sabbatical, career-break, budgeting, insurance, planning"
   example-task: "Build a 6-month sabbatical financial plan, health-insurance continuity check and tax-year timing comparison for a German salaried employee."

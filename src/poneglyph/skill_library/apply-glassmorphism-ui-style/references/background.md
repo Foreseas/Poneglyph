@@ -11,7 +11,7 @@ Token table, the CSS with fallback, a contrast table listing text color, tint, w
 - Forced colors (Windows High Contrast): backgrounds and shadows are replaced; borders keep the panel edge visible, so do not remove the border.
 - Low-end mobile jank: drop the blur in a media query or for long lists and keep the tint.
 
-## Sources (checked 2026-12-13)
+## Sources
 - MDN backdrop-filter (Baseline 2024, newly available since September 2024): https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter
 - MDN prefers-reduced-transparency (limited availability, experimental): https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency
 - WCAG 2.2 SC 1.4.3, 1.4.11 and Understanding Focus Appearance: https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html

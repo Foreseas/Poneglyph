@@ -4,7 +4,7 @@ description: "use this when preparing a house exterior, garden, hoses, outdoor f
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, winterizing, plumbing, gardening, maintenance, frost"
   example-task: "Build an autumn freeze-prevention checklist for a detached home with two outdoor faucets, a drip-irrigation line and potted Mediterranean plants."

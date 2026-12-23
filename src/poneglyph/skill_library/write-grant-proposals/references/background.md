@@ -11,6 +11,6 @@ A proposal outline or draft following the call's section order, plus a complianc
 - Eligibility unclear: contact the programme officer before writing.
 - Budget rules ambiguous: quote the rule and flag the item.
 
-## Sources (checked 2026-12-17)
+## Sources
 - NIH, write your application (grants.nih.gov)
 - European Commission Funding & Tenders Portal, proposal templates and evaluation criteria (ec.europa.eu/info/funding-tenders)

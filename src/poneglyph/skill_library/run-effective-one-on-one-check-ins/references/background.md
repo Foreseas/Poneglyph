@@ -10,6 +10,6 @@ Shared 1:1 running-doc template (recurring sections, monthly career check-in pro
 - Direct report always says 'everything is fine, nothing on the agenda': bring 2 specific observations or forward-looking questions (upcoming project risks, team friction, skill goals) to spark real conversation.
 - Manager has urgent critical feedback: deliver it promptly and privately using clear behavioral examples rather than hiding it inside casual small talk.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Lara Hogan, Resilient Management — 1:1 Meeting Guide (larahogan.me)
 - Harvard Business Review, How to Make Your One-on-Ones with Employees More Productive (hbr.org)

@@ -4,7 +4,7 @@ description: "use this when Kubernetes pods must resolve private corporate domai
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, kubernetes, coredns, dns, networking"
   example-task: "Add a dedicated `corp.internal:53` Corefile server block with `forward . 10.20.0.53 10.20.0.54` and `cache 30` in `kube-system/coredns`."

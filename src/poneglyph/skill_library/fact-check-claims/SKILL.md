@@ -4,7 +4,7 @@ description: "use this when you need to verify a statement, statistic, quote, im
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, fact-check, verification, sources, misinformation, statistics"
   example-task: "Check whether the claim 'Germans drink 150 litres of coffee per year on average' is accurate."

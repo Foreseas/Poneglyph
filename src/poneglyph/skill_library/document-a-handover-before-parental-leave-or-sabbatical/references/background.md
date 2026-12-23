@@ -10,6 +10,6 @@ Master handover doc with named interim owners, verified access transfers, stakeh
 - No single replacement hired yet: escalate to your manager 3+ weeks out to explicitly assign each item to an existing teammate or mark it paused.
 - Leave starts unexpectedly early: keep the master handover doc live and updated weekly from week −6 onward.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Harvard Business Review / CIPD, Managing Parental Leave and Extended Absence Handovers guidance (cipd.org)
 - Atlassian Team Playbook, Role & Responsibility Handover documentation practices (atlassian.com/team-playbook)

@@ -4,7 +4,7 @@ description: "use this when taking notes during a work or project meeting and tu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, meetings, notes, communication, project-management, workplace"
   example-task: "Your weekly project sync ends with vague agreement and nothing moves by next Tuesday; switch to a structured Decisions + Owners + Dates summary."

@@ -4,7 +4,7 @@ description: "use this when multiplying common tropical houseplants (pothos, phi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, houseplants, propagation, cuttings, indoor-gardening"
   example-task: "Your leggy pothos and monstera vines need trimming and you want to root 6 healthy cuttings and transition them to soil without rot."

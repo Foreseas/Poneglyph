@@ -11,6 +11,6 @@ A documented 1-line naming schema, 5 concrete examples, and a verified batch of 
 - Multiple files share the same date and type—append a zero-padded sequence (`_001`, `_002`) or short descriptor.
 - macOS/Windows case-insensitivity collisions—note that lowercasing existing mixed-case files (e.g., `Report.pdf` and `report.pdf`) can itself create target collisions, so check for case-folded duplicates before running batch renames.
 
-## Sources (checked 2026-12-23)
+## Sources
 - ISO 8601 Date and Time Format Standard: https://www.iso.org/iso-8601-date-and-time-format.html
 - Stanford Libraries — Data Best Practices: Name Files: https://guides.library.stanford.edu/data-best-practices/name-files

@@ -11,6 +11,6 @@ A per-stage table (calls | refusals | empty | parse errors), the shared context 
 - Logs contain secrets: redact before storing; never log raw credentials.
 - Refusal rate unchanged: test the stage in isolation with a minimal prompt.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Model providers' usage policies and system-prompt documentation (vendor docs, accessed 2026-12-17)
 - OWASP Logging Cheat Sheet (cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)

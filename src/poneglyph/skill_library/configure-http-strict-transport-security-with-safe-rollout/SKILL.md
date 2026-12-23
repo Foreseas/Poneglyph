@@ -4,7 +4,7 @@ description: "use this when enabling HTTP Strict Transport Security (HSTS) on a 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, security, https, hsts, tls, web"
   example-task: "You want to enable HSTS with `includeSubDomains` and preload on `example.com`, but need to ensure no legacy subdomain still relies on plain HTTP."

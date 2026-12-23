@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, sql, window-functions, row-number, running-total, lag-lead, top-n-per-group, analytics-sql, fensterfunktionen"
   example-task: "LAST_VALUE(price) OVER (PARTITION BY product ORDER BY changed_at) returns the current row's price instead of the latest, and our running total jumps on days with two orders. Fix both queries."

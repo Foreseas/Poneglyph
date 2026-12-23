@@ -4,7 +4,7 @@ description: "use this when a digital or dial kitchen meat/candy thermometer giv
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, food-safety, thermometer, calibration, cooking, accuracy"
   example-task: "Test a digital probe thermometer in a proper crushed-ice slush bath and verify whether it needs a +/-1 C calibration offset before roasting poultry."

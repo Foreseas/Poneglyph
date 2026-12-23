@@ -4,7 +4,7 @@ description: "use this when cooking basmati, jasmine, or Japanese short-grain ri
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, rice, grains, fundamentals, stovetop"
   example-task: "Your stovetop basmati rice always comes out mushy on top and scorched on the bottom; dial in rinsing, exact water ratio, low-heat simmer, and steam rest."

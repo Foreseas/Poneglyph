@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 19/20 vs 19/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, aufbewahrungsfristen, record-retention, buchungsbelege, gobd, e-rechnung, archivierung, belege-aufbewahren, bookkeeping"
   example-task: "A small online shop wants to shred all paper receipts, invoices and bank statements from before 2017 and asks which boxes it may throw away at the start of 2027."

@@ -4,7 +4,7 @@ description: "use this when clearing photos, illustrations, music, video clips, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "media, copyright, licensing, creative-commons, permissions, publishing"
   example-task: "Create a media-clearance log and Creative Commons attribution checklist for a commercial online course using 30 third-party photos and 4 audio tracks."

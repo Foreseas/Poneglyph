@@ -4,7 +4,7 @@ description: "use this when preparing a car for freezing winter weather and high
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, car, winter, safety, emergency-prep, travel"
   example-task: "Temperatures are dropping to -10 °C next week; check your 4-year-old 12V battery and assemble a compact trunk winter emergency kit."

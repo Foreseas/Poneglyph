@@ -4,7 +4,7 @@ description: "use this when diagnosing CPU hotspots and excessive heap allocatio
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "performance, rust, profiling, memory, cargo"
   example-task: "Profile a slow Rust JSON parser in release+debug mode to eliminate 4 million redundant `String` heap allocations."

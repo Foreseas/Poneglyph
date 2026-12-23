@@ -4,7 +4,7 @@ description: "use this when building an online registration, intake, booking or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, online-forms, intake-form, registration, branching, data-collection"
   example-task: "Build a workshop registration form with dietary options, invoice fields only for business attendees, and a clear privacy notice."

@@ -4,7 +4,7 @@ description: "use this when a bought product is faulty or breaks and the buyer w
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, warranty, consumer-rights, defective-product, complaint-letter, refund"
   example-task: "My 14-month-old laptop's screen flickers; write the claim to the online shop."

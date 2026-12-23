@@ -4,7 +4,7 @@ description: "use this when choosing between 3–8 complex options with competin
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, decision-matrix, multi-criteria, trade-offs, comparison, strategy"
   example-task: "Compare four apartments using weighted criteria for commute, rent, light, size and noise."

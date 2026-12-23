@@ -11,6 +11,6 @@ Threshold table (threshold | current statutory limit | consequence), conservativ
 - Complex multi-income situation (employment + side business): consult a tax adviser.
 - Actual income jumps later: set aside a tax reserve and request a prepayment update.
 
-## Sources (checked 2026-12-20)
+## Sources
 - National tax authority guidance on advance payments and registration questionnaires (e.g. elster.de, bundesfinanzministerium.de, irs.gov)
 - General small-business accounting and administrative practice

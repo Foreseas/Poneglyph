@@ -11,6 +11,6 @@ A setup checklist, library structure, chosen style, and how citations are insert
 - Wrong style details: check the style against the target guideline or journal instructions.
 - Sync storage full: use linked files or a WebDAV option.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Zotero documentation (zotero.org/support)
 - Citation Style Language and style repository (citationstyles.org)

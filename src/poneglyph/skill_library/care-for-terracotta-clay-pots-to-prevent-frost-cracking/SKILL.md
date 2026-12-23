@@ -4,7 +4,7 @@ description: "use this when cleaning mineral salts off porous terracotta garden 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, terracotta, containers, winterizing, plant-care"
   example-task: "Clean white salt crust off patio terracotta pots and winterize them before the first hard freeze."

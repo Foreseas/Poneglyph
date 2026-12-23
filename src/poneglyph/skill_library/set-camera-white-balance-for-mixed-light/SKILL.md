@@ -4,7 +4,7 @@ description: "use this when photos or videos look orange, blue or green because 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, white-balance, color-temperature, lighting, video"
   example-task: "Shoot an indoor portrait lit by a window and a 2700 K ceiling lamp without orange skin."

@@ -4,7 +4,7 @@ description: "use this when you commute to a first workplace in Germany and want
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, tax-return, germany, commuting, deductions"
   example-task: "Compute the deduction for 22 km one-way, 200 office days a year."

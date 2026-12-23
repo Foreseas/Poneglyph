@@ -10,6 +10,6 @@ Printable on-site inspection scorecard (documents, exterior, engine/fluids, inte
 - Seller refuses an independent mechanic inspection or test drive: walk away — reputable sellers allow a buyer-paid check.
 - Dealer sells 'on behalf of a customer' (im Kundenauftrag) to bypass statutory dealer warranty: factor the loss of dealer Gewährleistung directly into the price or skip.
 
-## Sources (checked 2026-12-20)
+## Sources
 - ADAC (DE), Gebrauchtwagen-Checkliste und Kaufvertrag (adac.de)
 - Federal Trade Commission (US), Buying a Used Car (consumer.ftc.gov)

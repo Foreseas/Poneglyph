@@ -4,7 +4,7 @@ description: "use this when preparing oranges, grapefruits, or blood oranges for
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, knife-skills, citrus, fruit, cooking"
   example-task: "Cut a navel orange into clean, membrane-free supremes over a bowl and squeeze the leftover membranes for vinaigrette juice."

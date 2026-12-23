@@ -4,7 +4,7 @@ description: "use this when flying internationally with prescription drugs, cont
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, travel, medication, customs, flights"
   example-task: "Prepare original labeled bottles, a signed physician letter, and destination controlled-substance clearance for a 3-week flight to Japan and Singapore."

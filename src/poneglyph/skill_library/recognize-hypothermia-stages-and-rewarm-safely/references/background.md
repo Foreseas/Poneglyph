@@ -11,7 +11,7 @@ Assessed stage, EMS called if moderate/severe, wet layers replaced with dry grou
 - No warm compresses available outdoors—use dry insulation wrap ('hypothermia wrap' with vapor barrier) and shelter from wind while awaiting rescue.
 - Concurrent frostbite on fingers/toes—do NOT thaw frostbitten limbs if there is any chance of refreezing before reaching definitive shelter.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CDC Prevent Hypothermia and Frostbite First Aid: https://www.cdc.gov/winter-weather/prevention/index.html
 - NHS Hypothermia Symptoms and Emergency Care: https://www.nhs.uk/conditions/hypothermia/
 - MedlinePlus Hypothermia Patient and First Aid Guide: https://medlineplus.gov/hypothermia.html

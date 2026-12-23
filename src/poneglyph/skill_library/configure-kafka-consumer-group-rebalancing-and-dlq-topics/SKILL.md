@@ -4,7 +4,7 @@ description: "use this when configuring Apache Kafka consumers to prevent stop-t
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "backend, kafka, messaging, reliability, distributed-systems"
   example-task: "Switch a slow-processing Kafka consumer group to CooperativeStickyAssignor, tune poll intervals, and route poison pills to a DLQ."

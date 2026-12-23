@@ -4,7 +4,7 @@ description: "use this when recording video on a camera and spoken audio separat
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "video, audio, filmmaking, syncing, production, editing"
   example-task: "Record a two-camera interview with an external Zoom/Tascam recorder and sync all tracks to exact frame accuracy in post without audio drift."

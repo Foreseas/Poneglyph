@@ -4,7 +4,7 @@ description: "use this when closing a monthly bookkeeping cycle for a solo or sm
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, bookkeeping, reconciliation, accounting, finance"
   example-task: "It is the 3rd of the month and you want to reconcile last month's business checking account and credit card statements before sending files to your tax advisor."

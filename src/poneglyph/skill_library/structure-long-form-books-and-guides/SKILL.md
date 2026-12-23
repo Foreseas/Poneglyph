@@ -4,7 +4,7 @@ description: "use this when planning and drafting a non-fiction book, comprehens
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, books, non-fiction, outlining, editing, long-form"
   example-task: "Create a 10-chapter book outline, chapter template and revision-pass plan for a 35,000-word practical guide on bootstrapping small software businesses."

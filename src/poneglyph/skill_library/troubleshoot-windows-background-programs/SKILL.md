@@ -4,7 +4,7 @@ description: "use this when a Windows PC behaves oddly because of something runn
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "it-support, windows, autostart, scheduled-tasks, troubleshooting, processes"
   example-task: "Typing works but movement keys do nothing in a game; find the background tool that interferes."

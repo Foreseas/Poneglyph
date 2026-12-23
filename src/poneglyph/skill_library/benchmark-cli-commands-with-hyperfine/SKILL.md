@@ -4,7 +4,7 @@ description: "use this when you need to compare the runtime of command-line tool
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "benchmarking, hyperfine, performance, cli, measurement"
   example-task: "Compare two compression settings on a 2 GB log file and report mean, stddev and speedup."

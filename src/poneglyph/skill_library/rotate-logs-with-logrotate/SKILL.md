@@ -4,7 +4,7 @@ description: "use this when application log files on a Linux server grow without
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "linux, logging, logrotate, sysadmin, disk-hygiene"
   example-task: "Rotate /var/log/myapp/*.log daily, keep 14 compressed copies and reopen logs without downtime."

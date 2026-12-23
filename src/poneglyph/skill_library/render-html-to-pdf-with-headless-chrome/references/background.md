@@ -11,7 +11,7 @@ The page.pdf options, the print CSS block, the wait strategy, the container font
 - Header text missing: margins too small or font-size not set in the template.
 - Very long tables become slow or crash: paginate the data server-side or split into several documents and merge.
 
-## Sources (checked 2026-12-14)
+## Sources
 - Chrome DevTools Protocol: Page.printToPDF.
 - Puppeteer API: Page.pdf and PDFOptions; Playwright API: page.pdf.
 - MDN: @page, break-inside, break-before, print-color-adjust; Chrome 131 release notes (CSS page margin boxes).

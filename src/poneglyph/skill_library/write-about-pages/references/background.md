@@ -11,6 +11,6 @@ About page copy with headline options, sections, proof points with sources, team
 - Multiple audiences: prioritise the main one and link others.
 - Regulated professions: include mandatory information (imprint, chamber membership).
 
-## Sources (checked 2026-12-18)
+## Sources
 - Nielsen Norman Group, about us information on websites (nngroup.com)
 - GOV.UK content design guidance (gov.uk/guidance/content-design)

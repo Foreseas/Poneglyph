@@ -10,6 +10,6 @@ Identified config origin + hook script responsible for trailers, verified `git l
 - Global config is read-only in a container: override only for your authorized repo workflow via `git -c core.hooksPath=...` if policy allows, or escalate to platform maintainers.
 - Already-pushed commits contain unwanted trailers: coordinate before rewriting history—never force-push shared branches without team approval.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Git Official Documentation, `githooks(5)` & `git-config(1)` (https://git-scm.com/docs/githooks ; https://git-scm.com/docs/git-config)
 - Git Official Documentation, `git-interpret-trailers(1)` (https://git-scm.com/docs/git-interpret-trailers)

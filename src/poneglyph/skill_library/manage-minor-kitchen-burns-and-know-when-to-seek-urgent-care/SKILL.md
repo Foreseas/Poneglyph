@@ -4,7 +4,7 @@ description: "use this when someone gets a minor thermal scald or pan burn in th
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, burns, kitchen, safety, emergency"
   example-task: "Give immediate safe first-aid steps for a 3 cm superficial steam scald on a forearm and clearly list the burn red flags requiring emergency medical care."

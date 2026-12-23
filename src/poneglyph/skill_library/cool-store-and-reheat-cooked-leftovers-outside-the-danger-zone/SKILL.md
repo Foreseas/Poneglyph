@@ -4,7 +4,7 @@ description: "use this when batch-cooking stews, rice, pasta, or roasted meats a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, food-safety, leftovers, cooking, storage, hygiene"
   example-task: "Safely cool a 5-liter pot of chicken curry and steamed rice for weekly meal prep without warming up your refrigerator or risking foodborne toxins."

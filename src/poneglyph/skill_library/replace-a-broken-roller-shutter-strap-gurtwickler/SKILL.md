@@ -4,7 +4,7 @@ description: "use this when a manual European exterior roller shutter strap (Rol
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, windows, repair, shutters, maintenance"
   example-task: "Your bedroom roller shutter strap snapped and the shutter dropped shut; install a new 23 mm strap and re-tension the wall winder safely."

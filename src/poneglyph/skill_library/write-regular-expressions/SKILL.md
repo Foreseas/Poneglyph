@@ -4,7 +4,7 @@ description: "use this when you write, read or debug a regular expression to fin
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "programming, regex, regular-expressions, text-processing, pattern-matching, debugging"
   example-task: "Write a regex that extracts ISO dates (YYYY-MM-DD) from log lines."

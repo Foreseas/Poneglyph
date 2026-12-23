@@ -4,7 +4,7 @@ description: "use this when assembling a personal or family health binder and em
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, medical-records, vaccinations, emergency, organization, personal-admin"
   example-task: "Build a 1-page emergency medical summary template and digital folder structure for tracking family lab results and vaccinations."

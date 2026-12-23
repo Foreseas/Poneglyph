@@ -4,7 +4,7 @@ description: "use this when configuring a build pipeline so compiling the same s
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, reproducible-builds, security, supply-chain, ci, build-systems"
   example-task: "Make a Go + Docker release build reproducible across two independent CI runners and verify identical SHA-256 digests."

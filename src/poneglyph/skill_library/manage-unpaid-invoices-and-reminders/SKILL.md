@@ -4,7 +4,7 @@ description: "use this when a business customer or client has not paid an invoic
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, invoicing, payment-reminders, dunning, cash-flow, receivables"
   example-task: "Write a 3-step payment reminder sequence for a B2B invoice that is 14 days overdue."

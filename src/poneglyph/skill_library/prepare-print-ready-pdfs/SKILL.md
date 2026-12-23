@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "print-production, print-pdf, bleed, crop-marks, pdf-x, cmyk, preflight, flyer, prepress, druckdaten, beschnitt"
   example-task: "Our bakery flyer in A5 comes back from the online printer with white edges and dull blue; set up the file so the reprint is right."

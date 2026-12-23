@@ -4,7 +4,7 @@ description: "use this when cleaning messy bank, CRM, e-commerce or ERP CSV expo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "data, csv, cleaning, reconciliation, spreadsheets, etl"
   example-task: "Clean three monthly European bank CSV exports (semicolon-delimited, comma decimals, Latin-1 encoding) and reconcile totals before accounting import."

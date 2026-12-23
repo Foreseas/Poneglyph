@@ -10,7 +10,7 @@ Verified split-horizon CoreDNS routing resolving private corporate zones via int
 - CoreDNS pods enter `CrashLoopBackOff` with `Loop detected`: upstream resolver is bouncing queries back to CoreDNS—fix the upstream forwarder or point to a non-looping VPC resolver IP.
 - Private domain queries return `SERVFAIL` or timeout: check VPC security groups/firewalls for UDP+TCP 53 from cluster node/pod CIDRs to the private DNS servers.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Kubernetes Official Documentation: Customizing DNS Service (CoreDNS ConfigMap) (https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/)
 - CoreDNS Official Manual: forward Plugin Specification (https://coredns.io/plugins/forward/)
 - CoreDNS Manual: Corefile Syntax & Plugins (https://coredns.io/manual/plugins/)

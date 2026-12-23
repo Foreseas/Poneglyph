@@ -4,7 +4,7 @@ description: "use this when tightening the security blast radius of a Linux syst
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, linux, systemd, security, hardening, ops"
   example-task: "A network-facing daemon runs as root in a systemd unit; apply least-privilege sandboxing directives and verify with `systemd-analyze security`."

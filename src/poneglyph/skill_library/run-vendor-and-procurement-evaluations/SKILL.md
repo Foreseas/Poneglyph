@@ -4,7 +4,7 @@ description: "use this when selecting a software, service or equipment supplier 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, procurement, vendor-selection, evaluation, decision-making, tco"
   example-task: "Build a weighted vendor scoring matrix and 3-year TCO comparison to choose between three payroll SaaS providers."

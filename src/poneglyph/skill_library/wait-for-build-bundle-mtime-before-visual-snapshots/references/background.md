@@ -10,6 +10,6 @@ Visual snapshots verified to reflect the newly built artifact received by the br
 - Artifact mtime never advances before timeout: check bundler stderr/logs for syntax or type errors that prevented emitting a new bundle.
 - Filesystem has 1-second mtime granularity: fall back to comparing SHA-256 hashes before and after the edit.
 
-## Sources (checked 2026-12-23)
+## Sources
 - POSIX `stat(2)` st_mtim specification (https://pubs.opengroup.org/onlinepubs/9699919799/functions/stat.html)
 - Playwright Visual Comparisons Best Practices (https://playwright.dev/docs/test-snapshots)

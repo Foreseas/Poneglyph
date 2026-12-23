@@ -11,6 +11,6 @@ An SOP document following the structure, with a one-page checklist version for d
 - Regulated process (food, health, finance): include the legal requirements and get them reviewed.
 - Process changes often: keep it short and link to living details.
 
-## Sources (checked 2026-12-17)
+## Sources
 - ISO 9001:2015, clause 7.5 documented information (iso.org)
 - Atul Gawande, The Checklist Manifesto (2009)

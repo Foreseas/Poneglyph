@@ -4,7 +4,7 @@ description: "use this when choosing an open-source licence for a new public rep
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "legal, open-source, licensing, spdx, mit, apache-2, gpl"
   example-task: "Choose between MIT, Apache-2.0 and GPL-3.0 for a new CLI library and add LICENSE and SPDX headers."

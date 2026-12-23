@@ -4,7 +4,7 @@ description: "use this when partners, spouses or flatmates want a fair, transpar
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, shared-finances, couples, flatmates, bill-splitting, household"
   example-task: "Set up a fair shared expense system for a couple where one partner earns 60 % of household income and the other 40 %."

@@ -11,7 +11,7 @@ Server-side filters (Gmail Filters, Exchange/Outlook server-side rules, Fastmail
 - Filter order conflicts in Outlook/Sieve—enable 'Stop processing more rules' on high-priority rules so alerts do not get moved twice.
 - You never check the `Newsletters` folder—unsubscribe from anything unread after 30 days rather than hoarding it.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Google Support Create Rules to Filter Your Emails in Gmail: https://support.google.com/mail/answer/6579
 - Microsoft Support — Manage Email Messages by Using Rules in Outlook: https://support.microsoft.com/en-us/outlook/mail/manage-email-messages-by-using-rules-in-outlook
 - IETF RFC 5228 Sieve Email Filtering Language: https://datatracker.ietf.org/doc/html/rfc5228

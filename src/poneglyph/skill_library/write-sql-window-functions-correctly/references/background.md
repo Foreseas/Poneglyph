@@ -16,7 +16,7 @@ Corrected SQL, a sentence on why the old result was wrong, a tiny sample table s
 - Huge partitions with unbounded frames: memory and spill; pre-aggregate.
 - Results differ between databases: compare default NULL order and frame support first.
 
-## Sources (checked 2026-12-17)
+## Sources
 - PostgreSQL documentation, Window Functions tutorial, Window Function Calls, Window Functions list.
 - Microsoft Learn, SELECT - OVER clause (Transact-SQL).
 - MySQL 8.0 Reference Manual, Window Functions.

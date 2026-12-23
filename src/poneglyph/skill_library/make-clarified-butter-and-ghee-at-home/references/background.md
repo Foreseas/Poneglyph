@@ -10,6 +10,6 @@ Clear, golden butterfat (~75–80 % yield by weight) stored dry in a sealed glas
 - Cloudy or grainy appearance after cooling: normal **fat crystallization** often causes cloudiness as ghee solidifies; if residual water or milk solids also slipped through, keep refrigerated and use promptly.
 - Bitter, dark-brown taste: milk solids burned; discard rather than using for delicate dishes.
 
-## Sources (checked 2026-12-23)
+## Sources
 - USDA FSIS Safe Food Handling & Dairy Storage Guidance (https://www.fsis.usda.gov/)
 - Harold McGee, On Food and Cooking — Clarified Butter and Ghee rendering process

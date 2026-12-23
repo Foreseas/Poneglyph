@@ -4,7 +4,7 @@ description: "use this when an application stores data in SQLite and you need to
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "sqlite, database-migrations, schema, data-safety, backend"
   example-task: "Change a column type and add a NOT NULL constraint in a SQLite database shipped with a desktop app."

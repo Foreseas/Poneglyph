@@ -11,6 +11,6 @@ Pre-chat 1-page prep sheet (60-sec intro + 5 tailored questions), on-time 30-min
 - Conversation goes quiet after a short answer—pivot to concrete stories ('What was the hardest project trade-off you navigated last quarter?').
 - Mentor unexpectedly offers to refer you—accept gratefully, ask what format they prefer, and send a crisp 3-bullet summary + resume they can forward effortlessly.
 
-## Sources (checked 2026-12-23)
+## Sources
 - UC Berkeley Career Engagement Informational Interviewing Guide: https://career.berkeley.edu/start-exploring/informational-interviews/
 - MIT Career Advising & Professional Development — Professional Correspondence Samples: https://capd.mit.edu/resources/professional-correspondence-samples/

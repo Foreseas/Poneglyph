@@ -4,7 +4,7 @@ description: "use this when preparing a starting cash drawer (float), denominati
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, retail, cash, events, operations"
   example-task: "Assemble a EUR 150 coin-and-note float for a weekend craft market stall selling items priced EUR 5 to EUR 45."

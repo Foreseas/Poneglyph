@@ -4,7 +4,7 @@ description: "use this when a Linux daemon or container exits suddenly with SIGK
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, linux, oom-killer, cgroups, troubleshooting"
   example-task: "Inspect dmesg, journalctl, and cgroup v2 memory.events after a worker container dies with exit code 137."

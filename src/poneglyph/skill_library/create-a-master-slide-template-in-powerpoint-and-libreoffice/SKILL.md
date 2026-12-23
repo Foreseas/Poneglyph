@@ -4,7 +4,7 @@ description: "use this when building a reusable slide master template with consi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, presentations, powerpoint, libreoffice, templates"
   example-task: "Build a 16:9 widescreen slide master with title, two-column, and section-divider layouts for recurring quarterly decks."

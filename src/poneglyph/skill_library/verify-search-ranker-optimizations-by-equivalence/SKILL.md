@@ -4,7 +4,7 @@ description: "use this when speeding up a search index, scorer, tokenizer or ran
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, search, performance, testing, equivalence"
   example-task: "Add a lazy substring pre-check and precomputed stem table to an in-memory search ranker and prove zero score drift across every indexed token pair including umlauts and ß."

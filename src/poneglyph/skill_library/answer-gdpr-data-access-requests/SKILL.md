@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, gdpr, dsgvo, auskunftsersuchen, data-subject-access-request, art-15, datenauskunft, privacy, auskunft-personenbezogene-daten"
   example-task: "A small online shop gets an email from a former customer demanding all data held about her within 7 days, threatening a complaint; the shop does not know where to start."

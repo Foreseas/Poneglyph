@@ -4,7 +4,7 @@ description: "use this when you create or repair a fillable PDF form with text f
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, pdf-forms, fillable, acroform, forms, accessibility"
   example-task: "Turn a membership application PDF into a fillable form with name, address, check boxes and a date field."

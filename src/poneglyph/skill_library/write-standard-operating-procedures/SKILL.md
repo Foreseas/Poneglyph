@@ -4,7 +4,7 @@ description: "use this when documenting a recurring process as a standard operat
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, sop, process-documentation, work-instructions, operations, checklist"
   example-task: "Write an SOP for opening and closing a small café, including cash and hygiene steps."

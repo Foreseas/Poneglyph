@@ -4,7 +4,7 @@ description: "use this when running a structured 45-to-60-minute remote team ret
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, retrospective, facilitation, remote-work, teamwork"
   example-task: "Run a 50-minute remote retrospective for an 8-person distributed team and leave with 2 concrete action items."

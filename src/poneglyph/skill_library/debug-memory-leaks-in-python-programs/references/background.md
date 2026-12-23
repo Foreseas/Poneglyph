@@ -10,6 +10,6 @@ RSS curve before/after, tracemalloc top-10 diff tracebacks, root cause category 
 - Cycle involves objects with legacy finalizers or complex refs: inspect gc.garbage / gc.get_referrers() (or objgraph) to draw the shortest reference chain back to a root.
 - Leak appears only in production under concurrency: expose a protected on-demand snapshot/RSS endpoint (never public) or trigger tracemalloc on SIGUSR1.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Python official tracemalloc and gc documentation (docs.python.org/3/library/tracemalloc.html)
 - CPython memory profiling and lru_cache caveat notes (pythonspeed.com)

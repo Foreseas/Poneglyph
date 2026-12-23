@@ -10,6 +10,6 @@ Panel run-of-show (minute-by-minute blocks, tailored speaker questions, bridging
 - All panelists politely agree with each other: introduce a concrete edge-case scenario or budget constraint ('If you had to cut 40 % of that budget tomorrow, what stays?') to surface real trade-offs.
 - A panelist gives an off-topic sales pitch: acknowledge in 3 words and pivot immediately to an operational question aimed at another panelist.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Harvard Business Review, How to Moderate a Panel Like a Pro (hbr.org)
 - Powerful Panels (Kristin Arnold), Panel Moderation Best Practices (powerfulpanels.com)

@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, price-comparison, discount, sale, black-friday, unit-price, price-history, omnibus-directive, grundpreis, streichpreis, rabatt"
   example-task: "A shop shows a coffee machine at 199 euros instead of 349 euros, minus 43 percent; check whether that is a real deal and compare it fairly with two other shops."

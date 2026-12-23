@@ -4,7 +4,7 @@ description: "use this when sampling Linux CPU stacks with `perf record` and ren
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "performance, linux, profiling, flamegraphs, perf"
   example-task: "Sample a busy C++/Go daemon for 30 seconds at 99 Hz with `perf record -g` and render a flame graph SVG."

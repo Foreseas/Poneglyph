@@ -14,7 +14,7 @@ Decision, metric table with confidence intervals, trust checks (SRM, duration, p
 - Tiny traffic: the required sample is unreachable; test bigger changes or use qualitative research.
 - Metric defined per session while randomised per user: analyse per user or use the delta method for ratio metrics.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Kohavi, Tang, Xu (2020), Trustworthy Online Controlled Experiments.
 - Fabijan et al. (2019), KDD paper on sample ratio mismatch.
 - Johari, Koomen, Pekelis, Walsh: always-valid inference for online experiments.

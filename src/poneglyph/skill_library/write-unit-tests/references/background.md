@@ -11,7 +11,7 @@ Test files with named cases, coverage of edge cases, and run results.
 - Flaky: isolate nondeterminism.
 - Slow tests: remove I/O.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Martin Fowler, Unit Test (martinfowler.com/bliki/UnitTest.html)
 - pytest documentation (docs.pytest.org)
 - Kent Beck, Test-Driven Development: By Example

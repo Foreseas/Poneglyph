@@ -11,6 +11,6 @@ A report in the template above, ready to paste into email or a wiki, under one p
 - Status disputed: report the facts and the different views.
 - Confidential issues: keep them out of broad distribution and brief the sponsor separately.
 
-## Sources (checked 2026-12-17)
+## Sources
 - PMI, Guide to the Project Management Body of Knowledge, communications management (pmi.org)
 - GOV.UK Service Manual, reporting and governance basics (gov.uk/service-manual)

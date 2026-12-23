@@ -4,7 +4,7 @@ description: "use this when setting up safe kitchen workflows, grocery label-rea
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, food-allergies, kitchen-safety, celiac, caregiving, nutrition"
   example-task: "Create a kitchen cross-contact prevention protocol and restaurant dining card for a household with a severe peanut and sesame allergy."

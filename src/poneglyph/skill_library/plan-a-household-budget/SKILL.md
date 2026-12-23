@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "personal-finance, household-budget, budgeting, 50-30-20, zero-based-budget, sinking-fund, emergency-fund, haushaltsbudget, haushaltsplan, finanzen"
   example-task: "Two flatmates with one irregular freelance income want a monthly budget that stops the account from going into overdraft every March."

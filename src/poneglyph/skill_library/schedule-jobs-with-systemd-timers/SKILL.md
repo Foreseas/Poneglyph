@@ -4,7 +4,7 @@ description: "use this when you want to replace or avoid cron with systemd timer
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "linux, systemd, scheduling, timers, sysadmin"
   example-task: "Run a backup script every night at 02:30 with catch-up after downtime and logs in journald."

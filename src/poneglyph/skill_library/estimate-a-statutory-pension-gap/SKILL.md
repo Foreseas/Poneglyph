@@ -4,7 +4,7 @@ description: "use this when you want to estimate how much your future statutory 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, retirement, pension-planning, germany, budgeting"
   example-task: "A 35-year-old with a Renteninformation of 1,450 EUR/month wants to know the monthly gap in today's money."

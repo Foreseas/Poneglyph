@@ -4,7 +4,7 @@ description: "use this when a web app, CLI, or desktop service backed by SQLite 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, sqlite, concurrency, performance, backend, configuration"
   example-task: "Configure a local SQLite web backend with `journal_mode=WAL`, `synchronous=NORMAL`, `busy_timeout=5000`, and `BEGIN IMMEDIATE` so concurrent readers never block writers."

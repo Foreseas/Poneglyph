@@ -11,6 +11,6 @@ A day-by-day table (time block | activity | area | booking needed | cost estimat
 - Venue closed or sold out: offer the backup.
 - Travel advisories: check the official foreign office advice before travel.
 
-## Sources (checked 2026-12-17)
+## Sources
 - German Federal Foreign Office travel and safety advice (auswaertiges-amt.de)
 - Official tourism and venue websites of the destination (always the primary source for hours)

@@ -4,7 +4,7 @@ description: "use this when scheduling delayed retries, reminders, or future bac
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, redis, queues, scheduling, backend"
   example-task: "Claim up to 50 due delayed jobs atomically from a Redis ZSET via a Lua script (`ZRANGEBYSCORE` + `ZREM` + `RPUSH`) into an active worker queue."

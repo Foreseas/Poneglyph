@@ -4,7 +4,7 @@ description: "use this when buying or adjusting a dog walking harness and wantin
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dogs, walking, gear, safety, comfort"
   example-task: "Measure a 22 kg mixed-breed dog's chest girth and neck base to pick and adjust a Y-front harness that neither rubs the armpits nor restricts stride."

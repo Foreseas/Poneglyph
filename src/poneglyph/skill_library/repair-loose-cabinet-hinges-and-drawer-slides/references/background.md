@@ -10,6 +10,6 @@ Evenly aligned cabinet doors with solid screw purchase and smooth, level drawer 
 - Soft-close damper leaks oil or slams shut: replace the clip-on hinge cup with an identical overlay type (full, half, or inset overlay).
 - Cabinet carcass itself is out of square: level the cabinet base feet first before chasing hinge adjustments.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Blum Concealed Hinge & Runner Care Documentation (https://www.blum.com/)
 - Hettich Drawer Runner & Hinge Technical Manual (https://web.hettich.com/)

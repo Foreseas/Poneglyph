@@ -4,7 +4,7 @@ description: "use this when you write or improve product descriptions for an onl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, product-description, ecommerce, online-shop, listing, copywriting"
   example-task: "Write a product description for a stainless-steel insulated water bottle in three sizes."

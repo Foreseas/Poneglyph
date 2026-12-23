@@ -4,7 +4,7 @@ description: "use this when closing old checking (Girokonto) or savings accounts
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, banking, personal-finance, admin, sepa, organization"
   example-task: "You opened a free checking account and want to close your old €9/month bank account without missing an annual insurance direct debit."

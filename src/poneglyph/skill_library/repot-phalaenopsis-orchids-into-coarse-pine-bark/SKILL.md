@@ -4,7 +4,7 @@ description: "use this when a moth orchid (Phalaenopsis) sits in broken-down, so
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, houseplants, orchids, repotting, horticulture"
   example-task: "Repot a post-bloom grocery-store Phalaenopsis from compacted sphagnum moss into a ventilated clear pot with fresh medium-coarse fir bark."

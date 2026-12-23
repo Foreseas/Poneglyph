@@ -11,6 +11,6 @@ A week-by-week table (date | topics | activity type | hours) plus a checklist fo
 - Unknown exam format: get past papers or the syllabus first.
 - Learner has a disability or health issue: point to official accommodations.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Dunlosky et al. 2013, Psychological Science in the Public Interest 14(1)
 - The Learning Scientists, six strategies for effective learning (learningscientists.org)

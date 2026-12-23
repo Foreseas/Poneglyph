@@ -4,7 +4,7 @@ description: "use this when storing winter wool coats, cashmere sweaters, down j
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, clothing-care, seasonal-storage, moths, wardrobe"
   example-task: "Spring has arrived and you want to store your wool sweaters, down parka, and leather winter boots until October without moth damage or flat down."

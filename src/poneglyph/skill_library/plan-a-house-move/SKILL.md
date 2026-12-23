@@ -4,7 +4,7 @@ description: "use this when a person or household plans to move to a new home: a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, moving, relocation, checklist, packing, change-of-address"
   example-task: "Plan a move from a rented flat to a new flat in the same city in six weeks."

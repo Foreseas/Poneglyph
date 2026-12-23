@@ -4,7 +4,7 @@ description: "use this when verifying a suspicious news post, statistic, quote, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, fact-checking, media-literacy, lateral-reading, verification"
   example-task: "Verify whether a viral screenshot quoting a public health agency statistic is real, altered, or out of context."

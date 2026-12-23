@@ -10,6 +10,6 @@ A print-ready PDF/X file with verified embedded fonts, 300 PPI artwork, proper b
 - A font license restricts embedding: check whether the license permits converting to outlines—if conversion is prohibited, replace the font with an open-license or properly licensed print-embeddable equivalent.
 - Online proof shows a thin white border on one side: background element stopped at the trim box instead of extending to the bleed box.
 
-## Sources (checked 2026-12-23)
+## Sources
 - ISO 15930 (PDF/X) Overview — PDF Association (https://pdfa.org/pdfx-in-a-nutshell/)
 - Adobe Print Guide: PDF/X Export, Color Management & Font Embedding (https://helpx.adobe.com/content/dam/help/en/indesign/pdf/CS6_PrintGuide.pdf#page=47)

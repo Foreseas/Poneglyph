@@ -4,7 +4,7 @@ description: "use this when you have two versions of a spreadsheet list, invento
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, spreadsheet-diff, reconciliation, excel, comparison, auditing"
   example-task: "Compare last month's and this month's 800-row supplier price list to find price increases, new items and discontinued items."

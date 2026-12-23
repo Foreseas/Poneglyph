@@ -10,6 +10,6 @@ Cleaning date, glass/debris found in sump, salt and rinse-aid status and mainten
 - Spray arm hits racks or does not spin: check tall pan handles below and confirm the arm snapped fully onto its hub.
 - Standing water remains after cleaning: inspect the sink drain hose connection for fat plugs or an unremoved knockout cap.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Bosch and Miele dishwasher care and troubleshooting guides (bosch-home.com, miele.com)
 - Consumer Reports dishwasher maintenance advice (consumerreports.org)

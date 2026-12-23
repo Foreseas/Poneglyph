@@ -4,7 +4,7 @@ description: "use this when poaching eggs for silky whites and runny yolks or po
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, poaching, eggs, fish, food-safety"
   example-task: "Your poached eggs turn wispy and tough while poached salmon dries out; control liquid temperature, freshness, and safe doneness."

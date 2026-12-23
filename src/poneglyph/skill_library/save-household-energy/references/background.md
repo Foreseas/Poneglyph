@@ -11,7 +11,7 @@ Checklist of measures with estimated effect, meter tracking table, and priority 
 - Landlord restrictions: ask before installations.
 - No meter access: use bills.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Umweltbundesamt, energy saving tips (umweltbundesamt.de)
 - co2online, heating and ventilation advice (co2online.de)
 - EU energy label (energy-efficient-products.ec.europa.eu)

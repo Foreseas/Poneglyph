@@ -4,7 +4,7 @@ description: "use this when exporting a flyer, brochure, book cover, business ca
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, pdf, printing, prepress, design, typography"
   example-task: "Preflight an A5 event flyer PDF before uploading to an online print shop so text never clips at the trim edge and fonts do not substitute."

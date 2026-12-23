@@ -4,7 +4,7 @@ description: "use this when load-testing or benchmarking an HTTP API or web serv
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "performance, load-testing, benchmarking, http, k6, sre"
   example-task: "Write a k6 constant-arrival-rate load test verifying an orders API holds p99 < 250 ms and error rate < 0.1 % at 300 RPS."

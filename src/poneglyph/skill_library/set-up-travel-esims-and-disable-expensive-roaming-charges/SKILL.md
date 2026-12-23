@@ -4,7 +4,7 @@ description: "use this when traveling outside your home roaming zone and install
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, esim, smartphones, roaming, connectivity, mobile"
   example-task: "Install a Japan travel data eSIM before departure on an iPhone/Android phone while keeping your home SIM active for incoming SMS codes at $0 roaming cost."

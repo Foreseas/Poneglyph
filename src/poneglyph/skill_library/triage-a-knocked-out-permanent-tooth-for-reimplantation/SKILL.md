@@ -4,7 +4,7 @@ description: "use this when a permanent adult tooth is completely knocked out (a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, dental, first-aid, emergency, trauma"
   example-task: "Safely pick up an avulsed adult front incisor by the crown, rinse briefly in cold milk, and transport it in milk to an emergency dentist within 30 minutes."

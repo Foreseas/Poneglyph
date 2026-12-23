@@ -4,7 +4,7 @@ description: "use this when you need to write or edit a press release, media ann
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, press-release, public-relations, media, announcement, writing"
   example-task: "Write a press release announcing that a small software company opens a second office in Hamburg."

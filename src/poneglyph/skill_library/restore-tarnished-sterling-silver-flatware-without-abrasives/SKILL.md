@@ -4,7 +4,7 @@ description: "use this when sterling silver spoons, forks, or trays have darkene
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, silver, cleaning, preservation, tableware"
   example-task: "Safely brighten tarnished sterling silver dinner forks while preserving intentional dark recessed engraving and avoiding abrasive scratches."

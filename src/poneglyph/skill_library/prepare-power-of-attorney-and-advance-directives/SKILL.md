@@ -4,7 +4,7 @@ description: "use this when organizing personal incapacity documents such as a g
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, power-of-attorney, advance-directive, planning, healthcare, family"
   example-task: "Prepare a decision worksheet and checklist for setting up a Vorsorgevollmacht and Patientenverfügung with two backup proxies."

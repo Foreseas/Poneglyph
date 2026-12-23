@@ -4,7 +4,7 @@ description: "use this when performing immediate emergency eye irrigation after 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, eye, chemical, emergency"
   example-task: "Immediately irrigate an eye splashed with bleach or drain cleaner with fresh running water for at least 20 minutes—continuing until emergency care takes over—while someone calls EMS."

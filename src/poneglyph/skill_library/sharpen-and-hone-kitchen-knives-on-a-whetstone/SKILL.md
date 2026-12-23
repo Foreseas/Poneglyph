@@ -4,7 +4,7 @@ description: "use this when a chef's knife or paring knife slips on tomato skins
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, knives, sharpening, whetstone, cooking, maintenance"
   example-task: "Restore a dull 8-inch stainless chef's knife on a 1000/3000-grit waterstone by raising a consistent burr on both sides and stropping it off."

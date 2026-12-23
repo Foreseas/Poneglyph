@@ -4,7 +4,7 @@ description: "use this when a Linux service suffers intermittent `Connection res
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, networking, linux, tcp, debugging"
   example-task: "Capture TCP SYN/FIN/RST flags on port 443 to prove a stateful NAT firewall dropped an idle connection after 300 seconds before the server responded."

@@ -4,7 +4,7 @@ description: "use this when kicking off or steering a multi-team project where p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, stakeholders, project-management, alignment, leadership, raci"
   example-task: "Create a stakeholder map, RACI matrix and pre-kickoff alignment plan for launching a new B2B billing system across finance, sales and engineering."

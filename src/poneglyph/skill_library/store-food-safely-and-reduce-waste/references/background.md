@@ -10,7 +10,7 @@ Fridge zone map, produce storage cheat sheet, leftover/freezing rules and 'eat f
 - Power outage > 4 hours: keep doors closed; check perishable temperatures before eating.
 - Suspected spoilage or swollen cans: when in doubt, throw it out.
 
-## Sources (checked 2026-12-20)
+## Sources
 - German Federal Institute for Risk Assessment (BfR), food hygiene at home (bfr.bund.de)
 - UK Food Standards Agency, chilling and best-before/use-by guidance (food.gov.uk)
 - USDA FSIS, safe food handling and refrigerator storage chart (fsis.usda.gov)

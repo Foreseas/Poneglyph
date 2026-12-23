@@ -10,6 +10,6 @@ CI job running spec lint + live response contract validation + breaking-change d
 - Schemathesis triggers rate limits or mutates shared test state: isolate each run against a fresh seeded local test database, **keep external side effects mocked**, and **deny real outbound network egress**.
 - Legacy endpoint cannot be fixed immediately: document the real current shape accurately in the spec and open a versioned deprecation ticket rather than disabling validation globally.
 
-## Sources (checked 2026-12-23)
+## Sources
 - OpenAPI Initiative, OpenAPI Specification (https://spec.openapis.org/oas/latest.html)
 - Schemathesis CLI Reference (https://schemathesis.readthedocs.io/en/stable/reference/cli/)

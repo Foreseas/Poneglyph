@@ -4,7 +4,7 @@ description: "use this when you plan, conduct or analyse customer or user interv
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, customer-interview, user-research, discovery, qualitative, product"
   example-task: "Prepare an interview guide to learn how small restaurants handle staff scheduling today."

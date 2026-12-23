@@ -10,6 +10,6 @@ Exact ss filter command used, listening PID/bind-address (127.0.0.1 vs 0.0.0.0 v
 - Process listens on 127.0.0.1:8080 instead of 0.0.0.0:8080 so container/LAN clients get connection refused: update bind host explicitly (with proper firewalling).
 - ss missing inside minimal distroless container: inspect from host network namespace or via nsenter/procfs (/proc/net/tcp) if permitted.
 
-## Sources (checked 2026-12-22)
+## Sources
 - ss(8) Linux manual page, iproute2 (man7.org/linux/man-pages/man8/ss.8.html)
 - Brendan Gregg Linux network troubleshooting checklist (brendangregg.com)

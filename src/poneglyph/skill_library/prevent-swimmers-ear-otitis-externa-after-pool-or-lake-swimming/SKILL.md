@@ -4,7 +4,7 @@ description: "use this when swimming frequently in pools, lakes, or oceans and w
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, swimming, ears, prevention, first-aid"
   example-task: "Follow a post-swim ear-drying routine after daily lap swimming without irritating the ear canal with cotton swabs."

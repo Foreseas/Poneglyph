@@ -4,7 +4,7 @@ description: "use this when removing faded flowers from garden perennials and an
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, deadheading, perennials, flowers, pruning"
   example-task: "Deadhead salvia, nepeta, coreopsis, and roses cleanly to encourage a second flush of summer blooms."

@@ -4,7 +4,7 @@ description: "use this when a team writes a postmortem or incident review after 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "operations, postmortem, incident-review, blameless, root-cause, reliability"
   example-task: "Write the postmortem for a 47-minute checkout outage caused by an expired certificate."

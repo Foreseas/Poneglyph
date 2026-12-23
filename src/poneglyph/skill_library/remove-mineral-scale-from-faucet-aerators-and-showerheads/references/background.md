@@ -10,6 +10,6 @@ Unclogged aerator and showerhead producing even flow with intact finishes and le
 - Aerator housing is seized solid with limescale: apply a manufacturer-approved citric-acid cleaner briefly (**≤10 minutes** max on plated finishes), rinse immediately, then retry gently with a padded wrench.
 - Flow remains weak even with aerator removed: check the angle valve (Eckventil) under the sink or cartridge filter.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Hansgrohe Official Cleaning & Descaling Instructions (https://www.hansgrohe.com/service/faq/cleaning-care)
 - Umweltbundesamt (UBA), Wasch- und Reinigungsmittel (https://www.umweltbundesamt.de/)

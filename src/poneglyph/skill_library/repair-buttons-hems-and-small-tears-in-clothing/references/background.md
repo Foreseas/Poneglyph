@@ -10,6 +10,6 @@ Mini mending reference: 6-item kit list, step-by-step button-shank, backstitch, 
 - Button ripped out leaving a small hole in the shirt placket: fuse a tiny square of lightweight interfacing to the back of the hole (or stitch a small flat 'backer button' behind the fabric on coats) before sewing the main button back on.
 - Stretchy knit T-shirt seam keeps snapping with straight stitches: use a slightly looser catch-stitch or herringbone stitch that stretches with the knit rather than a tight rigid line.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Patagonia Worn Wear, Simple Hand-Sewing & Garment Repair Guides (wornwear.patagonia.com)
 - Love Your Clothes (WRAP UK), Care and Repair — Buttons, Hems & Mending (loveyourclothes.org.uk)

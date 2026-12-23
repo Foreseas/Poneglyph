@@ -10,6 +10,6 @@ Two-bucket physical + digital folder structure and a 1-table claim tracker with 
 - Original receipt lost: request a duplicate invoice from the hotel/airline/pharmacy or submit a signed lost-receipt declaration if employer policy allows.
 - Partial reimbursement received without explanation: request the insurer's/payroll's itemized settlement sheet (Erstattungsbescheid) and appeal missing items.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Bundesreisekostengesetz (BRKG) & EStG § 4(5) Nr. 2 (https://www.gesetze-im-internet.de/estg/__4.html)
 - Verbraucherzentrale, Rechnungen und Belege richtig aufbewahren (https://www.verbraucherzentrale.de/)

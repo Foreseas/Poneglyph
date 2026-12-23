@@ -4,7 +4,7 @@ description: "use this when one unhealthy backend pod in an Envoy cluster passes
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, envoy, resilience, load-balancing, service-mesh"
   example-task: "Configure Envoy `outlier_detection` with `consecutive_5xx: 5`, `base_ejection_time: 30s`, and `max_ejection_percent: 30` so gray-failing pods are isolated without cascading collapse."

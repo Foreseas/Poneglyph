@@ -10,7 +10,7 @@ Paste-ready post, character count, optional image or document outline, optional 
 - Confidential details (clients, revenue, colleagues): remove or anonymize unless the owner confirms permission.
 - Content is a long tutorial: write a short post that points to an article or document post.
 
-## Sources (checked 2026-12-13)
+## Sources
 - LinkedIn Help, Post and share updates (posts up to 3,000 characters): https://www.linkedin.com/help/linkedin/answer/a528176
 - LinkedIn Help on adding alternative text to images.
 - FTC Endorsement Guides (16 CFR Part 255) on disclosing material connections.

@@ -10,6 +10,6 @@ Matrix table (criterion | weight | anchor | option scores | weighted totals), se
 - Options tied within ~5 %: gather data on the deciding criterion or run a small pilot.
 - Group cannot agree on weights: average individual weights and inspect the spread.
 
-## Sources (checked 2026-12-20)
+## Sources
 - MindTools, decision matrix analysis (mindtools.com)
 - Stuart Pugh, Total Design (1990), concept selection matrix reference

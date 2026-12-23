@@ -11,7 +11,7 @@ Child protected from injury, exact seizure duration/movements recorded, EMS call
 - Child has a stiff neck, extreme lethargy, inconsolable high-pitched crying, or non-blanching purple rash—treat as a medical emergency and go to the ER / call EMS immediately.
 - Seizure occurs in an infant under 6 months or a child over 5 years—always seek urgent medical evaluation, as febrile seizures outside 6 mo–5 yr require thorough workup.
 
-## Sources (checked 2026-12-23)
+## Sources
 - AAP HealthyChildren.org — Febrile Seizures: https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Febrile-Seizures.aspx
 - NHS Febrile Seizures Symptoms and First Aid: https://www.nhs.uk/conditions/febrile-seizures/
 - NINDS (NIH) Febrile Seizures Fact Sheet: https://www.ninds.nih.gov/health-information/disorders/febrile-seizures

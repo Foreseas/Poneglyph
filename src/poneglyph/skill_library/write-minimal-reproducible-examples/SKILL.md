@@ -4,7 +4,7 @@ description: "use this when shrinking a failing project, test or crash into a mi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "debugging, mre, bug-reports, troubleshooting, reproduction, open-source"
   example-task: "Reduce a failing React and Vite app down to a minimal reproducible example for a GitHub bug report."

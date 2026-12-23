@@ -10,6 +10,6 @@ Glossy, evenly set couverture with a clean snap and no streaky fat bloom.
 - Test strip stays soft or streaky after 5 minutes: chocolate is under- or over-tempered; re-melt to 45 °C (dark) and repeat seeding.
 - Chocolate gets too thick during dipping: gently warm 1–2 °C while stirring—do not exceed working max.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Callebaut Guide to Different Tempering Methods (https://www.callebaut.com/en-GB/guide-different-tempering-methods)
 - Harold McGee, On Food and Cooking — Cocoa Butter Crystallization & Tempering temperatures

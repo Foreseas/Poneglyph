@@ -4,7 +4,7 @@ description: "use this when taking a pressurized metered-dose inhaler (pMDI) for
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, asthma, respiratory, medication, safety"
   example-task: "Deliver two puffs of a controller pMDI through a valved holding chamber one puff at a time, then rinse and spit to prevent oral thrush."

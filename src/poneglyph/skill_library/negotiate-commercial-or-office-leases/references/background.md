@@ -10,7 +10,7 @@ Commercial lease review checklist (cost breakdown, clause red flags, LOI negotia
 - Landlord demands a personal guarantee from a small-company founder: negotiate a time-limited or amount-capped guarantee (e.g. 6 months' rent) or a slightly higher bank guarantee (Mietbürgschaft) instead of unlimited personal liability.
 - Building has poor internet or electrical capacity: make lease effectiveness contingent on written confirmation of fiber availability and adequate power load.
 
-## Sources (checked 2026-12-20)
+## Sources
 - IHK (DE), Gewerbemietvertrag — Worauf Unternehmen achten sollten (ihk.de)
 - RICS (UK/Global), Code for Leasing Business Premises (rics.org)
 - Primary guidance reference: https://www.gesetze-im-internet.de/ustg_1980/__9.html

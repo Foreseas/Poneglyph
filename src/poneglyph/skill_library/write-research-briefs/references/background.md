@@ -10,5 +10,5 @@ Key judgments with likelihood and confidence, evidence table (claim, source, dat
 - Only one weak source: state low confidence explicitly; do not upgrade the judgment by repeating it.
 - Reader wants a single number: give the range term and the midpoint estimate with the reason.
 
-## Sources (checked 2026-12-13)
+## Sources
 - ODNI, Intelligence Community Directive 203, Analytic Standards (estimative language table, separation of likelihood and confidence, alternatives): https://www.dni.gov/files/documents/ICD/ICD-203.pdf

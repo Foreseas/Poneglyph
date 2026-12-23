@@ -4,7 +4,7 @@ description: "use this when commissioning an officially accepted certified or sw
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, translation, education, diplomas, credentials"
   example-task: "Order a court-sworn German translation of an English university degree and transcript for a European visa."

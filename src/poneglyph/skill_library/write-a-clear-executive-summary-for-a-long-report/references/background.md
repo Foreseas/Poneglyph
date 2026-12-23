@@ -11,7 +11,7 @@ A standalone 1-page summary structured as: Bottom Line, Key Findings (3–5 bull
 - Numbers differ between the summary and appendix—reconcile all totals against the final tables before release.
 - Summary exceeds one page—move methods details and secondary caveats back to the body.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Digital.gov — Plain Language Guide: https://digital.gov/guides/plain-language
 - ISO 24495-1 — Plain Language Governing Principles: https://www.iso.org/standard/78907.html
 - GOV.UK — Tone of Voice & Clear Writing Standards: https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/

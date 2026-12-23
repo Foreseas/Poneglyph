@@ -4,7 +4,7 @@ description: "use this when putting PgBouncer in `pool_mode = transaction` in fr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, postgresql, pgbouncer, connection-pooling, backend, performance"
   example-task: "Deploy PgBouncer 1.22 in transaction pooling mode in front of a 400-worker Python/Go service without triggering `prepared statement already exists` errors."

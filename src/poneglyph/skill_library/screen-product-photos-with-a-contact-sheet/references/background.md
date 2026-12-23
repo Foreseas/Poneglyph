@@ -10,5 +10,5 @@ Contact sheet image plus a table: item, rule check pass/fail, replacement.
 - Shop images are tiny: open the zoom image URL or a second shop.
 - Colour varies by monitor: check customer photos.
 
-## Sources (checked 2026-12-21)
+## Sources
 - ImageMagick, montage documentation (imagemagick.org)

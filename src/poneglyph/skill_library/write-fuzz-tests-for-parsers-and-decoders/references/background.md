@@ -10,6 +10,6 @@ Harness path, fuzzer tool/command, corpus size, runtime/execs-per-sec, minimized
 - Very slow exec/sec (<100/s): remove logging, filesystem I/O and unnecessary allocations inside the fuzz loop, or pre-initialize immutable lookup tables once outside.
 - Non-deterministic crash fails to reproduce: remove random seeds, wall-clock calls and shared mutable global state from the harness.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Go native fuzzing documentation (go.dev/doc/security/fuzz)
 - Rust Fuzz Book / cargo-fuzz & Google OSS-Fuzz guidelines (rust-fuzz.github.io/book)

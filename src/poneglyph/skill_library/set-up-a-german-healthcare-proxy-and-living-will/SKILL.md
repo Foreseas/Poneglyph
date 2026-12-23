@@ -4,7 +4,7 @@ description: "use this when preparing German advance directives — Vorsorgevoll
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, legal-admin, healthcare, family, emergency-prep"
   example-task: "You want to ensure your partner or sibling can legally make medical and banking decisions if you are incapacitated after an accident in Germany."

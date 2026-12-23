@@ -4,7 +4,7 @@ description: "use this when tracking blood pressure at home with a validated upp
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, blood-pressure, home-monitoring, cardiovascular, logging"
   example-task: "Your doctor asked for a 7-day morning-and-evening home blood pressure log before your next checkup; set up proper cuff sizing and measurement technique."

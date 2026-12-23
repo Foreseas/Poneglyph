@@ -4,7 +4,7 @@ description: "use this when bicycle hydraulic or mechanical disc brakes squeal, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, bicycle, cycling, brakes, safety, diy"
   example-task: "Your commuter bike's rear disc brake started scraping and the pad material looks paper-thin; swap in fresh pads and bed them in safely."

@@ -10,7 +10,7 @@ Claim dossier: incident summary, timeline, photo index, itemized loss spreadshee
 - Original receipts were lost or destroyed: substitute bank/card statements, warranty registrations, photos showing ownership, or vendor duplicate invoices.
 - Insurer denies coverage citing gross negligence: request the exact policy exclusion in writing and consult a consumer center or ombudsman.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Versicherungsombudsmann e.V. (DE), Hinweise zur Schadensregulierung (versicherungsombudsmann.de)
 - National Association of Insurance Commissioners (US), Filing an Insurance Claim (content.naic.org)
 - Primary guidance reference: https://www.cdc.gov/natural-disasters/safety/

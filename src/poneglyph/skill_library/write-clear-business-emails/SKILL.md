@@ -4,7 +4,7 @@ description: "use this when writing work emails that need a quick decision, appr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, business-email, communication, workplace, clarity, productivity"
   example-task: "Rewrite a rambling 400-word project update email so the manager approves the budget by Thursday."

@@ -4,7 +4,7 @@ description: "use this when rendering edited 1080p or 4K video for YouTube, Vime
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "video, audio, export, ffmpeg, youtube, social-media"
   example-task: "Export a 1080p30 explainer video with AAC audio normalized to -14 LUFS (-1 dBTP peak) and faststart MP4 metadata so it streams immediately without muddy compression."

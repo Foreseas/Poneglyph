@@ -10,6 +10,6 @@ Prevention checklist, clear heat-exhaustion vs. heatstroke comparison, and immed
 - Outdoor worker or older adult lives without AC during a heat wave: use cool showers/footbaths, wet towels with fans (note: fans alone above ~38-40 C dry air without skin wetting can worsen heat gain), and relocate to public cooling centers.
 - Symptoms return after resting: stop all activity for the rest of the day and seek medical evaluation.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CDC: Warning Signs and Symptoms of Heat-Related Illness (https://www.cdc.gov/heat-health/about/index.html)
 - NHS: Heat Exhaustion and Heatstroke — Symptoms & Emergency First Aid (https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/)

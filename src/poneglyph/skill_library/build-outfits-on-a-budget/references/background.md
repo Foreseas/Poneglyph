@@ -11,6 +11,6 @@ Outfit table (slot | item | brand | colour | size | price | link | note), total 
 - Budget too low for the brief: say which slot to compromise on.
 - Colours unclear online: pick items with several real photos or reviews with photos.
 
-## Sources (checked 2026-12-17)
+## Sources
 - General operational and practitioner experience
 - Retailer size guides and return policies (always the primary source per item)

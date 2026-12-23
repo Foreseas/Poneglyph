@@ -4,7 +4,7 @@ description: "use this when building a PostgreSQL-backed background job queue or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, postgresql, queues, concurrency, locking, backend"
   example-task: "Write a concurrent PostgreSQL job-claimer query using `SELECT ... FOR UPDATE SKIP LOCKED` with visibility timeouts so 10 workers never process the same job twice."

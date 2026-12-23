@@ -11,7 +11,7 @@ Comparison table (offer | type | sums insured | deductible | exclusions | durati
 - Adventure sports: check exclusions.
 - Long stays or working holidays: special policies.
 
-## Sources (checked 2026-12-18)
+## Sources
 - European Commission, European Health Insurance Card (ec.europa.eu)
 - Verbraucherzentrale, travel health insurance (verbraucherzentrale.de)
 - Auswärtiges Amt, travel health information (auswaertiges-amt.de)

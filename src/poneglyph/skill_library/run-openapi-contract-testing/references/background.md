@@ -10,6 +10,6 @@ CI workflow snippet, Schemathesis/validator configuration, auth/hook setup for s
 - Generated fuzz payloads trigger `401` on every endpoint: supply a valid test bearer token via `-H 'Authorization: Bearer ...'` and test unauthenticated `401` paths as a separate targeted check.
 - Nullable fields fail strict OpenAPI 3.0 vs 3.1 validation: align spec syntax (`nullable: true` in 3.0 vs `type: ['string', 'null']` in 3.1) with the validator's supported version.
 
-## Sources (checked 2026-12-20)
+## Sources
 - OpenAPI Initiative, OpenAPI Specification 3.1.0 (spec.openapis.org/oas/latest.html)
 - Schemathesis Documentation, API Testing with OpenAPI (schemathesis.readthedocs.io)

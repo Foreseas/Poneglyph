@@ -10,6 +10,6 @@ Transfer log per item: source, deck/stylus, settings, file names, checksum.
 - Hum at 50 Hz: missing turntable ground wire or ground loop; connect ground, try another socket.
 - Wobbling pitch: worn deck belt; replace or use another deck.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Library of Congress, Sustainability of digital formats: audio (loc.gov)
 - IASA TC-04, Guidelines on the production and preservation of digital audio objects (iasa-web.org)

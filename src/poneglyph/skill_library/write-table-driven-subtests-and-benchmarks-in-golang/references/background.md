@@ -11,7 +11,7 @@ Table-driven `_test.go` passing `go test -race -count=1 ./...`, plus `benchstat`
 - High variance (>10% spread/±) or `~` in `benchstat`—note `~` specifically means no statistically significant difference was detected (read the `±` spread separately for noise); close heavy background apps, increase `-count=10` or `-benchtime=2s`, and pin the CPU governor on Linux.
 - Diffs on complex structs are unreadable with `!=`—use `google/go-cmp` (`cmp.Diff(want, got)`) to print clean field-level diffs.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Go Standard Library `testing` Package Documentation: https://pkg.go.dev/testing
 - Go Wiki TableDrivenTests Idioms: https://go.dev/wiki/TableDrivenTests
 - Go Perf `benchstat` Statistical Benchmark Comparison Tool: https://pkg.go.dev/golang.org/x/perf/cmd/benchstat

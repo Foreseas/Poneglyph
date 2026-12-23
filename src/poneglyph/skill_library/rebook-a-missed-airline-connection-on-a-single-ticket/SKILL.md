@@ -4,7 +4,7 @@ description: "use this when a delayed first flight causes you to miss an onward 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, flights, airlines, passenger-rights, rebooking"
   example-task: "Secure the next available seat, meal vouchers, and written delay-cause proof after a delayed feeder flight causes a missed transatlantic connection."

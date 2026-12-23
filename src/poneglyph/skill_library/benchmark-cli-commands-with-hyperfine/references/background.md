@@ -10,6 +10,6 @@ Markdown table of commands, mean, σ, relative speed, environment notes.
 - Outlier warning: close background apps or increase warmup.
 - Very short commands (<5 ms): use -N to avoid shell overhead.
 
-## Sources (checked 2026-12-21)
+## Sources
 - hyperfine documentation (github.com/sharkdp/hyperfine)
 - Brendan Gregg, Systems Performance, benchmarking chapter (brendangregg.com)

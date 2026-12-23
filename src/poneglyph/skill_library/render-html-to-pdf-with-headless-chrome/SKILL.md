@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pdf-generation, html-to-pdf, headless-chrome, chromium, puppeteer, playwright, print-css, page-breaks, invoice-pdf, reporting"
   example-task: "Our Puppeteer invoice PDFs lose the coloured header bar, split table rows across pages and show the wrong font in Docker; fix the rendering setup."

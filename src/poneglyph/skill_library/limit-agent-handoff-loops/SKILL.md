@@ -4,7 +4,7 @@ description: "use this when several AI agents or bots can wake, message or assig
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "ai-agents, multi-agent, orchestration, loops, budgets, handoff"
   example-task: "Two agents keep re-assigning a task to each other; design rules that stop this."

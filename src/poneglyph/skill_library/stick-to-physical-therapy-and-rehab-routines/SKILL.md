@@ -4,7 +4,7 @@ description: "use this when adhering to a clinician-prescribed home physical the
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, physical-therapy, rehab, habits, recovery, mobility"
   example-task: "Build a 6-week home physical-therapy adherence tracker and form/pain-monitoring sheet for rotator-cuff rehab."

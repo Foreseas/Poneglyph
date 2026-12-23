@@ -10,7 +10,7 @@ Token table, component states (rest, hover, pressed, selected, focus, disabled) 
 - Stakeholder rejects borders as "not neumorphic": use accent fills for primary actions and icons with 3:1, and keep borders only in prefers-contrast: more and forced colors; document the residual risk.
 - Many controls on one screen: switch to a flat variant; neumorphism does not scale to dense forms.
 
-## Sources (checked 2026-12-13)
+## Sources
 - WCAG 2.2 SC 1.4.11 Non-text Contrast and Understanding document: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
 - WCAG 2.2 SC 1.4.3, 2.4.7, 4.1.2.
 - Contrast ratios computed with the WCAG relative luminance formula.

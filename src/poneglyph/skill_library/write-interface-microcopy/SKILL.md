@@ -4,7 +4,7 @@ description: "use this when you write or review short interface texts such as bu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, microcopy, ux-writing, buttons, forms, interface-text"
   example-task: "Rewrite the button labels and form hints of a newsletter sign-up and account settings page."

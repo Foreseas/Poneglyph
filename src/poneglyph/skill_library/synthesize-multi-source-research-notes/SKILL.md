@@ -4,7 +4,7 @@ description: "use this when you have collected 10–40 articles, papers, reports
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, synthesis, evidence-matrix, literature-review, analysis, knowledge"
   example-task: "Synthesise 18 industry reports and studies on four-day workweek trials into a 3-page findings brief."

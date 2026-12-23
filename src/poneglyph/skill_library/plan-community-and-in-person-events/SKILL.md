@@ -4,7 +4,7 @@ description: "use this when organizing a meetup, workshop, conference, community
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "events, planning, community, logistics, run-of-show, operations"
   example-task: "Create a 6-week planning checklist, budget sheet and day-of run-of-show for an 80-person evening tech community meetup."

@@ -4,7 +4,7 @@ description: "use this when a spreadsheet is shared or filled in by others and f
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, sheet-protection, locked-cells, spreadsheet, excel, shared-files"
   example-task: "Protect a budget template so colleagues can only type into the input cells."

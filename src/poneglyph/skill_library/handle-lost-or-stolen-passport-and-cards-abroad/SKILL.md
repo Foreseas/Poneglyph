@@ -4,7 +4,7 @@ description: "use this when your passport, wallet, bank cards or phone are lost 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, emergency, passport, security, cards, embassy"
   example-task: "Create an immediate step-by-step recovery protocol for a traveler whose passport, credit cards and phone were stolen in Rome."

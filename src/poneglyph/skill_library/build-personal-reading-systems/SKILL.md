@@ -4,7 +4,7 @@ description: "use this when someone wants to read more nonfiction or professiona
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "learning, reading, habits, knowledge-management, books, self-improvement"
   example-task: "Set up a realistic nonfiction reading workflow for someone with 40 unread books and 30 minutes a day."

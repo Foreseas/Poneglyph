@@ -4,7 +4,7 @@ description: "use this when picking up or returning a rental car and you want ti
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, rental-car, inspection, mobility, consumer-rights"
   example-task: "Document a rental car at pickup and drop-off in under five minutes so pre-existing scratches cannot be billed to you afterward."

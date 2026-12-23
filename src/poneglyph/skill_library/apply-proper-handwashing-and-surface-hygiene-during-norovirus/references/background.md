@@ -11,7 +11,7 @@ A room-by-room disinfection checklist, verified bleach/virucide contact time, la
 - Symptoms persist beyond 3 days or dehydration signs appear—contact a healthcare professional or urgent care immediately.
 - Household bleach bottle is over 6 months old—potency degrades over time; use a fresh bottle for reliable concentration.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CDC How to Prevent Norovirus Spread: https://www.cdc.gov/norovirus/prevention/index.html
 - EPA List G Registered Antimicrobial Products Effective Against Norovirus: https://www.epa.gov/pesticide-registration/epas-registered-antimicrobial-products-effective-against-norovirus-feline
 - NHS Norovirus Advice and Hygiene: https://www.nhs.uk/conditions/norovirus/

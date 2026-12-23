@@ -4,7 +4,7 @@ description: "use this when a remote, hybrid or busy team wants to replace statu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, async-work, remote-work, team-updates, standups, communication"
   example-task: "Replace a daily 30-minute standup for a distributed 8-person team with an async check-in routine."

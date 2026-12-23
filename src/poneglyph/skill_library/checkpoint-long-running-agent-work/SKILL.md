@@ -4,7 +4,7 @@ description: "use this when an AI agent or script works for a long time in a ses
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "ai-agents, checkpointing, long-running-tasks, resilience, scripting, sessions"
   example-task: "An agent analyses 40 large files in one session; make the work survive a session restart."

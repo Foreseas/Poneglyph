@@ -10,6 +10,6 @@ Team async charter (cadence, channel, template, response SLAs, escalation rule) 
 - People stop posting: check if updates are actually read or too long; shorten to 3 bullets.
 - Urgent outage or conflict: switch straight to synchronous call/channel.
 
-## Sources (checked 2026-12-20)
+## Sources
 - GitLab Handbook, asynchronous communication (handbook.gitlab.com)
 - Atlassian Team Playbook, asynchronous standups (atlassian.com/team-playbook)

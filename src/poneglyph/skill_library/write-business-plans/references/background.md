@@ -11,6 +11,6 @@ A plan document following the sections, with a financial table set (revenue, cos
 - Unknown costs: get quotes; mark estimates.
 - Legal/tax questions: refer to a tax adviser or chamber.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Existenzgründungsportal des BMWK, business plan (existenzgruendungsportal.de)
 - U.S. Small Business Administration, write your business plan (sba.gov)

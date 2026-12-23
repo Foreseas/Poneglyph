@@ -4,7 +4,7 @@ description: "use this when opening live raw oysters at home cleanly—retaining
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, seafood, oysters, food-safety, knife-skills"
   example-task: "Safely shuck a dozen chilled live oysters on a folded kitchen towel using a stiff oyster knife, cleanly severing both top and bottom adductor muscles."

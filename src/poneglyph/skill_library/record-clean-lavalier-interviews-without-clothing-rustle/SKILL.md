@@ -4,7 +4,7 @@ description: "use this when clipping or concealing a wired or wireless lavalier 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "media, audio, lavalier, interviews, video-production"
   example-task: "Mount a clip-on lavalier microphone with a strain-relief loop on a collared shirt for a clean sit-down video interview."

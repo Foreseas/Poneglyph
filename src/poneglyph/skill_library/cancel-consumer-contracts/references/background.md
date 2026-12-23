@@ -11,7 +11,7 @@ A dated cancellation text ready to send, the calculated earliest end date with t
 - Business disputes the date: consumer advice centre or conciliation body.
 - Contract outside Germany: national law differs; check local rules.
 
-## Sources (checked 2026-12-17)
+## Sources
 - BGB § 309 No. 9 and 13, § 312k (gesetze-im-internet.de/bgb)
 - TKG § 56 (gesetze-im-internet.de/tkg_2021)
 - Verbraucherzentrale, cancelling contracts (verbraucherzentrale.de)

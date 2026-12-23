@@ -10,6 +10,6 @@ File, hash result, signature result, key fingerprint source.
 - "Can't check signature: No public key": import the project key and verify fingerprint.
 - Key expired: check the project for a rotated key announcement.
 
-## Sources (checked 2026-12-21)
+## Sources
 - GnuPG manual, Verifying signatures (gnupg.org)
 - Sigstore documentation, cosign verify-blob (docs.sigstore.dev)

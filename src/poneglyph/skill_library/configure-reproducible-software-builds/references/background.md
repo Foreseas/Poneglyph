@@ -10,6 +10,6 @@ Reproducible build checklist, compiler/tar/Docker flags, `SOURCE_DATE_EPOCH` set
 - Parallel compilation changes symbol or archive member order: check linker determinism flags (e.g. `ar D` deterministic archives, `-Wl,--build-id=none` or content-based build IDs).
 - Generated files embed current build date or git dirty state: derive version/date strictly from git tag and `SOURCE_DATE_EPOCH`, failing release builds if the working tree is dirty.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Reproducible Builds Project, SOURCE_DATE_EPOCH & Best Practices (reproducible-builds.org/docs)
 - SLSA Supply-Chain Levels for Software Artifacts (slsa.dev)

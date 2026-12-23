@@ -11,6 +11,6 @@ Ad copy set per platform (headlines, descriptions, primary text, CTA, display UR
 - Low conversion: check landing page match and offer.
 - Regulated category: follow category rules or get approval.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Google Ads Help, about responsive search ads and editorial policy (support.google.com/google-ads)
 - Meta Advertising Standards (transparency.meta.com/policies/ad-standards)

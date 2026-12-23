@@ -4,7 +4,7 @@ description: "use this when establishing a sortable, cross-platform file-naming 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, file-naming, iso-8601, archiving, organization"
   example-task: "Define and apply an ISO 8601 file-naming rule to standardize 200 mixed project documents and scanned receipts."

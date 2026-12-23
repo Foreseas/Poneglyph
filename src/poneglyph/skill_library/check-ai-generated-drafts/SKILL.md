@@ -4,7 +4,7 @@ description: "use this when a text, summary, translation, report or code comment
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, ai-drafts, fact-checking, editing, quality-control, verification"
   example-task: "Review an AI-drafted market overview before sending it to a client."

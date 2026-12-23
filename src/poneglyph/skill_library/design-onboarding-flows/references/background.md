@@ -11,6 +11,6 @@ Current vs proposed flow (steps table), activation metric definition, list of ch
 - Legal steps required (age, consent, KYC): keep them but explain why.
 - Team accounts: separate onboarding for admin and invited members.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Nielsen Norman Group, onboarding tutorials vs contextual help (nngroup.com)
 - GOV.UK Design System, question pages and form patterns (design-system.service.gov.uk)

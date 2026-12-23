@@ -10,6 +10,6 @@ Media prep sheet: journalist/outlet brief, 3-message map with proof points, 5 to
 - Published article contains a clear factual error (wrong number, title or date): email the journalist politely and concisely with primary proof requesting a factual correction — never attack their motives publicly first.
 - Reporter asks a sudden hostile question on an unrelated crisis: stay calm, state only verified facts you are authorized to discuss, and offer to connect them with the right spokesperson.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Society of Professional Journalists (SPJ), On-the-Record & Attribution Conventions (spj.org)
 - Harvard Business Review, How to Prepare for a Media Interview (hbr.org)

@@ -4,7 +4,7 @@ description: "use this when a retrieval, classifier, router or search system's n
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "testing, evaluation, search, retrieval, fixtures, quality"
   example-task: "Triage 16 newly failing negative eval queries after adding 200 new knowledge entries without weakening pass thresholds or overfitting."

@@ -11,7 +11,7 @@ A personal plan: target wake and bed times, 3–5 chosen habits, a 2-week tracki
 - Medical conditions or medications affecting sleep: refer to a doctor or pharmacist.
 - No change after 2–4 weeks: suggest a professional assessment.
 
-## Sources (checked 2026-12-17)
+## Sources
 - CDC, sleep and sleep disorders, tips for better sleep (cdc.gov/sleep)
 - NHS, how to get to sleep / insomnia (nhs.uk)
 - AASM/SRS consensus on recommended sleep for adults, Sleep 2015;38(6)

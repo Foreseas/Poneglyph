@@ -4,7 +4,7 @@ description: "use this when a solid-wood dining chair creaks or wobbles from fai
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, woodworking, furniture, repair, diy"
   example-task: "Disassemble, scrape old dried glue from, and re-clamp a loose solid-oak dining chair stretcher and leg joint."

@@ -15,7 +15,7 @@ A protocol-style plan: question, criteria, sources, strings, documentation table
 - Too many hits (tens of thousands): narrow with title/abstract fields and better concept terms, not with arbitrary NOT or year limits.
 - Too few hits: add synonyms and controlled vocabulary, broaden one concept, citation chasing.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Page et al. (2021), The PRISMA 2020 statement, BMJ.
 - Rethlefsen et al. (2021), PRISMA-S, Systematic Reviews.
 - Cochrane Handbook, version 6.x, chapter 4.

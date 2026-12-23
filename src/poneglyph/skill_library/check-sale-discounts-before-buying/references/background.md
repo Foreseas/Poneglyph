@@ -13,7 +13,7 @@ The comparison table, the recomputed discount, the price-history verdict (below,
 - Marketplace seller: note that the 30-day rule applies to the trader making the claim; third-party sellers may be outside the EU.
 - Grocery multipacks with mixed sizes: compute unit price per item yourself and show the formula.
 
-## Sources (checked 2026-12-14)
+## Sources
 - Directive (EU) 2019/2161, Article 2 (new Article 6a of Directive 98/6/EC).
 - Preisangabenverordnung 2022, sections 4 (unit price) and 11 (price reductions).
 - Court of Justice of the EU, C-330/23 Aldi Sued, 26 September 2024.

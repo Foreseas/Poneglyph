@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 17/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "air-travel, flight-delay, eu261, air-passenger-rights, compensation, cancellation, overbooking, flugverspaetung, entschaedigung, fluggastrechte"
   example-task: "Our Lisbon to Frankfurt flight landed 3 h 20 min late because of a technical problem and the airline offers a 100 euro voucher; what are we owed and how do we claim it?"

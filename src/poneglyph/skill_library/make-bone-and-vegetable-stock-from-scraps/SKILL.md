@@ -4,7 +4,7 @@ description: "use this when simmering roasted bones or frozen vegetable trimming
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, stock, broth, food-safety, zero-waste"
   example-task: "You saved a freezer bag of roast chicken carcasses and carrot/onion/celery scraps and want to simmer and safely cool 3 liters of clear stock."

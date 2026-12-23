@@ -10,6 +10,6 @@ A hardened streaming archive extractor blocking path traversal, symlinks, forged
 - A `.tar` archive creates a symlink `a -> /etc` in entry 1 and writes `a/passwd` in entry 2: rejecting ALL symlink/hardlink members completely defeats multi-entry symlink escapes.
 - Nested archives (`.zip` inside `.zip`): disable recursive extraction or enforce a strict global byte budget and max recursion depth of 1.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Snyk Security Research: Zip Slip Vulnerability Advisory & Remediation (https://security.snyk.io/research/zip-slip-vulnerability)
 - Python Official Docs: tarfile Extraction Filters (PEP 706) (https://docs.python.org/3/library/tarfile.html#tarfile-extraction-filter)

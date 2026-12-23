@@ -4,7 +4,7 @@ description: "use this when driving through heavy rain, standing water, dense fo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, driving, weather-safety, road-safety, defensive-driving"
   example-task: "Adjust lights, following distance and braking smoothly when sudden heavy rain and dense fog reduce highway visibility under 50 meters."

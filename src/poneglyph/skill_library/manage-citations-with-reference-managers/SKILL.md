@@ -4,7 +4,7 @@ description: "use this when a student or researcher wants to collect sources and
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, reference-manager, zotero, citations, bibliography, bibtex"
   example-task: "Set up Zotero for a master's thesis in Word with APA style and shared group library."

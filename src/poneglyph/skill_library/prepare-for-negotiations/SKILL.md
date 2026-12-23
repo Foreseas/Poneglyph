@@ -4,7 +4,7 @@ description: "use this when preparing a negotiation such as a supplier price, a 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, negotiation, batna, procurement, deal-making, preparation"
   example-task: "Prepare to negotiate a 3-year contract renewal with a cleaning service provider."

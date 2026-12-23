@@ -11,7 +11,7 @@ Citation table (citation | claim | status | source link | action) and the correc
 - Paywalled database only: say it could not be verified.
 - Deadline close: send a shorter, fully verified version rather than a long unverified one.
 
-## Sources (checked 2026-12-17)
+## Sources
 - gesetze-im-internet.de (Federal Ministry of Justice)
 - rechtsprechung-im-internet.de (federal courts' decisions)
 - EUR-Lex and CURIA (eur-lex.europa.eu, curia.europa.eu)

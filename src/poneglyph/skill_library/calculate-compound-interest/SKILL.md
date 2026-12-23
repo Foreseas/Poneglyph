@@ -4,7 +4,7 @@ description: "use this when you need to calculate or explain how money grows ove
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, compound-interest, savings-plan, inflation, spreadsheet-formulas, financial-math"
   example-task: "How much is 200 euros per month at 5 % per year worth after 20 years, before and after 2 % inflation?"

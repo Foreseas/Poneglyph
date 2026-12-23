@@ -10,6 +10,6 @@ Plain-language version with action summary, glossary of unavoidable terms, and a
 - Binding legal wording must remain verbatim: quote the clause and place a clearly labelled 'What this means in practice' box beside it.
 - Multiple reader groups: write separate sections per group.
 
-## Sources (checked 2026-12-20)
+## Sources
 - ISO 24495-1:2023 Plain language — Governing principles and guidelines (iso.org)
 - U.S. Federal Plain Language Guidelines (digital.gov/guides/plain-language)

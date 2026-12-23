@@ -4,7 +4,7 @@ description: "use this when formally leaving a tax-collecting religious communit
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, taxes, kirchensteuer, bureaucracy, finance"
   example-task: "You want to stop paying 8–9 % German church tax on your salary; complete the official Kirchenaustritt and ensure payroll updates ELStAM."

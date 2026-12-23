@@ -4,7 +4,7 @@ description: "use this when you add a dark theme to a site or web app: following
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "frontend, dark-mode, css, theming, prefers-color-scheme, accessibility"
   example-task: "Add dark mode to a static blog that follows the OS setting and has a toggle."

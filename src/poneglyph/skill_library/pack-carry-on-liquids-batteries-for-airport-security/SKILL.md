@@ -4,7 +4,7 @@ description: "use this when packing cabin and checked luggage for a commercial f
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, aviation, airport-security, batteries, packing, safety"
   example-task: "Pack a laptop, 20,000 mAh power bank, camera batteries, prescription liquid medicine, and toiletries for an international flight without losing items at security."

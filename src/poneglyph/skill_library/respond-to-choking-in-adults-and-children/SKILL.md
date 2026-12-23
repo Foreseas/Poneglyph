@@ -4,7 +4,7 @@ description: "use this when a person is choking on food or an object and you nee
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, choking, emergency, child-safety"
   example-task: "Know what to do if a toddler chokes on a grape at dinner."

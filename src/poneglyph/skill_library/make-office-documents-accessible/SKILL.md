@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, accessibility, barrierefreiheit, word, powerpoint, excel, tagged-pdf, accessibility-checker, screen-reader"
   example-task: "Our 40-slide training deck and the matching Word handout will be published by a city administration and must pass their accessibility check. What do we fix and how do we export the PDF?"

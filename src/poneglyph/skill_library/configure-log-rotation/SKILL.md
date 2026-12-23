@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "log-rotation, logrotate, journald, nginx, linux"
   example-task: "Keep web logs within a disk budget and prove the service follows the new log after rotation."

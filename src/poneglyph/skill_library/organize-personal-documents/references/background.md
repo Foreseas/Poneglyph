@@ -11,7 +11,7 @@ A folder structure, naming rule, keep-period table (document type | keep until |
 - Damaged originals: request copies from the issuing office.
 - Shared household: agree categories and access rights.
 
-## Sources (checked 2026-12-17)
+## Sources
 - BGB § 195 regular limitation period (gesetze-im-internet.de/bgb/__195.html)
 - UStG § 14b (gesetze-im-internet.de/ustg_1980/__14b.html)
 - Verbraucherzentrale, which documents to keep (verbraucherzentrale.de)

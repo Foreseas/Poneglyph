@@ -10,6 +10,6 @@ Folder structure, reconciliation checklist (income, expenses, bank statements, a
 - Receipt permanently lost: check whether a self-issued replacement voucher (Eigenbeleg) is accepted in your jurisdiction, and note VAT deduction may not apply without a proper invoice.
 - Unclear deductibility: put in a 'Clarify with adviser' folder instead of guessing.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Official tax-filing checklists (e.g. elster.de, irs.gov/businesses/small-businesses-self-employed/recordkeeping)
 - Verbraucherzentrale, tax-return document checklist (verbraucherzentrale.de)

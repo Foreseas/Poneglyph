@@ -4,7 +4,7 @@ description: "use this when a team or person sets objectives and key results for
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, okr, goal-setting, key-results, planning, strategy"
   example-task: "Write OKRs for a customer support team for next quarter."

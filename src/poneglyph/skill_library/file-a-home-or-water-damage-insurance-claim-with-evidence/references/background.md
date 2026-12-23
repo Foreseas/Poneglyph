@@ -10,6 +10,6 @@ A complete claim packet with timestamped photos, mitigation receipts, itemized l
 - Original receipts are missing: use credit-card/bank statements, email order confirmations, warranty registrations, or photos showing the item in your home.
 - Insurer delays or disputes liability: request the exact policy clause in writing and escalate to your national insurance ombudsman or consumer advice center.
 
-## Sources (checked 2026-12-23)
+## Sources
 - NAIC: Filing a Homeowners Insurance Claim Checklist (https://content.naic.org/consumer)
 - CDC: Returning Home Safely After a Natural Disaster or Flood (https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html)

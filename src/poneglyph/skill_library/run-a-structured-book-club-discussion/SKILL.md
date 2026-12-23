@@ -4,7 +4,7 @@ description: "use this when hosting or moderating a small fiction or non-fiction
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, book-club, facilitation, reading, community"
   example-task: "It is your turn to host your 8-person monthly book club on a 350-page novel and you want 90 minutes of balanced, thoughtful discussion."

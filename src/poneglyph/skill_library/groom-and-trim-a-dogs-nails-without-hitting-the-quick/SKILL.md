@@ -4,7 +4,7 @@ description: "use this when trimming overgrown dog claws at home using sharp sci
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dogs, grooming, nail-trimming, animal-care"
   example-task: "Your dog's dark nails click loudly on the hardwood floor and you want to trim them safely in short sessions without cutting the quick."

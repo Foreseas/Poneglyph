@@ -10,6 +10,6 @@ Crisp, silent, instant rear shifting across the entire cassette with safe spoke 
 - Shifts smoothly up to bigger cogs but hangs when dropping to smaller cogs: dirty/kinked cable housing friction — replace inner cable and outer housing.
 - Chain still skips under hard pedaling on one favorite cog: worn chain/cassette teeth rather than derailleur adjustment; measure chain wear with a 0.5 %/0.75 % chain checker.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Park Tool Repair Help: Rear Derailleur Adjustment (https://www.parktool.com/en-us/blog/repair-help/rear-derailleur-adjustment)
 - Shimano Dealer's Manual: Rear Derailleur Setup & B-Tension (https://si.shimano.com/)

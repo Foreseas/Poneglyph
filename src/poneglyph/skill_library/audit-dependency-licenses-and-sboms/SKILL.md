@@ -4,7 +4,7 @@ description: "use this when generating Software Bill of Materials (CycloneDX or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "security, sbom, licenses, compliance, dependencies, ci"
   example-task: "Generate a CycloneDX SBOM for a Node + Python monorepo, flag all GPL/AGPL or unknown transitive licenses and wire a CI policy check."

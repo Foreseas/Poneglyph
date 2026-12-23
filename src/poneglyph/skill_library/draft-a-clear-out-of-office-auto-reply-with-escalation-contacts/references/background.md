@@ -11,7 +11,7 @@ Configured auto-reply message(s) matching your client (separate internal/externa
 - Auto-reply triggers on automated newsletters—verify your mail server follows RFC 3834 (`Auto-Submitted` / `Precedence` / `List-*` headers) and restrict external replies if bulk-mail loops occur.
 - Returned early or extended leave—update the return date promptly so senders have accurate expectations.
 
-## Sources (checked 2026-12-23)
+## Sources
 - IETF RFC 3834 Recommendations for Automatic Responses to Electronic Mail: https://datatracker.ietf.org/doc/html/rfc3834
 - Microsoft Support — How to Set Up Out of Office Automatic Replies in Outlook: https://support.microsoft.com/en-us/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook
 - Google Workspace Gmail Out of Office Vacation Responder: https://support.google.com/mail/answer/25922

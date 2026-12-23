@@ -11,7 +11,7 @@ Gate script outline, state format, status-file format, back-off rule, and watchd
 - Gate crashes: treat as error, not as no-change.
 - Clock skew: compare times in UTC.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Google SRE Workbook, monitoring and alerting chapters (sre.google/workbook)
 - AWS Builders' Library, timeouts, retries and backoff with jitter (aws.amazon.com/builders-library)
 - General operational and practitioner experience

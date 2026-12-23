@@ -4,7 +4,7 @@ description: "use this when exterior or interior wooden window frames have peeli
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, woodworking, painting, windows, maintenance"
   example-task: "Refinish peeling exterior wooden window frames in dry weather so the new coating sheds rain without blistering."

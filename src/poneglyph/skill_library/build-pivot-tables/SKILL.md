@@ -4,7 +4,7 @@ description: "use this when you summarise a data table in Excel, LibreOffice Cal
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, pivot-table, excel, spreadsheet, summary, google-sheets"
   example-task: "Summarise a sales list by region and month with totals and share of total."

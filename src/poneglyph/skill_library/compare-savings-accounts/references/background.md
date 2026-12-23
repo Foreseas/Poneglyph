@@ -11,7 +11,7 @@ A comparison table (offer | AER | teaser end and later rate | term/notice | bank
 - Non-EU bank: protection depends on that country's scheme; may be weaker.
 - Rates outdated: mark the access date.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Directive 2014/49/EU on deposit guarantee schemes (eur-lex.europa.eu)
 - German Deposit Guarantee Act EinSiG § 8 (gesetze-im-internet.de/einsig)
 - EBA list of national deposit guarantee schemes (eba.europa.eu)

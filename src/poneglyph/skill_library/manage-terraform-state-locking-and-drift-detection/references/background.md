@@ -11,7 +11,7 @@ Versioned, encrypted, locked remote backend configuration plus a scheduled CI dr
 - Manual resource was deleted in the cloud console—run `terraform plan` to review recreation vs. `removed {}` block (Terraform 1.7+) to drop it from state cleanly.
 - Provider upgrade changes state schema—pin provider versions in `.terraform.lock.hcl` and test upgrades in staging state first.
 
-## Sources (checked 2026-12-23)
+## Sources
 - HashiCorp Terraform State Locking Documentation: https://developer.hashicorp.com/terraform/language/state/locking
 - HashiCorp Terraform S3 Backend Configuration: https://developer.hashicorp.com/terraform/language/backend/s3
 - OpenTofu Client-Side State Encryption Documentation: https://opentofu.org/docs/language/state/encryption/

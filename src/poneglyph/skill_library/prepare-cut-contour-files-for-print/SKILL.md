@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "print-production, sticker, cut-contour, dieline, kiss-cut, die-cut, cutting-plotter, spot-colour, konturschnitt, aufkleber"
   example-task: "Set up a sheet of six round logo stickers so the print shop's plotter cuts each one cleanly around the artwork."

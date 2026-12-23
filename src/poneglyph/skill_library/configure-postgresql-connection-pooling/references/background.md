@@ -10,7 +10,7 @@ PgBouncer/app-pool configuration snippet, connection-budget math, prepared-state
 - App uses `LISTEN/NOTIFY` or schema migrations that fail in transaction mode: route migrations and long-lived listener workers to a dedicated small session-mode pool or direct connection.
 - Pool wait queue (`cl_waiting`) climbs while DB CPU is low: check `pg_stat_activity` for `idle in transaction` sessions or lock contention holding server connections hostage.
 
-## Sources (checked 2026-12-20)
+## Sources
 - PgBouncer Documentation, Configuration & Transaction Pooling Features (pgbouncer.org/config.html)
 - PostgreSQL Documentation, Resource Consumption & Runtime Config (`max_connections`, timeouts) (postgresql.org/docs/current)
 - Primary guidance reference: https://www.pgbouncer.org/features

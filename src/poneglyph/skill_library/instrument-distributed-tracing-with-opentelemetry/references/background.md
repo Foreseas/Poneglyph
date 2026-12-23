@@ -10,7 +10,7 @@ OTel instrumentation checklist: SDK/propagator setup, manual span conventions, a
 - Traces break behind an API gateway or reverse proxy: verify the proxy forwards `traceparent`/`tracestate` headers intact and does not strip unknown headers.
 - Batch worker processes 100 messages at once: create one consumer span with OpenTelemetry **Span Links** pointing to each message's producer context instead of picking an arbitrary single parent.
 
-## Sources (checked 2026-12-20)
+## Sources
 - OpenTelemetry Documentation, Instrumentation & Semantic Conventions (opentelemetry.io/docs/concepts/semantic-conventions)
 - W3C Trace Context Specification (w3.org/TR/trace-context)
 - Primary guidance reference: https://opentelemetry.io/docs/specs/semconv/registry/attributes/messaging/

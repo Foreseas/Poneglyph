@@ -4,7 +4,7 @@ description: "use this when you research and compare competitors of a product, s
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, competitor-analysis, market-research, positioning, comparison, strategy"
   example-task: "Compare five competitors of a meal-kit startup in Germany and find positioning gaps."

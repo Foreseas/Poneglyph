@@ -4,7 +4,7 @@ description: "use this when keeping a young child safe during a fever-triggered 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, pediatrics, seizure, emergency"
   example-task: "Protect a 2-year-old having a brief fever seizure, time the episode, and recognize when to call EMS."

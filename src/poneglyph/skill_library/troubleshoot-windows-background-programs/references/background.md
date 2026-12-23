@@ -11,7 +11,7 @@ Finding (process, parent, autostart location), the change made, how to undo it, 
 - Company-managed PC: contact IT instead of changing policies.
 - Problem persists in clean boot: likely hardware or driver; check device manager and updates.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Learn, Sysinternals Process Explorer and Autoruns (learn.microsoft.com/sysinternals)
 - Microsoft Support, how to perform a clean boot in Windows (support.microsoft.com)
 - Microsoft Learn, ScheduledTasks PowerShell module (learn.microsoft.com/powershell/module/scheduledtasks)

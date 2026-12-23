@@ -10,7 +10,7 @@ Sabbatical financial model: monthly burn & buffer sheet, insurance/pension conti
 - Traveling abroad (especially outside the EU): domestic GKV/PKV often lacks repatriation or full foreign coverage from **Day 1**—buy an appropriate international travel health policy (Langzeit-Auslandskrankenversicherung) covering the full trip duration and check domestic Anwartschaft rules.
 - Employer rejects a paid sabbatical model: negotiate a 2–3 month unpaid leave combined with accrued vacation + overtime comp time instead.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Deutsche Rentenversicherung / BMAS (DE), Sabbatical, Wertguthaben & Sozialversicherung (deutsche-rentenversicherung.de)
 - Verbraucherzentrale (DE), Krankenversicherung im Sabbatical & unbezahlter Urlaub (verbraucherzentrale.de)
 - Primary guidance reference: https://www.tk.de/firmenkunden/versicherung/versicherung-richtig-einstufen/versicherung-bei-verdienstausfall-unbezahlter-urlaub-2042370

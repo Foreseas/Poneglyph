@@ -4,7 +4,7 @@ description: "use this when authenticating birth certificates, marriage records,
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, apostille, legalization, bureaucracy, international, documents"
   example-task: "Prepare a German birth certificate and university diploma with apostilles and certified translations for a work visa in Japan."

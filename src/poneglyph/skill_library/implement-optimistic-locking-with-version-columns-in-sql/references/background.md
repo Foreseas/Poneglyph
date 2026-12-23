@@ -11,7 +11,7 @@ Schema `version` column, atomic `WHERE id = ? AND version = ?` SQL statement, `r
 - ORM silently omits `version` on bulk `UPDATE` queries—enforce version checks in a single repository/service method or via database trigger.
 - Two parallel requests collide in tests—write a deterministic two-connection integration test that reads `v=1` in both and asserts the second write fails with conflict.
 
-## Sources (checked 2026-12-23)
+## Sources
 - PostgreSQL Documentation Concurrency Control (MVCC): https://www.postgresql.org/docs/current/mvcc.html
 - IETF RFC 9110 HTTP Conditional Requests (ETag and If-Match): https://datatracker.ietf.org/doc/html/rfc9110#name-if-match
 - Martin Fowler Patterns of Enterprise Application Architecture (Optimistic Offline Lock): https://martinfowler.com/eaaCatalog/optimisticOfflineLock.html

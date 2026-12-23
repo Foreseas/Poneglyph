@@ -10,6 +10,6 @@ For **non-fiction / workplace book clubs**, end with one practical question: *'W
 - Most members hated the book: lean into it—analyzing *why* a book fell flat (pacing, unconvincing premise, hype mismatch) often makes the liveliest discussion.
 - Half the group didn't finish: ask spoiler-free first-half questions for the first 30 minutes, then give a clear warning before discussing the ending.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Reading Group Guides / New York Public Library, How to Lead a Book Discussion Group (nypl.org)
 - Priya Parker, The Art of Gathering — Purposeful Hosting and Opening Rounds

@@ -10,6 +10,6 @@ Pruning plan per tree: removed branches, estimated % canopy, next year's step.
 - Massive regrowth: pruned too hard; prune lighter, add summer thinning.
 - Sunken bark/canker: cut back to healthy wood and remove debris.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Royal Horticultural Society, Apples: winter pruning (rhs.org.uk)
 - NABU, Obstbaumschnitt (nabu.de)

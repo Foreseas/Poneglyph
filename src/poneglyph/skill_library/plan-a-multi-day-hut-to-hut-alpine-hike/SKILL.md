@@ -4,7 +4,7 @@ description: "use this when planning a 2-to-6-day alpine hut trek (Hüttentour i
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "outdoors, hiking, alps, hut-to-hut, mountain-safety, planning"
   example-task: "You are planning a 4-day hut-to-hut trek in Austria in August and need to size daily vertical meters, book DAV/ÖAV huts, and pack safely."

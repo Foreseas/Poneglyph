@@ -4,7 +4,7 @@ description: "use this when an adult wants to sleep better through everyday habi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, sleep, sleep-hygiene, routine, wellbeing, habits"
   example-task: "I fall asleep at 1 a.m. and feel tired at work; make a plan to shift to 11 p.m."

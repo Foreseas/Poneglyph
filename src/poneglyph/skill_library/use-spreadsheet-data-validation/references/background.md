@@ -11,7 +11,7 @@ A validation setup list (range | rule | source list | input message | error mess
 - Dependent list shows nothing: named range name does not match the first value.
 - Users paste invalid data: combine with sheet protection and periodic checks.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Microsoft Support, apply data validation to cells (support.microsoft.com)
 - Google Docs Editors Help, data validation (support.google.com/docs)
 - LibreOffice Help, Validity (help.libreoffice.org)

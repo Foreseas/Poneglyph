@@ -4,7 +4,7 @@ description: "use this when cooking yellow, sweet, or red onions down to jammy, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, onions, sauces, technique"
   example-task: "Slow-caramelize 1.5 kg of sliced yellow onions in a heavy Dutch oven with periodic water deglazing into deep jammy sweetness."

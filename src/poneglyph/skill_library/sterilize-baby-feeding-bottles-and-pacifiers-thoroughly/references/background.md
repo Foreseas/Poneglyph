@@ -10,6 +10,6 @@ Thoroughly washed, heat/steam-sanitized, bone-dry infant feeding gear stored hyg
 - Cloudy white mineral film forms on boiled bottles: hard tap water limescale—use filtered water for boiling/steaming or descale the electric sterilizer plate periodically per manufacturer instructions.
 - Silicone nipples turn cloudy, cracked, or enlarged: discard and replace immediately to prevent choking hazards or overly fast milk flow.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CDC: How to Clean, Sanitize, and Store Infant Feeding Items (https://www.cdc.gov/hygiene/faq/index.html)
 - NHS: Sterilising Baby Bottles Safely (https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/sterilising-baby-bottles/)

@@ -4,7 +4,7 @@ description: "use this when holding German savings, fixed-deposit, or brokerage 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, germany, taxes, investing, banking, savings"
   example-task: "You have a Tagesgeld account and an ETF broker in Germany; split your €1,000 Freistellungsauftrag cleanly so neither over-allocates nor leaves allowance unused."

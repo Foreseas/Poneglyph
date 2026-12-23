@@ -4,7 +4,7 @@ description: "use this when you need totals, counts or averages in a spreadsheet
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, sumifs, countifs, spreadsheet, excel, conditional-sums"
   example-task: "Compute revenue per region for Q1 2026 and count orders above 100 euros."

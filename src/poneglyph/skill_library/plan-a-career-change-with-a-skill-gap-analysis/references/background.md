@@ -10,6 +10,6 @@ Skill matrix, learning plan, timeline, budget.
 - No responses: revise CV.
 - Role differs from expectations: pivot.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Bundesagentur für Arbeit, Weiterbildung (arbeitsagentur.de)
 - ESCO European skills taxonomy (esco.ec.europa.eu)

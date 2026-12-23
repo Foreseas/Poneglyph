@@ -4,7 +4,7 @@ description: "use this when writing a thesis literature review, policy brief, or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, academic-writing, literature-review, synthesis, analysis, study"
   example-task: "Organize 20 peer-reviewed papers on remote-work productivity into a concept-centric evidence matrix that exposes study-design gaps and contradictions."

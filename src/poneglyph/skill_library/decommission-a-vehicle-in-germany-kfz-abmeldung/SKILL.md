@@ -4,7 +4,7 @@ description: "use this when taking a car or motorcycle off the road in Germany (
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, vehicle, kfz, bureaucracy, mobility"
   example-task: "You sold your old car privately and want to deregister it online via i-Kfz right now so vehicle tax and insurance stop immediately."

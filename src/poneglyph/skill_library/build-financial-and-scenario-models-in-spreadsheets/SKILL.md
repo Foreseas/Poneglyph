@@ -4,7 +4,7 @@ description: "use this when building a multi-period budget, business case, unit-
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "spreadsheets, financial-modeling, excel, google-sheets, scenarios, finance"
   example-task: "Build a 24-month SaaS pricing and runway model with Base, Conservative and Upside scenario toggles and a sensitivity table."

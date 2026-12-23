@@ -4,7 +4,7 @@ description: "use this when a cable-actuated bicycle rear derailleur clicks, ski
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, bicycle, cycling, diy, maintenance, repair"
   example-task: "Your road or gravel bike chain chatters in middle gears and hesitates shifting onto larger cogs; tune the rear derailleur indexing cleanly."

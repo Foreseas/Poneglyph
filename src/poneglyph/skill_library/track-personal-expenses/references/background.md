@@ -11,6 +11,6 @@ A tracker template (date | payee | amount | category | note), monthly summary ta
 - Shared household: agree shared categories.
 - Tracking feels burdensome: switch to weekly totals per category.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Consumer Financial Protection Bureau, budgeting tools (consumerfinance.gov)
 - Verbraucherzentrale, Haushaltsbuch (verbraucherzentrale.de)

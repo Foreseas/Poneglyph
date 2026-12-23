@@ -4,7 +4,7 @@ description: "use this when providing immediate life-saving bystander first aid 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, emergency, bleeding, trauma"
   example-task: "Stop severe bright-red spurting forearm bleeding after a workshop saw accident while waiting for an ambulance."

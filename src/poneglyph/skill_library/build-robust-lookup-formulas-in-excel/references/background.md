@@ -16,6 +16,6 @@ Fixed formula in a code line, a three-line explanation, then cleaning and check 
 - Keys differ only by formatting (e.g. "DE-001" vs "DE001"): build a normalised key column in both tables.
 - Lookups across closed workbooks: links break when files move; consider Power Query merge instead.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Support: VLOOKUP, XLOOKUP, XMATCH, FILTER, INDEX, MATCH, IFNA function pages; #N/A and #SPILL! troubleshooting articles.
 - Google Docs Editors Help: XLOOKUP, VLOOKUP.

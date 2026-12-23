@@ -4,7 +4,7 @@ description: "use this when implementing OAuth 2.0 Authorization Code login in a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "security, oauth2, pkce, authentication, api"
   example-task: "Generate a 32-byte CSPRNG `code_verifier`, send its Base64URL SHA-256 `code_challenge` (`S256`) on `/authorize`, and redeem the code on `/token`."

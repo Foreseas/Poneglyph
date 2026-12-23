@@ -4,7 +4,7 @@ description: "use this when instrumenting backend microservices or APIs so logs 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, logging, observability, json, tracing, backend"
   example-task: "Debugging a multi-service checkout failure requires grepping 4 services' text logs; switch to structured JSON logs with propagated `request_id` / W3C `traceparent`."

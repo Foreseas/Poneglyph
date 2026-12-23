@@ -4,7 +4,7 @@ description: "use this when a PostgreSQL query is slow in production or staging 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, postgresql, sql, performance, indexing, query-tuning"
   example-task: "Analyze a 4-second PostgreSQL reporting query with `EXPLAIN (ANALYZE, BUFFERS)` to identify a 100x row-estimate error and missing composite index."

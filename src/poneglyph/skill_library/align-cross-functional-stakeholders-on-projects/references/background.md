@@ -10,6 +10,6 @@ Stakeholder matrix (group, goal, risk/concern, RACI role, comms cadence) + 1-pag
 - A senior stakeholder repeatedly changes scope informally in chat: thank them, log the request visibly against the agreed trade-off list, and ask which existing deliverable to drop or delay to fit it.
 - Two teams refuse to own a shared handoff seam: write an explicit interface contract (exact input, output, SLA and owner of the handoff) and get both leads to sign off.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Project Management Institute (PMI), Stakeholder Engagement & RACI Guidance (pmi.org)
 - Atlassian Team Playbook, Project Poster & DACI Framework (atlassian.com/team-playbook)

@@ -4,7 +4,7 @@ description: "use this when you shortlist many products from online shops (cloth
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, product-comparison, visual-check, contact-sheet, online-retail"
   example-task: "Check 12 shortlisted jackets and shoes for unwanted patterns and glossy leather before recommending 4 outfits."

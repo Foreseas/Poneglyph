@@ -10,6 +10,6 @@ Vibrantly fragrant, freshly ground spice blends with zero burnt bitterness.
 - Blend tastes acrid/bitter: one spice (usually cumin, fenugreek, or cloves) scorched; discard and re-toast on lower heat.
 - Whole spices smell faint even after toasting: evaluate potency by **aroma** (volatile oils fade over time depending on storage heat/light/air); buy whole spices in smaller quantities from high-turnover suppliers.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Serious Eats: The Science of Toasting and Grinding Whole Spices (https://www.seriouseats.com/)
 - Baratza Grinder Cleaning Essentials — Why Not to Use Raw Rice (https://www.baratza.com/de-be/blog/cleaning/grinder-cleaning-essentials)

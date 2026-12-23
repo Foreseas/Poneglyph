@@ -10,6 +10,6 @@ A cleaned list of verified minimal-scope third-party connections across primary 
 - An unfamiliar app has full Gmail/Drive access: revoke it immediately, check Gmail forwarding/filter rules and recent account activity logs, and rotate your root account password if suspicious activity appears.
 - A legitimately needed app broke after revocation: simply sign back into that app and re-approve only the minimum requested scopes.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Google Account Help: Manage Third-Party Apps & Services with Access to Your Account (https://support.google.com/accounts/answer/13533235)
 - Google Developers: OAuth 2.0 Authentication, Access Tokens & Refresh Tokens (https://developers.google.com/youtube/data/guides/authentication)

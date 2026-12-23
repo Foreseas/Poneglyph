@@ -11,7 +11,7 @@ Git-tracked `flake.nix` + `flake.lock` supporting Linux/macOS architectures, pas
 - `nix develop` rebuilds huge packages from source—ensure you pin a currently supported `nixos-<release>` (e.g., `nixos-25.11`) or `nixpkgs-unstable` branch covered by `cache.nixos.org` instead of arbitrary uncached commits.
 - CI build is slow downloading Nix store from scratch—enable `cachix/install-nix-action` + `magic-nix-cache-action` or a private Cachix binary cache.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Nix Reference Manual Flakes (`flake.nix`, `flake.lock`, `nix develop`): https://nix.dev/manual/nix/latest/command-ref/new-cli/nix3-flake
 - nix.dev Declarative Shell Environments with `mkShell`: https://nix.dev/tutorials/first-steps/declarative-shell
 - nix-direnv Fast Cached Flake Integration: https://github.com/nix-community/nix-direnv

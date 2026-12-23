@@ -4,7 +4,7 @@ description: "use this when cabinet hinge screws strip out of particleboard/MDF 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, furniture-repair, hinges, drawers, cabinets"
   example-task: "Your kitchen cabinet door hangs crooked and one mounting-plate screw spins freely in stripped particleboard; repair the hole and realign the door."

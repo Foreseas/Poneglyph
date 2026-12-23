@@ -4,7 +4,7 @@ description: "use this when a gemstone, glass, or metal-bead necklace snaps and 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "crafts, jewelry, beading, repair, diy"
   example-task: "Restring a 45 cm turquoise stone necklace onto 49-strand 0.45 mm beading wire with 2x2 mm sterling crimp tubes and a lobster clasp."

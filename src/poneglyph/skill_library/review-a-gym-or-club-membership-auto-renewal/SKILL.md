@@ -4,7 +4,7 @@ description: "use this when checking a gym, sports club, or studio contract for 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "consumer, contracts, cancellation, memberships, auto-renewal"
   example-task: "Check a 12-month gym contract for its notice deadline, renewal terms, and required cancellation proof."

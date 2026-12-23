@@ -4,7 +4,7 @@ description: "use this when safely removing loose dense undercoat from double-co
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dog-grooming, double-coat, shedding, pet-care"
   example-task: "De-shed a Golden Retriever's dense spring undercoat cleanly using line-brushing, an undercoat rake, and a slicker brush."

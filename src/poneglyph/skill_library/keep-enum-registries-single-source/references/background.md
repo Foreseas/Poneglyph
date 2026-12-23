@@ -10,6 +10,6 @@ Single ALL registry location, list of consumers wired to it, removed duplicate a
 - Legacy external API expects a deprecated alias: map the alias inside the single parser only, keeping schema/help output clean with canonical names.
 - Cross-language schema generated outside the compiler: export the schema from the single source (or add a CI drift test comparing generated JSON against a snapshot).
 
-## Sources (checked 2026-12-22)
+## Sources
 - Rust Reference exhaustive match & enum patterns (doc.rust-lang.org/reference)
 - TypeScript Handbook exhaustiveness checking with never (typescriptlang.org/docs)

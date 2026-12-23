@@ -4,7 +4,7 @@ description: "use this when brewing loose-leaf Japanese/Chinese green tea or rol
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, tea, beverages, brewing, technique"
   example-task: "Brew Japanese sencha at 75 C for 60 seconds and re-steep the same leaves twice without extracting harsh catechins."

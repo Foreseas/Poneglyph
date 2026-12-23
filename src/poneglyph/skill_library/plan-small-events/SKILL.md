@@ -4,7 +4,7 @@ description: "use this when organising a small in-person event such as a team of
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, event-planning, offsite, meetup, checklist, logistics"
   example-task: "Plan a one-day team offsite for 25 people with a workshop and dinner."

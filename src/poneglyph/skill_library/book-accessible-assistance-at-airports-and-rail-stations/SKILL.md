@@ -4,7 +4,7 @@ description: "use this when arranging free wheelchair, mobility, visual, or hidd
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, accessibility, airports, rail, mobility-assistance"
   example-task: "Reserve airport wheelchair assistance and rail boarding ramps 48 hours before a multi-leg European trip."

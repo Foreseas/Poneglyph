@@ -10,6 +10,6 @@ Recipe (ratio), turning and moisture schedule, harvest date.
 - Ammonia or rotten smell: add browns and turn.
 - Rats: no cooked food, wire mesh base, closed bin.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Royal Horticultural Society, Compost making (rhs.org.uk)
 - US EPA, Composting at home (epa.gov)

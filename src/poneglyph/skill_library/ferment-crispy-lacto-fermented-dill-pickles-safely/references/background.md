@@ -10,6 +10,6 @@ Snappy, garlicky, naturally probiotic sour dill pickles with clean lactic tang.
 - Pickles came out hollow or soft: cucumbers were not fresh enough, blossom ends weren't trimmed, or room temp exceeded 23 °C.
 - Pickles turn soft or hollow: trim blossom ends (enzymes soften cucumbers), keep fermentation within 21–24 °C, and follow the full 3–4 week NCHFP fermentation schedule.
 
-## Sources (checked 2026-12-23)
+## Sources
 - National Center for Home Food Preservation (NCHFP): Dill Pickles Tested Recipe (https://nchfp.uga.edu/how/ferment/dill-pickles)
 - Sandor Katz, The Art of Fermentation — Brine Percentages & Crispness

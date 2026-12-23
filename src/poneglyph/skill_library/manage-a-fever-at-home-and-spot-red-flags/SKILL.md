@@ -4,7 +4,7 @@ description: "use this when an adult or older child has a mild-to-moderate fever
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, fever, home-care, red-flags, triage"
   example-task: "Track a mild viral fever comfortably at home with accurate readings, fluids and clear rules for when to call a doctor."

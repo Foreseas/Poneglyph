@@ -4,7 +4,7 @@ description: "use this when a mild, clinician-cleared thumb MCP joint sprain nee
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, sports, taping, first-aid, hand-injury"
   example-task: "Apply a 2.5 cm zinc-oxide figure-eight thumb spica wrap around the wrist and thumb base to stop painful backward hyperextension during basketball."

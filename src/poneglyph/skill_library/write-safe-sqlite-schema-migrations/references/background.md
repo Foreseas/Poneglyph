@@ -10,7 +10,7 @@ Migration list, old/new user_version, check results.
 - foreign_key_check returns rows: fix orphan data before COMMIT.
 - database is locked: close other connections first.
 
-## Sources (checked 2026-12-21)
+## Sources
 - SQLite, ALTER TABLE (sqlite.org/lang_altertable.html)
 - SQLite, PRAGMA statements (sqlite.org/pragma.html)
 - Primary guidance reference: https://sqlite.org/lang_altertable.html

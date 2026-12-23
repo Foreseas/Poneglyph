@@ -4,7 +4,7 @@ description: "use this when distributed traces split into disconnected orphan sp
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "observability, opentelemetry, tracing, distributed-systems, queues, debugging"
   example-task: "Propagate W3C `traceparent` and `tracestate` headers across an HTTP API -> RabbitMQ job publisher -> background worker so one end-to-end trace connects the whole request."

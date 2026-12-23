@@ -11,6 +11,6 @@ A table (screen | element | current text | new text | reason) and a short glossa
 - Legal text required: keep it, link details.
 - Unclear action: ask the product owner what happens after the click.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Nielsen Norman Group, UX copy and microcopy articles (nngroup.com)
 - GOV.UK Design System, buttons, text input and question pages (design-system.service.gov.uk)

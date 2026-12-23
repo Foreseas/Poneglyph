@@ -4,7 +4,7 @@ description: "use this when building a clear quarterly or annual personal balanc
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, personal-finance, budgeting, net-worth, planning, spreadsheets"
   example-task: "Your money is spread across two banks, a broker, a pension, and a car loan; build a single-page net-worth and liquidity snapshot."

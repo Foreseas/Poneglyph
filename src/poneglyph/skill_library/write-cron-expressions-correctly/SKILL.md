@@ -4,7 +4,7 @@ description: "use this when you write or review cron schedules (crontab, CI sche
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "cron, scheduling, crontab, automation, sysadmin"
   example-task: "Schedule a report on weekdays at 07:15 Berlin time and avoid double runs at DST change."

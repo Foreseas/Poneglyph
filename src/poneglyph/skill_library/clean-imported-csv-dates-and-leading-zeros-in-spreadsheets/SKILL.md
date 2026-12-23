@@ -4,7 +4,7 @@ description: "use this when opening a CSV in Excel, LibreOffice Calc, or Google 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, spreadsheets, csv, data-cleaning, dates, formatting"
   example-task: "Import a bank-and-customer CSV containing 5-digit German postal codes (01067) and DD.MM.YYYY dates into Excel without losing leading zeros or scrambling dates."

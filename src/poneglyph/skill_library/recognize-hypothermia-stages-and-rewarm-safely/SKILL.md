@@ -4,7 +4,7 @@ description: "use this when identifying mild versus moderate-to-severe hypotherm
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, hypothermia, outdoors, emergency"
   example-task: "Assess a cold, shivering hiker for mild vs. moderate hypothermia and apply safe passive and core rewarming steps."

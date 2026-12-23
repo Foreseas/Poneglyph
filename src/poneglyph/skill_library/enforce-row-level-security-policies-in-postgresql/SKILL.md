@@ -4,7 +4,7 @@ description: "use this when isolating multi-tenant data inside a shared PostgreS
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, postgresql, security, multi-tenant, rls, databases"
   example-task: "A SaaS app stores all customers' invoices in one table; add PostgreSQL RLS policies keyed on `app.tenant_id` so every query is automatically scoped."

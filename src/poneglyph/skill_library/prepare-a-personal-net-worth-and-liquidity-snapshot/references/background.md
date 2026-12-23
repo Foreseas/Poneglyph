@@ -10,6 +10,6 @@ A clean, repeatable quarterly personal balance sheet showing total net worth, sp
 - Valuation of private equity/unvested options is uncertain: record unvested equity at €0 (footnote only) until vested and liquid.
 - Snapshot feels overwhelming: start with bank + broker + debt balances only; it takes 15 minutes once a quarter.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CFPB (Consumer Financial Protection Bureau): Building a Personal Balance Sheet & Emergency Fund (https://www.consumerfinance.gov/consumer-tools/)
 - Bogleheads Wiki: Tracking Net Worth (https://www.bogleheads.org/wiki/Net_worth)

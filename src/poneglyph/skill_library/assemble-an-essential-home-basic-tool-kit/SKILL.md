@@ -4,7 +4,7 @@ description: "use this when putting together a practical, durable household DIY 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, tools, maintenance, home, hardware"
   example-task: "Build a curated €150 starter home tool kit list and wall-anchor selection chart for hanging shelves and assembling furniture in a European apartment."

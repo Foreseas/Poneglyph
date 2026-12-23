@@ -4,7 +4,7 @@ description: "use this when composting fruit and vegetable kitchen scraps indoor
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, composting, vermicompost, worm-bin, sustainability"
   example-task: "You want to turn apartment vegetable peelings and coffee grounds into rich potting fertilizer in a stacked worm bin without odor or gnats."

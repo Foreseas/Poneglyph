@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "data-analysis, split-test, experiment, conversion-rate, statistical-significance, sample-size, srm, experimentation, testauswertung"
   example-task: "Variant B of our checkout shows 4.3 % conversion against 4.0 % after 5 days with 9,800 and 10,450 visitors; marketing wants to stop now and roll out B. Is that justified?"

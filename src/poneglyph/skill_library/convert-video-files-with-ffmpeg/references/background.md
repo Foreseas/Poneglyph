@@ -11,6 +11,6 @@ Command used, input/output properties, size comparison.
 - Audio out of sync: check timestamps, re-encode.
 - Large output: increase CRF or lower resolution.
 
-## Sources (checked 2026-12-18)
+## Sources
 - FFmpeg documentation (ffmpeg.org/documentation.html)
 - FFmpeg Wiki, H.264 encoding guide (trac.ffmpeg.org/wiki/Encode/H.264)

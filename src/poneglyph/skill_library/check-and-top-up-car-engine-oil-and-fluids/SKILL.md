@@ -4,7 +4,7 @@ description: "use this when you want to check engine oil, coolant, brake fluid a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, car-maintenance, engine-oil, coolant, road-trip"
   example-task: "Check oil and coolant before a 600 km holiday drive and choose the right oil spec to top up."

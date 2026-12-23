@@ -10,6 +10,6 @@ Audit log (sheet | cell | issue | impact | fix) plus a reconciliation check of k
 - Protected workbook without password: audit visible values and note formulas could not be inspected.
 - External links to unavailable workbooks: break or refresh links with the owner.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Microsoft Support, detect errors in formulas and formula auditing tools (support.microsoft.com)
 - European Spreadsheet Risks Interest Group (EuSpRIG), best practice guidance (eusprig.org)

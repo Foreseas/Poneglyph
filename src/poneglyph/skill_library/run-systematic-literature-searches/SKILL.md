@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, literature-search, systematic-review, scoping-review, prisma, boolean-search, literaturrecherche, evidence-synthesis, mesh"
   example-task: "For a master's thesis on whether standing desks reduce back pain in office workers, plan a literature search that the examiners will accept as systematic."

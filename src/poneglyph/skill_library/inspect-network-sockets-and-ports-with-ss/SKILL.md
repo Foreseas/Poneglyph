@@ -4,7 +4,7 @@ description: "use this when checking which process is listening on a port, diagn
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, linux, networking, debugging, sysadmin"
   example-task: "Find which PID is holding port 8080 open and summarize TCP socket states on a Linux server using ss."

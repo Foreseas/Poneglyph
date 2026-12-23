@@ -4,7 +4,7 @@ description: "use this when brushing out shedding fur, preventing painful mats b
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dog-care, cat-care, grooming, tick-removal"
   example-task: "Brush out loose undercoat on a long-haired dog, check high-risk tick zones after a forest walk and remove an attached tick cleanly."

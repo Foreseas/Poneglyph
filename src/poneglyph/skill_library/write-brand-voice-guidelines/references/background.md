@@ -11,6 +11,6 @@ A guideline document: summary, attributes with do/don't examples, tone map table
 - Conflicting stakeholder wishes: rank attributes and record the decision.
 - Multiple languages: define address forms per language (e.g. du vs Sie in German).
 
-## Sources (checked 2026-12-17)
+## Sources
 - Mailchimp Content Style Guide, voice and tone (styleguide.mailchimp.com)
 - Nielsen Norman Group, the four dimensions of tone of voice (nngroup.com)

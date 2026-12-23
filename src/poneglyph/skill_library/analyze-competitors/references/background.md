@@ -11,6 +11,6 @@ A matrix table (competitor × criteria) with sources and dates, a positioning ma
 - Too many competitors: cluster them and analyse one per cluster.
 - Outdated data: mark entries older than 6 months.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Harvard Business School Online, competitive analysis basics (online.hbs.edu/blog)
 - Strategyzer, jobs-to-be-done and value proposition canvas (strategyzer.com)

@@ -4,7 +4,7 @@ description: "use this when a long-running backend service's RSS or heap climbs 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "performance, memory-leaks, profiling, debugging, backend, observability"
   example-task: "Diagnose a Node.js API service whose container RSS grows from 250 MB to 2 GB over 12 hours using V8 heap snapshots and fix the leaking cache."

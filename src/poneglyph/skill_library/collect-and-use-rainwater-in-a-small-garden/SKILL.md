@@ -4,7 +4,7 @@ description: "use this when installing a rain barrel or slimline water butt on a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, rainwater, water-butt, sustainability, watering"
   example-task: "Connect a 300-liter rainwater butt with a diverter and overflow to a shed downspout and prepare it safely for winter frost."

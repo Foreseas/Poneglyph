@@ -4,7 +4,7 @@ description: "use this when checking your German credit file for free (e.g., bef
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, schufa, gdpr, credit-report, consumer-rights"
   example-task: "You want to inspect what contracts and scores SCHUFA holds on you without signing up for a paid monthly BonitätsCheck."

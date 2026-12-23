@@ -4,7 +4,7 @@ description: "use this when checking eligibility and filing an application for p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, housing, benefits, subsidies, finance, bureaucracy"
   example-task: "Check eligibility and assemble the complete document packet for a German Wohngeld (Mietzuschuss) application for a 2-person low-income household."

@@ -4,7 +4,7 @@ description: "use this when choosing between several products of the same kind (
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, product-comparison, buying-guide, total-cost-of-ownership, specs, decision"
   example-task: "Compare three washing machines under 600 euros including running costs over 10 years."

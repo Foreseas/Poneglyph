@@ -11,6 +11,6 @@ A routine with exercises, hold times, repetitions, frequency, and cautions.
 - Limited time: pick 3–4 key stretches.
 - Hypermobile joints: avoid pushing end ranges.
 
-## Sources (checked 2026-12-18)
+## Sources
 - American College of Sports Medicine, exercise guidelines for flexibility (acsm.org)
 - NHS, flexibility exercises (nhs.uk)

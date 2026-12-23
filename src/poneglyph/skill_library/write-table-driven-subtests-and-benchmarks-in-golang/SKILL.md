@@ -4,7 +4,7 @@ description: "use this when structuring idiomatic Go unit tests with `t.Run` tab
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "testing, golang, benchmarks, unit-tests, performance"
   example-task: "Write table-driven subtests with `t.Parallel()` and a `BenchmarkParse` suite compared via `benchstat`."

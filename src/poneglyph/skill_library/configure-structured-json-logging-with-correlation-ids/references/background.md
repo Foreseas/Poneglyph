@@ -10,6 +10,6 @@ NDJSON log middleware with context-propagated correlation IDs, central secret re
 - Async background task loses `request_id`: explicitly copy the correlation context into the job payload when enqueuing and re-bind it in the worker.
 - Log ingestion bill spikes: replace 15 per-request `INFO` lines with one rich canonical request-summary log line emitted at request completion.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Python Official Documentation, `logging.Logger.debug` & `extra` parameter (https://docs.python.org/3/library/logging.html#logging.Logger.debug)
 - W3C Trace Context Recommendation & OpenTelemetry Logging Specification (https://www.w3.org/TR/trace-context/ ; https://opentelemetry.io/docs/specs/otel/logs/)

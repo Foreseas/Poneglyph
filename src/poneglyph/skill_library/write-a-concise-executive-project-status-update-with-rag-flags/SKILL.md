@@ -4,7 +4,7 @@ description: "use this when sending a weekly or bi-weekly project status update 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, project-management, reporting, leadership, writing, status-updates"
   example-task: "Turn 30 scattered team Slack messages into a scannable 15-line Friday executive status update with an honest Amber schedule flag and one clear resource ask."

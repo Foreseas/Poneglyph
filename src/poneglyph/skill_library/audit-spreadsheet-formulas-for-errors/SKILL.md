@@ -4,7 +4,7 @@ description: "use this when reviewing an important spreadsheet model, budget or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, spreadsheet-audit, formulas, excel, quality-check, error-checking"
   example-task: "Audit a quarterly budget workbook before sending it to management."

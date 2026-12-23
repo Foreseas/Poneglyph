@@ -10,6 +10,6 @@ Edit checklist (rough cut duration, audio levels, caption check, export settings
 - Footage flickers or lags during editing: generate lower-resolution proxy media while editing, then export from originals.
 - Copyright claim on music: use properly licensed or royalty-free tracks and keep the licence receipt.
 
-## Sources (checked 2026-12-20)
+## Sources
 - DaVinci Resolve / Kdenlive user documentation (blackmagicdesign.com, docs.kdenlive.org)
 - YouTube Help, audio and video upload specifications (support.google.com/youtube)

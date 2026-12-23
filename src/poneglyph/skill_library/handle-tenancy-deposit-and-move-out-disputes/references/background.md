@@ -10,7 +10,7 @@ Dispute analysis table (claimed item, amount, protocol evidence, wear-and-tear/d
 - Landlord holds the entire deposit for a minor utility bill still months away: demand immediate release of the excess above a realistic utility-bill estimate.
 - No move-in protocol exists: use move-in photos, emails, witness statements and the landlord's burden of proving you caused the damage.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Deutscher Mieterbund (DE), Mietkaution und Rückzahlung (mieterbund.de)
 - UK Government, Tenancy deposit protection disputes (gov.uk/tenancy-deposit-protection)
 - Nolo (US), Security Deposit Return Deadlines and Disputes (nolo.com)

@@ -4,7 +4,7 @@ description: "use this when running a 60–180 minute working session where a cr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, facilitation, workshops, decision-making, meetings, alignment"
   example-task: "Design a 90-minute workshop agenda and facilitation script for 8 product, engineering and sales leads to choose Q1 priorities."

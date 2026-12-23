@@ -4,7 +4,7 @@ description: "use this when testing a custom parser, config loader, binary decod
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, testing, fuzzing, security, parsers"
   example-task: "Write a cargo-fuzz or Atheris fuzz target for a custom log-line parser to catch unexpected panics, quadratic regex hangs and integer overflows."

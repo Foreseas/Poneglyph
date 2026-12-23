@@ -4,7 +4,7 @@ description: "use this when shooting indoors, at dusk, or at evening events with
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, camera, low-light, exposure, shutter-speed, iso"
   example-task: "Set shutter speed, aperture, and Auto-ISO on a mirrorless camera to shoot sharp handheld candids in a dimly lit restaurant at 50 mm."

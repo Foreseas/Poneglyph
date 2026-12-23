@@ -4,7 +4,7 @@ description: "use this when you write or improve an app store listing for iOS or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, app-store, aso, app-listing, mobile-apps, copywriting"
   example-task: "Rewrite the App Store and Google Play listing for a habit-tracking app."

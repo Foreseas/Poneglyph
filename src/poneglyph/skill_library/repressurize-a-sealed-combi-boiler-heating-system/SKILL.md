@@ -4,7 +4,7 @@ description: "use this when a home sealed central-heating boiler shows low syste
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, heating, boiler, diy, plumbing, maintenance"
   example-task: "Your combi boiler gauge dropped to 0.6 bar after bleeding the upstairs radiators and the boiler locked out with a low-pressure code."

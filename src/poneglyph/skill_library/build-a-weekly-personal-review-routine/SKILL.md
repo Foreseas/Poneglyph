@@ -4,7 +4,7 @@ description: "use this when tasks, messages, deadlines and half-finished ideas p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, weekly-review, planning, organization, habits"
   example-task: "Run a 30-minute Friday afternoon reset that clears open loops, checks the next two weeks of calendar commitments and picks three clear priorities for Monday."

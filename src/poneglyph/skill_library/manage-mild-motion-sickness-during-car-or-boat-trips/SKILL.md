@@ -4,7 +4,7 @@ description: "use this when preventing or easing mild travel nausea in cars, bus
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, travel-health, motion-sickness, prevention, comfort"
   example-task: "Set up seating, gaze anchoring, and pre-departure prevention steps to avoid car sickness on winding mountain roads."

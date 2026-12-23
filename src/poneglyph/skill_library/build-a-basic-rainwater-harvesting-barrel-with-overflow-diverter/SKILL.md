@@ -4,7 +4,7 @@ description: "use this when capturing roof downspout runoff in a 200-300 liter g
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, rainwater, diy, sustainability, irrigation, household"
   example-task: "Install a 220-liter food-grade rain barrel on a level patio pad with an automatic downspout diverter that redirects overflow safely away from the basement wall."

@@ -5,7 +5,7 @@ metadata:
   version: "1.0.0"
   status: "verified"
   verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "seo, technical-seo, robots-txt, noindex, x-robots-tag, sitemap, canonical, hreflang, crawling, indexing, search-console"
   example-task: "Our staging site and old PDF price lists show up in Google even though robots.txt disallows them; fix indexing for staging, PDFs and the URL parameters of the shop."

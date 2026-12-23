@@ -4,7 +4,7 @@ description: "use this when planning a week's everyday meals for a person or hou
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, meal-planning, groceries, food-waste, household, nutrition"
   example-task: "Plan five weekday dinners for two adults with overlapping vegetables and a single grouped grocery list."

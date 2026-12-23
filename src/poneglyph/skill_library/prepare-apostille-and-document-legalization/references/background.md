@@ -10,7 +10,7 @@ Document checklist table (document, issuing authority, fresh-copy rule, pre-cert
 - Issuing official's signature is not on file with the apostille authority: request a freshly issued certificate signed by a registered registrar.
 - Destination country is not a Hague member: budget extra weeks for ministry super-legalization plus embassy appointment.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Hague Conference on Private International Law (HCCH), Apostille Section (hcch.net/en/instruments/conventions/specialised-sections/apostille)
 - European Union, Regulation (EU) 2016/1191 on public documents (eur-lex.europa.eu)
 - Auswärtiges Amt (DE), Internationaler Urkundenverkehr / Apostille und Legalisation (auswaertiges-amt.de)

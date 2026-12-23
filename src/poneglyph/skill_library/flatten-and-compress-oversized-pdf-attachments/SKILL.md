@@ -4,7 +4,7 @@ description: "use this when shrinking large PDF files for email or portal upload
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, pdf, compression, email, attachments"
   example-task: "Reduce a 42 MB scanned contract bundle to under 5 MB for an online government portal."

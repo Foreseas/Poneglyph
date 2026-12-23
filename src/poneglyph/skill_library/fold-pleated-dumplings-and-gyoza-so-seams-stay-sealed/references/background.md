@@ -10,6 +10,6 @@ Uniform, air-free, flat-bottomed pleated dumplings whose seams stay intact throu
 - Store-bought wrappers tear when folded: wrappers are stale/dry—lightly mist edges with water or switch to fresher thicker wrappers for boiling.
 - Dumplings stick to the tray before cooking: dust the tray generously with cornstarch or potato starch (better than wheat flour, which turns pasty).
 
-## Sources (checked 2026-12-23)
+## Sources
 - Serious Eats: How to Fold Gyoza and Potsticker Dumplings (https://www.seriouseats.com/the-best-japanese-pork-and-cabbage-dumplings-gyoza-recipe)
 - FoodSafety.gov: Safe Minimum Internal Temperatures Chart (https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)

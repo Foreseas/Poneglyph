@@ -4,7 +4,7 @@ description: "use this when collecting and naming receipts, wage statements and 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, tax-prep, germany, receipts, organization"
   example-task: "Organize a clean yearly folder of German tax receipts (Lohnsteuerbescheinigung, work expenses, household services, donations) before handing it to your tax software or advisor."

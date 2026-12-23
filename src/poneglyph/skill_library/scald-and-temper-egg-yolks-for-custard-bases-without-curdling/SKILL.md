@@ -4,7 +4,7 @@ description: "use this when making silky stove-top egg-yolk custards (crème ang
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, baking, food-safety, custard"
   example-task: "Temper 6 egg yolks into scalded cream and cook a vanilla crème anglaise to 82 C (180 F) smoothly."

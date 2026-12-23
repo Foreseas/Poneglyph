@@ -4,7 +4,7 @@ description: "use this when you receive an unexpectedly high, unclear or wrong i
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, bill-dispute, invoices, consumer-rights, negotiation, complaints"
   example-task: "Dispute a car repair invoice that came in 45 % higher than the written estimate without prior approval."

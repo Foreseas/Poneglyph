@@ -4,7 +4,7 @@ description: "use this when you answer a customer email, ticket or chat about a 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, customer-support, ticket-reply, complaint, macro, service"
   example-task: "Reply to a customer whose order arrived damaged and who is angry about the delay."

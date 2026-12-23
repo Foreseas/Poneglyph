@@ -11,7 +11,7 @@ A contract summary (end date, notice deadline, renewal rule), a sent cancellatio
 - A medical freeze is offered instead of cancellation—verify whether a permanent medical inability qualifies for extraordinary termination under local law.
 - A third-party billing company keeps charging—forward your written cancellation confirmation to both the billing processor and your bank.
 
-## Sources (checked 2026-12-23)
+## Sources
 - German Civil Code BGB §309(9) Contract Duration Limits: https://www.gesetze-im-internet.de/bgb/__309.html
 - German Civil Code BGB § 39 (Association/Club Membership Resignation): https://www.gesetze-im-internet.de/bgb/__39.html
 - German Civil Code BGB § 312k (Online Cancellation Button): https://www.gesetze-im-internet.de/bgb/__312k.html
