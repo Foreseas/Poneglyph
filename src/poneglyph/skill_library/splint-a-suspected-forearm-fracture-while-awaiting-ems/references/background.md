@@ -14,3 +14,4 @@ Rings removed, pre- and post-splint CMS verified intact, forearm immobilized in 
 ## Sources
 - American Red Cross — Muscle, Bone, and Joint Injury First Aid: https://www.redcross.org/take-a-class/resources/learn-first-aid/muscle-bone-joint-injury
 - Mayo Clinic — Fractures (Broken Bones) First Aid: https://www.mayoclinic.org/first-aid/first-aid-fractures/basics/art-20056641
+- NHS — Broken arm or wrist: https://www.nhs.uk/conditions/broken-arm-or-wrist/
