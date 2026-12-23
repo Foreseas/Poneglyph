@@ -13,6 +13,7 @@ In US installations under **NEC 408.4(A)**, each circuit must be clearly disting
 Printed, legible circuit legend mounted on/inside the breaker cabinet door (or adjacent approved location) plus a timestamped backup photo.
 
 ## Failure cases
+- Two breakers appear to feed the same room, or an outlet stays live when expected OFF: **stop immediately**—do not assume isolation from a lamp or breaker label; call a licensed electrician to verify with a calibrated two-pole voltage tester.
 - A breaker trips immediately upon reset, feels warm, smells burnt, or crackles: leave it OFF and call a licensed electrician immediately.
 
 ## Sources

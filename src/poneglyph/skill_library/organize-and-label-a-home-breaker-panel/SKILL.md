@@ -2,10 +2,10 @@
 name: organize-and-label-a-home-breaker-panel
 description: "use this when a residential electrical breaker panel (Sicherungskasten) has missing, faded, or inaccurate labels and you want to map every circuit cleanly without touching any live wiring. Not for rewiring, replacing breakers, or opening the panel dead-front cover."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "ESF How Safe Is Your Home (2025 PDF), IET Consumer Units guidance, NEC 408.4(A) circuit directory summary & NFPA labeling blog, CPSC GFCI fact sheet (099_0.pdf), and DIN VDE 0100-410 overview (elektrikerwissen.de)"
-  not-checked: "examples were not executed; dead-front/dry-hands workflow, helper lamp-mapping caveats, and DE 3-pole stove note rely on general residential electrical safety practice rather than direct quotes in the cited pages"
+  not-checked: "examples were not executed; dead-front/dry-hands workflow, helper lamp-mapping caveats, DE 3-pole stove note, and calibrated two-pole voltage-tester failure case rely on general residential electrical safety practice rather than direct quotes in the cited pages"
   resources: "references/background.md"
   tags: "household, safety, breaker-panel, electrical-mapping, home-maintenance"
   example-task: "You moved into an older apartment with handwritten illegible labels in the Sicherungskasten and want an accurate room-by-room circuit chart."
