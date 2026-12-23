@@ -283,16 +283,30 @@ def write_private(path: Path, text: str, *, errors: str = "strict") -> None:
     """Atomically replace path with text, readable by the owner only.
 
     The file holds copies of indexed notes or the source list, so it is created with mode 0600 (not
-    the umask default) and a missing state directory with mode 0700. A failed write keeps the old file."""
+    the umask default) and a missing state directory with mode 0700. Data is flushed and fsynced
+    before replacing the target, and a failed write cleans up its temp file and keeps the old file."""
+    payload = text.encode("utf-8", errors=errors)
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     descriptor, name = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
     temporary = Path(name)
+    closed = False
     try:
         with os.fdopen(descriptor, "wb") as stream:
-            stream.write(text.encode("utf-8", errors=errors))
+            closed = True
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
         os.replace(temporary, path)
     finally:
-        temporary.unlink(missing_ok=True)
+        if not closed:
+            try:
+                os.close(descriptor)
+            except OSError:
+                pass
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def _write_local(sources: list[Source]) -> None:

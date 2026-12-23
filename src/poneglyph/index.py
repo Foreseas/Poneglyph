@@ -240,10 +240,12 @@ def load_index(extra_sources: list[str] | None = None, *, refresh: bool = False,
                              or data.get("lexicon") != lexicon().fingerprint):
         data = None
     if data is None:
-        try:
-            data = build_index(sources, write=write)
-        except OSError:
-            data = build_index(sources, write=False)  # read-only var dir: still answer
+        data = build_index(sources, write=False)
+        if write:
+            try:
+                _publish(data)
+            except OSError:
+                pass  # read-only var dir: still answer without rescanning
     return Index(data)
 
 
