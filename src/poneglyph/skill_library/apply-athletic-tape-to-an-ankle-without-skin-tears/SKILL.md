@@ -4,7 +4,7 @@ description: "use this when providing short-term mechanical support to a mildly 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  not-checked: "examples were not executed; acute-sprain exclusions and red flags compared against NHS (nhs.uk/conditions/sprains-and-strains/) on 2026-12-23, specific tape-wrap geometry not verified against an opened taping manual"
   resources: "references/background.md"
   tags: "health, sports, taping, first-aid, injury-prevention"
   example-task: "Tape a recovering mild lateral ankle sprain with foam pre-wrap, anchors, stirrups, and figure-eights before returning to court practice."
