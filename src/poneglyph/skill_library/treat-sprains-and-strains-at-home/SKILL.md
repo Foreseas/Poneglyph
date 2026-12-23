@@ -3,8 +3,10 @@ name: treat-sprains-and-strains-at-home
 description: "use this when someone twisted an ankle, wrist or knee or pulled a muscle and you need first care in the first 72 hours, a return-to-activity plan and warning signs for fractures. Not for open wounds, deformities or head and spine injuries."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared PRICE first aid, 20-minute wrapped ice intervals, avoiding heat/alcohol/massage early, gentle movement, and fracture red flags against NHS (nhs.uk/conditions/sprains-and-strains/)"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, sprain, sports-injury, recovery"
   example-task: "Rolled an ankle playing football; decide home care and whether an X-ray is needed."

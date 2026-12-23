@@ -13,3 +13,4 @@ Injury time, rule check, care plan, review date.
 ## Sources
 - NHS, Sprains and strains (nhs.uk)
 - Stiell IG et al., Ottawa ankle rules, JAMA 1993
+- NHS — Sprains and strains: https://www.nhs.uk/conditions/sprains-and-strains/
