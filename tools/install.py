@@ -195,7 +195,8 @@ def render_skill(command: Path, platform: str | None = None) -> bytes:
     text = (
         "---\n"
         f"name: {SKILL_NAME}\n"
-        f"description: {SKILL_DESCRIPTION}\n"
+        # Double-quoted (JSON-style) so the ": " inside the description is valid YAML.
+        f"description: {json.dumps(SKILL_DESCRIPTION, ensure_ascii=False)}\n"
         "---\n\n"
         + SKILL_BODY.format(cmd=cmd)
     )

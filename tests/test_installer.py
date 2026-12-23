@@ -40,6 +40,39 @@ def snapshot(root: Path) -> dict[str, str]:
     return result
 
 
+def frontmatter_problems(text: str) -> list[str]:
+    """Stdlib check of simple frontmatter: a plain (unquoted) scalar must not contain ': ' or ' #'.
+
+    Such a scalar makes a YAML parser fail with "mapping values are not allowed here"
+    or silently cut the value at the comment.
+    """
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return ["no frontmatter"]
+    problems: list[str] = []
+    for number, line in enumerate(lines[1:], start=2):
+        if line.strip() in ("---", "..."):
+            break
+        key, sep, raw = line.partition(":")
+        if not sep or not key.strip() or key.startswith((" ", "-")):
+            continue
+        raw = raw.strip()
+        if not raw or raw[0] in "'\"|>[":
+            if raw.startswith('"'):
+                try:
+                    json.loads(raw)
+                except ValueError:
+                    problems.append(f"line {number}: invalid double-quoted scalar")
+            continue
+        if ": " in raw or raw.endswith(":"):
+            problems.append(f"line {number}: unquoted ': ' in plain scalar {key.strip()}")
+        if " #" in raw:
+            problems.append(f"line {number}: unquoted ' #' in plain scalar {key.strip()}")
+    else:
+        problems.append("frontmatter not closed")
+    return problems
+
+
 class InstallerTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp(prefix="poneglyph-installer-test-"))
@@ -353,12 +386,100 @@ class TestPlatformPaths(unittest.TestCase):
 
     def test_skill_frontmatter(self) -> None:
         text = installer.render_skill(Path("/p/bin/poneglyph"), "linux").decode()
-        self.assertTrue(text.startswith("---\nname: poneglyph\ndescription: "))
+        self.assertTrue(text.startswith('---\nname: poneglyph\ndescription: "'))
         self.assertLessEqual(len(installer.SKILL_DESCRIPTION), 1024)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestGeneratedFrontmatter(unittest.TestCase):
+    def check(self, text: str) -> None:
+        self.assertEqual(frontmatter_problems(text), [])
+        try:
+            import yaml
+        except ImportError:
+            return
+        lines = text.splitlines()
+        end = lines.index("---", 1)
+        data = yaml.safe_load("\n".join(lines[1:end]))
+        self.assertEqual(data["name"], "poneglyph")
+        self.assertEqual(data["description"], installer.SKILL_DESCRIPTION)
+
+    def test_installer_skill_frontmatter_is_valid_yaml(self) -> None:
+        for platform in ("linux", "macos", "windows"):
+            with self.subTest(platform=platform):
+                command = Path("C:/Users/a b/Poneglyph/bin/poneglyph.cmd" if platform == "windows"
+                               else "/home/a b/.local/share/poneglyph/bin/poneglyph")
+                self.check(installer.render_skill(command, platform).decode("utf-8"))
+
+    def test_setup_skill_frontmatter_is_valid_yaml(self) -> None:
+        sys.path.insert(0, str(ROOT / "src"))
+        from poneglyph.setup import config
+        text = config._COMMAND_SKILL
+        self.assertEqual(frontmatter_problems(text), [])
+        try:
+            import yaml
+        except ImportError:
+            return
+        lines = text.splitlines()
+        data = yaml.safe_load("\n".join(lines[1:lines.index("---", 1)]))
+        self.assertEqual(data["name"], "poneglyph")
+
+    def test_stdlib_check_flags_the_unquoted_colon(self) -> None:
+        bad = "---\nname: poneglyph\ndescription: known good method: writing\n---\nbody\n"
+        self.assertTrue(frontmatter_problems(bad))
+
+
+class TestUpdateFromUnquotedSkill(InstallerTestCase):
+    """An install made by the earlier installer wrote the description unquoted."""
+
+    def old_content(self) -> bytes:
+        new = installer.render_skill(self.launcher())
+        quoted = json.dumps(installer.SKILL_DESCRIPTION, ensure_ascii=False).encode("utf-8")
+        old = new.replace(b"description: " + quoted, b"description: " + installer.SKILL_DESCRIPTION.encode("utf-8"))
+        self.assertNotEqual(old, new)
+        return old
+
+    def make_old_install(self) -> tuple[Path, bytes]:
+        grok = self.agent(".grok")
+        self.install()
+        skill = grok / "skills" / "poneglyph" / "SKILL.md"
+        old = self.old_content()
+        skill.write_bytes(old)
+        manifest = self.manifest()
+        for entry in manifest["files"]:
+            entry["sha256"] = hashlib.sha256(old).hexdigest()
+            entry["sha256_history"] = []
+        (self.program / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        return skill, old
+
+    def test_update_replaces_the_installers_old_file_and_uninstall_restores(self) -> None:
+        before_install = None
+        grok = self.agent(".grok")
+        (grok / "config.toml").write_text("model = 'x'\n", encoding="utf-8")
+        before_install = snapshot(self.home)
+        skill, old = self.make_old_install()
+        self.assertTrue(frontmatter_problems(old.decode("utf-8")))
+        done = self.install()
+        self.assertIn("(updated)", done.stdout.decode())
+        new = skill.read_bytes()
+        self.assertEqual(new, installer.render_skill(self.launcher()))
+        self.assertEqual(frontmatter_problems(new.decode("utf-8")), [])
+        entry = next(e for e in self.manifest()["files"] if e["path"] == str(skill))
+        self.assertEqual(entry["sha256"], hashlib.sha256(new).hexdigest())
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode())
+        self.assertEqual(snapshot(self.home), before_install)
+
+    def test_update_keeps_a_user_edited_old_file(self) -> None:
+        skill, old = self.make_old_install()
+        edited = old + b"\nMy note.\n"
+        skill.write_bytes(edited)
+        done = self.install()
+        self.assertIn("changed after installation", done.stdout.decode())
+        self.assertEqual(skill.read_bytes(), edited)
 
 
 class TestInstallerCopy(unittest.TestCase):

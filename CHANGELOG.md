@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+
+- The skill file `poneglyph/SKILL.md` written by `tools/install.py` now quotes its `description`,
+  which contains `: `, so the frontmatter is valid YAML. An update replaces the earlier unquoted file
+  written by this installer; a file edited by the user stays as it is.
+
 ### Added
 
 - One-sentence setup: `tools/install.py` installs Poneglyph in its own folder with its own virtual
