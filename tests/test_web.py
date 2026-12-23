@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
+from unittest.mock import patch
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -969,6 +970,111 @@ class WebTests(IndexTestCase):
             self.assertEqual(st_bad, 400, bad_url)
             self.assertEqual(ctype_bad, "application/json; charset=utf-8", bad_url)
             self.assertIn("error", json.loads(bd_bad), bad_url)
+
+        # Zero disk writes confirmed
+        var_after = sorted(str(p.relative_to(self.guides.parent)) for p in self.guides.parent.rglob("*"))
+        self.assertEqual(var_after, var_before)
+
+    def test_doctor_html_page_filters_headers_and_read_only(self) -> None:
+        var_before = sorted(str(p.relative_to(self.guides.parent)) for p in self.guides.parent.rglob("*"))
+
+        # Main page header links to /doctor
+        st_home, _, bd_home = self.get("/")
+        self.assertEqual(st_home, 200)
+        self.assertIn("href='/doctor'", bd_home)
+
+        # GET /doctor returns 200 HTML with strict CSP, security headers, pills, badges, and JSON link
+        with urllib.request.urlopen(self.base + "/doctor", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Content-Type"], "text/html; charset=utf-8")
+            self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(resp.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(resp.headers["Referrer-Policy"], "no-referrer")
+            self.assertEqual(resp.headers["Cache-Control"], "no-store")
+            csp = resp.headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", csp)
+            self.assertIn("script-src 'sha256-", csp)
+            self.assertNotIn("script-src 'unsafe-inline'", csp)
+            etag = resp.headers["ETag"]
+            html_body = resp.read().decode("utf-8")
+
+        self.assertIn("Doctor status", html_body)
+        self.assertIn("href='/api/doctor'", html_body)
+        for check_name in ("runtime", "sources", "integrity", "index", "lockfile", "mcp", "clients"):
+            self.assertIn(f"href='/doctor?check={check_name}'", html_body)
+        self.assertIn("badge-ok", html_body)
+
+        # HEAD /doctor returns 200 with same ETag and empty body
+        req_head = urllib.request.Request(self.base + "/doctor", method="HEAD")
+        with urllib.request.urlopen(req_head, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.headers["Content-Type"], "text/html; charset=utf-8")
+            self.assertEqual(head_resp.headers["ETag"], etag)
+            self.assertEqual(head_resp.read(), b"")
+
+        # Filtered /doctor?check=index&check=integrity&strict=1 shows integrity details & preserves JSON link
+        st_f, ctype_f, bd_f = self.get("/doctor?check=index&check=integrity&strict=1")
+        self.assertEqual((st_f, ctype_f), (200, "text/html; charset=utf-8"))
+        self.assertIn("<strong>index</strong>", bd_f)
+        self.assertIn("<strong>integrity</strong>", bd_f)
+        self.assertNotIn("<strong>runtime</strong>", bd_f)
+        self.assertIn("Broken symlinks:", bd_f)
+        self.assertIn("/api/doctor?check=index&amp;check=integrity&amp;strict=1", bd_f)
+
+        # Index drift (+A ~M -R), error -> fail badge, and escaped integrity details render cleanly
+        fake_report = {
+            "healthy": False,
+            "summary": {"ok": 0, "info": 0, "warn": 1, "error": 1},
+            "checks": [
+                {
+                    "name": "index",
+                    "status": "warn",
+                    "summary": "stale (+2 ~1 -3, 10 entries); run 'poneglyph update'",
+                    "details": {
+                        "path": "/tmp/index.json",
+                        "exists": True,
+                        "valid": True,
+                        "schema": 4,
+                        "entries": 10,
+                        "fresh": False,
+                        "added": 2,
+                        "modified": 1,
+                        "removed": 3,
+                        "metadata_drift": ["lexicon"],
+                    },
+                },
+                {
+                    "name": "integrity",
+                    "status": "error",
+                    "summary": "1 broken symlink",
+                    "details": {
+                        "broken_symlinks": ["bad/<script>link"],
+                        "unreadable_skills": [],
+                        "duplicate_keys": ["dup/key"],
+                    },
+                },
+            ],
+        }
+        with patch("poneglyph.web.run_doctor", return_value=fake_report):
+            st_d, ctype_d, bd_d = self.get("/doctor?check=index&check=integrity")
+        self.assertEqual((st_d, ctype_d), (200, "text/html; charset=utf-8"))
+        self.assertIn("Index drift: <code>+2 ~1 -3</code> (stale)", bd_d)
+        self.assertIn("Metadata drift: <code>lexicon</code>", bd_d)
+        self.assertIn("badge-warn", bd_d)
+        self.assertIn("badge-fail", bd_d)
+        self.assertIn("bad/&lt;script&gt;link", bd_d)
+        self.assertNotIn("bad/<script>link", bd_d)
+        self.assertIn("Duplicate key: <code>dup/key</code>", bd_d)
+
+        # Unknown / invalid check and XSS payload -> 400 HTML with escaped output
+        st_bad, ctype_bad, bd_bad = self.get("/doctor?check=%3Cscript%3Ealert(1)%3C/script%3E")
+        self.assertEqual((st_bad, ctype_bad), (400, "text/html; charset=utf-8"))
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", bd_bad)
+        self.assertNotIn("<script>alert(1)</script>", bd_bad)
+
+        for bad_url in ("/doctor?check=unknown_check", "/doctor?check=runtime,sources", "/doctor?check=", "/doctor?strict=nope"):
+            st_err, ctype_err, _ = self.get(bad_url)
+            self.assertEqual((st_err, ctype_err), (400, "text/html; charset=utf-8"), bad_url)
 
         # Zero disk writes confirmed
         var_after = sorted(str(p.relative_to(self.guides.parent)) for p in self.guides.parent.rglob("*"))

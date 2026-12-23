@@ -3,7 +3,7 @@
     poneglyph serve [--port 8765]
 
 Pages: / (search box, categories, sources, kinds, top tags, results for ?q=, ?category=,
-?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>] (full or section text).
+?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>] (full or section text), /doctor (read-only health status).
 JSON: /api/health, /api/list, /api/search?q=..., /api/explain?q=..., /api/entry/<key>[?metadata=1|toc=1|section=<heading>],
 /api/categories, /api/tags, /api/sources, /api/stats, /api/doctor. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
@@ -25,7 +25,7 @@ from typing import Any, Callable
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
 from poneglyph import __version__
-from poneglyph.doctor import exit_code as doctor_exit_code, run_doctor
+from poneglyph.doctor import CHECK_NAMES, exit_code as doctor_exit_code, run_doctor
 from poneglyph.frontmatter import extract_headings, extract_section, suggest_sections
 from poneglyph.index import (
     INDEX_SCHEMA,
@@ -75,7 +75,7 @@ LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
 
 _STYLE = """
 body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f6f5f1;color:#222}
-header{background:#1d3557;color:#fff;padding:12px 20px}header a{color:#fff;text-decoration:none;font-weight:600}
+header{display:flex;align-items:center;gap:12px;background:#1d3557;color:#fff;padding:12px 20px}header a{color:#fff;text-decoration:none;font-weight:600}header .hdr-nav{margin-left:auto;display:flex;gap:14px;font-size:13px}header .hdr-nav a{font-weight:500;opacity:.92}header .hdr-nav a:hover{opacity:1;text-decoration:underline}
 main{display:flex;gap:24px;padding:20px;max-width:1200px;margin:auto}
 nav{min-width:220px}nav a{display:block;color:#1d3557;text-decoration:none;padding:2px 6px;border-radius:4px}
 nav a.active{background:#e7ecf3;font-weight:600}
@@ -104,6 +104,14 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .explain code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 .badge-pass{background:#d4edda;color:#155724;border:1px solid #b1dfbb}
 .badge-reject{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+.badge-ok{background:#d4edda;color:#155724;border:1px solid #b1dfbb}
+.badge-info{background:#e7ecf3;color:#1d3557;border:1px solid #cdd8e4}
+.badge-warn{background:#fff3cd;color:#856404;border:1px solid #f0d78c}
+.badge-fail{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+.doc-card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin:10px 0}
+.doc-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.doc-details{margin:6px 0 0;padding-left:18px;font-size:13px;color:#444}
+.doc-details code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 .sort-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;font-size:13px;color:#555}
 .sort-link{display:inline-block;padding:2px 8px;border-radius:10px;border:1px solid #cdd8e4;background:#fff;color:#1d3557;text-decoration:none}
 .sort-link.active{background:#1d3557;color:#fff;border-color:#1d3557;font-weight:600}
@@ -169,7 +177,8 @@ def _page(title: str, body: str, nav: str = "") -> bytes:
         "<!doctype html><html lang=en><head><meta charset=utf-8>"
         f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{_e(title)}</title>"
         f"<style>{_STYLE}</style></head><body><header><a href='/'>Poneglyph</a> "
-        f"<span class=meta style='color:#cfd8e3'>skill browser {_e(__version__)}</span></header>"
+        f"<span class=meta style='color:#cfd8e3'>skill browser {_e(__version__)}</span>"
+        f"<span class=hdr-nav><a href='/'>Browse</a><a href='/doctor'>Doctor</a></span></header>"
         f"<main><nav aria-label='Browse filters'>{nav}</nav><section>{body}</section></main><script>{_SCRIPT}</script></body></html>"
     ).encode("utf-8", errors="backslashreplace")
 
@@ -293,6 +302,107 @@ def _parse_bool_flag(raw: str | None, *, name: str) -> bool:
     if norm in ("0", "false", "off", "no"):
         return False
     raise ValueError(f"invalid {name} {raw!r}: must be a boolean flag")
+
+
+def _parse_doctor_query(raw_query: str, params: dict[str, str]) -> tuple[list[str] | None, bool]:
+    raw_qs = parse_qs(raw_query, keep_blank_values=True)
+    checks: list[str] | None = None
+    if "check" in raw_qs:
+        checks = []
+        for raw_check in raw_qs["check"]:
+            cleaned = raw_check.strip()
+            if not cleaned:
+                raise ValueError("check must not be empty")
+            if "," in cleaned:
+                raise ValueError(
+                    f"invalid check {raw_check!r}: repeat ?check=<name> instead of comma-separated values"
+                )
+            checks.append(cleaned)
+    strict = _parse_bool_flag(params.get("strict"), name="strict")
+    return checks, strict
+
+
+def _doctor_url(base: str, checks: list[str] | None, strict: bool) -> str:
+    pairs: list[tuple[str, str]] = []
+    if checks:
+        for name in checks:
+            pairs.append(("check", name))
+    if strict:
+        pairs.append(("strict", "1"))
+    return f"{base}?{urlencode(pairs)}" if pairs else base
+
+
+def _doctor_badge(status: str) -> str:
+    mapping = {
+        "ok": ("ok", "badge-ok"),
+        "info": ("info", "badge-info"),
+        "warn": ("warn", "badge-warn"),
+        "error": ("fail", "badge-fail"),
+    }
+    label, cls = mapping.get(status, (status, "badge-info"))
+    return f"<span class='badge {cls}'>{_e(label)}</span>"
+
+
+def _render_doctor_details(check: dict[str, Any]) -> str:
+    name = check.get("name", "")
+    details = check.get("details") or {}
+    items: list[str] = []
+    if name == "index":
+        if "added" in details or "modified" in details or "removed" in details:
+            added = int(details.get("added", 0))
+            modified = int(details.get("modified", 0))
+            removed = int(details.get("removed", 0))
+            fresh_label = "fresh" if details.get("fresh") else "stale"
+            items.append(f"Index drift: <code>+{added} ~{modified} -{removed}</code> ({_e(fresh_label)})")
+        if details.get("metadata_drift"):
+            drift_fields = ", ".join(str(x) for x in details["metadata_drift"])
+            items.append(f"Metadata drift: <code>{_e(drift_fields)}</code>")
+        if "entries" in details:
+            items.append(f"Entries: {_e(details['entries'])} (schema {_e(details.get('schema'))})")
+        if details.get("path"):
+            items.append(f"Path: <code>{_e(details['path'])}</code>")
+    elif name == "integrity":
+        broken = details.get("broken_symlinks") or []
+        unreadable = details.get("unreadable_skills") or []
+        dups = details.get("duplicate_keys") or []
+        items.append(
+            f"Broken symlinks: {len(broken)} · Unreadable SKILL.md: {len(unreadable)} · Duplicate keys: {len(dups)}"
+        )
+        for entry in broken[:10]:
+            items.append(f"Broken symlink: <code>{_e(entry)}</code>")
+        for entry in unreadable[:10]:
+            items.append(f"Unreadable: <code>{_e(entry)}</code>")
+        for entry in dups[:10]:
+            items.append(f"Duplicate key: <code>{_e(entry)}</code>")
+    elif name == "sources":
+        for src in details.get("sources") or []:
+            state = "ok" if src.get("exists") else "missing"
+            items.append(
+                f"<strong>{_e(src.get('name'))}</strong> ({_e(src.get('kind'))}, {_e(src.get('origin'))}) "
+                f"— <code>{_e(src.get('path'))}</code> [{_e(state)}]"
+            )
+    elif name == "lockfile":
+        if details.get("path"):
+            items.append(f"Path: <code>{_e(details['path'])}</code>")
+        if details.get("exists") and details.get("in_sync") is False:
+            items.append(
+                f"Lockfile drift: <code>+{int(details.get('added', 0))} "
+                f"-{int(details.get('removed', 0))} ~{int(details.get('changed', 0))}</code>"
+            )
+    elif name == "runtime":
+        if details.get("config_dir"):
+            items.append(f"Config dir: <code>{_e(details['config_dir'])}</code>")
+        if details.get("var_dir"):
+            items.append(f"Var dir: <code>{_e(details['var_dir'])}</code>")
+    elif name == "mcp":
+        if details.get("binary"):
+            items.append(f"Binary: <code>{_e(details['binary'])}</code>")
+    elif name == "clients":
+        for client in details.get("clients") or []:
+            items.append(f"<strong>{_e(client.get('name'))}</strong>: {_e(client.get('status'))}")
+    if not items:
+        return ""
+    return "<ul class=doc-details>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>"
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -552,21 +662,10 @@ class _Handler(BaseHTTPRequestHandler):
                     "kinds": _kinds(index),
                     **freshness,
                 }, head_only=head_only)
+            elif path == "/doctor":
+                self._doctor_page(index, parts.query, params, head_only=head_only)
             elif path == "/api/doctor":
-                raw_qs = parse_qs(parts.query, keep_blank_values=True)
-                checks: list[str] | None = None
-                if "check" in raw_qs:
-                    checks = []
-                    for raw_check in raw_qs["check"]:
-                        cleaned = raw_check.strip()
-                        if not cleaned:
-                            raise ValueError("check must not be empty")
-                        if "," in cleaned:
-                            raise ValueError(
-                                f"invalid check {raw_check!r}: repeat ?check=<name> instead of comma-separated values"
-                            )
-                        checks.append(cleaned)
-                strict = _parse_bool_flag(params.get("strict"), name="strict")
+                checks, strict = _parse_doctor_query(parts.query, params)
                 report = run_doctor(checks=checks)
                 payload = {
                     **report,
@@ -600,6 +699,60 @@ class _Handler(BaseHTTPRequestHandler):
                 self._json({"error": str(error)}, 400, head_only=head_only)
             else:
                 self._html("Bad request", f"<p>{_e(error)}</p>", 400, index, head_only=head_only)
+
+    def _doctor_page(
+        self,
+        index: Index,
+        raw_query: str,
+        params: dict[str, str],
+        *,
+        head_only: bool = False,
+    ) -> None:
+        checks, strict = _parse_doctor_query(raw_query, params)
+        report = run_doctor(checks=checks)
+        code = doctor_exit_code(report, strict=strict)
+        summary = report["summary"]
+        if code == 0:
+            overall_status = "ok"
+        elif summary.get("error", 0) > 0 or strict:
+            overall_status = "error"
+        else:
+            overall_status = "warn"
+
+        selected = set(checks) if checks else set()
+        pills: list[str] = []
+        all_cls = "sort-link active" if not selected else "sort-link"
+        pills.append(f"<a class='{all_cls}' href='{_e(_doctor_url('/doctor', None, strict))}'>All</a>")
+        for name in CHECK_NAMES:
+            cls = "sort-link active" if name in selected else "sort-link"
+            pills.append(f"<a class='{cls}' href='{_e(_doctor_url('/doctor', [name], strict))}'>{_e(name)}</a>")
+        strict_cls = "sort-link active" if strict else "sort-link"
+        strict_href = _doctor_url("/doctor", checks, not strict)
+        json_href = _doctor_url("/api/doctor", checks, strict)
+        pills.append(f"<a class='{strict_cls}' href='{_e(strict_href)}'>Strict: {'on' if strict else 'off'}</a>")
+        pills.append(f"<a class=sort-link href='{_e(json_href)}'>JSON (/api/doctor)</a>")
+
+        cards: list[str] = []
+        for check in report["checks"]:
+            details_html = _render_doctor_details(check)
+            cards.append(
+                "<div class=doc-card>"
+                f"<div class=doc-head><strong>{_e(check['name'])}</strong> {_doctor_badge(check['status'])}</div>"
+                f"<div class=snip>{_e(check['summary'])}</div>"
+                f"{details_html}"
+                "</div>"
+            )
+
+        body = (
+            "<p class=back><a href='/'>&larr; Back to browse</a></p>"
+            f"<h2>Doctor status {_doctor_badge(overall_status)}</h2>"
+            f"<p class=meta>{summary['ok']} ok · {summary['info']} info · "
+            f"{summary['warn']} warn · {summary['error']} fail · "
+            f"exit code {code}{' (strict)' if strict else ''}</p>"
+            f"<div class=sort-bar aria-label='Doctor check filters'><span>Checks:</span> {''.join(pills)}</div>"
+            + "".join(cards)
+        )
+        self._html("Doctor — Poneglyph", body, 200, index, head_only=head_only)
 
     def _home(self, index: Index, params: dict, *, head_only: bool = False) -> None:
         query = params.get("q", "").strip()
