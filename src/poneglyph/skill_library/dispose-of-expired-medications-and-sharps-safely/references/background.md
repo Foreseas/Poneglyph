@@ -13,3 +13,4 @@ A clean, safely disposed medicine cabinet with sharps, pills, and pressurized in
 ## Sources
 - US FDA: Flush List & Safely Using Sharps at Home, Work, and Travel (https://www.fda.gov/drugs/disposal-unused-medicines-what-you-should-know/drug-disposal-fdas-flush-list-certain-medicines ; https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel)
 - Umweltbundesamt (UBA): Umweltbewusste Entsorgung von Medikamentenresten (https://www.umweltbundesamt.de/umweltbewusste-entsorgung-von-medikamentenresten)
+- FDA — Disposal of Unused Medicines: https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know

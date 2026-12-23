@@ -3,8 +3,10 @@ name: dispose-of-expired-medications-and-sharps-safely
 description: "use this when cleaning out a home medicine cabinet and needing to dispose of expired prescription pills, liquid syrups, inhalers, or used insulin/injection needles (sharps) safely without polluting waterways or causing accidental needle-sticks or child poisoning. Not medical advice on stopping active prescriptions."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared take-back priority, FDA Flush List rule, uncrushed trash-mix disposal, personal-info removal, and puncture-resistant sharps containers against FDA medication and sharps disposal guidance"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, safety, medications, disposal, household, environment"
   example-task: "Safely dispose of expired antibiotics, leftover painkillers, and a full home container of used insulin pen needles according to local pharmacy/waste rules."
