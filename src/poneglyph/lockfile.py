@@ -19,7 +19,7 @@ from typing import Any
 from poneglyph import __version__
 from poneglyph.sources import Source, config_dir, iter_source_files
 
-__all__ = ["LOCK_VERSION", "LockError", "build_lock", "compare", "default_path", "load_lock", "write_lock"]
+__all__ = ["LOCK_VERSION", "LockError", "build_lock", "compare", "default_path", "load_lock", "render_check_text", "write_lock"]
 
 LOCK_VERSION = 1
 LOCK_NAME = "poneglyph.lock.json"
@@ -222,3 +222,43 @@ def compare(locked: dict[str, Any], current: dict[str, Any]) -> dict[str, Any]:
     drift = bool(added or removed or changed or sources_added or sources_removed)
     return {"in_sync": not drift, "added": added, "removed": removed, "changed": changed,
             "sources_added": sources_added, "sources_removed": sources_removed}
+
+
+def render_check_text(
+    report: dict[str, Any],
+    path: Path,
+    entry_count: int,
+    escape: Any = lambda s: s,
+) -> str:
+    """Render a lock --check comparison report in human-readable text."""
+    if report["in_sync"]:
+        return f"in sync with {escape(str(path))} ({entry_count} entries)"
+    lines: list[str] = []
+    for entry in report["added"]:
+        sha = (entry.get("sha256") or "")[:12]
+        suffix = f"  ({sha})" if sha else ""
+        lines.append(f"added    {escape(entry['source'])}/{escape(entry['path'])}{suffix}")
+    for entry in report["removed"]:
+        sha = (entry.get("sha256") or "")[:12]
+        suffix = f"  ({sha})" if sha else ""
+        lines.append(f"removed  {escape(entry['source'])}/{escape(entry['path'])}{suffix}")
+    for entry in report["changed"]:
+        old_sha = (entry.get("locked_sha256") or "")[:12]
+        new_sha = (entry.get("sha256") or "")[:12]
+        suffix = f"  ({old_sha} -> {new_sha})" if old_sha and new_sha else ""
+        lines.append(f"changed  {escape(entry['source'])}/{escape(entry['path'])}{suffix}")
+    for name in report["sources_added"]:
+        lines.append(f"added    source {escape(name)}")
+    for name in report["sources_removed"]:
+        lines.append(f"removed  source {escape(name)}")
+    parts = [
+        f"{len(report['added'])} added",
+        f"{len(report['removed'])} removed",
+        f"{len(report['changed'])} changed",
+    ]
+    if report["sources_added"]:
+        parts.append(f"{len(report['sources_added'])} sources added")
+    if report["sources_removed"]:
+        parts.append(f"{len(report['sources_removed'])} sources removed")
+    lines.append("drift: " + ", ".join(parts))
+    return "\n".join(lines)

@@ -12,7 +12,7 @@ import platform
 import shutil
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from poneglyph import __version__
 from poneglyph.frontmatter import parse_lenient
@@ -20,7 +20,13 @@ from poneglyph.index import INDEX_SCHEMA, _slug, index_path, lexicon, read_store
 from poneglyph import lockfile
 from poneglyph.sources import SourceError, config_dir, iter_source_files, load_sources, signature, var_dir
 
-__all__ = ["run_doctor", "render_text", "exit_code"]
+__all__ = ["CHECK_NAMES", "DoctorError", "run_doctor", "render_text", "exit_code"]
+
+CHECK_NAMES: tuple[str, ...] = ("runtime", "sources", "integrity", "index", "lockfile", "mcp")
+
+
+class DoctorError(ValueError):
+    """Invalid doctor arguments such as an unknown check name."""
 
 
 def _check_runtime() -> dict[str, Any]:
@@ -316,18 +322,43 @@ def _check_integrity(sources: list[Any] | None) -> dict[str, Any]:
     }
 
 
-def run_doctor() -> dict[str, Any]:
-    """Run all read-only health checks and return a structured report."""
-    checks: list[dict[str, Any]] = [_check_runtime()]
-    src_check, sources = _check_sources()
-    checks.append(src_check)
-    checks.append(_check_integrity(sources))
-    checks.append(_check_index(sources))
-    checks.append(_check_lockfile(sources))
-    checks.append(_check_mcp())
-    counts = {level: sum(1 for c in checks if c["status"] == level) for level in ("ok", "info", "warn", "error")}
+def _validate_checks(checks: Sequence[str] | None) -> list[str]:
+    if not checks:
+        return list(CHECK_NAMES)
+    cleaned = [name.strip() for name in checks]
+    unknown = sorted({name for name in cleaned if name not in CHECK_NAMES})
+    if unknown:
+        valid = ", ".join(CHECK_NAMES)
+        raise DoctorError(f"unknown doctor check(s): {', '.join(unknown)} (valid checks: {valid})")
+    requested = set(cleaned)
+    return [name for name in CHECK_NAMES if name in requested]
+
+
+def run_doctor(checks: Sequence[str] | None = None) -> dict[str, Any]:
+    """Run read-only health checks (all by default, or a selected subset) and return a structured report."""
+    selected = _validate_checks(checks)
+    needs_sources = any(name in selected for name in ("sources", "integrity", "index", "lockfile"))
+    src_check: dict[str, Any] | None = None
+    sources: list[Source] | None = None
+    if needs_sources:
+        src_check, sources = _check_sources()
+    results: list[dict[str, Any]] = []
+    for name in selected:
+        if name == "runtime":
+            results.append(_check_runtime())
+        elif name == "sources" and src_check is not None:
+            results.append(src_check)
+        elif name == "integrity":
+            results.append(_check_integrity(sources))
+        elif name == "index":
+            results.append(_check_index(sources))
+        elif name == "lockfile":
+            results.append(_check_lockfile(sources))
+        elif name == "mcp":
+            results.append(_check_mcp())
+    counts = {level: sum(1 for c in results if c["status"] == level) for level in ("ok", "info", "warn", "error")}
     healthy = counts["warn"] == 0 and counts["error"] == 0
-    return {"healthy": healthy, "summary": counts, "checks": checks}
+    return {"healthy": healthy, "summary": counts, "checks": results}
 
 
 def exit_code(report: dict[str, Any]) -> int:

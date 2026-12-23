@@ -6,7 +6,7 @@ import io
 import json
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -167,6 +167,40 @@ class DoctorTests(IndexTestCase):
         self.assertEqual(len(unreadable), 1)
         self.assertEqual(unreadable[0]["path"], str(skill_file))
         self.assertIn("unreadable SKILL.md", checks["integrity"]["summary"])
+
+
+    def test_doctor_check_filter_and_unknown_rejection(self):
+        # Single check filter
+        code, raw = self._cli("doctor", "--check", "runtime", "--json")
+        self.assertEqual(code, 0)
+        report = json.loads(raw)
+        self.assertEqual([c["name"] for c in report["checks"]], ["runtime"])
+        self.assertTrue(report["healthy"])
+
+        # Repeatable --check keeps canonical order and deduplicates
+        code, raw = self._cli("doctor", "--check", "mcp", "--check", "runtime", "--check", "mcp", "--json")
+        self.assertEqual(code, 0)
+        report = json.loads(raw)
+        self.assertEqual([c["name"] for c in report["checks"]], ["runtime", "mcp"])
+
+        # Text output only includes selected check(s)
+        code, text = self._cli("doctor", "--check", "runtime")
+        self.assertEqual(code, 0)
+        self.assertIn("runtime", text)
+        self.assertNotIn("lockfile", text)
+
+        # Unknown check name exits 2 in both text and JSON
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = main(["doctor", "--check", "bogus"])
+        self.assertEqual(code, 2)
+        self.assertIn("unknown doctor check(s): bogus", err.getvalue())
+
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = main(["doctor", "--check", "bogus", "--json"])
+        self.assertEqual((code, err.getvalue()), (2, ""))
+        self.assertIn("unknown doctor check(s): bogus", json.loads(out.getvalue())["error"])
 
 
 if __name__ == "__main__":

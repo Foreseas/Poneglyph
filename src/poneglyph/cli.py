@@ -165,6 +165,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("doctor", help="Check installation, sources, index freshness and lockfile health.")
     p.add_argument("--json", action="store_true", help="Machine-readable output.")
+    p.add_argument("--check", action="append", dest="checks", metavar="NAME",
+                   help="Only run this health check (repeatable: runtime, sources, integrity, index, lockfile, mcp).")
 
     p_skills = sub.add_parser("skills", help="The MCP skill catalog as JSON (0.2 compatible).")
     skill_sub = p_skills.add_subparsers(dest="skill_command", required=True)
@@ -605,24 +607,17 @@ def _run_lock(args: argparse.Namespace) -> int:
         return _fail(args, error)
     if args.json:
         _print_json({"lockfile": str(path), **report})
-    elif report["in_sync"]:
-        _out(f"in sync with {escape_terminal(str(path))} ({len(current['entries'])} entries)")
     else:
-        for label in ("added", "removed", "changed"):
-            for entry in report[label]:
-                _out(f"{label:8} {escape_terminal(entry['source'])}/{escape_terminal(entry['path'])}")
-        for name in report["sources_added"]:
-            _out(f"added    source {escape_terminal(name)}")
-        for name in report["sources_removed"]:
-            _out(f"removed  source {escape_terminal(name)}")
-        _out(f"drift: {len(report['added'])} added, {len(report['removed'])} removed, "
-             f"{len(report['changed'])} changed")
+        _out(lockfile.render_check_text(report, path, len(current["entries"]), escape_terminal))
     return 0 if report["in_sync"] else 1
 
 
 def _run_doctor(args: argparse.Namespace) -> int:
     from poneglyph import doctor
-    report = doctor.run_doctor()
+    try:
+        report = doctor.run_doctor(checks=args.checks)
+    except doctor.DoctorError as error:
+        return _fail(args, error)
     if args.json:
         _print_json(report)
     else:

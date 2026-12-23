@@ -134,6 +134,14 @@ class DriftTests(LockCase):
         self.assertIn("removed  mine/beta", out)
         self.assertIn("changed  mine/alpha", out)
         self.assertIn("drift: 1 added, 1 removed, 1 changed", out)
+        code_j, out_j, _ = self.run_cli("--check", "--json")
+        self.assertEqual(code_j, 1)
+        rep = json.loads(out_j)
+        self.assertIn(rep["added"][0]["sha256"][:12], out)
+        self.assertIn(rep["removed"][0]["sha256"][:12], out)
+        old_prefix = rep["changed"][0]["locked_sha256"][:12]
+        new_prefix = rep["changed"][0]["sha256"][:12]
+        self.assertIn(f"{old_prefix} -> {new_prefix}", out)
         code, out, _ = self.run_cli("--check", "--json")
         report = json.loads(out)
         self.assertEqual(code, 1)
