@@ -3,8 +3,10 @@ name: build-a-basic-home-first-aid-kit
 description: "use this when assembling or checking a household first-aid kit for minor cuts, burns, sprains and everyday emergencies: essential wound care and tools, emergency numbers card, keeping personal medications separate, storing safely out of children's reach, and checking expiry dates yearly. Not for medical treatment instructions."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared core home first-aid kit dressings, tools, safe child-proof storage, and expiry checks against NHS / St John Ambulance first-aid kit guidance"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid-kit, home-safety, emergency, supplies, checklist"
   example-task: "Assemble a basic home first-aid kit for a family of three and set up an annual check."
