@@ -15,9 +15,9 @@ from typing import Any, Sequence
 
 from poneglyph import __version__
 from poneglyph.frontmatter import parse_lenient
-from poneglyph.index import INDEX_SCHEMA, _slug, index_path, lexicon, read_stored
+from poneglyph.index import INDEX_SCHEMA, _slug, check_index, index_path, read_stored
 from poneglyph import lockfile
-from poneglyph.sources import SourceError, check_sources, config_dir, iter_source_files, load_sources, signature, var_dir
+from poneglyph.sources import SourceError, check_sources, config_dir, iter_source_files, load_sources, var_dir
 
 __all__ = ["CHECK_NAMES", "DoctorError", "run_doctor", "render_text", "exit_code"]
 
@@ -109,27 +109,42 @@ def _check_index(sources: list[Any] | None) -> dict[str, Any]:
         "built": built,
         "problems": len(problems),
     }
-    if schema != INDEX_SCHEMA:
+    if sources is not None:
+        report = check_index(sources)
+        counts = report["counts"]
+        metadata_drift = list(report["metadata_drift"])
+        details["fresh"] = report["up_to_date"]
+        details["added"] = counts["added"]
+        details["modified"] = counts["modified"]
+        details["removed"] = counts["removed"]
+        details["metadata_drift"] = metadata_drift
+        if schema != INDEX_SCHEMA:
+            return {
+                "name": "index",
+                "status": "warn",
+                "summary": f"schema {schema} differs from current {INDEX_SCHEMA}; run 'poneglyph update'",
+                "details": details,
+            }
+        if not report["up_to_date"]:
+            if counts["added"] or counts["modified"] or counts["removed"]:
+                drift = f"+{counts['added']} ~{counts['modified']} -{counts['removed']}"
+            elif metadata_drift:
+                drift = f"{', '.join(metadata_drift)} changed"
+            else:
+                drift = "sources changed"
+            return {
+                "name": "index",
+                "status": "warn",
+                "summary": f"stale ({drift}, {entries} entries); run 'poneglyph update'",
+                "details": details,
+            }
+    elif schema != INDEX_SCHEMA:
         return {
             "name": "index",
             "status": "warn",
             "summary": f"schema {schema} differs from current {INDEX_SCHEMA}; run 'poneglyph update'",
             "details": details,
         }
-    if sources is not None:
-        current_sig = signature(sources)
-        current_lex = lexicon().fingerprint
-        sig_match = data.get("signature") == current_sig
-        lex_match = data.get("lexicon") == current_lex
-        details["fresh"] = sig_match and lex_match
-        if not sig_match or not lex_match:
-            reason = "sources changed" if not sig_match else "lexicon changed"
-            return {
-                "name": "index",
-                "status": "warn",
-                "summary": f"stale ({reason}, {entries} entries); run 'poneglyph update'",
-                "details": details,
-            }
     if problems:
         return {
             "name": "index",

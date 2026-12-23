@@ -356,5 +356,67 @@ class DoctorTests(IndexTestCase):
         self.assertEqual(len(checks["integrity"]["details"]["duplicate_names"]), 1)
 
 
+    def test_doctor_index_check_reports_exact_diff_counts_and_metadata_drift_read_only(self):
+        # Build clean index with two guides and verify fresh details have zero drift counts
+        self.write(self.guides / "doctor-removable.md", "# Removable\n\nTemp guide.\n")
+        load_index(write=True)
+        stored_before = index_path().read_bytes()
+        code, raw = self._cli("doctor", "--check", "index", "--json")
+        self.assertEqual(code, 0)
+        idx_ok = json.loads(raw)["checks"][0]
+        self.assertEqual(idx_ok["status"], "ok")
+        self.assertTrue(idx_ok["details"]["fresh"])
+        self.assertEqual(idx_ok["details"]["added"], 0)
+        self.assertEqual(idx_ok["details"]["modified"], 0)
+        self.assertEqual(idx_ok["details"]["removed"], 0)
+        self.assertEqual(idx_ok["details"]["metadata_drift"], [])
+
+        # Mutate sources: +1 added, ~1 modified, -1 removed
+        existing_guides = sorted(self.guides.glob("*.md"))
+        self.assertGreaterEqual(len(existing_guides), 2)
+        self.write(self.guides / "doctor-added.md", "# Doctor Added\n\nNew entry.\n")
+        existing_guides[0].write_text(
+            existing_guides[0].read_text(encoding="utf-8") + "\nExtra updated line.\n",
+            encoding="utf-8",
+        )
+        existing_guides[1].unlink()
+
+        code_stale, raw_stale = self._cli("doctor", "--check", "index", "--json")
+        self.assertEqual(code_stale, 1)
+        idx_stale = json.loads(raw_stale)["checks"][0]
+        self.assertEqual(idx_stale["status"], "warn")
+        self.assertFalse(idx_stale["details"]["fresh"])
+        self.assertEqual(idx_stale["details"]["added"], 1)
+        self.assertEqual(idx_stale["details"]["modified"], 1)
+        self.assertEqual(idx_stale["details"]["removed"], 1)
+        self.assertIn("signature", idx_stale["details"]["metadata_drift"])
+        self.assertIn("+1 ~1 -1", idx_stale["summary"])
+        # Read-only guarantee: index file on disk untouched
+        self.assertEqual(index_path().read_bytes(), stored_before)
+
+        # --strict returns exit 1 as well
+        code_strict, _ = self._cli("doctor", "--check", "index", "--strict")
+        self.assertEqual(code_strict, 1)
+
+        # Metadata-only drift (lexicon fingerprint mismatch) with 0/0/0 entry changes
+        load_index(refresh=True, write=True)
+        stored_data = json.loads(index_path().read_text(encoding="utf-8"))
+        stored_data["lexicon"] = "stale-lexicon-fingerprint"
+        index_path().write_text(json.dumps(stored_data), encoding="utf-8")
+        lex_before = index_path().read_bytes()
+
+        code_lex, raw_lex = self._cli("doctor", "--check", "index", "--json")
+        self.assertEqual(code_lex, 1)
+        idx_lex = json.loads(raw_lex)["checks"][0]
+        self.assertEqual(idx_lex["status"], "warn")
+        self.assertFalse(idx_lex["details"]["fresh"])
+        self.assertEqual(idx_lex["details"]["added"], 0)
+        self.assertEqual(idx_lex["details"]["modified"], 0)
+        self.assertEqual(idx_lex["details"]["removed"], 0)
+        self.assertEqual(idx_lex["details"]["metadata_drift"], ["lexicon"])
+        self.assertIn("lexicon changed", idx_lex["summary"])
+        self.assertEqual(index_path().read_bytes(), lex_before)
+
+
 if __name__ == "__main__":
     unittest.main()
