@@ -3,8 +3,10 @@ name: prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs
 description: "use this when working, exercising, or traveling in high heat and humidity and needing to prevent heat illness, cool someone with heat exhaustion safely, and immediately recognize life-threatening heatstroke (confusion, slurred speech, collapse -> call emergency services and cool rapidly). Not medical advice."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared heat exhaustion cooling steps, 30-minute escalation rule, heatstroke neurological red flags, and active cooling methods against NHS (nhs.uk/conditions/heat-exhaustion-heatstroke/) and RCUK First Aid 2025"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, heat-safety, outdoors, first-aid, emergency, hydration"
   example-task: "Recognize early heat exhaustion during a humid summer hike, cool the person safely in shade, and know the exact neurological red flags that mean emergency heatstroke."
