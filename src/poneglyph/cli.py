@@ -105,11 +105,15 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--explain", action="store_true",
                    help="Show parsed query terms, expansions, matched fields and confidence gate decisions.")
+    p.add_argument("--keys-only", action="store_true",
+                   help="Print only one <source>/<id> key per line.")
     p = sub.add_parser("list", parents=[indexed, filters], help="List indexed entries.")
     p.add_argument("--sort", choices=("key", "title", "source", "kind"), default=None,
                    help="Sort entries by key, title, source or kind.")
     p.add_argument("--limit", type=int, default=None, help="Maximum number of entries to print.")
     p.add_argument("--count", action="store_true", help="Print only the number of matching entries.")
+    p.add_argument("--keys-only", action="store_true",
+                   help="Print only one <source>/<id> key per line.")
     p = sub.add_parser("open", parents=[indexed], help="Print one entry in full.")
     p.add_argument("id", help="Full key source/id (a bare id only if it names one entry), or a file path.")
     p.add_argument("--raw", action="store_true", help="Only the file content, no header line.")
@@ -117,6 +121,10 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Print structured entry metadata without the file content.")
     p = sub.add_parser("categories", parents=[indexed], help="Categories with entry counts.")
     p.add_argument("--tags", action="store_true", help="List tags instead of categories.")
+    p.add_argument("--min-entries", type=int, default=None, metavar="N",
+                   help="Only include categories or tags with at least N entries.")
+    p.add_argument("--limit", type=int, default=None, metavar="N",
+                   help="Maximum number of categories or tags to print.")
     p = sub.add_parser("update", parents=[indexed], help="Rebuild the index (after adding skills).")
     p.add_argument("--pull", action="store_true", help="git pull --ff-only the install first.")
 
@@ -242,12 +250,20 @@ def _run_search(args: argparse.Namespace) -> int:
     query = " ".join(args.query)
     if not 1 <= args.limit <= 100:
         return _fail(args, "--limit must be from 1 to 100")
+    if args.keys_only and args.json:
+        return _fail(args, "--keys-only cannot be combined with --json")
+    if args.keys_only and args.explain:
+        return _fail(args, "--keys-only cannot be combined with --explain")
     index = _index(args)
     _warn_unknown_filters(index, args)
     try:
         hits, notes = index.search_variants(query, limit=args.limit, context=_context(args), **_filters(args))
     except QueryError as error:
         return _fail(args, error)
+    if args.keys_only:
+        for hit in hits:
+            _out(hit["key"])
+        return 0
     if args.json:
         payload = {"query": query, "total_indexed": len(index.entries), "results": hits}
         if not hits:
@@ -352,6 +368,10 @@ def _print_guidance(guide: dict | None) -> None:
 def _run_list(args: argparse.Namespace) -> int:
     if args.limit is not None and args.limit < 1:
         return _fail(args, "--limit must be a positive integer")
+    if args.keys_only and args.json:
+        return _fail(args, "--keys-only cannot be combined with --json")
+    if args.keys_only and args.count:
+        return _fail(args, "--keys-only cannot be combined with --count")
     index = _index(args)
     _warn_unknown_filters(index, args)
     entries = index.list(**_filters(args), sort=args.sort)
@@ -363,6 +383,10 @@ def _run_list(args: argparse.Namespace) -> int:
             _out(str(total))
         return 0
     shown = entries[: args.limit] if args.limit is not None else entries
+    if args.keys_only:
+        for entry in shown:
+            _out(entry["key"])
+        return 0
     if args.json:
         _print_json({"total": total, "entries": shown and [
             {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")} for e in shown]})
@@ -460,9 +484,17 @@ def _run_open(args: argparse.Namespace) -> int:
 
 
 def _run_categories(args: argparse.Namespace) -> int:
+    if args.min_entries is not None and args.min_entries < 1:
+        return _fail(args, "--min-entries must be a positive integer")
+    if args.limit is not None and args.limit < 1:
+        return _fail(args, "--limit must be a positive integer")
     index = _index(args)
     if args.tags:
         tags = index.tags()
+        if args.min_entries is not None:
+            tags = [(t, n) for t, n in tags if n >= args.min_entries]
+        if args.limit is not None:
+            tags = tags[: args.limit]
         if args.json:
             _print_json([{"tag": t, "entries": n} for t, n in tags])
         else:
@@ -470,6 +502,10 @@ def _run_categories(args: argparse.Namespace) -> int:
                 _out(f"{count:4}  {tag}")
         return 0
     categories = index.categories()
+    if args.min_entries is not None:
+        categories = [c for c in categories if c["entries"] >= args.min_entries]
+    if args.limit is not None:
+        categories = categories[: args.limit]
     if args.json:
         _print_json(categories)
         return 0

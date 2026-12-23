@@ -331,5 +331,83 @@ class CliTests(IndexTestCase):
         self.assertIn("no entry named", err)
 
 
+    def test_search_and_list_keys_only_and_invalid_combinations(self):
+        # search --keys-only outputs one <source>/<id> per line
+        code, out, err = self.run_cli("search", "backoff", "jitter", "--keys-only")
+        self.assertEqual((code, err), (0, ""))
+        lines = [line for line in out.splitlines() if line.strip()]
+        self.assertGreaterEqual(len(lines), 1)
+        self.assertEqual(lines[0], "library/design-backoff-and-timeouts")
+        self.assertNotIn("Read one with:", out)
+
+        # search --keys-only with no match prints nothing and exits 0
+        code, out, err = self.run_cli("search", "xyznonexistentterm999", "--keys-only")
+        self.assertEqual((code, out, err), (0, "", ""))
+
+        # list --keys-only respects --sort and --limit
+        code, out, err = self.run_cli("list", "--sort", "title", "--limit", "2", "--keys-only")
+        self.assertEqual((code, err), (0, ""))
+        lines = [line for line in out.splitlines() if line.strip()]
+        self.assertEqual(len(lines), 2)
+        for line in lines:
+            self.assertIn("/", line)
+        self.assertNotIn("entries", out)
+
+        # Incompatible combinations exit 2 cleanly
+        for argv, msg in (
+            (["search", "backoff", "--keys-only", "--json"], "--keys-only cannot be combined with --json"),
+            (["search", "backoff", "--keys-only", "--explain"], "--keys-only cannot be combined with --explain"),
+            (["list", "--keys-only", "--json"], "--keys-only cannot be combined with --json"),
+            (["list", "--keys-only", "--count"], "--keys-only cannot be combined with --count"),
+        ):
+            code, out, err = self.run_cli(*argv)
+            self.assertEqual(code, 2)
+            if "--json" in argv:
+                self.assertEqual(err, "")
+                self.assertIn(msg, json.loads(out)["error"])
+            else:
+                self.assertIn(msg, err)
+
+    def test_categories_min_entries_and_limit(self):
+        # Categories with --min-entries and --limit in JSON and text
+        code, all_out, err = self.run_cli("categories", "--json")
+        self.assertEqual((code, err), (0, ""))
+        all_cats = json.loads(all_out)
+        self.assertGreaterEqual(len(all_cats), 2)
+
+        code, lim_out, err = self.run_cli("categories", "--limit", "1", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(len(json.loads(lim_out)), 1)
+
+        code, min_out, err = self.run_cli("categories", "--min-entries", "2", "--json")
+        self.assertEqual((code, err), (0, ""))
+        filtered = json.loads(min_out)
+        self.assertTrue(all(item["entries"] >= 2 for item in filtered))
+
+        code, text_out, err = self.run_cli("categories", "--min-entries", "2", "--limit", "1")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("categories,", text_out)
+
+        # --tags also supports --min-entries and --limit
+        code, tag_out, err = self.run_cli("categories", "--tags", "--min-entries", "1", "--limit", "2", "--json")
+        self.assertEqual((code, err), (0, ""))
+        tags_payload = json.loads(tag_out)
+        self.assertLessEqual(len(tags_payload), 2)
+        self.assertTrue(all(item["entries"] >= 1 for item in tags_payload))
+
+        # Invalid values (< 1) rejected with exit 2 in text & JSON
+        for flag, msg in (
+            ("--min-entries", "--min-entries must be a positive integer"),
+            ("--limit", "--limit must be a positive integer"),
+        ):
+            for bad in ("0", "-3"):
+                code, _, err = self.run_cli("categories", flag, bad)
+                self.assertEqual(code, 2)
+                self.assertIn(msg, err)
+                code, out, err = self.run_cli("categories", flag, bad, "--json")
+                self.assertEqual((code, err), (2, ""))
+                self.assertIn(msg, json.loads(out)["error"])
+
+
 if __name__ == "__main__":
     unittest.main()
