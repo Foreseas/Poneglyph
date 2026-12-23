@@ -3,7 +3,7 @@
     poneglyph serve [--port 8765]
 
 Pages: / (search box, categories, sources, kinds, top tags, results for ?q=, ?category=,
-?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>] (full or section text), /doctor (read-only health status).
+?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>] (full or section text), /tags (read-only tag explorer), /doctor (read-only health status).
 JSON: /api/health, /api/list, /api/search?q=..., /api/explain?q=..., /api/entry/<key>[?metadata=1|toc=1|section=<heading>],
 /api/categories, /api/tags, /api/sources, /api/stats, /api/doctor. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
@@ -132,6 +132,15 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .toc-focus:hover{background:#1d3557;color:#fff;border-color:#1d3557}
 .section-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff8e1;border:1px solid #f0d78c;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:13px}
 .section-banner a{color:#1d3557;font-weight:600}
+.tag-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 12px;margin:10px 0;font-size:13px}
+.tag-filter label{display:inline-flex;align-items:center;gap:4px;color:#444}
+.tag-filter select,.tag-filter input[type=number]{padding:4px 6px;border:1px solid #cdd8e4;border-radius:4px;font-size:13px;background:#fff}
+.tag-filter input[type=number]{width:72px}
+.tag-filter button{padding:5px 12px;background:#1d3557;color:#fff;border:0;border-radius:4px;cursor:pointer;font-size:13px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tag-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:14px;border:1px solid #cdd8e4;background:#fff;color:#1d3557;text-decoration:none;font-size:13px}
+.tag-pill:hover{background:#e7ecf3}
+.tag-pill .n{color:#666;font-size:12px}
 """
 
 
@@ -178,7 +187,7 @@ def _page(title: str, body: str, nav: str = "") -> bytes:
         f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{_e(title)}</title>"
         f"<style>{_STYLE}</style></head><body><header><a href='/'>Poneglyph</a> "
         f"<span class=meta style='color:#cfd8e3'>skill browser {_e(__version__)}</span>"
-        f"<span class=hdr-nav><a href='/'>Browse</a><a href='/doctor'>Doctor</a></span></header>"
+        f"<span class=hdr-nav><a href='/'>Browse</a><a href='/tags'>Tags</a><a href='/doctor'>Doctor</a></span></header>"
         f"<main><nav aria-label='Browse filters'>{nav}</nav><section>{body}</section></main><script>{_SCRIPT}</script></body></html>"
     ).encode("utf-8", errors="backslashreplace")
 
@@ -665,6 +674,8 @@ class _Handler(BaseHTTPRequestHandler):
                     "kinds": _kinds(index),
                     **freshness,
                 }, head_only=head_only)
+            elif path == "/tags":
+                self._tags_page(index, params, head_only=head_only)
             elif path == "/doctor":
                 self._doctor_page(index, parts.query, params, head_only=head_only)
             elif path == "/api/doctor":
@@ -711,6 +722,89 @@ class _Handler(BaseHTTPRequestHandler):
                 self._json({"error": str(error)}, 400, head_only=head_only)
             else:
                 self._html("Bad request", f"<p>{_e(error)}</p>", 400, index, head_only=head_only)
+
+    def _tags_page(
+        self,
+        index: Index,
+        params: dict[str, str],
+        *,
+        head_only: bool = False,
+    ) -> None:
+        source = params.get("source") or None
+        category = params.get("category") or None
+        min_entries_raw = params.get("min_entries")
+        min_entries = _parse_nonneg_int(min_entries_raw, name="min_entries")
+        limit_raw = params.get("limit")
+        limit = _parse_limit(limit_raw) if limit_raw else None
+
+        tags = index.tag_counts(
+            min_entries=min_entries or None,
+            limit=limit,
+            source=source,
+            category=category,
+        )
+
+        api_params = {
+            k: str(v)
+            for k, v in (
+                ("source", source),
+                ("category", category),
+                ("min_entries", min_entries if min_entries_raw else None),
+                ("limit", limit),
+            )
+            if v is not None
+        }
+        api_href = "/api/tags" + (f"?{urlencode(api_params)}" if api_params else "")
+
+        known_sources = [s["name"] for s in index.data["sources"]]
+        source_opts = ["<option value=''>All sources</option>"]
+        for name in known_sources:
+            sel = " selected" if source == name else ""
+            source_opts.append(f"<option value='{_e(name)}'{sel}>{_e(name)}</option>")
+        if source and source not in known_sources:
+            source_opts.append(f"<option value='{_e(source)}' selected>{_e(source)}</option>")
+
+        known_cats = [c["category"] for c in index.categories()]
+        cat_opts = ["<option value=''>All categories</option>"]
+        for name in known_cats:
+            sel = " selected" if category == name else ""
+            cat_opts.append(f"<option value='{_e(name)}'{sel}>{_e(name)}</option>")
+        if category and category not in known_cats:
+            cat_opts.append(f"<option value='{_e(category)}' selected>{_e(category)}</option>")
+
+        min_val = str(min_entries) if min_entries_raw else ""
+        lim_val = str(limit) if limit is not None else ""
+
+        form_html = (
+            "<form class=tag-filter method=get action=/tags>"
+            f"<label>Source <select name=source>{''.join(source_opts)}</select></label>"
+            f"<label>Category <select name=category>{''.join(cat_opts)}</select></label>"
+            f"<label>Min entries <input type=number name=min_entries min=0 value='{_e(min_val)}'></label>"
+            f"<label>Limit <input type=number name=limit min=1 max=100 value='{_e(lim_val)}'></label>"
+            "<button type=submit>Filter</button>"
+            "<a class=sort-link href='/tags'>Reset</a>"
+            f"<a class=sort-link href='{_e(api_href)}'>JSON (/api/tags)</a>"
+            "</form>"
+        )
+
+        if tags:
+            pills_html = "<div class=tag-cloud>" + "".join(
+                f"<a class=tag-pill href='{_e(_url(tag=item['tag'], source=source, category=category))}'>"
+                f"{_e(item['tag'])} <span class=n>{item['entries']}</span></a>"
+                for item in tags
+            ) + "</div>"
+        else:
+            pills_html = "<p class=meta>No tags match these filters.</p>"
+
+        noun = "tag" if len(tags) == 1 else "tags"
+        body = (
+            "<p class=back><a href='/'>&larr; Back to browse</a></p>"
+            "<h2>Tags</h2>"
+            f"<p class=meta>{len(tags)} {noun}</p>"
+            + form_html
+            + pills_html
+        )
+        self._html("Tags — Poneglyph", body, 200, index, active={"source": source, "category": category}, head_only=head_only)
 
     def _doctor_page(
         self,

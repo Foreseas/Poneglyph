@@ -1148,5 +1148,65 @@ class WebTests(IndexTestCase):
         self.assertEqual(st2, 200)
         self.assertNotIn("retries", {t["tag"] for t in json.loads(bd2)})
 
+    def test_tags_html_page_filters_headers_head_and_xss(self):
+        # Header nav links to /tags from home page
+        status, _, home_body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn("<a href='/tags'>Tags</a>", home_body)
+
+        # GET /tags returns HTML with strict CSP, security headers, clickable tag pills, and /api/tags link
+        with urllib.request.urlopen(self.base + "/tags", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Content-Type"], "text/html; charset=utf-8")
+            self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(resp.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(resp.headers["Referrer-Policy"], "no-referrer")
+            csp = resp.headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", csp)
+            self.assertNotIn("'unsafe-eval'", csp)
+            etag = resp.headers["ETag"]
+            html_body = resp.read().decode("utf-8")
+
+        self.assertIn("<h2>Tags</h2>", html_body)
+        self.assertIn("href='/?tag=retries'", html_body)
+        self.assertIn("href='/api/tags'", html_body)
+        self.assertIn("<form class=tag-filter method=get action=/tags>", html_body)
+
+        # HEAD /tags returns 200 with empty body and matching ETag
+        head_req = urllib.request.Request(self.base + "/tags", method="HEAD")
+        with urllib.request.urlopen(head_req, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.read(), b"")
+            self.assertEqual(head_resp.headers["ETag"], etag)
+
+        # Filtering by source, category, min_entries, limit
+        status_f, _, body_f = self.get("/tags?source=library&min_entries=1&limit=1")
+        self.assertEqual(status_f, 200)
+        self.assertIn("1 tag", body_f)
+        self.assertIn("/api/tags?source=library&amp;min_entries=1&amp;limit=1", body_f)
+
+        # Empty result for high min_entries
+        status_empty, _, body_empty = self.get("/tags?min_entries=9999")
+        self.assertEqual(status_empty, 200)
+        self.assertIn("No tags match these filters.", body_empty)
+
+        # Invalid numeric parameters -> 400 HTML
+        status_bad_min, ctype_min, body_bad_min = self.get("/tags?min_entries=-1")
+        self.assertEqual(status_bad_min, 400)
+        self.assertIn("text/html", ctype_min)
+        self.assertIn("invalid min_entries", body_bad_min)
+
+        status_bad_lim, ctype_lim, body_bad_lim = self.get("/tags?limit=abc")
+        self.assertEqual(status_bad_lim, 400)
+        self.assertIn("text/html", ctype_lim)
+        self.assertIn("invalid limit", body_bad_lim)
+
+        # XSS-safe escaping of query parameters
+        xss = "<script>alert(1)</script>"
+        status_xss, _, body_xss = self.get(f"/tags?source={urllib.parse.quote(xss)}")
+        self.assertEqual(status_xss, 200)
+        self.assertNotIn(xss, body_xss)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", body_xss)
+
 if __name__ == "__main__":
     unittest.main()
