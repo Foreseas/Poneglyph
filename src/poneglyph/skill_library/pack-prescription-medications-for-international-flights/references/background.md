@@ -15,3 +15,4 @@ A customs-ready carry-on medication kit with original labels, generic-name docum
 - International Narcotics Control Board (INCB): Travelling Internationally with Medicines Containing Controlled Substances (https://www.incb.org/incb/en/travellers/index.html)
 - Japan MHLW: Bringing Medicines into Japan (Yunyu Kakunin-sho & Narcotics Control) (https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html)
 - Singapore HSA: Bringing Personal Medications into Singapore (https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/)
+- NHS / NaTHNaC — Medicines and travel: https://www.nhs.uk/common-health-questions/medicines/can-i-take-my-medicine-abroad/
