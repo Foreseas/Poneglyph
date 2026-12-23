@@ -22,7 +22,7 @@ from poneglyph.sources import SourceError, config_dir, iter_source_files, load_s
 
 __all__ = ["CHECK_NAMES", "DoctorError", "run_doctor", "render_text", "exit_code"]
 
-CHECK_NAMES: tuple[str, ...] = ("runtime", "sources", "integrity", "index", "lockfile", "mcp")
+CHECK_NAMES: tuple[str, ...] = ("runtime", "sources", "integrity", "index", "lockfile", "mcp", "clients")
 
 
 class DoctorError(ValueError):
@@ -206,6 +206,66 @@ def _check_mcp() -> dict[str, Any]:
     }
 
 
+def _check_clients() -> dict[str, Any]:
+    from poneglyph.setup.config import SetupError, inspect_setup_status
+    try:
+        report = inspect_setup_status()
+    except (SetupError, OSError) as error:
+        return {
+            "name": "clients",
+            "status": "error",
+            "summary": f"client setup inspection failed: {error}",
+            "details": {"error": str(error)},
+        }
+    records = report["clients"]
+    summary = report["summary"]
+    configured = summary.get("configured", 0)
+    not_configured = summary.get("not_configured", 0)
+    stale = summary.get("stale_command", 0)
+    invalid = summary.get("invalid_config", 0)
+    unreadable = summary.get("unreadable", 0)
+    details: dict[str, Any] = {"clients": records, "summary": summary}
+
+    issue_parts: list[str] = []
+    if invalid:
+        names = ", ".join(r["client"] for r in records if r["status"] == "invalid_config")
+        issue_parts.append(f"{invalid} invalid config{'s' if invalid != 1 else ''} ({names})")
+    if unreadable:
+        names = ", ".join(r["client"] for r in records if r["status"] == "unreadable")
+        issue_parts.append(f"{unreadable} unreadable config{'s' if unreadable != 1 else ''} ({names})")
+    if stale:
+        names = ", ".join(r["client"] for r in records if r["status"] == "stale_command")
+        issue_parts.append(f"{stale} stale command{'s' if stale != 1 else ''} ({names})")
+
+    if invalid or unreadable:
+        return {
+            "name": "clients",
+            "status": "error",
+            "summary": "; ".join(issue_parts),
+            "details": details,
+        }
+    if stale:
+        return {
+            "name": "clients",
+            "status": "warn",
+            "summary": "; ".join(issue_parts) + "; run 'poneglyph setup'",
+            "details": details,
+        }
+    if configured:
+        return {
+            "name": "clients",
+            "status": "ok",
+            "summary": f"{configured} configured, {not_configured} not configured",
+            "details": details,
+        }
+    return {
+        "name": "clients",
+        "status": "ok",
+        "summary": f"no MCP clients configured ({not_configured} checked)",
+        "details": details,
+    }
+
+
 def _entry_id_for_file(source: Any, path: Path) -> str:
     raw = path.read_bytes()
     meta, _ = parse_lenient(raw.decode("utf-8", errors="replace"))
@@ -356,12 +416,17 @@ def run_doctor(checks: Sequence[str] | None = None) -> dict[str, Any]:
             results.append(_check_lockfile(sources))
         elif name == "mcp":
             results.append(_check_mcp())
+        elif name == "clients":
+            results.append(_check_clients())
     counts = {level: sum(1 for c in results if c["status"] == level) for level in ("ok", "info", "warn", "error")}
     healthy = counts["warn"] == 0 and counts["error"] == 0
     return {"healthy": healthy, "summary": counts, "checks": results}
 
 
-def exit_code(report: dict[str, Any]) -> int:
+def exit_code(report: dict[str, Any], *, strict: bool = False) -> int:
+    if strict:
+        counts = report.get("summary") or {}
+        return 1 if (counts.get("warn", 0) > 0 or counts.get("error", 0) > 0) else 0
     return 0 if report["healthy"] else 1
 
 

@@ -20,7 +20,23 @@ from poneglyph import lockfile  # noqa: E402
 
 class DoctorTests(IndexTestCase):
     def setUp(self) -> None:
+        import os
+        from unittest.mock import patch
         super().setUp()
+        self.home = self.tmp / "home"
+        self.home.mkdir()
+        env_patch = patch.dict(
+            os.environ,
+            {
+                "HOME": str(self.home),
+                "USERPROFILE": str(self.home),
+                "KIRO_HOME": str(self.home / ".kiro"),
+                "CODEX_HOME": str(self.home / ".codex"),
+                "XDG_CONFIG_HOME": str(self.home / ".config"),
+            },
+        )
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
         # Override fixture config to only existing directories so healthy cases start clean.
         self.write_config([
             {"name": "workflows", "path": str(self.workflows), "kind": "skill", "category": "workflow"},
@@ -201,6 +217,80 @@ class DoctorTests(IndexTestCase):
             code = main(["doctor", "--check", "bogus", "--json"])
         self.assertEqual((code, err.getvalue()), (2, ""))
         self.assertIn("unknown doctor check(s): bogus", json.loads(out.getvalue())["error"])
+
+
+    def test_doctor_clients_check_not_configured_and_configured(self):
+        # All clients not_configured -> ok without false alarms
+        code, raw = self._cli("doctor", "--check", "clients", "--json")
+        self.assertEqual(code, 0)
+        report = json.loads(raw)
+        self.assertTrue(report["healthy"])
+        check = report["checks"][0]
+        self.assertEqual(check["name"], "clients")
+        self.assertEqual(check["status"], "ok")
+        self.assertEqual(check["details"]["summary"]["not_configured"], 5)
+        self.assertIn("no MCP clients configured", check["summary"])
+
+        # Configure one valid client (kiro) with an existing command path
+        kiro_cfg = self.home / ".kiro" / "settings" / "mcp.json"
+        kiro_cfg.parent.mkdir(parents=True, exist_ok=True)
+        kiro_cfg.write_text(
+            json.dumps({"mcpServers": {"poneglyph": {"command": sys.executable, "args": ["-m", "poneglyph", "mcp"]}}}),
+            encoding="utf-8",
+        )
+        code, raw = self._cli("doctor", "--check", "clients", "--json")
+        self.assertEqual(code, 0)
+        check = json.loads(raw)["checks"][0]
+        self.assertEqual(check["status"], "ok")
+        self.assertEqual(check["details"]["summary"]["configured"], 1)
+        self.assertIn("1 configured", check["summary"])
+
+    def test_doctor_clients_check_stale_and_invalid_configs(self):
+        # Stale command -> warn, exit 1
+        kiro_cfg = self.home / ".kiro" / "settings" / "mcp.json"
+        kiro_cfg.parent.mkdir(parents=True, exist_ok=True)
+        kiro_cfg.write_text(
+            json.dumps({"mcpServers": {"poneglyph": {"command": str(self.tmp / "missing-bin")}}}),
+            encoding="utf-8",
+        )
+        code, raw = self._cli("doctor", "--check", "clients", "--json")
+        self.assertEqual(code, 1)
+        check = json.loads(raw)["checks"][0]
+        self.assertEqual(check["status"], "warn")
+        self.assertIn("stale command", check["summary"])
+        self.assertIn("kiro", check["summary"])
+
+        # Invalid JSON in claude config -> error, exit 1
+        claude_cfg = self.home / ".claude.json"
+        claude_cfg.write_text("{broken json", encoding="utf-8")
+        code, raw = self._cli("doctor", "--check", "clients", "--json")
+        self.assertEqual(code, 1)
+        check = json.loads(raw)["checks"][0]
+        self.assertEqual(check["status"], "error")
+        self.assertIn("invalid config", check["summary"])
+        self.assertIn("claude", check["summary"])
+
+    def test_doctor_strict_mode_exits_one_on_warn_and_error_and_zero_on_ok_info(self):
+        # Fresh state (ok + info only) -> 0 in both default and --strict
+        code_default, _ = self._cli("doctor", "--json")
+        code_strict, _ = self._cli("doctor", "--strict", "--json")
+        self.assertEqual(code_default, 0)
+        self.assertEqual(code_strict, 0)
+
+        # Warn state (stale index) -> 1 in both default and --strict
+        load_index(write=True)
+        self.write(self.guides / "strict-warn.md", "# Strict Warn\n\nExtra guide.\n")
+        code_default, _ = self._cli("doctor", "--check", "index", "--json")
+        code_strict, _ = self._cli("doctor", "--check", "index", "--strict", "--json")
+        self.assertEqual(code_default, 1)
+        self.assertEqual(code_strict, 1)
+
+        # Error state (corrupt index) -> 1 in both default and --strict
+        index_path().write_text("{corrupt", encoding="utf-8")
+        code_default, _ = self._cli("doctor", "--check", "index", "--json")
+        code_strict, _ = self._cli("doctor", "--check", "index", "--strict", "--json")
+        self.assertEqual(code_default, 1)
+        self.assertEqual(code_strict, 1)
 
 
 if __name__ == "__main__":

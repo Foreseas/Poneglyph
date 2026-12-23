@@ -174,7 +174,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("doctor", help="Check installation, sources, index freshness and lockfile health.")
     p.add_argument("--json", action="store_true", help="Machine-readable output.")
     p.add_argument("--check", action="append", dest="checks", metavar="NAME",
-                   help="Only run this health check (repeatable: runtime, sources, integrity, index, lockfile, mcp).")
+                   help="Only run this health check (repeatable: runtime, sources, integrity, index, lockfile, mcp, clients).")
+    p.add_argument("--strict", action="store_true",
+                   help="Exit 1 when any check reports a warning or error.")
 
     p_skills = sub.add_parser("skills", help="The MCP skill catalog as JSON (0.2 compatible).")
     skill_sub = p_skills.add_subparsers(dest="skill_command", required=True)
@@ -661,7 +663,7 @@ def _run_doctor(args: argparse.Namespace) -> int:
         _print_json(report)
     else:
         _out(doctor.render_text(report, escape_terminal))
-    return doctor.exit_code(report)
+    return doctor.exit_code(report, strict=bool(getattr(args, "strict", False)))
 
 
 def _run_lint(args: argparse.Namespace) -> int:
