@@ -14,3 +14,4 @@ Exposure-limit reference table (dB vs safe time), earplug/earmuff selector by sc
 - WHO, Make Listening Safe — Safe Listening Devices and Venues Standards (who.int)
 - NIOSH / CDC, Noise and Occupational Hearing Loss Exposure Limits (cdc.gov/niosh/noise)
 - Primary guidance reference: https://www.cdc.gov/niosh/noise/prevent/understand.html
+- CDC / NIOSH — About Occupational Hearing Loss: https://www.cdc.gov/niosh/noise/about/index.html
