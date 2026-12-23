@@ -15,3 +15,4 @@ EMS activated, bleeding visibly stopped via sustained direct pressure / wound pa
 - American College of Surgeons STOP THE BLEED Official Steps: https://www.stopthebleed.org/training/
 - American Red Cross First Aid for Severe Bleeding: https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external
 - AHA / Red Cross — 2024 First Aid Guidelines (Life-Threatening Bleeding): https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines
+- Resuscitation Council UK — First Aid Guidelines 2025 (Control of life-threatening bleeding): https://www.resus.org.uk/cy/node/36662

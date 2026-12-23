@@ -3,8 +3,10 @@ name: control-severe-bleeding-with-direct-pressure-and-tourniquets
 description: "use this when providing immediate life-saving bystander first aid for life-threatening arterial or heavy limb bleeding while emergency medical services are en route. Not for minor scrapes or substituting for emergency trauma care."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared direct pressure, wound packing, and tourniquet placement/rules against American Red Cross, RCUK First Aid 2025, and Stop the Bleed"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, first-aid, emergency, bleeding, trauma"
   example-task: "Stop severe bright-red spurting forearm bleeding after a workshop saw accident while waiting for an ambulance."
