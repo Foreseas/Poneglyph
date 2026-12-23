@@ -11,6 +11,8 @@
   8.3 short name (for example `RUNNER~1`) no longer makes the install fail with "the installed
   program does not start". `poneglyph uninstall` no longer fails on Windows because the
   running `python.exe` of its own virtual environment cannot delete itself.
+- On Windows, the installer no longer reports "the installed program does not start"
+  when the program folder path contains spaces.
 
 - The skill file `poneglyph/SKILL.md` written by `tools/install.py` now quotes its `description`,
   which contains `: `, so the frontmatter is valid YAML. An update replaces the earlier unquoted file

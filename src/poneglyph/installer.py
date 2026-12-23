@@ -123,16 +123,25 @@ def long_path(path) -> Path:
 
     A venv interpreter started through a short name reports "Actual environment
     location may have moved" and exits, so the installer works with long names.
-    Paths that do not exist yet keep their short form."""
+    Parts that do not exist yet are kept and appended to the expanded existing part,
+    so the result does not change once those folders are created."""
     if os.name != "nt":
         return Path(path)
+    target = Path(path)
+    existing = target
+    missing: list[str] = []
+    while not existing.exists() and existing.parent != existing:
+        missing.append(existing.name)
+        existing = existing.parent
     try:
         import ctypes
         buffer = ctypes.create_unicode_buffer(32768)
-        length = ctypes.windll.kernel32.GetLongPathNameW(str(path), buffer, len(buffer))
+        length = ctypes.windll.kernel32.GetLongPathNameW(str(existing), buffer, len(buffer))
     except (ImportError, AttributeError, OSError):
-        return Path(path)
-    return Path(buffer.value) if length else Path(path)
+        return target
+    if not length:
+        return target
+    return Path(buffer.value).joinpath(*reversed(missing))
 
 
 def home_dir(env=None) -> Path:
@@ -595,7 +604,9 @@ def write_launchers(root: Path, runtime: Path) -> None:
 def check_runs(root: Path) -> None:
     command = [str(launcher_path(root)), "--version"]
     if platform_name() == "windows":
-        command = ["cmd.exe", "/d", "/c", subprocess.list2cmdline(command)]
+        # cmd.exe /c strips the first and last quote of a command that starts with a
+        # quote, which breaks a launcher path with spaces. /s /c "..." keeps them.
+        command = 'cmd.exe /d /s /c "' + subprocess.list2cmdline(command) + '"'
     try:
         done = subprocess.run(command, capture_output=True, timeout=120)
     except (OSError, subprocess.TimeoutExpired) as error:
