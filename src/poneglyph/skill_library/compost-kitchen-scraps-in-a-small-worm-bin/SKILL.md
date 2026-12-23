@@ -19,7 +19,7 @@ metadata:
 1. Source the right species: use **composting worms (*Eisenia fetida* / *Eisenia andrei*, red wigglers)**—ordinary deep-burrowing garden earthworms will not survive in a shallow bin.
 2. Target **15–25 °C** with **adequate air vents** and drainage: cold bedding slows worm feeding and activity, so protect the bin from **freezing** in winter and from **sustained overheating** in direct sun.
 3. Build deep, airy **bedding (carbon/'browns')** first: shredded unbleached cardboard, newspaper strips, or rinsed coco coir moistened to the feel of a **wrung-out sponge** (no dripping water when squeezed).
-4. **Feed slowly and bury scraps:** start with small amounts (a handful every few days, scaling up only as previous food disappears) of chopped fruit/veg peels, coffee grounds, tea leaves, and crushed eggshells; **always bury food 5–8 cm under bedding** and top with a damp cardboard layer to block fruit flies.
+4. **Feed slowly and bury scraps:** start with small amounts (a handful every few days, scaling up only as previous food disappears) of chopped fruit/veg peels, coffee grounds, tea leaves, and crushed eggshells; **always bury food completely under bedding** and top with a damp cardboard layer to block fruit flies.
 5. **Avoid problem foods:** never add meat, fish, dairy, greasy foods, pet feces, or large amounts of citrus peels, onions, garlic, or salty/spicy leftovers.
 6. Balance **moisture and browns**: every time you add wet kitchen scraps ('greens'), add an equal volume of dry shredded cardboard/paper ('browns') to absorb excess moisture and keep the bin smelling like fresh forest soil.
 
