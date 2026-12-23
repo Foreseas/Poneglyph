@@ -505,5 +505,110 @@ class CliTests(IndexTestCase):
         self.assertEqual(json.loads(empty_raw), [])
 
 
+    def test_open_toc_and_section_text_json_and_errors(self):
+        # Create a note with frontmatter, nested headings, and fenced code blocks containing # lines
+        note_path = self.guides / "toc-demo.md"
+        note_path.write_text(
+            "---\n"
+            "title: TOC Demo\n"
+            "# frontmatter comment\n"
+            "---\n"
+            "# Main Title\n"
+            "Intro text.\n"
+            "\n"
+            "## Setup Guide ##\n"
+            "Run this first:\n"
+            "```bash\n"
+            "# Not a heading\n"
+            "## Also not a heading\n"
+            "```\n"
+            "### Details\n"
+            "Deep setup details.\n"
+            "~~~python\n"
+            "# Tilde fence comment\n"
+            "~~~\n"
+            "## Troubleshooting\n"
+            "Check logs.\n",
+            encoding="utf-8",
+        )
+        code, _, err = self.run_cli("update")
+        self.assertEqual((code, err), (0, ""))
+
+        # --toc in JSON ignores frontmatter and fenced code blocks, strips closing hashes
+        code, toc_raw, err = self.run_cli("open", "handbooks/toc-demo", "--toc", "--json")
+        self.assertEqual((code, err), (0, ""))
+        toc_data = json.loads(toc_raw)
+        self.assertEqual(toc_data["key"], "handbooks/toc-demo")
+        self.assertNotIn("content", toc_data)
+        self.assertEqual(
+            [(h["level"], h["title"]) for h in toc_data["headings"]],
+            [
+                (1, "Main Title"),
+                (2, "Setup Guide"),
+                (3, "Details"),
+                (2, "Troubleshooting"),
+            ],
+        )
+        self.assertEqual([h["line"] for h in toc_data["headings"]], [5, 8, 14, 19])
+
+        # --toc in text renders indented headings
+        code, toc_text, err = self.run_cli("open", "handbooks/toc-demo", "--toc")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("[poneglyph] handbooks/toc-demo · 4 headings", toc_text)
+        self.assertIn("  ## Setup Guide", toc_text)
+        self.assertIn("    ### Details", toc_text)
+        self.assertNotIn("Not a heading", toc_text)
+        self.assertNotIn("Tilde fence comment", toc_text)
+
+        # --section exact case-insensitive match includes subsections up to next equal/higher heading
+        code, sec_raw, err = self.run_cli("open", "handbooks/toc-demo", "--section", "setup guide", "--json")
+        self.assertEqual((code, err), (0, ""))
+        sec_data = json.loads(sec_raw)
+        self.assertEqual(sec_data["section"], {"level": 2, "title": "Setup Guide", "line": 8})
+        self.assertIn("## Setup Guide ##", sec_data["content"])
+        self.assertIn("### Details", sec_data["content"])
+        self.assertIn("Deep setup details.", sec_data["content"])
+        self.assertNotIn("## Troubleshooting", sec_data["content"])
+
+        # --section substring match + text & --raw
+        code, sec_text, err = self.run_cli("open", "handbooks/toc-demo", "--section", "trouble")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("[poneglyph] handbooks/toc-demo · section: Troubleshooting", sec_text)
+        self.assertIn("Check logs.", sec_text)
+
+        code, sec_only, err = self.run_cli("open", "handbooks/toc-demo", "--section", "trouble", "--raw")
+        self.assertEqual((code, err), (0, ""))
+        self.assertNotIn("[poneglyph]", sec_only)
+        self.assertEqual(sec_only.strip(), "## Troubleshooting\nCheck logs.")
+
+        # --section not found exits 1 cleanly in text and JSON
+        code, out, err = self.run_cli("open", "handbooks/toc-demo", "--section", "Nonexistent Heading")
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "")
+        self.assertIn("section not found", err)
+
+        code, out, err = self.run_cli("open", "handbooks/toc-demo", "--section", "Nonexistent Heading", "--json")
+        self.assertEqual((code, err), (1, ""))
+        missing = json.loads(out)
+        self.assertIn("section not found", missing["error"])
+        self.assertEqual(missing["key"], "handbooks/toc-demo")
+        self.assertEqual(missing["headings"], ["Main Title", "Setup Guide", "Details", "Troubleshooting"])
+
+        # Incompatible combinations exit 2 cleanly in text and JSON
+        for argv, msg in (
+            (["open", "handbooks/toc-demo", "--toc", "--metadata"], "--toc cannot be combined with --metadata"),
+            (["open", "handbooks/toc-demo", "--toc", "--raw"], "--toc cannot be combined with --raw"),
+            (["open", "handbooks/toc-demo", "--toc", "--section", "Setup"], "--toc cannot be combined with --section"),
+            (["open", "handbooks/toc-demo", "--section", "Setup", "--metadata"], "--section cannot be combined with --metadata"),
+            (["open", "handbooks/toc-demo", "--section", "   "], "--section must not be empty"),
+        ):
+            code, _, err = self.run_cli(*argv)
+            self.assertEqual(code, 2)
+            self.assertIn(msg, err)
+            code, out, err = self.run_cli(*argv, "--json")
+            self.assertEqual((code, err), (2, ""))
+            self.assertIn(msg, json.loads(out)["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

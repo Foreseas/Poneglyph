@@ -27,6 +27,7 @@ from typing import Any
 __all__ = [
     "FormatError", "NAME_PATTERN", "VERSION_PATTERN", "split_frontmatter",
     "parse_strict", "parse_lenient", "first_heading", "first_paragraph",
+    "extract_headings", "extract_section",
 ]
 
 NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -297,3 +298,102 @@ def first_paragraph(body: str, limit: int = 300) -> str:
         current.append(stripped)
     text = " ".join(current)
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "\u2026"
+
+
+_ATX_HEADING = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*))?$")
+_FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def _body_lines_with_offset(text: str) -> tuple[list[str], int]:
+    """Return (body lines, 1-based line number of the first body line)."""
+    if text.startswith("\ufeff"):
+        text = text[1:]
+    lines = text.splitlines()
+    if lines and lines[0].rstrip() == "---":
+        for idx in range(1, len(lines)):
+            if lines[idx].rstrip() in ("---", "..."):
+                return lines[idx + 1:], idx + 2
+    return lines, 1
+
+
+def _scan_headings(lines: list[str], start_line: int) -> list[dict[str, Any]]:
+    headings: list[dict[str, Any]] = []
+    fence_char = ""
+    fence_len = 0
+    for idx, line in enumerate(lines):
+        if fence_char:
+            stripped = line.lstrip(" ")
+            lead = len(line) - len(stripped)
+            if lead <= 3 and stripped.startswith(fence_char * fence_len):
+                rest = stripped.lstrip(fence_char)
+                if not rest.strip():
+                    fence_char = ""
+                    fence_len = 0
+            continue
+        fence_match = _FENCE_OPEN.match(line)
+        if fence_match:
+            marker, info = fence_match.group(1), fence_match.group(2)
+            if marker[0] == "~" or "`" not in info:
+                fence_char = marker[0]
+                fence_len = len(marker)
+                continue
+        match = _ATX_HEADING.match(line)
+        if not match:
+            continue
+        level = len(match.group(1))
+        raw_title = (match.group(2) or "").strip()
+        if raw_title:
+            cleaned = re.sub(r"[ \t]+#+[ \t]*$", "", raw_title).strip()
+            if not cleaned or set(cleaned) == {"#"}:
+                continue
+            headings.append({
+                "level": level,
+                "title": cleaned,
+                "line": start_line + idx,
+                "_body_index": idx,
+            })
+    return headings
+
+
+def extract_headings(text: str) -> list[dict[str, Any]]:
+    """Return Markdown ATX headings outside YAML frontmatter and fenced code blocks."""
+    lines, start_line = _body_lines_with_offset(text)
+    return [
+        {"level": h["level"], "title": h["title"], "line": h["line"]}
+        for h in _scan_headings(lines, start_line)
+    ]
+
+
+def extract_section(text: str, query: str) -> dict[str, Any] | None:
+    """Return the first Markdown section matching query (exact case-insensitive, else substring)."""
+    needle = query.strip().casefold()
+    if not needle:
+        return None
+    lines, start_line = _body_lines_with_offset(text)
+    headings = _scan_headings(lines, start_line)
+    match_pos: int | None = None
+    for i, heading in enumerate(headings):
+        if heading["title"].casefold() == needle:
+            match_pos = i
+            break
+    if match_pos is None:
+        for i, heading in enumerate(headings):
+            if needle in heading["title"].casefold():
+                match_pos = i
+                break
+    if match_pos is None:
+        return None
+    target = headings[match_pos]
+    start_idx = target["_body_index"]
+    end_idx = len(lines)
+    for later in headings[match_pos + 1:]:
+        if later["level"] <= target["level"]:
+            end_idx = later["_body_index"]
+            break
+    content = "\n".join(lines[start_idx:end_idx]).rstrip("\n")
+    return {
+        "level": target["level"],
+        "title": target["title"],
+        "line": target["line"],
+        "content": content,
+    }
