@@ -2,7 +2,7 @@
 name: troubleshoot-a-tripped-gfci-or-rcd-outlet-safely
 description: "use this when diagnosing why a bathroom, kitchen, or outdoor GFCI outlet or panel RCD/FI breaker tripped—isolating faulty appliances or moisture safely without opening live electrical enclosures. Not for rewiring panels or replacing breakers."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "ESFI GFCI program, US CPSC GFCI Fact Sheet 099 (0.006 A / monthly + post-outage test), CDC standing-water rule, ESF How Safe Is Your Home (2025 PDF), IET Consumer Units guidance, and DIN VDE 0100-410 overview"
   not-checked: "examples were not executed; line-power reset lock note, rain-only outdoor trip note, and insulation-resistance testing handoff are general electrical practice not verbatim in cited pages"
@@ -14,7 +14,8 @@ metadata:
 
 ## When to use / not
 - Power suddenly drops on wet-area outlets (bathroom, kitchen, garage, garden) and a GFCI outlet button or panel RCD/FI switch has tripped.
-- Smell of burning plastic, scorch marks, buzzing/crackling sounds, standing water around outlets, or any internal wiring repair—shut off the main breaker **only if completely dry and safe (never enter standing water or operate switches while standing in water)**, and call a licensed electrician immediately.
+- Smell of burning plastic, scorch marks, buzzing/crackling sounds, or any internal wiring repair—shut off the main breaker **only if completely dry and safe**, and call a licensed electrician immediately.
+- Standing water around outlets or the panel—**do NOT enter standing water, approach, or touch the panel**; keep clear and call a licensed electrician or emergency services (per CDC).
 
 ## Steps
 1. Inspect visually first: check for water splashes, steam, scorch marks, melted plugs, or burning odors; if any hazard is present, do NOT touch or reset—call a licensed electrician.
