@@ -705,10 +705,11 @@ class IndexRanker:
             self._idf_cache[stem_] = value
         return value
 
-    def _alt_score(self, doc: _Doc, alt: _Alt) -> tuple[float, bool]:
-        """Best weighted field score of one alternative and whether it came from metadata."""
+    def _alt_score(self, doc: _Doc, alt: _Alt) -> tuple[float, bool, int]:
+        """Best weighted field score of one alternative, whether it came from metadata, and matched field count."""
         if alt.stem in doc.all_meta_stems:
             best = others = 0.0
+            field_hits = 0
             for name, (exact, stems) in doc.fields.items():
                 if alt.token in exact:
                     points = WEIGHTS[name]
@@ -718,18 +719,19 @@ class IndexRanker:
                     continue
                 if name == "tags":
                     points *= doc.tag_factor
+                field_hits += 1
                 others += points
                 if points > best:
                     best = points
             if alt.token == doc.lead and alt.kind == "query" and WEIGHTS["id"] > best:
                 best = WEIGHTS["id"]
             if best:
-                return (best + MULTI_FIELD_BONUS * (others - best)) * alt.factor, True
+                return (best + MULTI_FIELD_BONUS * (others - best)) * alt.factor, True, field_hits
         count = self._body_count(doc, alt.stem)
         if count:
             saturation = min(1.0, math.log1p(count) / math.log1p(BODY_SATURATION))
-            return WEIGHTS["body"] * (0.5 + 0.5 * saturation) * alt.factor, False
-        return 0.0, False
+            return WEIGHTS["body"] * (0.5 + 0.5 * saturation) * alt.factor, False, 1
+        return 0.0, False, 0
 
     def _generic(self) -> frozenset:
         """Stems too common in the entries' own words to identify a topic (see is_confident)."""
@@ -907,28 +909,32 @@ class IndexRanker:
             doc = self.docs[key]
             score = 0.0
             covered = 0.0
+            field_evidence = 0
             matched: list[str] = []
             meta_hit = False
             for term, alts_info in term_alts:
                 best = 0.0
+                best_fields = 0
                 for alt, idf, meta_keys, body_hits in alts_info:
                     if meta_keys is not None and key in meta_keys:
-                        points, from_meta = self._alt_score(doc, alt)
+                        points, from_meta, alt_fields = self._alt_score(doc, alt)
                     else:
                         count = body_hits.get(key, 0)
                         if not count:
                             continue
                         saturation = min(1.0, math.log1p(count) / math.log1p(BODY_SATURATION))
-                        points, from_meta = WEIGHTS["body"] * (0.5 + 0.5 * saturation) * alt.factor, False
+                        points, from_meta, alt_fields = WEIGHTS["body"] * (0.5 + 0.5 * saturation) * alt.factor, False, 1
                     if points:
                         points *= idf
                         if points > best:
                             best = points
+                            best_fields = alt_fields
                         if from_meta:
                             meta_hit = True
                 if best:
                     score += best * term.weight
                     covered += term.weight
+                    field_evidence += best_fields
                     matched.append(term.text)
             if not matched:
                 continue
@@ -943,15 +949,16 @@ class IndexRanker:
             extra = {"named_alone": self._names_alone(doc, terms),
                      "phrase": self._phrase_match(doc, terms, phrase_stems),
                      "supported": specific == 1 and self._supported(doc, terms, generic)}
-            hits.append((key, score, sorted(matched), meta_hit, specific, key in exact or doc.id in exact, extra))
+            rounded = int(round(score * 10))
+            hits.append((key, score, rounded, field_evidence, sorted(matched), meta_hit, specific, key in exact or doc.id in exact, extra))
         if len(terms) > 1 and hits:
             best_score = max(h[1] for h in hits)
-            hits = [h for h in hits if h[3] or h[1] >= best_score * BODY_ONLY_CUTOFF]
-        hits.sort(key=lambda h: (-h[1], h[0]))
-        return [{"key": key, "score": int(round(score * 10)), "matched_terms": matched,
+            hits = [h for h in hits if h[5] or h[1] >= best_score * BODY_ONLY_CUTOFF]
+        hits.sort(key=lambda h: (-h[2], -h[3], -h[1], h[0]))
+        return [{"key": key, "score": rounded, "matched_terms": matched,
                  "specific_hits": specific, "specific_terms": len(specific_terms), "foreign_terms": foreign,
                  "exact": named, **extra}
-                for key, score, matched, _, specific, named, extra in hits]
+                for key, _, rounded, _, matched, _, specific, named, extra in hits]
 
     def snippet_words(self, query: str) -> list[str]:
         found = []
@@ -969,7 +976,7 @@ class IndexRanker:
             best_fields: list[str] = []
             for alt in term.alts:
                 idf = self._idf_for(alt.stem)
-                points, from_meta = self._alt_score(doc, alt)
+                points, from_meta, _ = self._alt_score(doc, alt)
                 if not points:
                     continue
                 weighted = points * idf

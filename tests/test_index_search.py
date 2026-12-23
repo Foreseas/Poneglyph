@@ -329,5 +329,24 @@ class LazyBodyCountEquivalence(unittest.TestCase):
         self.assertEqual(body_vocabulary(samples), expected)
 
 
+    def test_exact_score_tie_prefers_broader_field_evidence(self):
+        from unittest.mock import patch
+        entries = [
+            entry("lib/alpha-entry", title="Quantum widget", description="Quantum widget notes"),
+            entry("lib/zeta-entry", title="Quantum widget", description="Quantum widget notes"),
+            *[entry(f"lib/other-{i}", title=f"Other {i}", description=f"Unrelated {i}") for i in range(6)],
+        ]
+        ranker = IndexRanker(entries, lexicon=Lexicon())
+        def fake_alt_score(doc, alt):
+            if doc.key == "lib/alpha-entry":
+                return 10.0, True, 2
+            if doc.key == "lib/zeta-entry":
+                return 10.0, True, 5
+            return 0.0, False, 0
+        with patch.object(ranker, "_alt_score", side_effect=fake_alt_score):
+            hits = ranker.rank("quantum", [e["key"] for e in entries])
+        self.assertEqual([h["key"] for h in hits[:2]], ["lib/zeta-entry", "lib/alpha-entry"])
+        self.assertEqual(hits[0]["score"], hits[1]["score"])
+
 if __name__ == "__main__":
     unittest.main()
