@@ -10,7 +10,7 @@ Sequence followed, time, outcome, medical check.
 - Person becomes unconscious: CPR.
 - Pregnant/obese: chest thrusts instead.
 
-## Sources (checked 2026-12-21)
+## Sources
 - European Resuscitation Council Guidelines 2021 (erc.edu)
 - NHS, Choking (nhs.uk)
 - Primary guidance reference: https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf

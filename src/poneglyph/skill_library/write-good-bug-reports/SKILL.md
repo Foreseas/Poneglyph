@@ -4,7 +4,7 @@ description: "use this when you report a software bug or triage incoming bug rep
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "testing, bug-report, issue-tracking, reproduction, triage, quality-assurance"
   example-task: "Write a bug report: the export button produces an empty file in Firefox for large reports."

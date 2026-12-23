@@ -4,7 +4,7 @@ description: "use this when building or upgrading home automation (lights, senso
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, smart-home, privacy, home-automation, security, networking"
   example-task: "Plan a local-only smart lighting, heating and door-sensor setup for an apartment using Zigbee/Matter and Home Assistant without mandatory vendor clouds."

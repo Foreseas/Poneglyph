@@ -4,7 +4,7 @@ description: "use this when vetting a nonprofit or fundraising campaign before m
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "consumer, charity, due-diligence, donations, finance"
   example-task: "Check whether an unfamiliar disaster-relief charity is legally registered, transparent with finances, and tax-deductible."

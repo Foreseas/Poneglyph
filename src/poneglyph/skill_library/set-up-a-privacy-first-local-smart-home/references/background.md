@@ -10,7 +10,7 @@ Smart-home architecture plan: protocol choice (Zigbee/Thread/Matter), hub + back
 - Zigbee mesh drops sensors at the far end of an apartment: add 2–3 mains-powered Zigbee routers (smart plugs or bulbs) halfway to strengthen the mesh, and move the Zigbee coordinator onto a short USB extension cable away from USB 3.0 interference and Wi-Fi channel 1/6/11 overlap.
 - Router lacks VLAN support for IoT isolation: place cloud-dependent Wi-Fi gadgets on the router's Guest Wi-Fi network AND actively test isolation (try pinging/connecting to a main-LAN host from the guest SSID, because consumer routers vary in how strictly guest isolation blocks LAN traffic).
 
-## Sources (checked 2026-12-20)
+## Sources
 - Home Assistant, Local Control & Integration Quality Scale Documentation (home-assistant.io)
 - BSI (DE), Smart Home — Sicherheit und Datenschutz im vernetzten Zuhause (bsi.bund.de)
 - Connectivity Standards Alliance, Matter & Zigbee Local Protocol Overview (csa-iot.org)

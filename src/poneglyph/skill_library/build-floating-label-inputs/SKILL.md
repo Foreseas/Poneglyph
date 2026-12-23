@@ -8,7 +8,7 @@ metadata:
   example-task: "The field label overlaps a saved value after blur; fix its state and accessibility."
   resources: "references/state-matrix.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text; browser behaviour (:placeholder-shown, :autofill, validity.badInput) from general knowledge of MDN and WHATWG, not re-read in this pass"
+  basis: "previous library text; browser behaviour (:placeholder-shown, :autofill, validity.badInput) from general knowledge of MDN and WHATWG, not re-read in this pass"
   not-checked: "current browser support tables; behaviour of specific component library versions"
 ---
 

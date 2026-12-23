@@ -4,7 +4,7 @@ description: "use this when appealing an erroneous municipal parking ticket usin
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, parking, appeal, evidence, municipal"
   example-task: "Appeal a parking ticket issued while a mobile parking app session was active and signage was obscured by foliage."

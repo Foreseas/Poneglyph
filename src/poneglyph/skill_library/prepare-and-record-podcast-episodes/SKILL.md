@@ -4,7 +4,7 @@ description: "use this when planning and recording a solo or interview podcast e
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "media, podcast, audio, recording, interviews, production"
   example-task: "Build a pre-interview guest tech checklist, 40-minute episode run-of-show and local backup recording SOP for a remote interview podcast."

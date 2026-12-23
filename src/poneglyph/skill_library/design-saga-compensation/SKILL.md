@@ -8,7 +8,7 @@ metadata:
   example-task: "Checkout reserves stock in the inventory service, charges the card through the payment service and then books shipping; when shipping fails we sometimes keep the money without stock held, and a timeout once left a customer charged with the order marked failed. Make the whole flow end consistently."
   resources: "references/compensation-matrix.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (Garcia-Molina and Salem sagas, McCaffrey distributed sagas); engine defaults from general knowledge of Temporal and AWS Step Functions docs, not re-read in this pass"
+  basis: "previous library text (Garcia-Molina and Salem sagas, McCaffrey distributed sagas); engine defaults from general knowledge of Temporal and AWS Step Functions docs, not re-read in this pass"
   not-checked: "exact current Temporal SDK retry defaults per language; Step Functions Express delivery semantics per invocation type"
 ---
 

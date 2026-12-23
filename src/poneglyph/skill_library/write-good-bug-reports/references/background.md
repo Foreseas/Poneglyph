@@ -11,6 +11,6 @@ A bug report in the template, ready to paste into the tracker, plus redaction no
 - Intermittent bug: add timestamps and request IDs of failures.
 - No access to logs: describe exactly what is visible.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Mozilla, bug writing guidelines (firefox-source-docs.mozilla.org/bug-mgmt/guides/bug-writing-guidelines.html)
 - GitHub Docs, creating an issue and private vulnerability reporting (docs.github.com)

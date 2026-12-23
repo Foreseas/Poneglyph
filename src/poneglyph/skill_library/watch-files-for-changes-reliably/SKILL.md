@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "file-watching, inotify, fsevents, chokidar, watchdog, hot-reload, debounce"
   example-task: "Our ingestion service watches a folder for CSVs but sometimes processes half-written files and misses files after bursts; dev hot-reload does not fire in Docker on macOS. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

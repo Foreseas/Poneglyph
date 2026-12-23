@@ -10,7 +10,7 @@ Customs packet checklist + line-item commercial invoice / CN23 field table (desc
 - Parcel stuck in customs awaiting proof of value: email the recipient/broker the original order invoice and payment confirmation matching the declared amount.
 - Shipping a personal repair abroad and back: check eligibility and apply for outward processing / returned-goods relief before export (note: relief is subject to conditions—warranty/free repairs may be exempt, whereas paid repairs typically incur duty/VAT on the repair cost and freight).
 
-## Sources (checked 2026-12-20)
+## Sources
 - European Commission, TARIC Consultation & Customs Guidance (ec.europa.eu/taxation_customs)
 - Zoll (DE), Pakete und Postsendungen — Zollinhaltserklärung CN22/CN23 (zoll.de)
 - US International Trade Commission, Harmonized Tariff Schedule (hts.usitc.gov)

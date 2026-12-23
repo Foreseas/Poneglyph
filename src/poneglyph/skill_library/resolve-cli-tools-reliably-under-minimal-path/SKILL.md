@@ -4,7 +4,7 @@ description: "use this when scripts, cron jobs, systemd units or CI steps fail w
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "path, environment, cron, toolchains, scripting"
   example-task: "A Python health check calls a tool installed in ~/.local/bin and fails under cron; a Rust build uses system rustc 1.85 instead of the rustup one."

@@ -4,7 +4,7 @@ description: "use this when transporting indoor potted plants or freshwater/mari
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, moving, houseplants, aquariums, pets, transport"
   example-task: "Create a moving-day transport plan for 18 houseplants and a 120-liter planted freshwater aquarium during a 2-hour autumn move."

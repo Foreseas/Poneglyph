@@ -4,7 +4,7 @@ description: "use this when a front-loading washing machine smells musty, leaves
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, laundry, appliance-care, cleaning, mold-prevention"
   example-task: "Remove a musty odor and black residue from the rubber seal of a front-loading washer and clear its drain pump filter."

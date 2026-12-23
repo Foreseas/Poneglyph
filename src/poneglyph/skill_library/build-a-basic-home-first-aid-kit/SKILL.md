@@ -4,7 +4,7 @@ description: "use this when assembling or checking a household first-aid kit for
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid-kit, home-safety, emergency, supplies, checklist"
   example-task: "Assemble a basic home first-aid kit for a family of three and set up an annual check."

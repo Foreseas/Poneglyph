@@ -8,7 +8,7 @@ metadata:
   example-task: "Checkout recommendations sometimes melt the homepage under load; add a kill switch that defaults to recommendations ON, flips OFF when enabled, keeps serving if the flag service is unreachable, and uses a sticky hash for a staged percentage enable—without rewriting our canary promote/hold math."
   resources: "references/feature-flag-tables.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (Hodgson and Fowler toggle categories); OpenFeature and hashing practice from general knowledge, not re-read in this pass"
+  basis: "previous library text (Hodgson and Fowler toggle categories); OpenFeature and hashing practice from general knowledge, not re-read in this pass"
   not-checked: "vendor-specific SDK caching and streaming defaults"
 ---
 

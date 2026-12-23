@@ -4,7 +4,7 @@ description: "use this when diagnosing long Stop-The-World (STW) garbage collect
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "performance, java, jvm, gc, troubleshooting"
   example-task: "Capture a 2-minute JFR recording and analyze `-Xlog:gc*,safepoint` to eliminate 1.8-second G1GC humongous allocation stalls."

@@ -4,7 +4,7 @@ description: "use this when hardening GitHub Actions workflows against supply-ch
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, security, github-actions, ci-cd, supply-chain"
   example-task: "Your workflow uses `actions/checkout@v4` and a third-party deploy action `@v2`; lock both to full commit SHAs without losing update visibility."

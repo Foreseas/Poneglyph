@@ -10,6 +10,6 @@ A scale-free kettle or coffee machine flushed clean with fresh water and restore
 - Flow slows or stops mid-descale on an espresso machine: **turn off, unplug, let the boiler cool completely, and fully depressurize** before removing any user-serviceable shower screen; consult authorized service if an internal solenoid or valve is blocked.
 - Thick stubborn scale remains in a kettle: repeat a second warm citric-acid soak rather than scraping stainless heating elements with metal knives.
 
-## Sources (checked 2026-12-23)
+## Sources
 - De'Longhi Official Descaling Guide (https://www.delonghi.com/en-us/e/r/descale-coffee-machine)
 - Umweltbundesamt (UBA): Kalkablagerungen umweltschonend mit Zitronensaeure entfernen (https://www.umweltbundesamt.de/)

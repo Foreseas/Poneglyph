@@ -11,6 +11,6 @@ Grouped FAQ list (question | answer | source page link | review date) ready to p
 - Too many questions: split into a help centre.
 - Multilingual site: translate answers with the same review date.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Nielsen Norman Group, FAQs still deliver great value (nngroup.com)
 - GOV.UK content design guidance on FAQs (gov.uk/guidance/content-design)

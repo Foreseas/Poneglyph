@@ -4,7 +4,7 @@ description: "use this when reducing unwanted cold calls, robocalls, and address
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "consumer, privacy, telemarketing, opt-out, gdpr"
   example-task: "Register your phone number and postal address on official opt-out lists and stop addressed marketing mail."

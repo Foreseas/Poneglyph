@@ -11,6 +11,6 @@ Title, short intro, benefit bullets, specification table, FAQ (3–5), and a lis
 - Regulated products (cosmetics, food, toys, electronics): check mandatory labelling.
 - Marketplace limits on characters or HTML: adapt to the platform rules.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Directive (EU) 2024/825 on empowering consumers for the green transition (eur-lex.europa.eu)
 - Baymard Institute, product page UX research (baymard.com)

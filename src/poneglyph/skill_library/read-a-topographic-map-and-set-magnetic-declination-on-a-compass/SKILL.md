@@ -4,7 +4,7 @@ description: "use this when planning or navigating a backcountry hike with a pap
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "outdoors, navigation, hiking, compass, topographic-map, safety"
   example-task: "Read 1:25,000 topographic contour lines for an alpine day hike and adjust a baseplate compass for a 4-degree east magnetic declination."

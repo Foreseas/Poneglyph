@@ -11,6 +11,6 @@ Plain text or Markdown: embargo line (optional), headline, subhead, dateline + l
 - Missing facts (date, price, availability): leave a visible `[TBD: …]` placeholder rather than inventing.
 - Legal or financial claims (e.g. listed companies): flag for review by the responsible person.
 
-## Sources (checked 2026-12-17)
+## Sources
 - AP Stylebook guidance on datelines (apstylebook.com)
 - Purdue OWL, press release writing (owl.purdue.edu)

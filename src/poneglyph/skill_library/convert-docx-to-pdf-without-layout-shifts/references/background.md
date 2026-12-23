@@ -15,7 +15,7 @@ Diagnosis (which cause from the table), exact export steps for the user's app, a
 - The DOCX uses text boxes and floating images that never match in LibreOffice: convert with desktop Word or Word via automation on Windows.
 - Tracked changes must stay visible for a legal review: export with markup on purpose and state that in the file name.
 
-## Sources (checked 2026-12-14)
+## Sources
 - Microsoft Support: Save or convert to PDF; Benefits of embedding custom fonts; Word layout and compatibility options.
 - ISO 19005 (PDF/A) overview by the PDF Association.
 - LibreOffice Help: command line parameters (--convert-to), font replacement table.

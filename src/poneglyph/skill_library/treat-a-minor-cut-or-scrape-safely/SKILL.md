@@ -4,7 +4,7 @@ description: "use this when handling a small everyday kitchen cut, paper cut or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, wound-care, cuts, safety"
   example-task: "Clean, stop bleeding and dress a shallow kitchen knife nick on a finger safely and know when to seek stitches or a tetanus check."

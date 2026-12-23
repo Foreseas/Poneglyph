@@ -3,9 +3,9 @@ name: check-schengen-stay-limits-and-entry-rules
 description: "use this when a traveller without EU citizenship plans a visa-free or short-stay visa trip to the Schengen area, or several trips in a row, and asks how long they may stay, how to count the 90 days in any 180-day period, what passport validity is needed, and what the Entry/Exit System and the ETIAS travel authorisation mean for them; also for hosts or employers inviting such visitors. Not for long-stay visas, work permits or residence permits, and not for flight delay compensation (claim-eu-flight-delay-compensation)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel-rules, schengen, 90-180-rule, short-stay, entry-exit-system, ees, etias, passport-validity, einreise-schengen"
   example-task: "A Canadian spent 10-30 March and 1 May-15 June in France and Spain and wants to come back to Italy from 20 August for six weeks. Is that allowed?"

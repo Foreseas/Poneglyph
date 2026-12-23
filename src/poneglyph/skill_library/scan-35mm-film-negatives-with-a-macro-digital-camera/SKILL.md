@@ -4,7 +4,7 @@ description: "use this when digitizing 35mm color negative, black-and-white, or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, film, scanning, archiving, macro"
   example-task: "Digitize a 36-frame roll of 35mm film in native camera RAW (12- or 14-bit) using a 95+ CRI LED panel, film carrier, and a macro lens matched to your sensor size (1:1 on full-frame, ~1:1.5 on APS-C)."

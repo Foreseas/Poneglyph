@@ -11,7 +11,7 @@ Release-with-debuginfo `flamegraph.svg`, `dhat-heap.json` top-3 allocation hotsp
 - `dhat` never writes `dhat-heap.json`—ensure the `dhat::Profiler` guard drops cleanly on normal exit (handle `SIGINT` or run a bounded workload rather than `kill -9`).
 - High time spent in `alloc` / `jemalloc`—confirm via `dhat` which loop allocates millions of tiny `Vec`/`String` objects and hoist buffer reuse outside the loop.
 
-## Sources (checked 2026-12-23)
+## Sources
 - The Rust Performance Book — Profiling (flamegraph, samply, DHAT): https://nnethercote.github.io/perf-book/profiling.html
 - cargo-flamegraph Official Repository and Cargo Profile Setup: https://github.com/flamegraph-rs/flamegraph
 - dhat-rs Heap Profiling Crate Documentation: https://docs.rs/dhat/latest/dhat/

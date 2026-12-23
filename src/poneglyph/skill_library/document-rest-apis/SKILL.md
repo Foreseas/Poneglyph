@@ -4,7 +4,7 @@ description: "use this when writing or improving documentation for a REST API: o
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "documentation, rest-api, api-docs, openapi, developer-experience, reference"
   example-task: "Write documentation for a small REST API that manages tasks."

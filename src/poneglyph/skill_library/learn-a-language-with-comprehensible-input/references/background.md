@@ -10,6 +10,6 @@ Weekly plan, level, materials, hours log.
 - Plateau: increase difficulty slightly.
 - Speaking anxiety: start with tutor.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Council of Europe, CEFR (coe.int)
 - Nation I.S.P., Learning Vocabulary in Another Language (Cambridge UP)

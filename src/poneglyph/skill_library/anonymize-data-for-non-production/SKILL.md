@@ -3,9 +3,9 @@ name: anonymize-data-for-non-production
 description: "use this when preparing realistic database or API fixtures for staging. Choose synthetic substitution, join-preserving pseudonyms or aggregation and test linkability, singling out and inference risk before release."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "data-anonymization, masking, pseudonymization, test-data, privacy, re-identification"
   example-task: "Keep customer-to-order joins in staging while removing contact details, secrets and rare identifying combinations."
 ---

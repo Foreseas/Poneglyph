@@ -11,6 +11,6 @@ Event plan: goals, budget table, venue comparison, timeline, invitation text, ca
 - Over budget: cut extras before core items (venue, food).
 - Low RSVP: send a reminder with the deadline.
 
-## Sources (checked 2026-12-17)
+## Sources
 - UK Government, Accessible communication and events guidance (gov.uk)
 - EU Food Information to Consumers Regulation (EU) 1169/2011, allergen information (eur-lex.europa.eu)

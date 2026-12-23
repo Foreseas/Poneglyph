@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "deep-links, universal-links, app-links, apple-app-site-association, assetlinks, mobile, routing"
   example-task: "Links in our emails open the browser instead of the app on iOS and show a chooser on Android. Set up verified links."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -4,7 +4,7 @@ description: "use this when organizing long-term care support for an aging paren
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, eldercare, caregiving, admin, benefits, family"
   example-task: "Prepare a 14-day care diary and assessment-day checklist for a parent's German Pflegegrad application with the Medizinischer Dienst."

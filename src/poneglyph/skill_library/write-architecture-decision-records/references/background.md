@@ -11,7 +11,7 @@ A Markdown ADR file following the template with the next free number and status 
 - Conflicting with an earlier ADR: supersede explicitly.
 - No repo access: store in the team wiki with the same numbering.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Michael Nygard, Documenting Architecture Decisions (cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
 - MADR project (adr.github.io/madr)
 - adr.github.io, ADR overview

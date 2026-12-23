@@ -4,7 +4,7 @@ description: "use this when setting up a long-term digital filing system for per
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, archiving, file-naming, documents, backups, organization"
   example-task: "Design a consistent digital folder taxonomy, ISO naming convention and 3-2-1 backup routine for 10 years of household and small-business PDFs."

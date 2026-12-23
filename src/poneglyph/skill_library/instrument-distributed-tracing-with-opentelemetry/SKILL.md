@@ -4,7 +4,7 @@ description: "use this when adding end-to-end OpenTelemetry distributed tracing 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "observability, opentelemetry, tracing, distributed-systems, telemetry, debugging"
   example-task: "Instrument a Python FastAPI gateway and Go worker communicating over HTTP and RabbitMQ with OpenTelemetry W3C context propagation and log correlation."

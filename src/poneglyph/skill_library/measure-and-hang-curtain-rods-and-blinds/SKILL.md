@@ -4,7 +4,7 @@ description: "use this when measuring windows, choosing wall anchors, and mounti
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, curtains, blinds, mounting, interior"
   example-task: "You need to mount a heavy blackout curtain rod above a European tilt-and-turn window in a brick-and-plaster wall without blocking the window from opening."

@@ -13,7 +13,7 @@ A short spec block (trim, bleed, safe zone, profile, PDF standard), the export s
 - Printer rejects transparency: export PDF/X-1a and check the flattened result at 400% zoom for stitching lines.
 - Low-resolution logo only: ask for a vector version (SVG, EPS, PDF, AI) instead of upscaling.
 
-## Sources (checked 2026-12-14)
+## Sources
 - ISO 15930-1 (PDF/X-1a) and ISO 15930-7 (PDF/X-4), summaries by the PDF Association and Ghent Workgroup.
 - ISO 12647-2 and Fogra characterisation data (FOGRA39, FOGRA51, FOGRA52).
 - Adobe InDesign and Illustrator help: Document setup bleed, Export to Adobe PDF (Marks and Bleeds), Acrobat Output Preview and Preflight.

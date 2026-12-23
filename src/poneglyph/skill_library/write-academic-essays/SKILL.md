@@ -4,7 +4,7 @@ description: "use this when writing an academic essay, term paper or seminar pap
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "learning, academic-writing, essay, term-paper, thesis, argumentation"
   example-task: "Write a 2,500-word essay on whether remote work increases productivity."

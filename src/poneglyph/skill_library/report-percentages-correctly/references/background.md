@@ -11,6 +11,6 @@ Corrected statements with the calculation shown, and a short list of changes (or
 - Mixed periods: align periods before comparing.
 - Survey data with margins of error: report the margin.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Office for National Statistics, Style.ONS: numbers and percentages (style.ons.gov.uk)
 - Eurostat, Statistics Explained glossary: percentage point (ec.europa.eu/eurostat/statistics-explained)

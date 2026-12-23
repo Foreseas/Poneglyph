@@ -4,7 +4,7 @@ description: "use this when a heat-pump tumble dryer takes longer to dry, smells
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, appliances, tumble-dryer, heat-pump, maintenance, energy"
   example-task: "Your heat-pump dryer now needs two cycles to dry towels; clean the secondary foam filter, evaporator fins, and humidity sensor."

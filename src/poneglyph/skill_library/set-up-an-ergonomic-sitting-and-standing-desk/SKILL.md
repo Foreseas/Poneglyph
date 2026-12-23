@@ -4,7 +4,7 @@ description: "use this when configuring a desk, chair, monitor, laptop and keybo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, ergonomics, desk-setup, posture, home-office"
   example-task: "Adjust chair height, external monitor height and laptop stand at a home desk so shoulders stay relaxed and eyes hit the top third of the screen."

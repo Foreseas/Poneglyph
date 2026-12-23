@@ -4,7 +4,7 @@ description: "use this when making lacto-fermented sauerkraut, kimchi, or brine 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, fermentation, food-safety, preservation, pickling, cooking"
   example-task: "Lacto-ferment 1.5 kg of shredded green cabbage into crisp tangy sauerkraut using a 2% salt-by-weight ratio with zero mold."

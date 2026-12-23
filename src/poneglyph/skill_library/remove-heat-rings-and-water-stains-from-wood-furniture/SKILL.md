@@ -4,7 +4,7 @@ description: "use this when a hot mug or cold glass leaves a cloudy white moistu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, furniture, wood, cleaning, diy, restoration"
   example-task: "A hot pizza box left a cloudy white haze on your lacquered dining table; lift the trapped moisture without ruining the finish."

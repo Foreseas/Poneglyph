@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading"
   example-task: "Our deploy script has set -euo pipefail but kept going after a failed migration step and shipped a broken release; make failures really stop it."
   resources: "references/background.md"
-  status: "verified"
-  verified-by: "bash 5.2.37 behaviour reproduced on Linux (errexit, pipefail, inherit_errexit, lastpipe cases), curl manpage (--fail, --fail-with-body, added 7.76.0), read 2026-12-12; blind paired evaluation 2026-12-12: 2 probes, with-skill 20/20 and 20/20 vs 19/20 and 20/20 without; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without and 20/20 with the previous version"
+  status: "unverified"
+  basis: "bash 5.2.37 behaviour reproduced on Linux (errexit, pipefail, inherit_errexit, lastpipe cases), curl manpage (--fail, --fail-with-body, added 7.76.0), read 2026-12-12; blind paired evaluation 2026-12-12: 2 probes, with-skill 20/20 and 20/20 vs 19/20 and 20/20 without; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without and 20/20 with the previous version"
   not-checked: "bash 3.2 (macOS default) and dash or busybox sh behaviour"
 ---
 

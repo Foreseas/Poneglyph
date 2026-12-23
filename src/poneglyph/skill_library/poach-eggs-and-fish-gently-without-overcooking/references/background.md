@@ -10,6 +10,6 @@ Neat, tender poached eggs or moist, flaky fish fillets cooked to safe internal t
 - Egg sticks to pot bottom: water was too cool or pot too shallow (use at least 8 cm water depth).
 - Fish falls apart when lifting: use a wide fish spatula and keep the liquid barely moving.
 
-## Sources (checked 2026-12-23)
+## Sources
 - FoodSafety.gov: Safe Minimum Internal Temperatures & FDA Egg Safety (https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures ; https://www.fda.gov/food/people-risk-foodborne-illness/dairy-and-eggs-food-safety-moms-be)
 - BfR: Schutz vor Lebensmittelinfektionen im Privathaushalt (https://www.bfr.bund.de/cm/343/fragen-und-antworten-zum-schutz-vor-lebensmittelinfektionen-im-privathaushalt.pdf#page=7)

@@ -10,7 +10,7 @@ Wrapper/script changes for unbuffered flushing, TTY/NO_COLOR detection, Windows-
 - Child process ignores env vars: flush explicitly or wrap with `stdbuf -oL` on Linux.
 - Garbled Unicode on Windows: force UTF-8 or use ASCII symbols.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Python docs, command line `-u` and `PYTHONUNBUFFERED` (docs.python.org)
 - NO_COLOR standard (no-color.org)
 - Microsoft Learn, Console Virtual Terminal Sequences (learn.microsoft.com)

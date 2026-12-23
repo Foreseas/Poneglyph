@@ -11,7 +11,7 @@ Clean zero-error ASan+UBSan CI test pass AND zero definite/indirect leaks or uni
 - ASan fails to symbolize stack frames—ensure `llvm-symbolizer` is in `$PATH` (`ASAN_SYMBOLIZER_PATH=$(which llvm-symbolizer)`).
 - Thread data race suspected instead of heap corruption—compile a separate build with `-fsanitize=thread` (TSan) rather than ASan.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Clang AddressSanitizer (ASan) Official Documentation: https://clang.llvm.org/docs/AddressSanitizer.html
 - Clang UndefinedBehaviorSanitizer (UBSan) Official Documentation: https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
 - Valgrind Memcheck Manual (Leak Check & Track Origins): https://valgrind.org/docs/manual/mc-manual.html

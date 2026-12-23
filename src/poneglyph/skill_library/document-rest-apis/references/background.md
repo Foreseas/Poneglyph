@@ -11,7 +11,7 @@ Documentation outline and pages, OpenAPI mapping, and a checklist of tested exam
 - Breaking changes: document migration.
 - Private endpoints: mark clearly.
 
-## Sources (checked 2026-12-18)
+## Sources
 - OpenAPI Specification (spec.openapis.org)
 - Google developer documentation style guide (developers.google.com/style)
 - Write the Docs, API documentation guide (writethedocs.org)

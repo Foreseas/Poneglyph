@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "nosql-injection, mongodb, operator-injection, express, qs, mongoose, sanitize"
   example-task: "POST /login does users.findOne({user: req.body.user, pass: req.body.pass}); attackers send {\"pass\": {\"$ne\": null}} and log in. Fix and add a test."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -4,7 +4,7 @@ description: "use this when comparing installer proposals for residential roofto
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, solar, heat-pump, energy, quotes, finance"
   example-task: "Compare three residential 10 kWp rooftop solar + 10 kWh battery proposals and flag inflated self-consumption or payback assumptions."

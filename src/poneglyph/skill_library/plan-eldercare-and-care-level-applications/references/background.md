@@ -10,7 +10,7 @@ Care-planning kit: 14-day care diary template, document packet checklist, assess
 - Relative refuses outside help: start small with non-threatening support (housekeeping, meal delivery or mobility grab bars) and frame it as protecting their independence at home.
 - Condition worsens quickly after approval: file a formal re-assessment/upgrade request (DE: Höherstufungsantrag) backed by updated diary logs and physician notes.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Bundesministerium für Gesundheit (DE), Pflegeleistungen und Begutachtung Pflegegrad (bundesgesundheitsministerium.de)
 - Medizinischer Dienst (DE), Richtlinien zur Feststellung der Pflegebedürftigkeit (md-bund.de)
 - National Institute on Aging (US), Long-Term Care Planning (nia.nih.gov)

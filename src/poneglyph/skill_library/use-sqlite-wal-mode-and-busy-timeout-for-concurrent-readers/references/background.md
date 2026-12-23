@@ -10,6 +10,6 @@ A clean per-connection SQLite initialization block, `BEGIN IMMEDIATE` write patt
 - `SQLITE_BUSY` still happens under write bursts: verify EVERY write transaction uses `BEGIN IMMEDIATE` (not deferred `BEGIN`) and serialize heavy writes through a single writer queue if needed.
 - `app.db-wal` grows to gigabytes: hunt down a leaked open read transaction/cursor that never finished or committed, which blocks checkpointing.
 
-## Sources (checked 2026-12-23)
+## Sources
 - SQLite Official Documentation: Write-Ahead Logging (WAL) (https://www.sqlite.org/wal.html)
 - SQLite Official Documentation: PRAGMA `synchronous` & Transaction Locking (https://www.sqlite.org/pragma.html#pragma_synchronous)

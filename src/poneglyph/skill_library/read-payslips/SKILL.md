@@ -4,7 +4,7 @@ description: "use this when an employee wants to understand a payslip or salary 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, payslip, salary, payroll, deductions, employment"
   example-task: "Explain the deductions on a German monthly payslip and check the net pay."

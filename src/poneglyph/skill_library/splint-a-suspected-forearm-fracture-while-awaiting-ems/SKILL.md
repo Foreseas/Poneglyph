@@ -4,7 +4,7 @@ description: "use this when immobilizing a suspected closed forearm or wrist fra
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, fracture, splinting, emergency"
   example-task: "Immobilize a hiker's swollen, painful lower forearm in the position found using a padded splint and triangular sling."

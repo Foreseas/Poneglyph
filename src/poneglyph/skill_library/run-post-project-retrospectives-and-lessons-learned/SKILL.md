@@ -4,7 +4,7 @@ description: "use this when closing a multi-week project, product launch, event 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "management, retrospectives, agile, teams, continuous-improvement, facilitation"
   example-task: "Facilitate a 60-minute post-launch retrospective for a 10-person cross-functional product launch team."

@@ -11,6 +11,6 @@ Script with parameters, error handling, comments, and test notes including -What
 - Unexpected string behaviour: remember objects.
 - Access denied: run with required permissions.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Microsoft Learn, PowerShell documentation (learn.microsoft.com/powershell)
 - Microsoft Learn, about_Try_Catch_Finally, about_Preference_Variables (learn.microsoft.com/powershell/module/microsoft.powershell.core/about)

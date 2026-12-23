@@ -11,6 +11,6 @@ Reviewed draft plus a check table (claim | status | source | change) and a list 
 - Draft off-topic: regenerate or rewrite with clearer instructions.
 - Legal/medical content: expert review.
 
-## Sources (checked 2026-12-18)
+## Sources
 - NIST AI 600-1, Generative AI Profile (risk of confabulation) (nist.gov)
 - EU AI Act transparency obligations, Regulation (EU) 2024/1689 (eur-lex.europa.eu)

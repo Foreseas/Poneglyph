@@ -4,7 +4,7 @@ description: "use this when hiring tradespeople or contractors for a home repair
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, renovation, contractors, quotes, home-improvement, consumer-rights"
   example-task: "Write a scope brief and comparison sheet to get three comparable quotes for a bathroom renovation."

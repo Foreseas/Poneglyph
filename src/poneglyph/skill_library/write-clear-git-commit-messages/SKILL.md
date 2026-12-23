@@ -4,7 +4,7 @@ description: "use this when writing Git commit messages or setting team commit c
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "git, commit-messages, conventional-commits, version-control, code-review, dev-workflow"
   example-task: "Rewrite a messy branch's commit messages into clear, atomic history explaining why each change was made."

@@ -4,7 +4,7 @@ description: "use this when a train journey in the EU arrives at its final desti
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, eu, rail, passenger-rights, delay-compensation, train"
   example-task: "Your ICE connection in Germany arrived 125 minutes late and you need to claim the 50 % ticket refund via the operator's Fahrgastrechte portal."

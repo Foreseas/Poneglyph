@@ -4,7 +4,7 @@ description: "use this when you notice an unrecognized card charge, double billi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, fraud, chargeback, card-security, consumer-rights"
   example-task: "Freeze a compromised debit card, file an unauthorized transaction report with your bank and document evidence for a non-delivery chargeback."

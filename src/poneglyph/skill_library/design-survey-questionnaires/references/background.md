@@ -15,7 +15,7 @@ For a review: a table of each problematic question with the problem type and a r
 - Very small populations (e.g. 40 staff): aim for a census and protect anonymity by not reporting groups under 5-10 people.
 - Survey on sensitive topics (health, salary): offer skip options and a privacy statement; consider aggregated reporting only.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Pew Research Center, Questionnaire design (methods page).
 - Krosnick and Presser (2010), Handbook of Survey Research, 2nd ed.
 - Dillman, Smyth, Christian (2014), Tailored Design Method, 4th ed.

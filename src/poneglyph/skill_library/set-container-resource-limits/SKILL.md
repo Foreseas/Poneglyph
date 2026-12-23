@@ -6,8 +6,8 @@ metadata:
   tags: "kubernetes, resources, requests, limits, cpu-limit, cfs-throttling, memory-limit, oomkilled, exit-137, qos-class, guaranteed, burstable, jvm-container, maxrampercentage, gomaxprocs, gomemlimit, node-heap, hpa, limitrange"
   requires: "code-reading"
   example-task: "A Java service with cpu limit 1 and memory limit 1Gi shows p99 spikes at 30 percent average CPU and restarts with exit 137 although heap is 400 MB; a Go sidecar runs in the same pod."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   sources: "Kubernetes docs (resource management, QoS classes, node-pressure eviction, LimitRange), Linux CFS bandwidth docs, OpenJDK container support flags, Go 1.25 release notes (container-aware GOMAXPROCS), Go runtime docs (GOMEMLIMIT)"
   not-checked: "in-place pod resize status per Kubernetes version; cgroup v1-only clusters"
 ---

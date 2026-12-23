@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "monorepo, affected-builds, nx, turborepo, bazel, remote-cache, build-graph"
   example-task: "Our JS monorepo has 40 packages and CI runs all tests on every PR. Make CI build and test only what changed, safely."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

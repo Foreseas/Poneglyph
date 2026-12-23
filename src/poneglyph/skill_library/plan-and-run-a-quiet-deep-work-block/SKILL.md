@@ -4,7 +4,7 @@ description: "use this when tackling cognitively demanding work (writing, analys
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, deep-work, focus, time-management"
   example-task: "You have a complex 6-page proposal to draft and keep losing your morning to Slack and email; design and execute a 90-minute deep-work block."

@@ -11,7 +11,7 @@ A brief vetting check: verified legal ID, latest financial report link, tax-dedu
 - Crowdfunding campaign for an individual—confirm you know the organizer personally and recognize there is no tax deduction or charity oversight.
 - Pressure to pay via wire, cash app, or gift card—treat as a red flag for charity fraud and report to consumer authorities.
 
-## Sources (checked 2026-12-23)
+## Sources
 - IRS Tax Exempt Organization Search: https://www.irs.gov/charities-non-profits/tax-exempt-organization-search
 - FTC Before Giving to a Charity: https://consumer.ftc.gov/articles/giving-charity
 - UK Government — Find Charity Information (England & Wales, Scotland, Northern Ireland): https://www.gov.uk/find-charity-information

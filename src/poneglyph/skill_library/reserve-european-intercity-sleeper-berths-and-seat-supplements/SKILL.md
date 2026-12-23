@@ -4,7 +4,7 @@ description: "use this when booking European overnight sleeper trains (ÖBB Nigh
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, rail, europe, night-trains, booking"
   example-task: "Book a private 2-berth Nightjet sleeper compartment from Munich to Rome 5 months ahead directly via ÖBB."

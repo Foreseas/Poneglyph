@@ -4,7 +4,7 @@ description: "use this when creating or cleaning up a repository's .gitignore fi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "git, gitignore, version-control, repository-hygiene, configuration"
   example-task: "Create a clean .gitignore for a Python and Node.js monorepo and untrack an accidentally committed build folder."

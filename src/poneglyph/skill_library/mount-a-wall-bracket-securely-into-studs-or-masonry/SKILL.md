@@ -4,7 +4,7 @@ description: "use this when installing a heavy wall-mounted TV bracket, bike rac
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, mounting, tools, safety, hardware"
   example-task: "You want to mount a 25 kg 65-inch TV on an articulating arm onto a brick or stud wall without risking a pull-out failure."

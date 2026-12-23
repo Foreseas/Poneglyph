@@ -4,7 +4,7 @@ description: "use this when diagnosing recurring operational defects, missed dea
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, root-cause-analysis, quality, operations, problem-solving, processes"
   example-task: "Run a Fishbone + 5-Whys root-cause analysis on why 14 % of monthly customer invoices went out with wrong billing addresses."

@@ -4,7 +4,7 @@ description: "use this when someone wants practical, non-medical ways to handle 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, stress, wellbeing, relaxation, mental-health, self-care"
   example-task: "Suggest a weekly routine to reduce stress for a student before exams."

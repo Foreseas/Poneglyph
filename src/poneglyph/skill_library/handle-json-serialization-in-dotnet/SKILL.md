@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "system-text-json, json-serialization, newtonsoft, polymorphism, source-generation, dotnet, csharp"
   example-task: "Migrating our API from Newtonsoft.Json to System.Text.Json broke enum strings, polymorphic payloads and camelCase reading in a client library. Fix the settings."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

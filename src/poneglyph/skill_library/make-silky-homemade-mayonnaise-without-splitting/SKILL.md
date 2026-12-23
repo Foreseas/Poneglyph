@@ -4,7 +4,7 @@ description: "use this when whisking or immersion-blending homemade mayonnaise o
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, sauces, emulsion, mayonnaise, fundamentals"
   example-task: "Your homemade garlic aioli turned into oily yellow soup; make a foolproof 30-second immersion-blender mayo and learn how to fix a broken batch."

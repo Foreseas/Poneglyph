@@ -3,9 +3,9 @@ name: build-robust-lookup-formulas-in-excel
 description: "use this when someone builds, fixes or reviews lookup formulas in Excel or Google Sheets that pull values from another table (VLOOKUP, HLOOKUP, INDEX/MATCH, XLOOKUP, XMATCH, FILTER) and gets wrong values, #N/A, #SPILL! or results that break when columns move: exact versus approximate match defaults, keys stored as text versus numbers, invisible spaces, duplicate keys, two-key lookups, error handling that hides real problems, version availability and performance. Not for opening or importing CSV files and not for spreadsheet export from code (export-csv-safely)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 18/20 without"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, excel, spreadsheet, xlookup, vlookup, index-match, google-sheets, formeln, sverweis"
   example-task: "Our price list lookup with VLOOKUP returns wrong prices for some article numbers and #N/A for others, and broke last week when someone inserted a column. Fix it."

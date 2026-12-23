@@ -4,7 +4,7 @@ description: "use this when assembling a 72-hour disaster or evacuation kit for 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, emergency, preparedness, dogs, cats, safety"
   example-task: "Pack a grab-and-go 72-hour evacuation bag and laminated vet-record sheet for an indoor cat and a medium dog."

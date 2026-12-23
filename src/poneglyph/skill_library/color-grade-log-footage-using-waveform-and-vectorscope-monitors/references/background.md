@@ -11,7 +11,7 @@ Rec.709 graded timeline with clean CST/technical transform, balanced RGB Parade 
 - Mixed indoor tungsten + window daylight turns half the face orange and half blue—balance skin tone on the key light side and use a soft feathered power window only if distracting.
 - Exported video looks washed out in QuickTime on macOS—check DaVinci Resolve / Premiere Rec.709-A (1-1-1 vs 1-2-1 NCLC) color-management export tags.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Blackmagic Design DaVinci Resolve Training & Color Management Guides: https://www.blackmagicdesign.com/products/davinciresolve/training
 - Adobe Premiere Pro — Working with Video Scopes: https://helpx.adobe.com/premiere/desktop/correct-color/monitor-and-compare-color/working-with-video-scopes.html
 - ITU-R BT.709 Standard Overview (HDTV Colorimetry): https://www.itu.int/rec/R-REC-BT.709/

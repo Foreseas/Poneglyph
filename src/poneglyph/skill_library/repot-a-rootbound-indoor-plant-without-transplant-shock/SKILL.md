@@ -4,7 +4,7 @@ description: "use this when moving a pot-bound houseplant into a slightly larger
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, houseplants, repotting, indoor-gardening, plant-care"
   example-task: "Repot a rootbound pothos or monstera into the next pot size up during spring growth without wilting or root rot."

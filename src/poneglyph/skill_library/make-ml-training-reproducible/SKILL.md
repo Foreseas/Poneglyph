@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "reproducibility, ml-experiments, random-seed, determinism, dvc, mlflow, experiment-tracking"
   example-task: "Two runs of our PyTorch training with the same config differ by 3% accuracy and we cannot recreate last month's model. Make training reproducible."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

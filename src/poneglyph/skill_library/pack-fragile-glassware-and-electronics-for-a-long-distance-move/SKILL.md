@@ -4,7 +4,7 @@ description: "use this when boxing up wine glasses, ceramic plates, monitors, TV
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, moving, packing, electronics, logistics, fragile"
   example-task: "Pack 24 ceramic plates, 12 stemware glasses, a 27-inch monitor, and a tower PC with a heavy GPU for a 600 km truck move without breakage."

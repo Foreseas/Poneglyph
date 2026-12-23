@@ -4,7 +4,7 @@ description: "use this when folding a structured wool suit jacket or blazer into
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, packing, suiting, clothing, luggage"
   example-task: "Pack a canvassed navy wool blazer inside a 40L wheeled carry-on without a dedicated garment bag."

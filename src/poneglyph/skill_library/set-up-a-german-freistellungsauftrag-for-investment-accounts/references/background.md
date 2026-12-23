@@ -10,6 +10,6 @@ Optimal €1,000 / €2,000 tax-free capital-gains allocation across German bank
 - Lost track of which banks hold an active Freistellungsauftrag: check your annual *Jahressteuerbescheinigung* PDFs from every open bank, or review prior-year ELSTER Bescheinigungsabruf.
 - Broker already withheld tax in January for ETF Vorabpauschale before you set the FSA: check whether your broker performs an automated intra-year *Steuerausgleich* once you enter the FSA later in the same calendar year—if not, reconcile via **Anlage KAP** in your annual tax return.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Einkommensteuergesetz (EStG) § 20 Abs. 9 Sparer-Pauschbetrag & § 44a (https://www.gesetze-im-internet.de/estg/__20.html)
 - Einkommensteuergesetz (EStG) § 45d Mitteilungen an das Bundeszentralamt für Steuern (https://www.gesetze-im-internet.de/estg/__45d.html)

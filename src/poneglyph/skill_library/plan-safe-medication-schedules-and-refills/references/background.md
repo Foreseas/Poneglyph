@@ -10,6 +10,6 @@ Daily dosing chart (anchor time, drug/generic, strength, food/spacing rule, purp
 - Pharmacy is out of stock on a critical prescription: call immediately with your 10-day buffer so the pharmacist can source an equivalent generic or contact the prescriber.
 - Patient struggles to open childproof caps or read tiny labels: request easy-open caps (if no young children in the home), large-print labels or pharmacy blister-packing (Verblisterung).
 
-## Sources (checked 2026-12-20)
+## Sources
 - Kassenärztliche Bundesvereinigung (DE), Bundeseinheitlicher Medikationsplan (kbv.de)
 - US Food and Drug Administration (FDA), Strategies for Managing Multiple Medications Safely (fda.gov)

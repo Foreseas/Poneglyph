@@ -11,6 +11,6 @@ Explanation of each symbol on the label and washing/drying/ironing instructions.
 - Shrinkage: check if tumble drying allowed.
 - Unknown symbol: look up in GINETEX guide.
 
-## Sources (checked 2026-12-18)
+## Sources
 - GINETEX, care symbols (ginetex.net)
 - ISO 3758:2023 Textiles — Care labelling code using symbols (iso.org)

@@ -10,6 +10,6 @@ Shared cost list, split calculation per person, standing-order schedule, and wri
 - One partner has irregular freelance income: base the split on a 6–12 month average and true up annually.
 - Disagreement over lifestyle spending: keep discretionary categories in personal accounts.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Verbraucherzentrale, Gemeinschaftskonto (joint account rights and liability) (verbraucherzentrale.de)
 - Consumer Financial Protection Bureau, managing money with a partner (consumerfinance.gov)

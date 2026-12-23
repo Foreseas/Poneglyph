@@ -4,7 +4,7 @@ description: "use this when someone wants to start a new habit or drop an unwant
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, habits, behaviour-change, routine, self-improvement, motivation"
   example-task: "Help me build a habit of 20 minutes of reading every evening."

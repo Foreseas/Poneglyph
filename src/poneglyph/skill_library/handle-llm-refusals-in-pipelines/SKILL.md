@@ -4,7 +4,7 @@ description: "use this when an automated pipeline calls a language model and som
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "llm, refusals, prompt-framing, pipelines, logging, ai-agents"
   example-task: "A three-stage code-audit pipeline gets refusals in stage two only; find and fix the cause."

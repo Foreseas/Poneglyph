@@ -4,7 +4,7 @@ description: "use this when a freelancer or small business wants a rolling 13-we
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, cash-flow, small-business, liquidity, forecasting, spreadsheet"
   example-task: "Build a 13-week rolling cash-flow sheet for a 5-person design agency."

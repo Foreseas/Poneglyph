@@ -10,6 +10,6 @@ Validated, canonically named Prometheus recording rules delivering sub-second da
 - `promtool check rules` passes but dashboards show gaps: rule group evaluation time exceeded `interval`—split heavy queries into separate parallel rule groups or reduce label cardinality.
 - Recorded series missing expected labels: `sum by (...)` omitted a label required by dashboard dropdowns—include only the exact filter labels needed.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Prometheus Official Documentation: Recording Rules & Best Practices (https://prometheus.io/docs/practices/rules/)
 - Prometheus Official Documentation: Defining Recording Rules & promtool Validation (https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/)

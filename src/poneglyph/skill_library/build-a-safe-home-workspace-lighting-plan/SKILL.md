@@ -4,7 +4,7 @@ description: "use this when designing or fixing lighting for a home office, stud
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, lighting, workspace, home-office, ergonomics, video-calls"
   example-task: "Design a glare-free home-office lighting layout for a north-facing desk used for 8 hours of reading/coding and daily Zoom calls."

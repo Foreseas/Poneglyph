@@ -15,7 +15,7 @@ Comparison table, short verdict, notes on optional extras and rights; numbers ro
 - Different terms or amounts: normalise to the same amount and term before comparing, or compare total cost per month of use.
 - Signs of over-indebtedness: point to free debt counselling.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Preisangabenverordnung § 16 and § 17, gesetze-im-internet.de (fetched 2026-12-17).
 - BGB §§ 355, 495, 500, 502.
 - Directive (EU) 2023/2225 on credit agreements for consumers, EUR-Lex.

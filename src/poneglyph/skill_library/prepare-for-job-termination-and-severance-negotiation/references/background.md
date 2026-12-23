@@ -10,7 +10,7 @@ Severance is rarely automatic by statute; it is usually negotiated against the e
 - Employer cuts off IT access immediately during the meeting: ask HR in writing for copies of your payslips, signed contract, bonus plans and personal files stored on the laptop.
 - Severance offer is well below market despite strong dismissal protection: have an employment attorney evaluate filing a protective claim within the statutory window to open real settlement negotiations.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Bundesagentur für Arbeit (DE), Arbeitssuchend melden & Sperrzeit bei Aufhebungsvertrag (arbeitsagentur.de)
 - Kündigungsschutzgesetz (KSchG) & § 623 BGB (gesetze-im-internet.de)
 - ACAS (UK), Settlement Agreements & Redundancy Rights (acas.org.uk)

@@ -3,9 +3,9 @@ name: apply-neumorphic-ui-style
 description: "use this when a UI should use neumorphism (soft UI): controls extruded from or pressed into a same-color background with paired light and dark shadows. Covers base colors, dual shadow values, pressed states, and the fixes that make low-contrast soft UI pass WCAG non-text contrast, state indication and forced-colors mode. Not for translucent blurred layers or Material component systems (sibling styles: glassmorphism, Material 3)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "ui-visual-style"
   variant: "neumorphism"
   resources: "references/background.md"

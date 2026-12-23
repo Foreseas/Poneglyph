@@ -4,7 +4,7 @@ description: "use this when poaching whole peeled pears in spiced wine or citrus
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, desserts, fruit, poaching, cooking"
   example-task: "Poach six firm-ripe Bosc pears upright in spiced red-wine vanilla syrup at a bare 85–90 C simmer under a parchment cartouche, then cool them in the syrup."

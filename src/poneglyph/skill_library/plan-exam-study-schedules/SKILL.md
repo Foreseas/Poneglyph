@@ -4,7 +4,7 @@ description: "use this when a student or learner needs a study plan towards an e
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "learning, study-plan, exam-preparation, spaced-practice, revision, certification"
   example-task: "Make a 6-week plan to prepare for a statistics exam with 8 topics and 10 hours per week."

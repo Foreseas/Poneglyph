@@ -4,7 +4,7 @@ description: "use this when embedding inline SVG icons, logos or simple data cha
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "frontend, svg, accessibility, a11y, html, wcag"
   example-task: "Make an inline SVG icon set and a bar chart accessible to screen readers and keyboard users."

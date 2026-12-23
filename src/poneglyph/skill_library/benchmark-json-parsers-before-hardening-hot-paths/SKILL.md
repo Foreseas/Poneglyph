@@ -4,7 +4,7 @@ description: "use this when adding strict JSON validation (duplicate-key checks,
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, performance, json, benchmarking, security, python"
   example-task: "You want to harden a 3 MB cached index.json loader with a custom Python strict JSON scanner, but need to verify it does not regress CLI cold-start by 10x."

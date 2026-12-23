@@ -4,7 +4,7 @@ description: "use this when walls have nail holes, dowel holes, dents or fist-si
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, wall-repair, drywall, filler, move-out"
   example-task: "Fill 20 dowel holes and one 8 cm doorknob hole before handing back a rented flat."

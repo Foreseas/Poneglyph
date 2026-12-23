@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading"
   example-task: "Rename users.email_address to email and make it NOT NULL on a 200 million row Postgres table without downtime while the app keeps serving traffic."
   resources: "references/phase-plan.md, references/engine-ddl-pitfalls.md"
-  status: "verified"
-  verified-by: "PostgreSQL current docs for ALTER TABLE (SET NOT NULL scan skip, NOT VALID, VALIDATE CONSTRAINT lock) and the PostgreSQL 12 release notes; ankane/strong_migrations README; read 2026-12-12; blind paired evaluation 2026-12-13: 1 probe, with-skill 19/20 vs 17/20 without"
+  status: "unverified"
+  basis: "PostgreSQL current docs for ALTER TABLE (SET NOT NULL scan skip, NOT VALID, VALIDATE CONSTRAINT lock) and the PostgreSQL 12 release notes; ankane/strong_migrations README; read 2026-12-12; blind paired evaluation 2026-12-13: 1 probe, with-skill 19/20 vs 17/20 without"
   not-checked: "MySQL and MariaDB instant-DDL coverage per exact server version; trigger templates not run against a live database"
 ---
 

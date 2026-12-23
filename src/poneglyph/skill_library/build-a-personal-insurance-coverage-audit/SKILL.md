@@ -4,7 +4,7 @@ description: "use this when reviewing all existing personal and household insura
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, insurance, audit, personal-finance, risk-management, household"
   example-task: "Audit a household's 9 active insurance policies to identify missing existential coverage, overlapping travel/roadside perks and upcoming cancellation deadlines."

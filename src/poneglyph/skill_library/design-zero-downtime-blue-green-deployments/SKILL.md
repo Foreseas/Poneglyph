@@ -4,7 +4,7 @@ description: "use this when shipping web services or APIs with instant cutover a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, deployment, blue-green, zero-downtime, reliability, release"
   example-task: "Design a blue-green release workflow on AWS ALB / Nginx for a stateless web API sharing one PostgreSQL database."

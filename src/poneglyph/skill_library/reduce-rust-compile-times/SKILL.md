@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "rust-compile-times, cargo, build-performance, sccache, mold, workspace, ci"
   example-task: "Our Rust workspace takes 9 minutes to build in CI and 40 seconds for incremental builds locally. Speed it up."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

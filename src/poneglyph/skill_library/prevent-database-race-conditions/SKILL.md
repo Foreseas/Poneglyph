@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, database-access, test-execution"
   example-task: "Postgres at default isolation lets a one-time coupon redeem twice and a wallet go negative under parallel load. Pick the right isolation or constraint per path, implement it, and add a barrier test that fires 20 parallel requests."
   resources: "references/race-tables.md, references/race-diagnosis.md, references/background.md"
-  status: "verified"
-  verified-by: "earlier local measurements in race-tables.md; test design reasoned from the documented READ COMMITTED lock-wait behaviour in the PostgreSQL manual, harness sketches not run in this pass; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  basis: "earlier local measurements in race-tables.md; test design reasoned from the documented READ COMMITTED lock-wait behaviour in the PostgreSQL manual, harness sketches not run in this pass; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "harness sketches not executed against a database; in-process memory-model races"
 ---
 # Prevent database race conditions

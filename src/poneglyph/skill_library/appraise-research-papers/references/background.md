@@ -11,7 +11,7 @@ A structured appraisal: citation, PICO, design, key results with numbers, streng
 - Outside your expertise (complex statistics, medicine): flag for expert review.
 - Medical decisions: the summary does not replace advice from a clinician.
 
-## Sources (checked 2026-12-17)
+## Sources
 - CASP checklists (casp-uk.net)
 - Cochrane Handbook, risk of bias (training.cochrane.org/handbook)
 - Retraction Watch Database (retractiondatabase.org)

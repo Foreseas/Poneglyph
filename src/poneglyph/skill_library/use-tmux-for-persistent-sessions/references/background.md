@@ -10,7 +10,7 @@ Session name, command, log path, end state.
 - "no sessions": server restarted or other user; check sudo/user.
 - Wrong window size after attaching from another device: `tmux attach -d` resizes to your terminal—note that `-d` forcibly **disconnects other attached clients** (warn collaborators first).
 
-## Sources (checked 2026-12-21)
+## Sources
 - tmux manual page (man.openbsd.org/tmux)
 - tmux wiki, Getting Started (github.com/tmux/tmux/wiki)
 - Primary guidance reference: https://man.openbsd.org/OpenBSD-5.1/tmux.1

@@ -4,7 +4,7 @@ description: "use this when you want to control what users can enter in spreadsh
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, data-validation, dropdown-list, spreadsheet, excel, data-entry"
   example-task: "Add a status dropdown and a date check to a task list so users cannot enter invalid values."

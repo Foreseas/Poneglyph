@@ -4,7 +4,7 @@ description: "use this when a scanned PDF or photo of a document contains only i
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, ocr, scanned-documents, text-recognition, pdf, search"
   example-task: "Make a 40-page scanned contract searchable and extract its text."

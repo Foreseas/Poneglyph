@@ -3,9 +3,9 @@ name: serve-responsive-images-efficiently
 description: "use this when adding or fixing images on a website: srcset and sizes so phones do not download desktop images, art direction and AVIF/WebP with JPEG fallback, width and height to reserve space, lazy loading without delaying the main image, fetchpriority and preload for the hero image, compression quality, SVG for logos and icons, and stripping location metadata. Not for general Largest Contentful Paint tuning (optimize-largest-contentful-paint) or layout shift work beyond images (reduce-cumulative-layout-shift)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "web-performance, images, responsive-images, srcset, sizes, picture, avif, webp, lazy-loading, fetchpriority, frontend"
   example-task: "Product pages load a 3000 px wide JPEG on phones and the hero image appears late; rewrite the image markup and pick formats."

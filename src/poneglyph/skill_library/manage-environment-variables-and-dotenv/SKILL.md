@@ -4,7 +4,7 @@ description: "use this when designing application configuration with environment
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "configuration, env-vars, dotenv, secrets, twelve-factor, backend"
   example-task: "Structure .env.example, local .env files and production secrets for a web service without committing credentials."

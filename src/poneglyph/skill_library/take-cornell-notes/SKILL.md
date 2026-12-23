@@ -4,7 +4,7 @@ description: "use this when taking notes in lectures, meetings, readings or vide
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "learning, cornell-notes, note-taking, lectures, study, review"
   example-task: "Set up Cornell notes for a weekly economics lecture."

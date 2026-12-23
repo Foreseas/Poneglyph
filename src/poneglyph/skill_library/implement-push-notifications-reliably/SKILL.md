@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "push-notifications, fcm, apns, device-tokens, notification-channels, mobile, deep-links"
   example-task: "Our push delivery rate is low, users get duplicate notifications, and Android 13 users never see them. Fix the push setup."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 19/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 19/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -10,6 +10,6 @@ Size, standard, fit checks passed, purchase date.
 - Pressure points after 20 min: different shape/brand.
 - Child between sizes: choose adjustable, not grow-into.
 
-## Sources (checked 2026-12-21)
+## Sources
 - EN 1078 summary (DIN / CEN)
 - US CPSC, Which helmet for which activity (cpsc.gov)

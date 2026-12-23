@@ -15,7 +15,7 @@ A fix list grouped by file and severity (blocker, important, nice-to-have), then
 - Scanned documents: need OCR and full re-tagging; often faster to recreate the source.
 - Complex forms or multi-column layouts: plan extra manual tag work in Acrobat or recreate as HTML.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Support accessibility articles for Word, PowerPoint, Excel and the Accessibility Checker.
 - W3C WCAG 2.2 Recommendation.
 - ETSI EN 301 549 V3.2.1, chapter 10.

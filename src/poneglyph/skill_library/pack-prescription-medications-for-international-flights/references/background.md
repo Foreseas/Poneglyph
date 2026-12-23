@@ -10,7 +10,7 @@ A customs-ready carry-on medication kit with original labels, generic-name docum
 - A regular medication is strictly prohibited at the destination: ask your prescriber 4–6 weeks early about a permitted alternative or apply for an official Ministry of Health import permit.
 - Cold-chain biologic (e.g., insulin/pen) experiences a temperature excursion during a delay: keep it in a validated medical cooling pouch (never directly on dry ice), note the duration/temperature, and consult your pharmacist or the medication manufacturer before using it.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CDC Travelers' Health: Traveling Abroad with Medicine (https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine)
 - International Narcotics Control Board (INCB): Travelling Internationally with Medicines Containing Controlled Substances (https://www.incb.org/incb/en/travellers/index.html)
 - Japan MHLW: Bringing Medicines into Japan (Yunyu Kakunin-sho & Narcotics Control) (https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html)

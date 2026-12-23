@@ -11,6 +11,6 @@ The article in Markdown or the CMS format, with title options, meta description,
 - No sources for claims: mark for checking.
 - Low traffic after weeks: revisit intent match and title.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Google Search Central, creating helpful, reliable, people-first content (developers.google.com/search/docs)
 - Nielsen Norman Group, how users read on the web (nngroup.com)

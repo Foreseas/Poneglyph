@@ -4,7 +4,7 @@ description: "use this when a downstream dependency hangs or fails continuously 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, resilience, circuit-breaker, distributed-systems, reliability, microservices"
   example-task: "Wrap a flaky third-party shipping-rate HTTP client in a 3-state circuit breaker that trips after 50% failures over 20 calls, fast-fails for 30 s, and probes recovery safely."

@@ -4,7 +4,7 @@ description: "use this when Git commits created in CI runners, cloud sandboxes, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, git, hooks, commit-trailers, ci-cd, debugging"
   example-task: "A CI build environment keeps appending an unexpected Co-authored-by trailer to every commit even without --trailer flags; diagnose which hook injects it."

@@ -10,6 +10,6 @@ Frost checklist (valves drained, insulation done, minimum temperature, stop-valv
 - Burst found: close the main stop valve immediately, switch off electricity ONLY from a dry breaker panel (never touch wet breakers/appliances or step in water near live outlets), call a plumber and photograph for insurance.
 - No flow but no visible frozen section: pipe may be frozen inside a wall; warm the room, call a professional.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Red Cross, Frozen Pipes guidance (redcross.org)
 - Verbraucherzentrale / GDV, Frostschäden an Wasserleitungen vermeiden (gdv.de)

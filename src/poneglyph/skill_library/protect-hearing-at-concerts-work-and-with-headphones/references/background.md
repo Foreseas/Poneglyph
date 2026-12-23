@@ -10,7 +10,7 @@ Exposure-limit reference table (dB vs safe time), earplug/earmuff selector by sc
 - Standard earplugs hurt small ear canals or slip out: try small-sized foam/flange tips or invest in custom-molded audiologist earplugs if attending concerts or working in loud spaces frequently.
 - One ear suddenly drops in hearing or feels blocked with loud ringing (possible sudden sensorineural hearing loss / acoustic trauma): seek **immediate** ENT/medical assessment (same day, not after a 24–48 hour wait).
 
-## Sources (checked 2026-12-20)
+## Sources
 - WHO, Make Listening Safe — Safe Listening Devices and Venues Standards (who.int)
 - NIOSH / CDC, Noise and Occupational Hearing Loss Exposure Limits (cdc.gov/niosh/noise)
 - Primary guidance reference: https://www.cdc.gov/niosh/noise/prevent/understand.html

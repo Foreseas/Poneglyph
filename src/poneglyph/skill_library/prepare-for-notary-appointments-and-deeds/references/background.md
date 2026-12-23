@@ -10,7 +10,7 @@ Pre-appointment checklist (documents to bring, factual verification table, quest
 - Bank financing form arrives late: schedule the land-charge notarization in the same appointment if possible to avoid a second visit and extra delays.
 - Undisclosed easement appears in the land register: pause signing until the notary explains its practical impact and whether it will be deleted.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Bundesnotarkammer (DE), Informationen zu Beurkundung und Immobilienkauf (notar.de)
 - Beurkundungsgesetz (BeurkG) & GNotKG (gesetze-im-internet.de)
 - Primary guidance reference: https://www.gesetze-im-internet.de/beurkg/__17.html

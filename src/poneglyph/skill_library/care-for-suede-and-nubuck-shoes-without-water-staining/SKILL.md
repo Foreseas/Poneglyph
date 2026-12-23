@@ -4,7 +4,7 @@ description: "use this when suede or nubuck boots, loafers, or sneakers pick up 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, footwear, leather-care, suede, clothing, cleaning"
   example-task: "Remove dried winter road-salt marks and darkened scuff patches from tan suede Chelsea boots and restore their even velvety nap."

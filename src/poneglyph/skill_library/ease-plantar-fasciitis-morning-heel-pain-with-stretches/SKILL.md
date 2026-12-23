@@ -4,7 +4,7 @@ description: "use this when experiencing classic sharp first-step morning pain u
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, feet, stretching, mobility, recovery"
   example-task: "Do a 3-minute seated plantar-fascia toe-extension stretch before stepping out of bed and pair it with daily calf stretches and supportive indoor sandals."

@@ -4,7 +4,7 @@ description: "use this when placing free security freezes on your US credit repo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "consumer, identity-theft, credit-freeze, privacy, security"
   example-task: "Place a free security freeze on your credit files after receiving a data-breach notice exposing your SSN or national ID."

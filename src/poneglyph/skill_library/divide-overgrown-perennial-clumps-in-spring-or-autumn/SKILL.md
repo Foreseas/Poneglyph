@@ -4,7 +4,7 @@ description: "use this when ornamental perennials (hostas, daylilies, irises, or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, perennials, propagation, plants, landscaping, pruning"
   example-task: "Your five-year-old daylily and hosta clumps have bald dead centers and sparse flowers; lift and divide them cleanly in early spring."

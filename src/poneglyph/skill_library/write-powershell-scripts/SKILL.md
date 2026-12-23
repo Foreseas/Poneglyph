@@ -4,7 +4,7 @@ description: "use this when writing or debugging PowerShell scripts for Windows 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "scripting, powershell, windows, automation, administration, shell"
   example-task: "Write a PowerShell script that archives log files older than 30 days."

@@ -10,7 +10,7 @@ Checklist for requesting the free copy, line-by-line review table (entry | accur
 - Bureau refuses deletion of a demonstrably wrong entry: escalate to the national data protection authority or ombudsman.
 - Identity theft suspected: file a police report and place a fraud alert.
 
-## Sources (checked 2026-12-20)
+## Sources
 - GDPR Articles 15, 16, 17, 22 (eur-lex.europa.eu)
 - Verbraucherzentrale, checking and correcting SCHUFA data (verbraucherzentrale.de)
 - CFPB, credit reports and scores (consumerfinance.gov)

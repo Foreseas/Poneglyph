@@ -11,6 +11,6 @@ One-page summary: header (title, author, year), thesis, structure, key ideas, ev
 - Fiction: focus on themes and structure, avoid spoilers unless requested.
 - Translated edition: give the edition used for page numbers.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Purdue OWL, summarizing and paraphrasing (owl.purdue.edu)
 - Adler & Van Doren, How to Read a Book (1972)

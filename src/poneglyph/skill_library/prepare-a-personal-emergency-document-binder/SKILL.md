@@ -4,7 +4,7 @@ description: "use this when organizing vital personal, insurance, banking, medic
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, preparedness, emergency-binder, documents, security"
   example-task: "You want one grab-and-go binder (and encrypted backup) with all vital IDs, policies, contracts, and emergency contacts in case of evacuation or sudden incapacity."

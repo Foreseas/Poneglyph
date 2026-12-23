@@ -4,7 +4,7 @@ description: "use this when a checking account, credit card or overdraft charged
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, banking, fees, negotiation, personal-finance"
   example-task: "Request a one-time fee waiver for an unexpected bank account fee and compare switching to a lower-fee tier or competitor."

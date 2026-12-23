@@ -4,7 +4,7 @@ description: "use this when a software (SaaS) or service vendor renewal is 60-90
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, procurement, saas, negotiation, contracts, finance"
   example-task: "Prepare a 60-day renewal negotiation for a 40-seat CRM subscription facing a 12% uplift by auditing inactive seats, benchmarking 2 rivals, and capping renewal escalations at 3-5%."

@@ -4,7 +4,7 @@ description: "use this when a SQL query slows down as tables grow and you need r
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, sql, postgresql, performance, database"
   example-task: "Diagnose why a Postgres order-history query dropped from 15 ms to 4 s using EXPLAIN (ANALYZE, BUFFERS) and eliminate a costly sequential scan or misestimated nested loop."

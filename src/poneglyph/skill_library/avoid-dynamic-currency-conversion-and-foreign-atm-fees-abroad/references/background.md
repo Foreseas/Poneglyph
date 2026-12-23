@@ -10,6 +10,6 @@ Foreign card payments and ATM withdrawals settled in local currency after checki
 - A merchant taps 'home currency' on the terminal before handing it to you: politely ask to void and re-run in local currency before signing.
 - ATM declines your card despite travel mode: check if the card's magstripe/international region lock is active in your banking app or switch to your backup network card.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Your Europe (EU): Card payments and currency conversion transparency (https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/payments-transfers-cheques/index_en.htm)
 - Mastercard Currency Converter Calculator (https://www.mastercard.com/content/mccom/eu/en/personal/get-support/currency-exchange-rate-converter.html)

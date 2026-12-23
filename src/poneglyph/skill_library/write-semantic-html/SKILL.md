@@ -4,7 +4,7 @@ description: "use this when writing or reviewing HTML for a web page so that str
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "frontend, semantic-html, accessibility, html, web, structure"
   example-task: "Refactor a div-based page into semantic HTML with proper headings."

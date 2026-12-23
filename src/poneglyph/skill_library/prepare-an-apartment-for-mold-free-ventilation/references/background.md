@@ -10,6 +10,6 @@ Room hygrometer log staying within 40–60 % RH, dry window panes, and clear air
 - Surface mold appears (>0.5 m²) or occupant has asthma/immunocompromise: do not dry-brush; report immediately to landlord/specialist per UBA Schimmelleitfaden.
 - Humidity stays >65 % even after airing: check for hidden pipe leaks, roof ingress, or malfunctioning bathroom exhaust fans.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Umweltbundesamt (UBA), Leitfaden zur Vorbeugung, Erfassung und Sanierung von Schimmelbefall in Gebäuden (umweltbundesamt.de)
 - DIN 1946-6 Lüftung von Wohnungen — Allgemeine Anforderungen und Lüftungskonzept (DIN)

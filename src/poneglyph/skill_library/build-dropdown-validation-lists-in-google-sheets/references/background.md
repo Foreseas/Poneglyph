@@ -11,6 +11,6 @@ Main sheet columns constrained by range-backed dropdowns, protected `Lists` tab,
 - Need dependent (cascading) dropdowns (Category -> Subcategory)—use a helper lookup range with `FILTER` per row or Apps Script `onEdit`, noting that standard range validation is single-level.
 - Renaming an existing option in `Lists` flags old rows invalid—update old rows via Find & Replace immediately after renaming.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Google Docs Editors Help Create an In-Cell Dropdown List: https://support.google.com/docs/answer/186103
 - Google Docs Editors Help Protect, Hide, and Edit Sheets: https://support.google.com/docs/answer/1218656

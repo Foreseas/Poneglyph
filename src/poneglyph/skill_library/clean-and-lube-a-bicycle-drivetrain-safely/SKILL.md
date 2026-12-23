@@ -4,7 +4,7 @@ description: "use this when a bicycle chain is gritty, squeaking, or coated in b
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, bicycle, maintenance, drivetrain, chain, diy"
   example-task: "Degrease a dirty commuter bike chain and cassette, apply fresh dry/wet lube to each roller, and keep hydraulic disc brakes 100% oil-free."

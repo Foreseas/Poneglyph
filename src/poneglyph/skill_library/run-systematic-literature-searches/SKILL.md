@@ -3,9 +3,9 @@ name: run-systematic-literature-searches
 description: "use this when a student, researcher, analyst or journalist must find and screen the published evidence on a question in a way others can repeat (systematic or scoping review, structured literature search, evidence summary for a thesis or report): framing the question, building Boolean search strings with synonyms and subject headings, choosing databases and grey literature, documenting the search, deduplication, two-stage screening, the PRISMA 2020 flow diagram and checklist, and checking for retracted papers. Not for formatting citations (format-apa-7-references) and not for a quick web answer."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, literature-search, systematic-review, scoping-review, prisma, boolean-search, literaturrecherche, evidence-synthesis, mesh"
   example-task: "For a master's thesis on whether standing desks reduce back pain in office workers, plan a literature search that the examiners will accept as systematic."

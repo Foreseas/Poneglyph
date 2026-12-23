@@ -10,6 +10,6 @@ Printable vehicle checklist (tires, fluids, lights/wipers, battery/seals, mandat
 - Tire pressure warning stays on after inflating: reset TPMS per owner manual or have a workshop check for a slow puncture or dead sensor.
 - Brake pedal feels spongy, sinks to the floor or loud metal-on-metal grinding appears: **stop driving immediately** and arrange roadside recovery/tow to a workshop.
 
-## Sources (checked 2026-12-20)
+## Sources
 - ADAC (DE), Auto winterfest machen & HU/TÜV-Checkliste (adac.de)
 - UK Government, MOT inspection checklist (gov.uk/getting-an-mot)

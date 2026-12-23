@@ -8,7 +8,7 @@ metadata:
   example-task: "The orders endpoint takes 2 seconds at p99 under load although CPU sits at 40 percent; find the real bottleneck and show that the fix helps."
   resources: "references/measurement-pitfalls.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (USE method, RED, Amdahl); tool flags from general knowledge of py-spy, async-profiler, Go pprof, Linux perf and k6 docs, not re-read in this pass"
+  basis: "previous library text (USE method, RED, Amdahl); tool flags from general knowledge of py-spy, async-profiler, Go pprof, Linux perf and k6 docs, not re-read in this pass"
   not-checked: "flag spellings in the newest releases of each profiler"
 ---
 

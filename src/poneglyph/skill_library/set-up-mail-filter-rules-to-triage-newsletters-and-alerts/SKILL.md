@@ -4,7 +4,7 @@ description: "use this when creating deterministic server-side email filter rule
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, email, filters, inbox-triage, automation"
   example-task: "Create 4 clean server-side mail filters to route newsletters, order receipts, and CI alerts into dedicated folders."

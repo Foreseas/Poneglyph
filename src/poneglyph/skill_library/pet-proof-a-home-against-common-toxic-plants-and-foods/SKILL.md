@@ -4,7 +4,7 @@ description: "use this when bringing home a new puppy, kitten, or adult pet (or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dogs, cats, safety, household, plants"
   example-task: "You are bringing home a kitten and already own several houseplants and sugar-free gum; audit every room for high-risk pet toxins."

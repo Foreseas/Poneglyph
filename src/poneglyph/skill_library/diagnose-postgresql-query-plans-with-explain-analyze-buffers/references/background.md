@@ -10,6 +10,6 @@ An annotated `EXPLAIN (ANALYZE, BUFFERS)` diagnosis pinpointing the dominant nod
 - Index exists on `(created_at, status)` but `WHERE status = 'open' ORDER BY created_at DESC` still scans: column order is inverted — put equality column `status` BEFORE range/sort column `created_at`.
 - Index-Only Scan shows huge `Heap Fetches`: run `VACUUM` on the table so the visibility map updates.
 
-## Sources (checked 2026-12-23)
+## Sources
 - PostgreSQL Official Documentation: Using EXPLAIN (https://www.postgresql.org/docs/current/using-explain.html)
 - PostgreSQL Wiki: Slow Query Questions & EXPLAIN Checklist (https://wiki.postgresql.org/wiki/Slow_Query_Questions)

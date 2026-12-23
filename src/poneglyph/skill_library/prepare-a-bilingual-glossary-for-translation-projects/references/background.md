@@ -11,7 +11,7 @@ A reviewed UTF-8 CSV/XLSX bilingual glossary with formality rules, Do-Not-Transl
 - Two reviewers disagree on a key term—escalate to the product owner once, record the approved choice in the `Target Term` column and rejected alternatives in the `Forbidden / Avoid` column, and stop re-litigating.
 - CSV corrupts umlauts or accents when opened in Excel—export as UTF-8 with BOM only if Excel double-click is required, or import explicitly as UTF-8.
 
-## Sources (checked 2026-12-23)
+## Sources
 - ISO 30042 TermBase eXchange (TBX) Standard Overview: https://www.iso.org/standard/62510.html
 - W3C Internationalization Localization Best Practices: https://www.w3.org/International/questions/qa-i18n
 - Mozilla L10n Style Guides and Glossary Standards: https://mozilla-l10n.github.io/styleguides/

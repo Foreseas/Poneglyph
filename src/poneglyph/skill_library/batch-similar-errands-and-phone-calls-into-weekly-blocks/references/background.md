@@ -11,6 +11,6 @@ Two recurring calendar batch blocks, active `@Calls/@Admin` and `@Errands` captu
 - Unexpected urgent request arrives outside a batch—handle genuine emergencies immediately, then return to batching for everything else.
 - Errands route wastes fuel/time—plot all physical stops in a single efficient loop sorted by opening hours and deadlines before leaving.
 
-## Sources (checked 2026-12-23)
+## Sources
 - APA Multitasking: Switching Costs Research Summary: https://www.apa.org/topics/research/multitasking
 - Cal Newport — Deep Habits: Time-Block Planning Method: https://calnewport.com/deep-habits-the-importance-of-planning-every-minute-of-your-work-day/

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "typescript, tsconfig, strict-mode, nouncheckedindexedaccess, moduleresolution, type-safety, nodejs"
   example-task: "Our TypeScript backend has strict off and crashes on undefined array lookups and env vars. Tighten the config incrementally."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

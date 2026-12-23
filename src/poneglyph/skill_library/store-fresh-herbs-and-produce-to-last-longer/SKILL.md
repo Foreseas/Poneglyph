@@ -4,7 +4,7 @@ description: "use this when leafy greens, soft herbs, berries or root vegetables
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, food-storage, herbs, produce, waste-reduction"
   example-task: "Keep cilantro, salad greens, tomatoes and bananas fresh noticeably longer using simple fridge zone and moisture rules."

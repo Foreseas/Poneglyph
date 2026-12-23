@@ -10,6 +10,6 @@ Wood moisture reading, old-paint test result, primer/topcoat system, number of c
 - Topcoat peels cleanly off the old glossy layer: skipped scuff-sanding or incompatible chemistry; sand dull and use a bonding primer.
 - Small wet-rot pocket found after scraping: let dry completely, cut out soft fibers and repair with two-part epoxy wood filler before priming.
 
-## Sources (checked 2026-12-22)
+## Sources
 - BFS Merkblatt 18 coating of wooden exterior components (farbe-bfs.de)
 - US EPA Lead-Safe Renovation guidance (epa.gov/lead)

@@ -4,7 +4,7 @@ description: "use this when recording a software tutorial, product walkthrough, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "video, screen-recording, tutorial, product-demo, screencast, content-creation"
   example-task: "Record a crisp 2-minute product demo of a web app for user onboarding."

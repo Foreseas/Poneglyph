@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Deployment rolls with default terminationGracePeriodSeconds 30; users see 502s for a few seconds each deploy. Design fail-ready + preStop delay covering EndpointSlice/LB lag, SIGTERM handler that stops listen then drains in-flight HTTP and queue consumers, probe split (liveness process-only, readiness with dependencies and drain flag), grace period math, ALB deregistration_delay alignment, and Connection: close / GOAWAY on keep-alive connections."
   resources: "references/graceful-shutdown-tables.md, references/background.md"
-  status: "verified"
-  verified-by: "AWS ALB attributes, Kubernetes PDB and disruptions docs, nginx upstream module docs and Node http docs read 2026-12-12; earlier lab runs for the shutdown sequence; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  basis: "AWS ALB attributes, Kubernetes PDB and disruptions docs, nginx upstream module docs and Node http docs read 2026-12-12; earlier lab runs for the shutdown sequence; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "keep-alive defaults of servers other than Node and nginx; ECS stopTimeout and mesh drain behaviour not re-read"
 ---
 # Design graceful shutdown and health checks

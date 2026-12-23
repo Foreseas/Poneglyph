@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "postgres-locks, deadlock, lock-wait, pg-locks, lock-timeout, skip-locked, postgresql"
   example-task: "Nightly we get 'deadlock detected' between two order update jobs and occasional 30s stalls on the accounts table. Find the cause and fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

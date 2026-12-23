@@ -4,7 +4,7 @@ description: "use this when reviewing a residential apartment or house lease bef
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, rental-lease, apartment, tenant-rights, housing, checklist"
   example-task: "Review a German residential lease for a 2-room flat and flag unusual clauses."

@@ -4,7 +4,7 @@ description: "use this when an Nginx reverse proxy under high RPS hits `Cannot a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, nginx, networking, performance, http"
   example-task: "Configure `keepalive 64`, `proxy_http_version 1.1`, and `proxy_set_header Connection ''` on an Nginx upstream block to eliminate 502 port-exhaustion spikes."

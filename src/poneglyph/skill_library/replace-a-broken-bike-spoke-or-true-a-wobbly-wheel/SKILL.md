@@ -4,7 +4,7 @@ description: "use this when a bicycle wheel develops a minor lateral wobble (rub
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, bicycle, wheel-truing, spoke-repair, maintenance"
   example-task: "Your rear commuter bike wheel snapped one non-drive-side spoke and rubs the rim brake; measure the spoke, install a replacement, and true the wobble."

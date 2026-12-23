@@ -4,7 +4,7 @@ description: "use this when making homemade garam masala, ras el hanout, curry p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, spices, seasoning, technique, flavors"
   example-task: "Your pre-ground garam masala tastes dusty and flat; dry-roast whole coriander, cumin, cardamom, and cloves and grind them fresh."

@@ -3,9 +3,9 @@ name: write-meeting-minutes
 description: "use this when writing minutes or notes of a meeting: board, committee, association or club meetings with motions and votes, and team or project meetings with decisions and action items. Covers what minutes must record (actions, not discussion), motion wording and vote results, approval and correction of minutes, action items with owner and date, and distribution. Not for summarizing a report for leadership or evidence-based analysis (sibling report types: executive summary, research brief)."
 metadata:
   version: "1.0.2"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 17/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 17/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "data-output"
   variant: "meeting-minutes"
   resources: "references/background.md"

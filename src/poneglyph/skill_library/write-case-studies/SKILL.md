@@ -4,7 +4,7 @@ description: "use this when writing a customer case study or success story for a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, case-study, customer-story, testimonial, b2b, content"
   example-task: "Write a case study about how a dental practice cut no-shows with an appointment reminder service."

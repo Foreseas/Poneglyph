@@ -4,7 +4,7 @@ description: "use this when you write or review a funding application for a foun
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, grant-proposal, funding, research, nonprofit, application"
   example-task: "Draft a 5-page proposal for a foundation grant funding a youth coding club."

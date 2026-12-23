@@ -10,6 +10,6 @@ Bounded query execution, self-aborting contended DDL, and no cascading lock-queu
 - Migration fails with `canceling statement due to lock timeout`: inspect `pg_locks` / `pg_stat_activity` for the blocking PID and retry during lower traffic.
 - Pooler resets session settings: use role-level `ALTER ROLE ... SET` or transaction-scoped `SET LOCAL` under PgBouncer transaction pooling.
 
-## Sources (checked 2026-12-23)
+## Sources
 - PostgreSQL Documentation: Client Connection Defaults (https://www.postgresql.org/docs/current/runtime-config-client.html)
 - PostgreSQL Documentation: `SET` & `CREATE INDEX CONCURRENTLY` (https://www.postgresql.org/docs/current/sql-set.html ; https://www.postgresql.org/docs/current/sql-createindex.html)

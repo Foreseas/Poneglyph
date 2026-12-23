@@ -4,7 +4,7 @@ description: "use this when a recently bought electronic device, appliance, or p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "consumer, warranty, returns, rights, shopping, refunds"
   example-task: "Your 9-month-old laptop battery swells and the retailer tells you to contact the manufacturer; stop using/charging it safely, get manufacturer transport instructions, and invoke your statutory seller guarantee in writing."

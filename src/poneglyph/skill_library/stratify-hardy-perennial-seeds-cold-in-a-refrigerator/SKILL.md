@@ -4,7 +4,7 @@ description: "use this when sowing cold-hardy perennial or native wildflower see
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, seeds, propagation, perennials, horticulture"
   example-task: "Cold-stratify swamp milkweed (Asclepias incarnata) seeds in damp vermiculite inside a labeled zip bag at 4 C for 30 days before sowing."

@@ -4,7 +4,7 @@ description: "use this when writing step-by-step instructions, user guides or he
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, how-to, instructions, help-articles, documentation, user-guide"
   example-task: "Write a help article explaining how customers change their delivery address in an online shop."

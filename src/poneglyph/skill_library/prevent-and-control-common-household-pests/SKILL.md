@@ -4,7 +4,7 @@ description: "use this when identifying and eliminating common residential pests
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, pests, cleaning, maintenance, ipm, home"
   example-task: "Create an Integrated Pest Management action plan to completely eliminate Indianmeal pantry moths from kitchen cabinets."

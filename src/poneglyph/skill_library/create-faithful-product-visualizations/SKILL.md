@@ -4,7 +4,7 @@ description: "use this when you generate AI images that show real, buyable produ
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "design, ai-images, product-visualization, image-generation, quality-check, mockup"
   example-task: "Make a preview image of a full outfit from four real products a shop sells."

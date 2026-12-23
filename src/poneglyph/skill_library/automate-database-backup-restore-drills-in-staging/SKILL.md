@@ -4,7 +4,7 @@ description: "use this when setting up scheduled automated restore tests of prod
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, backups, disaster-recovery, staging, automation"
   example-task: "Schedule a weekly CI job that restores the latest encrypted PostgreSQL backup into an isolated container and runs integrity assertions."

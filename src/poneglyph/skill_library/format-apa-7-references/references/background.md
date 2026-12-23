@@ -11,6 +11,6 @@ The corrected reference list (alphabetical, hanging indent noted) and a list of 
 - DOI unknown: look it up on the publisher page or Crossref; never guess a DOI.
 - Non-English titles: keep the original title and add an English translation in square brackets.
 
-## Sources (checked 2026-12-14)
+## Sources
 - Publication Manual of the American Psychological Association, 7th edition (2020).
 - APA Style website: reference examples, in-text citations, what's new in the 7th edition, how to cite generative AI and software.

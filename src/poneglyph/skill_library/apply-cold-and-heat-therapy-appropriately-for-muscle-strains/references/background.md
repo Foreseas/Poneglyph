@@ -11,7 +11,7 @@ A safe home-care log (modality chosen, 15–20 min intervals, skin check OK, and
 - Calf is swollen, warm, and tender without clear injury—do NOT apply heat or massage; seek urgent care to rule out deep vein thrombosis (DVT).
 - Skin develops white/waxy patches during icing—remove immediately and warm gently at room temperature.
 
-## Sources (checked 2026-12-23)
+## Sources
 - NHS Sprains and Strains Self-Care Guidance: https://www.nhs.uk/conditions/sprains-and-strains/
 - Johns Hopkins Medicine Ice Packs vs. Warm Compresses for Pain: https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/ice-packs-vs-warm-compresses-for-pain
 - AAOS Sprains, Strains and Other Soft-Tissue Injuries: https://orthoinfo.aaos.org/en/diseases--conditions/sprains-strains-and-other-soft-tissue-injuries/

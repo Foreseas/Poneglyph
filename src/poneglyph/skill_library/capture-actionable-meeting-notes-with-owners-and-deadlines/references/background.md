@@ -10,6 +10,6 @@ A crisp, 30-second-scannable meeting recap that guarantees clear ownership and f
 - Participants disagree with a logged decision after reading the recap: mark the decision as **Pending** until the responsible decision-maker (DRI) explicitly confirms the final wording.
 - Note-taker is also the main presenter: rotate the note-taker role at the start of the call so one person isn't overloaded.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Atlassian Team Playbook: Effective Meeting Notes & DACI Action Tracking (https://www.atlassian.com/team-playbook)
 - Harvard Business Review: How to Take Better Meeting Notes (https://hbr.org/)

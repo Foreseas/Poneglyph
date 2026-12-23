@@ -4,7 +4,7 @@ description: "use this when roasting or grilling a whole chicken and wanting jui
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, poultry, roasting, food-safety, cooking"
   example-task: "Remove the backbone of a 1.8 kg whole chicken with heavy kitchen shears, press it flat, and roast evenly at 220 C to 74 C internal temp."

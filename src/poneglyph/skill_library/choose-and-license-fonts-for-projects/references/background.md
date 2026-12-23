@@ -17,7 +17,7 @@ Table: use case | licence needed | allowed with current licence (yes/no/check EU
 - Client wants the source files: deliver outlined artwork or tell them which licence to buy; do not hand over font files.
 - Restricted embedding font in a document template: choose another font or export with text converted to outlines (loses searchability and accessibility).
 
-## Sources (checked 2026-12-17)
+## Sources
 - SIL Open Font License 1.1 and OFL-FAQ.
 - Microsoft Typography, OpenType OS/2 table specification (fsType).
 - Google Fonts FAQ; Adobe Fonts licensing help.

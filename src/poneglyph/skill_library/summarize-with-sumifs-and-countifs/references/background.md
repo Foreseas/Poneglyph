@@ -11,6 +11,6 @@ A summary table (category | total | count | average) with the formulas documente
 - #VALUE!: ranges differ in size.
 - Wrong date range: check date system and cell types.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Microsoft Support, SUMIFS, COUNTIFS, AVERAGEIFS function reference (support.microsoft.com)
 - Google Docs Editors Help, SUMIFS (support.google.com/docs)

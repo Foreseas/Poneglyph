@@ -10,6 +10,6 @@ Failure triage table (query, matched item, Bucket A newly-covered vs Bucket B fa
 - A general ranking fix improves negative precision by 6 % but drops positive recall by 3 %: narrow the rule (e.g. apply higher score floor only when query length >= N tokens or weak partial-token match) and re-evaluate.
 - Holdout negative set has too many newly covered items at once: review whether the catalog scope expanded intentionally, replace covered items 1:1 from an independent out-of-scope pool and note the new baseline version.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Information Retrieval Evaluation Principles (Manning, Raghavan & Schütze, Introduction to Information Retrieval, nlp.stanford.edu/IR-book)
 - Google Machine Learning Testing & Evaluation Guidelines (developers.google.com/machine-learning/testing-debugging)

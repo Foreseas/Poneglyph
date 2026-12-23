@@ -4,7 +4,7 @@ description: "use this when toasting almonds, hazelnuts, walnuts, pine nuts, ses
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, nuts, seeds, roasting, baking"
   example-task: "You need evenly golden toasted hazelnuts and pine nuts for pesto and salad without burning the expensive pine nuts."

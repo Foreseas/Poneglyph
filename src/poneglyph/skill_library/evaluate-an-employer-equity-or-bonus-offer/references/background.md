@@ -10,6 +10,6 @@ Side-by-side 4-year compensation comparison table across pessimistic, base, and 
 - Startup refuses to share fully diluted share count or latest valuation: treat the equity as €0 in your decision math.
 - Offer letter omits key equity terms ('details in separate plan'): request the actual equity plan document before signing.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Holloway Guide to Equity Compensation (https://www.holloway.com/g/equity-compensation)
 - Einkommensteuergesetz (EStG) § 19a Sondervorschrift für Einkünfte aus nichtselbständiger Arbeit bei Vermögensbeteiligungen (https://www.gesetze-im-internet.de/estg/__19a.html)

@@ -4,7 +4,7 @@ description: "use this when a toilet cistern continuously trickles water into th
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, plumbing, toilet, water-saving, diy-repair"
   example-task: "Stop a toilet tank from running constantly by identifying whether the fill valve or flush seal is leaking and replacing the worn part."

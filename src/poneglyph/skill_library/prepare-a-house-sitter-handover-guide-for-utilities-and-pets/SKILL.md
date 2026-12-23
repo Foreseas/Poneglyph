@@ -4,7 +4,7 @@ description: "use this when leaving a house sitter, friend, or family member in 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, travel, pets, checklists, security, handover"
   example-task: "Create a clear 2-page printed house-and-cat sitter guide before a 14-day international trip so nothing gets missed or guessed."

@@ -4,7 +4,7 @@ description: "use this when you write a white paper, industry report or thought-
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, white-paper, thought-leadership, b2b, report, research"
   example-task: "Write a 10-page white paper on reducing energy use in small office buildings."

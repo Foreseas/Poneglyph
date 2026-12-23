@@ -8,7 +8,7 @@ metadata:
   example-task: "One malformed order event keeps failing the consumer; a Kafka partition offset never advances past a bad record, and a blind DLQ redrive republishes the same poison and fires side effects twice. Design durable attempt/age caps, permanent vs transient classification, atomic move to a bounded DLQ/quarantine, Kafka poison-pill offset advance, FIFO quarantine vs halt, and a safe rate-limited redrive with poison gates and completed-key checks."
   resources: "references/dead-letter-poison-tables.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text; SQS, RabbitMQ, Kafka Connect and Redis Streams behaviour from general knowledge of their docs, not re-read in this pass"
+  basis: "previous library text; SQS, RabbitMQ, Kafka Connect and Redis Streams behaviour from general knowledge of their docs, not re-read in this pass"
   not-checked: "RabbitMQ 4.x default delivery limit value; SQS message-move task limits"
 ---
 

@@ -3,9 +3,9 @@ name: capture-network-traffic-for-debugging
 description: "use this when a connection times out, resets or fails DNS lookup. Use tcpdump capture filters, flags, timing and resolver replies to locate the failure at an authorized endpoint."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "packet-capture, tcpdump, pcap, tcp, dns"
   example-task: "Capture one failing HTTPS request and tell me whether DNS, TCP setup or a reset caused it."
 ---

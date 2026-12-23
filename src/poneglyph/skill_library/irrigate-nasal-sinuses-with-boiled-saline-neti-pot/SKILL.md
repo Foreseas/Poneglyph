@@ -4,7 +4,7 @@ description: "use this when flushing nasal congestion from seasonal allergies or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, sinuses, allergies, hygiene, safety"
   example-task: "Prepare isotonic saline with boiled-and-cooled water in a neti pot to clear spring pollen congestion safely without stinging or ear pressure."

@@ -4,7 +4,7 @@ description: "use this when a recurring cron job can run longer than its schedul
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, cron, linux, flock, bash, reliability"
   example-task: "A 5-minute sync cron job occasionally takes 8 minutes and spawns a second overlapping copy that corrupts its state file; wrap it with `flock -n`."

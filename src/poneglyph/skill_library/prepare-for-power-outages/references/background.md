@@ -11,6 +11,6 @@ A household checklist with quantities for the number of people and days, a stora
 - Special diets or infants: adapt food lists.
 - Medical devices: contact the provider and doctor for backup power.
 
-## Sources (checked 2026-12-17)
+## Sources
 - BBK, Ratgeber für Notfallvorsorge und richtiges Handeln in Notsituationen (bbk.bund.de)
 - Ready.gov, power outages and build a kit (ready.gov)

@@ -4,7 +4,7 @@ description: "use this when you need to find files and text in large codebases q
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "ripgrep, fd, cli-search, codebase, developer-tools"
   example-task: "Find all calls to a deprecated function across a monorepo, excluding vendored code, and rename them safely."

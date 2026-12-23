@@ -4,7 +4,7 @@ description: "use this when joining a dormant fruit-tree scion (apple, pear, plu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, fruit-trees, grafting, propagation, horticulture"
   example-task: "Join a 3-bud dormant Honeycrisp apple scion onto a matching 8 mm M.111 rootstock with aligned cambium layers and parafilm grafting tape."

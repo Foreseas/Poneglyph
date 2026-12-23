@@ -10,7 +10,7 @@ Order checklist (exact certificate name, issuing authority URL, required ID/atta
 - Applying from abroad without eID: check whether the registry accepts a notarized/embassy-certified signature on a postal application.
 - Name changed since birth: attach marriage or name-change certificate to link current ID to the original register entry.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Bundesamt für Justiz (DE), Führungszeugnis beantragen (bundesjustizamt.de)
 - Verwaltungsportal Bund (DE), Personenstandsurkunden (verwaltung.bund.de)
 - UK Government, Order a birth, death, marriage or civil partnership certificate (gov.uk)

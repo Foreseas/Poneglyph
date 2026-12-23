@@ -4,7 +4,7 @@ description: "use this when an adult or child has a common anterior nosebleed (e
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, nosebleed, safety, emergency, medical-basics"
   example-task: "Stop a sudden dry-winter nosebleed safely without tilting the head backward and know exactly when 20 minutes of bleeding requires emergency care."

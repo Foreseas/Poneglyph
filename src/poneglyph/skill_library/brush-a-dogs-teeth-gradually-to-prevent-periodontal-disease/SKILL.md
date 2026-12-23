@@ -4,7 +4,7 @@ description: "use this when starting a home tooth-brushing routine for a dog usi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dogs, dental, grooming, health, training"
   example-task: "Your vet noticed early plaque on your dog's back molars; build a calm 2-minute daily brushing habit without wrestling your dog."

@@ -10,7 +10,7 @@ Entry vaccine rules depend not only on your destination but also on countries yo
 - Last-minute trip (<2 weeks out): still visit a travel clinic — single-dose hepatitis A, typhoid, accelerated schedules and malaria standby/prophylaxis can still provide valuable protection.
 - Medical emergency abroad: **seek local emergency medical care FIRST** (call local emergency services / go to the nearest ER); contact your travel insurer's 24/7 assistance line as soon as the patient is safe/stabilized to coordinate guarantees and itemized receipts.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Robert Koch-Institut / STIKO (DE), Reiseimpfungen (rki.de)
 - CDC, Travelers' Health Destination Advisories (wwwnc.cdc.gov/travel)
 - WHO, International Travel and Health (who.int)

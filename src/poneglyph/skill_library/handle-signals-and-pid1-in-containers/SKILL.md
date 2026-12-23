@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "pid1, sigterm, tini, docker-init, zombie-processes, entrypoint, graceful-shutdown"
   example-task: "Our container always gets SIGKILLed after 30s on deploy; the entrypoint is a bash script that starts the app. Fix shutdown."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

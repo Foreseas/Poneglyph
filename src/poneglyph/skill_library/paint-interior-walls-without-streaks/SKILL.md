@@ -4,7 +4,7 @@ description: "use this when repainting interior walls or ceilings and you want e
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, painting, renovation, diy, interior"
   example-task: "Repaint a dark blue bedroom wall white in two coats without roller marks or flashing."

@@ -10,6 +10,6 @@ Continuous, smooth, concave sanitary silicone bead cured dry for the sealant man
 - Mold returns quickly underneath new silicone: water may be entering behind tiles via cracked grout or a leaking mixer rosette—inspect and dry before re-sealing.
 - Bead tears when peeling tape: wait no longer than 3–5 minutes after tooling before pulling tape at a 45° angle away from the joint.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Electrical Safety First: Bathroom Electrical Safety (https://www.electricalsafetyfirst.org.uk/media/nvuhhwe2/how-safe-is-your-home-2025-edition.pdf#page=12)
 - NIOSH Pocket Guide to Chemical Hazards: Isopropyl Alcohol Flammability (https://www.cdc.gov/niosh/npg/npgd0359.html)

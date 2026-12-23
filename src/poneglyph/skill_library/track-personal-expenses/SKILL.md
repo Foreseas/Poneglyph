@@ -4,7 +4,7 @@ description: "use this when someone wants to see where their money goes and keep
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, expense-tracking, budgeting, spending, spreadsheet, personal-finance"
   example-task: "Set up a monthly expense tracker from bank CSV exports and find recurring costs to cut."

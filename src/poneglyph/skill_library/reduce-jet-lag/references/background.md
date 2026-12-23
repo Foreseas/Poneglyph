@@ -11,6 +11,6 @@ A day-by-day adjustment plan (before, flight, after arrival) with sleep and ligh
 - Persistent sleep problems: consult a doctor.
 - Shift workers: different rules apply.
 
-## Sources (checked 2026-12-18)
+## Sources
 - CDC Yellow Book, jet lag (cdc.gov/yellow-book)
 - NHS, jet lag advice (nhs.uk)

@@ -4,7 +4,7 @@ description: "use this when decluttering and waterproofing a kitchen or bathroom
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, organization, plumbing, leak-prevention, child-safety"
   example-task: "Install a waterproof leak tray, battery leak alarm, and clear access around shutoff valves under a kitchen sink."

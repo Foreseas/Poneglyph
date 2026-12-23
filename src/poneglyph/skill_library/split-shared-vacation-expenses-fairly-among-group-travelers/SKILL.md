@@ -4,7 +4,7 @@ description: "use this when tracking and settling shared lodging, groceries, fue
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, travel, budgeting, group, expenses"
   example-task: "Settle 42 shared expenses across 6 friends after a 7-day chalet trip where two people stayed only 4 nights."

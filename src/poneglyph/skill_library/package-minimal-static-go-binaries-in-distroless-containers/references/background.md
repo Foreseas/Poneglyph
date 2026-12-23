@@ -11,7 +11,7 @@ Multi-stage Dockerfile with digest-pinned builder and `distroless/static-debian1
 - Container needs healthcheck without `curl`—add a tiny `-healthcheck` subcommand flag to the Go binary itself or rely on Kubernetes HTTP/gRPC probes.
 - Cross-compiling on Apple Silicon Mac for Linux amd64—use `docker buildx build --platform linux/amd64` with `TARGETARCH` build arg.
 
-## Sources (checked 2026-12-23)
+## Sources
 - GoogleContainerTools Distroless Container Images Documentation: https://github.com/GoogleContainerTools/distroless
 - Docker Docs Multi-Stage Builds and Go Best Practices: https://docs.docker.com/build/building/multi-stage/
 - Kubernetes Debugging Running Pods with Ephemeral Containers: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container

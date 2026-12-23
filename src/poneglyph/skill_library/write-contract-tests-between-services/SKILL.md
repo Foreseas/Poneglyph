@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "contract-testing, pact, consumer-driven-contracts, openapi-diff, can-i-deploy, microservices, api-testing"
   example-task: "Our mobile app broke after the orders service renamed a field; integration environments are flaky. Introduce contract tests."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

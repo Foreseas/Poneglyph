@@ -11,6 +11,6 @@ Agenda template, facilitation notes, and a decision/action list (decision | owne
 - Conflict: pause, restate interests, schedule a smaller follow-up.
 - Remote participants left out: use shared documents and invite input explicitly.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Atlassian Team Playbook, meeting plays (atlassian.com/team-playbook)
 - Harvard Business Review, guidance on running meetings (hbr.org)

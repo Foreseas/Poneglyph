@@ -13,7 +13,7 @@ A table of categories with planned monthly amounts, a list of sinking funds with
 - No statements available: run a 30-day tracking period before setting amounts.
 - Couple disagrees on shares: show 50/50 and income-proportional side by side with the numbers.
 
-## Sources (checked 2026-12-14)
+## Sources
 - Consumer Financial Protection Bureau, Your Money, Your Goals toolkit (budgeting, irregular income, emergency savings).
 - Warren and Warren Tyagi, All Your Worth (2005), 50/30/20 balanced money formula.
 - Verbraucherzentrale guidance on household budget books and emergency reserves.

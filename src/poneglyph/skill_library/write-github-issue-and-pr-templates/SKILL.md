@@ -4,7 +4,7 @@ description: "use this when creating or improving .github/ISSUE_TEMPLATE forms a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "collaboration, github, issue-templates, pr-templates, open-source, repo-setup"
   example-task: "Add structured YAML bug/feature issue forms and a concise pull request template under .github/."

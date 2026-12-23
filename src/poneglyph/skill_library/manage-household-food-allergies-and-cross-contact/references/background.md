@@ -10,7 +10,7 @@ Household allergy safety plan: kitchen zone/utensil rules, label-reading checkli
 - Shared fryer or bakery counter cannot guarantee zero cross-contact: choose simpler whole-food options or bring a safe meal rather than gambling on trace exposure.
 - Unclear mild vs severe reaction symptoms: always follow the clinician's written emergency action plan and call emergency services immediately if breathing, swallowing, dizziness or multi-system symptoms occur.
 
-## Sources (checked 2026-12-20)
+## Sources
 - FARE (Food Allergy Research & Education), Avoiding Cross-Contact & Emergency Care Plans (foodallergy.org)
 - European Union, Regulation (EU) No 1169/2011 Annex II — 14 Major Food Allergens (eur-lex.europa.eu)
 - DAAB (Deutscher Allergie- und Asthmabund), Alltag mit Nahrungsmittelallergien (daab.de)

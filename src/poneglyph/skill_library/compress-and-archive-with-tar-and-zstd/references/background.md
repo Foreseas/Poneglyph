@@ -10,6 +10,6 @@ Command used, size before/after, time, checksum.
 - Old tar without -I: pipe: tar -cf - proj | zstd -T0 > proj.tar.zst.
 - "Unexpected end of file": truncated transfer; compare checksum.
 
-## Sources (checked 2026-12-21)
+## Sources
 - GNU tar manual (gnu.org/software/tar/manual)
 - RFC 8878, Zstandard compression (rfc-editor.org)

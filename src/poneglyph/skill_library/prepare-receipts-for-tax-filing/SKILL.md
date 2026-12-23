@@ -4,7 +4,7 @@ description: "use this when gathering and organising a year's receipts, invoices
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, tax-preparation, receipts, bookkeeping, deductions, organization"
   example-task: "Prepare all 2026 receipts and bank statements for a freelancer to send cleanly to their tax adviser."

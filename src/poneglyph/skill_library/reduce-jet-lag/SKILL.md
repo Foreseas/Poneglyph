@@ -4,7 +4,7 @@ description: "use this when a traveller wants to reduce jet lag after crossing s
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, jet-lag, time-zones, sleep, light-exposure, travel-health"
   example-task: "Plan how to adjust for a flight from Frankfurt to Tokyo (7 hours ahead)."

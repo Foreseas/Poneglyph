@@ -4,7 +4,7 @@ description: "use this when recording a person speaking to the camera for tutori
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "video, talking-head, filming, lighting, webcam, content-creation"
   example-task: "Set up a home recording of a 10-minute course lesson with a smartphone."

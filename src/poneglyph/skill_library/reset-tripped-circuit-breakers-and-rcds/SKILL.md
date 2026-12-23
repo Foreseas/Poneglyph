@@ -4,7 +4,7 @@ description: "use this when power fails in part of a home and you need to find a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, electrical-safety, fuse-box, troubleshooting, home-maintenance"
   example-task: "The kitchen and bathroom lost power after plugging in a kettle; find which RCD tripped and which appliance causes it."

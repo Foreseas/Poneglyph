@@ -4,7 +4,7 @@ description: "use this when a read-heavy service wastes database/disk I/O on fre
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, algorithms, caching, performance, data-structures"
   example-task: "Size a 10-million-item Bloom filter at 1 % false-positive rate (~11.4 MiB RAM, 7 hashes) in front of a user-lookup store to block ~99 % of miss queries."

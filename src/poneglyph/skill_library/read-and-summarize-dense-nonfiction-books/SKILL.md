@@ -4,7 +4,7 @@ description: "use this when tackling a technical, academic or long nonfiction bo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "education, reading, note-taking, synthesis, learning"
   example-task: "Read a 350-page technical or history book systematically and finish with a crisp two-page synthesis of its argument, evidence and limits."

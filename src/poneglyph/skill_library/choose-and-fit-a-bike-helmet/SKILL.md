@@ -4,7 +4,7 @@ description: "use this when buying or adjusting a bicycle or e-bike helmet: cert
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "cycling, helmet, safety-gear, e-bike, fitting"
   example-task: "Fit a new helmet for a 9-year-old and an adult commuter on a pedelec."

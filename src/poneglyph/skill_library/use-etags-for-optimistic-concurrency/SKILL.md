@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "optimistic-concurrency, etag, if-match, http-412, lost-update, conditional-request, versioning"
   example-task: "Two admins edit the same product in our REST API and overwrite each other's changes. Add optimistic concurrency with ETags."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

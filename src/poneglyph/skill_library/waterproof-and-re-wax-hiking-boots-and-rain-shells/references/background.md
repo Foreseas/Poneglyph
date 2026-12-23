@@ -10,6 +10,6 @@ Restored surface water beading on rain shells and manufacturer-compatible care f
 - Water still leaks through shell seams after fresh DWR: inspect inside seam tape for peeling/delamination — warranty claim or seam-grip repair needed.
 - Boot leather feels stiff and dry after storage: check the boot maker's care label first (avoid heavy wax/grease on GORE-TEX membrane boots) and apply a manufacturer-compatible leather conditioner sparingly.
 
-## Sources (checked 2026-12-23)
+## Sources
 - GORE-TEX Official Footwear & Apparel Care Instructions (https://www.gore-tex.com/en_uk/support/care/footwear ; https://www.gore-tex.co.uk/support/care/washing-instructions)
 - REI Co-op Expert Advice: How to Waterproof & Care for Hiking Boots (https://www.rei.com/learn/expert-advice/caring-hiking-boots.html)

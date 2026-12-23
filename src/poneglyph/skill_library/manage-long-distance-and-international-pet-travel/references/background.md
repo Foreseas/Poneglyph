@@ -10,7 +10,7 @@ Countdown timeline (6 months -> 10 days -> travel day), vet/document checklist, 
 - Airline rejects pet at check-in due to oversized soft carrier or exceeded 8 kg weight: weigh pet + carrier together at home and confirm dimensions against the exact aircraft type.
 - Direct flight unavailable: choose a pet-friendly hub with an animal lounge and verify transit-country import/transit rules explicitly.
 
-## Sources (checked 2026-12-20)
+## Sources
 - European Commission, Movement of Pets (Dogs, Cats and Ferrets) within and into the EU (food.ec.europa.eu)
 - IATA, Traveler's Pet Corner & Live Animals Regulations (iata.org)
 - US CDC / USDA APHIS, Bringing a Dog or Cat into the United States (cdc.gov/importation)

@@ -4,7 +4,7 @@ description: "use this when writing an atomic, dual-stack (`inet`) stateful host
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "security, linux, nftables, firewall, networking"
   example-task: "Write a clean dual-stack `/etc/nftables.conf` with default-drop input, stateful established/related, ICMPv6 essentials, and SSH access."

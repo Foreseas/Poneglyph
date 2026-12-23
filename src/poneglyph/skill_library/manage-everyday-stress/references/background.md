@@ -11,7 +11,7 @@ A personal stress plan: stressor list with actions, chosen relaxation techniques
 - Work-related overload: involve supervisor or occupational health.
 - Crisis signs: professional help immediately.
 
-## Sources (checked 2026-12-18)
+## Sources
 - WHO, stress management guidance (who.int)
 - NHS, how to deal with stress (nhs.uk)
 - Telefonseelsorge Deutschland (telefonseelsorge.de)

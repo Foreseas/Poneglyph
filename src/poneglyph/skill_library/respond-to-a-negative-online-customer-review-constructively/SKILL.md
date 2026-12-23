@@ -4,7 +4,7 @@ description: "use this when writing a calm, professional public reply to a 1- or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, customer-service, reputation, communication, reviews"
   example-task: "Draft a calm public response to a 1-star review complaining about a delayed shipment and damaged packaging."

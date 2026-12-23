@@ -3,9 +3,9 @@ name: apply-glassmorphism-ui-style
 description: "use this when a UI should use glassmorphism or frosted-glass panels: translucent layers with backdrop-filter blur over photos, gradients or video, thin light borders, layered depth. Covers blur, tint, border and shadow values, browser support and fallbacks, worst-case contrast behind glass, reduced transparency and performance. Not for soft extruded surfaces or dense data screens (sibling styles: neumorphism, data-dense dashboard)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 16/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 16/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "ui-visual-style"
   variant: "glassmorphism"
   resources: "references/background.md"

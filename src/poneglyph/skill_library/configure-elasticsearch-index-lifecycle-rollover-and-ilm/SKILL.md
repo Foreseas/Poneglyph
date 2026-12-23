@@ -4,7 +4,7 @@ description: "use this when setting up Elasticsearch Data Streams and Index Life
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, elasticsearch, ilm, logging, storage"
   example-task: "Create an ILM policy rolling logs at 50 GB primary shard size or 7 days, shrinking to warm, and deleting after 90 days."

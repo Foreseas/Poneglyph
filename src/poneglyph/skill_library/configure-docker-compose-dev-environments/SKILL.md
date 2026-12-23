@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "docker-compose, local-development, healthcheck, depends-on, compose-watch, volumes, dev-environment"
   example-task: "Our compose stack's API starts before Postgres is ready and crashes; file changes do not reload on macOS. Fix the dev setup."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

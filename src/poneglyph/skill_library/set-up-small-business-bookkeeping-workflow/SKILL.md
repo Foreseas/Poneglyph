@@ -4,7 +4,7 @@ description: "use this when establishing a clean monthly bookkeeping routine for
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, bookkeeping, small-business, accounting, freelancing, admin"
   example-task: "Set up a monthly bookkeeping workflow, folder structure and tax-reserve routine for a newly registered German Kleinunternehmer."

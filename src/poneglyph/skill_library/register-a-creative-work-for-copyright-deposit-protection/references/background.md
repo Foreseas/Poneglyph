@@ -11,7 +11,7 @@ Archived registration certificate / official deposit receipt (or timestamped pro
 - Published book requires mandatory national library legal deposit (e.g., Library of Congress, Deutsche Nationalbibliothek, British Library)—submit required deposit copies separately within statutory deadlines.
 - Infringement already discovered before US registration—register promptly (using Special Handling if litigation is imminent) and consult an IP attorney on actual-damages remedies.
 
-## Sources (checked 2026-12-23)
+## Sources
 - US Copyright Office — Title 17 Chapter 4 (§§ 411–412 Registration & Remedies): https://copyright.gov/title17/92chap4.html
 - US Copyright Office — Circular 1 Copyright Basics: https://www.copyright.gov/circs/circ01.pdf
 - WIPO Summary of the Berne Convention for the Protection of Literary and Artistic Works: https://www.wipo.int/treaties/en/ip/berne/summary_berne.html

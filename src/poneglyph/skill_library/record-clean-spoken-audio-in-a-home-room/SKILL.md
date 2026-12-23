@@ -4,7 +4,7 @@ description: "use this when recording voiceovers, podcasts, course videos or spo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "media, audio, recording, podcast, voiceover"
   example-task: "Cut hollow room echo and hum from a USB mic voiceover recorded in a spare bedroom using mic placement and simple soft furnishings."

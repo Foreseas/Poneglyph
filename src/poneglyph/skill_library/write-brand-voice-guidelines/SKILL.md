@@ -4,7 +4,7 @@ description: "use this when you need to define and document how a brand or organ
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "design, brand-voice, style-guide, tone, copywriting, brand"
   example-task: "Create voice guidelines for a regional bike repair chain that wants to sound friendly and expert."

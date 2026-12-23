@@ -4,7 +4,7 @@ description: "use this when a front-load or top-load washing machine bangs, walk
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, appliances, laundry, diy, maintenance, noise"
   example-task: "Your front-load washer shakes violently and shifts two centimeters every time it hits 1,200 RPM spin."

@@ -3,9 +3,9 @@ name: write-executive-summaries
 description: "use this when condensing a report, proposal, analysis, audit or project result into an executive summary or decision memo for leaders who may read nothing else: bottom line up front, the decision needed and by when, key numbers with comparison, options and risks, on about one page. Not for evidence-heavy analytic briefs with confidence levels or records of a meeting (sibling report types: research brief, meeting minutes)."
 metadata:
   version: "1.0.2"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "data-output"
   variant: "executive-summary"
   resources: "references/background.md"

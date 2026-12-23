@@ -10,6 +10,6 @@ Meter log (utility, serial number, date, reading, photo filename, billed vs actu
 - Utility refuses to adjust an estimated invoice despite valid photos: dispute in writing citing contract number, photos and exact reading date.
 - Smart meter or heat cost allocator screen looks blank: contact the landlord/metering company immediately rather than guessing.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Bundesnetzagentur / Verbraucherzentrale energy billing and meter-reading advice (bundesnetzagentur.de, verbraucherzentrale.de)
 - Ofgem guide to checking energy bills and meter readings (ofgem.gov.uk)

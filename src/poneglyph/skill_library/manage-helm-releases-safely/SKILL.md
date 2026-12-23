@@ -3,9 +3,9 @@ name: manage-helm-releases-safely
 description: "use this when previewing a Helm chart upgrade, choosing atomic rollback flags for Helm 3 or 4, managing values and history, or recovering a failed release without losing application data."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "helm-releases, helm-upgrade, helm-diff, rollback, kubernetes"
   example-task: "Upgrade the web release, show the diff first and roll back if its migration or health check fails."
 ---

@@ -10,6 +10,6 @@ Cloudy white moisture rings lifted cleanly with the original wood finish intact.
 - Stain is black/dark or persists after drying: the finish is likely breached; refer persistent dark marks to a qualified furniture restorer for assessment.
 - Finish turned dull/cloudy in a wider patch after ironing: heat was too high; let cool completely and buff lightly with paste wax or consult a wood finisher.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Bob Flexner, Understanding Wood Finishing — Blush & White Water-Ring Repair
 - Good Housekeeping Institute: How to Remove Water Stains from Wood (https://www.goodhousekeeping.com/home/cleaning/)

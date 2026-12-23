@@ -4,7 +4,7 @@ description: "use this when a business wants to set up or improve a customer ref
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, referral-program, word-of-mouth, growth, customer-acquisition, rewards"
   example-task: "Design a referral program for a local internet provider with a reward for both customers."

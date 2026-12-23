@@ -4,7 +4,7 @@ description: "use this when restoring a crisp, clean cutting edge to bypass gard
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "crafts, sharpening, secateurs, shears, tool-maintenance"
   example-task: "Clean sap off bypass pruning secateurs, sharpen the single beveled edge at its factory angle, and deburr the flat back."

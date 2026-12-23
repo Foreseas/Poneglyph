@@ -11,7 +11,7 @@ EMS dispatched, naloxone dose count and exact times noted, CPR/recovery position
 - Person vomits upon waking—roll immediately onto their side in the recovery position to protect the airway.
 - Person wants to refuse EMS after waking—calmly explain that naloxone wears off in 30–90 minutes and encourage them to stay for paramedic evaluation.
 
-## Sources (checked 2026-12-23)
+## Sources
 - CDC Lifesaving Naloxone Overdose Response Guide: https://www.cdc.gov/stop-overdose/caring/naloxone.html
 - FDA Information About Naloxone Nasal Spray: https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/information-about-naloxone-and-nalmefene
 - WHO Community Management of Opioid Overdose Guidelines: https://www.who.int/news-room/fact-sheets/detail/opioid-overdose

@@ -10,7 +10,7 @@ Token table, color pairs with ratios, motion spec (duration, easing, reduced-mot
 - Brand insists on white text on orange: offer a darker brand-orange for text-bearing fills, keep the bright one for decoration.
 - Children's product: also check legal and age-appropriate design codes in the target market before adding gamification or streak pressure.
 
-## Sources (checked 2026-12-13)
+## Sources
 - WCAG 2.2 SC 1.1.1, 1.4.1, 1.4.3, 2.2.2, 2.3.1, 2.3.3: https://www.w3.org/TR/WCAG22/
 - MDN prefers-reduced-motion.
 - Contrast ratios computed with the WCAG relative luminance formula.

@@ -4,7 +4,7 @@ description: "use this when you plan the storyline and slide structure of a pres
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, presentation, storyline, slides, pitch, public-speaking"
   example-task: "Structure a 10-slide decision presentation asking management to fund a new CRM."

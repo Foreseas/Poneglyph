@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "go-http, net-http, timeouts, slowloris, graceful-shutdown, golang, http-server"
   example-task: "Our Go service uses http.ListenAndServe and http.Get; connections pile up and a slow client attack exhausted file descriptors. Configure timeouts."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

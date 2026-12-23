@@ -10,6 +10,6 @@ Replaced spoke at matching tension and wheel spinning within ~1 mm lateral runou
 - Multiple spokes snap within a few weeks: the remaining spokes are fatigued—replace all spokes or the entire wheel.
 - Seized aluminum nipple twists the spoke: apply penetrating oil, let sit, and replace both spoke and nipple if corroded.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Cycling UK Technical Guide: Wheel Truing & Spoke Replacement (https://www.cyclinguk.org/sites/default/files/document/migrated/publication/200901039.pdf#page=7)
 - Sheldon Brown, Wheelbuilding and Truing Reference (https://www.sheldonbrown.com/wheelbuild.html)

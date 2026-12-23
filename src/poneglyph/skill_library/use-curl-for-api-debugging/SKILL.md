@@ -4,7 +4,7 @@ description: "use this when testing, debugging or reproducing HTTP/REST API call
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "debugging, curl, http, rest-api, cli, networking"
   example-task: "Debug a failing JSON POST request with curl, inspecting response headers, status codes and timing."

@@ -4,7 +4,7 @@ description: "use this when diagnosing mysterious tail-latency spikes in product
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "observability, ebpf, bpftrace, linux, performance"
   example-task: "Attach a 10-second `bpftrace` tracepoint histogram on `syscalls:sys_enter_read`/`sys_exit_read` for one PID to isolate slow I/O tail latency without pausing the process."

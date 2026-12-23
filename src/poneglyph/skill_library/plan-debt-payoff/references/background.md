@@ -11,7 +11,7 @@ Debt table, chosen strategy with reason, monthly payment plan, projected payoff 
 - Variable rates change: update plan.
 - Collection letters or court orders: check deadlines and seek advice quickly.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Verbraucherzentrale, debt counselling and debt repayment (verbraucherzentrale.de)
 - Consumer Financial Protection Bureau, dealing with debt (consumerfinance.gov)
 - Gal & McShane 2012, Can small victories help win the war? Journal of Marketing Research

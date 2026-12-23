@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "kubernetes, crashloopbackoff, oomkilled, kubectl-debug, pod-troubleshooting, exit-codes, pending-pods"
   example-task: "After a deploy, pods of the api deployment are in CrashLoopBackOff and the logs are empty. Find the cause."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

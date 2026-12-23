@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "react, useeffect, stale-closure, race-condition, strictmode, hooks, data-fetching"
   example-task: "Our search component fetches in useEffect; fast typing shows results for an older query and in dev every request fires twice. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

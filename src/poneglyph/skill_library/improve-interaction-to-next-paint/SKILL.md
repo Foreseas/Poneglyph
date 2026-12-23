@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "inp, core-web-vitals, long-tasks, scheduler-yield, responsiveness, web-performance, main-thread"
   example-task: "Our filter checkboxes take 600ms to respond on mid-range phones. Improve INP."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

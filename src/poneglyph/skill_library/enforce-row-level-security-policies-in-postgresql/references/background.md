@@ -10,6 +10,6 @@ Database-enforced tenant isolation that fails closed even if application code om
 - `invalid input syntax for type uuid`: ensure `NULLIF(current_setting('app.tenant_id', true), '')::uuid` is used so empty strings evaluate to `NULL`.
 - Slow queries after enabling RLS: add `(tenant_id, ...)` indexes and verify `EXPLAIN ANALYZE` pushes the RLS predicate into an Index Scan.
 
-## Sources (checked 2026-12-23)
+## Sources
 - PostgreSQL Documentation: Row Security Policies (https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 - PostgreSQL Documentation: `SET LOCAL` and `current_setting` (https://www.postgresql.org/docs/current/sql-set.html)

@@ -11,6 +11,6 @@ A reading sheet: bibliographic data, thesis, arguments with evidence rating, ass
 - Missing sources: mark claims as unsupported.
 - Paywalled sources: note what could not be checked.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Purdue OWL, critical reading (owl.purdue.edu)
 - Adler & Van Doren, How to Read a Book

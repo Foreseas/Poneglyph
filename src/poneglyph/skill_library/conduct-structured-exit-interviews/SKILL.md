@@ -4,7 +4,7 @@ description: "use this when interviewing a voluntarily departing employee to cap
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "management, hr, exit-interviews, retention, feedback, culture"
   example-task: "Design a 30-minute structured exit interview guide, confidentiality script and quarterly theme-tracking sheet for a 60-person company."

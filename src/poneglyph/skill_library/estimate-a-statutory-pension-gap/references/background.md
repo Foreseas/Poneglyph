@@ -10,6 +10,6 @@ Table: gross pension, deductions, net, target spending, gap, capital need.
 - Missing contribution years: request Kontenklärung.
 - Moving abroad: check EU coordination.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Deutsche Rentenversicherung, Renteninformation (deutsche-rentenversicherung.de)
 - §22 EStG, taxation of pensions

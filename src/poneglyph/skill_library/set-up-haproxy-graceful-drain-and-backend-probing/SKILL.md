@@ -4,7 +4,7 @@ description: "use this when deploying or taking backend servers offline behind H
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, haproxy, load-balancing, zero-downtime, deployment"
   example-task: "Configure HAProxy HTTP health checks with `fall 3 rise 2` and drain `app-02` cleanly via the Runtime API socket until `scur` hits 0 before restarting it."

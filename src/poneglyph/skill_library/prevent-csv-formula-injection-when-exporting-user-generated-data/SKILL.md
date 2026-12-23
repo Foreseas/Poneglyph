@@ -4,7 +4,7 @@ description: "use this when a web app or reporting tool exports user-supplied st
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "security, csv, spreadsheets, injection, export, backend"
   example-task: "Harden an admin 'Export Users to CSV' endpoint so a user whose display name is `=HYPERLINK(...)` cannot execute formulas or exfiltrate data when opened in Excel."

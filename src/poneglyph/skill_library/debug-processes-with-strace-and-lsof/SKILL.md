@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "strace, lsof, linux-debugging, proc, ss, syscalls, troubleshooting"
   example-task: "A service hangs on startup with no logs, and another hits 'too many open files' after days. Diagnose both on Linux."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

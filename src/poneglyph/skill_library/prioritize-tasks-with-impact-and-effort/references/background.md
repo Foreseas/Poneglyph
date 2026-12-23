@@ -11,6 +11,6 @@ A prioritised list or matrix (item | impact | effort | category | decision | own
 - Estimates unknown: use T-shirt sizes (S/M/L).
 - Constant urgent requests: reserve capacity for them.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Agile Business Consortium, MoSCoW prioritisation (agilebusiness.org)
 - Intercom, RICE scoring model (intercom.com/blog)

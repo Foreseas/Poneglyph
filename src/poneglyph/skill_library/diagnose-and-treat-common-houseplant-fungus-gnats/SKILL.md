@@ -4,7 +4,7 @@ description: "use this when tiny black flies hover around potted houseplants or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, houseplants, pests, indoor-gardening, plants, organic"
   example-task: "Dozens of tiny black flies emerge every time you water your potted monstera and herbs; eliminate both adults and soil larvae cleanly."

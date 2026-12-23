@@ -4,7 +4,7 @@ description: "use this when taking portraits of people outdoors or near a window
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, portraits, natural-light, lighting, composition"
   example-task: "You are taking LinkedIn headshots or family portraits outdoors and indoors with a mirrorless camera or smartphone using only window and shade light."

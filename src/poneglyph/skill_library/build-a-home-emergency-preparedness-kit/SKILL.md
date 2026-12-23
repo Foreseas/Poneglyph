@@ -4,7 +4,7 @@ description: "use this when assembling a household supply reserve and grab-and-g
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, emergency, preparedness, resilience, blackout, checklist"
   example-task: "Create a compact 10-day home blackout and water-outage supply list plus grab-bag checklist for a 2-person apartment."

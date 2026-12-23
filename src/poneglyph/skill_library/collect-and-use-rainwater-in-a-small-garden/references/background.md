@@ -10,7 +10,7 @@ Roof area/material, tank capacity, base check, diverter/overflow test and autumn
 - Green algae slime builds up inside: lid lets sunlight through or barrel is translucent; wrap/shade it and brush out with water (no harsh bleach near garden beds).
 - Mosquito larvae wriggling inside: lid gap or open overflow mesh; fit fine insect mesh and tighten the lid.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Royal Horticultural Society (RHS) rainwater harvesting guide (rhs.org.uk)
 - US EPA Soak Up the Rain: rain barrels guidance (epa.gov)
 - Primary guidance reference: https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html

@@ -10,6 +10,6 @@ Reusable agenda doc with date, purpose, pre-read links, time-boxed rows (topic/o
 - One person derails a 10-minute topic into a deep tangent: park it explicitly ("parking lot" with owner + async follow-up) and keep moving.
 - Attendees arrive without reading the pre-read: take 3–5 quiet reading minutes right at the start instead of letting the presenter read slides aloud.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Atlassian / GitLab async-first meeting agenda handbooks (atlassian.com, handbook.gitlab.com)
 - Harvard Business Review guides to running effective meetings (hbr.org)

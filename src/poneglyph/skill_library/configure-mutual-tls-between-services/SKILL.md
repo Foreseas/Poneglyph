@@ -3,9 +3,9 @@ name: configure-mutual-tls-between-services
 description: "use this when two services need mutual TLS, mandatory client certificates, SAN-based authorization and overlapping CA rotation. Configure Python ssl contexts and verify positive and negative cases with curl."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   tags: "mutual-tls, mtls, client-certificates, certificate-rotation, service-identity"
   example-task: "Require a certificate on the ingest endpoint and rotate the client issuer without interrupting trusted callers."
 ---

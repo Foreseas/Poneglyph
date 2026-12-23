@@ -10,6 +10,6 @@ Indexed 3-tier physical emergency binder + encrypted offsite digital backup + an
 - Originals lost in fire/flood: certified replacements of civil-status records (Standesamt) and insurance policies can be reissued far faster using your encrypted offsite copies and policy numbers.
 - Trusted relative cannot unlock your digital vault in an emergency: configure your password manager's official emergency-access contact or sealed recovery key protocol.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK), Checkliste Dokumentensicherung / Notfallmappe (bbk.bund.de)
 - Ready.gov (FEMA), Safeguard Critical Documents and Valuables Checklist (ready.gov/financial-preparedness)

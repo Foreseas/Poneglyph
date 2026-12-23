@@ -4,7 +4,7 @@ description: "use this when accepting JSON request payloads in HTTP APIs or conf
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "api, json-schema, validation, backend, error-handling, security"
   example-task: "Add strict JSON Schema / Pydantic / Zod boundary validation to a `POST /orders` endpoint that rejects extra properties, caps array lengths, and returns structured field-level error pointers."

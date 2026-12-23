@@ -4,7 +4,7 @@ description: "use this when moving out of a rental or refreshing a room and need
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, drywall, painting, repairs, tenancy"
   example-task: "Patch 18 picture-hook and drywall-anchor holes in a white painted living room wall before a rental handover inspection."

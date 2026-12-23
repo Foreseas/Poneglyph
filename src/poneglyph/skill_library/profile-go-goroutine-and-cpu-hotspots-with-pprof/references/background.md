@@ -11,7 +11,7 @@ Saved `.pb.gz` baseline/after profiles, identified top flat/cum hotspot or leake
 - Process is inside a distroless container with no shell—port-forward `6060` locally (`kubectl port-forward pod/... 6060:6060`) and run `go tool pprof` from your workstation.
 - Goroutine count grows steadily after HTTP calls—verify `defer resp.Body.Close()` AND draining/limiting response reads plus setting explicit `http.Client{Timeout: ...}`.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Go Standard Library net/http/pprof Package Docs: https://pkg.go.dev/net/http/pprof
 - Go Official Blog Profiling Go Programs: https://go.dev/blog/pprof
 - Go Diagnostics Documentation (Profiling & Tracing): https://go.dev/doc/diagnostics

@@ -11,6 +11,6 @@ A table (plan | billing | gross per month | first-year total | renewal total | m
 - Currency differs: convert with a dated rate and say so.
 - Prices change often: state the check date.
 
-## Sources (checked 2026-12-17)
+## Sources
 - EU Price Indication Directive 98/6/EC and Your Europe guidance on price indications (europa.eu)
 - General operational and practitioner experience

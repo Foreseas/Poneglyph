@@ -4,7 +4,7 @@ description: "use this when whipping French meringue (cold/room-temp whites) or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, baking, meringue, pastry, technique"
   example-task: "Whip 4 room-temperature egg whites with 1/2 tsp cream of tartar (1/8 tsp per white) and gradual superfine sugar into glossy, non-grainy stiff peaks for pavlova."

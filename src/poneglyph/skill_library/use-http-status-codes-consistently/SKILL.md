@@ -4,7 +4,7 @@ description: "use this when designing or reviewing HTTP/REST API responses so cl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "api, http, status-codes, rest, rfc9457, backend"
   example-task: "Pick consistent HTTP status codes and error payloads for a REST API's create, validation and rate-limit endpoints."

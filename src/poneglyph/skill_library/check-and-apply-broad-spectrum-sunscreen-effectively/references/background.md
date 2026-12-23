@@ -11,7 +11,7 @@ Verified unexpired broad-spectrum SPF 30+ product applied at full dose 15 min pr
 - Skin is already red and painful—get out of the sun immediately, apply cool damp compresses and fragrance-free aloe/moisturizer, hydrate, and seek medical care if widespread blisters, fever, or dizziness occur.
 - Infant under 6 months outdoors—prioritize shade canopies, lightweight tightly woven long sleeves, and hats; ask a pediatrician before using minimal mineral sunscreen on tiny exposed areas.
 
-## Sources (checked 2026-12-23)
+## Sources
 - AAD How to Apply Sunscreen Correctly: https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen
 - FDA — Sunscreen: How to Help Protect Your Skin from the Sun: https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun
 - WHO — Ultraviolet Radiation Fact Sheet: https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation

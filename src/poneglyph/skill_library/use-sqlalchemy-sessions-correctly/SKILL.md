@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "sqlalchemy, orm-session, detachedinstanceerror, selectinload, async-session, python, connection-pool"
   example-task: "Our FastAPI app shares one global SQLAlchemy session; we see DetachedInstanceError after commits, N+1 queries, and connection pool timeouts. Fix session handling."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

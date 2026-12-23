@@ -6,8 +6,8 @@ metadata:
   tags: "metrics, cardinality, prometheus, labels, high-cardinality, time-series, histogram, summary, histogram-quantile, percentiles, buckets, opentelemetry, exemplars, structured-logging, loki-labels, observability-cost, series-churn"
   requires: "code-reading"
   example-task: "After a release Prometheus memory exploded; the new code added http_requests_total with path and user_id labels and a summary with quantiles per path, and on-call wants per-customer p99 across 40 pods."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   sources: "Prometheus docs (naming and labels, histograms and summaries, instrumentation practices), OpenTelemetry semantic conventions for HTTP (http.route), Grafana Loki label best practices"
   not-checked: "native histogram maturity per Prometheus version; vendor billing models"
 ---

@@ -11,7 +11,7 @@ A protection setup list (sheet | unlocked ranges | allowed actions | password st
 - Password forgotten: the owner decides; do not bypass protection on files you do not own.
 - Sensitive data: encrypt the file or restrict sharing instead.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Microsoft Support, protect a worksheet (support.microsoft.com)
 - Microsoft Support, protection and security in Excel (support.microsoft.com)
 - Google Docs Editors Help, protect, hide and edit sheets (support.google.com/docs)

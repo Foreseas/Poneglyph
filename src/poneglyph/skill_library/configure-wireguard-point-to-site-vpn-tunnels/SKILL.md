@@ -4,7 +4,7 @@ description: "use this when setting up a secure, minimal WireGuard UDP VPN tunne
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, wireguard, vpn, networking, linux"
   example-task: "Configure a Linux WireGuard gateway (`wg0`) with split-tunnel `AllowedIPs`, NAT forwarding, and NAT-traversal keepalive."

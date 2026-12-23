@@ -10,6 +10,6 @@ Clear, amber, richly gelatinous stock free of emulsified grease and bitterness.
 - Consommé turned cloudy during simmering: the liquid boiled too hard or the raft broke—chill completely, defat, and repeat clarification gently with fresh egg whites (no shells) without boiling.
 - Stock tastes flat: stock is unseasoned until salted; taste a spoonful with a pinch of salt before judging flavor depth.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Harold McGee, On Food and Cooking — Stocks, Gelatin Extraction & Clarification
 - Serious Eats: How to Make Clear, Rich Chicken Stock (https://www.seriouseats.com/)

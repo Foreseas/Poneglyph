@@ -4,7 +4,7 @@ description: "use this when planning a trip for a traveller with a disability, r
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, accessible-travel, disability, reduced-mobility, accessibility, trip-planning"
   example-task: "Plan a city break for a wheelchair user travelling by train."

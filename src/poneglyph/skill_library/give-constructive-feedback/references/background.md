@@ -11,5 +11,5 @@ Preparation notes (goal, facts), a short script in SBI form, questions to ask, a
 - Repeated issue: document and involve the manager or HR per policy.
 - Serious misconduct: follow formal procedures.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Center for Creative Leadership, Situation-Behavior-Impact feedback tool (ccl.org)

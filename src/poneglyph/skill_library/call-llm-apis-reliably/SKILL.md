@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "llm-api, retries, rate-limits, timeouts, streaming, token-limits, llm-ops"
   example-task: "Our summarization service calls an LLM API with no timeout, crashes on 429s, and silently returns cut-off summaries. Make the client robust."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -11,7 +11,7 @@ Confirmation receipts for national phone/mail opt-outs, mailbox notice applied, 
 - Pre-approved credit card mail keeps arriving in the US—submit the 5-year or permanent opt-out at OptOutPrescreen.com.
 - Catalogs arrive addressed to a previous resident—contact the sender's customer service to mark the person as moved/no longer at this address (never falsely report someone as deceased).
 
-## Sources (checked 2026-12-23)
+## Sources
 - FTC National Do Not Call Registry: https://www.donotcall.gov/faq.html
 - FTC Stopping Unsolicited Mail, Phone Calls, and Email: https://consumer.ftc.gov/articles/how-stop-junk-mail
 - California Attorney General — CCPA Consumer Rights (Opt-Out of Sale/Sharing): https://oag.ca.gov/privacy/ccpa

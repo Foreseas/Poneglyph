@@ -7,8 +7,8 @@ metadata:
   requires: "version-control"
   example-task: "A production API key was committed to our GitHub repo three weeks ago and several pull requests were merged since; remove it safely."
   resources: "references/background.md"
-  status: "verified"
-  verified-by: "git-push manual (--force-with-lease, --force-if-includes), GitHub Docs 'Removing sensitive data from a repository', git-filter-repo help (2.47 --sensitive-data-removal); lease-after-background-fetch clobber and --force-if-includes rejection reproduced with git 2.47.3, 2026-12-12; git-range-diff and git-fsck docs read 2026-12-12; blind paired evaluation 2026-12-12: 2 probes, with-skill 20/20 and 20/20 vs 18/20 and 20/20 without"
+  status: "unverified"
+  basis: "git-push manual (--force-with-lease, --force-if-includes), GitHub Docs 'Removing sensitive data from a repository', git-filter-repo help (2.47 --sensitive-data-removal); lease-after-background-fetch clobber and --force-if-includes rejection reproduced with git 2.47.3, 2026-12-12; git-range-diff and git-fsck docs read 2026-12-12; blind paired evaluation 2026-12-12: 2 probes, with-skill 20/20 and 20/20 vs 18/20 and 20/20 without"
   not-checked: "GitLab and Bitbucket specific cleanup steps; BFG Repo-Cleaner"
 ---
 

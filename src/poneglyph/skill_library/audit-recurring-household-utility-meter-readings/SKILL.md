@@ -4,7 +4,7 @@ description: "use this when checking electricity, gas, heating or water meters a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, utilities, meter-reading, household-budget, billing"
   example-task: "Verify an annual electricity and gas bill against photographed meter readings and calculate whether your monthly advance payment matches real usage."

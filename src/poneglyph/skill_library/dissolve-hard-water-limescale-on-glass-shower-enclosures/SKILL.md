@@ -4,7 +4,7 @@ description: "use this when tempered glass shower doors are clouded by white cal
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, cleaning, bathroom, limescale, glass"
   example-task: "Remove baked-on white hard-water spots from a frameless glass shower door using a 5 % citric acid solution and microfiber buffing."

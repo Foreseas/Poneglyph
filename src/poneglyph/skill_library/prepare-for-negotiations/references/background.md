@@ -11,6 +11,6 @@ A one-page preparation sheet: goals and walk-away, BATNA (yours/theirs), interes
 - Counterpart refuses to move: return to interests and criteria, or walk away at your limit.
 - Legal contract terms: have the final text reviewed.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Harvard Program on Negotiation, BATNA basics (pon.harvard.edu)
 - Fisher, Ury, Patton, Getting to Yes (3rd ed., 2011)

@@ -10,6 +10,6 @@ Hole inventory, method per hole, layers, sanding grit, paint plan.
 - Crack reappears or widens: indicates ongoing structural/thermal movement—do not merely mask it with flexible caulk; have a structural engineer or building specialist inspect it.
 - Filler flakes: dusty base; prime first.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Knauf, Repair guides for drywall (knauf.com)
 - Bundesverband der Gipsindustrie, Q1–Q4 surface quality levels (gips.de)

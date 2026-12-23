@@ -4,7 +4,7 @@ description: "use this when shipping production container images and needing pra
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, docker, containers, security, linux, hardening"
   example-task: "Harden a Node/Python production Dockerfile and Compose/Kubernetes spec to run as UID 10001 on a read-only root filesystem with Compose `cap_drop: [ALL]` or Kubernetes `capabilities: {drop: [\"ALL\"]}`."

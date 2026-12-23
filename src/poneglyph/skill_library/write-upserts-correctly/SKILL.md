@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "upsert, on-conflict, merge, on-duplicate-key, idempotent-write, postgresql, mysql"
   example-task: "Our sync job does SELECT then INSERT or UPDATE and occasionally creates duplicates or loses updates. Replace it with proper upserts on PostgreSQL and SQL Server."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

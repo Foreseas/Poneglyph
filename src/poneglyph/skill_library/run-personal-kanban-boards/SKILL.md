@@ -4,7 +4,7 @@ description: "use this when someone wants to organise their own tasks or a small
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, kanban, task-board, work-in-progress, workflow, planning"
   example-task: "Set up a personal Kanban board for a designer juggling client work and admin."

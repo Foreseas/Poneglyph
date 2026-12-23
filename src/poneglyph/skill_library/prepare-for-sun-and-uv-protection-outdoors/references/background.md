@@ -10,7 +10,7 @@ Outdoor UV action guide: UVI threshold table, sunscreen dosing cheat sheet, miss
 - Chemical sunscreen stings eyes during sweaty hikes or cycling: switch to a mineral (zinc oxide / titanium dioxide) stick around the brow/eyes and wear a sweatband/hat.
 - Mild redness appears despite precautions: get out of sun immediately, cool gently with damp cloths, apply fragrance-free moisturizer/aloe, hydrate well and avoid further sun until fully healed.
 
-## Sources (checked 2026-12-20)
+## Sources
 - WHO, Global Solar UV Index — A Practical Guide (who.int)
 - Bundesamt für Strahlenschutz (DE), UV-Schutz & UV-Index (bfs.de)
 - American Academy of Dermatology, Sunscreen FAQs (aad.org)

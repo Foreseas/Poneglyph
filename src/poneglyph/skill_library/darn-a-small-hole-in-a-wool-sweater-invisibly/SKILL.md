@@ -4,7 +4,7 @@ description: "use this when repairing a moth hole or snag under 2 cm in a knitte
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, mending, wool, textiles, clothing, repair"
   example-task: "Mend a 1 cm moth hole on the sleeve of a merino crewneck sweater using matching fingering-weight wool yarn and a blunt tapestry needle."

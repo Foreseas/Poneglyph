@@ -4,7 +4,7 @@ description: "use this when creating personalised correspondence, labels, envelo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, mail-merge, word, correspondence, labels, personalization"
   example-task: "Create 80 personalised invitation letters and address labels from an Excel guest list."

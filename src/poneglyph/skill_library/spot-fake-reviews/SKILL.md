@@ -4,7 +4,7 @@ description: "use this when you need to assess whether online product, seller, a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, reviews, fake-reviews, trust, consumer, verification"
   example-task: "Check whether the 4.8-star reviews of an unknown-brand air fryer on a marketplace are reliable."

@@ -4,7 +4,7 @@ description: "use this when planning and filling a backyard or patio wooden rais
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, raised-bed, vegetables, diy, soil"
   example-task: "Build and fill a 120 × 240 cm untreated timber raised vegetable bed on a lawn with good drainage and rich soil."

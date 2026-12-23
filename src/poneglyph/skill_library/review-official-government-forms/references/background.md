@@ -11,6 +11,6 @@ Field-by-field review table (field | entry | official wording | status | action)
 - Legal interpretation unclear: flag for a tax adviser, lawyer or the agency's helpdesk.
 - Deadline close: prioritise mandatory fields and formal validity first.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Official statutory form annexes (e.g. gesetze-im-internet.de, federal/municipal portals)
 - General administrative compliance and form-review practice

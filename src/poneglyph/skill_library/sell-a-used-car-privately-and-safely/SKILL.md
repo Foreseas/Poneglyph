@@ -4,7 +4,7 @@ description: "use this when selling your own car to a private buyer without scam
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "consumer, automotive, selling, used-car, contracts, safety"
   example-task: "Create a safe private car-sale checklist covering listing prep, test-drive rules, payment security and deregistration in Germany."

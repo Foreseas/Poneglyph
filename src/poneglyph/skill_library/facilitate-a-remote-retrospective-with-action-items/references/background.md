@@ -11,7 +11,7 @@ A grouped board snapshot plus 2–3 SMART action items logged in the team's trac
 - Discussion stalls on issues outside the team's control—park external blockers in an escalation list and focus actions on what the team can change.
 - Session runs out of time before picking actions—reserve the final 10 minutes strictly for owner assignment.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Scrum Guide Sprint Retrospective Purpose: https://scrumguides.org/scrum-guide.html#sprint-retrospective
 - Atlassian Team Playbook Retrospective Guide: https://www.atlassian.com/team-playbook/plays/retrospective
 - GitLab Remote Handbook Asynchronous Meetings: https://handbook.gitlab.com/handbook/company/culture/all-remote/meetings/

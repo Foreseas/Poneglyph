@@ -8,7 +8,7 @@ metadata:
   example-task: "An empty project path slipped through and a test ran git init in the repository root; fix it so this cannot happen again without sprinkling checks everywhere."
   resources: "references/layer-map.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (parse, don't validate); language behaviour from general knowledge of Python pathlib/os, Node path, Pydantic v2 and Zod docs, not re-read in this pass"
+  basis: "previous library text (parse, don't validate); language behaviour from general knowledge of Python pathlib/os, Node path, Pydantic v2 and Zod docs, not re-read in this pass"
   not-checked: "exact Pydantic and Zod minor-version behaviour"
 ---
 

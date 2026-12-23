@@ -8,7 +8,7 @@ metadata:
   example-task: "Our JSON codec and the order-book data structure only have a few hand-written example tests; add property-based tests that would actually catch bugs, and check whether the existing @given tests assert anything."
   resources: "references/property-patterns.md, references/background.md"
   status: "unverified"
-  verified-by: "Hypothesis settings reference, libFuzzer options and Python resource module docs read 2026-12-12"
+  basis: "Hypothesis settings reference, libFuzzer options and Python resource module docs read 2026-12-12"
   not-checked: "deadline defaults of Hypothesis versions other than the current docs; fast-check and jqwik timeout options; Atheris flag names"
 ---
 # Write property-based tests

@@ -10,6 +10,6 @@ Two-part moving-day SOP: Houseplant prep & packing steps + Aquarium breakdown, f
 - Move takes >4–6 hours in winter: place hand-warmers wrapped in a towel (never touching bags directly!) inside the insulated fish cooler, use a battery-powered air pump in buckets and wrap plants in double kraft paper sleeves.
 - New home's tap water has very different pH/hardness: test new tap water first, use saved old tank water for initial fill and perform gradual 15–20 % water changes over 2 weeks so fish adjust without osmotic shock.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Royal Horticultural Society (RHS), Moving Houseplants & Temperature Protection (rhs.org.uk)
 - Aquarium Co-Op / Practical Fishkeeping, How to Move an Aquarium Safely (aquariumcoop.com)

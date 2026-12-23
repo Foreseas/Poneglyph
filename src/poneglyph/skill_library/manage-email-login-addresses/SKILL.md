@@ -4,7 +4,7 @@ description: "use this when signing in to an online service or account by email 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, account-login, email-address, password-reset, accounts, troubleshooting"
   example-task: "Find out which email address is linked to an online shop account before resetting the password."

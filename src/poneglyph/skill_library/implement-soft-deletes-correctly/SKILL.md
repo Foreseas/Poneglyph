@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "soft-delete, deleted-at, partial-index, unique-constraint, archiving, gdpr, orm"
   example-task: "We added deleted_at to users; now a deleted user's email blocks re-registration and some reports still count deleted users. Fix the design."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

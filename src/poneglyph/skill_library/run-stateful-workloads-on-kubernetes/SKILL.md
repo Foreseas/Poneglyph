@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "statefulset, persistent-volumes, kubernetes-storage, headless-service, operators, pvc, stateful"
   example-task: "We want to run a 3-node Redis cluster and PostgreSQL in our Kubernetes cluster. What do we need to get right?"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -4,7 +4,7 @@ description: "use this when hardening a web app's HTTP Content-Security-Policy (
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, security, csp, web, headers"
   example-task: "Replace unsafe-inline in a web app's Content-Security-Policy header with SHA-256 script/style hashes and roll it out safely via Report-Only mode first."

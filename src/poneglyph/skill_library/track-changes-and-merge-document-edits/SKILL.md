@@ -4,7 +4,7 @@ description: "use this when collaborating on a Word, LibreOffice Writer or Googl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, track-changes, document-review, collaboration, versioning, word"
   example-task: "Combine feedback from three reviewers who edited separate copies of a contract draft."

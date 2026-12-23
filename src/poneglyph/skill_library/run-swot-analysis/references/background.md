@@ -11,6 +11,6 @@ A 2×2 grid with ranked, evidenced items, a TOWS table with strategies, and 2–
 - Group disagreement: vote on ranking, record minority views.
 - Too broad scope: split into separate SWOTs.
 
-## Sources (checked 2026-12-17)
+## Sources
 - MindTools, SWOT analysis (mindtools.com)
 - Weihrich 1982, The TOWS matrix, Long Range Planning 15(2)

@@ -4,7 +4,7 @@ description: "use this when you write or review a business plan or one-page plan
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, business-plan, startup, financial-plan, break-even, founding"
   example-task: "Draft a business plan for opening a small coffee roastery with a shop."

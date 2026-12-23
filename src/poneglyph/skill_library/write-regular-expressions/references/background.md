@@ -11,7 +11,7 @@ The regex with flavour noted, explanation of parts, and test table (input | expe
 - Slow on large input: check for backtracking, use atomic groups or RE2.
 - Unicode issues: enable Unicode flags.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Python documentation, re module (docs.python.org/3/library/re.html)
 - MDN, regular expressions guide (developer.mozilla.org)
 - RE2 syntax (github.com/google/re2/wiki/Syntax)

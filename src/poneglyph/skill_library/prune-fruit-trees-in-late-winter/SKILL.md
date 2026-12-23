@@ -4,7 +4,7 @@ description: "use this when you need to prune apple or pear trees during dormanc
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, pruning, fruit-trees, orchard, winter-garden"
   example-task: "Restore an overgrown 15-year-old apple tree over 3 winters without triggering masses of water sprouts."

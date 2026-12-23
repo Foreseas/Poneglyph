@@ -11,7 +11,7 @@ Bounded 30s `perf.data` capture, rendered interactive `cpu.svg`, and top 3 wide-
 - `perf.data` grows huge under `--call-graph dwarf`—lower frequency (`-F 49`), shorten duration (`sleep 10`), or switch to frame-pointer builds (`-g`).
 - Process is idle (0% CPU) while latency is high—switch to off-CPU profiling (`perf sched` or `bpftrace` offcputime) because on-CPU flame graphs only see running threads.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Brendan Gregg CPU Flame Graphs Guide and Scripts: https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html
 - Linux Kernel `perf-record(1)` Man Page: https://man7.org/linux/man-pages/man1/perf-record.1.html
 - Ubuntu Performance Profiling with Frame Pointers Documentation: https://ubuntu.com/blog/ubuntu-performance-engineering-with-frame-pointers-by-default

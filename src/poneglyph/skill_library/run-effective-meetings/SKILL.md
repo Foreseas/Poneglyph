@@ -4,7 +4,7 @@ description: "use this when you plan, facilitate or improve a live discussion or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, meetings, facilitation, agenda, decisions, teamwork"
   example-task: "Plan and facilitate a 45-minute decision meeting about a new supplier."

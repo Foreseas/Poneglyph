@@ -4,7 +4,7 @@ description: "use this when capturing steady, flicker-free supplemental video cl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "media, video, smartphone, filmmaking, b-roll"
   example-task: "Shoot 10 stable 5-second horizontal B-roll clips of a coffee roaster using locked AE/AF and consistent frame rate."

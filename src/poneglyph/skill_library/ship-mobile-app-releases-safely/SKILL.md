@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "mobile-release, staged-rollout, forced-update, app-store, play-console, backward-compatibility, feature-flags"
   example-task: "A bad app release crashed on launch for 30% of Android users and we could not roll back. Design a safer release process."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

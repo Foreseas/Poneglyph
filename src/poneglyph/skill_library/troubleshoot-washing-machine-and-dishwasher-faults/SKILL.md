@@ -4,7 +4,7 @@ description: "use this when a washing machine or dishwasher stops draining, fail
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, appliances, troubleshooting, maintenance, repair, diy"
   example-task: "Diagnose a front-load washing machine showing a drain error code and standing water inside the drum."

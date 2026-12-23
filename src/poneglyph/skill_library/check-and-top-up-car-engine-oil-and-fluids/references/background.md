@@ -10,6 +10,6 @@ Levels found, fluids added, specs, warnings.
 - Red oil-pressure warning: stop safely immediately, engine off.
 - Milky oil or coolant: possible head gasket issue; workshop.
 
-## Sources (checked 2026-12-21)
+## Sources
 - ADAC, Ölstand prüfen (adac.de)
 - ACEA European Oil Sequences (acea.auto)

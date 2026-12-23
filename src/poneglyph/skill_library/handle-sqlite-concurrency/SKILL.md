@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "sqlite, database-is-locked, wal-mode, busy-timeout, begin-immediate, concurrency, embedded-db"
   example-task: "Our Flask app on SQLite throws 'database is locked' under a handful of concurrent requests. Make it reliable."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

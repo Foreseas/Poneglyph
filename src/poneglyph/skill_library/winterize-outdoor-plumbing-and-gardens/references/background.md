@@ -10,6 +10,6 @@ Autumn winterization checklist grouped by plumbing, drainage/gutters, garden/pla
 - Outdoor faucet has no interior shutoff valve: install an insulated foam faucet cover outdoors and keep adjacent indoor space heated, or schedule a plumber to add an interior isolation valve.
 - Pipe already froze before winterizing: switch to active frozen-pipe triage (see `prevent-frozen-water-pipes-in-winter` — shut off main supply if a leak/burst is suspected, keep powered heaters away from water, thaw safely or call a plumber).
 
-## Sources (checked 2026-12-20)
+## Sources
 - American Red Cross, Preventing and Thawing Frozen Pipes (redcross.org)
 - Royal Horticultural Society (RHS), Protecting plants from frost and winter care (rhs.org.uk)

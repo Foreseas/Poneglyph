@@ -4,7 +4,7 @@ description: "use this when a burst pipe, storm, leak, or burglary damages your 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, insurance, household, claims, documentation, water-damage"
   example-task: "Document a washing-machine hose leak that damaged laminate flooring and two cabinets, notify the insurer promptly, and assemble an itemized claim packet."

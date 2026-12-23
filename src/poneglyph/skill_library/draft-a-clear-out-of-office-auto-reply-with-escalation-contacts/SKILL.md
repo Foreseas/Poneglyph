@@ -4,7 +4,7 @@ description: "use this when setting up an email or chat out-of-office auto-respo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, email, out-of-office, workplace, handoff"
   example-task: "Write separate internal and external out-of-office email auto-replies with a confirmed backup contact and return date."

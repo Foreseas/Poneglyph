@@ -4,7 +4,7 @@ description: "use this when a burst pipe, overflowing appliance, roof leak or ne
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, water-damage, emergency, plumbing, insurance, maintenance"
   example-task: "Create an immediate first-60-minute emergency response and documentation checklist for a burst under-sink supply hose in a rented apartment."

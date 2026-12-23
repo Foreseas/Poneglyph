@@ -4,7 +4,7 @@ description: "use this when a metal-tooth or molded-plastic jacket/bag zipper cl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, clothing, zippers, repair, diy"
   example-task: "Tighten a worn metal YKK #5 winter-jacket zipper slider by 0.5 mm with needle-nose pliers so teeth interlock cleanly again."

@@ -4,7 +4,7 @@ description: "use this when choosing travel insurance for a holiday or business 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, travel-insurance, health-insurance-abroad, trip-cancellation, comparison, consumer"
   example-task: "Compare travel insurance options for a family trip to the USA for three weeks."

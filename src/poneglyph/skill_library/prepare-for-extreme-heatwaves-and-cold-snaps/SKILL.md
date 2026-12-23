@@ -4,7 +4,7 @@ description: "use this when preparing a household and vulnerable relatives for s
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, weather, safety, heatwave, winter, preparedness"
   example-task: "Create an apartment heatwave survival plan (without A/C) and emergency red-flag card for an elderly parent living on a top floor."

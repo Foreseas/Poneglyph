@@ -16,7 +16,7 @@ Schema fields, parsing rules with the library call, display rules, verification 
 - Numbers with letters (vanity numbers): convert keypad letters before parsing or reject with a hint.
 - Fax-only or shared numbers in B2B: store a type field; do not send SMS.
 
-## Sources (checked 2026-12-17)
+## Sources
 - ITU-T E.164 (11/2010).
 - google/libphonenumber README and FAQ.
 - IETF RFC 3966.

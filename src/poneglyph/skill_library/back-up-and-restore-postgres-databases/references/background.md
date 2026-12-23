@@ -11,7 +11,7 @@ The chosen strategy with schedule and retention, exact commands or tool configur
 - Restore fails on missing roles or extensions: restore globals first and install the same extension versions.
 - Dump of a huge database takes hours and blocks migrations: switch to physical backups or run pg_dump against a replica.
 
-## Sources (checked 2026-12-14)
+## Sources
 - PostgreSQL documentation, Chapter Backup and Restore (SQL dump, continuous archiving and PITR).
 - PostgreSQL reference pages: pg_dump, pg_dumpall, pg_restore, pg_basebackup, pg_combinebackup, pg_verifybackup.
 - PostgreSQL 17 release notes (incremental backup).

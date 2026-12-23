@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "windows-service, sc-exe, usewindowsservice, task-scheduler, service-accounts, dotnet, windows"
   example-task: "Turn our .NET 8 worker into a Windows Service that restarts on failure, runs with least privilege, and logs to the Event Log."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

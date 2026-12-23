@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "http-redirect, 307, 308, authorization-header, ssrf, http-client, follow-redirects"
   example-task: "Our client sends a bearer token, gets a 302 to a CDN on another host, and the token leaks to the CDN logs. Also POSTs turn into GETs after redirects. Fix both."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

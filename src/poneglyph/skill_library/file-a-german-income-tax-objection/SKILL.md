@@ -4,7 +4,7 @@ description: "use this when a German income tax assessment notice (Einkommensteu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, tax, einspruch, finanzamt, elster"
   example-task: "Your German Einkommensteuerbescheid omitted €1,200 of documented work-related expenses; file a timely Einspruch via ELSTER."

@@ -11,7 +11,7 @@ Consumer config with CooperativeStickyAssignor/KIP-848, bounded `max.poll.record
 - DLQ fills silently with thousands of records—alert on any DLQ message count > 0 and inspect error headers before running replay.
 - Strict per-key ordering required even on retries—do not divert individual records to an async retry topic if strict key order matters; pause the partition or fail fast to DLQ per business policy.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Apache Kafka Official Consumer Configuration Reference (`max.poll.interval.ms`, `partition.assignment.strategy`): https://kafka.apache.org/documentation/#consumerconfigs
 - Apache Kafka KIP-429 Incremental Rebalance Protocol (CooperativeStickyAssignor): https://cwiki.apache.org/confluence/display/KAFKA/KIP-429%3A+Kafka+Consumer+Incremental+Rebalance+Protocol
 - Confluent — Error Handling Patterns in Kafka (Retry Topics & Dead Letter Queues): https://www.confluent.io/blog/error-handling-patterns-in-kafka/

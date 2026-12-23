@@ -11,6 +11,6 @@ A setup plan (camera, framing, lights, mic, background), settings list, and pre-
 - Overheating phone: remove case, record shorter clips.
 - Low storage: check free space before recording.
 
-## Sources (checked 2026-12-18)
+## Sources
 - YouTube Help, recording and uploading guidance (support.google.com/youtube)
 - General videography lighting practice (three-point lighting)

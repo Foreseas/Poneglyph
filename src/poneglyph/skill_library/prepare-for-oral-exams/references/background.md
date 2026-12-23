@@ -10,6 +10,6 @@ Question list, schedule, mock results.
 - Blackout: breathe, restate the question.
 - Examiner moves topic: follow.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Dunlosky J. et al., Improving students' learning with effective learning techniques (Psychological Science in the Public Interest, 2013)
 - University exam regulations (Prüfungsordnung) of the institution

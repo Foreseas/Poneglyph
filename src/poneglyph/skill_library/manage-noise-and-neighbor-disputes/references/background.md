@@ -10,6 +10,6 @@ Disturbance log template, polite neighbor note, and formal escalation letter to 
 - Disturbance happens only at 2 a.m. and stops before authorities arrive: pair your detailed log with a co-signed neighbor witness entry.
 - Landlord ignores repeated logged complaints: consult a local tenants' association or mediation office before considering rent reduction or legal notice.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Deutscher Mieterbund (DE), Lärmbelästigung und Lärmprotokoll (mieterbund.de)
 - Citizens Advice (UK), Complaining about your neighbour (citizensadvice.org.uk)

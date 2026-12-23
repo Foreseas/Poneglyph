@@ -4,7 +4,7 @@ description: "use this when someone wants to find and cut wasted recurring charg
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, subscriptions, audit, recurring-costs, personal-finance, budgeting"
   example-task: "Audit all my recurring subscriptions from the past 12 months and cut unused spending by 50 euros a month."

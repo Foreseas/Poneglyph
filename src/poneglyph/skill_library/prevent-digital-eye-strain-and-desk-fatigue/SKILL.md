@@ -4,7 +4,7 @@ description: "use this when reducing dry eyes, blurred focus, headaches or neck/
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, eye-strain, ergonomics, screens, productivity, wellbeing"
   example-task: "Build a daily screen-hygiene, lighting adjustment and micro-break routine for an analyst experiencing afternoon eye dryness and headaches."

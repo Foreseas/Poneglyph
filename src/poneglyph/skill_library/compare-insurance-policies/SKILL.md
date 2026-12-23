@@ -4,7 +4,7 @@ description: "use this when comparing general non-life insurance offers such as 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, insurance, comparison, deductible, coverage, consumer"
   example-task: "Compare three personal liability insurance offers for a family."

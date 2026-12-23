@@ -4,7 +4,7 @@ description: "use this when organizing a community charity fundraiser, peer-to-p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "governance, nonprofit, fundraising, charity, events, transparency"
   example-task: "Plan a 3-week local youth-sports club donation drive targeting €5,000 with compliant German Spendenquittungen and transparent fee disclosure."

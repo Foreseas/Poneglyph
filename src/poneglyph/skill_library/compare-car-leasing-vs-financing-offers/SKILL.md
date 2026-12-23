@@ -4,7 +4,7 @@ description: "use this when deciding between leasing, auto financing (loan/ballo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, automotive, leasing, car-loan, comparison, budgeting"
   example-task: "Compare a 36-month €289/mo car lease (€3,000 down, 10,000 km/yr) against a 48-month 5.9 % APR loan on a €34,000 compact SUV."

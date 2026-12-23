@@ -8,7 +8,7 @@ metadata:
   example-task: "We're about to ship a rewritten checkout pricing engine; plan a rollout that starts with a small slice of users, tells us automatically if it's worse than the old one, and lets us turn it off in seconds."
   resources: "references/rollout-math.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (canary arithmetic, rule of three, Google SRE canarying); Argo Rollouts and Flagger behaviour from general knowledge, not re-read in this pass"
+  basis: "previous library text (canary arithmetic, rule of three, Google SRE canarying); Argo Rollouts and Flagger behaviour from general knowledge, not re-read in this pass"
   not-checked: "current Argo Rollouts and Flagger analysis field names"
 ---
 

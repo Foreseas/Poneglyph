@@ -11,6 +11,6 @@ The recommendation with link, variant details, stock status, seller, price and c
 - Page shows conflicting data: trust the specification table and flag the conflict.
 - Price changes after checking: state the check time.
 
-## Sources (checked 2026-12-17)
+## Sources
 - General operational and practitioner experience
 - EU Omnibus Directive 2019/2161 on marketplace transparency (seller identity, ranking) (eur-lex.europa.eu)

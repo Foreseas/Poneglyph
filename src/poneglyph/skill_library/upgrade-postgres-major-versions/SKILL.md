@@ -3,9 +3,9 @@ name: upgrade-postgres-major-versions
 description: "use this when moving PostgreSQL to a new major release. Choose pg_upgrade or a logical subscriber, rehearse compatibility checks, fence writes, synchronize sequences and define the rollback boundary."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "postgresql-upgrade, pg-upgrade, logical-replication, rollback, wal"
   example-task: "Move a PostgreSQL 16 database to 18 with a short outage and a fallback before writes resume."

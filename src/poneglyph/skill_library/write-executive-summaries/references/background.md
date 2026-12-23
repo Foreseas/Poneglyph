@@ -10,6 +10,6 @@ One-page summary with the six parts above; optionally a one-line email version (
 - No clear recommendation is possible: summarize the decision options, the deciding criterion and what information would settle it, with a date.
 - Audience mixed (board plus specialists): keep the summary for the board and move details to an appendix.
 
-## Sources (checked 2026-12-13)
+## Sources
 - US Army Regulation 25-50, Preparing and Managing Correspondence (bottom line up front in Army writing).
 - Barbara Minto, The Pyramid Principle (answer first, grouped supporting arguments).

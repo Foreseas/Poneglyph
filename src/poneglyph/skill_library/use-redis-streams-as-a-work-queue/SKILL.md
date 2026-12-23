@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "redis-streams, consumer-groups, xautoclaim, work-queue, xack, job-queue, redis"
   example-task: "Jobs disappear when a worker crashes mid-processing with our BRPOP queue. Move to Redis Streams with crash recovery."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

@@ -3,9 +3,9 @@ name: write-in-warm-conversational-tone
 description: "use this when text should sound human, friendly and personal: community updates, customer support replies, welcome and thank-you messages, apologies, app microcopy, team announcements, blog posts in a personal voice. Covers voice vs tone, matching the reader's emotional state, contractions and direct address, concrete empathy, apologies and when humor or emoji hurt. Not for formal correspondence or sales pressure (sibling tones: formal business, persuasive)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "writing-tone"
   variant: "casual"
   resources: "references/background.md"

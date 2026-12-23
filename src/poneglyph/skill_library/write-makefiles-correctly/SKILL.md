@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "make, makefile, gnu-make, task-runner, phony, build-automation, cli"
   example-task: "Our Makefile's 'test' target does nothing when a test directory exists, cd in one line does not apply to the next, and errors in pipes are ignored. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

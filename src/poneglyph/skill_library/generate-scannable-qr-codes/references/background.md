@@ -15,7 +15,7 @@ The payload (exact text), settings (error correction, quiet zone, size), the gen
 - Payment app rejects EPC code: check line order, empty lines for unused optional fields, amount format, both reference fields filled, trailing spaces.
 - Payload too long for the chosen size: shorten the URL or increase the printed size.
 
-## Sources (checked 2026-12-17)
+## Sources
 - ISO/IEC 18004:2015.
 - European Payments Council, EPC069-12 v3.1 (page fetched 2026-12-17).
 - ZXing project documentation on barcode contents.

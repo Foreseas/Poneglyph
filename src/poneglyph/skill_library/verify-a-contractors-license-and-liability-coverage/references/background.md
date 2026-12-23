@@ -11,7 +11,7 @@ Vetting checklist with verified active license URL/screenshot, confirmed active 
 - Subcontractors will do part of the job—confirm in writing that the prime contractor's coverage extends to subs or collect COIs for each sub.
 - Contractor pressures you for a same-day cash discount—treat high-pressure tactics as a red flag and obtain at least two competing written bids.
 
-## Sources (checked 2026-12-23)
+## Sources
 - FTC Consumer Advice How to Avoid a Home Improvement Scam: https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam
 - CSLB (California Contractors State License Board) Hiring a Contractor Checklist: https://www.cslb.ca.gov/Consumers/Hire_A_Contractor/
 - German Craft Regulation (Handwerksordnung — § 1 HwO): https://www.gesetze-im-internet.de/hwo/__1.html

@@ -3,9 +3,9 @@ name: write-linkedin-posts
 description: "use this when writing a LinkedIn post or company page update: professional insight, launch, hiring, case study, lessons learned or event recap. Covers the hook before the see-more cut, length limits, paragraphing, links, hashtags, mentions, images, document posts, alt text and disclosure of paid or affiliate content. Not for X threads, direct prospecting or newsletters (sibling channels: X thread, cold outreach email, email newsletter)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "marketing-channel"
   variant: "linkedin"
   variant-default: "true"

@@ -4,7 +4,7 @@ description: "use this when setting up or checking a desk workplace at home or i
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, ergonomics, workstation, desk-setup, home-office, posture"
   example-task: "Check my home office setup: laptop on a kitchen table, neck pain after two hours."

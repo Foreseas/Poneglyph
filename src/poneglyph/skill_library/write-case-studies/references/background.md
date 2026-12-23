@@ -11,6 +11,6 @@ Case study draft with headline options, at-a-glance box, sections, quotes and a 
 - No hard numbers: use qualitative results and time saved estimates confirmed by the customer.
 - Legal or compliance review needed (finance, health): plan time for it.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Directive 2005/29/EC on unfair commercial practices (eur-lex.europa.eu)
 - Content Marketing Institute, case study guidance (contentmarketinginstitute.com)

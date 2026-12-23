@@ -4,7 +4,7 @@ description: "use this when facing a layoff, dismissal notice or mutual terminat
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "careers, termination, severance, layoff, employment, negotiation"
   example-task: "Create an immediate 72-hour action checklist and severance negotiation worksheet after receiving a German Aufhebungsvertrag offer."

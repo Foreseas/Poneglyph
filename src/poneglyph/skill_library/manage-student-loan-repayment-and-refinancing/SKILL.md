@@ -4,7 +4,7 @@ description: "use this when planning repayment of public or private student loan
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, student-loans, debt, repayment, education, budgeting"
   example-task: "Evaluate whether to pay off a €10,000 German BAföG loan as a lump sum for the statutory early-repayment discount vs keeping monthly installments."

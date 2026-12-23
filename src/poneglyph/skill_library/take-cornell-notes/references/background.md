@@ -11,5 +11,5 @@ A template and completed notes with cue column, notes and summary, plus a review
 - Digital handwriting: use apps that support split layouts.
 - Too dense: use one page per subtopic.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Cornell University Learning Strategies Center, The Cornell Note-taking System (lsc.cornell.edu)

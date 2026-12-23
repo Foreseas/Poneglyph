@@ -4,7 +4,7 @@ description: "use this when a team or leadership group needs to choose between 2
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, writing, decision-making, leadership, memos, strategy"
   example-task: "Your leadership team has debated two pricing models across three meetings with no conclusion; write a 1-page decision memo that gets a clear yes/no in 15 minutes."

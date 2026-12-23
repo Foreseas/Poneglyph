@@ -4,7 +4,7 @@ description: "use this when you plan, brief or review sponsored social media con
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, influencer, disclosure, sponsored-content, creator, social-media"
   example-task: "Write a creator brief for a gifted-product campaign and the disclosure rules the creators must follow."

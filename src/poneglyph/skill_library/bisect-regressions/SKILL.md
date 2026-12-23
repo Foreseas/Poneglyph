@@ -8,7 +8,7 @@ metadata:
   example-task: "The export endpoint worked in v2.3 and returns a 500 on main, about 600 commits later; find which change broke it and prove it."
   resources: "references/search-recipes.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (git bisect run exit-code semantics); git options from general knowledge of the git-bisect manual, not re-read in this pass"
+  basis: "previous library text (git bisect run exit-code semantics); git options from general knowledge of the git-bisect manual, not re-read in this pass"
   not-checked: "behaviour in git versions older than 2.29"
 ---
 

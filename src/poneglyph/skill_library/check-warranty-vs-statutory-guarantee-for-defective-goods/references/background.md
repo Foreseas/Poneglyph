@@ -10,6 +10,6 @@ A concise written defect notice to the seller citing statutory remedy, deadline,
 - Seller demands original retail box: politely point out that statutory defect claims require proof of purchase, not original cardboard packaging.
 - Seller refuses statutory remedy: escalate to your national consumer protection agency, European Consumer Centre (ECC-Net), or card chargeback if applicable.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Your Europe (EU): Guarantees, cancelling and returning your purchases (https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_en.htm)
 - Bürgerliches Gesetzbuch (BGB) § 475d & Dell Swollen Battery Safety Guidance (https://www.gesetze-im-internet.de/bgb/__475d.html ; https://www.dell.com/support/kbdoc/en-us/000128491/swollen-battery-information-and-guidance)

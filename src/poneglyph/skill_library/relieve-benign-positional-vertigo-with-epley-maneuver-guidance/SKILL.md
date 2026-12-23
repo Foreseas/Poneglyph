@@ -4,7 +4,7 @@ description: "use this when a clinician has diagnosed posterior-canal BPPV (beni
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, vertigo, bppv, self-care, neurology, recovery"
   example-task: "Your doctor confirmed right-ear BPPV after brief spinning spells when rolling over in bed; follow the exact 30-second-per-position Epley sequence safely."

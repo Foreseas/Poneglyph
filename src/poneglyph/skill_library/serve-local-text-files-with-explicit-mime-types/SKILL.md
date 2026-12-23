@@ -4,7 +4,7 @@ description: "use this when serving custom-extension text files (such as `.pine`
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, http, mime-types, python, local-dev, web"
   example-task: "Python's `http.server` serves `indicator.pine` as `application/octet-stream`, triggering a browser download instead of letting you view or copy the script."

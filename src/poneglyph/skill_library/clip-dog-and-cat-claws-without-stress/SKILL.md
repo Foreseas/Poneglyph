@@ -4,7 +4,7 @@ description: "use this when trimming an indoor dog's or cat's overgrown claws sa
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dog-care, cat-care, grooming, claws"
   example-task: "Trim the sharp tips off a nervous dog's or cat's claws calmly without hitting the blood vessel inside."

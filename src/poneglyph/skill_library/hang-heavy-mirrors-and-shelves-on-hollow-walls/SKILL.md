@@ -4,7 +4,7 @@ description: "use this when mounting heavy mirrors, floating shelves, cabinets o
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy-repair, mounting, drywall, safety"
   example-task: "Mount a 12 kg framed mirror securely onto a hollow drywall partition using the right stud screws or toggle anchors."

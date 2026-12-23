@@ -10,7 +10,7 @@ Sequence table (email # | delay | subject options | goal | outline | primary CTA
 - High unsubscribe on Email 2+: check whether expectations matched the opt-in page.
 - Low delivery: verify sender authentication (see configure-email-sender-authentication).
 
-## Sources (checked 2026-12-20)
+## Sources
 - FTC, CAN-SPAM Act compliance guide (ftc.gov)
 - GDPR Art. 7 consent and withdrawal (eur-lex.europa.eu)
 - GitHub coreyhaines31/marketingskills emails (idea only, rewritten)

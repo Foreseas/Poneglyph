@@ -11,6 +11,6 @@ Edited image plus a list of adjustments with values, and export settings.
 - Strong colour cast: check white balance first.
 - Banding: edit from RAW or higher bit depth.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Adobe Lightroom Classic Help, adjust image tone and color (helpx.adobe.com)
 - darktable user manual (docs.darktable.org)

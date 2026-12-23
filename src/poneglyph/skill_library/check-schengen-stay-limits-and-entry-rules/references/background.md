@@ -16,7 +16,7 @@ Stays table, the window calculation for the critical day, verdict with latest ex
 - Unclear past dates (no stamps, EES not yet active then): reconstruct from tickets and keep proof.
 - Long-stay plans: refer to the national visa of the destination country.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Regulation (EU) 2016/399, Art. 6, EUR-Lex.
 - European Commission, short-stay calculator (Home Affairs).
 - travel-europe.europa.eu pages on EES and ETIAS (fetched 2026-12-17).

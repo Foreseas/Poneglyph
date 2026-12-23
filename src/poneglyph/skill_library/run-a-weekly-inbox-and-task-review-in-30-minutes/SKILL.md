@@ -4,7 +4,7 @@ description: "use this when running a repeatable 30-minute end-of-week reset acr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, weekly-review, task-management, inbox, planning"
   example-task: "Complete a focused 30-minute Friday afternoon review to clear loose notes, check next week's calendar, and pick 3 priorities."

@@ -4,7 +4,7 @@ description: "use this when editing photos to correct brightness, contrast, whit
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, photo-editing, exposure, white-balance, histogram, color-correction"
   example-task: "Fix an underexposed indoor photo with a yellow colour cast."

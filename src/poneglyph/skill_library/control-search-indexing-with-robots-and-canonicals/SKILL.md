@@ -3,9 +3,9 @@ name: control-search-indexing-with-robots-and-canonicals
 description: "use this when deciding how search engines crawl and index a website: robots.txt versus noindex (blocking crawling does not remove pages from results), X-Robots-Tag for PDFs and files, removing pages quickly, sitemap limits and which fields search engines ignore, rel=canonical for duplicates and parameters, hreflang for language versions, protecting staging sites, and redirects or 404/410 for moved and deleted pages. Not for writing page copy (write-landing-page-copy) or speed work (optimize-largest-contentful-paint)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "seo, technical-seo, robots-txt, noindex, x-robots-tag, sitemap, canonical, hreflang, crawling, indexing, search-console"
   example-task: "Our staging site and old PDF price lists show up in Google even though robots.txt disallows them; fix indexing for staging, PDFs and the URL parameters of the shop."

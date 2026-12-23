@@ -11,6 +11,6 @@ Week-by-week table (week | sessions | duration | intensity | notes), intensity g
 - Pain or injury: rest and seek assessment.
 - No time: short sessions count too.
 
-## Sources (checked 2026-12-18)
+## Sources
 - WHO guidelines on physical activity and sedentary behaviour (2020) (who.int)
 - CDC, adult activity guidelines (cdc.gov/physical-activity)

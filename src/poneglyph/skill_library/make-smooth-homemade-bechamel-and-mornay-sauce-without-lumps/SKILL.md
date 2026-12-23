@@ -4,7 +4,7 @@ description: "use this when cooking a classic French béchamel white sauce (or c
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, cooking, sauces, french, fundamentals, cheese"
   example-task: "Your lasagna béchamel turned lumpy and your cheese sauce split into grainy curds; fix the roux ratio, milk addition, and off-heat cheese melt."

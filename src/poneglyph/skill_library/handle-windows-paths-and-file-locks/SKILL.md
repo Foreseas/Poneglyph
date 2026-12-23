@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "windows-files, max-path, sharing-violation, file-locks, long-paths, cross-platform, dotnet"
   example-task: "Our .NET build tool fails on Windows with 'The process cannot access the file because it is being used by another process' and with paths longer than 260 characters. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

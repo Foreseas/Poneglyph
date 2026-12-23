@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "s3, presigned-url, object-storage, bucket-policy, block-public-access, uploads, aws"
   example-task: "Users upload avatars directly to S3 via presigned PUT; attackers uploaded 2 GB HTML files that render on our bucket domain. Lock it down."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

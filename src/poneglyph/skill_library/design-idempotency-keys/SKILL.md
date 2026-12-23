@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Checkout POSTs /charges; clients retry on timeout and we double-charge. Add Idempotency-Key handling with scoped dedup store, payload fingerprint, 24h response replay, 409 while in flight, and 422 on key reuse with different body."
   resources: "references/idempotency-key-tables.md, references/idempotent-operations.md, references/background.md"
-  status: "verified"
-  verified-by: "Stripe idempotent requests docs and IETF draft-ietf-httpapi-idempotency-key-header-07 read 2026-12-12; lease and fencing rules are engineering guidance, not from those sources; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  basis: "Stripe idempotent requests docs and IETF draft-ietf-httpapi-idempotency-key-header-07 read 2026-12-12; lease and fencing rules are engineering guidance, not from those sources; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "fenced reclaim not run against a real database; payment provider lookup APIs other than the documented key behaviour; broker-specific delivery id semantics"
 ---
 # Design idempotency keys

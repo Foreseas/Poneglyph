@@ -4,7 +4,7 @@ description: "use this when a marketing launch, event, client delivery, hiring c
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, operations, management, postmortem, process-improvement, teamwork"
   example-task: "Facilitate a 45-minute blameless postmortem after an event registration email went out with a broken link, producing a pre-send checklist and clear sign-off owner."

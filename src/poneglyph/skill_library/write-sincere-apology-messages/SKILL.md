@@ -4,7 +4,7 @@ description: "use this when you need to write a professional or personal apology
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, apology, accountability, writing, conflict-resolution, service"
   example-task: "Write an apology email to a client after sending them the wrong draft file and missing the review call."

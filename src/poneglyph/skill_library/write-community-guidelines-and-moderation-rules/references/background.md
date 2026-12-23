@@ -10,6 +10,6 @@ Member-facing guidelines (1 page), internal moderator playbook with enforcement 
 - Legal/safety emergency (credible threat, illegal material): remove immediately, preserve evidence as required and report to platform/authorities.
 - Rule grey area: update the guideline after resolving the case.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Contributor Covenant Code of Conduct (contributor-covenant.org)
 - Mozilla Community Participation Guidelines (mozilla.org/about/governance/policies/participation)

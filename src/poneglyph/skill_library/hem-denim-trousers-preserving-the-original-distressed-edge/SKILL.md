@@ -4,7 +4,7 @@ description: "use this when shortening blue jeans on a home sewing machine while
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "crafts, sewing, denim, tailoring, clothing"
   example-task: "Shorten a pair of raw-edge selvedge or washed denim jeans by 5 cm while keeping the factory worn bottom hem."

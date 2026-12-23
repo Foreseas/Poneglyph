@@ -4,7 +4,7 @@ description: "use this when preserving fresh seasonal vegetables (green beans, b
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, food-preservation, freezing, blanching, vegetables"
   example-task: "You harvested 2 kg of fresh green beans and want to freeze them properly so they stay crisp and bright green all winter."

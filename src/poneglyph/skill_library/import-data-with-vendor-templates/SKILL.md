@@ -4,7 +4,7 @@ description: "use this when importing records such as transactions, contacts, pr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "data, data-import, templates, csv, spreadsheet, migration"
   example-task: "Import a year of transactions into an accounting app after its API sync failed."

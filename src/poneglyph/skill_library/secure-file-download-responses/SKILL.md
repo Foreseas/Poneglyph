@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "file-download, content-disposition, rfc6266, content-type, nosniff, sandbox-domain"
   example-task: "Downloads use Content-Disposition: attachment; filename=\" + original_name + \"; names with quotes, umlauts and newlines break or inject headers. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

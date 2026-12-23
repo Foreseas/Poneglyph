@@ -10,6 +10,6 @@ Flush, smoothly sanded, primed wall repairs blended seamlessly into the surround
 - Patch shrinks inward leaving a dimple after drying: apply a second thin skim coat, let dry, and feather-sand.
 - Touch-up paint looks slightly brighter than the aged wall: feather the paint lightly with a mini roller or repaint corner-to-corner on that wall plane.
 
-## Sources (checked 2026-12-23)
+## Sources
 - BAuA: Informationsportal Asbest FAQ — Putze, Spachtelmassen und Fliesenkleber (https://www.baua.de/DE/Themen/Chemikalien-Biostoffe/Gefahrstoffe/Informationsportal-Asbest/FAQ/Asbest-FAQ)
 - US EPA: Lead Renovation, Repair and Painting Program (https://www.epa.gov/lead/lead-renovation-repair-and-painting-program)

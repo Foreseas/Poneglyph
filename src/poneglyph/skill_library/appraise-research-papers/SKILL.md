@@ -4,7 +4,7 @@ description: "use this when you read and assess a single scientific study or pap
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, critical-appraisal, scientific-paper, study-design, evidence, summary"
   example-task: "Assess a study claiming that a daily walk of 30 minutes halves the risk of depression."

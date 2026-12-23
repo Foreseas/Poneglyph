@@ -4,7 +4,7 @@ description: "use this when setting up or revising rules for an online community
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, community, moderation, guidelines, governance, online-groups"
   example-task: "Write clear community guidelines and a moderation escalation ladder for a 500-member hobby photography group."

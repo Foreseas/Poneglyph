@@ -4,7 +4,7 @@ description: "use this when managing practical administrative tasks after a fami
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, bereavement, estate, banking, subscriptions, checklists"
   example-task: "Organize the first 30 days of administrative cancellations (bank notification, utilities, phone, streaming, pension) for an executor handling a parent's estate."

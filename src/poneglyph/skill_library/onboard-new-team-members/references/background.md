@@ -10,6 +10,6 @@ Pre-boarding checklist, week-1 schedule, 30-60-90 milestone table, key-contacts 
 - Remote hire: ship hardware early, schedule informal virtual coffees and over-communicate norms.
 - Fast-changing role: review the 60/90-day goals at day 30 and adjust in writing.
 
-## Sources (checked 2026-12-20)
+## Sources
 - SHRM / CIPD employee onboarding guidance (shrm.org, cipd.org)
 - GitLab Handbook, team member onboarding (handbook.gitlab.com)

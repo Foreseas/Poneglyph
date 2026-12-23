@@ -4,7 +4,7 @@ description: "use this when screening freelance or contract project offers on jo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "careers, freelance, project-listings, contracting, job-boards, screening"
   example-task: "Screen 15 contract offers for a data engineer and remove duplicates and closed ones."

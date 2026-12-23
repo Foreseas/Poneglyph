@@ -4,7 +4,7 @@ description: "use this when organizing and recording formal board or association
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "governance, nonprofit, board-meetings, minutes, compliance, administration"
   example-task: "Prepare the notice packet, consent agenda and formal minutes template for a registered association's quarterly board meeting."

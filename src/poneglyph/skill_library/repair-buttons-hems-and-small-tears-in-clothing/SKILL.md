@@ -4,7 +4,7 @@ description: "use this when extending garment life with simple hand-sewing fixes
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, sewing, clothing-repair, mending, sustainability, diy"
   example-task: "Write a beginner hand-sewing guide to reattaching a coat button with a thread shank and fixing a dropped trouser hem invisibly."

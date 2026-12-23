@@ -4,7 +4,7 @@ description: "use this when wrapping round wheat-flour dumpling or gyoza wrapper
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, dumplings, cooking, asian-cooking, technique"
   example-task: "Fill and pleat 40 pork-and-cabbage gyoza cleanly with wet-edge sealing and air-free crescent bases ready for crispy pan-steaming."

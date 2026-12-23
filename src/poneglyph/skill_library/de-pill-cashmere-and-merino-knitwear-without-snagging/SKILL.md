@@ -4,7 +4,7 @@ description: "use this when cashmere, merino, or lambswool sweaters develop fuzz
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, wool, cashmere, clothing, laundry, textiles"
   example-task: "De-pill the underarms and hem of a 2-ply cashmere cardigan flat on a table using a cedar cashmere comb without pulling any threads."

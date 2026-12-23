@@ -10,7 +10,7 @@ Grooming date, brush/mat findings, tick count/location/removal date and bite-sit
 - Tiny dark mouthparts break off in the skin: leave them clean (do not dig deeply with needles—body usually sheds them like a splinter); monitor for swelling/infection and consult a vet if inflamed.
 - Hard-to-find dense mat pulls skin red/sore: stop brushing and have a professional groomer clip safely with guarded blades.
 
-## Sources (checked 2026-12-22)
+## Sources
 - CDC guide to preventing and removing ticks on pets (cdc.gov/ticks)
 - RSPCA dog/cat coat care and mat-prevention advice (rspca.org.uk)
 - Primary guidance reference: https://www.cdc.gov/ehrlichiosis/pdfs/fs-ehrlichiosisowners-508.pdf?hl=en_US#page=2

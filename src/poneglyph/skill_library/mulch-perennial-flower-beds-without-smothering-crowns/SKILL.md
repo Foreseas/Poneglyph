@@ -4,7 +4,7 @@ description: "use this when applying organic bark, leaf mold, or compost mulch a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, mulching, perennials, soil-health, landscaping"
   example-task: "Apply a 5–7 cm shredded bark mulch layer around perennial beds and young trees without creating mulch volcanoes."

@@ -11,6 +11,6 @@ A discussion guide, a screener, and after analysis a findings table: pattern | e
 - Personal data: store recordings securely and delete per consent.
 - Contradictory findings: segment the participants before concluding.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Nielsen Norman Group, user interviews 101 (nngroup.com/articles/user-interviews)
 - GOV.UK Service Manual, user research (gov.uk/service-manual/user-research)

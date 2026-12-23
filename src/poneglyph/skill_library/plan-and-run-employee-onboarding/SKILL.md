@@ -4,7 +4,7 @@ description: "use this when onboarding a new employee or long-term contractor fr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "management, onboarding, hr, teams, productivity, leadership"
   example-task: "Build a pre-boarding checklist, Week 1 schedule and 30-60-90 day onboarding plan for a new remote customer success manager."

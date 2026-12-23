@@ -3,9 +3,9 @@ name: choose-and-license-fonts-for-projects
 description: "use this when someone picks typefaces for a brand, logo, document template, presentation, print product, ebook, app or web project and needs to know whether the font licence allows that use: desktop, web, app, ebook and broadcast licences, embedding permission flags that decide PDF export, what the SIL Open Font License permits, free-for-personal-use traps, system and subscription fonts, self-hosting instead of loading from third-party font servers in the EU, plus readable sizes, line length, glyph coverage and pairing. Not for web font loading performance (load-web-fonts-efficiently)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "design, typography, font-licensing, schriftlizenz, open-font-license, webfont, pdf-embedding, typeface-pairing, corporate-design"
   example-task: "A startup bought a desktop licence for a commercial typeface for its logo and wants to use the same font online, in its mobile app and in PDF invoices. What is allowed?"

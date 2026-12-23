@@ -10,7 +10,7 @@ Pollen-season home plan: urban/rural ventilation schedule, evening bedroom routi
 - High pollen coincides with a summer heatwave and no A/C: install removable pollen-filter window screens so you can still cross-ventilate cool night air with far lower pollen entry.
 - Severe breathing difficulty, rapid worsening wheezing, blue lips or inability to speak full sentences: **call emergency services immediately**; for milder recurring seasonal wheezing/chest tightness, see a physician promptly to evaluate allergic asthma.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Deutscher Wetterdienst (DWD) & Stiftung Deutscher Polleninformationsdienst, Pollenflug-Vorhersage & Alltagstipps (dwd.de)
 - AAFA (Asthma and Allergy Foundation of America), Controlling Indoor Pollen Allergens (aafa.org)
 - Primary guidance reference: https://www.nhs.uk/symptoms/shortness-of-breath/

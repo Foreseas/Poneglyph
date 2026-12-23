@@ -11,6 +11,6 @@ A comparison table of offers (total price, excess, deposit, fuel, mileage, cance
 - Damage charge dispute: send photos and the return report; use the card's chargeback if needed.
 - Accident: police report and the rental company's emergency number.
 
-## Sources (checked 2026-12-17)
+## Sources
 - European Consumer Centres Network, car rental advice (eccnet.eu / evz.de)
 - ADAC, renting a car abroad and international driving permit (adac.de)

@@ -4,7 +4,7 @@ description: "use this when work thoughts keep intruding during evenings or morn
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, focus, habits, time-management, work-life-balance, planning"
   example-task: "You close your laptop at 6 pm still stressing about half-finished tasks and waste the first hour every morning deciding what to do; implement a 10-minute shutdown ritual."

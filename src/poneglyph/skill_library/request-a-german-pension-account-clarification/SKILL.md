@@ -4,7 +4,7 @@ description: "use this when reviewing your German statutory pension insurance re
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, pension, drv, kontenklaerung, social-security"
   example-task: "Your DRV Versicherungsverlauf shows a 4-year gap during university and missing child-rearing credits; file a Kontenklärung with DRV and verify the resulting Feststellungsbescheid."

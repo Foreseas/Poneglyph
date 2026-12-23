@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "jsonb, postgres-json, gin-index, jsonb-path-ops, expression-index, postgresql"
   example-task: "Queries filtering events by payload->>'customer_id' are slow on 50M rows, and a GIN index we added is not used. Fix the indexing."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

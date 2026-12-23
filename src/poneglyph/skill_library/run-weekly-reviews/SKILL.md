@@ -4,7 +4,7 @@ description: "use this when someone wants a regular weekly review routine to sta
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, weekly-review, task-management, planning, gtd, routine"
   example-task: "Set up a 45-minute Friday review routine for a freelancer with many small projects."

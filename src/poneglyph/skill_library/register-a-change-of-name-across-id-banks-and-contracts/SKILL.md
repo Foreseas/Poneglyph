@@ -4,7 +4,7 @@ description: "use this when changing your legal name after marriage, divorce, or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, name-change, documents, banking, travel, checklists"
   example-task: "Sequence every document and account update after a marriage name change so an upcoming international flight and bank cards stay usable."

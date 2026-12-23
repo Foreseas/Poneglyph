@@ -11,7 +11,7 @@ The HTML template (with inline styles), the plain-text version, and a test check
 - Gmail clipping: remove comments and redundant styles, minify.
 - Images missing: check absolute URLs and HTTPS.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Can I email (caniemail.com)
 - Google Workspace Admin Help / Gmail sender guidelines (support.google.com/a)
 - MJML documentation (documentation.mjml.io)

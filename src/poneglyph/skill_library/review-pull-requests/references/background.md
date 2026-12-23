@@ -11,6 +11,6 @@ Review comments grouped by file with severity labels, a summary comment (overall
 - Missing context: ask questions before assessing.
 - Disagreement persists: escalate to a tech lead or decide by ADR (write-architecture-decision-records).
 
-## Sources (checked 2026-12-17)
+## Sources
 - Google Engineering Practices, code review developer guide (google.github.io/eng-practices/review)
 - Conventional Comments (conventionalcomments.org)

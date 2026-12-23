@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "python-dependencies, uv, lockfile, pip-tools, poetry, virtualenv, reproducibility"
   example-task: "Our requirements.txt has unpinned packages and deploys break when a transitive dependency releases. Introduce locking."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

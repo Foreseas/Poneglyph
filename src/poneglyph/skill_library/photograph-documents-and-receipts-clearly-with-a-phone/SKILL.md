@@ -4,7 +4,7 @@ description: "use this when capturing paper contracts, tax receipts, IDs or book
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, scanning, documents, receipts, productivity"
   example-task: "Photograph a multi-page crumpled receipt and glossy contract straight-on without shadows or glare so OCR extracts clean text."

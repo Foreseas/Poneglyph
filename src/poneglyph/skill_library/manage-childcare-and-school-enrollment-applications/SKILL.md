@@ -4,7 +4,7 @@ description: "use this when applying for daycare, kindergarten (DE: Kita/Krippe)
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, childcare, school, enrollment, family, bureaucracy"
   example-task: "Build a 9-month daycare (Kita) search, municipal portal registration and document checklist for a 1-year-old in Germany."

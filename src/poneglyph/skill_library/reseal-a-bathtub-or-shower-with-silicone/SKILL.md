@@ -4,7 +4,7 @@ description: "use this when cracked, peeling, or mold-stained silicone caulk aro
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, diy, bathroom, silicone, caulking, plumbing-maintenance"
   example-task: "The silicone joint along your acrylic bathtub has blackened and separated; remove the old bead and apply a fresh watertight seal."

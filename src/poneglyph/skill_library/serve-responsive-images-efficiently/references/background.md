@@ -11,7 +11,7 @@ Rewritten markup for each image type on the page, the width ladder and formats t
 - Images inside JavaScript carousels: only the first slide should load eagerly; others lazy.
 - Art-directed crops with different aspect ratios: give each source its own width and height attributes (supported on source elements in current browsers).
 
-## Sources (checked 2026-12-14)
+## Sources
 - WHATWG HTML Standard: img, srcset, sizes, picture, loading attribute.
 - MDN: Responsive images; fetchpriority; link rel=preload with imagesrcset.
 - web.dev guidance on image performance, lazy loading and LCP.

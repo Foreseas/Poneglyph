@@ -11,7 +11,7 @@ A content outline with sources, a layout sketch (sections, charts, icons), and e
 - Mobile unreadable: simplify and enlarge type.
 - Licence unclear for icons: use openly licensed sets and credit.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Datawrapper Academy (academy.datawrapper.de)
 - Office for National Statistics, data visualisation guidance (service-manual.ons.gov.uk/data-visualisation)
 - W3C WAI, complex images and alt text (w3.org/WAI/tutorials/images)

@@ -10,6 +10,6 @@ Versioned event envelope, CI schema-compatibility gate, and documented expand-an
 - Unknown legacy consumer still depends on a deprecated field: inspect consumer group lag/offsets and schema-registry usage metrics before removing old fields.
 - Incompatible event lands on a topic: route to DLQ with schema version + error reason rather than infinite crash-loop retries.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Confluent Schema Registry Documentation, Schema Evolution and Compatibility Modes (https://docs.confluent.io/cloud/current/sr/fundamentals/schema-evolution.html)
 - Protocol Buffers Documentation, Language Guide (proto3) (https://protobuf.dev/programming-guides/proto3/)

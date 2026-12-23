@@ -4,7 +4,7 @@ description: "use this when coordinating a holiday, retreat or trip for 4–12 p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, group-travel, coordination, cost-splitting, itinerary, logistics"
   example-task: "Organise a 4-day mountain cabin trip for 8 friends without endless chat threads or money drama."

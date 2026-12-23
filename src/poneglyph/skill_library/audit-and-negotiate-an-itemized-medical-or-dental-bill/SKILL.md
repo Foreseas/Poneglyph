@@ -4,7 +4,7 @@ description: "use this when you receive an unexpectedly large hospital, doctor, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, healthcare, billing, negotiation, consumer, insurance"
   example-task: "Audit a surprise $1,850 outpatient medical bill by requesting itemized CPT codes, matching them to the insurer's EOB, and negotiating a 0% monthly payment plan."

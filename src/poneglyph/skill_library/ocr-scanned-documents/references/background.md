@@ -11,6 +11,6 @@ A searchable PDF and optionally a text file, plus a quality note (languages, pag
 - Encrypted PDF: decrypt with permission first.
 - Very large output: use `--optimize 2` or lower image resolution.
 
-## Sources (checked 2026-12-18)
+## Sources
 - OCRmyPDF documentation (ocrmypdf.readthedocs.io)
 - Tesseract OCR documentation (tesseract-ocr.github.io)

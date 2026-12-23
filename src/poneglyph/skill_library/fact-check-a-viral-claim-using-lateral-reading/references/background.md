@@ -11,7 +11,7 @@ A short verification note containing the exact claim, verdict (Confirmed / Missi
 - Original page was deleted—check Wayback Machine (`web.archive.org`) or official press archives before concluding it never existed.
 - Source is behind a paywall—check institutional summaries, official press releases, or library access instead of citing an unread headline.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Digital Inquiry Group — Intro to Lateral Reading Lesson: https://cor.inquirygroup.org/curriculum/lessons/intro-to-lateral-reading/
 - IFCN — Code of Principles (June 2025): https://poynter.org/wp-content/uploads/2025/06/ifcn-cop-june-2025-final.pdf#page=4
 - First Draft Essential Guide to Verifying Online Information: https://firstdraftnews.org/long-form-article/verifying-online-information/

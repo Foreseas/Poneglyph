@@ -4,7 +4,7 @@ description: "use this when checking a filled-in government, registration, permi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "legal, government-forms, compliance, verification, administration, checklist"
   example-task: "Review a completed business registration form against the official statutory template before filing."

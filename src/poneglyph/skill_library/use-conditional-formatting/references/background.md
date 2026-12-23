@@ -11,7 +11,7 @@ Rule list (applies to | rule/formula | format | order) and a short test with sam
 - Highlights shifted by one row: the selection started at a different row than the formula assumes.
 - Sheets vs Excel differences: Sheets custom formulas use the same syntax but no 'Stop If True'; order rules carefully.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Support, use formulas to apply conditional formatting (support.microsoft.com)
 - Google Docs Editors Help, use conditional formatting rules (support.google.com/docs)
 - LibreOffice Help, Conditional Formatting (help.libreoffice.org)

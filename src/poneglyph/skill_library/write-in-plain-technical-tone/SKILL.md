@@ -3,9 +3,9 @@ name: write-in-plain-technical-tone
 description: "use this when text must be plain, precise and easy to act on: instructions, how-to guides, help articles, policies, requirements, release notes, internal documentation or explanations for non-experts. Covers plain-language rules, must vs shall, consistent terms, procedure steps, numbers and units. Not for selling, friendly community messages or formal correspondence (sibling tones: persuasive, warm conversational, formal business)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "writing-tone"
   variant: "technical"
   variant-default: "true"

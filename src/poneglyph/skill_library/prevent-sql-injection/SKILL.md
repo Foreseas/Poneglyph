@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Flask reporting API builds queries with f-strings for the sort column and date range, an admin search passes request.GET straight into Django's User.objects.filter(**params), a Node login checks connection.query('... AND password = ?', [req.body.password]) with the mysql package, and a nightly job re-uses stored usernames in string-built UPDATE statements. A pen test found a time-based blind SQL injection in the report endpoint. Find every injection path, fix each by the kind of SQL slot it fills, and add tests and database permissions that would have caught or contained it."
   resources: "references/sqli-tables.md, references/background.md"
-  status: "verified"
-  verified-by: "OWASP SQL Injection Prevention and Error Handling cheat sheets read 2026-12-12; earlier local driver measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  basis: "OWASP SQL Injection Prevention and Error Handling cheat sheets read 2026-12-12; earlier local driver measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "driver and ORM behaviour not re-measured after October 2026 versions"
 ---
 # Prevent SQL injection

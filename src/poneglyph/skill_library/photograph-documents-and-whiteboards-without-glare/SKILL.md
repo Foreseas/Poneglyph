@@ -4,7 +4,7 @@ description: "use this when capturing paper contracts, receipts, book pages, or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, scanning, documents, smartphone, lighting, productivity"
   example-task: "Your smartphone photos of glossy whiteboards and signed contracts always have an overhead shadow or blinding light reflection; fix angle, lighting, and perspective."

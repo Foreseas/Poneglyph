@@ -4,7 +4,7 @@ description: "use this when testing a trading or investment rule on historical p
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, backtesting, overfitting, trading-strategy, out-of-sample, statistics"
   example-task: "A moving-average breakout rule looks great on three years of data; check whether it is overfitted."

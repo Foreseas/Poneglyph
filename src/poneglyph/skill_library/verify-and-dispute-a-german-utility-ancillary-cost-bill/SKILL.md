@@ -4,7 +4,7 @@ description: "use this when receiving an annual German landlord utility statemen
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, nebenkosten, tenancy, rent, consumer-rights"
   example-task: "Your landlord sent a Nebenkostenabrechnung demanding €840 extra 14 months after the billing period ended; check if the claim is time-barred."

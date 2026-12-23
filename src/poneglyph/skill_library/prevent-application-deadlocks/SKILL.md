@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "deadlock, lock-ordering, mutex, thread-dump, pool-starvation, concurrency, threads"
   example-task: "Our Java service freezes every few days; restarts fix it. Find whether it is a deadlock and prevent it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

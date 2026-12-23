@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "integration-testing, webapplicationfactory, aspnetcore, xunit, test-auth, testcontainers, dotnet"
   example-task: "Write integration tests for our .NET 8 minimal API that hit real endpoints with an authenticated user and a real PostgreSQL, without touching production config."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

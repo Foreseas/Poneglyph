@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, test-execution"
   example-task: "Our Express gateway forwards requests to three internal APIs. Each API decodes the bearer JWT with jsonwebtoken, reads the RS256 public key from a local file, and trusts the role claim. The identity provider also issues ID tokens and password-reset tokens with the same key, users stay logged in for 30 days, and after a key rotation half the pods rejected every token for an hour. Design the verification rules, key handling, token kinds and lifetimes, and the tests."
   resources: "references/jwt-tables.md, references/background.md"
-  status: "verified"
-  verified-by: "RFC 6750 sections 2.3 and 5.3, RFC 9700 section 4.3.2 and RFC 7517 section 4 read 2026-12-12; library measurements from earlier local runs; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  basis: "RFC 6750 sections 2.3 and 5.3, RFC 9700 section 4.3.2 and RFC 7517 section 4 read 2026-12-12; library measurements from earlier local runs; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "library-specific JWKS client behaviour for unknown kid flooding; library defaults not re-measured"
 ---
 # Verify JWT tokens

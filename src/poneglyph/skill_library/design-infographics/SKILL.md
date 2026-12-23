@@ -4,7 +4,7 @@ description: "use this when you turn data, a process or an explanation into an i
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "design, infographic, data-visualization, visual-communication, layout, icons"
   example-task: "Design an infographic showing how household waste is recycled in a city."

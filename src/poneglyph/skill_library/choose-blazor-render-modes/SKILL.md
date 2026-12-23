@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "blazor, render-modes, interactive-server, webassembly, prerendering, dotnet, ssr"
   example-task: "Our .NET 8 Blazor app loads data twice on page load and buttons do nothing on some pages. Pick render modes and fix initialization."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 14/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 14/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

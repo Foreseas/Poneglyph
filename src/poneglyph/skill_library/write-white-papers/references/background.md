@@ -11,6 +11,6 @@ An outline, then the paper with executive summary, sections, visuals list, refer
 - Too long: move details to an appendix.
 - Claims about regulated topics: legal/compliance check.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Purdue OWL, white papers (owl.purdue.edu)
 - Content Marketing Institute, white paper guidance (contentmarketinginstitute.com)

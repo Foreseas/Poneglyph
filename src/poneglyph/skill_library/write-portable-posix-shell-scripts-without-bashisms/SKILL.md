@@ -4,7 +4,7 @@ description: "use this when writing shell scripts that must run cleanly under `/
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, shell, posix, sh, scripting, containers"
   example-task: "Your entrypoint script works on macOS/Ubuntu Bash but crashes with `Syntax error: '[' unexpected` inside an Alpine `#!/bin/sh` container; make it POSIX-clean."

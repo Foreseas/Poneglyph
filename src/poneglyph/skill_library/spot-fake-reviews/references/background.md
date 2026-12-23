@@ -11,6 +11,6 @@ A short assessment: warning signs found (with examples), independent sources che
 - Language barrier: machine-translate a sample and look at structure, not style.
 - Suspected fraud: report via the platform's tools.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Directive (EU) 2019/2161 (Omnibus), Annex I point 23b–23c (eur-lex.europa.eu)
 - FTC, Trade Regulation Rule on the Use of Consumer Reviews and Testimonials, 16 CFR Part 465 (ftc.gov)

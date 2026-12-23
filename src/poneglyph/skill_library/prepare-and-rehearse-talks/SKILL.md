@@ -4,7 +4,7 @@ description: "use this when preparing to give a talk, presentation, pitch or spe
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, public-speaking, presentation, rehearsal, speech, pitch"
   example-task: "Prepare a 15-minute conference talk and rehearse it within one week."

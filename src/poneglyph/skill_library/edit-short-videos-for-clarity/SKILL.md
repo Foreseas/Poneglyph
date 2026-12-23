@@ -4,7 +4,7 @@ description: "use this when editing a recorded tutorial, explainer, interview cl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "video, video-editing, pacing, audio-mixing, post-production, tutorials"
   example-task: "Edit a 12-minute raw software walkthrough down to a crisp 4-minute tutorial."

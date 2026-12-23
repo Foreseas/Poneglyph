@@ -10,6 +10,6 @@ Loopback-only local server returning `Content-Type: text/plain; charset=utf-8` +
 - Browser still downloads the file: clear cached response headers (hard reload) and confirm no `Content-Disposition: attachment` header is injected by a proxy.
 - File has no extension at all: map `''` (empty extension key) in `extensions_map` to `'text/plain; charset=utf-8'`.
 
-## Sources (checked 2026-12-23)
+## Sources
 - MDN Web Docs, MIME Types & `X-Content-Type-Options` (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options)
 - Python Official Documentation, `http.server` (https://docs.python.org/3.11/library/http.server.html)

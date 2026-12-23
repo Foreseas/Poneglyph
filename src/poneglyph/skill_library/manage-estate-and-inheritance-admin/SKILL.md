@@ -4,7 +4,7 @@ description: "use this when organizing practical administrative steps after a be
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, estate, inheritance, bereavement, probate, bureaucracy"
   example-task: "Create an ordered 90-day administrative checklist and asset inventory template for settling a parent's estate in Germany."

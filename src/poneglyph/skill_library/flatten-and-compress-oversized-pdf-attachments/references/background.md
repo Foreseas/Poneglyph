@@ -11,7 +11,7 @@ Compressed PDF under the target MB threshold, original master retained, verified
 - Form field text disappears after flattening—re-export via Print-to-PDF or ensure NeedAppearances is regenerated before flattening.
 - Portal requires PDF/A compliance—supply an appropriate ICC color profile, OutputIntent, and PDF/A metadata alongside Ghostscript `-dPDFA=2 -dPDFACompatibilityPolicy=1`, then validate with veraPDF before submission.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Ghostscript High-Level Output Devices (pdfwrite options): https://ghostscript.readthedocs.io/en/latest/VectorDevices.html#pdf-file-output
 - Adobe Acrobat Help — Advanced PDF Size Reduction & Optimization: https://helpx.adobe.com/acrobat/desktop/create-documents/optimize-pdfs/advance-size-reduction.html
 - QPDF Manual Command-Line Options: https://qpdf.readthedocs.io/en/stable/cli.html

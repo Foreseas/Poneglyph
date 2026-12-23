@@ -11,7 +11,7 @@ Annotated deadlock graph (Tx1 vs Tx2 held/waiting locks & index), root cause cla
 - Deadlock involves `AUTO-INC` or foreign-key parent `S` locks—inspect `innodb_autoinc_lock_mode` (default 2 interleaved in MySQL 8) and ensure parent rows aren't concurrently updated while child rows insert.
 - Deadlock still occurs rarely after ordering fixes—confirm application retries the full transaction cleanly up to 3 times with jitter.
 
-## Sources (checked 2026-12-23)
+## Sources
 - MySQL 8.4 Reference Manual InnoDB Deadlock Example and Analysis: https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html
 - MySQL 8.4 Reference Manual How to Minimize and Handle Deadlocks: https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html
 - MySQL 8.4 Reference Manual InnoDB Locking (Record, Gap, and Next-Key Locks): https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html

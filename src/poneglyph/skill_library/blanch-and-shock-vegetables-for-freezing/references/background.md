@@ -10,6 +10,6 @@ Individually quick-frozen (IQF), bright-colored vegetables sealed airtight with 
 - Vegetables clumped into a solid ice brick: they were packed wet without tray flash-freezing; dry thoroughly next batch.
 - Ice bath warmed up during multiple batches: replenish ice between batches so chilling stays rapid.
 
-## Sources (checked 2026-12-23)
+## Sources
 - National Center for Home Food Preservation (NCHFP), Freezing Carrots & Freezing Green Peas (https://nchfp.uga.edu/how/freeze/vegetable/freezing-carrots/ ; https://nchfp.uga.edu/how/freeze/vegetable/freezing-green-peas/)
 - Bundeszentrum für Ernährung (BZfE), Gemüse richtig blanchieren und einfrieren (https://www.bzfe.de/)

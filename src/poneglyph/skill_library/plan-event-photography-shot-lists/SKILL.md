@@ -4,7 +4,7 @@ description: "use this when photographing a small event such as a conference, wo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, event-photography, shot-list, lighting, consent, workflow"
   example-task: "Plan the shot list and workflow for photographing a one-day 80-person company summit."

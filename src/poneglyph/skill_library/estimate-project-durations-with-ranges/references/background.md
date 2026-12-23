@@ -15,7 +15,7 @@ Table plus a short summary: P50 date, P85 date, top three risks, the buffer and 
 - Very novel work: widen P, plan an early exploration step and re-estimate after it.
 - Fixed deadline that the estimate cannot meet: show scope options (cut, phase, add resources early) instead of shrinking estimates.
 
-## Sources (checked 2026-12-17)
+## Sources
 - PMI, A Guide to the Project Management Body of Knowledge (PERT, critical path method).
 - Flyvbjerg (2006), From Nobel Prize to project management: getting risks right, Project Management Journal.
 - Goldratt (1997), Critical Chain.

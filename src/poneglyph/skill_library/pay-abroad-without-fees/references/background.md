@@ -11,6 +11,6 @@ A pre-trip checklist (cards, fees, limits, emergency numbers), a rule card for p
 - DCC charged without consent: complain to the merchant and your bank.
 - ATM retains card: contact your bank to block it immediately.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Regulation (EU) 2021/1230 on cross-border payments (eur-lex.europa.eu)
 - Your Europe, using your bank card abroad (europa.eu/youreurope)

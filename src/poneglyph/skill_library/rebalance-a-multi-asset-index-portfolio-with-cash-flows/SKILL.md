@@ -4,7 +4,7 @@ description: "use this when a passive multi-asset ETF portfolio (e.g. global equ
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, investing, etf, portfolio, rebalancing, personal-finance"
   example-task: "Your 80/20 global stock/bond ETF portfolio drifted to 87/13 after a stock rally; rebalance back toward target using monthly savings plans and threshold bands."

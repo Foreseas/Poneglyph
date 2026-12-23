@@ -10,6 +10,6 @@ A dedicated first-night box and a master address-change checklist eliminate the 
 - Movers damage furniture during transit: note visible damage on the delivery receipt immediately, photograph it and file written notice within statutory short windows (e.g. 1 day visible / 14 days hidden under German HGB § 451f).
 - Internet line is delayed at the new address: arrange a temporary mobile LTE/5G router or hotspot data pass before moving day.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Verbraucherzentrale (DE), Umzug planen, Umzugsunternehmen und Haftung (verbraucherzentrale.de)
 - USPS, Official Moving Checklist (moversguide.usps.com)

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "stream-processing, watermarks, event-time, late-data, windowing, flink, spark-streaming"
   example-task: "Mobile events arrive up to 2 hours late; our hourly counts computed on arrival time are wrong. Redesign with event time and watermarks."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

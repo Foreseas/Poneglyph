@@ -10,6 +10,6 @@ Comparison table (sleep fit, core type + density/springs, breathability, cover w
 - New foam mattress smells chemically on unboxing: unroll in a ventilated room 24–72 hours before making the bed; persistent harsh odor past a week justifies contacting seller/returning.
 - Mattress feels slightly too firm in week 1: give adaptation 2–3 weeks (or check slatted base tension sliders) before judging.
 
-## Sources (checked 2026-12-22)
+## Sources
 - Stiftung Warentest / Consumer Reports mattress testing criteria (test.de, consumerreports.org)
 - Sleep Foundation mattress firmness and buying guides (sleepfoundation.org)

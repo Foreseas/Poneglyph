@@ -11,7 +11,7 @@ Signed Month-End Petty Cash Reconciliation Sheet: Authorized Float, Physical Cou
 - Repeated cash shortages occur—review custody logs, enforce single-custodian key control, and consider reducing or retiring the cash box.
 - Box runs dry mid-month—replenish early using the exact same imprest reconciliation steps rather than waiting for month-end.
 
-## Sources (checked 2026-12-23)
+## Sources
 - AccountingTools Imprest Petty Cash System & Reconciliation Controls: https://www.accountingtools.com/articles/petty-cash-accounting
 - IRS Publication 583 — Starting a Business and Keeping Records (Supporting Documents): https://www.irs.gov/publications/p583
 - Cornell University — Petty Cash Fund Policy & Reconciliation Controls: https://www.dfa.cornell.edu/treasury/cash-management/petty-cash

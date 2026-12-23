@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "iam, least-privilege, aws-iam, iam-policy, passrole, scp, access-analyzer"
   example-task: "Our Lambda has AdministratorAccess. Write a least-privilege policy: it reads one S3 prefix, writes one DynamoDB table, and sends to one SQS queue."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

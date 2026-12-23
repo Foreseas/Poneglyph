@@ -4,7 +4,7 @@ description: "use this when you want to transfer vinyl records or audio cassette
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "audio, digitization, vinyl, cassette, archiving"
   example-task: "Digitize 40 family cassettes to FLAC with labelled tracks and a backup."

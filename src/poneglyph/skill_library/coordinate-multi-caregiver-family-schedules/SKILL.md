@@ -4,7 +4,7 @@ description: "use this when two or more family members, siblings or paid aides s
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, caregiving, family, scheduling, coordination, organization"
   example-task: "Set up a weekly caregiver shift calendar, 5-line handoff log and fair sibling expense-sharing sheet for caring for an 82-year-old parent."

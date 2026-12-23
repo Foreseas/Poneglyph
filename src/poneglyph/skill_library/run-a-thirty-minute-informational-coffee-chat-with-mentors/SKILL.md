@@ -4,7 +4,7 @@ description: "use this when scheduling and leading a concise 20–30 minute info
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "careers, networking, mentoring, interviews, communication"
   example-task: "Prepare five sharp questions and a follow-up note for a 30-minute coffee chat with a senior product manager."

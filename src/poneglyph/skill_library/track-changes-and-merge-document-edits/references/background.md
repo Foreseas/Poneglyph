@@ -10,6 +10,6 @@ Clean merged document, list of unresolved comments for decision, and confirmatio
 - Conflicting edits on the same paragraph: keep both versions in a comment and ask the document owner to decide.
 - Formatting noise: toggle off formatting balloons while reviewing text changes.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Microsoft Support, track changes in Word and combine documents (support.microsoft.com)
 - LibreOffice Writer Guide, tracking changes (documentation.libreoffice.org)

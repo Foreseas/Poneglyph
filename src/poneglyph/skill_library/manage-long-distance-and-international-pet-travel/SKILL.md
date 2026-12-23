@@ -4,7 +4,7 @@ description: "use this when flying or crossing international borders with a dog 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, pets, international, airlines, veterinary, checklist"
   example-task: "Create a 4-month preparation timeline for flying a 6 kg cat in-cabin from Germany to the United States."

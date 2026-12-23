@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "git-submodules, git-subtree, vendoring, monorepo, ci-checkout, git, dependencies"
   example-task: "Developers forget to update submodules, CI builds with stale submodule code, and someone committed work on a detached HEAD in a submodule. Fix the workflow or choose an alternative."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

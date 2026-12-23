@@ -11,7 +11,7 @@ An SRT or WebVTT file plus a check list: max chars per line, max CPS, events ove
 - Overlapping speakers: use dashes for two speakers in one subtitle.
 - Player does not show file: check format (comma vs dot in times) and encoding.
 
-## Sources (checked 2026-12-17)
+## Sources
 - BBC Subtitle Guidelines (bbc.github.io/subtitle-guidelines)
 - Netflix Partner Help Center, Timed Text Style Guide general requirements (partnerhelp.netflixstudios.com)
 - W3C WebVTT specification (w3.org/TR/webvtt1)

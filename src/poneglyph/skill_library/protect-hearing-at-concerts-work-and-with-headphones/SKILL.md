@@ -4,7 +4,7 @@ description: "use this when preventing noise-induced hearing loss and tinnitus a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, hearing, safety, audio, concerts, prevention"
   example-task: "Build a practical hearing-protection guide comparing foam vs musician earplugs and safe headphone listening limits for a regular concertgoer."

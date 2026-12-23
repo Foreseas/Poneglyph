@@ -4,7 +4,7 @@ description: "use this when diagnosing high CPU usage, heap growth, mutex conten
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "programming, golang, pprof, performance, profiling"
   example-task: "Capture a 30-second Go CPU profile and goroutine dump over localhost pprof to isolate a leaky goroutine and hot JSON loop."

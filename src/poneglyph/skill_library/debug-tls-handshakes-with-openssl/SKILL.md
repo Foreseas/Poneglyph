@@ -4,7 +4,7 @@ description: "use this when HTTPS or another TLS connection fails (certificate e
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "tls, openssl, https, certificates, troubleshooting"
   example-task: "Find why a client says 'unable to get local issuer certificate' for api.example.com while browsers work."

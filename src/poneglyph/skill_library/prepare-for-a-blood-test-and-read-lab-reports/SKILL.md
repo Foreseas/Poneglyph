@@ -4,7 +4,7 @@ description: "use this when getting ready for a routine blood draw (fasting, hyd
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, blood-test, lab-report, preventive-care, medical-literacy"
   example-task: "Prepare properly for a fasting cholesterol and glucose blood panel and list clear questions about flagged values before your doctor visit."

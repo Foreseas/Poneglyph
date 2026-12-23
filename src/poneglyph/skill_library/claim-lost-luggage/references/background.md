@@ -11,7 +11,7 @@ A checklist with dates (flight, PIR, written claim deadline), a claim letter tex
 - No receipts: give estimates with purchase dates and photos.
 - Codeshare flights: claim with the operating or the contracting carrier; both are liable.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Montreal Convention 1999, Articles 17, 22, 31 (icao.int)
 - Regulation (EC) No 889/2002 (eur-lex.europa.eu)
 - Your Europe, luggage problems on air travel (europa.eu/youreurope)

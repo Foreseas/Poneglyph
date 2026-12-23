@@ -11,7 +11,7 @@ Complete certified/sworn translation formatted strictly per the receiving instit
 - Institution already issues a bilingual Diploma Supplement (EU/Bologna)—check if the English/local Diploma Supplement waives translation completely.
 - Name differs between diploma and passport due to marriage—include a certified marriage certificate rather than asking the translator to alter the name on the diploma.
 
-## Sources (checked 2026-12-23)
+## Sources
 - German Federal/State Sworn Translator Registry (Dolmetscher- und Übersetzerdatenbank): https://www.justiz-dolmetscher.de/Recherche/en/Suchen
 - ATA — Certified, Notarized, or Apostille Translation Explained: https://www.atanet.org/client-assistance/blog-certified-notarized-or-apostille-translation/
 - USCIS Policy Manual Volume 1 Part E Chapter 6 (Translations): https://www.uscis.gov/policy-manual/volume-1-part-e-chapter-6

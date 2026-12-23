@@ -4,7 +4,7 @@ description: "use this when creating database seed scripts or test fixtures for 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "testing, database, seeding, fixtures, synthetic-data, dev-environment"
   example-task: "Write an idempotent local database seed script with synthetic users and a safeguard against running in production."

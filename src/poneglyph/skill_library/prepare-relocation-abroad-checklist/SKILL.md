@@ -4,7 +4,7 @@ description: "use this when planning a permanent or multi-month move to another 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, relocation, expat, bureaucracy, checklist, international"
   example-task: "Build a 12-week countdown checklist for relocating from Germany to Spain for remote employment."

@@ -4,7 +4,7 @@ description: "use this when choosing accessible color palettes, contrast ratios,
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "design, accessibility, presentations, colorblind, contrast"
   example-task: "Audit and fix a 15-slide quarterly deck's colors and charts so red-green colorblind viewers can read every series clearly."

@@ -4,7 +4,7 @@ description: "use this when reviewing a B2B client services agreement, SaaS MSA,
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, contracts, redlining, negotiation, legal-ops, risk"
   example-task: "Review a 10-page client Master Services Agreement for a freelance software consultant and draft prioritized redline comments."

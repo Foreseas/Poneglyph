@@ -11,7 +11,7 @@ A table: name | type | meaning | trademark screen result per register | domain/h
 - Register search tools down: note the gap and re-check later.
 - Unknown languages: ask native speakers about meanings and pronunciation.
 
-## Sources (checked 2026-12-17)
+## Sources
 - DPMAregister (register.dpma.de)
 - EUIPO TMview and eSearch plus (euipo.europa.eu)
 - WIPO Nice Classification and Global Brand Database (wipo.int)

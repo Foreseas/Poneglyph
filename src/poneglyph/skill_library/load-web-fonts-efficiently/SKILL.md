@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "web-fonts, font-display, preload, font-subsetting, variable-fonts, fout, web-performance"
   example-task: "Our site loads 6 font files from Google Fonts; text is invisible for 2s on slow networks and jumps when fonts load. Fix font loading."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

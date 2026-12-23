@@ -10,7 +10,7 @@ Room-by-room placement plan, model and expiry date, test schedule.
 - Frequent false alarms: alarm too close to kitchen/bathroom; move it or use heat detector in kitchen.
 - Alarm chirps: low battery or end-of-life; replace unit.
 
-## Sources (checked 2026-12-21)
+## Sources
 - DIN 14676 & Rauchmelder-Pflicht overview (rauchmelder-lebensretter.de)
 - US CPSC, Carbon Monoxide Safety (cpsc.gov)
 - Primary guidance reference: https://www.london-fire.gov.uk/media/4833/carbon-monoxide-safety-booklet-23819-final.pdf#page=5

@@ -10,6 +10,6 @@ Clean, evenly colored suede or nubuck footwear with restored soft nap and breath
 - Fresh grease or oil drop on suede: immediately cover with cornstarch or talc overnight to draw oil out, then dry-brush and repeat before attempting any liquid cleaner.
 - Deep set-in mud or dye stain remains: use a dedicated foaming suede shampoo over the whole shoe evenly rather than harsh household stain removers.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Saphir / Leather Care Guide: Suede and Nubuck Cleaning & Protection (https://saphir.com/)
 - Good Housekeeping Institute: How to Clean Suede Shoes Safely (https://www.goodhousekeeping.com/)

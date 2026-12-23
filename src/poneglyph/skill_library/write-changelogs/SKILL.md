@@ -4,7 +4,7 @@ description: "use this when maintaining a changelog for a software project or pr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "documentation, changelog, releases, versioning, communication, maintenance"
   example-task: "Write changelog entries for version 2.3.0 of a library."

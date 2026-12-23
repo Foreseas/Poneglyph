@@ -4,7 +4,7 @@ description: "use this when setting up a backpacking or car-camping tent in expo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "outdoors, camping, hiking, tent, weather, safety"
   example-task: "Heavy rain and 45 km/h gusts are forecast tonight; choose a dry spot and pitch your tent so it stays taut, dry, and condensation-free."

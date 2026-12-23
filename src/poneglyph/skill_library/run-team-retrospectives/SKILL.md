@@ -4,7 +4,7 @@ description: "use this when a team wants to reflect on a sprint, project phase o
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, retrospective, agile, continuous-improvement, teamwork, facilitation"
   example-task: "Facilitate a 60-minute retrospective after a product release with a team of seven."

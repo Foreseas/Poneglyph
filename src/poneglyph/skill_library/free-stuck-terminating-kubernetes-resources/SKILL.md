@@ -3,9 +3,9 @@ name: free-stuck-terminating-kubernetes-resources
 description: "use this when a Pod, Namespace, custom resource or CRD remains Terminating. Identify blocked discovery, controller cleanup, admission failures or node loss before considering finalizer removal."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kubernetes-finalizers, terminating, namespaces, apiservice, crds, pods"
   example-task: "A namespace is stuck after operator removal. Find the missing cleanup and clear it without orphaning resources."

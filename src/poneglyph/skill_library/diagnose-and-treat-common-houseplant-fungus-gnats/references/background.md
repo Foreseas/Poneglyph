@@ -10,6 +10,6 @@ Broken fungus-gnat life cycle and pest-free indoor potting mix within 3 weeks.
 - Gnats return a month later: check hidden saucer water, self-watering reservoirs, or newly bought supermarket herb pots.
 - Top-dressing with coarse quartz sand (1–2 cm) failed: gnats still entered through bottom drainage holes — pair physical barriers with biological Bti.
 
-## Sources (checked 2026-12-23)
+## Sources
 - UC IPM: Floriculture & Ornamental Nurseries Pest Management — Fungus Gnats (https://ipm.ucanr.edu/legacy_assets/PDF/PMG/pmgfloriculture.pdf#page=179)
 - Royal Horticultural Society (RHS): Fungus Gnats / Sciarid Flies Advice (https://www.rhs.org.uk/biodiversity/fungus-gnats)

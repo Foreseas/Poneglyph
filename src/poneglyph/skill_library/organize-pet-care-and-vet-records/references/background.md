@@ -10,6 +10,6 @@ Structured pet profile (ID/microchip, vet/emergency contacts, vaccination & para
 - Adopted pet has incomplete vaccine history: ask your vet to establish a fresh baseline schedule and scan for an existing microchip to update ownership.
 - Pet ingests a suspected toxin: call your vet or animal poison control immediately with the product label and pet's weight rather than inducing vomiting at home.
 
-## Sources (checked 2026-12-20)
+## Sources
 - American Veterinary Medical Association (AVMA), Pet Care & Emergency Preparedness (avma.org)
 - TASSO e.V. (DE), Haustierregistrierung und Vorsorge (tasso.net)

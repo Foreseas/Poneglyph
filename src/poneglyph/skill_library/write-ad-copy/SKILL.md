@@ -4,7 +4,7 @@ description: "use this when you write or review paid ad text for search ads, soc
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, ad-copy, paid-ads, headlines, search-ads, social-ads"
   example-task: "Write five responsive search ad headlines and two descriptions for a local bike repair shop."

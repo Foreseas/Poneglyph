@@ -3,9 +3,9 @@ name: write-research-briefs
 description: "use this when writing a research or analytic brief, fact-finding summary, market or competitor scan, literature summary or due-diligence note based on sources of varying quality: separating facts from assumptions and judgments, calibrated likelihood words, confidence levels, source quality, alternatives and what would change the assessment. Not for decision one-pagers or meeting records (sibling report types: executive summary, meeting minutes)."
 metadata:
   version: "1.0.2"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 19/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "data-output"
   variant: "research-brief"
   resources: "references/background.md"

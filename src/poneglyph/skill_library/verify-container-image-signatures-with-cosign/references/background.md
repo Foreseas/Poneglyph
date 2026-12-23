@@ -10,7 +10,7 @@ CI signing snippet (GitHub Actions OIDC), strict `cosign verify` command, attest
 - Registry does not support OCI Referrers API cleanly: verify Cosign version and registry compatibility (GHCR, ECR, GAR, ACR, Harbor support OCI artifacts/referrers; fallback to `COSIGN_REPOSITORY` sidecar repo if needed).
 - Emergency hotfix fails admission policy because manual laptop build is unsigned: route hotfixes through the fast CI release workflow rather than disabling cluster-wide signature enforcement.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Sigstore Cosign Documentation, Keyless Signing & Verification (docs.sigstore.dev/cosign)
 - Kyverno Documentation, Verify Image Signatures (kyverno.io/docs/writing-policies/verify-images)
 - Primary guidance reference: https://docs.sigstore.dev/about/security/

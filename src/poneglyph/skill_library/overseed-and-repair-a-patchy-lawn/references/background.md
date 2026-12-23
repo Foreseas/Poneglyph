@@ -10,6 +10,6 @@ Plan: area, seed mix, rate, dates, watering schedule.
 - Poor germination: too dry or cold; resow.
 - Moss returns: improve drainage, reduce shade, check pH.
 
-## Sources (checked 2026-12-21)
+## Sources
 - Royal Horticultural Society, Lawns: repair (rhs.org.uk)
 - Deutsche Rasengesellschaft, Rasenpflege (rasengesellschaft.de)

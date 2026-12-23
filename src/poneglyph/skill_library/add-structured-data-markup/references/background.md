@@ -11,7 +11,7 @@ The JSON-LD block(s) per page template, a property mapping table (property | pag
 - Client-side rendered markup not detected: check the rendered HTML in URL Inspection.
 - Multiple conflicting blocks from plugins: remove duplicates.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Google Search Central, intro to structured data and search gallery (developers.google.com/search/docs/appearance/structured-data)
 - Google Search Central, documentation updates (developers.google.com/search/updates)
 - schema.org documentation (schema.org)

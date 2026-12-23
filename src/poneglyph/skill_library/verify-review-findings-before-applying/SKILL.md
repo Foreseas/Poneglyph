@@ -4,7 +4,7 @@ description: "use this when you receive many findings from an external reviewer,
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "review, quality-assurance, verification, second-opinion, evidence, triage"
   example-task: "An AI review lists 60 issues in our documentation set; decide which to accept."

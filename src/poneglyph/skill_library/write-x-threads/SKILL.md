@@ -3,9 +3,9 @@ name: write-x-threads
 description: "use this when writing a post or thread for X (Twitter): announcements, explainers, launch threads, live commentary, short tips. Covers how X counts characters (280 weighted, links count as 23, emoji and CJK count double), a first post that stands alone, one idea per post, links, media and alt text, and thread anti-patterns. Not for LinkedIn or email lists (sibling channels: LinkedIn post, email newsletter)."
 metadata:
   version: "1.0.1"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 18/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   variant-family: "marketing-channel"
   variant: "x"
   resources: "references/background.md"

@@ -11,7 +11,7 @@ The output PDF(s), plus a short check list: input files and page counts, output 
 - Output unexpectedly large: compress with Ghostscript or reduce image size at the source.
 - Password-protected input: ask the owner for the password; do not try to break protection.
 
-## Sources (checked 2026-12-18)
+## Sources
 - qpdf manual (qpdf.readthedocs.io)
 - Ghostscript documentation, pdfwrite device (ghostscript.readthedocs.io)
 - Apple Support, combine or rearrange PDFs in Preview (support.apple.com)

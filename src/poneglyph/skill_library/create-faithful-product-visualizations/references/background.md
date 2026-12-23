@@ -11,6 +11,6 @@ Product list (item | brand/model | colour | link | photo), the image, and a chec
 - Colour impossible to match: say so in the caption.
 - No reference-image support: describe items in more detail and check harder.
 
-## Sources (checked 2026-12-17)
+## Sources
 - EU AI Act (Regulation (EU) 2024/1689) Art. 50 transparency obligations for synthetic content (eur-lex.europa.eu)
 - General operational and practitioner experience

@@ -4,7 +4,7 @@ description: "use this when sorting boxes of printed family photos, negatives, s
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, photography, archiving, digitization, family, organization"
   example-task: "Build a weekend-by-weekend plan to sort, scan, metadata-tag and back up 1,500 family photo prints and 200 35mm slides."

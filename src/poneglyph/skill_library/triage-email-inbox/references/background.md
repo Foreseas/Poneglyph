@@ -11,7 +11,7 @@ A routine (times, decision rules), folder and filter setup for the person's mail
 - Workplace retention rules: follow company policy before deleting.
 - Shared mailbox: agree assignment and status labels.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Support, rules in Outlook (support.microsoft.com)
 - Gmail Help, create rules to filter your emails (support.google.com/mail)
 - David Allen, Getting Things Done

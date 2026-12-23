@@ -11,6 +11,6 @@ A short report: churn definitions and numbers per segment, top 3 reasons with ev
 - Survey bias: only some cancellers answer; triangulate with usage data.
 - Pricing or legal changes: check the local consumer law of the customers' country.
 
-## Sources (checked 2026-12-17)
+## Sources
 - German Civil Code § 312k BGB, cancellation button (gesetze-im-internet.de/bgb/__312k.html)
 - Stripe documentation, failed payment recovery and Smart Retries (docs.stripe.com/billing/revenue-recovery)

@@ -3,9 +3,9 @@ name: apply-german-record-retention-periods
 description: "use this when a business, freelancer or association in Germany asks how long invoices, receipts, bank statements, contracts, emails or ledgers must be kept, when old business records may be destroyed, or how to archive scans and e-invoices: the current 10/8/6-year periods under the tax code and commercial code, when a period starts, why the end can be pushed back, and what digital archiving must preserve. Not for retention or deletion of personal data under GDPR, and not for filing a tax return."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 19/20 vs 19/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 19/20 vs 19/20 without"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, aufbewahrungsfristen, record-retention, buchungsbelege, gobd, e-rechnung, archivierung, belege-aufbewahren, bookkeeping"
   example-task: "A small online shop wants to shred all paper receipts, invoices and bank statements from before 2017 and asks which boxes it may throw away at the start of 2027."

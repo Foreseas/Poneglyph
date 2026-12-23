@@ -4,7 +4,7 @@ description: "use this when terminating mutual TLS (mTLS) at Nginx, Envoy, or HA
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "security, tls, mtls, nginx, reverse-proxy, certificates"
   example-task: "Configure Nginx to enforce mTLS client certificate authentication against a private partner CA and forward the verified certificate subject cleanly to the upstream app."

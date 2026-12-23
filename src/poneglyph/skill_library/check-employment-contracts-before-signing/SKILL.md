@@ -4,7 +4,7 @@ description: "use this when reviewing a job offer and employment contract before
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "careers, employment-contract, job-offer, checklist, negotiation, workplace"
   example-task: "Review a permanent full-time employment contract in Germany and flag unclear clauses before signing."

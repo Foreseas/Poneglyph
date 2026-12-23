@@ -11,6 +11,6 @@ A table: situation | current text | new text | placement | notes; plus any preve
 - Many languages: keep sentences short and avoid idioms for translation.
 - Legal or payment errors: align wording with the provider's terms.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Nielsen Norman Group, error-message guidelines (nngroup.com/articles/error-message-guidelines)
 - W3C WCAG 2.2, Understanding SC 3.3.1 and 3.3.3 (w3.org/WAI/WCAG22/Understanding)

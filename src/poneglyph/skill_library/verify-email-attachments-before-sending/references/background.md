@@ -11,7 +11,7 @@ A send checklist with filled values (file, size, sha256, recipients, subject), d
 - Checksum mismatch: stop and find the approved version.
 - Bounce: check address and size limit before resending.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Gmail Help, attachment size limits (support.google.com/mail)
 - Microsoft Support, Outlook attachment size limits (support.microsoft.com)
 - General operational and practitioner experience

@@ -10,6 +10,6 @@ Due-diligence scorecard (area | findings | red flags | questions for franchisor/
 - Offerer refuses to share contract draft in advance or pressures for instant signature: walk away.
 - Former partners report systematic unprofitability: treat as a major red flag.
 
-## Sources (checked 2026-12-20)
+## Sources
 - FTC Franchise Rule, 16 CFR Part 436 (ftc.gov)
 - Deutscher Franchiseverband, franchise check guidance (franchiseverband.com)

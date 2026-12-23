@@ -4,7 +4,7 @@ description: "use this when you publish audio or video and need consistent loudn
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "audio, loudness, lufs, mastering, media-production"
   example-task: "Bring a spoken-word episode to -16 LUFS integrated with a -1 dBTP ceiling."

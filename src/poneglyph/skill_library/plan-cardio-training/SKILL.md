@@ -4,7 +4,7 @@ description: "use this when a healthy adult wants a plan for endurance exercise 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, cardio, endurance, fitness, exercise-plan, training"
   example-task: "Make an 8-week plan for a beginner who wants to jog 30 minutes without stopping."

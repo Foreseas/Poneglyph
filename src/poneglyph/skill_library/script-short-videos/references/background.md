@@ -11,6 +11,6 @@ A two-column script with timings, on-screen text list, shot list and caption tex
 - No footage possible for a beat: replace with text-on-screen or a different example.
 - Music rights unclear: use the platform's commercial library or royalty-free tracks.
 
-## Sources (checked 2026-12-17)
+## Sources
 - YouTube Help, Shorts creation and specs (support.google.com/youtube)
 - Instagram Help Center, Reels (help.instagram.com)

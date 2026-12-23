@@ -3,9 +3,9 @@ name: compress-http-responses
 description: "use this when enabling gzip or Brotli for HTTP responses, fixing wrong encodings served by a CDN, honoring q-values or deciding which responses to exclude for size, streaming or BREACH risk."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "http-compression, gzip, brotli, accept-encoding, vary, content-negotiation"
   example-task: "Serve smaller JavaScript files to Brotli and gzip clients without breaking shared caches or older clients."

@@ -4,7 +4,7 @@ description: "use this when keeping an OpenAPI 3.x specification honest by runni
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, openapi, api-testing, contract-testing, ci-cd"
   example-task: "Your frontend broke because a backend endpoint started returning `null` for a non-nullable field in `openapi.yaml`; add automated response validation to pytest/CI."

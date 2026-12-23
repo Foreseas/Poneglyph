@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, test-execution"
   example-task: "Our multi-tenant invoicing API (Express, Prisma, Postgres) loads invoices by ID alone with Prisma findUnique after checking that the caller is logged in. A customer reported they could open another company's invoice PDF by changing the number in the URL. Support staff use a separate admin route, the CSV export runs as a background job, and the team wants to add Postgres row-level security as a safety net. Design the authorization model, the fix, the RLS setup and the tests that prove no tenant can reach another tenant's data."
   resources: "references/authorization-tables.md, references/background.md"
-  status: "verified"
-  verified-by: "PostgreSQL manual CREATE POLICY and Row Security Policies pages, read 2026-12-12; earlier local measurements on PostgreSQL 17.11 in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  basis: "PostgreSQL manual CREATE POLICY and Row Security Policies pages, read 2026-12-12; earlier local measurements on PostgreSQL 17.11 in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "restrictive-only policy denial not re-measured locally; behaviour on PostgreSQL versions before 15 for security_invoker views"
 ---
 # Enforce object-level authorization

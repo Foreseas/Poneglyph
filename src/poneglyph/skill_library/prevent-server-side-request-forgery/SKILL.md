@@ -8,7 +8,7 @@ metadata:
   example-task: "Users can submit an image URL that our server downloads and stores. Secure it so nobody can reach internal addresses or cloud metadata: check order, network controls and test cases."
   resources: "references/ssrf-tables.md, references/ssrf-pitfalls.md"
   status: "partial"
-  verified-by: "OWASP SSRF Prevention Cheat Sheet; Go net/http ProxyFromEnvironment docs; requests advanced docs; axios README; Node cli.md NODE_USE_ENV_PROXY; libcurl CURLOPT_RESOLVE; azu/request-filtering-agent, doyensec/safeurl and stripe/smokescreen READMEs; all read 2026-12-12; earlier local lab for the encoding table"
+  basis: "OWASP SSRF Prevention Cheat Sheet; Go net/http ProxyFromEnvironment docs; requests advanced docs; axios README; Node cli.md NODE_USE_ENV_PROXY; libcurl CURLOPT_RESOLVE; azu/request-filtering-agent, doyensec/safeurl and stripe/smokescreen READMEs; all read 2026-12-12; earlier local lab for the encoding table"
   not-checked: "Java and .NET client proxy defaults; undici dispatcher-level lookup hooks"
 ---
 

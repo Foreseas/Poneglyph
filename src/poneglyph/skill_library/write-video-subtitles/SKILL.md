@@ -4,7 +4,7 @@ description: "use this when creating or checking subtitles or closed captions fo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "media, subtitles, captions, srt, webvtt, accessibility"
   example-task: "Create SRT subtitles for a 5-minute interview video and check them for readability."

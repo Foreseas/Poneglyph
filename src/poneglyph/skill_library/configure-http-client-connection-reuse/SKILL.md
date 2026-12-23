@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "http-client, connection-pool, keep-alive, socket-exhaustion, dns-ttl, httpx, requests"
   example-task: "Our Python service creates a requests.get per call and sees 'cannot assign requested address' under load, plus ECONNRESET after idle periods. Fix the client setup."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

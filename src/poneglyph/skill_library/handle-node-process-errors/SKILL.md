@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "nodejs, unhandled-rejection, uncaughtexception, error-handling, express, event-emitter, process"
   example-task: "Our Node API dies randomly with 'UnhandledPromiseRejection' and errors in Express async handlers hang requests. Fix error handling."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

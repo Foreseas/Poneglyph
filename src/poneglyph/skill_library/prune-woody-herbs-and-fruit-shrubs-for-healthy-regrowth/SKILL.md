@@ -4,7 +4,7 @@ description: "use this when rosemary, lavender, thyme, sage, or garden berry shr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, pruning, herbs, shrubs, plants, horticulture"
   example-task: "Prune an overgrown, leggy lavender and rosemary border in spring without cutting into bare dead old wood so both shrubs regrow compact and bushy."

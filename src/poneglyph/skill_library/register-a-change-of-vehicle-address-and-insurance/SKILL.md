@@ -4,7 +4,7 @@ description: "use this when you move house and need to update your car or motorc
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, moving, vehicle, insurance, registration"
   example-task: "Update your car registration address, auto insurance and vehicle tax SEPA details promptly after moving to a new city."

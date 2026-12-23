@@ -4,7 +4,7 @@ description: "use this when a long-running Python worker, API or batch script gr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, python, debugging, memory-leak, performance"
   example-task: "Use tracemalloc snapshots across two loops of a leaking Python service to identify the exact file and line retaining dict objects."

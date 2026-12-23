@@ -11,6 +11,6 @@ A care plan per plant (light, watering cue, fertiliser, repotting) and a diagnos
 - Pest infestation: isolate plant, treat, monitor.
 - Unknown species: identify before choosing care.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Royal Horticultural Society, houseplant care advice (rhs.org.uk)
 - ASPCA, toxic and non-toxic plants (aspca.org)

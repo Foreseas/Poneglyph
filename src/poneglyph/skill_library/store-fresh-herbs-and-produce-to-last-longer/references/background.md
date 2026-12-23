@@ -10,6 +10,6 @@ Quick pantry/fridge layout map separating ethylene producers, cold-sensitive ite
 - Greens limp despite crisp storage: trim stems and soak briefly in ice-cold water for 15 minutes to restore turgor.
 - Berries show white fuzz quickly: pick out damaged berries on arrival and store flat in a lined vented container rather than stacked deep.
 
-## Sources (checked 2026-12-22)
+## Sources
 - UC Davis Postharvest Technology Center home produce storage charts (postharvest.ucdavis.edu)
 - Love Food Hate Waste storage guidance (lovefoodhatewaste.com)

@@ -4,7 +4,7 @@ description: "use this when thousands of personal or work photos are scattered a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, photo-organization, archiving, culling, folders, digital-assets"
   example-task: "Consolidate 15,000 photos from two phones and three old USB drives into one clean archive."

@@ -4,7 +4,7 @@ description: "use this when an edit-build-render loop produces screenshots or te
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, build, visual-testing, debugging, reliability"
   example-task: "Confirm a compiled bundle file is newer than its source file and compare screenshot hashes before trusting a visual verification pass after an edit."

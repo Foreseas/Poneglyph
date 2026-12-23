@@ -4,7 +4,7 @@ description: "use this when analysing open-ended survey responses, support ticke
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, qualitative-coding, thematic-analysis, codebook, text-analysis, user-research"
   example-task: "Build a codebook to categorise 400 open-ended customer churn survey responses."

@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "hpa, autoscaling, keda, kubernetes, scaling-behavior, custom-metrics, cluster-autoscaler"
   example-task: "Our HPA scales on CPU 50% but pods flap between 3 and 12 replicas, and queue workers never scale. Fix autoscaling."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

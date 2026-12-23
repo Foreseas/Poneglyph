@@ -10,6 +10,6 @@ ABC pre-ride card, monthly maintenance checklist, basic home tool list (floor pu
 - E-bike motor/battery issue: never open sealed battery packs; visit a certified dealer.
 - Brake rubbing after wheel removal: re-seat axle fully in dropouts before adjusting.
 
-## Sources (checked 2026-12-20)
+## Sources
 - Park Tool, basic bicycle maintenance and chain care guides (parktool.com/en-us/blog/repair-help)
 - ADFC, bicycle check and road-safety equipment (adfc.de)

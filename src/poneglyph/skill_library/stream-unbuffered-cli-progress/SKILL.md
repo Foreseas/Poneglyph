@@ -4,7 +4,7 @@ description: "use this when a command-line script or wrapper produces live progr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "programming, cli, stdout, buffering, terminal, windows"
   example-task: "Fix a Python CLI wrapped by PowerShell whose progress lines only appear after the run finishes."

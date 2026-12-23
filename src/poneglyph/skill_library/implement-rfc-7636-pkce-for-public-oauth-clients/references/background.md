@@ -10,7 +10,7 @@ A standards-compliant RFC 7636 OAuth 2.0 Authorization Code + PKCE (`S256`) flow
 - Token endpoint returns `invalid_grant` on PKCE check: verify `SHA-256` is computed over the ASCII string of the Base64URL `code_verifier` (not raw bytes), and strip all `=` padding.
 - Mobile app login fails in embedded WebView: OAuth providers (Google, Apple, Microsoft) block embedded WebViews per RFC 8252—switch to system browser tabs.
 
-## Sources (checked 2026-12-23)
+## Sources
 - IETF RFC 7636: Proof Key for Code Exchange by OAuth Public Clients (https://datatracker.ietf.org/doc/html/rfc7636)
 - IETF RFC 8252: OAuth 2.0 for Native Apps (System Browser & PKCE) (https://datatracker.ietf.org/doc/html/rfc8252)
 - IETF RFC 9700: Best Current Practice for OAuth 2.0 Security (https://datatracker.ietf.org/doc/html/rfc9700)

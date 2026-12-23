@@ -4,7 +4,7 @@ description: "use this when leaving houseplants or balcony pots unattended for 7
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "garden, houseplants, watering, vacation, diy, irrigation"
   example-task: "Set up a cotton-wick reservoir for 8 indoor houseplants and test a battery faucet drip timer for balcony tomato pots 3 days before a 2-week trip."

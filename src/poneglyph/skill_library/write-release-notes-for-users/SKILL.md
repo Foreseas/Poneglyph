@@ -4,7 +4,7 @@ description: "use this when announcing product updates, new features, improvemen
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, release-notes, product-updates, customer-communication, changelog, ux"
   example-task: "Turn 18 merged pull requests into clear monthly release notes for non-technical users of a booking app."

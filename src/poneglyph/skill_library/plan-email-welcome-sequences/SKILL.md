@@ -4,7 +4,7 @@ description: "use this when designing an automated 3–5 email welcome or onboar
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "marketing, email-sequence, welcome-emails, onboarding, lifecycle, retention"
   example-task: "Plan a 4-email welcome sequence for new subscribers who downloaded a home-composting checklist."

@@ -4,7 +4,7 @@ description: "use this when performing routine valve oiling and tuning-slide gre
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "music, trumpet, brass, maintenance, instruments"
   example-task: "Oil all three piston valves and grease the main and 1st/3rd slides on a Bb trumpet."

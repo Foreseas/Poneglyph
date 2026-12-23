@@ -4,7 +4,7 @@ description: "use this when registering a newly bought, used or imported car/mot
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, automotive, vehicle-registration, bureaucracy, plates, checklist"
   example-task: "Assemble the exact document packet and online i-Kfz steps to register a used car bought privately in another German city."

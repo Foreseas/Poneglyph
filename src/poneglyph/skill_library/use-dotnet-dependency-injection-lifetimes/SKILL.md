@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "dotnet-di, dependency-injection, service-lifetimes, captive-dependency, scoped, iservicescopefactory, csharp"
   example-task: "Our singleton cache service injects a scoped DbContext and we get ObjectDisposedException and stale data. Fix the registrations."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

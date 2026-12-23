@@ -11,7 +11,7 @@ The pivot layout (rows, columns, values with aggregation, filters), any grouping
 - Dates not grouping: some cells are text dates; fix the column type.
 - Source range not extending: convert source to a table and change the data source.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Support, create a PivotTable to analyze worksheet data (support.microsoft.com)
 - Google Docs Editors Help, create and use pivot tables (support.google.com/docs)
 - LibreOffice Help, Pivot Table (help.libreoffice.org)

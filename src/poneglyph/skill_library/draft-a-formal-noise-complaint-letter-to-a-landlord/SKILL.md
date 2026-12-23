@@ -4,7 +4,7 @@ description: "use this when writing a factual, documented noise complaint to a l
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, housing, tenant, letter, dispute"
   example-task: "Write a formal letter documenting recurring late-night bass noise from an upstairs unit with a 14-day noise log."

@@ -4,7 +4,7 @@ description: "use this when a backend validates OpenID Connect ID tokens or RFC 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "security, oidc, jwt, jwks, authentication"
   example-task: "Implement cached JWKS fetching with rate-limited refresh on unknown `kid`, strict `iss`/`aud`/`alg` pinning, and zero-downtime key rollover."

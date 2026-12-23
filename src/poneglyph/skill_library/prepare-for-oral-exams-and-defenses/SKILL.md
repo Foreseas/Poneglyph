@@ -4,7 +4,7 @@ description: "use this when preparing for an oral university exam, thesis defenc
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "learning, oral-exam, thesis-defense, presentation, speaking, exam-prep"
   example-task: "Prepare a 15-minute thesis defense with anticipated committee questions and timed practice."

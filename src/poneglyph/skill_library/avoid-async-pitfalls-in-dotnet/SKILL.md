@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "dotnet-async, async-await, sync-over-async, async-void, configureawait, thread-pool-starvation, csharp"
   example-task: "Our ASP.NET Core API stalls under load; code calls httpClient.GetAsync(url).Result in several services and has async void event handlers. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

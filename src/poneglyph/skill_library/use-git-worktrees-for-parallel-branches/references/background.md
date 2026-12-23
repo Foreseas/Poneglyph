@@ -10,6 +10,6 @@ Worktree list with path, branch and purpose; removal confirmed.
 - "branch is already checked out": use another branch name or --detach.
 - Submodules missing in new worktree: run git submodule update --init there.
 
-## Sources (checked 2026-12-21)
+## Sources
 - git-worktree documentation (git-scm.com/docs/git-worktree)
 - Pro Git book, Git Tools (git-scm.com/book)

@@ -4,7 +4,7 @@ description: "use this when drafting legally compliant B2B or B2C invoices, smal
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, invoicing, vat, small-business, compliance, billing"
   example-task: "Create an invoice template and mandatory-field checklist for a German Kleinunternehmer billing both domestic and EU business clients."

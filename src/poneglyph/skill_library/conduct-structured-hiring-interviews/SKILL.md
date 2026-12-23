@@ -4,7 +4,7 @@ description: "use this when you are on the hiring side planning or running candi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "careers, hiring, structured-interview, recruiting, scorecard, fairness"
   example-task: "Design a 45-minute structured interview scorecard and question set for a customer success lead."

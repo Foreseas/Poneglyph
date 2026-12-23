@@ -10,6 +10,6 @@ Config, dry-run output, retention, disk usage before/after.
 - Nothing rotates: the state file says done today; use -f to test.
 - Disk still full: lsof | grep deleted shows open deleted logs; restart app.
 
-## Sources (checked 2026-12-21)
+## Sources
 - logrotate(8) manual (man7.org)
 - systemd.timer(5) (freedesktop.org)

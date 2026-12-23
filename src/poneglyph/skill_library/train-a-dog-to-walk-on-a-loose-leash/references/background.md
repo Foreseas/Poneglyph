@@ -10,6 +10,6 @@ Weekly progress log: environment, reward rate, pulls per walk.
 - Dog too excited at start: calm before leaving.
 - No progress: higher-value rewards, quieter routes.
 
-## Sources (checked 2026-12-21)
+## Sources
 - AVSAB, Position statement on humane dog training (avsab.org)
 - RSPCA, Lead training (rspca.org.uk)

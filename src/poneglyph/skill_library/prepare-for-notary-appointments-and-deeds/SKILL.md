@@ -4,7 +4,7 @@ description: "use this when preparing for a civil-law notary appointment (real e
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, notary, real-estate, contracts, deeds, bureaucracy"
   example-task: "Prepare a pre-appointment review checklist for a residential apartment purchase deed (Kaufvertrag) at a German notary."

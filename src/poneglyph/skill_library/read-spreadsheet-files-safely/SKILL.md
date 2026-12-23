@@ -3,9 +3,9 @@ name: read-spreadsheet-files-safely
 description: "use this when importing untrusted XLSX or ODS workbooks. Preserve identifiers, interpret date systems and cached formulas, handle merged and repeated cells, and bound ZIP, XML and worksheet expansion."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "spreadsheet-import, xlsx, ods, openpyxl, formulas, resource-limits"
   example-task: "Import customer codes and dates from XLSX and ODS without evaluating formulas or exhausting memory."

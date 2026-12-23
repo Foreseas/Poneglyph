@@ -4,7 +4,7 @@ description: "use this when renaming or changing the type of a production databa
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, databases, migrations, zero-downtime, sql, deployment"
   example-task: "You need to rename `users.full_name` to `users.display_name` while old and new app containers run side by side during a rolling release."

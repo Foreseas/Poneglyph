@@ -4,7 +4,7 @@ description: "use this when sorting unfamiliar garments, wool, linen, down jacke
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, laundry, clothing-care, symbols, textiles"
   example-task: "Decode the care tag on a new merino sweater and waterproof shell jacket so neither shrinks nor loses its coating in the wash."

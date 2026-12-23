@@ -4,7 +4,7 @@ description: "use this when converting recorded interviews or voice memos into a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, transcription, interviews, audio, notes"
   example-task: "Turn a 40-minute user-research voice memo into clean speaker-labeled minutes with `[MM:SS]` quote anchors."

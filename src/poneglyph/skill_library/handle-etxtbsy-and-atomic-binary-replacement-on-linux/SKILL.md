@@ -4,7 +4,7 @@ description: "use this when deploying, self-updating, or executing freshly writt
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, linux, posix, deployment, binaries, concurrency"
   example-task: "A test harness writes a helper binary and immediately spawns it, intermittently failing with errno 26 (ETXTBSY)."

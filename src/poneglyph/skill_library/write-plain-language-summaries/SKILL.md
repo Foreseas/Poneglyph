@@ -4,7 +4,7 @@ description: "use this when rewriting dense bureaucratic, legal, medical, policy
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, plain-language, readability, accessibility, editing, communication"
   example-task: "Rewrite a 2-page municipal permit regulation into a half-page plain-language guide for residents."

@@ -10,6 +10,6 @@ A fire-safe, high-airflow tumble dryer with clean filters, unobstructed condense
 - Dryer still shuts off after 5 minutes claiming clothes are dry: wipe the drum moisture-sensor strips and verify you are not mixing heavy towels with tiny light items.
 - Smoke, flames, or suspected dryer fire: **evacuate immediately and call emergency services (112 / 911)**; for a mild burning smell with no fire, stop the cycle, unplug only if safe, and have a qualified technician inspect internal chassis lint.
 
-## Sources (checked 2026-12-23)
+## Sources
 - NFPA: Clothes Dryer Fire Safety Tips (https://www.nfpa.org/education-and-research/home-fire-safety/clothes-dryers)
 - U.S. Fire Administration (USFA): Clothes Dryer Fire Safety Flyer (https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf#page=1)

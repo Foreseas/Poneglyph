@@ -8,7 +8,7 @@ metadata:
   example-task: "Our multi-tenant API runs on 40 identical workers behind one load balancer; last month one tenant's malformed import request crashed workers one after another as the balancer retried it, and the whole fleet went down. Design tenant-to-worker isolation so a poison or flooding tenant can only hurt a small, computable fraction of other tenants, decide whether we also need share-nothing cells with a thin router, and specify the routing, retry, migration and deploy rules plus tests that prove the blast radius."
   resources: "references/shuffle-sharding-cells-tables.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (AWS shuffle sharding and cell-based architecture papers); Kubernetes APF queuing fields from general knowledge, not re-read in this pass"
+  basis: "previous library text (AWS shuffle sharding and cell-based architecture papers); Kubernetes APF queuing fields from general knowledge, not re-read in this pass"
   not-checked: "exact tenant shard-size flag names in Grafana Mimir, Cortex and Loki"
 ---
 

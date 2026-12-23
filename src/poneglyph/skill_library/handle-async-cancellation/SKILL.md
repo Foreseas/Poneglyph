@@ -6,8 +6,8 @@ metadata:
   tags: "cancellation, timeout, asyncio, cancellederror, taskgroup, asyncio-timeout, wait-for, gather, abortcontroller, abortsignal, fetch-timeout, go-context, context-cancel, cancellationtoken, operationcanceledexception, structured-concurrency, graceful-shutdown, leaked-tasks"
   requires: "code-reading"
   example-task: "An asyncio handler wraps asyncio.gather of three backend calls in wait_for(..., 2); after timeouts the calls keep running, DB connections leak and workers hang at shutdown; each call has a bare except that logs."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   sources: "Python asyncio docs (Task cancellation, TaskGroup, timeout, create_task reference warning), MDN AbortController and AbortSignal.timeout/any, Go context package docs, .NET cancellation docs"
   not-checked: "Trio and AnyIO specifics; browser support tables beyond MDN baseline notes"
 ---

@@ -4,7 +4,7 @@ description: "use this when you write or rewrite the About page of a company, or
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-18"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, about-page, website-copy, brand-story, company, trust"
   example-task: "Write an About page for a two-person architecture studio."

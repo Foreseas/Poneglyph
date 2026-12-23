@@ -4,7 +4,7 @@ description: "use this when memorizing the exact sequence of key points for a 5â
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "education, memory, speaking, learning, mnemonics"
   example-task: "Map an 8-point keynote talk onto 8 familiar rooms along your morning walk from bedroom to front gate."

@@ -11,6 +11,6 @@ A help article in Markdown or the target system's format following the structure
 - Feature changes often: avoid screenshots or mark the version.
 - Reader lacks permissions: say who to contact.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft Writing Style Guide, procedures and instructions (learn.microsoft.com/style-guide)
 - Google developer documentation style guide, procedures (developers.google.com/style)

@@ -10,6 +10,6 @@ Least-privilege systemd unit with a low exposure score and all required service 
 - Service terminated by signal `SIGSYS` (signal 31, not a normal process exit code): `SystemCallFilter` blocked a required syscall; inspect `journalctl` / `auditd` and allow only the specific needed syscall group.
 - `Read-only file system` errors: add the required writable directory to `StateDirectory=` or `ReadWritePaths=`.
 
-## Sources (checked 2026-12-23)
+## Sources
 - systemd `systemd.exec(5)` Sandboxing Directives (https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)
 - systemd `systemd-analyze(1)` Security Assessment (https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html)

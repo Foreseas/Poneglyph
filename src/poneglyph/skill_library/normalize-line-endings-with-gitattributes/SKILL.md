@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "line-endings, gitattributes, crlf, autocrlf, renormalize, git, cross-platform"
   example-task: "Windows developers commit CRLF files, our Linux CI fails with '/bin/bash^M: bad interpreter', and diffs show every line changed. Fix line endings for good."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

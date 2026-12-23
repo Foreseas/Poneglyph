@@ -11,7 +11,7 @@ Pre-registration record, attempt log, results table for development vs test (tra
 - Test data accidentally used during development: declare it contaminated and get new data.
 - Strategy depends on one parameter value: reject as fragile.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Bailey et al. 2014, Pseudo-Mathematics and Financial Charlatanism, Notices of the AMS 61(5)
 - López de Prado, Advances in Financial Machine Learning (2018), chapters on backtesting
 - General operational and practitioner experience

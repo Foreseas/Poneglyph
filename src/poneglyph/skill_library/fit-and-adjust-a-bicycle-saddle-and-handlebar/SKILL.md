@@ -4,7 +4,7 @@ description: "use this when setting up a commuter, road, or trekking bicycle to 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "mobility, bicycle, bike-fit, ergonomics, cycling"
   example-task: "Your knees ache in front and your hands go numb after 20 minutes on your commuter bike; adjust saddle height, level, and handlebar reach step by step."

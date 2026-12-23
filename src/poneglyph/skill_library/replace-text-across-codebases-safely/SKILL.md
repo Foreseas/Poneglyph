@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "search-replace, sed, ripgrep, refactoring, regex, cli, codemod"
   example-task: "Rename the function getUserData to fetchUserProfile across a 3000-file repo on macOS and Linux CI without touching node_modules or binary files."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

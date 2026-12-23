@@ -4,7 +4,7 @@ description: "use this when performing a final pre-publication proofread on a bo
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "writing, proofreading, editing, manuscripts, quality"
   example-task: "Run a three-pass final proofread on a 60-page annual report before sending it to the print shop."

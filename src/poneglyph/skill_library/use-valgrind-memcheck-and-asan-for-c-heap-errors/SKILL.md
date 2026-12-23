@@ -4,7 +4,7 @@ description: "use this when detecting buffer overflows, use-after-free bugs, uni
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "testing, c, cpp, memory, sanitizers"
   example-task: "Build two separate C parser binaries—one with `-fsanitize=address,undefined` for ASan/UBSan and one unsanitized `-g -O1` build for Valgrind Memcheck—to pinpoint heap-use-after-free and uninitialized reads."

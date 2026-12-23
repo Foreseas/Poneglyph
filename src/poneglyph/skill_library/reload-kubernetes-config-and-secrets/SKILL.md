@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "kubernetes-configmap, kubernetes-secrets, config-reload, subpath, external-secrets, rollout, checksum-annotation"
   example-task: "We updated a ConfigMap but pods still use old values; one pod sees the new file, others do not. Make config changes roll out predictably."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

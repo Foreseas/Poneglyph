@@ -11,7 +11,7 @@ The weekly calendar, each session with exercises, sets x reps and rest, the prog
 - Joint pain on a lift: swap to a pain-free variation and reduce load; persistent pain needs a professional.
 - Only 2 days: full body twice a week with 2-3 sets per muscle per session still meets the guideline.
 
-## Sources (checked 2026-12-14)
+## Sources
 - WHO guidelines on physical activity and sedentary behaviour (2020).
 - Schoenfeld, Ogborn, Krieger (2017), J Sports Sci, dose-response of weekly sets; Schoenfeld et al. (2016, 2019) on training frequency; Schoenfeld et al. (2017) on low vs high loads; Schoenfeld et al. (2016) on rest intervals.
 - Morton et al. (2018), Br J Sports Med, protein supplementation meta-analysis.

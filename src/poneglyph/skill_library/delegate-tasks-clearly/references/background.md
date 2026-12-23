@@ -11,6 +11,6 @@ A delegation brief (task, outcome, why, authority level, constraints, resources,
 - Result off track: check if brief was clear before blaming.
 - Repeated misses: adjust authority level or provide training.
 
-## Sources (checked 2026-12-18)
+## Sources
 - MindTools, successful delegation and levels of delegation (mindtools.com)
 - Harvard Business Review, delegation guidance for managers (hbr.org)

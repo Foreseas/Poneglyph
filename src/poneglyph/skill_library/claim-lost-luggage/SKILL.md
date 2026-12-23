@@ -4,7 +4,7 @@ description: "use this when checked baggage on a flight is delayed, damaged or l
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, lost-luggage, baggage-claim, montreal-convention, airline, consumer-rights"
   example-task: "My suitcase did not arrive after a flight; what do I do at the airport and afterwards?"

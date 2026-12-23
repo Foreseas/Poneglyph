@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "aws-lambda, serverless, cold-start, sqs-trigger, reserved-concurrency, rds-proxy, partial-batch-response"
   example-task: "Our SQS-triggered Lambda processes messages twice, sometimes exhausts database connections, and times out behind API Gateway. Fix the design."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

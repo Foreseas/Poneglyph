@@ -11,6 +11,6 @@ The schema, sample valid/invalid documents, and validation results.
 - Evolving data: allow additional properties or version.
 - Cross-file refs: ensure resolvers configured.
 
-## Sources (checked 2026-12-18)
+## Sources
 - JSON Schema specification and documentation (json-schema.org)
 - Understanding JSON Schema (json-schema.org/understanding-json-schema)

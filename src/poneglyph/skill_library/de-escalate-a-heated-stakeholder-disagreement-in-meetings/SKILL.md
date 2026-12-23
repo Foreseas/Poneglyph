@@ -4,7 +4,7 @@ description: "use this when a workplace or project meeting turns tense, defensiv
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, facilitation, meetings, conflict-resolution, leadership, teamwork"
   example-task: "Product and Engineering start talking over each other about a missed launch scope during a live review; calm the room and move to a concrete decision."

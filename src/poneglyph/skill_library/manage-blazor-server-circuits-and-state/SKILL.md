@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "blazor-server, signalr, circuits, dbcontext-factory, state-management, dotnet, scaling"
   example-task: "Our Blazor Server app throws 'A second operation was started on this context' and memory grows with users; behind a load balancer users get disconnected. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

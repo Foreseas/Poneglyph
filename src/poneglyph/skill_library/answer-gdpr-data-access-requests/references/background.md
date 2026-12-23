@@ -15,7 +15,7 @@ Deadline line first (received on, due on, extension yes/no), then the checklist 
 - No data held: confirm that in writing; that is also an answer.
 - Very large data set: ask the person to specify (allowed, but the deadline keeps running unless the request is genuinely unclear).
 
-## Sources (checked 2026-12-17)
+## Sources
 - Regulation (EU) 2016/679, Art. 12 and 15, EUR-Lex.
 - EDPB Guidelines 01/2022 on data subject rights - right of access, version 2.0.
 - CJEU judgments C-487/21, C-307/22, C-154/21.

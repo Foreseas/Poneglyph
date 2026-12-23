@@ -11,6 +11,6 @@ A README.md in Markdown following the structure, with tested commands and placeh
 - Multiple audiences (users vs contributors): move contributor details to CONTRIBUTING.md.
 - Long README: split into docs pages and link.
 
-## Sources (checked 2026-12-17)
+## Sources
 - GitHub Docs, about READMEs (docs.github.com/repositories)
 - Make a README (makeareadme.com)

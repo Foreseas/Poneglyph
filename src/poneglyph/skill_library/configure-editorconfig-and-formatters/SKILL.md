@@ -4,7 +4,7 @@ description: "use this when setting up consistent code formatting across a team 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "tooling, editorconfig, code-formatting, prettier, ruff, developer-experience"
   example-task: "Configure .editorconfig, Prettier and ESLint together in a TypeScript repo without formatting conflicts."

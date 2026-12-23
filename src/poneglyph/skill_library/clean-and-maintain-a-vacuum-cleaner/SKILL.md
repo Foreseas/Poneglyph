@@ -4,7 +4,7 @@ description: "use this when a vacuum cleaner loses suction, smells dusty, heats 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, cleaning, appliance-care, vacuum, maintenance"
   example-task: "Restore lost suction on a bagless stick or canister vacuum by clearing tangled hair, washing the pre-motor filter and checking hose blockages."

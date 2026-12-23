@@ -11,7 +11,7 @@ Instrumented `/metrics` endpoint passing `promtool check metrics`, bounded label
 - First error after deploy doesn't fire an `increase() > 0` alert—pre-initialize known error label tuples to 0 on startup so Prometheus scrapes a 0 baseline before the first increment.
 - Scrape timeouts under load—decouple expensive external checks into a background goroutine/thread updating cached atomic gauges instead of running synchronously during `/metrics`.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Prometheus Official Metric and Label Naming Best Practices: https://prometheus.io/docs/practices/naming/
 - Prometheus Official Instrumentation & Cardinality Guidelines: https://prometheus.io/docs/practices/instrumentation/
 - Prometheus Official Histograms and Summaries Guide & `histogram_quantile`: https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile

@@ -4,7 +4,7 @@ description: "use this when grouping fragmented administrative calls, errands, a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, time-management, focus, scheduling, habits"
   example-task: "Consolidate 14 scattered admin errands and calls into two 45-minute weekly blocks on Tuesday and Friday."

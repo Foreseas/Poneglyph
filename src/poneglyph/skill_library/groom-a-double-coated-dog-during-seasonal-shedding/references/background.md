@@ -11,7 +11,7 @@ Loose dead undercoat cleared down to the skin (verified by snag-free metal comb 
 - Dog shows sudden itching, flaking, or bald patches—book a veterinary exam to rule out parasites, allergies, or endocrine issues.
 - Dog resists brushing—keep sessions to 5 minutes paired with a lick mat and build tolerance gradually.
 
-## Sources (checked 2026-12-23)
+## Sources
 - AKC Grooming a Double-Coated Dog and Why Not to Shave: https://www.akc.org/expert-advice/health/is-it-ok-to-shave-your-dog/
 - ASPCA Dog Grooming Basics and Coat Care: https://www.aspca.org/pet-care/dog-care/dog-grooming-tips
 - RSPCA — How to Choose a Dog Groomer & Coat Care Guidance: https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/grooming

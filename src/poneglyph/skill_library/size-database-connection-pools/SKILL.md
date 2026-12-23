@@ -6,8 +6,8 @@ metadata:
   tags: "connection-pool, pool-size, hikaricp, pgbouncer, transaction-pooling, rds-proxy, max-connections, too-many-connections, pool-exhaustion, acquire-timeout, serverless, autoscaling, prepared-statements, idle-timeout, postgres, mysql"
   requires: "code-reading"
   example-task: "After moving to Kubernetes with 3-30 pods at pool size 50 each, Postgres hits too many connections and latency spikes; someone wants max_connections 2000 and PgBouncer transaction mode."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   sources: "PostgreSQL docs (max_connections, reserved_connections, idle_in_transaction_session_timeout), PgBouncer docs and 1.21 changelog (max_prepared_statements), HikariCP wiki About Pool Sizing"
   not-checked: "MySQL thread-pool plugin behaviour; vendor proxy limits beyond RDS Proxy basics"
 ---

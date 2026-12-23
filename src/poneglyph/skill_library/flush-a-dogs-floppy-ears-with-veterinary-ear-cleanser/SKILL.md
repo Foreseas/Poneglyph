@@ -4,7 +4,7 @@ description: "use this when a flop-eared or swimming-prone dog (Cocker Spaniel, 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dogs, grooming, ear-care, veterinary"
   example-task: "Safely flush and wipe a Labrador Retriever's floppy ears after lake swimming using a vet-approved drying ear cleanser and cotton pads."

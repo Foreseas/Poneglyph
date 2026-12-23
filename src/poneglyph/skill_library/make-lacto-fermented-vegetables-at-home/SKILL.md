@@ -4,7 +4,7 @@ description: "use this when fermenting crunchy vegetables like cabbage, carrots,
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, fermentation, food-preservation, cooking, food-safety"
   example-task: "Make a small batch of crisp lacto-fermented carrots and cabbage using a 2–3 % salt brine and clean glass jars."

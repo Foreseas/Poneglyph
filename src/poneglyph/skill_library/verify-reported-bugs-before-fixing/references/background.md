@@ -11,6 +11,6 @@ Evidence table (statement | status | evidence), reproduction steps, failing test
 - Partly confirmed: fix the confirmed part, open a follow-up for the rest.
 - Production-only bug: add logging before guessing.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Andreas Zeller, Why Programs Fail (debugging method), and the Debugging Book (debuggingbook.org)
 - General operational and practitioner experience

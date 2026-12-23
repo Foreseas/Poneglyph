@@ -4,7 +4,7 @@ description: "use this when setting up a structured care binder and emergency ha
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, pets, veterinary, organization, checklist, care"
   example-task: "Create a 1-page pet-sitter handoff sheet and annual vet/vaccination tracker for two indoor cats."

@@ -11,7 +11,7 @@ A rule set (budgets, message policy, ownership, stop conditions), a message head
 - Task needs more hops legitimately: a human raises the budget for that task.
 - Lost task: the owner field shows who must resume.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Microsoft AutoGen documentation, termination conditions (microsoft.github.io/autogen)
 - LangGraph documentation, recursion limits (langchain-ai.github.io/langgraph)
 - General operational and practitioner experience

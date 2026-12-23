@@ -4,7 +4,7 @@ description: "use this when a noisy background worker, build job, or daemon on a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, linux, cgroups, systemd, resource-limits"
   example-task: "Cap a nightly indexing service to 150 % CPU, 1.5 GiB soft RAM (`MemoryHigh`), and 2 GiB hard RAM (`MemoryMax`) via a systemd `[Service]` drop-in and verify `cpu.max`, `memory.high`, and `memory.max` under its ControlGroup path."

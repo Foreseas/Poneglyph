@@ -4,7 +4,7 @@ description: "use this when working, exercising, or traveling in high heat and h
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, heat-safety, outdoors, first-aid, emergency, hydration"
   example-task: "Recognize early heat exhaustion during a humid summer hike, cool the person safely in shade, and know the exact neurological red flags that mean emergency heatstroke."

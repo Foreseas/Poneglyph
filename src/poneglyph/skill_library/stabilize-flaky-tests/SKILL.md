@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading, test-execution"
   example-task: "Our CI suite fails about one run in five with a different test each time, but every test passes when run alone; make it reliable."
   resources: "references/cause-matrix.md"
-  status: "verified"
-  verified-by: "Jest CLI docs (--randomize, --seed), pytest-randomly README, asottile/detect-test-pollution README, Go cmd/go test flags (-shuffle), Playwright test CLI docs (--repeat-each, --fail-on-flaky-tests), read 2026-12-12; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without and 20/20 with the previous version"
+  status: "unverified"
+  basis: "Jest CLI docs (--randomize, --seed), pytest-randomly README, asottile/detect-test-pollution README, Go cmd/go test flags (-shuffle), Playwright test CLI docs (--repeat-each, --fail-on-flaky-tests), read 2026-12-12; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without and 20/20 with the previous version"
   not-checked: "RSpec and JUnit flags were not re-read in this pass"
 ---
 

@@ -4,7 +4,7 @@ description: "use this when tracking out-of-pocket expenses that must be reimbur
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "finance, receipts, reimbursements, organization, personal-finance"
   example-task: "You travel for work and also submit private dental/pharmacy bills for reimbursement; build a zero-loss workflow so every claim is paid."

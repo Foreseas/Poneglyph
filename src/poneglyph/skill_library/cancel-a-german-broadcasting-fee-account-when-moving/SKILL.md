@@ -4,7 +4,7 @@ description: "use this when moving in with someone who already pays the German R
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, rundfunkbeitrag, moving, deregistration"
   example-task: "You moved into your partner's apartment in Germany where a Beitragsnummer is already active and need to cancel your duplicate account."

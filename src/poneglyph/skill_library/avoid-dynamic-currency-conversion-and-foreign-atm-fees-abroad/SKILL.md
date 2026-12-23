@@ -4,7 +4,7 @@ description: "use this when paying by card or withdrawing cash in a foreign curr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, finance, banking, cards, currency, fees"
   example-task: "Pay at a restaurant terminal and withdraw local cash from an ATM in Japan or the UK without getting hit by a 10% DCC conversion markup."

@@ -4,7 +4,7 @@ description: "use this when hiking on alpine ridges, summits, open meadows, or l
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "outdoors, hiking, weather, lightning, safety, mountains"
   example-task: "Plan an alpine ridge ascent with an early summit turnaround time and know the exact descent and shelter decisions if thunder rolls in 10 seconds after lightning."

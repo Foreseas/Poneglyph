@@ -11,6 +11,6 @@ Listing text per store and language (name, subtitle/short description, keywords,
 - Low conversion: test screenshot order and first captions.
 - Limits changed: verify current limits in store docs.
 
-## Sources (checked 2026-12-18)
+## Sources
 - Apple App Store product page guidance and App Store Review Guidelines (developer.apple.com)
 - Google Play Console Help, best practices for your store listing (support.google.com/googleplay/android-developer)

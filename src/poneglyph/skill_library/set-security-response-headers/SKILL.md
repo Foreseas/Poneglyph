@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "security-headers, hsts, csp, referrer-policy, coop, permissions-policy, http-headers"
   example-task: "Security scan flags missing headers on our Next.js site and JSON API. Add the right set without breaking OAuth popups or embedded YouTube."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

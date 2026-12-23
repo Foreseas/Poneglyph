@@ -10,6 +10,6 @@ Cooperative, stress-free dog tooth-brushing routine that prevents plaque from ha
 - Dog pulls away or snaps when touching a specific tooth: stop immediately and have a veterinarian inspect for a fractured tooth, root abscess, or stomatitis.
 - Thick yellow-brown rock-hard tartar is already caked on molars: brushing alone cannot remove calcified calculus; book a professional veterinary dental scaling first, then maintain with brushing.
 
-## Sources (checked 2026-12-23)
+## Sources
 - WSAVA Global Dental Guidelines (https://wsava.org/global-guidelines/global-dental-guidelines/)
 - VOHC (Veterinary Oral Health Council): Accepted Dental Products for Dogs & Cats (https://vohc.org/)

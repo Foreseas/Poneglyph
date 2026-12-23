@@ -4,7 +4,7 @@ description: "use this when a landlord delays returning a rental security deposi
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "housing, deposit, tenancy, disputes, consumer, rental"
   example-task: "Draft a formal demand letter contesting a €650 security deposit deduction for 8-year-old worn laminate flooring after a clean move-out protocol."

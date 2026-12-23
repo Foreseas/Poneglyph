@@ -4,7 +4,7 @@ description: "use this when writing a customer feedback, product research, event
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "research, surveys, questionnaires, ux-research, feedback, data"
   example-task: "Design a 9-question post-onboarding customer survey to diagnose why trial users drop off in week 2."

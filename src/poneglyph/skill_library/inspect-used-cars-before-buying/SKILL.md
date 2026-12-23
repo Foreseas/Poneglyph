@@ -4,7 +4,7 @@ description: "use this when evaluating a pre-owned car from a private seller or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "consumer, automotive, used-car, inspection, buying, checklist"
   example-task: "Create an on-site inspection and test-drive checklist for buying a 5-year-old used station wagon from a private seller."

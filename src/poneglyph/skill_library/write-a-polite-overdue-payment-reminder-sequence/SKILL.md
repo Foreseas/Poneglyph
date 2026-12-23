@@ -4,7 +4,7 @@ description: "use this when drafting a calm, escalating 3-step email reminder se
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "business, invoicing, accounts-receivable, freelancing, communication"
   example-task: "Draft Day +3, Day +14, and Day +30 overdue invoice follow-up emails for a B2B client."

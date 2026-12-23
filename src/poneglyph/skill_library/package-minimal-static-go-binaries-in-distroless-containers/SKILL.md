@@ -4,7 +4,7 @@ description: "use this when building tiny, hardened multi-stage container images
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "devops, docker, golang, distroless, containers"
   example-task: "Write a 2-stage Dockerfile compiling a static `CGO_ENABLED=0` Go API binary into `distroless/static-debian12:nonroot`."

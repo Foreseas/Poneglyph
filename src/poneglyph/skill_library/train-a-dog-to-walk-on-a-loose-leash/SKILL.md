@@ -4,7 +4,7 @@ description: "use this when a dog pulls on the leash and you want to teach loose
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "pets, dog-training, leash-walking, positive-reinforcement, walks"
   example-task: "Teach a 1-year-old Labrador to stop pulling on city walks within 4 weeks."

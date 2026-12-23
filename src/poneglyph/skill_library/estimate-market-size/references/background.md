@@ -11,7 +11,7 @@ A table: level (TAM/SAM/SOM) | formula | inputs with sources | low | base | high
 - Conflicting sources: show both and choose with reasoning.
 - New category with no market: size the problem (spending on current alternatives) instead.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Eurostat database (ec.europa.eu/eurostat)
 - Destatis, Federal Statistical Office of Germany (destatis.de)
 - U.S. Small Business Administration, market research and competitive analysis (sba.gov)

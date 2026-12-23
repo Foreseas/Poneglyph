@@ -4,7 +4,7 @@ description: "use this when testing and hardening relational database code again
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "databases, concurrency, deadlocks, sql, testing, transactions"
   example-task: "Write a deterministic parallel-transaction test proving a wallet transfer endpoint prevents negative balances and deadlocks when two transfers run concurrently."

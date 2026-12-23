@@ -11,5 +11,5 @@ A day or week calendar plan (time | block | task | type) and a short list of tas
 - Overrun every day: reduce planned tasks by a fixed share.
 - Shared calendars: agree team-wide focus times.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Cal Newport, Deep Work (2016) and time-block planning resources (calnewport.com)

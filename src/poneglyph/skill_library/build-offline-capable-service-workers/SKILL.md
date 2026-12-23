@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "service-worker, pwa, offline, workbox, caching-strategies, cache-api, web-app"
   example-task: "Make our documentation site work offline, but users must get new versions after deploys instead of stale pages forever."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

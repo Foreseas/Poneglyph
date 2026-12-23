@@ -4,7 +4,7 @@ description: "use this when running automated visual regression or screenshot ca
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, testing, visual-regression, builds, screenshots, race-conditions"
   example-task: "Your headless screenshot script captures identical before-and-after images because the bundler finishes writing the gzipped output 1 second after the source edit."

@@ -3,9 +3,9 @@ name: prepare-print-ready-pdfs
 description: "use this when preparing a flyer, poster, menu, business card, label or brochure as a PDF for a commercial print shop or online printer: bleed and trim size, safe zone, crop marks, PDF/X-1a versus PDF/X-4, CMYK output intent, black builds and total ink limit, image resolution, minimum line weights, spot colours and a preflight check before upload. Not for digital-only, archival or accessible PDFs (generate-accessible-pdf-documents), Word-to-PDF font problems (convert-docx-to-pdf-without-layout-shifts) or sticker cut lines (prepare-cut-contour-files-for-print)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples and code were not executed; only the key facts were re-read against the cited sources"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-14: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples and code were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "print-production, print-pdf, bleed, crop-marks, pdf-x, cmyk, preflight, flyer, prepress, druckdaten, beschnitt"
   example-task: "Our bakery flyer in A5 comes back from the online printer with white edges and dull blue; set up the file so the reprint is right."

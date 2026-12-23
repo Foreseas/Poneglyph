@@ -4,7 +4,7 @@ description: "use this when planning reliable UV sun protection for outdoor work
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, sun-safety, uv, outdoors, skincare, prevention"
   example-task: "Create a practical UV-protection checklist and sunscreen-dosing guide for a family hiking and lake trip in July."

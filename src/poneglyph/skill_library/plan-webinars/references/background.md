@@ -11,6 +11,6 @@ Webinar plan: goal, title, format, date/time, platform, registration copy, email
 - Platform failure: share a backup link in the reminder.
 - Low registrations: promote with partners or reschedule.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Zoom Support, webinars and registration (support.zoom.com)
 - Microsoft Support, Teams webinars (support.microsoft.com)

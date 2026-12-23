@@ -10,6 +10,6 @@ Automated restore-test script with blocked outbound effects, verified restored d
 - Restore fails due to PostgreSQL major-version mismatch: pin the restore container image to the exact production database major version.
 - Restore test itself silently stops running: wire a dead-man's-switch heartbeat alert that fires if no green restore report arrives within 8 days.
 
-## Sources (checked 2026-12-23)
+## Sources
 - PostgreSQL Backup & Restore Docs, SQLite `PRAGMA integrity_check`, and Restic Repository Checks (https://www.postgresql.org/docs/current/backup.html ; https://www.sqlite.org/pragma.html#pragma_integrity_check ; https://restic.readthedocs.io/en/v0.16.2/045_working_with_repos.html)
 - Google SRE Book, Data Integrity (https://sre.google/sre-book/data-integrity/)

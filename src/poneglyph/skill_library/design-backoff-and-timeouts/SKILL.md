@@ -7,8 +7,8 @@ metadata:
   requires: "code-reading"
   example-task: "Our price poller calls an external API, gets frequent 429s and timeouts, and retries every error three times immediately; during an outage it overran the API. Design the new retry, throttling and timeout strategy with concrete values."
   resources: "references/retry-math.md, references/client-throttling.md"
-  status: "verified"
-  verified-by: "gRPC retry design A6 (retryThrottling), AWS SDK retry behavior page (2026 standard mode), IETF draft-ietf-httpapi-ratelimit-headers-12, read 2026-12-12; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without and 17/20 with the previous version"
+  status: "unverified"
+  basis: "gRPC retry design A6 (retryThrottling), AWS SDK retry behavior page (2026 standard mode), IETF draft-ietf-httpapi-ratelimit-headers-12, read 2026-12-12; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without and 17/20 with the previous version"
   not-checked: "behaviour of specific HTTP client retry defaults beyond those named in the references"
 ---
 

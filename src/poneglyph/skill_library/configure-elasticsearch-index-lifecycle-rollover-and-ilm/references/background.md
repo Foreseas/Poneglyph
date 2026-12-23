@@ -11,7 +11,7 @@ Active ILM policy (`_ilm/policy`), composable data-stream index template, verifi
 - ILM stops progressing with `step: ERROR`—inspect `step_info.reason` in `_ilm/explain`, fix the blocker (often insufficient disk space or unassigned replica), and call `POST <index>/_ilm/retry`.
 - Too many small shards exhausting cluster state—raise `max_primary_shard_size` to 30–50 GB and stop forcing midnight daily rollovers on low-volume indices.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Elastic Documentation — Index Lifecycle Management (ILM): https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management
 - Elastic Documentation — Data Streams: https://www.elastic.co/docs/manage-data/data-store/data-streams
 - Elastic Documentation — Size Your Shards: https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/size-shards

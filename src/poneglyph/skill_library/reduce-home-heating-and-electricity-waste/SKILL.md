@@ -4,7 +4,7 @@ description: "use this when lowering residential heating and electricity bills w
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, energy, heating, electricity, savings, sustainability"
   example-task: "Audit a 3-room apartment's annual 3,200 kWh electricity and gas heating usage to find the top 5 zero- and low-cost savings."

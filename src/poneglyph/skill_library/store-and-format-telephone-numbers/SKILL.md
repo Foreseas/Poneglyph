@@ -3,9 +3,9 @@ name: store-and-format-telephone-numbers
 description: "use this when an application, CRM, shop or spreadsheet import collects, validates, stores, displays, dials or texts teletelephone numbers (mobile and landline) from several countries: E.164 storage, why numbers must never be integers, parsing national input with a default region, trunk prefixes like (0), validation libraries and their metadata updates, extensions, mobile versus landline guesses, tel links, and SMS verification abuse. Not for message delivery itself and not for general request validation (validate-request-payloads-strictly)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 19/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 19/20 without"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "backend, telephone-numbers, e164, libphonenumber, telefonnummer, international-format, sms-verification, data-quality, crm"
   example-task: "Our CRM stores telephone numbers as BIGINT and free text like '0171 1234567' or '+49 (0)30 123456'; SMS reminders fail for foreign customers. Define parsing and storage."

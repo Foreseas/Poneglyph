@@ -11,5 +11,5 @@ A review checklist tailored to the person's tools, a list template (projects, ne
 - Too many projects: pause some explicitly.
 - Multiple tools: consolidate before starting.
 
-## Sources (checked 2026-12-17)
+## Sources
 - David Allen, Getting Things Done (rev. ed. 2015) and gettingthingsdone.com weekly review resources

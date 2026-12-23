@@ -4,7 +4,7 @@ description: "use this when highlighting values in Excel, LibreOffice Calc or Go
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "office, conditional-formatting, excel, spreadsheet, google-sheets, highlighting"
   example-task: "Highlight overdue tasks in red and tasks due this week in yellow across the whole row."

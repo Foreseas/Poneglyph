@@ -11,6 +11,6 @@ A postmortem document in the template, with a timeline table and an action item 
 - Sensitive security details: publish a redacted version.
 - Customer-facing summary needed: write a separate short public version.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Google SRE Book, Postmortem Culture: Learning from Failure (sre.google/sre-book/postmortem-culture)
 - Atlassian Incident Handbook, postmortems (atlassian.com/incident-management/handbook/postmortems)

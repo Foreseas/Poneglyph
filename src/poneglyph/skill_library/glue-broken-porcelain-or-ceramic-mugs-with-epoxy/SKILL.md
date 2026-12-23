@@ -4,7 +4,7 @@ description: "use this when repairing a cleanly broken decorative porcelain vase
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, ceramics, repair, adhesives, safety"
   example-task: "Reattach a snapped porcelain figurine arm cleanly using clear 2-part epoxy, acetone cleanup, and masking-tape alignment."

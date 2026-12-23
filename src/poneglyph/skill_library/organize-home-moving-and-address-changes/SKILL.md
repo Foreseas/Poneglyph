@@ -4,7 +4,7 @@ description: "use this when planning a domestic household move: building an 8-we
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, moving, relocation, checklist, admin, organization"
   example-task: "Build an 8-week domestic moving checklist and address-change tracker for a 3-room apartment move."

@@ -4,7 +4,7 @@ description: "use this when running recurring 1:1 meetings between a manager and
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "management, one-on-ones, leadership, coaching, communication, teams"
   example-task: "Create a 30-minute weekly 1:1 template, coaching question bank and shared running-doc structure for a new engineering manager."

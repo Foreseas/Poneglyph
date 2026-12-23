@@ -11,6 +11,6 @@ A slide-by-slide outline: number | action title | content/visual | speaker note 
 - Too much material: move detail to an appendix.
 - No data for a claim: mark the slide as needing evidence.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Barbara Minto, The Pyramid Principle (summary: mckinsey.com alumni and many university guides)
 - Duarte, presentation and storytelling resources (duarte.com/resources)

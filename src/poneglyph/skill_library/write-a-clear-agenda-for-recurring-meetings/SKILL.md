@@ -4,7 +4,7 @@ description: "use this when weekly team syncs, project check-ins or recurring 1:
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "communication, meetings, agenda, facilitation, productivity"
   example-task: "Replace a vague recurring \"Weekly Sync\" invite with a 30-minute decision-first agenda sent 24 hours ahead."

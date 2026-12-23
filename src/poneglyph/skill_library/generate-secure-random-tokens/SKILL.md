@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "random-tokens, csprng, secrets, entropy, token-generation, reset-token, uuid"
   example-task: "Our reset links use Math.random().toString(36) and the raw token is stored in the users table. Replace with secure tokens and digest-only storage."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

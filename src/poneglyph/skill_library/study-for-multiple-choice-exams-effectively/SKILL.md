@@ -4,7 +4,7 @@ description: "use this when preparing for multiple-choice (MCQ) exams—licensin
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "education, studying, exams, multiple-choice, learning"
   example-task: "Turn a dense syllabus and past MCQ bank into a two-week spaced-practice plan focusing on why wrong options fail."

@@ -11,6 +11,6 @@ A shot list per product, lighting diagram description, editing presets, export s
 - Reflections on shiny products: move lights further, use a diffuser, shoot slightly from above.
 - Not enough light: use a tripod and longer exposure rather than high ISO.
 
-## Sources (checked 2026-12-17)
+## Sources
 - Amazon Seller Central, product image requirements (sellercentral.amazon.com, help page)
 - Etsy Seller Handbook, product photography tips (etsy.com/seller-handbook)

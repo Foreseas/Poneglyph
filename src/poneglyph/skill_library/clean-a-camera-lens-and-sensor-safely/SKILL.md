@@ -4,7 +4,7 @@ description: "use this when photos show hazy smudges, dark dust spots in bright 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "photography, camera, lens-care, sensor-cleaning, maintenance"
   example-task: "Remove stubborn fingerprints from a camera lens safely and blow dust specks off a mirrorless sensor without touching the filter glass unnecessarily."

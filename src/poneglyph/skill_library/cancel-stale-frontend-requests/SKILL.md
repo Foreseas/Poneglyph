@@ -5,8 +5,8 @@ metadata:
   version: "1.0.0"
   tags: "abortcontroller, race-condition, search-as-you-type, debounce, fetch, frontend, stale-response"
   example-task: "Typing 'react' in our search box sometimes shows results for 'rea' because responses arrive out of order. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

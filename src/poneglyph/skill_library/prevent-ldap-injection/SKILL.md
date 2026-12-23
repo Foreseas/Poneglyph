@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "ldap-injection, ldap, active-directory, rfc4515, rfc4514, bind, authentication"
   example-task: "Login does a search with (uid=' + username + ') and then binds; a tester logs in with username *)(uid=* and an empty password. Fix it."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

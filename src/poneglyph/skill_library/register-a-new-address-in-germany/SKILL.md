@@ -4,7 +4,7 @@ description: "use this when moving into an apartment or house in Germany and reg
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, germany, anmeldung, residence-registration, moving"
   example-task: "You moved into a new apartment in Berlin on the 1st of the month and need to book the Bürgeramt appointment and gather the Wohnungsgeberbestätigung before the 14-day deadline."

@@ -4,7 +4,7 @@ description: "use this when ensuring scheduled database dumps or encrypted file 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, backups, disaster-recovery, testing, databases, devops"
   example-task: "Your nightly PostgreSQL `pg_dump` job has reported exit 0 for 6 months, but nobody has tested restoring it; build an automated weekly restore drill."

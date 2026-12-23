@@ -4,7 +4,7 @@ description: "use this when setting up encrypted, deduplicated, incremental back
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, backups, restic, linux, disaster-recovery"
   example-task: "Create an automated nightly encrypted restic backup with exclude rules, weekly pruning, repository integrity checks and a verified test restore."

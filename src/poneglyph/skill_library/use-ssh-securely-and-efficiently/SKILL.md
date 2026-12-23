@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "ssh, proxyjump, ssh-config, controlmaster, host-keys, agent-forwarding, ssh-hardening"
   example-task: "We reach private servers via a bastion with agent forwarding and disabled host key checks in scripts. Make it secure and faster."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

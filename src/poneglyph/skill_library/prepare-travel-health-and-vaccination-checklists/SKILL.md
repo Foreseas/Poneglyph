@@ -4,7 +4,7 @@ description: "use this when preparing health precautions for international trips
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "travel, health, vaccinations, safety, checklist, international"
   example-task: "Build an 8-week travel health prep checklist and compact medical kit list for a 3-week trip to Thailand and Vietnam."

@@ -4,7 +4,7 @@ description: "use this when managing indoor humidity, condensation on windows, a
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, ventilation, mold-prevention, humidity, indoor-air"
   example-task: "Your bedroom windows fog up every winter morning and humidity hits 72 %; establish a hygrometer-guided ventilation and heating routine."

@@ -8,7 +8,7 @@ metadata:
   example-task: "Since we put Redis in front of the products table some customers see the old price for hours, and every time the homepage key expires the database jumps to full CPU."
   resources: "references/race-schedules.md, references/background.md"
   status: "unverified"
-  verified-by: "previous library text (Facebook memcache leases, XFetch VLDB 2015, RFC 5861); Redis command semantics from general knowledge, not re-read in this pass"
+  basis: "previous library text (Facebook memcache leases, XFetch VLDB 2015, RFC 5861); Redis command semantics from general knowledge, not re-read in this pass"
   not-checked: "CDN-specific purge APIs"
 ---
 

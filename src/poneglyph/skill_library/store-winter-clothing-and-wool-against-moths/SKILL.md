@@ -4,7 +4,7 @@ description: "use this when packing away wool sweaters, cashmere, suits or winte
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-22"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, wardrobe, clothing-care, storage, pest-prevention"
   example-task: "Clean, fold and pack wool knitwear and winter coats safely for six months without attracting clothes moths or stretching shoulders."

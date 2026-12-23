@@ -12,7 +12,7 @@ The exact failing syscall line (path/socket, errno, and duration) plus the confi
 - Process hangs inside `futex` (waiting on a userspace memory/lock address, not an FD—inspect thread stacks with `gstack`/`gdb`) or `epoll_wait` (waiting on monitored FDs—inspect via `ls -l /proc/<PID>/fd/<fd>` or `ss -p`).
 - Target is latency-critical in production—switch to low-overhead eBPF tools (`opensnoop-bpfcc`, `bpftrace`) instead of ptrace.
 
-## Sources (checked 2026-12-23)
+## Sources
 - strace(1) Official Linux Manual Page: https://man7.org/linux/man-pages/man1/strace.1.html
 - Linux Kernel Yama ptrace_scope Documentation: https://docs.kernel.org/admin-guide/LSM/Yama.html
 - Linux errno(3) Error Codes Reference: https://man7.org/linux/man-pages/man3/errno.3.html

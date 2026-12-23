@@ -10,6 +10,6 @@ Zero-downtime HAProxy backend probing and socket-driven graceful drain workflow 
 - `scur` never drops to `0` during drain: long-lived WebSocket or HTTP/2 streams are pinned to the server—enforce a bounded client/server timeout or graceful server `GOAWAY` after a drain deadline.
 - Server flaps UP/DOWN rapidly: increase `fall`/`rise` thresholds or fix slow `/readyz` endpoint exceeding `timeout check`.
 
-## Sources (checked 2026-12-23)
+## Sources
 - HAProxy Official Configuration Manual: option httpchk & Server Check Parameters (https://docs.haproxy.org/2.8/configuration.html#4.2-option%20httpchk)
 - HAProxy Runtime API Documentation: set server state (drain / maint / ready) (https://docs.haproxy.org/2.8/management.html#9.3-set%20server)

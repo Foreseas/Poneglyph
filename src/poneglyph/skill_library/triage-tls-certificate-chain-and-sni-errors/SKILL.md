@@ -4,7 +4,7 @@ description: "use this when HTTPS clients fail with `CERTIFICATE_VERIFY_FAILED`,
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "dev, tls, ssl, networking, security, debugging"
   example-task: "Your Python client fails with `unable to get local issuer certificate` against a server that loads fine in Chrome; inspect the missing intermediate cert with openssl."

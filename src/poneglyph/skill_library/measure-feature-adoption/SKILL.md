@@ -4,7 +4,7 @@ description: "use this when a product team wants to know whether people use a fe
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "data, product-analytics, feature-adoption, tracking-plan, funnel, retention"
   example-task: "Define metrics and a tracking plan to see whether the new export feature is used."

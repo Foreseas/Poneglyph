@@ -11,7 +11,7 @@ A 6-point red-flag table (clause, current text, risk level, requested clarificat
 - Oral disclosures are marked confidential without written follow-up—request a clause requiring oral confidential info to be summarized in writing within 15–30 days.
 - Foreign governing law creates high litigation risk—have a local attorney review before signing.
 
-## Sources (checked 2026-12-23)
+## Sources
 - UK IPO Non-Disclosure Agreements Guidance: https://www.gov.uk/government/publications/non-disclosure-agreements
 - WIPO — Trade Secrets Overview: https://www.wipo.int/en/web/trade-secrets/
 - Common Paper Standard Mutual NDA Documentation: https://commonpaper.com/standards/mutual-nda/

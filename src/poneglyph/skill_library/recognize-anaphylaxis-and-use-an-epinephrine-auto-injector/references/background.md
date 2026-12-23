@@ -11,7 +11,7 @@ Emergency services dispatched, exact injection time(s) and dose(s) logged, patie
 - Auto-injector is expired or discolored in a true life-threatening emergency with no other device—use it if the solution is clear (or per emergency dispatcher guidance) while EMS is en route.
 - Accidental thumb/finger injection—this does NOT count as a patient dose; immediately give the patient a full fresh auto-injector dose into the outer thigh AND seek medical evaluation for the injured finger.
 
-## Sources (checked 2026-12-23)
+## Sources
 - Resuscitation Council UK Emergency Treatment of Anaphylaxis: https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis
 - NHS Anaphylaxis Emergency Symptoms and Adrenaline Auto-Injectors: https://www.nhs.uk/conditions/anaphylaxis/
 - AAAAI Anaphylaxis Emergency Action Plan Guidance: https://www.aaaai.org/conditions-treatments/allergies/anaphylaxis

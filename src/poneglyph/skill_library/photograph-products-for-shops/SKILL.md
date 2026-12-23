@@ -4,7 +4,7 @@ description: "use this when taking product photos for an online shop or marketpl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "design, product-photography, ecommerce, lighting, images, marketplace"
   example-task: "Photograph 20 handmade ceramic mugs for a webshop using a phone and a window."

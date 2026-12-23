@@ -4,7 +4,7 @@ description: "use this when the silicone joint around a bathtub, shower tray or 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, bathroom, sealant, diy-repair, mold-prevention"
   example-task: "Cut out a black, moldy silicone joint along a steel bathtub and apply a new sanitary silicone bead that stays watertight."

@@ -4,7 +4,7 @@ description: "use this when you write a weekly or monthly status update for a pr
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "productivity, status-report, project-management, rag-status, update, stakeholders"
   example-task: "Write this week's status report for a website relaunch that is two weeks behind."

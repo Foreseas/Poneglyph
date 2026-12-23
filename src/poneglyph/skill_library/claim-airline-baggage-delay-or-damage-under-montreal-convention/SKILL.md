@@ -4,7 +4,7 @@ description: "use this when an airline loses, delays, or damages your checked lu
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "admin, travel, aviation, consumer-rights, baggage, claims"
   example-task: "Your checked suitcase arrived with a cracked shell (or didn't arrive for 3 days) on a flight to Lisbon; file the PIR and claim reimbursement within Montreal Convention deadlines."

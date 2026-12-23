@@ -4,7 +4,7 @@ description: "use this when thickening milk, stock, or gumbo with a flour-and-fa
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, sauces, cooking, technique, french-cooking"
   example-task: "Make a silky 1:1 butter-and-flour white roux and whisk in warm milk gradually for a smooth mac-and-cheese béchamel."

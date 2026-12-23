@@ -4,7 +4,7 @@ description: "use this when a legal letter, objection, complaint or memo was dra
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "legal-research, citations, ai-assistance, court-decisions, verification, letters"
   example-task: "An AI-drafted letter to a landlord cites three court rulings; check them before sending."

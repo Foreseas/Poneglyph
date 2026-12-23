@@ -4,7 +4,7 @@ description: "use this when home Wi-Fi drops out in bedrooms, buffers on video c
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-20"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, wifi, networking, troubleshooting, home-office, internet"
   example-task: "Diagnose why a 250 Mbps fiber apartment connection drops to 12 Mbps and stalls on video calls in the home office two rooms away."

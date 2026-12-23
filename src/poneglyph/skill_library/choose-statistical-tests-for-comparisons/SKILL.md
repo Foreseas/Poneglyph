@@ -3,9 +3,9 @@ name: choose-statistical-tests-for-comparisons
 description: "use this when someone wants to compare groups or measurements in survey, lab, school, clinic or business data and asks which statistical test to use or how to report it: independent versus paired designs, Welch t-test as default, when rank tests fit and what they actually test, chi-square versus Fisher for counts, correlation, several groups, multiple comparisons, effect sizes and confidence intervals, and common misreadings of p-values. Not for online experiments with random traffic splits (analyze-split-test-results)."
 metadata:
   version: "1.0.0"
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "data-analysis, statistics, t-test, welch, mann-whitney, chi-square, effect-size, p-value, statistischer-test, signifikanztest"
   example-task: "A teacher compares exam scores of 18 students taught with a new method and 22 with the old one; she ran a Shapiro-Wilk test, then a Student t-test, and wants to report that the new method works."

@@ -4,7 +4,7 @@ description: "use this when drinking from streams, lakes, or springs while hikin
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "outdoors, hiking, camping, water, safety, survival"
   example-task: "You are backpacking for 3 days along alpine streams and a muddy lake; treat your water safely against Giardia, bacteria, and cold-water filter freezing."

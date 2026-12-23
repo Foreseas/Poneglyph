@@ -11,6 +11,6 @@ A findings table (ID | finding | evidence | decision | reason | change ref) and 
 - Reproduction impossible (environment): accept only with a strong documented source.
 - Conflicting reviews: test both claims; the evidence decides.
 
-## Sources (checked 2026-12-17)
+## Sources
 - General operational and practitioner experience
 - NIST guidance on software verification practices, SSDF SP 800-218 (csrc.nist.gov)

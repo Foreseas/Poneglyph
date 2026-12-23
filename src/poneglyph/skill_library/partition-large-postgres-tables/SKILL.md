@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "postgres-partitioning, partitioning, partition-pruning, pg-partman, retention, range-partition, postgresql"
   example-task: "Our 2B-row metrics table needs 90-day retention; DELETE jobs take hours. Convert to monthly partitions and drop old data cheaply."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 19/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

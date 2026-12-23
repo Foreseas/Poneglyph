@@ -5,8 +5,8 @@ metadata:
   version: "1.0.1"
   tags: "terraform, opentofu, infrastructure-as-code, terraform-state, moved-block, import-block, plan-review"
   example-task: "Renaming a resource in our Terraform module shows a destroy and recreate of the production database in the plan. Refactor safely and set up guardrails."
-  status: "verified"
-  verified-by: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  status: "unverified"
+  evaluation: "blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
   not-checked: "versions and defaults not re-read for this draft"
 ---
 

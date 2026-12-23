@@ -4,7 +4,7 @@ description: "use this when roasting chicken, turkey, or duck parts and wanting 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-23"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "kitchen, poultry, roasting, food-safety, cooking"
   example-task: "Dry-brine a 1.8 kg whole chicken overnight uncovered in the fridge so the skin roasts glass-crisp without basting."

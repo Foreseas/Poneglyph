@@ -4,7 +4,7 @@ description: "use this when someone twisted an ankle, wrist or knee or pulled a 
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "health, first-aid, sprain, sports-injury, recovery"
   example-task: "Rolled an ankle playing football; decide home care and whether an X-ray is needed."

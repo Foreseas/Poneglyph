@@ -4,7 +4,7 @@ description: "use this when you need to place, mount, test and maintain smoke al
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-21"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "household, fire-safety, smoke-detector, carbon-monoxide, home-safety"
   example-task: "Plan smoke alarms for a 3-room flat and a CO alarm next to the gas boiler."

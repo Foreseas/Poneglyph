@@ -4,7 +4,7 @@ description: "use this when you recommend or link a specific product from an onl
 metadata:
   version: "1.0.0"
   status: "unverified"
-  not-checked: "examples were not executed; key facts were re-read against the cited sources on 2026-12-17"
+  not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
   tags: "shopping, product-listing, variant-check, recommendation, marketplace, verification"
   example-task: "Before sending a link to a smart kitchen scale with app support, verify it is the app variant in stock."
