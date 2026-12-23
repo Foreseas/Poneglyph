@@ -13,3 +13,4 @@ A conservative daily morning stretch, calf mobility, and footwear routine with c
 ## Sources
 - AAOS (American Academy of Orthopaedic Surgeons): Plantar Fasciitis and Bone Spurs (https://orthoinfo.aaos.org/en/diseases--conditions/plantar-fasciitis-and-bone-spurs/)
 - NHS: Plantar Fasciitis — Exercises and When to Get Medical Help (https://www.nhs.uk/conditions/plantar-fasciitis/)
+- NHS — Plantar fasciitis: https://www.nhs.uk/conditions/plantar-fasciitis/
