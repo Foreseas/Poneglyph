@@ -4,7 +4,7 @@ description: "use this when experiencing classic sharp first-step morning pain u
 metadata:
   version: "1.0.0"
   status: "verified"
-  verified-by: "compared morning first-step heel pain symptoms, gentle sole/heel stretching, cushioned arch-support footwear, wrapped ice, and GP follow-up against NHS Plantar fasciitis"
+  verified-by: "compared morning first-step heel pain, seated plantar-fascia and wall calf stretch reps (10s x 20), 20-minute cold bottle/ice rolling, supportive footwear, and 2-week GP follow-up against AAOS OrthoInfo and NHS"
   sources-checked: "2026-12-23"
   not-checked: "examples were not executed"
   resources: "references/background.md"
@@ -14,18 +14,18 @@ metadata:
 # Ease plantar fasciitis morning heel pain with stretches
 
 ## When to use / not
-- Use for gradual-onset bottom-of-heel pain that is worst on the first steps after waking or sitting and eases slightly after walking a few minutes.
-- See a clinician promptly instead of self-treating if you have sudden pain after an injury/pop, visible bruising or inability to bear weight, numbness/tingling (nerve entrapment), severe night/rest pain, fever/redness, or diabetes/peripheral neuropathy.
+- Use for gradual-onset pain on the bottom of the foot around the heel and arch that is worst on the first steps after sleeping or resting and eases after a few minutes of walking (NHS/AAOS).
+- See a doctor/GP promptly if heel pain does not improve within **2 weeks** of self-care (NHS), or if pain follows an acute injury or involves severe swelling, inability to bear weight, or nerve symptoms.
 
 ## Steps
-1. **Stretch the plantar fascia BEFORE taking your first morning step:** while still seated on the bed, cross the affected foot over the opposite knee, grasp the base of all toes, and gently pull them back toward your shin until you feel a firm (not sharp) stretch along the arch; hold **10–15 seconds x 10 reps**.
-2. **Stretch both gastrocnemius and soleus calf muscles daily:** perform wall calf stretches 2–3x daily—30 seconds with the back knee straight (gastrocnemius) and 30 seconds with the back knee slightly bent (soleus).
-3. **Roll the arch gently over a chilled water bottle or massage ball for 2–3 minutes:** use light-to-moderate pressure to calm morning stiffness—avoid aggressive painful grinding directly on the tender bone attachment.
-4. **Wear cushioned, arch-supporting footwear even indoors:** avoid walking barefoot on hard tile/wood floors during flare-ups; use supportive recovery sandals or an OTC cushioned heel cup/arch insert.
-5. **Add progressive heel-raise strengthening once sharp pain calms:** slowly rise onto toes (3 s up, 2 s hold, 3 s down) with a small rolled towel under the toes every other day, progressing load gradually as tolerated; seek medical evaluation early if pain worsens, or if there is no improvement after 2 weeks of self-care (per NHS guidance).
+1. **Do the seated plantar-fascia stretch BEFORE standing in the morning (AAOS):** sit down, cross your affected foot over the opposite knee, grasp the toes (or loop a towel around the big toe if hard to reach), and slowly pull the toes toward you until the bottom of your foot feels like a tight band; **hold 10 seconds and repeat 20 times** for each foot.
+2. **Do the wall calf stretch daily (AAOS):** lean forward against a wall with the back knee straight and heel on the ground (front knee bent), push your hips gently toward the wall until you feel a strong pull in the calf, **hold 10 seconds and relax, repeating 20 times** for each foot.
+3. **Ice the painful heel/arch (AAOS/NHS):** roll your foot over a **cold water bottle or ice for 20 minutes** (3 to 4 times a day per AAOS), OR place an ice pack / bag of frozen peas wrapped in a towel on the painful area for **up to 20 minutes every 2 to 3 hours** (NHS).
+4. **Support your arch and protect the heel (NHS):** wear shoes with cushioned heels and good arch support, use insoles or heel pads, avoid high heels or tight pointy shoes, and **try not to walk barefoot on hard surfaces**.
+5. **Rest, raise the foot, and escalate if needed (NHS):** rest and raise your foot on a stool when you can, use paracetamol or ibuprofen (gel or tablets) if needed and suitable for you, and **see a GP if pain does not improve within 2 weeks**.
 
 ## Pitfalls
-- Jumping straight out of bed barefoot onto hard floors before warming up the foot, which sharply spikes morning heel pain.
-- Pushing through sharp pain on high-impact runs instead of temporarily substituting low-impact cycling or swimming.
+- Stepping straight out of bed barefoot onto hard floors before stretching the plantar fascia.
+- Wearing high heels, tight pointy shoes, or unsupportive flat footwear during a flare-up.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
