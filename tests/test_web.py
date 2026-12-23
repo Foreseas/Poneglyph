@@ -1297,5 +1297,65 @@ class WebTests(IndexTestCase):
         self.assertNotIn(xss, bd_xss)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", bd_xss)
 
+    def test_categories_html_page_filters_headers_head_and_xss(self):
+        # Header nav links to /categories from home page
+        status, _, home_body = self.get("/")
+        self.assertEqual(status, 200)
+        self.assertIn("<a href='/categories'>Categories</a>", home_body)
+
+        # GET /categories returns HTML with strict CSP, security headers, clickable category pills, and /api/categories link
+        with urllib.request.urlopen(self.base + "/categories", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Content-Type"], "text/html; charset=utf-8")
+            self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(resp.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(resp.headers["Referrer-Policy"], "no-referrer")
+            csp = resp.headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", csp)
+            self.assertNotIn("'unsafe-eval'", csp)
+            etag = resp.headers["ETag"]
+            html_body = resp.read().decode("utf-8")
+
+        self.assertIn("<h2>Categories</h2>", html_body)
+        self.assertIn("href='/?category=handbook'", html_body)
+        self.assertIn("href='/api/categories'", html_body)
+        self.assertIn("<form class=tag-filter method=get action=/categories>", html_body)
+
+        # HEAD /categories returns 200 with empty body and matching ETag
+        head_req = urllib.request.Request(self.base + "/categories", method="HEAD")
+        with urllib.request.urlopen(head_req, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.read(), b"")
+            self.assertEqual(head_resp.headers["ETag"], etag)
+
+        # Filtering by source, min_entries, limit
+        status_f, _, body_f = self.get("/categories?source=library&min_entries=1&limit=1")
+        self.assertEqual(status_f, 200)
+        self.assertIn("1 category", body_f)
+        self.assertIn("/api/categories?source=library&amp;min_entries=1&amp;limit=1", body_f)
+
+        # Empty result for high min_entries
+        status_empty, _, body_empty = self.get("/categories?min_entries=9999")
+        self.assertEqual(status_empty, 200)
+        self.assertIn("No categories match these filters.", body_empty)
+
+        # Invalid numeric parameters -> 400 HTML
+        status_bad_min, ctype_min, body_bad_min = self.get("/categories?min_entries=-1")
+        self.assertEqual(status_bad_min, 400)
+        self.assertIn("text/html", ctype_min)
+        self.assertIn("invalid min_entries", body_bad_min)
+
+        status_bad_lim, ctype_lim, body_bad_lim = self.get("/categories?limit=abc")
+        self.assertEqual(status_bad_lim, 400)
+        self.assertIn("text/html", ctype_lim)
+        self.assertIn("invalid limit", body_bad_lim)
+
+        # XSS-safe escaping of query parameters
+        xss = "<script>alert(1)</script>"
+        status_xss, _, body_xss = self.get(f"/categories?source={urllib.parse.quote(xss)}")
+        self.assertEqual(status_xss, 200)
+        self.assertNotIn(xss, body_xss)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", body_xss)
+
 if __name__ == "__main__":
     unittest.main()

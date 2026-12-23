@@ -3,7 +3,7 @@
     poneglyph serve [--port 8765]
 
 Pages: / (search box, categories, sources, kinds, top tags, results for ?q=, ?category=,
-?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>] (full or section text), /tags (read-only tag explorer), /doctor (read-only health status).
+?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>...] (full or section text), /categories (read-only category explorer), /tags (read-only tag explorer), /doctor (read-only health status).
 JSON: /api/health, /api/list, /api/search?q=..., /api/explain?q=..., /api/entry/<key>[?metadata=1|toc=1|section=<heading>],
 /api/categories, /api/tags, /api/sources, /api/stats, /api/doctor. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
@@ -187,7 +187,7 @@ def _page(title: str, body: str, nav: str = "") -> bytes:
         f"<meta name=viewport content='width=device-width,initial-scale=1'><title>{_e(title)}</title>"
         f"<style>{_STYLE}</style></head><body><header><a href='/'>Poneglyph</a> "
         f"<span class=meta style='color:#cfd8e3'>skill browser {_e(__version__)}</span>"
-        f"<span class=hdr-nav><a href='/'>Browse</a><a href='/tags'>Tags</a><a href='/doctor'>Doctor</a></span></header>"
+        f"<span class=hdr-nav><a href='/'>Browse</a><a href='/categories'>Categories</a><a href='/tags'>Tags</a><a href='/doctor'>Doctor</a></span></header>"
         f"<main><nav aria-label='Browse filters'>{nav}</nav><section>{body}</section></main><script>{_SCRIPT}</script></body></html>"
     ).encode("utf-8", errors="backslashreplace")
 
@@ -681,6 +681,8 @@ class _Handler(BaseHTTPRequestHandler):
                     "kinds": _kinds(index),
                     **freshness,
                 }, head_only=head_only)
+            elif path == "/categories":
+                self._categories_page(index, params, head_only=head_only)
             elif path == "/tags":
                 self._tags_page(index, params, head_only=head_only)
             elif path == "/doctor":
@@ -729,6 +731,77 @@ class _Handler(BaseHTTPRequestHandler):
                 self._json({"error": str(error)}, 400, head_only=head_only)
             else:
                 self._html("Bad request", f"<p>{_e(error)}</p>", 400, index, head_only=head_only)
+
+    def _categories_page(
+        self,
+        index: Index,
+        params: dict[str, str],
+        *,
+        head_only: bool = False,
+    ) -> None:
+        source = params.get("source") or None
+        min_entries_raw = params.get("min_entries")
+        min_entries = _parse_nonneg_int(min_entries_raw, name="min_entries")
+        limit_raw = params.get("limit")
+        limit = _parse_limit(limit_raw) if limit_raw else None
+
+        cats = index.category_counts(
+            min_entries=min_entries or None,
+            limit=limit,
+            source=source,
+        )
+
+        api_params = {
+            k: str(v)
+            for k, v in (
+                ("source", source),
+                ("min_entries", min_entries if min_entries_raw else None),
+                ("limit", limit),
+            )
+            if v is not None
+        }
+        api_href = "/api/categories" + (f"?{urlencode(api_params)}" if api_params else "")
+
+        known_sources = [s["name"] for s in index.data["sources"]]
+        source_opts = ["<option value=''>All sources</option>"]
+        for name in known_sources:
+            sel = " selected" if source == name else ""
+            source_opts.append(f"<option value='{_e(name)}'{sel}>{_e(name)}</option>")
+        if source and source not in known_sources:
+            source_opts.append(f"<option value='{_e(source)}' selected>{_e(source)}</option>")
+
+        min_val = str(min_entries) if min_entries_raw else ""
+        lim_val = str(limit) if limit is not None else ""
+
+        form_html = (
+            "<form class=tag-filter method=get action=/categories>"
+            f"<label>Source <select name=source>{''.join(source_opts)}</select></label>"
+            f"<label>Min entries <input type=number name=min_entries min=0 value='{_e(min_val)}'></label>"
+            f"<label>Limit <input type=number name=limit min=1 max=100 value='{_e(lim_val)}'></label>"
+            "<button type=submit>Filter</button>"
+            "<a class=sort-link href='/categories'>Reset</a>"
+            f"<a class=sort-link href='{_e(api_href)}'>JSON (/api/categories)</a>"
+            "</form>"
+        )
+
+        if cats:
+            pills_html = "<div class=tag-cloud>" + "".join(
+                f"<a class=tag-pill href='{_e(_url(category=item['category'], source=source))}'>"
+                f"{_e(item['category'])} <span class=n>{item['entries']}</span></a>"
+                for item in cats
+            ) + "</div>"
+        else:
+            pills_html = "<p class=meta>No categories match these filters.</p>"
+
+        noun = "category" if len(cats) == 1 else "categories"
+        body = (
+            "<p class=back><a href='/'>&larr; Back to browse</a></p>"
+            "<h2>Categories</h2>"
+            f"<p class=meta>{len(cats)} {noun}</p>"
+            + form_html
+            + pills_html
+        )
+        self._html("Categories — Poneglyph", body, 200, index, active={"source": source}, head_only=head_only)
 
     def _tags_page(
         self,
