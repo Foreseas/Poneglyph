@@ -14,3 +14,4 @@ Three-part checklist: pre-admission & home prep, hospital bag list, and discharg
 - AHRQ (US), Taking Care of Myself — A Guide for When I Leave the Hospital (ahrq.gov)
 - Deutsche Krankenhausgesellschaft / BMG (DE), Entlassmanagement im Krankenhaus (bundesgesundheitsministerium.de)
 - Primary guidance reference: https://www.nhs.uk/conditions/pulmonary-embolism/?src=conditionswidget
+- NHS — Being discharged from hospital: https://www.nhs.uk/nhs-services/hospitals/going-into-hospital/being-discharged-from-hospital/
