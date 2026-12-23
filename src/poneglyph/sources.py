@@ -577,6 +577,19 @@ def iter_source_files(source: Source) -> Iterator[Path]:
         yield path
 
 
+def snapshot_sources(sources: list[Source]) -> tuple[str, dict[str, list[tuple[Path, os.stat_result]]]]:
+    """Compute the source signature and return the scanned (path, stat) entries per source."""
+    digest = hashlib.sha256()
+    entries: dict[str, list[tuple[Path, os.stat_result]]] = {}
+    for source in sources:
+        digest.update(json.dumps(source.to_dict(), sort_keys=True).encode())
+        scanned = _iter_source_entries(source)
+        entries[source.name] = scanned
+        for path, info in scanned:
+            digest.update(os.fsencode(path) + f"\0{info.st_size}\0{info.st_mtime_ns}\n".encode())
+    return digest.hexdigest(), entries
+
+
 def signature(sources: list[Source]) -> str:
     """Cheap change detector: configuration plus path, size and mtime of every file."""
     digest = hashlib.sha256()

@@ -92,10 +92,10 @@ Details: [MCP contract](docs/mcp-contract.md).
 | --- | --- |
 | `search QUERY` | Ranked hits for a query (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows term expansions, matched fields and gate decisions; `--keys-only` prints one key per line); says "No matching skill found" when nothing fits. |
 | `list` | All indexed entries (`--sort`, `--limit`, `--offset`, `--count`, `--keys-only`). |
-| `open ID` | One entry in full, by its full key `<source>/<id>` (`--metadata` prints structured metadata without the body). |
+| `open ID` | One entry in full, by its full key `<source>/<id>` (`--metadata`, `--toc`, `--section HEADING`). |
 | `categories` | Categories (or `--tags`) with entry counts (`--min-entries`, `--limit`). |
 | `update` | Rebuild the index and list what changed. |
-| `sources` | List, add or remove index sources. |
+| `sources` | List, add, remove or validate (`sources check [--json]`) index sources. |
 | `serve` | Local web UI on http://127.0.0.1:8765/. |
 | `validate` | Check skill packages against the strict library format. |
 | `lint` | Score skills 0-100 and scan them for risky content (`--format text\|json\|sarif`, [details](docs/lint.md)). |

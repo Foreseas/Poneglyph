@@ -128,9 +128,9 @@ browse sorting via `?sort=key|title|source|kind`, optional browse pagination via
 `?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, expansions, field
 matches and confidence gate decisions) and `/skill/<key>` (metadata summary, clickable tag pills,
 copyable `poneglyph open` command bar and full text).
-JSON: `/api/health`, `/api/list` (with optional `category`, `source`, `kind`, `tag`, `sort`, `limit`, `offset`), `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
-for structured metadata without the body), `/api/categories` (with optional `min_entries`/`limit`), `/api/tags`, `/api/sources`,
-`/api/stats` (plus `HEAD` and `ETag`/`If-None-Match` 304 support). The server only binds loopback addresses
+JSON: `/api/health` (with read-only `index_fresh`/`stale` metadata), `/api/list` (with optional `category`, `source`, `kind`, `tag`, `sort`, `limit`, `offset`), `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
+for structured metadata without the body), `/api/categories` and `/api/tags` (both with optional `min_entries`/`limit`), `/api/sources`,
+`/api/stats` (with read-only `index_fresh`/`stale` metadata; all endpoints support `HEAD` and `ETag`/`If-None-Match` 304). The server only binds loopback addresses
 (`127.0.0.1`, `::1`, `localhost`) and refuses anything else. It is read-only, escapes
 all content and runs until stopped (Ctrl+C or kill); it is not started
 automatically.

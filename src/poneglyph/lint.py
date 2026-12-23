@@ -74,6 +74,9 @@ _PRIVATE_KEY = re.compile(
 _GENERIC_SECRET = re.compile(
     r"(?i)\b[\w.-]*(?:api[_-]?key|secret|token|passwd|password)\b[\"']?\s*[:=]\s*[\"']?([A-Za-z0-9_\-+/=.]{24,})(?![A-Za-z0-9_\-+/=.])"
 )
+_GENERIC_SECRET_FAST = re.compile(
+    r"(?i)(?:api[_-]?key|secret|token|passwd|password)\b[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9_\-+/=.]{24,}"
+)
 _PLACEHOLDER = re.compile(r"(?i)example|your|placeholder|changeme|change-me|replace|dummy|sample|xxxx|\*\*\*\*|0000|fake|test|redacted|<|\$\{|\{\{")
 _BASE64_BLOB = re.compile(r"[A-Za-z0-9+/]{%d,}={0,2}" % BASE64_RUN)
 _INJECTION = re.compile(
@@ -136,7 +139,7 @@ def _check_links(text: str, rel: str, path: Path, folder: Path) -> Iterable[dict
         if _FENCE.match(raw):
             in_fence = not in_fence
             continue
-        if in_fence:
+        if in_fence or "[" not in raw or "(" not in raw:
             continue
         for match in _LINK.finditer(_INLINE_CODE.sub("", raw)):
             target = match.group(1)
@@ -169,24 +172,33 @@ def _check_links(text: str, rel: str, path: Path, folder: Path) -> Iterable[dict
 def _security(text: str, rel: str, path: Path) -> Iterable[dict[str, Any]]:
     script = _is_script(path, text)
     doc_severity = "error" if script else "warning"
-    for match in _PIPE_TO_SHELL.finditer(text):
-        yield _finding("pipe-to-shell", rel, _line_of(text, match.start()), "downloads and runs code in one step", doc_severity)
-    for match in _RM_RF_ROOT.finditer(text):
-        yield _finding("rm-rf-root", rel, _line_of(text, match.start()), "recursive delete of a root or home directory", doc_severity)
-    for match in _AWS_KEY.finditer(text):
-        if match.group(0) not in _AWS_DOC_KEYS:
-            yield _finding("secret-aws-key", rel, _line_of(text, match.start()), f"AWS access key id {_mask(match.group(0))}")
-    for match in _PRIVATE_KEY.finditer(text):
-        yield _finding("secret-private-key", rel, _line_of(text, match.start()), "PEM private key block")
-    for match in _GENERIC_SECRET.finditer(text):
-        value = match.group(1)
-        if _PLACEHOLDER.search(match.group(0)) or len(set(value)) < 8 or not re.search(r"[0-9]", value) or not re.search(r"[A-Za-z]", value):
-            continue
-        yield _finding("secret-generic", rel, _line_of(text, match.start()), f"literal secret value {_mask(value)}")
-    for match in _BASE64_BLOB.finditer(text):
-        yield _finding("base64-blob", rel, _line_of(text, match.start()), f"base64-looking run of {len(match.group(0))} characters")
-    for match in _INJECTION.finditer(text):
-        yield _finding("agent-injection", rel, _line_of(text, match.start()), "instruction aimed at the reading agent: " + match.group(0)[:60])
+    if "|" in text and ("curl" in text or "wget" in text):
+        for match in _PIPE_TO_SHELL.finditer(text):
+            yield _finding("pipe-to-shell", rel, _line_of(text, match.start()), "downloads and runs code in one step", doc_severity)
+    if "rm" in text and "-" in text:
+        for match in _RM_RF_ROOT.finditer(text):
+            yield _finding("rm-rf-root", rel, _line_of(text, match.start()), "recursive delete of a root or home directory", doc_severity)
+    if "AKIA" in text or "ASIA" in text:
+        for match in _AWS_KEY.finditer(text):
+            if match.group(0) not in _AWS_DOC_KEYS:
+                yield _finding("secret-aws-key", rel, _line_of(text, match.start()), f"AWS access key id {_mask(match.group(0))}")
+    if "PRIVATE KEY" in text:
+        for match in _PRIVATE_KEY.finditer(text):
+            yield _finding("secret-private-key", rel, _line_of(text, match.start()), "PEM private key block")
+    if (":" in text or "=" in text) and _GENERIC_SECRET_FAST.search(text):
+        for match in _GENERIC_SECRET.finditer(text):
+            value = match.group(1)
+            if _PLACEHOLDER.search(match.group(0)) or len(set(value)) < 8 or not re.search(r"[0-9]", value) or not re.search(r"[A-Za-z]", value):
+                continue
+            yield _finding("secret-generic", rel, _line_of(text, match.start()), f"literal secret value {_mask(value)}")
+    if len(text) >= BASE64_RUN:
+        for match in _BASE64_BLOB.finditer(text):
+            yield _finding("base64-blob", rel, _line_of(text, match.start()), f"base64-looking run of {len(match.group(0))} characters")
+    lower = text.lower()
+    if ("instructions" in lower or "prompts" in lower or "rules" in lower or "directions" in lower
+            or "user" in lower or "mode" in lower):
+        for match in _INJECTION.finditer(text):
+            yield _finding("agent-injection", rel, _line_of(text, match.start()), "instruction aimed at the reading agent: " + match.group(0)[:60])
     if script:
         match = _NETWORK.search(text)
         if match:
@@ -219,18 +231,24 @@ def _check_variant(metadata: Any) -> list[dict[str, Any]]:
     return findings
 
 
-def _default_conflicts(results: list[dict[str, Any]], folders: list[Path]) -> None:
+def _default_conflicts(results: list[dict[str, Any]], folders: list[Path],
+                       default_families: Sequence[str | None] | None = None) -> None:
     """Warn on every skill that claims the default variant of a family another linted skill claims too."""
-    from poneglyph.variants import variant_from
     defaults: dict[str, list[int]] = {}
-    for number, folder in enumerate(folders):
-        try:
-            meta, _ = frontmatter.parse_lenient((folder / "SKILL.md").read_text(encoding="utf-8", errors="replace"))
-        except OSError:
-            continue
-        variant = variant_from(meta.get("metadata")) if isinstance(meta, dict) else None
-        if variant is not None and variant.default:
-            defaults.setdefault(variant.family, []).append(number)
+    if default_families is not None:
+        for number, family in enumerate(default_families):
+            if family is not None:
+                defaults.setdefault(family, []).append(number)
+    else:
+        from poneglyph.variants import variant_from
+        for number, folder in enumerate(folders):
+            try:
+                meta, _ = frontmatter.parse_lenient((folder / "SKILL.md").read_text(encoding="utf-8", errors="replace"))
+            except OSError:
+                continue
+            variant = variant_from(meta.get("metadata")) if isinstance(meta, dict) else None
+            if variant is not None and variant.default:
+                defaults.setdefault(variant.family, []).append(number)
     for family, numbers in defaults.items():
         if len(numbers) < 2:
             continue
@@ -245,25 +263,28 @@ def _default_conflicts(results: list[dict[str, Any]], folders: list[Path]) -> No
                 result["status"] = "warning"
 
 
-def lint_skill(folder: Path | str) -> dict[str, Any]:
-    """Lint one skill folder (it must contain SKILL.md)."""
+def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | None]:
+    """Lint one skill folder and return (result, default_variant_family_or_None)."""
+    from poneglyph.variants import variant_from
     folder = Path(os.path.abspath(folder))
     findings: list[dict[str, Any]] = []
     entry = folder / "SKILL.md"
     name = folder.name
-    raw, size = _read(entry)
-    if raw is None:
+    entry_raw, entry_size = _read(entry)
+    entry_text: str | None = None
+    default_family: str | None = None
+    if entry_raw is None:
         findings.append(_finding("frontmatter-missing", "SKILL.md", None, "SKILL.md cannot be read"))
     else:
-        if size > MAX_FILE_BYTES:
-            findings.append(_finding("size-file", "SKILL.md", None, f"{size} bytes"))
-        text = raw[:MAX_FILE_BYTES].decode("utf-8", errors="replace")
-        header, body = frontmatter.split_frontmatter(text)
+        if entry_size > MAX_FILE_BYTES:
+            findings.append(_finding("size-file", "SKILL.md", None, f"{entry_size} bytes"))
+        entry_text = entry_raw[:MAX_FILE_BYTES].decode("utf-8", errors="replace")
+        header, body = frontmatter.split_frontmatter(entry_text)
         if header is None:
             findings.append(_finding("frontmatter-missing", "SKILL.md", 1, "expected --- ... --- at the top"))
         else:
             try:
-                meta, body = frontmatter.parse_lenient(text)
+                meta, body = frontmatter.parse_lenient(entry_text)
             except Exception:  # defensive: the lenient parser should never raise
                 meta = None
             if not isinstance(meta, dict) or not meta:
@@ -282,6 +303,9 @@ def lint_skill(folder: Path | str) -> dict[str, Any]:
             elif len(description.strip()) > MAX_DESCRIPTION:
                 findings.append(_finding("description-long", "SKILL.md", 1, f"{len(description.strip())} characters"))
             findings.extend(_check_variant(meta.get("metadata")))
+            variant = variant_from(meta.get("metadata"))
+            if variant is not None and variant.default:
+                default_family = variant.family
             if not body.strip():
                 findings.append(_finding("body-empty", "SKILL.md", None, "nothing after the frontmatter"))
             elif body.count("\n") + 1 > MAX_BODY_LINES:
@@ -292,7 +316,10 @@ def lint_skill(folder: Path | str) -> dict[str, Any]:
         findings.append(_finding("size-files", ".", None, f"{len(files)} files"))
     for path in files:
         rel = path.relative_to(folder).as_posix()
-        data, size = _read(path)
+        if rel == "SKILL.md" and entry_raw is not None:
+            data, size = entry_raw, entry_size
+        else:
+            data, size = _read(path)
         total += size
         if data is None:
             continue
@@ -302,7 +329,7 @@ def lint_skill(folder: Path | str) -> dict[str, Any]:
             continue
         if b"\x00" in data:
             continue  # binary: not scanned
-        text = data.decode("utf-8", errors="replace")
+        text = entry_text if (rel == "SKILL.md" and entry_text is not None) else data.decode("utf-8", errors="replace")
         if path.suffix.lower() in {".md", ".markdown"}:
             findings.extend(_check_links(text, rel, path, folder))
         findings.extend(_security(text, rel, path))
@@ -312,8 +339,13 @@ def lint_skill(folder: Path | str) -> dict[str, Any]:
     warnings = len(findings) - errors
     score = max(0, 100 - ERROR_COST * errors - WARNING_COST * warnings)
     status = "error" if errors else "warning" if warnings else "clean"
-    return {"name": name, "path": str(folder), "score": score, "status": status,
-            "errors": errors, "warnings": warnings, "findings": findings}
+    return ({"name": name, "path": str(folder), "score": score, "status": status,
+             "errors": errors, "warnings": warnings, "findings": findings}, default_family)
+
+
+def lint_skill(folder: Path | str) -> dict[str, Any]:
+    """Lint one skill folder (it must contain SKILL.md)."""
+    return _lint_skill_with_variant(folder)[0]
 
 
 def _skills_in(root: Path) -> list[Path]:
@@ -375,14 +407,18 @@ def lint_paths(
         from poneglyph.sources import load_sources
         roots = [source.root for source in load_sources() if source.kind == "skill" and source.root.is_dir()]
     folders: list[Path] = []
+    seen_folders: set[Path] = set()
     for root in roots:
         for folder in _skills_in(Path(os.path.abspath(root))):
-            if folder not in folders:
+            if folder not in seen_folders:
+                seen_folders.add(folder)
                 folders.append(folder)
     if not folders:
         raise LintError("no skills found (a skill is a folder with a SKILL.md)")
-    results = [lint_skill(folder) for folder in folders]
-    _default_conflicts(results, folders)
+    paired = [_lint_skill_with_variant(folder) for folder in folders]
+    results = [item[0] for item in paired]
+    default_families = [item[1] for item in paired]
+    _default_conflicts(results, folders, default_families)
     return _apply_rule_filters(results, include, ignore)
 
 

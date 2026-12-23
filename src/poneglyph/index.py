@@ -17,6 +17,7 @@ path, and the plain "<source>/<id>" form is reported as ambiguous.
 
 from __future__ import annotations
 
+import contextvars
 import difflib
 import hashlib
 import json
@@ -33,7 +34,7 @@ from poneglyph.index_search import (IndexRanker, Lexicon, body_vocabulary, entry
                                     lexicon_files, load_lexicon, synonym_words)
 from poneglyph.search import QueryError
 from poneglyph.variants import Variant, rerank, variant_from, variant_keys
-from poneglyph.sources import Source, iter_source_files, load_sources, signature, var_dir, write_private
+from poneglyph.sources import Source, iter_source_files, load_sources, signature, snapshot_sources, var_dir, write_private
 
 __all__ = ["Ambiguous", "Index", "IndexError_", "NotFound", "build_index", "load_index", "index_path"]
 
@@ -89,6 +90,9 @@ def _text(value: Any) -> str:
     return str(value or "").strip()
 
 
+_ACTIVE_SNAPSHOT: contextvars.ContextVar[tuple[dict[str, list[tuple[Path, os.stat_result]]], dict[Path, os.stat_result]] | None] = contextvars.ContextVar("_ACTIVE_SNAPSHOT", default=None)
+
+
 def _entry(source: Source, path: Path) -> dict[str, Any]:
     raw = path.read_bytes()
     text = raw.decode("utf-8", errors="replace")
@@ -111,7 +115,10 @@ def _entry(source: Source, path: Path) -> dict[str, Any]:
     description = _text(field("description", "summary")) or first_paragraph(body)
     tags = _as_list(field("tags", "keywords"))
     categories = [source.category, *_as_list(field("category", "categories"))]
-    info = path.stat()
+    active = _ACTIVE_SNAPSHOT.get()
+    info = active[1].get(path) if active is not None else None
+    if info is None:
+        info = path.stat()
     return {
         "id": entry_id,
         "key": f"{source.name}/{entry_id}",
@@ -157,8 +164,13 @@ def build_index(sources: list[Source] | None = None, *, write: bool = True) -> d
     while it is read is never stored as current. One rescan is tried."""
     sources = load_sources() if sources is None else sources
     for _ in range(2):
-        before = signature(sources)
-        payload = _scan(sources, before)
+        before, snapshot = snapshot_sources(sources)
+        stat_map = {path: info for items in snapshot.values() for path, info in items}
+        token = _ACTIVE_SNAPSHOT.set((snapshot, stat_map))
+        try:
+            payload = _scan(sources, before)
+        finally:
+            _ACTIVE_SNAPSHOT.reset(token)
         if signature(sources) == before:
             break
     else:
@@ -193,7 +205,9 @@ def _scan(sources: list[Source], before: str) -> dict[str, Any]:
         if not source.root.is_dir():
             problems.append({"source": source.name, "error": f"directory not found: {source.root}"})
             continue
-        for path in iter_source_files(source):
+        active = _ACTIVE_SNAPSHOT.get()
+        paths = [p for p, _ in active[0][source.name]] if (active is not None and source.name in active[0]) else iter_source_files(source)
+        for path in paths:
             try:
                 entries.append(_entry(source, path))
                 counts[source.name] += 1

@@ -230,9 +230,18 @@ class Lexicon:
     fingerprint: str = ""
     draft_patterns: tuple = ()  # extra regular expressions (on folded text) that mark an unreviewed draft
     superseded_patterns: tuple = ()
+    _sorted_cache: dict[str, tuple[str, ...]] = field(default_factory=dict, repr=False, compare=False)
 
     def translate(self, token: str) -> set[str]:
         return self.translations.get(stem(fold(token)), set())
+
+    def translate_sorted(self, token: str) -> tuple[str, ...]:
+        cached = self._sorted_cache.get(token)
+        if cached is not None:
+            return cached
+        result = tuple(sorted(self.translations.get(stem(fold(token)), ())))
+        self._sorted_cache[token] = result
+        return result
 
 
 def _read_snapshot(path: Path, digest) -> Any:
@@ -343,11 +352,15 @@ def synonym_words(entry: Mapping[str, Any], lexicon: Lexicon) -> list[str]:
     return list(dict.fromkeys(found))
 
 
+_VOCAB_WORD_FINDALL = re.compile(r"(?<![a-z0-9])[a-z]{5,}(?![a-z0-9])").findall
+
+
 def expansions(entry: Mapping[str, Any], lexicon: Lexicon) -> list[str]:
     """Glossary translations of an entry's metadata words (weighted below synonyms)."""
     found: list[str] = []
+    translate_sorted = lexicon.translate_sorted
     for word in _meta_words(entry):
-        found.extend(sorted(lexicon.translate(word)))
+        found.extend(translate_sorted(word))
     return list(dict.fromkeys(found))
 
 
@@ -355,7 +368,10 @@ def body_vocabulary(bodies: Iterable[str]) -> list[str]:
     """Sorted folded words (length 5+) that occur in the given texts; stored by update."""
     found: set[str] = set()
     for body in bodies:
-        found.update(w for w in words(body[:MAX_BODY_CHARS]) if len(w) >= 5 and w.isalpha())
+        if not body:
+            continue
+        snippet = body[:MAX_BODY_CHARS]
+        found.update(_VOCAB_WORD_FINDALL(snippet.lower() if snippet.isascii() else fold(snippet)))
     return sorted(found)
 
 

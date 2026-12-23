@@ -318,5 +318,16 @@ class LazyBodyCountEquivalence(unittest.TestCase):
         self.assertIn("password", alt_tokens.get("passwort", set()))
         self.assertIn("policy", alt_tokens.get("richtlinie", set()))
 
+    def test_body_vocabulary_matches_words_reference(self):
+        from poneglyph.index_search import body_vocabulary, words
+        samples = [
+            "Passwörter schützen: Argon2id, scrypt, bcrypt, PBKDF2 und café-naïve!",
+            "abc123 12345 short word5 alpha_beta gamma-delta Wohngeldantrag",
+            "",
+        ]
+        expected = sorted({w for text in samples for w in words(text) if len(w) >= 5 and w.isalpha()})
+        self.assertEqual(body_vocabulary(samples), expected)
+
+
 if __name__ == "__main__":
     unittest.main()
