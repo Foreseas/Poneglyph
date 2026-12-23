@@ -15,3 +15,4 @@ Verified unexpired broad-spectrum SPF 30+ product applied at full dose 15 min pr
 - AAD How to Apply Sunscreen Correctly: https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen
 - FDA — Sunscreen: How to Help Protect Your Skin from the Sun: https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun
 - WHO — Ultraviolet Radiation Fact Sheet: https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation
+- NHS — Sunscreen and sun safety: https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/
