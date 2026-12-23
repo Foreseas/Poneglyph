@@ -1,6 +1,6 @@
 ---
 name: relieve-benign-positional-vertigo-with-epley-maneuver-guidance
-description: "use this when a clinician has diagnosed posterior-canal BPPV (benign paroxysmal positional vertigo — brief spinning triggered by rolling in bed or looking up) and you need clear, step-by-step home Epley maneuver positioning and red-flag stroke screening. Not for undiagnosed dizziness or continuous vertigo."
+description: "use this when a clinician has diagnosed posterior-canal BPPV (benign paroxysmal positional vertigo — brief spinning triggered by rolling in bed or looking up) and you need clear, step-by-step home Epley maneuver positioning and safety precautions. Not for undiagnosed dizziness or continuous vertigo."
 metadata:
   version: "1.0.0"
   status: "verified"
