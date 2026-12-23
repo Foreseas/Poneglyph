@@ -2,10 +2,10 @@
 
     poneglyph serve [--port 8765]
 
-Pages: / (search box, categories, sources, kinds, results for ?q=, ?category=,
-?source=, ?kind=, ?tag=), /skill/<key> (full text). JSON: /api/search?q=...,
-/api/explain?q=..., /api/entry/<key>, /api/categories, /api/tags, /api/sources,
-/api/stats. Standard library only
+Pages: / (search box, categories, sources, kinds, top tags, results for ?q=, ?category=,
+?source=, ?kind=, ?tag=, ?explain=1), /skill/<key> (full text). JSON: /api/health,
+/api/search?q=..., /api/explain?q=..., /api/entry/<key>, /api/categories, /api/tags,
+/api/sources, /api/stats. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
 request.
 """
@@ -61,6 +61,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1d35
 .copy-bar code{flex:1;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .copy-btn{padding:4px 10px;font-size:12px;border:1px solid #1d3557;border-radius:4px;background:#fff;color:#1d3557;cursor:pointer}
 mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
+.explain-toggle{margin-left:8px;font-size:13px;color:#1d3557;white-space:nowrap}
+.explain{background:#f0f4f8;border:1px solid #cdd8e4;border-radius:6px;padding:12px 14px;margin:12px 0;font-size:13px}
+.explain h4{margin:0 0 6px;font-size:14px;color:#1d3557}
+.explain ul{margin:4px 0 10px;padding-left:18px}
+.explain code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.badge-pass{background:#d4edda;color:#155724;border:1px solid #b1dfbb}
+.badge-reject{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
 """
 
 
@@ -142,6 +149,50 @@ def _hit_html(entry: dict, highlight_terms: list[str] | None = None) -> str:
             f"{chips}<div>{_highlight(entry['description'], terms)}</div>{snippet}</div>")
 
 
+def _explain_html(explanation: dict[str, Any]) -> str:
+    summary = (f"docs={explanation['total_docs']}, considered={explanation['candidates_considered']}, "
+               f"scale={explanation['score_scale']}")
+    term_items = []
+    for item in explanation["terms"]:
+        flags = ["topic" if item["is_topic"] else "generic"]
+        if item["is_foreign"]:
+            flags.append("foreign")
+        if item["weight"] < 1.0:
+            flags.append(f"compound:{item['weight']}")
+        alts = [f"{a['kind']}:{a['token']}" for a in item["alternatives"] if a["kind"] != "query"]
+        alt_text = f" → {_e(', '.join(alts[:6]))}" if alts else ""
+        term_items.append(
+            f"<li><code>{_e(item['term'])}</code> "
+            f"<span class=meta>(stem={_e(item['stem'])}, {_e(', '.join(flags))})</span>{alt_text}</li>"
+        )
+    cand_items = []
+    for cand in explanation["top_candidates"]:
+        gate_cls = "badge-pass" if cand["confident"] else "badge-reject"
+        gate_label = "pass" if cand["confident"] else "reject"
+        weak = "<span class='badge badge-weak'>weak</span>" if cand["weak"] else ""
+        field_parts = []
+        for tm in cand.get("term_matches") or ():
+            fields = ",".join(tm.get("fields") or ())
+            via = f" via {tm['via']}" if tm.get("via") and tm["via"] != tm.get("term") else ""
+            field_parts.append(f"{tm['term']}{via} [{fields}]")
+        fields_html = (f"<div class=meta>matches: {_e('; '.join(field_parts))}</div>" if field_parts else "")
+        cand_items.append(
+            f"<li><a href='/skill/{_e(quote(cand['key'], safe='/'))}'>{_e(cand['key'])}</a> "
+            f"<span class=meta>score={_e(cand['score'])} (scaled={_e(cand['scaled_score'])}) · "
+            f"topics={_e(cand['specific_hits'])}/{_e(cand['specific_terms'])}</span> "
+            f"<span class='badge {gate_cls}'>{gate_label}: {_e(cand['confidence_reason'])}</span>{weak}"
+            f"{fields_html}</li>"
+        )
+    cands_block = f"<ul>{''.join(cand_items)}</ul>" if cand_items else "<p class=meta>No candidates matched any query term.</p>"
+    return (
+        f"<div class=explain aria-label='Search explanation'>"
+        f"<h4>Search explanation <span class=meta>({_e(summary)})</span></h4>"
+        f"<div><b>Terms</b><ul>{''.join(term_items)}</ul></div>"
+        f"<div><b>Top candidates</b>{cands_block}</div>"
+        f"</div>"
+    )
+
+
 def _kinds(index: Index) -> list[dict[str, Any]]:
     counts: dict[str, int] = {}
     for entry in index.entries:
@@ -218,27 +269,35 @@ class _Handler(BaseHTTPRequestHandler):
             src_active = act.get("source")
             kind_active = act.get("kind")
             tag_active = act.get("tag")
+            explain_active = act.get("explain")
 
             def _nav_link(href: str, label: str, count: int, is_active: bool) -> str:
                 cls = " class=active aria-current=page" if is_active else ""
                 return f"<a{cls} href='{_e(href)}'>{_e(label)} <span class=n>{count}</span></a>"
 
             nav = "<b>Categories</b>" + "".join(
-                _nav_link(_url(q=q, category=c["category"], source=src_active, kind=kind_active, tag=tag_active),
+                _nav_link(_url(q=q, category=c["category"], source=src_active, kind=kind_active, tag=tag_active, explain=explain_active),
                           c["category"], c["entries"], cat_active == c["category"])
                 for c in index.categories()
             )
             nav += "<br><b>Sources</b>" + "".join(
-                _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active, tag=tag_active),
+                _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active, tag=tag_active, explain=explain_active),
                           s["name"], s["entries"], src_active == s["name"])
                 for s in index.data["sources"]
             )
             kinds = _kinds(index)
             if kinds:
                 nav += "<br><b>Kinds</b>" + "".join(
-                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=k["kind"], tag=tag_active),
+                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=k["kind"], tag=tag_active, explain=explain_active),
                               k["kind"], k["entries"], kind_active == k["kind"])
                     for k in kinds
+                )
+            top_tags = index.tags()[:15]
+            if top_tags:
+                nav += "<br><b>Top Tags</b>" + "".join(
+                    _nav_link(_url(q=q, category=cat_active, source=src_active, kind=kind_active, tag=t, explain=explain_active),
+                              t, count, tag_active is not None and tag_active.casefold() == t.casefold())
+                    for t, count in top_tags
                 )
         self._send(status, _page(title, body, nav), "text/html; charset=utf-8", head_only=head_only)
 
@@ -266,6 +325,9 @@ class _Handler(BaseHTTPRequestHandler):
                 self._home(index, params, head_only=head_only)
             elif path.startswith("/skill/"):
                 self._entry(index, path[len("/skill/"):], head_only=head_only)
+            elif path == "/api/health":
+                self._json({"status": "ok", "entries": len(index.entries), "version": __version__},
+                           head_only=head_only)
             elif path == "/api/search":
                 limit = _parse_limit(params.get("limit"))
                 tag = params.get("tag") or None
@@ -337,6 +399,7 @@ class _Handler(BaseHTTPRequestHandler):
 
     def _home(self, index: Index, params: dict, *, head_only: bool = False) -> None:
         query = params.get("q", "").strip()
+        explain = "1" if params.get("explain", "").strip().lower() in ("1", "true", "on", "yes") else None
         filters = {k: params.get(k) or None for k in ("category", "source", "kind", "tag")}
         index_filters = {
             "category": filters["category"],
@@ -347,28 +410,37 @@ class _Handler(BaseHTTPRequestHandler):
         hidden = "".join(
             f"<input type=hidden name={k} value='{_e(v)}'>" for k, v in filters.items() if v
         )
+        checked = " checked" if explain else ""
         form = (f"<form action='/' method=get><div role=search><input id=q type=text name=q value='{_e(query)}' "
                 f"aria-label='Search skills' placeholder='Search skills, guides, knowledge (press /)' autofocus>"
-                f"{hidden} <button type=submit>Search</button></div></form>")
+                f"{hidden} <button type=submit>Search</button>"
+                f"<label class=explain-toggle><input type=checkbox name=explain value=1{checked}> Explain</label>"
+                f"</div></form>")
         active_chips = []
         for k, v in filters.items():
             if v:
                 drop = {**filters, k: None}
                 active_chips.append(
-                    f"<a class=filter-chip href='{_e(_url(q=query or None, **drop))}'>{_e(k)}={_e(v)} ×</a>"
+                    f"<a class=filter-chip href='{_e(_url(q=query or None, explain=explain, **drop))}'>{_e(k)}={_e(v)} ×</a>"
                 )
         filter_bar = ""
         if active_chips:
-            clear_href = _url(q=query or None) if query else "/"
+            clear_href = _url(q=query or None, explain=explain) if query else _url(explain=explain)
             filter_bar = (
                 "<div class=filters>" + "".join(active_chips)
                 + f"<a class=filter-clear href='{_e(clear_href)}'>Clear filters</a></div>"
             )
+        explain_html = ""
         if query:
+            toggle_href = _url(q=query, explain=None if explain else "1", **filters)
+            toggle_label = "Hide explanation" if explain else "Explain ranking"
+            toggle_link = f" <a class=explain-toggle href='{_e(toggle_href)}'>{toggle_label}</a>"
             try:
                 hits = index.search(query, limit=50, **index_filters)
-                heading = (f"<h3>{len(hits)} results for “{_e(query)}”</h3>" if hits else
-                           f"<h3>{_e(NO_MATCH_MESSAGE)} for “{_e(query)}”</h3><p>{_e(NO_MATCH_HINT)}</p>")
+                heading = (f"<h3>{len(hits)} results for “{_e(query)}”{toggle_link}</h3>" if hits else
+                           f"<h3>{_e(NO_MATCH_MESSAGE)} for “{_e(query)}”{toggle_link}</h3><p>{_e(NO_MATCH_HINT)}</p>")
+                if explain:
+                    explain_html = _explain_html(index.explain(query, limit=10, **index_filters))
             except QueryError as error:
                 hits, heading = [], f"<p>{_e(error)}</p>"
         else:
@@ -385,8 +457,9 @@ class _Handler(BaseHTTPRequestHandler):
                 guide_html = "<h3>Query guide</h3>" + "".join(
                     f"<p>{_e(line)}</p>" for line in guide["text"].splitlines())
         query_terms = [t for t in re.findall(r"[A-Za-z0-9]+", query) if len(t) >= 2] if query else None
-        body = form + filter_bar + heading + "".join(_hit_html(hit, query_terms) for hit in hits) + guide_html
-        self._html("Poneglyph", body, index=index, active={"q": query or None, **filters}, head_only=head_only)
+        body = form + filter_bar + heading + explain_html + "".join(_hit_html(hit, query_terms) for hit in hits) + guide_html
+        self._html("Poneglyph", body, index=index, active={"q": query or None, "explain": explain, **filters},
+                   head_only=head_only)
 
     def _entry(self, index: Index, key: str, *, head_only: bool = False) -> None:
         opened = index.open(key)

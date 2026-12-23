@@ -297,5 +297,60 @@ class WebTests(IndexTestCase):
         self.assertEqual((status, ctype), (400, "application/json; charset=utf-8"))
         self.assertIn("error", json.loads(body))
 
+    def test_api_health_endpoint_headers_and_head(self):
+        with urllib.request.urlopen(self.base + "/api/health", timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.headers["Content-Type"], "application/json; charset=utf-8")
+            self.assertEqual(response.headers["Cache-Control"], "no-store")
+            self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+            self.assertIn("script-src 'sha256-", response.headers["Content-Security-Policy"])
+            payload = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(payload["status"], "ok")
+        self.assertEqual(payload["entries"], 4)
+        self.assertTrue(payload["version"])
+        req = urllib.request.Request(self.base + "/api/health", method="HEAD")
+        with urllib.request.urlopen(req, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.read(), b"")
+
+    def test_top_tags_sidebar_preserves_filters_and_is_xss_safe(self):
+        status, _, home = self.get("/?category=library")
+        self.assertEqual(status, 200)
+        self.assertIn("<b>Top Tags</b>", home)
+        self.assertIn("href='/?category=library&amp;tag=retries'", home)
+
+        # Active tag is highlighted in sidebar
+        status, _, active_page = self.get("/?tag=retries")
+        self.assertEqual(status, 200)
+        self.assertIn("class=active aria-current=page href='/?tag=retries'", active_page)
+
+    def test_explain_search_toggle_view_and_xss_safety(self):
+        # Default search offers an Explain ranking toggle without dumping explanation panel
+        status, _, plain = self.get("/?q=backoff+jitter")
+        self.assertEqual(status, 200)
+        self.assertIn("Explain ranking", plain)
+        self.assertNotIn("aria-label='Search explanation'", plain)
+
+        # ?explain=1 renders terms, confidence gate reason, field matches, and Hide explanation link
+        with urllib.request.urlopen(self.base + "/?q=backoff+jitter&explain=1", timeout=10) as response:
+            self.assertEqual(response.status, 200)
+            self.assertIn("script-src 'sha256-", response.headers["Content-Security-Policy"])
+            explained = response.read().decode("utf-8")
+        self.assertIn("aria-label='Search explanation'", explained)
+        self.assertIn("Hide explanation", explained)
+        self.assertIn("library/design-backoff-and-timeouts", explained)
+        self.assertIn("pass:", explained)
+        self.assertIn("matches:", explained)
+        self.assertIn("name=explain value=1 checked", explained)
+
+        # XSS payload in q with ?explain=1 is escaped
+        status, _, xss = self.get("/?q=%3Cscript%3Ealert(1)%3C/script%3E+backoff&explain=1")
+        self.assertEqual(status, 200)
+        self.assertNotIn("<script>alert(1)</" "script>", xss)
+        self.assertIn("&lt;script&gt;", xss)
+
+
 if __name__ == "__main__":
     unittest.main()
