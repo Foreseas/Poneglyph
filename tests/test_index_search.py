@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -226,6 +227,53 @@ class LazyBodyCountEquivalence(unittest.TestCase):
                 if word != "absentterm":
                     self.assertGreater(lazy_val, 0)
 
+
+    def test_lazy_meta_postings_and_stem_suffix_table_consistency(self):
+        from poneglyph.index_search import _DE_SUFFIXES, _english_stem, fold, words
+
+        # ASCII fast path in words() matches fold()
+        for sample in ("", "Hello-World 123", "Passwörter überprüfen", "café naïve"):
+            self.assertEqual(words(sample), re.findall(r"[a-z0-9]+", fold(sample)))
+
+        # Suffix-indexed stem() matches linear _DE_SUFFIXES scan
+        probe_words = [
+            "sicherungen", "möglichkeiten", "freundlichkeiten", "wohnung", "sicherheit",
+            "sauberkeit", "vertraulich", "automatisch", "speichern", "beantragen",
+            "benutzer", "kleines", "großem", "sprache", "steuern", "passwords",
+            "bugs", "logs", "boss", "pass", "redis", "oauth", "json", "api",
+        ]
+        for w in probe_words:
+            folded = fold(w)
+            t = _english_stem(folded) if len(folded) > 3 and folded.isalpha() and not (
+                len(folded) == 4 and folded.endswith("s") and not folded.endswith(("ss", "us", "is"))
+            ) else None
+            if len(folded) <= 3 or not folded.isalpha():
+                expected = folded
+            elif len(folded) == 4 and folded.endswith("s") and not folded.endswith(("ss", "us", "is")):
+                expected = folded[:-1]
+            else:
+                expected = t
+                for _ in range(2):
+                    for suf in _DE_SUFFIXES:
+                        if expected.endswith(suf) and len(expected) - len(suf) >= 4:
+                            expected = expected[:-len(suf)]
+                            break
+                    else:
+                        break
+            self.assertEqual(stem(folded), expected)
+
+        # Lazy meta postings populate on demand and stay consistent across calls
+        entries = [
+            entry("lib/alpha", description="Password hashing with Argon2id", synonyms=["passwort", 123]),
+            entry("lib/beta", description="Docker compose networking", expansions=["container", None]),
+        ]
+        ranker = IndexRanker(entries)
+        self.assertEqual(ranker._meta_postings, {})
+        first = ranker.rank("password hashing", ["lib/alpha", "lib/beta"])
+        second = ranker.rank("password hashing", ["lib/alpha", "lib/beta"])
+        self.assertEqual(first, second)
+        self.assertEqual(first[0]["key"], "lib/alpha")
+        self.assertIn(stem("password"), ranker._meta_postings)
 
 if __name__ == "__main__":
     unittest.main()

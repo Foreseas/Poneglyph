@@ -68,14 +68,17 @@ registration). `skills.py` re-exports `library` for code that imports the 0.2 pa
 
 | Command | What it does |
 | --- | --- |
-| `search QUERY [--limit N] [--category C] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--json]` | Ranked hits with source, score, description and a matching line; `--context` and `--context-file` add project context for [variant](variants.md) picks. When nothing matches it prints "No matching skill found for ..." (exit code 0; with --json an empty "results" list and a "message"). |
-| `list [--category C] [--in SOURCE] [--kind K] [--json]` | All entries (filtered). |
+| `search QUERY [--limit N] [--category C] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--explain] [--json]` | Ranked hits with source, score, description and a matching line; `--context` and `--context-file` add project context for [variant](variants.md) picks; `--explain` prints parsed query terms, expansions, matched fields and confidence gate decisions. When nothing matches it prints "No matching skill found for ..." (exit code 0; with --json an empty "results" list and a "message"). |
+| `list [--category C] [--tag T] [--in SOURCE] [--kind K] [--sort key\|title\|source\|kind] [--limit N] [--count] [--json]` | All entries (filtered, sorted, limited, or counted with `--count`). `--tag` is repeatable and case-insensitive. |
 | `open ID [--raw] [--json]` | One entry in full, read live from disk. `ID` is the full key `<source>/<id>`; a bare id works only when it names one entry (exit code 2 with the candidates otherwise). |
 | `categories [--tags] [--json]` | Categories (or tags) with entry counts and sources. |
 | `update [--pull] [--json]` | Rebuild the index and print per-source counts plus added/removed/changed entries. `--pull` runs `git pull --ff-only` on the install first when it has an upstream. |
 | `sources [list] / sources add DIR [--name N] [--kind K] [--category C] [--pattern GLOB] / sources remove NAME` | Show or manage index sources. |
 | `serve [--port 8765]` | Local web UI on 127.0.0.1. |
 | `validate [--root DIR]` | Strict format check of skill packages (default: the bundled library). |
+| `lint [PATH ...] [--strict] [--min-score N] [--summary-only] [--json]` | Lint skills for structure, 0–100 score and security patterns. `--min-score N` fails with exit code 1 if any skill scores below `N`; `--summary-only` prints only aggregate counts. |
+| `lock [--out FILE] [--check] [--json]` | Write a lockfile of content hashes for configured sources, or verify against it (`--check`, exit 1 on drift). |
+| `doctor [--json]` | Read-only check of Python runtime, configured sources, index freshness, lockfile status and MCP availability. |
 | `skills list/search/open/validate/index` | The MCP catalog as JSON, same payloads as the MCP tools (0.2 CLI). |
 | `mcp` | Run the MCP stdio server (also `bin/poneglyph-mcp` and `python -m poneglyph.mcp`). |
 | `tools export --format openai/anthropic/mcp/openapi` | MCP tool definitions for other runtimes. |

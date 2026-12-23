@@ -134,25 +134,39 @@ def fold(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
 
 
+_WORD_FINDALL = _WORD.findall
+_EMPTY_FS: frozenset[str] = frozenset()
+
+
 def words(text: str) -> list[str]:
-    return _WORD.findall(fold(text))
+    if not text:
+        return []
+    return _WORD_FINDALL(text.lower() if text.isascii() else fold(text))
 
 
 _DE_SUFFIXES = ("ungen", "heiten", "keiten", "ung", "heit", "keit", "lich", "isch", "ern", "en", "er", "es", "em", "e", "n", "s")
+_DE_SUFFIXES_BY_LAST: dict[str, tuple[tuple[str, int], ...]] = {}
+for _suf in _DE_SUFFIXES:
+    _DE_SUFFIXES_BY_LAST[_suf[-1]] = _DE_SUFFIXES_BY_LAST.get(_suf[-1], ()) + ((_suf, len(_suf)),)
 
 
 @functools.lru_cache(maxsize=1 << 16)
 def stem(token: str) -> str:
     """Light English + German stemmer on folded tokens (deterministic, lossy)."""
-    if len(token) <= 3 or not token.isalpha():
+    n = len(token)
+    if n <= 3 or not token.isalpha():
         return token
-    if len(token) == 4 and token.endswith("s") and not token.endswith(("ss", "us", "is")):
+    if n == 4 and token[-1] == "s" and token[-2] not in ("s", "u", "i"):
         return token[:-1]  # bugs, logs, jobs
     token = _english_stem(token)
     for _ in range(2):
-        for suffix in _DE_SUFFIXES:
-            if token.endswith(suffix) and len(token) - len(suffix) >= 4:
-                token = token[: -len(suffix)]
+        candidates = _DE_SUFFIXES_BY_LAST.get(token[-1])
+        if not candidates:
+            break
+        tlen = len(token)
+        for suffix, slen in candidates:
+            if tlen - slen >= 4 and token.endswith(suffix):
+                token = token[:-slen]
                 break
         else:
             break
@@ -411,15 +425,15 @@ class _Doc:
     __slots__ = ("key", "id", "fields", "body_counts", "factor", "id_words", "id_stems", "id_text",
                  "all_meta_stems", "tag_factor", "shadowed", "lead")
 
-    def __init__(self, key, id_, fields, body_counts, factor, id_words):
+    def __init__(self, key, id_, fields, body_counts, factor, id_words, all_meta_stems=None):
         self.key, self.id, self.fields, self.body_counts, self.factor = key, id_, fields, body_counts, factor
         self.id_words = id_words
-        self.id_stems = tuple(stem(w) for w in id_words)
+        self.id_stems = tuple(map(stem, id_words))
         self.id_text = " ".join(id_words)
-        all_stems: set[str] = set()
-        for _, stems in fields.values():
-            all_stems |= stems
-        self.all_meta_stems = frozenset(all_stems)
+        if all_meta_stems is not None:
+            self.all_meta_stems = all_meta_stems
+        else:
+            self.all_meta_stems = _EMPTY_FS.union(*(stems for _, stems in fields.values()))
         self.tag_factor = 1.0
         self.shadowed = False
         self.lead = ""
@@ -443,53 +457,91 @@ class IndexRanker:
                  body_vocabulary: Iterable[str] | None = None):
         self.lexicon = lexicon or Lexicon()
         self._body_vocab = frozenset(body_vocabulary) if body_vocabulary is not None else None
-        self.docs: dict[str, _Doc] = {}
-        self._bodies: dict[str, str] = {}
-        self.meta_vocab: set[str] = set()
-        self.meta_stems: set[str] = set()
+        docs: dict[str, _Doc] = {}
+        bodies: dict[str, str] = {}
+        meta_vocab: set[str] = set()
+        meta_stems: set[str] = set()
+        meta_vocab_update = meta_vocab.update
+        meta_stems_update = meta_stems.update
+        stem_fn = stem
+        words_fn = words
+        empty_fs = _EMPTY_FS
+        union_fs = empty_fs.union
+        kind_factor_get = KIND_FACTOR.get
+
         for entry in entries:
-            id_words = words(entry["id"])
-            texts = {
-                "id": id_words,
-                "title": words(entry.get("title") or ""),
-                "tags": words(" ".join(entry.get("tags") or []) + " " + " ".join((entry.get("categories") or [])[1:])),
-                "description": words(entry.get("description") or ""),
-                "example": words(entry.get("example_task") or ""),
-                "synonym": [w for w in (entry.get("synonyms") or []) if isinstance(w, str)],
-                "expansion": [w for w in (entry.get("expansions") or []) if isinstance(w, str)],
+            key = entry["key"]
+            entry_id = entry["id"]
+            id_words = words_fn(entry_id)
+            title = entry.get("title")
+            tags_raw = entry.get("tags") or ()
+            cats_raw = entry.get("categories") or ()
+            if tags_raw or len(cats_raw) > 1:
+                tags_text = " ".join(tags_raw) + (" " + " ".join(cats_raw[1:]) if len(cats_raw) > 1 else "")
+                tags_exact = frozenset(words_fn(tags_text))
+            else:
+                tags_exact = empty_fs
+            desc = entry.get("description")
+            example = entry.get("example_task")
+            syns_raw = entry.get("synonyms")
+            exps_raw = entry.get("expansions")
+
+            id_exact = frozenset(id_words) if id_words else empty_fs
+            title_exact = frozenset(words_fn(title)) if title else empty_fs
+            desc_exact = frozenset(words_fn(desc)) if desc else empty_fs
+            ex_exact = frozenset(words_fn(example)) if example else empty_fs
+            try:
+                syn_exact = frozenset(syns_raw) if syns_raw else empty_fs
+                syn_stems = frozenset(map(stem_fn, syn_exact)) if syn_exact else empty_fs
+            except TypeError:
+                syn_exact = frozenset(w for w in (syns_raw or ()) if isinstance(w, str))
+                syn_stems = frozenset(map(stem_fn, syn_exact)) if syn_exact else empty_fs
+            try:
+                exp_exact = frozenset(exps_raw) if exps_raw else empty_fs
+                exp_stems = frozenset(map(stem_fn, exp_exact)) if exp_exact else empty_fs
+            except TypeError:
+                exp_exact = frozenset(w for w in (exps_raw or ()) if isinstance(w, str))
+                exp_stems = frozenset(map(stem_fn, exp_exact)) if exp_exact else empty_fs
+
+            id_stems = frozenset(map(stem_fn, id_exact)) if id_exact else empty_fs
+            title_stems = frozenset(map(stem_fn, title_exact)) if title_exact else empty_fs
+            tags_stems = frozenset(map(stem_fn, tags_exact)) if tags_exact else empty_fs
+            desc_stems = frozenset(map(stem_fn, desc_exact)) if desc_exact else empty_fs
+            ex_stems = frozenset(map(stem_fn, ex_exact)) if ex_exact else empty_fs
+
+            fields = {
+                "id": (id_exact, id_stems),
+                "title": (title_exact, title_stems),
+                "tags": (tags_exact, tags_stems),
+                "description": (desc_exact, desc_stems),
+                "example": (ex_exact, ex_stems),
+                "synonym": (syn_exact, syn_stems),
+                "expansion": (exp_exact, exp_stems),
             }
-            fields = {}
-            for name, toks in texts.items():
-                exact = frozenset(toks)
-                stems = frozenset(map(stem, exact))
-                fields[name] = (exact, stems)
-                self.meta_vocab.update(exact)
-                self.meta_stems.update(stems)
-            factor = KIND_FACTOR.get(entry.get("kind") or "", 1.0)
+            meta_vocab_update(id_exact, title_exact, tags_exact, desc_exact, ex_exact, syn_exact, exp_exact)
+            doc_stems = union_fs(id_stems, title_stems, tags_stems, desc_stems, ex_stems, syn_stems, exp_stems)
+            meta_stems_update(doc_stems)
+
+            factor = kind_factor_get(entry.get("kind") or "", 1.0)
             if entry.get("superseded"):
                 factor *= SUPERSEDED_FACTOR
             elif entry.get("draft"):
                 factor *= DRAFT_FACTOR
-            doc = self.docs[entry["key"]] = _Doc(entry["key"], entry["id"], fields, None, factor, id_words)
+            doc = docs[key] = _Doc(key, entry_id, fields, None, factor, id_words, doc_stems)
             doc.shadowed = bool(entry.get("shadowed_by"))
-            lead = words((entry.get("tags") or [""])[0])
-            doc.lead = lead[0] if len(lead) == 1 else ""  # a one-word first tag names the topic ("ssrf")
-            tag_count = len(entry.get("tags") or [])
+            if tags_raw:
+                lead = words_fn(tags_raw[0])
+                doc.lead = lead[0] if len(lead) == 1 else ""  # a one-word first tag names the topic ("ssrf")
+            tag_count = len(tags_raw)
             if tag_count > TAG_LIST_SIZE:
                 doc.tag_factor = max(MIN_TAG_FACTOR, math.sqrt(TAG_LIST_SIZE / tag_count))
-            self._bodies[entry["key"]] = (entry.get("body") or "")[:MAX_BODY_CHARS]
-        self.meta_vocab = {t for t in self.meta_vocab if t.isalpha()}
-        meta_postings: dict[str, set[str]] = {}
-        for doc in self.docs.values():
-            key = doc.key
-            for item in doc.all_meta_stems:
-                posting = meta_postings.get(item)
-                if posting is None:
-                    meta_postings[item] = {key}
-                else:
-                    posting.add(key)
-        self._meta_postings = meta_postings
-        self._meta_df = {item: len(keys) for item, keys in meta_postings.items()}
+            body = entry.get("body")
+            bodies[key] = body[:MAX_BODY_CHARS] if body else ""
+        self.docs = docs
+        self._bodies = bodies
+        self.meta_vocab = {t for t in meta_vocab if t.isalpha()}
+        self.meta_stems = meta_stems
+        self._meta_postings: dict[str, set[str]] = {}
         self._idf_cache: dict[str, float] = {}
         self._body_postings_cache: dict[str, dict[str, int]] = {}
         self._folded_bodies: dict[str, str] = {}
@@ -607,13 +659,21 @@ class IndexRanker:
             terms.append(_Term(token, 1.0, list(seen.values())))
         return terms
 
+    def _meta_hits_for_stem(self, stem_: str) -> set[str] | None:
+        if stem_ not in self.meta_stems:
+            return None
+        cached = self._meta_postings.get(stem_)
+        if cached is None:
+            cached = {key for key, doc in self.docs.items() if stem_ in doc.all_meta_stems}
+            self._meta_postings[stem_] = cached
+        return cached
+
     def _idf_for(self, stem_: str) -> float:
         value = self._idf_cache.get(stem_)
         if value is None:
             n = len(self.docs)
-            df = self._meta_df.get(stem_, 0)
-            if df == 0:
-                df = len(self._body_hits_for_stem(stem_))
+            meta_hits = self._meta_hits_for_stem(stem_)
+            df = len(meta_hits) if meta_hits is not None else len(self._body_hits_for_stem(stem_))
             value = math.log(1 + (n - df + 0.5) / (df + 0.5))
             if len(self._idf_cache) >= IDF_CACHE_LIMIT:
                 self._idf_cache.clear()
@@ -803,7 +863,7 @@ class IndexRanker:
         specific_terms = [t for t in terms if stem(t.text) not in generic]
         foreign = sum(1 for t in specific_terms if self._is_foreign(t, generic))
         term_alts = [
-            (term, [(alt, self._idf_for(alt.stem), self._meta_postings.get(alt.stem), self._body_hits_for_stem(alt.stem))
+            (term, [(alt, self._idf_for(alt.stem), self._meta_hits_for_stem(alt.stem), self._body_hits_for_stem(alt.stem))
                     for alt in term.alts])
             for term in terms
         ]
