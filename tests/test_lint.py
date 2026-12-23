@@ -301,5 +301,54 @@ class RunnerTests(LintCase):
             self.assertEqual((code, err), (2, ""))
             self.assertIn("--min-score must be from 0 to 100", json.loads(out)["error"])
 
+    def test_rule_and_ignore_rule_cli(self):
+        # Skill with both a warning (description-short) and an error (name-mismatch)
+        folder = self.root / "rule-test"
+        folder.mkdir()
+        (folder / "SKILL.md").write_text(
+            "---\nname: wrong-name\ndescription: Short.\n---\n\n# Body\n\nSteps.\n",
+            encoding="utf-8",
+        )
+
+        # --rule selects only the specified rule(s)
+        code, out, err = self.run_cli("--rule", "description-short", "--json", str(folder))
+        self.assertEqual((code, err), (0, ""))
+        payload = json.loads(out)
+        findings = payload["skills"][0]["findings"]
+        self.assertEqual([f["rule"] for f in findings], ["description-short"])
+        self.assertEqual(payload["skills"][0]["errors"], 0)
+        self.assertEqual(payload["skills"][0]["warnings"], 1)
+        self.assertEqual(payload["skills"][0]["score"], 92)
+
+        # --rule with --strict fails on warning
+        code, _, _ = self.run_cli("--rule", "description-short", "--strict", str(folder))
+        self.assertEqual(code, 1)
+
+        # --ignore-rule drops selected rule(s) and recalculates score/status
+        code, out, err = self.run_cli("--ignore-rule", "name-mismatch", "--json", str(folder))
+        self.assertEqual((code, err), (0, ""))
+        payload = json.loads(out)
+        self.assertEqual([f["rule"] for f in payload["skills"][0]["findings"]], ["description-short"])
+        self.assertEqual(payload["skills"][0]["status"], "warning")
+
+        # Ignoring both findings yields clean score 100
+        code, out, err = self.run_cli(
+            "--ignore-rule", "name-mismatch", "--ignore-rule", "description-short", "--json", str(folder)
+        )
+        self.assertEqual((code, err), (0, ""))
+        payload = json.loads(out)
+        self.assertEqual(payload["skills"][0]["score"], 100)
+        self.assertEqual(payload["skills"][0]["status"], "clean")
+
+        # Unknown rule code exits 2 in both text and JSON
+        for flag in ("--rule", "--ignore-rule"):
+            code, _, err = self.run_cli(flag, "no-such-rule", str(folder))
+            self.assertEqual(code, 2)
+            self.assertIn("unknown lint rule(s): no-such-rule", err)
+            code, out, err = self.run_cli(flag, "no-such-rule", "--json", str(folder))
+            self.assertEqual((code, err), (2, ""))
+            self.assertIn("unknown lint rule(s): no-such-rule", json.loads(out)["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -151,6 +151,10 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Exit non-zero if any skill scores below N (0-100).")
     p.add_argument("--summary-only", action="store_true",
                    help="Print only the aggregate summary without per-skill details.")
+    p.add_argument("--rule", action="append", dest="rules", metavar="CODE",
+                   help="Only run this lint rule code (repeatable).")
+    p.add_argument("--ignore-rule", action="append", dest="ignore_rules", metavar="CODE",
+                   help="Ignore findings from this lint rule code (repeatable).")
 
     p = sub.add_parser("lock", help="Write a lockfile of content hashes for the configured sources, or check it.")
     p.add_argument("--out", type=Path, help="Lockfile path (default: <config dir>/poneglyph.lock.json).")
@@ -620,7 +624,7 @@ def _run_lint(args: argparse.Namespace) -> int:
     if args.min_score is not None and not 0 <= args.min_score <= 100:
         return _fail(args, "--min-score must be from 0 to 100")
     try:
-        results = lint.lint_paths(args.paths)
+        results = lint.lint_paths(args.paths, include_rules=args.rules, ignore_rules=args.ignore_rules)
     except (lint.LintError, SourceError, OSError) as error:
         return _fail(args, error)
     summary = lint.summarize(results, min_score=args.min_score)

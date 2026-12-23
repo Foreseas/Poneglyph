@@ -326,8 +326,42 @@ def _skills_in(root: Path) -> list[Path]:
     return [child for child in children if child.is_dir() and not child.is_symlink() and (child / "SKILL.md").is_file()]
 
 
-def lint_paths(paths: Sequence[str | Path] | None = None) -> list[dict[str, Any]]:
+def _validate_rule_codes(codes: Sequence[str] | None) -> set[str]:
+    if not codes:
+        return set()
+    cleaned = [code.strip() for code in codes]
+    unknown = sorted({code for code in cleaned if code not in RULES})
+    if unknown:
+        valid = ", ".join(sorted(RULES))
+        raise LintError(f"unknown lint rule(s): {', '.join(unknown)} (valid rules: {valid})")
+    return set(cleaned)
+
+
+def _apply_rule_filters(results: list[dict[str, Any]], include: set[str], ignore: set[str]) -> list[dict[str, Any]]:
+    if not include and not ignore:
+        return results
+    allowed = (set(include) if include else set(RULES)) - ignore
+    for result in results:
+        findings = [f for f in result["findings"] if f["rule"] in allowed]
+        errors = sum(f["severity"] == "error" for f in findings)
+        warnings = len(findings) - errors
+        result["findings"] = findings
+        result["errors"] = errors
+        result["warnings"] = warnings
+        result["score"] = max(0, 100 - ERROR_COST * errors - WARNING_COST * warnings)
+        result["status"] = "error" if errors else "warning" if warnings else "clean"
+    return results
+
+
+def lint_paths(
+    paths: Sequence[str | Path] | None = None,
+    *,
+    include_rules: Sequence[str] | None = None,
+    ignore_rules: Sequence[str] | None = None,
+) -> list[dict[str, Any]]:
     """Lint folders, SKILL.md files or skill roots; with no paths, the configured skill sources."""
+    include = _validate_rule_codes(include_rules)
+    ignore = _validate_rule_codes(ignore_rules)
     roots: list[Path] = []
     if paths:
         for value in paths:
@@ -349,7 +383,7 @@ def lint_paths(paths: Sequence[str | Path] | None = None) -> list[dict[str, Any]
         raise LintError("no skills found (a skill is a folder with a SKILL.md)")
     results = [lint_skill(folder) for folder in folders]
     _default_conflicts(results, folders)
-    return results
+    return _apply_rule_filters(results, include, ignore)
 
 
 def summarize(results: Sequence[dict[str, Any]], *, min_score: int | None = None) -> dict[str, Any]:

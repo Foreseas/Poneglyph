@@ -114,5 +114,60 @@ class DoctorTests(IndexTestCase):
         self.assertIn("drift", checks["lockfile"]["summary"])
 
 
+    def test_doctor_detects_broken_symlink_and_duplicate_keys(self):
+        import os
+        load_index(write=True)
+        # Add a duplicate bare id across two sources (workflows + library)
+        self.write(
+            self.library / "routine-cheap-gate-and-backoff" / "SKILL.md",
+            "---\nname: routine-cheap-gate-and-backoff\ndescription: Duplicate in library.\n---\n# Dup\n",
+        )
+        # Add a broken symlink inside a configured source
+        broken = self.guides / "broken-link.md"
+        try:
+            os.symlink(self.tmp / "nonexistent-target.md", broken)
+        except (OSError, NotImplementedError):
+            broken = None
+
+        code, raw = self._cli("doctor", "--json")
+        self.assertEqual(code, 1)
+        report = json.loads(raw)
+        checks = {c["name"]: c for c in report["checks"]}
+        self.assertEqual(checks["integrity"]["status"], "warn")
+        dup_keys = checks["integrity"]["details"]["duplicate_keys"]
+        self.assertTrue(any(d["key"] == "routine-cheap-gate-and-backoff" and d["scope"] == "cross-source" for d in dup_keys))
+        if broken is not None:
+            symlinks = checks["integrity"]["details"]["broken_symlinks"]
+            self.assertTrue(any(s["path"] == str(broken) for s in symlinks))
+            self.assertIn("broken symlink", checks["integrity"]["summary"])
+
+        # Text rendering also surfaces the integrity check
+        code, text = self._cli("doctor")
+        self.assertEqual(code, 1)
+        self.assertIn("[WARN ] integrity", text)
+
+    def test_doctor_detects_unreadable_skill_md(self):
+        import os
+        from unittest.mock import patch
+        load_index(write=True)
+        skill_file = self.library / "design-backoff-and-timeouts" / "SKILL.md"
+        real_open = open
+
+        def fake_open(file, *args, **kwargs):
+            if str(file) == str(skill_file):
+                raise PermissionError("permission denied")
+            return real_open(file, *args, **kwargs)
+
+        with patch("builtins.open", side_effect=fake_open):
+            code, raw = self._cli("doctor", "--json")
+        self.assertEqual(code, 1)
+        checks = {c["name"]: c for c in json.loads(raw)["checks"]}
+        self.assertEqual(checks["integrity"]["status"], "warn")
+        unreadable = checks["integrity"]["details"]["unreadable_skills"]
+        self.assertEqual(len(unreadable), 1)
+        self.assertEqual(unreadable[0]["path"], str(skill_file))
+        self.assertIn("unreadable SKILL.md", checks["integrity"]["summary"])
+
+
 if __name__ == "__main__":
     unittest.main()

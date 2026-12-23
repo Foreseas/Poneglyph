@@ -7,6 +7,7 @@ Never writes or modifies any file on disk.
 
 from __future__ import annotations
 
+import os
 import platform
 import shutil
 import sys
@@ -14,9 +15,10 @@ from pathlib import Path
 from typing import Any
 
 from poneglyph import __version__
-from poneglyph.index import INDEX_SCHEMA, index_path, lexicon, read_stored
+from poneglyph.frontmatter import parse_lenient
+from poneglyph.index import INDEX_SCHEMA, _slug, index_path, lexicon, read_stored
 from poneglyph import lockfile
-from poneglyph.sources import SourceError, config_dir, load_sources, signature, var_dir
+from poneglyph.sources import SourceError, config_dir, iter_source_files, load_sources, signature, var_dir
 
 __all__ = ["run_doctor", "render_text", "exit_code"]
 
@@ -198,11 +200,128 @@ def _check_mcp() -> dict[str, Any]:
     }
 
 
+def _entry_id_for_file(source: Any, path: Path) -> str:
+    raw = path.read_bytes()
+    meta, _ = parse_lenient(raw.decode("utf-8", errors="replace"))
+    nested = meta.get("metadata") if isinstance(meta.get("metadata"), dict) else {}
+    declared = ""
+    for scope in (meta, nested):
+        val = scope.get("name")
+        if val not in (None, "", [], {}) and not isinstance(val, (dict, list)):
+            declared = str(val).strip()
+            break
+    is_skill = path.name == "SKILL.md"
+    folder = path.parent.name if is_skill and path.parent != source.root else (
+        source.root.name if is_skill else path.stem)
+    return _slug(declared) if declared and len(declared) <= 80 and "\n" not in declared else _slug(folder)
+
+
+def _check_integrity(sources: list[Any] | None) -> dict[str, Any]:
+    if sources is None:
+        return {
+            "name": "integrity",
+            "status": "info",
+            "summary": "skipped because source configuration could not be loaded",
+            "details": {"broken_symlinks": [], "unreadable_skills": [], "duplicate_keys": []},
+        }
+    broken_symlinks: list[dict[str, str]] = []
+    unreadable_skills: list[dict[str, str]] = []
+    unreadable_paths: set[str] = set()
+    by_full_key: dict[str, list[str]] = {}
+    by_bare_id: dict[str, list[tuple[str, str]]] = {}
+
+    for source in sources:
+        root = source.root
+        if not root.is_dir():
+            continue
+        for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+            kept_dirs: list[str] = []
+            for dname in sorted(dirnames):
+                if dname.startswith(".") or dname == "__pycache__":
+                    continue
+                dpath = Path(dirpath) / dname
+                if dpath.is_symlink() and not dpath.exists():
+                    broken_symlinks.append({"source": source.name, "path": str(dpath)})
+                else:
+                    kept_dirs.append(dname)
+            dirnames[:] = kept_dirs
+            for fname in sorted(filenames):
+                fpath = Path(dirpath) / fname
+                if fpath.is_symlink() and not fpath.exists():
+                    broken_symlinks.append({"source": source.name, "path": str(fpath)})
+                    continue
+                if fname == "SKILL.md":
+                    try:
+                        with open(fpath, "rb") as fh:
+                            fh.read(1)
+                    except OSError as error:
+                        unreadable_paths.add(str(fpath))
+                        unreadable_skills.append({"source": source.name, "path": str(fpath), "error": str(error)})
+
+        for fpath in iter_source_files(source):
+            if str(fpath) in unreadable_paths:
+                continue
+            try:
+                entry_id = _entry_id_for_file(source, fpath)
+            except OSError as error:
+                if fpath.name == "SKILL.md":
+                    unreadable_paths.add(str(fpath))
+                    unreadable_skills.append({"source": source.name, "path": str(fpath), "error": str(error)})
+                continue
+            full_key = f"{source.name}/{entry_id}"
+            by_full_key.setdefault(full_key, []).append(str(fpath))
+            by_bare_id.setdefault(entry_id, []).append((source.name, str(fpath)))
+
+    duplicate_keys: list[dict[str, Any]] = []
+    for full_key, paths in sorted(by_full_key.items()):
+        if len(paths) > 1:
+            duplicate_keys.append({"key": full_key, "scope": "within-source", "paths": sorted(paths)})
+    for bare_id, items in sorted(by_bare_id.items()):
+        distinct_sources = sorted({src for src, _ in items})
+        if len(distinct_sources) > 1:
+            duplicate_keys.append({
+                "key": bare_id,
+                "scope": "cross-source",
+                "sources": distinct_sources,
+                "paths": sorted(path for _, path in items),
+            })
+
+    details = {
+        "broken_symlinks": broken_symlinks,
+        "unreadable_skills": unreadable_skills,
+        "duplicate_keys": duplicate_keys,
+    }
+    parts: list[str] = []
+    if broken_symlinks:
+        n = len(broken_symlinks)
+        parts.append(f"{n} broken symlink{'s' if n != 1 else ''}")
+    if unreadable_skills:
+        n = len(unreadable_skills)
+        parts.append(f"{n} unreadable SKILL.md file{'s' if n != 1 else ''}")
+    if duplicate_keys:
+        n = len(duplicate_keys)
+        parts.append(f"{n} duplicate key{'s' if n != 1 else ''}")
+    if parts:
+        return {
+            "name": "integrity",
+            "status": "warn",
+            "summary": ", ".join(parts),
+            "details": details,
+        }
+    return {
+        "name": "integrity",
+        "status": "ok",
+        "summary": "no broken symlinks, unreadable SKILL.md files or duplicate keys",
+        "details": details,
+    }
+
+
 def run_doctor() -> dict[str, Any]:
     """Run all read-only health checks and return a structured report."""
     checks: list[dict[str, Any]] = [_check_runtime()]
     src_check, sources = _check_sources()
     checks.append(src_check)
+    checks.append(_check_integrity(sources))
     checks.append(_check_index(sources))
     checks.append(_check_lockfile(sources))
     checks.append(_check_mcp())
