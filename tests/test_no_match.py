@@ -246,13 +246,32 @@ class ConfidenceAndTieBreakRefinementTests(unittest.TestCase):
         hits = IndexRanker(entries).rank("daemon")
         self.assertEqual(hits[0]["key"], "lib/write-daemon-services")
 
-    def test_long_query_topic_rejects_queries_with_foreign_terms(self):
-        from poneglyph.index_search import IndexRanker, LONG_QUERY_MIN_SCORE
+    def test_one_of_four_topic_words_uses_standard_confidence_floors(self):
+        from poneglyph.index_search import (
+            IndexRanker,
+            LONG_QUERY_MIN_SCORE,
+            ONE_MATCH_MIN_SCORE,
+        )
         ranker = IndexRanker(self._catalog())
         scale = ranker._score_scale()
-        base = {"score": int((LONG_QUERY_MIN_SCORE + 20) * scale), "specific_hits": 1, "specific_terms": 4}
-        self.assertTrue(ranker.is_confident({**base, "foreign_terms": 0}))
-        self.assertFalse(ranker.is_confident({**base, "foreign_terms": 1}))
+        mid_score = int(270 * scale)
+        self.assertGreater(mid_score / scale, LONG_QUERY_MIN_SCORE)
+        self.assertLess(mid_score / scale, ONE_MATCH_MIN_SCORE)
+        one_of_four = {"score": mid_score, "specific_hits": 1, "specific_terms": 4, "foreign_terms": 0}
+        self.assertEqual(ranker.confidence_reason(one_of_four), (False, "below_confidence_floor"))
+        self.assertEqual(
+            ranker.confidence_reason({**one_of_four, "supported": True}),
+            (True, "supported_topic"),
+        )
+        high_score = int((ONE_MATCH_MIN_SCORE + 20) * scale)
+        self.assertEqual(
+            ranker.confidence_reason({**one_of_four, "score": high_score, "strong_topic": True}),
+            (True, "one_topic_high_score"),
+        )
+        two_of_four = {"score": int((LONG_QUERY_MIN_SCORE + 20) * scale), "specific_hits": 2, "specific_terms": 4}
+        self.assertEqual(ranker.confidence_reason(two_of_four), (True, "two_plus_topics"))
+        below_long_floor = {"score": int((LONG_QUERY_MIN_SCORE - 20) * scale), "specific_hits": 2, "specific_terms": 4}
+        self.assertEqual(ranker.confidence_reason(below_long_floor), (False, "two_plus_topics_below_floor"))
 
     def test_one_topic_high_score_requires_strong_field_match(self):
         from poneglyph.index_search import IndexRanker, ONE_MATCH_MIN_SCORE

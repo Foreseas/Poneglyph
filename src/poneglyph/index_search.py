@@ -862,8 +862,6 @@ class IndexRanker:
             return True, "one_topic_high_score"
         if score >= SUPPORT_MIN_SCORE and hit.get("supported"):
             return True, "supported_topic"
-        if total >= LONG_QUERY_TERMS and score >= LONG_QUERY_MIN_SCORE and not hit.get("foreign_terms"):
-            return True, "long_query_topic"
         return False, "below_confidence_floor"
 
     def is_confident(self, hit: Mapping[str, Any]) -> bool:
