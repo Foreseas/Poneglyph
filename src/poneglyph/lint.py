@@ -13,7 +13,7 @@ from typing import Any, Iterable, Sequence
 
 from poneglyph import frontmatter
 
-__all__ = ["RULES", "lint_paths", "lint_skill", "render_text", "summarize", "exit_code", "LintError"]
+__all__ = ["RULES", "list_rules", "render_rules_text", "lint_paths", "lint_skill", "render_text", "summarize", "exit_code", "LintError"]
 
 MAX_FILE_BYTES = 256 * 1024
 MAX_PACKAGE_BYTES = 2 * 1024 * 1024
@@ -444,4 +444,25 @@ def render_text(
             lines.append(f"min score {min_score}: {below} {noun} below threshold")
         else:
             lines.append(f"min score {min_score}: all skills meet threshold")
+    return "\n".join(lines)
+
+
+def list_rules() -> list[dict[str, str]]:
+    """Return all lint rules from RULES as structured dicts."""
+    return [
+        {"code": code, "severity": severity, "description": description}
+        for code, (severity, description) in RULES.items()
+    ]
+
+
+def render_rules_text() -> str:
+    """Render all lint rules in a human-readable list."""
+    rules = list_rules()
+    width = max((len(rule["code"]) for rule in rules), default=0)
+    lines = [
+        f"{rule['code']:<{width}}  {rule['severity']:7}  {rule['description']}"
+        for rule in rules
+    ]
+    lines.append("")
+    lines.append(f"{len(rules)} rules")
     return "\n".join(lines)

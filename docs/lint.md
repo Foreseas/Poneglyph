@@ -5,10 +5,16 @@
 `poneglyph lint` checks skills for structure problems and risky content and gives each skill a score from 0 to 100. It reads files only: nothing is executed, fetched or changed.
 
 ```sh
-poneglyph lint                          # every skill source in the index configuration
-poneglyph lint path/to/my-skill         # one skill folder (or its SKILL.md)
-poneglyph lint path/to/skills --json    # a whole skills root, machine-readable
-poneglyph lint --strict                 # warnings fail too
+poneglyph lint                                    # every skill source in the index configuration
+poneglyph lint path/to/my-skill                   # one skill folder (or its SKILL.md)
+poneglyph lint path/to/skills --json              # a whole skills root, machine-readable
+poneglyph lint --strict                           # warnings fail too
+poneglyph lint --min-score 90                     # fail if any skill scores below 90
+poneglyph lint --summary-only                     # aggregate counts and average score only
+poneglyph lint --rule broken-link                 # run only specific rule(s) (repeatable)
+poneglyph lint --ignore-rule description-short    # skip specific rule(s) (repeatable)
+poneglyph lint --list-rules                       # print all rule codes, severities and descriptions
+poneglyph lint --list-rules --json                # rule catalog as JSON
 ```
 
 A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one skill; any other folder is treated as a root whose direct sub-folders are skills.
@@ -17,7 +23,10 @@ A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one sk
 
 - Score: 100, minus 25 per error and 8 per warning, never below 0.
 - Status per skill: `clean` (no findings), `warning` or `error`.
-- Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`), 2 for bad arguments (missing path, no skills found).
+- Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`, or any skill below `--min-score N`), 2 for bad arguments (missing path, no skills found, out-of-range `--min-score`, or unknown `--rule` / `--ignore-rule` code).
+- `--summary-only` omits per-skill lines in text output and returns `{"summary": {...}}` with `--json`.
+- `--rule CODE` and `--ignore-rule CODE` are repeatable filters; scores and statuses are recalculated from the kept findings.
+- `--list-rules` prints every rule code, severity and description from `lint.RULES` without needing a target path (`{"rules": [{"code", "severity", "description"}, ...]}` with `--json`).
 - `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length. With exit code 2, `--json` prints `{"error": "..."}` on stdout instead.
 
 ## Rules

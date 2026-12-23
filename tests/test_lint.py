@@ -350,5 +350,26 @@ class RunnerTests(LintCase):
             self.assertIn("unknown lint rule(s): no-such-rule", json.loads(out)["error"])
 
 
+    def test_list_rules_cli_and_api(self):
+        rules = lint.list_rules()
+        self.assertEqual([r["code"] for r in rules], list(lint.RULES.keys()))
+        for entry in rules:
+            severity, desc = lint.RULES[entry["code"]]
+            self.assertEqual(entry["severity"], severity)
+            self.assertEqual(entry["description"], desc)
+
+        # Works without passing any target path
+        code, out, err = self.run_cli("--list-rules")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn(f"{len(lint.RULES)} rules", out)
+        for rule_code in lint.RULES:
+            self.assertIn(rule_code, out)
+
+        code, out, err = self.run_cli("--list-rules", "--json")
+        self.assertEqual((code, err), (0, ""))
+        payload = json.loads(out)
+        self.assertEqual(payload, {"rules": rules})
+
+
 if __name__ == "__main__":
     unittest.main()

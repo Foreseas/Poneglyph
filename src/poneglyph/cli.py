@@ -155,6 +155,8 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Only run this lint rule code (repeatable).")
     p.add_argument("--ignore-rule", action="append", dest="ignore_rules", metavar="CODE",
                    help="Ignore findings from this lint rule code (repeatable).")
+    p.add_argument("--list-rules", action="store_true",
+                   help="List available lint rule codes, severities and descriptions, then exit.")
 
     p = sub.add_parser("lock", help="Write a lockfile of content hashes for the configured sources, or check it.")
     p.add_argument("--out", type=Path, help="Lockfile path (default: <config dir>/poneglyph.lock.json).")
@@ -631,6 +633,12 @@ def _run_doctor(args: argparse.Namespace) -> int:
 def _run_lint(args: argparse.Namespace) -> int:
     from poneglyph import lint
     from poneglyph.sources import SourceError
+    if args.list_rules:
+        if args.json:
+            _print_json({"rules": lint.list_rules()})
+        else:
+            _out(lint.render_rules_text())
+        return 0
     if args.min_score is not None and not 0 <= args.min_score <= 100:
         return _fail(args, "--min-score must be from 0 to 100")
     try:
