@@ -374,5 +374,87 @@ class IndexTests(IndexTestCase):
         self.assertEqual(ranker._body_count(doc, stem("nonexistent")), 0)
 
 
+    def test_sources_check_healthy_and_issues_read_only(self):
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+        from poneglyph.cli import main as cli_main
+        from poneglyph.sources import check_sources, local_sources_path
+
+        def run_cli(*argv: str) -> tuple[int, str, str]:
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = cli_main(list(argv))
+            return code, out.getvalue(), err.getvalue()
+
+        # Default IndexTestCase has a missing source -> exit 1 with missing_directory
+        code, raw, err = run_cli("sources", "check", "--json")
+        self.assertEqual((code, err), (1, ""))
+        report = json.loads(raw)
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["sources_checked"], 4)
+        self.assertEqual([i["code"] for i in report["issues"]], ["missing_directory"])
+        self.assertEqual(report["issues"][0]["source"], "missing")
+        # Strictly read-only: var dir and local sources file were not created
+        self.assertFalse(local_sources_path().exists())
+
+        # Healthy configuration -> exit 0 in both text and --json
+        self.write_config([
+            {"name": "workflows", "path": str(self.workflows), "kind": "skill"},
+            {"name": "library", "path": str(self.library), "kind": "skill", "patterns": ["*/SKILL.md"]},
+            {"name": "handbooks", "path": str(self.guides), "kind": "guide", "patterns": ["*.md"]},
+        ])
+        code, out, err = run_cli("sources", "check")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("ok: 3 source(s) healthy, 0 issues", out)
+
+        code, raw, err = run_cli("sources", "--json", "check")
+        self.assertEqual((code, err), (0, ""))
+        self.assertTrue(json.loads(raw)["ok"])
+
+        # Overlapping roots, non-directory path, duplicate source name, and broken symlinks
+        file_as_dir = self.tmp / "not-a-dir.txt"
+        file_as_dir.write_text("hello", encoding="utf-8")
+        nested_dir = self.guides / "nested"
+        nested_dir.mkdir(exist_ok=True)
+        broken_root = self.tmp / "broken-root"
+        broken_nested = self.guides / "dangling.md"
+        can_symlink = True
+        try:
+            broken_root.symlink_to(self.tmp / "does-not-exist-target")
+            broken_nested.symlink_to(self.tmp / "also-missing.md")
+        except OSError:
+            can_symlink = False
+
+        bad_sources = [
+            {"name": "handbooks", "path": str(self.guides), "kind": "guide"},
+            {"name": "handbooks", "path": str(nested_dir), "kind": "guide"},
+            {"name": "file-src", "path": str(file_as_dir), "kind": "knowledge"},
+            {"name": "gone", "path": str(self.tmp / "no-such-dir"), "kind": "knowledge"},
+        ]
+        if can_symlink:
+            bad_sources.append({"name": "bad-link", "path": str(broken_root), "kind": "knowledge"})
+        self.write_config(bad_sources)
+
+        report = check_sources()
+        self.assertFalse(report["ok"])
+        codes = {i["code"] for i in report["issues"]}
+        self.assertIn("duplicate_name", codes)
+        self.assertIn("overlapping_roots", codes)
+        self.assertIn("unreadable_path", codes)
+        self.assertIn("missing_directory", codes)
+        if can_symlink:
+            self.assertIn("broken_symlink", codes)
+            broken_paths = {i["path"] for i in report["issues"] if i["code"] == "broken_symlink"}
+            self.assertIn(str(broken_root), broken_paths)
+            self.assertIn(str(broken_nested), broken_paths)
+
+        # Text output reports each issue and exits 1
+        code, text_out, err = run_cli("sources", "check")
+        self.assertEqual((code, err), (1, ""))
+        self.assertIn("[duplicate_name]", text_out)
+        self.assertIn("[overlapping_roots]", text_out)
+        self.assertIn("[missing_directory]", text_out)
+
+
 if __name__ == "__main__":
     unittest.main()

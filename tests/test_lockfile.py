@@ -327,5 +327,53 @@ class IncompleteScanTests(LockCase):
 
 
 
+    def test_lock_check_symlink_edge_cases(self):
+        self.run_cli()
+        # Symlinked file and broken symlink inside a skill folder are safely ignored
+        target = self.base / "external.txt"
+        target.write_text("outside", encoding="utf-8")
+        sym_inside = self.root / "alpha" / "linked.txt"
+        broken_inside = self.root / "alpha" / "broken.txt"
+        try:
+            sym_inside.symlink_to(target)
+            broken_inside.symlink_to(self.base / "missing-target.txt")
+        except OSError:
+            self.skipTest("symlinks not supported on this platform")
+        code, out, err = self.run_cli("--check", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertTrue(json.loads(out)["in_sync"])
+
+        # Replacing an indexed SKILL.md with a symlink causes drift (removed), not a crash or traversal
+        skill_md = self.root / "beta" / "SKILL.md"
+        skill_md.unlink()
+        skill_md.symlink_to(target)
+        code, out, err = self.run_cli("--check", "--json")
+        self.assertEqual((code, err), (1, ""))
+        report = json.loads(out)
+        self.assertFalse(report["in_sync"])
+        self.assertEqual([e["path"] for e in report["removed"]], ["beta"])
+
+    def test_lock_check_corrupted_lockfiles_exit_2(self):
+        lock_path = self.base / "bad.lock.json"
+        cases = [
+            b"{truncated json",
+            b"\xff\xfe\x00invalid-utf8",
+            b"[]",
+            json.dumps({
+                "lockfile_version": 1,
+                "sources": [{"name": "dup"}, {"name": "dup"}],
+                "entries": [],
+            }).encode("utf-8"),
+        ]
+        for payload in cases:
+            lock_path.write_bytes(payload)
+            code, _, err = self.run_cli("--check", "--out", str(lock_path))
+            self.assertEqual(code, 2)
+            self.assertTrue(err.startswith("error:"))
+            code, out, err = self.run_cli("--check", "--json", "--out", str(lock_path))
+            self.assertEqual((code, err), (2, ""))
+            self.assertIn("error", json.loads(out))
+
+
 if __name__ == "__main__":
     unittest.main()

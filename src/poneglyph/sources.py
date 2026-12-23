@@ -36,7 +36,7 @@ from typing import Iterator
 
 __all__ = [
     "PACKAGE_DIR", "INSTALL_ROOT", "Source", "SourceError", "var_dir", "config_dir", "user_sources_path", "load_sources",
-    "add_local_source", "remove_local_source", "local_sources_path", "iter_source_files",
+    "add_local_source", "remove_local_source", "local_sources_path", "iter_source_files", "check_sources",
 ]
 
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -222,8 +222,8 @@ def adhoc_source(path: str, index: int = 0) -> Source:
                   patterns=("*/SKILL.md", "SKILL.md", "*.md"), origin="adhoc")
 
 
-def load_sources(extra: list[str] | None = None, *, include_defaults: bool = True) -> list[Source]:
-    """Default + local + ad-hoc sources; names must be unique."""
+def _load_raw_sources(extra: list[str] | None = None, *, include_defaults: bool = True) -> list[Source]:
+    """Default + user + local + ad-hoc sources without rejecting duplicate names."""
     result: list[Source] = []
     if include_defaults:
         config = os.environ.get("PONEGLYPH_CONFIG", "").strip()
@@ -234,12 +234,134 @@ def load_sources(extra: list[str] | None = None, *, include_defaults: bool = Tru
     extras += list(extra or [])
     for index, path in enumerate(extras):
         result.append(adhoc_source(path, index))
+    return result
+
+
+def load_sources(extra: list[str] | None = None, *, include_defaults: bool = True) -> list[Source]:
+    """Default + local + ad-hoc sources; names must be unique."""
+    result = _load_raw_sources(extra, include_defaults=include_defaults)
     seen: set[str] = set()
     for source in result:
         if source.name in seen:
             raise SourceError(f"duplicate source name: {source.name}")
         seen.add(source.name)
     return result
+
+
+def check_sources(extra: list[str] | None = None, *, include_defaults: bool = True) -> dict[str, object]:
+    """Read-only health check of configured sources.
+
+    Reports duplicate source names, missing directories, broken symlinks (root or
+    nested), unreadable paths, and overlapping source roots. Never writes to disk.
+    """
+    sources = _load_raw_sources(extra, include_defaults=include_defaults)
+    issues: list[dict[str, str]] = []
+    seen_names: set[str] = set()
+    resolved_roots: list[tuple[Source, Path]] = []
+
+    for source in sources:
+        if source.name in seen_names:
+            issues.append({
+                "code": "duplicate_name",
+                "source": source.name,
+                "path": source.path,
+                "message": f"duplicate source name: {source.name}",
+            })
+        else:
+            seen_names.add(source.name)
+
+        root = source.root
+        try:
+            linfo = os.lstat(root)
+        except FileNotFoundError:
+            issues.append({
+                "code": "missing_directory",
+                "source": source.name,
+                "path": str(root),
+                "message": f"source directory does not exist: {root}",
+            })
+            continue
+        except OSError as error:
+            issues.append({
+                "code": "unreadable_path",
+                "source": source.name,
+                "path": str(root),
+                "message": f"cannot access source path {root}: {error.strerror or error}",
+            })
+            continue
+
+        if stat.S_ISLNK(linfo.st_mode) and not root.exists():
+            issues.append({
+                "code": "broken_symlink",
+                "source": source.name,
+                "path": str(root),
+                "message": f"source root is a broken symlink: {root}",
+            })
+            continue
+
+        if not root.is_dir():
+            issues.append({
+                "code": "unreadable_path",
+                "source": source.name,
+                "path": str(root),
+                "message": f"source path is not a directory: {root}",
+            })
+            continue
+
+        try:
+            os.listdir(root)
+        except OSError as error:
+            issues.append({
+                "code": "unreadable_path",
+                "source": source.name,
+                "path": str(root),
+                "message": f"cannot read source directory {root}: {error.strerror or error}",
+            })
+            continue
+
+        resolved_roots.append((source, root.resolve()))
+
+        def _on_walk_error(error: OSError, *, _src: Source = source) -> None:
+            bad = error.filename or str(_src.root)
+            issues.append({
+                "code": "unreadable_path",
+                "source": _src.name,
+                "path": str(bad),
+                "message": f"cannot read directory {bad}: {error.strerror or error}",
+            })
+
+        for current, dirs, files in os.walk(root, onerror=_on_walk_error, followlinks=False):
+            for entry_name in list(dirs) + list(files):
+                full = os.path.join(current, entry_name)
+                try:
+                    st = os.lstat(full)
+                except OSError:
+                    continue
+                if stat.S_ISLNK(st.st_mode) and not os.path.exists(full):
+                    issues.append({
+                        "code": "broken_symlink",
+                        "source": source.name,
+                        "path": full,
+                        "message": f"broken symlink inside source {source.name}: {full}",
+                    })
+
+    for idx, (first, first_root) in enumerate(resolved_roots):
+        for second, second_root in resolved_roots[idx + 1:]:
+            if first_root == second_root or first_root.is_relative_to(second_root) or second_root.is_relative_to(first_root):
+                issues.append({
+                    "code": "overlapping_roots",
+                    "source": first.name,
+                    "other_source": second.name,
+                    "path": str(first_root),
+                    "other_path": str(second_root),
+                    "message": f"source {first.name} ({first_root}) overlaps with {second.name} ({second_root})",
+                })
+
+    return {
+        "ok": len(issues) == 0,
+        "sources_checked": len(sources),
+        "issues": issues,
+    }
 
 
 _LOCK_TIMEOUT = 10.0

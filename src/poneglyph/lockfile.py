@@ -117,12 +117,16 @@ def dumps(lock: dict[str, Any]) -> str:
 def _validate_sources(sources: Any, path: Path) -> None:
     if not isinstance(sources, list):
         raise LockError(f"invalid sources in {path}: expected a list")
+    seen: set[str] = set()
     for item in sources:
         if not isinstance(item, dict):
             raise LockError(f"invalid source entry in {path}: expected a dict")
         name = item.get("name")
         if not isinstance(name, str) or not name:
             raise LockError(f"invalid source entry in {path}: missing or empty name")
+        if name in seen:
+            raise LockError(f"duplicate source entry in {path}: {name}")
+        seen.add(name)
 
 
 def _validate_entries(entries: Any, path: Path) -> None:

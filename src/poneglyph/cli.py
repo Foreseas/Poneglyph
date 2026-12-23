@@ -149,6 +149,8 @@ def _build_parser() -> argparse.ArgumentParser:
     r = ssub.add_parser("remove", help="Remove a local source.")
     r.add_argument("name")
     ssub.add_parser("list", help="List sources (default).")
+    c = ssub.add_parser("check", help="Validate configured sources (read-only).")
+    c.add_argument("--json", action="store_true", dest="check_json", help="Machine-readable output.")
 
     p = sub.add_parser("serve", help="Local web UI (loopback only).")
     p.add_argument("--host", default="127.0.0.1")
@@ -687,7 +689,8 @@ def _run_update(args: argparse.Namespace) -> int:
 
 
 def _run_sources(args: argparse.Namespace) -> int:
-    from poneglyph.sources import SourceError, add_local_source, load_sources, remove_local_source
+    from poneglyph.sources import SourceError, add_local_source, check_sources, load_sources, remove_local_source
+    use_json = bool(args.json or getattr(args, "check_json", False))
     try:
         if args.sources_command == "add":
             source = add_local_source(args.path, name=args.name, kind=args.kind,
@@ -698,10 +701,25 @@ def _run_sources(args: argparse.Namespace) -> int:
             source = remove_local_source(args.name)
             _out(f"removed source {source.name}; run 'poneglyph update' to drop its entries")
             return 0
+        if args.sources_command == "check":
+            report = check_sources()
+            if use_json:
+                _print_json(report)
+            elif report["ok"]:
+                _out(f"ok: {report['sources_checked']} source(s) healthy, 0 issues")
+            else:
+                for issue in report["issues"]:
+                    _out(f"[{issue['code']}] {issue['source']}: {issue['message']}")
+                _out(f"{len(report['issues'])} issue(s) across {report['sources_checked']} source(s)")
+            return 0 if report["ok"] else 1
         sources = load_sources()
     except SourceError as error:
-        if args.sources_command in (None, "list"):
-            return _fail(args, error)
+        if args.sources_command in (None, "list", "check"):
+            if use_json:
+                _print_json({"error": str(error)})
+            else:
+                _error(str(error))
+            return 2
         _error(str(error))
         return 2
     if args.json:
