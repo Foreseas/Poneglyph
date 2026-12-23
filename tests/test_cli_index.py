@@ -805,5 +805,26 @@ class CliTests(IndexTestCase):
             else:
                 self.assertIn("positive integer", err_b)
 
+    def test_categories_source_filter_text_json_and_tags(self):
+        code, raw, err = self.run_cli("categories", "--source", "handbooks", "--json")
+        self.assertEqual((code, err), (0, ""))
+        items = json.loads(raw)
+        self.assertTrue(items)
+        self.assertTrue(all(item["sources"] == ["handbooks"] for item in items))
+
+        code, text_out, err = self.run_cli("categories", "--source", "handbooks")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("handbooks", text_out)
+        self.assertIn(f"{len(items)} categories,", text_out)
+
+        code, tag_raw, err = self.run_cli("categories", "--tags", "--source", "handbooks", "--json")
+        self.assertEqual((code, err), (0, ""))
+        tag_items = json.loads(tag_raw)
+        self.assertIsInstance(tag_items, list)
+
+        code, empty_raw, err = self.run_cli("categories", "--source", "no-such-source", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(empty_raw), [])
+
 if __name__ == "__main__":
     unittest.main()

@@ -445,6 +445,37 @@ class WebTests(IndexTestCase):
         self.assertEqual(status_bad, 400)
         self.assertIn("error", json.loads(body_bad))
 
+        # Source filter + ETag/304 + HEAD + invalid limit
+        with urllib.request.urlopen(self.base + "/api/categories?source=handbooks", timeout=10) as resp_src:
+            self.assertEqual(resp_src.status, 200)
+            src_etag = resp_src.headers["ETag"]
+            src_cats = json.loads(resp_src.read().decode("utf-8"))
+        self.assertTrue(src_cats)
+        self.assertTrue(all(c["sources"] == ["handbooks"] for c in src_cats))
+        self.assertTrue(src_etag and src_etag.startswith('"'))
+
+        req_src_304 = urllib.request.Request(
+            self.base + "/api/categories?source=handbooks",
+            headers={"If-None-Match": src_etag},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx304:
+            urllib.request.urlopen(req_src_304, timeout=10)
+        self.assertEqual(ctx304.exception.code, 304)
+
+        head_src = urllib.request.Request(self.base + "/api/categories?source=handbooks", method="HEAD")
+        with urllib.request.urlopen(head_src, timeout=10) as head_src_resp:
+            self.assertEqual(head_src_resp.status, 200)
+            self.assertEqual(head_src_resp.read(), b"")
+            self.assertEqual(head_src_resp.headers["ETag"], src_etag)
+
+        status_none, _, body_none = self.get("/api/categories?source=does-not-exist")
+        self.assertEqual(status_none, 200)
+        self.assertEqual(json.loads(body_none), [])
+
+        status_bad_lim, _, body_bad_lim = self.get("/api/categories?limit=abc")
+        self.assertEqual(status_bad_lim, 400)
+        self.assertIn("error", json.loads(body_bad_lim))
+
     def test_api_search_pagination_limit_and_offset(self):
         status_all, _, body_all = self.get("/api/search?q=backoff&limit=10")
         self.assertEqual(status_all, 200)

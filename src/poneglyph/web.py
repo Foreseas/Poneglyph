@@ -632,12 +632,13 @@ class _Handler(BaseHTTPRequestHandler):
                 else:
                     self._json(index.open(entry_key), head_only=head_only)
             elif path == "/api/categories":
-                cats = index.categories()
                 min_entries = _parse_nonneg_int(params.get("min_entries"), name="min_entries")
-                if min_entries:
-                    cats = [c for c in cats if c["entries"] >= min_entries]
-                if params.get("limit"):
-                    cats = cats[:_parse_limit(params.get("limit"))]
+                limit = _parse_limit(params.get("limit")) if params.get("limit") else None
+                cats = index.category_counts(
+                    min_entries=min_entries or None,
+                    limit=limit,
+                    source=params.get("source") or None,
+                )
                 self._json(cats, head_only=head_only)
             elif path == "/api/tags":
                 min_entries = _parse_nonneg_int(params.get("min_entries"), name="min_entries")

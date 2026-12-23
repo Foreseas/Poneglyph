@@ -127,12 +127,16 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Print the entry's Markdown headings as a table of contents.")
     p.add_argument("--section", default=None, metavar="HEADING",
                    help="Print only the Markdown section matching HEADING.")
-    p = sub.add_parser("categories", parents=[indexed], help="Categories with entry counts.")
+    p = sub.add_parser("categories", help="Categories with entry counts.")
     p.add_argument("--tags", action="store_true", help="List tags instead of categories.")
     p.add_argument("--min-entries", type=int, default=None, metavar="N",
                    help="Only include categories or tags with at least N entries.")
     p.add_argument("--limit", type=int, default=None, metavar="N",
                    help="Maximum number of categories or tags to print.")
+    p.add_argument("--source", dest="source_filter", default=None, metavar="SOURCE",
+                   help="Only count categories or tags from entries in this source.")
+    p.add_argument("--json", action="store_true", help="Machine-readable output.")
+    p.set_defaults(extra_sources=None)
     p = sub.add_parser("tags", help="List tags with entry counts.")
     p.add_argument("--min-entries", type=int, default=None, metavar="N",
                    help="Only include tags with at least N entries.")
@@ -633,18 +637,22 @@ def _run_categories(args: argparse.Namespace) -> int:
         return _fail(args, "--limit must be a positive integer")
     index = _index(args)
     if args.tags:
-        tags = index.tag_counts(min_entries=args.min_entries, limit=args.limit)
+        tags = index.tag_counts(
+            min_entries=args.min_entries,
+            limit=args.limit,
+            source=args.source_filter,
+        )
         if args.json:
             _print_json(tags)
         else:
             for item in tags:
                 _out(f"{item['entries']:4}  {item['tag']}")
         return 0
-    categories = index.categories()
-    if args.min_entries is not None:
-        categories = [c for c in categories if c["entries"] >= args.min_entries]
-    if args.limit is not None:
-        categories = categories[: args.limit]
+    categories = index.category_counts(
+        min_entries=args.min_entries,
+        limit=args.limit,
+        source=args.source_filter,
+    )
     if args.json:
         _print_json(categories)
         return 0
@@ -652,7 +660,8 @@ def _run_categories(args: argparse.Namespace) -> int:
     _out(f"{'category':<{width}}  entries  sources")
     for item in categories:
         _out(f"{item['category']:<{width}}  {item['entries']:7}  {', '.join(item['sources'])}")
-    _out(f"{len(categories)} categories, {len(index.entries)} entries")
+    entry_total = sum(1 for e in index.entries if args.source_filter is None or e["source"] == args.source_filter)
+    _out(f"{len(categories)} categories, {entry_total} entries")
     return 0
 
 

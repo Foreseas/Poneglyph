@@ -456,5 +456,16 @@ class IndexTests(IndexTestCase):
         self.assertIn("[missing_directory]", text_out)
 
 
+    def test_category_counts_filters(self):
+        index = load_index()
+        self.assertEqual(index.category_counts(), index.categories())
+        filtered = index.category_counts(source="handbooks")
+        self.assertTrue(filtered)
+        self.assertTrue(all(item["sources"] == ["handbooks"] for item in filtered))
+        self.assertEqual(index.category_counts(source="nonexistent"), [])
+        limited = index.category_counts(source="handbooks", limit=1)
+        self.assertEqual(len(limited), 1)
+        self.assertEqual(index.category_counts(min_entries=999), [])
+
 if __name__ == "__main__":
     unittest.main()

@@ -498,15 +498,33 @@ class Index:
             payload["variant"] = entry["variant"]
         return payload
 
-    def categories(self) -> list[dict[str, Any]]:
+    def category_counts(
+        self,
+        *,
+        min_entries: int | None = None,
+        limit: int | None = None,
+        source: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Aggregate category entry counts, optionally filtered by source, min_entries and limit."""
         counts: dict[str, dict[str, Any]] = {}
         for entry in self.entries:
+            if source is not None and entry["source"] != source:
+                continue
             for category in entry["categories"]:
                 item = counts.setdefault(category, {"category": category, "entries": 0, "sources": set()})
                 item["entries"] += 1
                 item["sources"].add(entry["source"])
-        return [dict(item, sources=sorted(item["sources"]))
-                for item in sorted(counts.values(), key=lambda i: (-i["entries"], i["category"]))]
+        items = [
+            dict(item, sources=sorted(item["sources"]))
+            for item in sorted(counts.values(), key=lambda i: (-i["entries"], i["category"]))
+            if min_entries is None or item["entries"] >= min_entries
+        ]
+        if limit is not None:
+            items = items[:limit]
+        return items
+
+    def categories(self) -> list[dict[str, Any]]:
+        return self.category_counts()
 
     def tag_counts(
         self,
