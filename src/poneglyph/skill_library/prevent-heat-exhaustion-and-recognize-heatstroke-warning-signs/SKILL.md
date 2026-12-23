@@ -4,7 +4,7 @@ description: "use this when working, exercising, or traveling in high heat and h
 metadata:
   version: "1.0.0"
   status: "verified"
-  verified-by: "compared heat exhaustion cooling steps, 30-minute escalation rule, heatstroke neurological red flags, and active cooling methods against NHS (nhs.uk/conditions/heat-exhaustion-heatstroke/) and RCUK First Aid 2025"
+  verified-by: "compared heat exhaustion cooling steps, 30-minute escalation rule, heatstroke signs, and active cooling methods against NHS, CDC Heat Health, and RCUK First Aid 2025"
   sources-checked: "2026-12-23"
   not-checked: "examples were not executed"
   resources: "references/background.md"
@@ -14,18 +14,18 @@ metadata:
 # Prevent heat exhaustion and recognize heatstroke warning signs
 
 ## When to use / not
-- Use before and during heat waves, outdoor sports, festivals, or physical work in hot/humid weather.
-- If ANY person shows confusion, altered mental state, slurred speech, seizures, or loss of consciousness in heat, treat it as **life-threatening HEATSTROKE — call emergency services immediately** and begin rapid active cooling while waiting.
+- Use during hot weather, heat waves, or outdoor exercise/work to prevent heat illness and respond rapidly.
+- If someone shows confusion, restlessness/agitation, disorientation, lack of coordination, seizures, or loss of consciousness, treat as **life-threatening HEATSTROKE—call emergency services (999 / 112 / 911) immediately** and begin active cooling.
 
 ## Steps
-1. **Prevent heat strain proactively:** check heat index / Wet-Bulb Globe Temperature (humidity blocks sweat evaporation), schedule strenuous activity for early morning/evening, wear light loose breathable clothing, take shaded breaks, and drink water plus electrolytes regularly (do not wait for intense thirst; avoid alcohol).
-2. **Spot HEAT EXHAUSTION early:** heavy sweating, pale clammy skin, weakness, dizziness, headache, nausea/vomiting, muscle cramps, fast weak pulse — mental state stays **alert and oriented**.
-3. **Cool heat exhaustion immediately:** move to air-conditioning or deep shade, loosen/remove excess clothing, apply cool water/mist + fanning, and sip cool water or ORS ONLY if fully alert and not vomiting. **Call emergency help if the person is still unwell after 30 minutes of cooling**, cannot keep fluids down, or worsens.
-4. **Recognize HEATSTROKE (call emergency services immediately—do NOT wait for a thermometer reading):** any **neurological or central nervous system signs** in heat—confusion, agitation, slurred speech, staggering, hallucinations, seizures, or fainting—constitute suspected heatstroke regardless of whether skin is dry or sweating.
-5. **Act on heatstroke — Call emergency services AND cool aggressively while protecting the airway:** never give fluids to a confused or unconscious person; if cold-water immersion is used, **continuously supervise and keep the airway above water at all times**, or douse continuously with cold water + vigorous fanning + ice packs at neck/armpits/groin until paramedics take over.
+1. **Prevent heat illness:** check your local heat forecast (such as the CDC HeatRisk Dashboard), drink plenty of cold water (urine should be light yellow or clear), wear light-coloured loose clothing, avoid the sun between 11:00 and 15:00, avoid extreme exercise, and avoid drinking too much alcohol.
+2. **Spot HEAT EXHAUSTION early:** tiredness, dizziness, headache, nausea or vomiting, excessive sweating with pale clammy skin, cramps in arms/legs/stomach, high temperature, intense thirst, or irritability.
+3. **Cool heat exhaustion immediately (4 NHS steps):** move to a cool place, remove unnecessary clothing, give plenty of water (or isotonic sports drink / oral rehydration powder mixed with water), and cool the skin by spraying/sponging with cool water and fanning—cold packs wrapped in a cloth under the armpits or on the neck also help. **Call emergency services if still unwell after 30 minutes of cooling.**
+4. **Recognize HEATSTROKE (medical emergency—do NOT drive yourself to A&E):** very high temperature, hot skin without sweating (per NHS), fast heartbeat and fast breathing, confusion, agitation/disorientation, lack of coordination, seizures, or loss of consciousness (note: RCUK 2025 notes exertional heatstroke can occur at any ambient temperature, especially during endurance sport).
+5. **Act on heatstroke—cool first, call emergency services immediately:** remove excess clothing and move to shade/cool area, then cool actively with any method available: whole-body (neck-down) cold-water immersion (1–26 °C) is the RCUK gold standard (cool for 15 minutes or until neurological symptoms resolve if core temperature cannot be measured), or wrap in a cool wet sheet, douse/sponge with cold water and fan, or apply ice packs/cold showers. If unconscious, place in recovery position and start CPR if no sign of life.
 
 ## Pitfalls
-- Assuming it cannot be heatstroke because the person is still sweating — exertional heatstroke victims frequently sweat heavily while their core temperature climbs to lethal levels.
-- Forcing a confused or vomiting person to drink water — severe aspiration/choking hazard.
+- Waiting more than 30 minutes when someone with heat exhaustion is not cooling down—call emergency services if still unwell after 30 minutes.
+- Driving yourself to A&E with suspected heatstroke instead of calling emergency services and starting immediate cooling.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).

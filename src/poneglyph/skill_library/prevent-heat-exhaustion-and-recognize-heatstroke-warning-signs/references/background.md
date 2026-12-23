@@ -1,16 +1,16 @@
 # Prevent heat exhaustion and recognize heatstroke warning signs: background
 
 ## Notes
-Neurological change (confusion, slurred speech, collapse) is the critical dividing line between heat exhaustion and fatal heatstroke.
+Neurological signs (confusion, agitation, disorientation, seizures, loss of consciousness) indicate suspected heatstroke; remember RCUK's rule: cool first, transfer second.
 
 ## Result format
-Prevention checklist, clear heat-exhaustion vs. heatstroke comparison, and immediate emergency cooling steps.
+Prevention checklist, heat-exhaustion vs. heatstroke signs, and immediate emergency cooling steps.
 
 ## Failure cases
-- Outdoor worker or older adult lives without AC during a heat wave: use cool showers/footbaths, wet towels with fans (note: fans alone above ~38-40 C dry air without skin wetting can worsen heat gain), and relocate to public cooling centers.
-- Symptoms return after resting: stop all activity for the rest of the day and seek medical evaluation.
+- Hot indoor conditions without air conditioning: close curtains, close windows if it is hotter outside than inside, and turn off electrical equipment and lights that generate heat (NHS).
+- Person loses consciousness while waiting for EMS: place in the recovery position, tell the ambulance service, and start CPR if they show no sign of life.
 
 ## Sources
-- CDC: Warning Signs and Symptoms of Heat-Related Illness (https://www.cdc.gov/heat-health/about/index.html)
-- NHS: Heat Exhaustion and Heatstroke — Symptoms & Emergency First Aid (https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/)
+- CDC — About Heat and Your Health: https://www.cdc.gov/heat-health/about/index.html
+- NHS — Heat exhaustion and heatstroke: https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/
 - Resuscitation Council UK — First Aid Guidelines 2025 (Heat stroke): https://www.resus.org.uk/cy/node/36662
