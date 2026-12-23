@@ -17,7 +17,7 @@ metadata:
 
 ## Steps
 1. **Start with roughly 2–3 parts browns to 1 part greens by volume:** pair nitrogen-rich greens (fruit/veg peels, coffee grounds, fresh grass clippings) with carbon-rich browns (shredded corrugated cardboard, dry autumn leaves, straw, untreated wood shavings) as a starting ratio, adjusting for the actual C:N content of your materials (target ~25:1–30:1).
-2. **Chop inputs into small 2–5 cm pieces:** larger accessible surface area per unit volume speeds microbial breakdown dramatically in compact tumblers where mass is limited.
+2. **Chop inputs into small pieces:** larger accessible surface area per unit volume speeds microbial breakdown dramatically in compact tumblers where mass is limited.
 3. **Maintain wrung-out sponge moisture (~50 %):** squeeze a handful—it should hold together and feel damp without dripping; add shredded dry browns if wet/clumpy, or mist with water if dusty.
 4. **Tumble 3–5 rotations every 2–3 days (not daily over-tumbling):** moderate turning introduces oxygen for aerobic bacteria while preventing material from rolling into dense wet mud balls.
 5. **Stop adding fresh scraps to cure a batch (batch-compost):** in a dual-chamber tumbler, fill side A, then switch new scraps to side B while side A cures for 4–8 weeks until dark, crumbly, and earthy-smelling.
