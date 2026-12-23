@@ -1,16 +1,15 @@
 # Position an unresponsive breathing person in recovery posture: background
 
 ## Notes
-If a person must remain in the recovery position for more than 30 minutes (remote rescue), gently roll them onto the opposite side to relieve pressure on the lower arm. For visibly pregnant individuals, roll onto their LEFT side to avoid compressing the inferior vena cava.
+If the person remains in the recovery position for 30 minutes, roll them into the recovery position on the other side (St John Ambulance).
 
 ## Result format
-EMS called, airway open and angled downward on stable side posture, breathing re-verified continuously until professional handoff.
+EMS called, airway kept open on stable side posture so fluids can drain, and breathing/responsiveness monitored continuously until EMS takes over.
 
 ## Failure cases
-- Person stops breathing normally while in recovery posture—immediately roll them flat onto their back and start chest compressions (100–120/min) and request an AED.
-- Suspected spinal injury PLUS vomiting/fluid threatening airway—airway survival takes priority; log-roll carefully keeping head, neck, and spine aligned as one unit.
-- Person wakes up confused or agitated—keep them calm, sitting or lying quietly, and still wait for EMS assessment.
+- Person stops breathing normally while in the recovery position—roll them onto their back, ensure EMS is called, start CPR immediately, and use an AED when available (Red Cross).
+- Suspected spinal injury AND the person cannot maintain an open airway (e.g., risk of vomit/fluid)—place them in the recovery position while keeping head and spine in a straight line as much as possible (with a helper steadying head and neck if available; SJA).
 
 ## Sources
-- St John Ambulance — Recovery Position Step-by-Step: https://www.sja.org.uk/first-aid-advice/recovery-position/
+- St John Ambulance — How to put someone in the recovery position: https://www.sja.org.uk/first-aid-advice/recovery-position/
 - American Red Cross — First Aid for an Unresponsive and Breathing Person: https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person
