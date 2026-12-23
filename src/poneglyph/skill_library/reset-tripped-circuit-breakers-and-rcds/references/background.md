@@ -18,4 +18,4 @@ Tripped device, affected rooms, reset result, suspected faulty appliance found, 
 - IET (UK): Consumer units — safe fuse-box upgrades for modern homes (https://electrical.theiet.org/courses-resources-and-career-for-electrical-professionals/free-resources/consumer-guidance/consumer-units/)
 - NICEIC (UK): Consumer units and fuse boxes (https://niceic.com/householders/electrical-services/consumer-units-and-fuse-boxes/)
 - DIN VDE 0100-410 overview (DE, 30 mA RCD personal protection) (https://www.elektrikerwissen.de/din-vde-0100-410-fi-schutzschalter-pflicht/)
-- US CDC: Natural Disasters Safety — Electrical hazards & standing water (https://www.cdc.gov/natural-disasters/safety/)
+- US CDC: Guidelines for Cleaning Safely After a Disaster — electrical hazards & standing water (https://www.cdc.gov/natural-disasters/safety/)
