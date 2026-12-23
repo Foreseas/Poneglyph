@@ -257,5 +257,79 @@ class CliTests(IndexTestCase):
         code, out, _ = self.run_cli("list", "--tag", "retries", "--count", "--json")
         self.assertEqual((code, json.loads(out)), (0, {"count": 1}))
 
+    def test_search_tag_filter_text_json_and_explain(self):
+        # Case-insensitive single tag filter
+        code, out, err = self.run_cli("search", "backoff", "--tag", "RETRIES", "--json")
+        self.assertEqual((code, err), (0, ""))
+        payload = json.loads(out)
+        self.assertEqual([r["key"] for r in payload["results"]], ["library/design-backoff-and-timeouts"])
+
+        # Text mode with --tag
+        code, out, err = self.run_cli("search", "backoff", "--tag", "retries")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("library/design-backoff-and-timeouts", out)
+        self.assertNotIn("workflows/routine-cheap-gate-and-backoff", out)
+
+        # Repeatable --tag requires all tags (AND semantics)
+        code, out, err = self.run_cli("search", "backoff", "--tag", "retries", "--tag", "resilience", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual([r["key"] for r in json.loads(out)["results"]], ["library/design-backoff-and-timeouts"])
+
+        code, out, err = self.run_cli("search", "backoff", "--tag", "retries", "--tag", "missing-tag", "--json")
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["results"], [])
+        self.assertIn("no entry has the tag 'missing-tag'", err)
+
+        # --tag combined with --explain scopes explanation candidates to the tag
+        code, out, err = self.run_cli("search", "backoff", "--tag", "retries", "--explain", "--json")
+        self.assertEqual((code, err), (0, ""))
+        explained = json.loads(out)["explanation"]
+        self.assertEqual([c["key"] for c in explained["top_candidates"]], ["library/design-backoff-and-timeouts"])
+
+        code, out, err = self.run_cli("search", "backoff", "--tag", "retries", "--explain")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("Explanation (", out)
+        self.assertIn("library/design-backoff-and-timeouts", out)
+
+    def test_open_metadata_text_json_and_errors(self):
+        # Text mode prints structured metadata without the markdown body
+        code, out, err = self.run_cli("open", "library/design-backoff-and-timeouts", "--metadata")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("key:", out)
+        self.assertIn("library/design-backoff-and-timeouts", out)
+        self.assertIn("title:", out)
+        self.assertIn("source:", out)
+        self.assertIn("tags:", out)
+        self.assertIn("retries, timeouts, resilience", out)
+        self.assertIn("path:", out)
+        self.assertNotIn("Add jitter", out)
+
+        # JSON mode includes metadata fields and omits body/content
+        code, out, err = self.run_cli("open", "library/design-backoff-and-timeouts", "--metadata", "--json")
+        self.assertEqual((code, err), (0, ""))
+        meta = json.loads(out)
+        self.assertEqual(meta["key"], "library/design-backoff-and-timeouts")
+        self.assertEqual(meta["source"], "library")
+        self.assertEqual(meta["kind"], "skill")
+        self.assertEqual(meta["tags"], ["retries", "timeouts", "resilience"])
+        self.assertIn("sha256", meta)
+        self.assertIn("bytes", meta)
+        self.assertNotIn("content", meta)
+        self.assertNotIn("body", meta)
+
+        # Combining --metadata and --raw is rejected cleanly
+        code, _, err = self.run_cli("open", "wardrobe", "--metadata", "--raw")
+        self.assertEqual(code, 2)
+        self.assertIn("--metadata cannot be combined with --raw", err)
+        code, out, err = self.run_cli("open", "wardrobe", "--metadata", "--raw", "--json")
+        self.assertEqual((code, err), (2, ""))
+        self.assertIn("--metadata cannot be combined with --raw", json.loads(out)["error"])
+
+        # Missing entry fails cleanly with --metadata
+        code, _, err = self.run_cli("open", "no-such-entry", "--metadata")
+        self.assertEqual(code, 2)
+        self.assertIn("no entry named", err)
+
+
 if __name__ == "__main__":
     unittest.main()

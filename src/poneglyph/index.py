@@ -416,6 +416,20 @@ class Index:
         stale = hashlib.sha256(raw).hexdigest() != entry["sha256"]
         return {**_summary(entry), "content": raw.decode("utf-8", errors="replace"), "changed_since_index": stale}
 
+    def metadata(self, name: str) -> dict[str, Any]:
+        """Structured metadata for one entry without its markdown body."""
+        entry = self.resolve(name)
+        payload: dict[str, Any] = {
+            **_summary(entry),
+            "bytes": entry.get("bytes"),
+            "sha256": entry["sha256"],
+        }
+        if entry.get("example_task"):
+            payload["example_task"] = entry["example_task"]
+        if entry.get("variant"):
+            payload["variant"] = entry["variant"]
+        return payload
+
     def categories(self) -> list[dict[str, Any]]:
         counts: dict[str, dict[str, Any]] = {}
         for entry in self.entries:

@@ -89,6 +89,8 @@ def _build_parser() -> argparse.ArgumentParser:
     indexed.add_argument("--json", action="store_true", help="Machine-readable output.")
     filters = argparse.ArgumentParser(add_help=False)
     filters.add_argument("--category", help="Only entries in this category (or with this tag).")
+    filters.add_argument("--tag", action="append", dest="tags", metavar="TAG",
+                         help="Only entries with this tag (case-insensitive, repeatable).")
     filters.add_argument("--in", dest="source", metavar="SOURCE", help="Only entries from this source.")
     filters.add_argument("--kind", choices=("skill", "guide", "knowledge"))
 
@@ -104,8 +106,6 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--explain", action="store_true",
                    help="Show parsed query terms, expansions, matched fields and confidence gate decisions.")
     p = sub.add_parser("list", parents=[indexed, filters], help="List indexed entries.")
-    p.add_argument("--tag", action="append", dest="tags", metavar="TAG",
-                   help="Only entries with this tag (case-insensitive, repeatable).")
     p.add_argument("--sort", choices=("key", "title", "source", "kind"), default=None,
                    help="Sort entries by key, title, source or kind.")
     p.add_argument("--limit", type=int, default=None, help="Maximum number of entries to print.")
@@ -113,6 +113,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("open", parents=[indexed], help="Print one entry in full.")
     p.add_argument("id", help="Full key source/id (a bare id only if it names one entry), or a file path.")
     p.add_argument("--raw", action="store_true", help="Only the file content, no header line.")
+    p.add_argument("--metadata", action="store_true",
+                   help="Print structured entry metadata without the file content.")
     p = sub.add_parser("categories", parents=[indexed], help="Categories with entry counts.")
     p.add_argument("--tags", action="store_true", help="List tags instead of categories.")
     p = sub.add_parser("update", parents=[indexed], help="Rebuild the index (after adding skills).")
@@ -204,7 +206,7 @@ def _index(args: argparse.Namespace, refresh: bool = False):
 
 
 def _filters(args: argparse.Namespace) -> dict[str, Any]:
-    return {"category": args.category, "source": args.source, "kind": args.kind}
+    return {"category": args.category, "source": args.source, "kind": args.kind, "tags": getattr(args, "tags", None)}
 
 
 def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
@@ -215,11 +217,13 @@ def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
         if category.casefold() not in known:
             print(f"note: no entry has the category or tag '{escape_terminal(category)}'; run 'poneglyph categories' to see the valid ones.",
                   file=sys.stderr)
-    for tag in getattr(args, "tags", None) or ():
+    tags = getattr(args, "tags", None) or ()
+    if tags:
         known_tags = {t.casefold() for e in index.entries for t in e["tags"]}
-        if tag.strip() and tag.strip().casefold() not in known_tags:
-            print(f"note: no entry has the tag '{escape_terminal(tag)}'; run 'poneglyph categories --tags' to see the valid ones.",
-                  file=sys.stderr)
+        for tag in tags:
+            if tag.strip() and tag.strip().casefold() not in known_tags:
+                print(f"note: no entry has the tag '{escape_terminal(tag)}'; run 'poneglyph categories --tags' to see the valid ones.",
+                      file=sys.stderr)
     if source and source not in {e["source"] for e in index.entries}:
         print(f"note: no source named '{escape_terminal(source)}'; run 'poneglyph sources' to see the registered ones.", file=sys.stderr)
 
@@ -342,7 +346,7 @@ def _run_list(args: argparse.Namespace) -> int:
         return _fail(args, "--limit must be a positive integer")
     index = _index(args)
     _warn_unknown_filters(index, args)
-    entries = index.list(**_filters(args), tags=args.tags, sort=args.sort)
+    entries = index.list(**_filters(args), sort=args.sort)
     total = len(entries)
     if args.count:
         if args.json:
@@ -366,10 +370,51 @@ def _run_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_metadata(meta: dict[str, Any]) -> None:
+    rows: list[tuple[str, str]] = [
+        ("key", str(meta["key"])),
+        ("title", str(meta["title"])),
+        ("description", str(meta["description"])),
+        ("source", str(meta["source"])),
+        ("kind", str(meta["kind"])),
+        ("categories", ", ".join(meta["categories"]) or "-"),
+        ("tags", ", ".join(meta["tags"]) or "-"),
+    ]
+    if meta.get("version"):
+        rows.append(("version", str(meta["version"])))
+    if meta.get("bytes") is not None:
+        rows.append(("bytes", str(meta["bytes"])))
+    if meta.get("modified"):
+        rows.append(("modified", str(meta["modified"])))
+    if meta.get("example_task"):
+        rows.append(("example_task", str(meta["example_task"])))
+    variant = meta.get("variant")
+    if isinstance(variant, dict):
+        label = f"{variant.get('family', '')}/{variant.get('name', '')}"
+        if variant.get("default"):
+            label += " (default)"
+        rows.append(("variant", label))
+    if meta.get("shadowed_by"):
+        rows.append(("shadowed_by", str(meta["shadowed_by"])))
+    rows.append(("path", str(meta["path"])))
+    width = max(len(label) for label, _ in rows) + 1
+    for label, value in rows:
+        _out(f"{label + ':':<{width}}  {value}")
+
+
 def _run_open(args: argparse.Namespace) -> int:
     from poneglyph.index import Ambiguous, NotFound
+    if args.metadata and args.raw:
+        return _fail(args, "--metadata cannot be combined with --raw")
     index = _index(args)
     try:
+        if args.metadata:
+            meta = index.metadata(args.id)
+            if args.json:
+                _print_json(meta)
+            else:
+                _print_metadata(meta)
+            return 0
         if args.raw and not args.json and not is_terminal(sys.stdout):
             # --raw into a pipe or file: the file's bytes exactly, without a header or added newline.
             _, raw = index.read_entry(args.id)
