@@ -35,7 +35,8 @@ SKILL_ROOT_ENV = "PONEGLYPH_SKILL_ROOT"
 MAX_FILE_BYTES = 256 * 1024
 MAX_PACKAGE_BYTES = 2 * 1024 * 1024
 MAX_PACKAGE_FILES = 64
-MAX_SKILLS = 1000
+MAX_SKILLS = 5000
+MAX_OFFSET = 1000  # skill_list offset bound; part of the published MCP tool schema
 MAX_CONTEXT = 4000  # skill_search context characters (variant signals, docs/variants.md)
 OPERATIONS = {"list": "skill_list", "search": "skill_search", "open": "skill_open"}
 
@@ -347,8 +348,8 @@ class SkillCatalog:
                limit: int = 20, offset: int = 0, context: str | None = None) -> dict[str, Any]:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise SkillError("limit must be an integer from 1 to 100")
-        if type(offset) is not int or not 0 <= offset <= MAX_SKILLS:
-            raise SkillError(f"offset must be an integer from 0 to {MAX_SKILLS}")
+        if type(offset) is not int or not 0 <= offset <= MAX_OFFSET:
+            raise SkillError(f"offset must be an integer from 0 to {MAX_OFFSET}")
         if query is not None and (not isinstance(query, str) or not query.strip() or len(query) > 1000):
             raise SkillError("query must contain 1..1000 characters")
         if context is not None and (query is None or not isinstance(context, str) or len(context) > MAX_CONTEXT):

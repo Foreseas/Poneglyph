@@ -122,6 +122,11 @@ class ValidateAllTests(unittest.TestCase):
             {"skill": "good-skill", "error": "duplicate skill id across configured roots"},
         ])
 
+    def test_skill_limit_default_leaves_headroom(self):
+        import poneglyph.library as library
+        self.assertEqual(library.MAX_SKILLS, 5000)
+        self.assertEqual(library.MAX_OFFSET, 1000)
+
     def test_skill_limit_stays_a_hard_error(self):
         write_skill(self.root, "good-skill")
         write_skill(self.root, "second-skill")
