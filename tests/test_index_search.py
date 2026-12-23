@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from index_helpers import IndexTestCase  # noqa: E402
 from poneglyph.index_search import (  # noqa: E402
-    DATA_DIR, IndexRanker, Lexicon, entry_flags, expansions, fold, lexicon_files, load_lexicon, osa_distance,
-    query_words, split_compound, stem, synonym_words, words,
+    DATA_DIR, IndexRanker, Lexicon, _max_typos, entry_flags, expansions, fold, lexicon_files, load_lexicon,
+    osa_distance, query_words, split_compound, stem, synonym_words, words,
 )
 from poneglyph.index import load_index  # noqa: E402
 from poneglyph.search import QueryError  # noqa: E402
@@ -61,6 +61,32 @@ class Typos(unittest.TestCase):
         self.assertEqual(osa_distance("klediung", "kleidung", 2), 1)
         self.assertEqual(osa_distance("kleidng", "kleidung", 2), 1)
         self.assertEqual(osa_distance("abc", "xyz", 1), 2)  # capped at limit + 1
+
+    def test_max_typos_boundaries(self):
+        self.assertEqual(_max_typos("abcd"), 0)
+        self.assertEqual(_max_typos("abcde"), 1)
+        self.assertEqual(_max_typos("abcdefg"), 1)
+        self.assertEqual(_max_typos("abcdefgh"), 1)
+        self.assertEqual(_max_typos("abcdefghi"), 1)
+        self.assertEqual(_max_typos("abcdefghij"), 2)
+
+    def test_len8_and_len9_distance_two_not_fuzzy(self):
+        ranker = IndexRanker([
+            entry("library/salaries", description="salaries and pay."),
+            entry("library/following", description="following trends."),
+        ])
+        self.assertEqual(osa_distance("calories", "salaries", 3), 2)
+        self.assertEqual(ranker._fuzzy("calories"), [])
+        self.assertEqual(osa_distance("zoqlowing", "following", 3), 2)
+        self.assertEqual(ranker._fuzzy("zoqlowing"), [])
+
+    def test_len10_distance_two_still_fuzzy(self):
+        ranker = IndexRanker([
+            entry("library/programmer", description="programmer craft."),
+        ])
+        typo = "zzogrammer"
+        self.assertEqual(osa_distance(typo, "programmer", 3), 2)
+        self.assertEqual(ranker._fuzzy(typo), ["programmer"])
 
     def test_typo_query_finds_entry_but_real_words_are_not_typos(self):
         ranker = IndexRanker([

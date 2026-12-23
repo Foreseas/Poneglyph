@@ -206,7 +206,7 @@ def osa_distance(a: str, b: str, limit: int) -> int:
 def _max_typos(token: str) -> int:
     if len(token) < 5:
         return 0
-    return 1 if len(token) < 8 else 2
+    return 1 if len(token) < 10 else 2
 
 
 # -- lexicon ----------------------------------------------------------------
