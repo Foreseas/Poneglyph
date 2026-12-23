@@ -795,5 +795,70 @@ class WebTests(IndexTestCase):
         self.assertIn(f"fields={top['distinct_field_count']} (evidence={top['field_evidence']})", html_body)
 
 
+    def test_skill_page_focused_section_view_toc_404_xss_and_csp(self):
+        self.write(
+            self.guides / "focus-guide.md",
+            "---\nname: focus-guide\ndescription: Focus guide.\ncategories: [handbook]\n---\n\n"
+            "# Overview\n\nIntro text.\n\n"
+            "## Setup Steps\n\nRun step one.\n\n"
+            "### Verification\n\nCheck output.\n\n"
+            "## Troubleshooting\n\nCheck logs.\n",
+        )
+        # Focused section view returns 200 HTML with strict CSP, active TOC item, Show full entry link, and scoped body
+        with urllib.request.urlopen(self.base + "/skill/handbooks/focus-guide?section=setup", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            csp = resp.headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", csp)
+            self.assertIn("script-src 'sha256-", csp)
+            self.assertEqual(resp.headers["X-Frame-Options"], "DENY")
+            self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+            page = resp.read().decode("utf-8")
+
+        self.assertIn("aria-label='Focused section'", page)
+        self.assertIn("Viewing section: <strong>Setup Steps</strong>", page)
+        self.assertIn("<a href='/skill/handbooks/focus-guide'>Show full entry</a>", page)
+        self.assertIn(
+            "class='toc-link toc-l2 active' aria-current='true' href='/skill/handbooks/focus-guide?section=Setup+Steps'",
+            page,
+        )
+        self.assertIn("href='/skill/handbooks/focus-guide?section=Troubleshooting'", page)
+        self.assertIn("## Setup Steps", page)
+        self.assertIn("### Verification", page)
+        self.assertNotIn("## Troubleshooting\n\nCheck logs.", page)
+
+        # HEAD on focused section view returns 200 with empty body
+        head_req = urllib.request.Request(self.base + "/skill/handbooks/focus-guide?section=setup", method="HEAD")
+        with urllib.request.urlopen(head_req, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.read(), b"")
+
+        # Unknown section -> 404 HTML listing available sections and Show full entry link, XSS-safe
+        st_404, ctype_404, body_404 = self.get(
+            "/skill/handbooks/focus-guide?section=%3Cscript%3Ealert(1)%3C/script%3E"
+        )
+        self.assertEqual(st_404, 404)
+        self.assertEqual(ctype_404, "text/html; charset=utf-8")
+        self.assertNotIn("<script>alert(1)</" "script>", body_404)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", body_404)
+        self.assertIn("<a href='/skill/handbooks/focus-guide'>Show full entry</a>", body_404)
+        self.assertIn("Available sections", body_404)
+        self.assertIn("href='/skill/handbooks/focus-guide?section=Setup+Steps'", body_404)
+        self.assertIn("href='/skill/handbooks/focus-guide?section=Troubleshooting'", body_404)
+
+        # Unknown section on entry without headings -> 404 HTML with empty-headings note
+        self.write(self.guides / "no-head-web.md", "Plain body without headings.\n")
+        st_nh, _, body_nh = self.get("/skill/handbooks/no-head-web?section=missing")
+        self.assertEqual(st_nh, 404)
+        self.assertIn("no Markdown headings", body_nh)
+        self.assertIn("<a href='/skill/handbooks/no-head-web'>Show full entry</a>", body_nh)
+
+        # Empty / whitespace section -> 400 HTML
+        for bad_url in ("/skill/handbooks/focus-guide?section=", "/skill/handbooks/focus-guide?section=%20%20"):
+            st_bad, ctype_bad, body_bad = self.get(bad_url)
+            self.assertEqual(st_bad, 400, bad_url)
+            self.assertEqual(ctype_bad, "text/html; charset=utf-8", bad_url)
+            self.assertIn("section must not be empty", body_bad)
+
+
 if __name__ == "__main__":
     unittest.main()

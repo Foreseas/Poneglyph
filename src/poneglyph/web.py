@@ -3,7 +3,7 @@
     poneglyph serve [--port 8765]
 
 Pages: / (search box, categories, sources, kinds, top tags, results for ?q=, ?category=,
-?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key> (full text).
+?source=, ?kind=, ?tag=, ?sort=, ?limit=, ?offset=, ?explain=1), /skill/<key>[?section=<heading>] (full or section text).
 JSON: /api/health, /api/list, /api/search?q=..., /api/explain?q=..., /api/entry/<key>[?metadata=1|toc=1|section=<heading>],
 /api/categories, /api/tags, /api/sources, /api/stats. Standard library only
 (http.server); every value is HTML escaped; nothing on disk is written by a
@@ -18,6 +18,7 @@ import html
 import ipaddress
 import json
 import re
+import shlex
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable
@@ -116,6 +117,9 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .toc-link{display:inline-block;padding:2px 8px;border-radius:10px;background:#fff;border:1px solid #cdd8e4;color:#1d3557;text-decoration:none}
 .toc-link:hover{background:#e7ecf3}
 .toc-target:target{background:#fff0a6;border-radius:2px}
+.toc-link.active{background:#1d3557;color:#fff;border-color:#1d3557;font-weight:600}
+.section-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff8e1;border:1px solid #f0d78c;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:13px}
+.section-banner a{color:#1d3557;font-weight:600}
 """
 
 
@@ -400,7 +404,16 @@ class _Handler(BaseHTTPRequestHandler):
             if path == "/":
                 self._home(index, params, head_only=head_only)
             elif path.startswith("/skill/"):
-                self._entry(index, path[len("/skill/"):], head_only=head_only)
+                raw_qs = parse_qs(parts.query, keep_blank_values=True)
+                section_present = "section" in raw_qs
+                section_query = raw_qs["section"][0] if section_present else None
+                self._entry(
+                    index,
+                    path[len("/skill/"):],
+                    section_query=section_query,
+                    section_present=section_present,
+                    head_only=head_only,
+                )
             elif path == "/api/health":
                 freshness = _index_freshness(index)
                 self._json({"status": "ok", "entries": len(index.entries), "version": __version__, **freshness},
@@ -676,9 +689,46 @@ class _Handler(BaseHTTPRequestHandler):
         self._html("Poneglyph", body, index=index, active={"q": query or None, "explain": explain, "sort": sort_param, **filters},
                    head_only=head_only)
 
-    def _entry(self, index: Index, key: str, *, head_only: bool = False) -> None:
+    def _entry(
+        self,
+        index: Index,
+        key: str,
+        *,
+        section_query: str | None = None,
+        section_present: bool = False,
+        head_only: bool = False,
+    ) -> None:
+        if section_present and not (section_query or "").strip():
+            raise ValueError("section must not be empty")
         opened = index.open(key)
         meta = index.metadata(key)
+        entry_href = _entry_link(opened)
+        headings = extract_headings(opened["content"])
+
+        if section_present:
+            section = extract_section(opened["content"], section_query or "")
+            if section is None:
+                if headings:
+                    avail_items = "".join(
+                        f"<li><a href='{_e(entry_href)}?{_e(urlencode([('section', h['title'])]))}'>{_e(h['title'])}</a></li>"
+                        for h in headings
+                    )
+                    avail_html = f"<h3>Available sections</h3><ul>{avail_items}</ul>"
+                else:
+                    avail_html = "<p class=meta>This entry has no Markdown headings.</p>"
+                miss_body = (
+                    f"<p class=back><a href='/'>← Back to all entries</a> · "
+                    f"<a href='{_e(entry_href)}'>Show full entry</a></p>"
+                    f"<h2>{_e(opened['title'])}</h2>"
+                    f"<p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · {_e(opened['path'])}</p>"
+                    f"<p>Section <code>{_e(section_query)}</code> was not found in <code>{_e(opened['key'])}</code>.</p>"
+                    f"{avail_html}"
+                )
+                self._html(f"{opened['id']} — Section not found", miss_body, 404, index=index, head_only=head_only)
+                return
+        else:
+            section = None
+
         cat_chips = "".join(
             f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in opened["categories"]
         )
@@ -706,37 +756,67 @@ class _Handler(BaseHTTPRequestHandler):
             + "</dl>"
         )
         note = "<p class=meta>File changed since the last index build.</p>" if opened["changed_since_index"] else ""
-        cmd = f"poneglyph open {opened['key']}"
+        if section is not None:
+            cmd = f"poneglyph open {opened['key']} --section {shlex.quote(section['title'])}"
+        else:
+            cmd = f"poneglyph open {opened['key']}"
         copy_bar = (f"<div class=copy-bar><code>{_e(cmd)}</code>"
                     f"<button type=button class=copy-btn data-copy='{_e(cmd)}' aria-label='Copy open command'>Copy</button></div>")
-        headings = extract_headings(opened["content"])
-        if len(headings) >= 2:
-            toc_links = "".join(
-                f"<a class='toc-link toc-l{min(h['level'], 6)}' href='#toc-{idx}'>{_e(h['title'])}</a>"
-                for idx, h in enumerate(headings, start=1)
+
+        if section is not None:
+            section_banner = (
+                "<div class=section-banner role=region aria-label='Focused section'>"
+                f"<span>Viewing section: <strong>{_e(section['title'])}</strong></span>"
+                f"<a href='{_e(entry_href)}'>Show full entry</a>"
+                "</div>"
             )
-            toc_html = (
-                "<div class=toc role=navigation aria-label='Table of contents'>"
-                f"<span class=toc-label>Contents</span>{toc_links}</div>"
-            )
-            line_to_anchor = {h["line"]: f"toc-{idx}" for idx, h in enumerate(headings, start=1)}
-            content_parts: list[str] = []
-            for line_no, raw_line in enumerate(opened["content"].splitlines(keepends=True), start=1):
-                anchor = line_to_anchor.get(line_no)
-                if anchor is not None:
-                    line_text = raw_line.rstrip("\r\n")
-                    line_ending = raw_line[len(line_text):]
-                    content_parts.append(f"<span id='{anchor}' class=toc-target>{_e(line_text)}</span>{line_ending}")
-                else:
-                    content_parts.append(_e(raw_line))
-            content_html = "".join(content_parts)
+            if headings:
+                toc_items: list[str] = []
+                for h in headings:
+                    is_active = h["line"] == section["line"]
+                    cls = f"toc-link toc-l{min(h['level'], 6)}" + (" active" if is_active else "")
+                    aria = " aria-current='true'" if is_active else ""
+                    sec_href = f"{entry_href}?{urlencode([('section', h['title'])])}"
+                    toc_items.append(f"<a class='{cls}'{aria} href='{_e(sec_href)}'>{_e(h['title'])}</a>")
+                toc_html = (
+                    "<div class=toc role=navigation aria-label='Table of contents'>"
+                    f"<span class=toc-label>Contents</span>{''.join(toc_items)}</div>"
+                )
+            else:
+                toc_html = ""
+            content_html = _e(section["content"])
+            page_title = f"{opened['id']} · {section['title']}"
         else:
-            toc_html = ""
-            content_html = _e(opened["content"])
+            section_banner = ""
+            if len(headings) >= 2:
+                toc_links = "".join(
+                    f"<a class='toc-link toc-l{min(h['level'], 6)}' href='#toc-{idx}'>{_e(h['title'])}</a>"
+                    for idx, h in enumerate(headings, start=1)
+                )
+                toc_html = (
+                    "<div class=toc role=navigation aria-label='Table of contents'>"
+                    f"<span class=toc-label>Contents</span>{toc_links}</div>"
+                )
+                line_to_anchor = {h["line"]: f"toc-{idx}" for idx, h in enumerate(headings, start=1)}
+                content_parts: list[str] = []
+                for line_no, raw_line in enumerate(opened["content"].splitlines(keepends=True), start=1):
+                    anchor = line_to_anchor.get(line_no)
+                    if anchor is not None:
+                        line_text = raw_line.rstrip("\r\n")
+                        line_ending = raw_line[len(line_text):]
+                        content_parts.append(f"<span id='{anchor}' class=toc-target>{_e(line_text)}</span>{line_ending}")
+                    else:
+                        content_parts.append(_e(raw_line))
+                content_html = "".join(content_parts)
+            else:
+                toc_html = ""
+                content_html = _e(opened["content"])
+            page_title = opened["id"]
+
         body = (f"<p class=back><a href='/'>← Back to all entries</a></p>"
                 f"<h2>{_e(opened['title'])}</h2><p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · "
-                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{meta_dl}{copy_bar}{toc_html}{note}<pre>{content_html}</pre>")
-        self._html(opened["id"], body, index=index, head_only=head_only)
+                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{meta_dl}{copy_bar}{section_banner}{toc_html}{note}<pre>{content_html}</pre>")
+        self._html(page_title, body, index=index, head_only=head_only)
 
 
 def _check_host(host: str) -> str:
