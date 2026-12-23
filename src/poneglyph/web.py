@@ -24,7 +24,19 @@ from typing import Any, Callable
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
 from poneglyph import __version__
-from poneglyph.index import NO_MATCH_HINT, NO_MATCH_MESSAGE, Ambiguous, Index, IndexError_, NotFound, load_index
+from poneglyph.index import (
+    INDEX_SCHEMA,
+    NO_MATCH_HINT,
+    NO_MATCH_MESSAGE,
+    Ambiguous,
+    Index,
+    IndexError_,
+    NotFound,
+    lexicon,
+    load_index,
+    read_stored,
+)
+from poneglyph.sources import load_sources, signature
 from poneglyph.search import QueryError
 
 __all__ = ["make_server", "serve", "LOOPBACK_HOSTS"]
@@ -33,6 +45,27 @@ __all__ = ["make_server", "serve", "LOOPBACK_HOSTS"]
 def _load_index() -> Index:
     """Index for one request: read the stored file, or build it in memory, and never write it."""
     return load_index(write=False)
+
+
+def _index_freshness(index: Index) -> dict[str, bool]:
+    """Compute read-only index freshness metadata without mutating disk state."""
+    sources = load_sources()
+    current_sig = signature(sources)
+    current_lex = lexicon().fingerprint
+    stored = read_stored()
+    stored_fresh = (
+        stored is not None
+        and stored.get("schema") == INDEX_SCHEMA
+        and stored.get("signature") == current_sig
+        and stored.get("lexicon") == current_lex
+    )
+    served_fresh = (
+        index.data.get("schema") == INDEX_SCHEMA
+        and index.data.get("signature") == current_sig
+        and index.data.get("lexicon") == current_lex
+    )
+    index_fresh = stored_fresh and served_fresh
+    return {"index_fresh": index_fresh, "stale": not index_fresh}
 
 
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
@@ -351,7 +384,8 @@ class _Handler(BaseHTTPRequestHandler):
             elif path.startswith("/skill/"):
                 self._entry(index, path[len("/skill/"):], head_only=head_only)
             elif path == "/api/health":
-                self._json({"status": "ok", "entries": len(index.entries), "version": __version__},
+                freshness = _index_freshness(index)
+                self._json({"status": "ok", "entries": len(index.entries), "version": __version__, **freshness},
                            head_only=head_only)
             elif path == "/api/list":
                 raw_sort = params.get("sort", "").strip().lower()
@@ -423,10 +457,17 @@ class _Handler(BaseHTTPRequestHandler):
                     cats = cats[:_parse_limit(params.get("limit"))]
                 self._json(cats, head_only=head_only)
             elif path == "/api/tags":
-                self._json([{"tag": tag, "entries": count} for tag, count in index.tags()], head_only=head_only)
+                tags = [{"tag": tag, "entries": count} for tag, count in index.tags()]
+                min_entries = _parse_nonneg_int(params.get("min_entries"), name="min_entries")
+                if min_entries:
+                    tags = [t for t in tags if t["entries"] >= min_entries]
+                if params.get("limit"):
+                    tags = tags[:_parse_limit(params.get("limit"))]
+                self._json(tags, head_only=head_only)
             elif path == "/api/sources":
                 self._json(index.data["sources"], head_only=head_only)
             elif path == "/api/stats":
+                freshness = _index_freshness(index)
                 self._json({
                     "version": __version__,
                     "schema": index.data.get("schema"),
@@ -436,6 +477,7 @@ class _Handler(BaseHTTPRequestHandler):
                     "categories": len(index.categories()),
                     "tags": len(index.tags()),
                     "kinds": _kinds(index),
+                    **freshness,
                 }, head_only=head_only)
             else:
                 self._html("Not found", "<p>Not found.</p>", 404, index, head_only=head_only)

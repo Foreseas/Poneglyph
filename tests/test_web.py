@@ -564,5 +564,81 @@ class WebTests(IndexTestCase):
             st, _, _ = self.get(bad)
             self.assertEqual(st, 400)
 
+    def test_api_tags_min_entries_limit_etag_head_and_validation(self):
+        # Baseline tags
+        status, _, body = self.get("/api/tags")
+        self.assertEqual(status, 200)
+        all_tags = json.loads(body)
+        self.assertGreaterEqual(len(all_tags), 2)
+
+        # limit=1 + ETag / 304 + HEAD + security headers
+        with urllib.request.urlopen(self.base + "/api/tags?min_entries=1&limit=1", timeout=10) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(resp.headers["Cache-Control"], "no-store")
+            etag = resp.headers["ETag"]
+            limited = json.loads(resp.read().decode("utf-8"))
+        self.assertEqual(len(limited), 1)
+        self.assertEqual(limited[0], all_tags[0])
+
+        req_304 = urllib.request.Request(
+            self.base + "/api/tags?min_entries=1&limit=1",
+            headers={"If-None-Match": etag},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req_304, timeout=10)
+        self.assertEqual(ctx.exception.code, 304)
+
+        req_head = urllib.request.Request(self.base + "/api/tags?min_entries=1&limit=1", method="HEAD")
+        with urllib.request.urlopen(req_head, timeout=10) as head_resp:
+            self.assertEqual(head_resp.status, 200)
+            self.assertEqual(head_resp.headers["ETag"], etag)
+            self.assertEqual(head_resp.read(), b"")
+
+        # High min_entries -> empty list
+        status_e, _, body_e = self.get("/api/tags?min_entries=999")
+        self.assertEqual(status_e, 200)
+        self.assertEqual(json.loads(body_e), [])
+
+        # Invalid parameters -> 400 JSON error
+        for bad_url in ("/api/tags?min_entries=-1", "/api/tags?min_entries=abc", "/api/tags?limit=xyz"):
+            st, _, bd = self.get(bad_url)
+            self.assertEqual(st, 400, bad_url)
+            self.assertIn("error", json.loads(bd))
+
+    def test_api_health_and_stats_freshness_metadata_read_only(self):
+        from poneglyph.index import index_path, load_index
+
+        # Initially no stored index exists -> stale=True, index_fresh=False, and disk remains untouched
+        self.assertFalse(index_path().exists())
+        for endpoint in ("/api/health", "/api/stats"):
+            st, _, bd = self.get(endpoint)
+            self.assertEqual(st, 200)
+            data = json.loads(bd)
+            self.assertIs(data["index_fresh"], False)
+            self.assertIs(data["stale"], True)
+        self.assertFalse(index_path().exists())
+
+        # Build and persist the index -> fresh=True, stale=False
+        load_index(refresh=True, write=True)
+        self.assertTrue(index_path().exists())
+        stored_before = index_path().read_bytes()
+        for endpoint in ("/api/health", "/api/stats"):
+            st, _, bd = self.get(endpoint)
+            self.assertEqual(st, 200)
+            data = json.loads(bd)
+            self.assertIs(data["index_fresh"], True)
+            self.assertIs(data["stale"], False)
+
+        # Mutate a source file without rebuilding stored index -> stale=True, stored file not mutated
+        self.write(self.guides / "freshness-extra.md", "# Freshness Check\n\nNew file.\n")
+        for endpoint in ("/api/health", "/api/stats"):
+            st, _, bd = self.get(endpoint)
+            self.assertEqual(st, 200)
+            data = json.loads(bd)
+            self.assertIs(data["index_fresh"], False)
+            self.assertIs(data["stale"], True)
+        self.assertEqual(index_path().read_bytes(), stored_before)
+
 if __name__ == "__main__":
     unittest.main()
