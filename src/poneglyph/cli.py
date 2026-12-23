@@ -135,6 +135,8 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Maximum number of categories or tags to print.")
     p = sub.add_parser("update", parents=[indexed], help="Rebuild the index (after adding skills).")
     p.add_argument("--pull", action="store_true", help="git pull --ff-only the install first.")
+    p.add_argument("--check", action="store_true",
+                   help="Check whether the stored index matches current sources without writing it.")
 
     p = sub.add_parser("sources", help="List, add or remove index sources.")
     p.add_argument("--json", action="store_true")
@@ -654,8 +656,32 @@ def _git_pull() -> tuple[bool, str]:
 
 
 def _run_update(args: argparse.Namespace) -> int:
-    from poneglyph.index import build_index, diff, index_path, read_stored
+    from poneglyph.index import build_index, check_index, diff, index_path, read_stored
     from poneglyph.sources import expand_path, load_sources
+    if args.check:
+        if args.pull:
+            return _fail(args, "--check cannot be combined with --pull")
+        sources = load_sources(args.extra_sources)
+        report = check_index(sources)
+        if args.json:
+            _print_json(report)
+            return 0 if report["up_to_date"] else 1
+        counts = report["counts"]
+        if report["up_to_date"]:
+            _out(f"index: up to date ({report['entries']} entries, {report['index']})")
+        elif report["status"] in ("missing", "corrupt"):
+            _out(f"index: {report['status']} ({report['entries']} entries in sources, {report['index']})")
+        else:
+            _out(f"index: stale ({report['stored_entries']} stored -> {report['entries']} current, {report['index']})")
+        _out(f"changes: +{counts['added']} ~{counts['modified']} -{counts['removed']}")
+        if report["metadata_drift"]:
+            _out(f"metadata drift: {', '.join(report['metadata_drift'])}")
+        for label, sign in (("added", "+"), ("modified", "~"), ("removed", "-")):
+            for key in report[label][:20]:
+                _out(f"  {sign} {key}")
+        for problem in report["problems"]:
+            _out(f"note: {problem['source']}: {problem['error']}")
+        return 0 if report["up_to_date"] else 1
     pull = None
     if args.pull:
         ok, message = _git_pull()

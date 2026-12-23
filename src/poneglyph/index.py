@@ -602,4 +602,51 @@ def read_stored() -> dict[str, Any] | None:
     return data
 
 
-__all__ += ["diff", "read_stored", "QueryError"]
+def check_index(sources: list[Source] | None = None) -> dict[str, Any]:
+    """Compare a fresh read-only source scan against the stored index without writing to disk."""
+    stored_path = index_path()
+    old = read_stored()
+    active_sources = load_sources() if sources is None else sources
+    new = build_index(active_sources, write=False)
+    changes = diff(old, new)
+    added = changes["added"]
+    modified = changes["changed"]
+    removed = changes["removed"]
+    metadata_drift: list[str] = []
+    if old is not None:
+        if old.get("schema") != INDEX_SCHEMA:
+            metadata_drift.append("schema")
+        if old.get("lexicon") != new.get("lexicon"):
+            metadata_drift.append("lexicon")
+        if old.get("signature") != new.get("signature"):
+            metadata_drift.append("signature")
+    if old is None:
+        status = "corrupt" if stored_path.exists() else "missing"
+        up_to_date = False
+        stored_entries = 0
+    else:
+        has_drift = bool(added or modified or removed or metadata_drift)
+        status = "stale" if has_drift else "up_to_date"
+        up_to_date = not has_drift
+        stored_entries = len(old.get("entries", []))
+    return {
+        "index": str(stored_path),
+        "written": False,
+        "status": status,
+        "up_to_date": up_to_date,
+        "entries": len(new["entries"]),
+        "stored_entries": stored_entries,
+        "counts": {
+            "added": len(added),
+            "modified": len(modified),
+            "removed": len(removed),
+        },
+        "added": added,
+        "modified": modified,
+        "removed": removed,
+        "metadata_drift": metadata_drift,
+        "problems": new["problems"],
+    }
+
+
+__all__ += ["diff", "read_stored", "check_index", "QueryError"]

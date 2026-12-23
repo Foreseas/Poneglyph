@@ -610,5 +610,101 @@ class CliTests(IndexTestCase):
             self.assertIn(msg, json.loads(out)["error"])
 
 
+    def test_update_check_missing_corrupt_fresh_and_drift_read_only(self):
+        from poneglyph.index import check_index, index_path
+
+        # 1. Missing stored index -> exit 1, status=missing, no file written
+        self.assertFalse(index_path().exists())
+        code, out, err = self.run_cli("update", "--check", "--json")
+        self.assertEqual((code, err), (1, ""))
+        payload = json.loads(out)
+        self.assertEqual(payload["status"], "missing")
+        self.assertIs(payload["up_to_date"], False)
+        self.assertIs(payload["written"], False)
+        self.assertEqual(payload["stored_entries"], 0)
+        self.assertGreater(payload["counts"]["added"], 0)
+        self.assertEqual(payload["counts"]["modified"], 0)
+        self.assertEqual(payload["counts"]["removed"], 0)
+        self.assertFalse(index_path().exists())
+
+        # Text output for missing index
+        code, out, err = self.run_cli("update", "--check")
+        self.assertEqual((code, err), (1, ""))
+        self.assertIn("index: missing", out)
+        self.assertFalse(index_path().exists())
+
+        # 2. Corrupt stored index -> exit 1, status=corrupt, file untouched
+        index_path().parent.mkdir(parents=True, exist_ok=True)
+        index_path().write_text("{not valid json", encoding="utf-8")
+        corrupt_before = index_path().read_bytes()
+        code, out, err = self.run_cli("update", "--check", "--json")
+        self.assertEqual((code, err), (1, ""))
+        payload = json.loads(out)
+        self.assertEqual(payload["status"], "corrupt")
+        self.assertIs(payload["up_to_date"], False)
+        self.assertEqual(index_path().read_bytes(), corrupt_before)
+
+        # 3. Build index normally, then --check -> exit 0, up_to_date=True, file untouched
+        self.write(self.guides / "temp-remove.md", "# Temp Remove\n\nWill be removed.\n")
+        code, _, _ = self.run_cli("update")
+        self.assertEqual(code, 0)
+        stored_before = index_path().read_bytes()
+        code, out, err = self.run_cli("update", "--check", "--json")
+        self.assertEqual((code, err), (0, ""))
+        payload = json.loads(out)
+        self.assertEqual(payload["status"], "up_to_date")
+        self.assertIs(payload["up_to_date"], True)
+        self.assertEqual(payload["counts"], {"added": 0, "modified": 0, "removed": 0})
+        self.assertEqual((payload["added"], payload["modified"], payload["removed"]), ([], [], []))
+        self.assertEqual(index_path().read_bytes(), stored_before)
+
+        code, out, err = self.run_cli("update", "--check")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("index: up to date", out)
+        self.assertIn("changes: +0 ~0 -0", out)
+
+        # 4. Introduce added, modified, and removed entries -> exit 1, exact diff, disk untouched
+        self.write(self.guides / "new-guide.md", "# New Guide\n\nBrand new content.\n")
+        wardrobe = self.guides / "wardrobe.md"
+        wardrobe.write_text(wardrobe.read_text(encoding="utf-8") + "\nUpdated line.\n", encoding="utf-8")
+        (self.guides / "temp-remove.md").unlink()
+
+        report = check_index()
+        self.assertEqual(report["status"], "stale")
+        self.assertIs(report["up_to_date"], False)
+        self.assertEqual(report["added"], ["handbooks/new-guide"])
+        self.assertEqual(report["modified"], ["handbooks/wardrobe"])
+        self.assertEqual(report["removed"], ["handbooks/temp-remove"])
+        self.assertEqual(report["counts"], {"added": 1, "modified": 1, "removed": 1})
+        self.assertEqual(index_path().read_bytes(), stored_before)
+
+        code, out, err = self.run_cli("update", "--check", "--json")
+        self.assertEqual((code, err), (1, ""))
+        payload = json.loads(out)
+        self.assertEqual(payload["added"], ["handbooks/new-guide"])
+        self.assertEqual(payload["modified"], ["handbooks/wardrobe"])
+        self.assertEqual(payload["removed"], ["handbooks/temp-remove"])
+        self.assertEqual(payload["counts"], {"added": 1, "modified": 1, "removed": 1})
+        self.assertEqual(index_path().read_bytes(), stored_before)
+
+        code, out, err = self.run_cli("update", "--check")
+        self.assertEqual((code, err), (1, ""))
+        self.assertIn("index: stale", out)
+        self.assertIn("changes: +1 ~1 -1", out)
+        self.assertIn("+ handbooks/new-guide", out)
+        self.assertIn("~ handbooks/wardrobe", out)
+        self.assertIn("- handbooks/temp-remove", out)
+        self.assertEqual(index_path().read_bytes(), stored_before)
+
+    def test_update_check_rejects_pull_combination(self):
+        code, out, err = self.run_cli("update", "--check", "--pull")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("--check cannot be combined with --pull", err)
+
+        code, out, err = self.run_cli("update", "--check", "--pull", "--json")
+        self.assertEqual((code, err), (2, ""))
+        self.assertIn("--check cannot be combined with --pull", json.loads(out)["error"])
+
+
 if __name__ == "__main__":
     unittest.main()
