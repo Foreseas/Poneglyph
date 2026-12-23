@@ -3,8 +3,10 @@ name: sterilize-baby-feeding-bottles-and-pacifiers-thoroughly
 description: "use this when cleaning and sanitizing infant feeding bottles, nipples/teats, pump parts, and pacifiers to protect newborns and young babies from bacterial contamination using CDC/NHS wash-first and heat/steam sanitization steps. Not for medical IV tubing or surgical instruments."
 metadata:
   version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  status: "verified"
+  verified-by: "compared hot soapy wash-first, 10-minute boiling, cold-water/steam sterilising, dishwasher distinction, and teat inspection against NHS (nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/sterilising-baby-bottles/)"
+  sources-checked: "2026-12-23"
+  not-checked: "examples were not executed"
   resources: "references/background.md"
   tags: "health, parenting, infant-care, hygiene, safety"
   example-task: "Wash and boil-sanitize newborn feeding bottles, silicone nipples, and rings cleanly, then air-dry them without re-contaminating them with dish towels."
