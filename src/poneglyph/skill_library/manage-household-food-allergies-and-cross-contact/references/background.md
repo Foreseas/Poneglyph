@@ -15,3 +15,4 @@ Household allergy safety plan: kitchen zone/utensil rules, label-reading checkli
 - European Union, Regulation (EU) No 1169/2011 Annex II — 14 Major Food Allergens (eur-lex.europa.eu)
 - DAAB (Deutscher Allergie- und Asthmabund), Alltag mit Nahrungsmittelallergien (daab.de)
 - Primary guidance reference: https://www.fda.gov/files/food/published/Food-Labeling-Guide-%28PDF%29.pdf?blaid=3638035#page=24
+- FARE — Avoiding Cross-Contact: https://www.foodallergy.org/resources/avoiding-cross-contact
