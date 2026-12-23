@@ -15,3 +15,4 @@ Wall type, live-scan result (performed before isolation), circuit isolation stat
 - fischer (DE): Dübel für Hochziegel und Lochstein (https://www.fischer.de/de-de/service/ratgeber/duebelratgeber/duebel-material/hochziegel-und-lochstein)
 - fischer (DE): Montagelexikon Hochlochziegel (no hammer drilling) (https://www.fischer.de/de-de/service/ratgeber/montagelexikon/hochlochziegel)
 - fischer (DE): DuoPower mit Schraube (product dimensions & min. hole depth table) (https://www.fischer.de/de-de/produkte/standardbefestigungen/kunststoffduebel/duopower/duopower-mit-schraube-2-komponenten-universalduebel-mit-schraube)
+- Bosch DIY (EN on SE site): How to drill without any nasty surprises (https://www.bosch-diy.com/se/sv/all-about-diy/drill-more-safely)
