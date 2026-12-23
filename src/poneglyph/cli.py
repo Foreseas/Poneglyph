@@ -103,6 +103,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("search", parents=[indexed, filters, context], help="Search the skill index.")
     p.add_argument("query", nargs="+")
     p.add_argument("--limit", type=int, default=10)
+    p.add_argument("--offset", type=int, default=0, metavar="N",
+                   help="Skip the first N matching results (default: 0).")
     p.add_argument("--explain", action="store_true",
                    help="Show parsed query terms, expansions, matched fields and confidence gate decisions.")
     p.add_argument("--keys-only", action="store_true",
@@ -111,6 +113,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sort", choices=("key", "title", "source", "kind"), default=None,
                    help="Sort entries by key, title, source or kind.")
     p.add_argument("--limit", type=int, default=None, help="Maximum number of entries to print.")
+    p.add_argument("--offset", type=int, default=0, metavar="N",
+                   help="Skip the first N matching entries (default: 0).")
     p.add_argument("--count", action="store_true", help="Print only the number of matching entries.")
     p.add_argument("--keys-only", action="store_true",
                    help="Print only one <source>/<id> key per line.")
@@ -255,6 +259,9 @@ def _run_search(args: argparse.Namespace) -> int:
     query = " ".join(args.query)
     if not 1 <= args.limit <= 100:
         return _fail(args, "--limit must be from 1 to 100")
+    offset = getattr(args, "offset", 0)
+    if offset < 0:
+        return _fail(args, "--offset must be a non-negative integer")
     if args.keys_only and args.json:
         return _fail(args, "--keys-only cannot be combined with --json")
     if args.keys_only and args.explain:
@@ -262,18 +269,29 @@ def _run_search(args: argparse.Namespace) -> int:
     index = _index(args)
     _warn_unknown_filters(index, args)
     try:
-        hits, notes = index.search_variants(query, limit=args.limit, context=_context(args), **_filters(args))
+        all_hits, notes = index.search_variants(
+            query, limit=max(len(index.entries), 1), context=_context(args), **_filters(args)
+        )
     except QueryError as error:
         return _fail(args, error)
+    total = len(all_hits)
+    hits = all_hits[offset : offset + args.limit]
     if args.keys_only:
         for hit in hits:
             _out(hit["key"])
         return 0
     if args.json:
-        payload = {"query": query, "total_indexed": len(index.entries), "results": hits}
-        if not hits:
+        payload = {
+            "query": query,
+            "total_indexed": len(index.entries),
+            "total": total,
+            "limit": args.limit,
+            "offset": offset,
+            "results": hits,
+        }
+        if total == 0:
             payload["message"] = NO_MATCH_MESSAGE
-        guide = index.guidance(query, hits, **_filters(args))
+        guide = index.guidance(query, all_hits, **_filters(args))
         if guide is not None:
             payload["guidance"] = guide
         if notes:
@@ -282,8 +300,8 @@ def _run_search(args: argparse.Namespace) -> int:
             payload["explanation"] = index.explain(query, limit=args.limit, **_filters(args))
         _print_json(payload)
         return 0
-    guide = index.guidance(query, hits, **_filters(args))
-    if not hits:
+    guide = index.guidance(query, all_hits, **_filters(args))
+    if total == 0:
         _out(f"{NO_MATCH_MESSAGE} for \"{query}\" ({len(index.entries)} entries indexed).")
         if guide is None:
             _out(NO_MATCH_HINT)
@@ -291,8 +309,19 @@ def _run_search(args: argparse.Namespace) -> int:
         if args.explain:
             _print_explanation(index.explain(query, limit=min(args.limit, 5), **_filters(args)))
         return 0
-    _out(f"{len(hits)} result{'s' if len(hits) != 1 else ''} for \"{query}\" ({len(index.entries)} entries indexed)")
-    for number, hit in enumerate(hits, start=1):
+    if not hits:
+        _out(f"0 results shown for \"{query}\" ({total} total matches, offset {offset}, {len(index.entries)} entries indexed)")
+        if args.explain:
+            _print_explanation(index.explain(query, limit=min(args.limit, 5), **_filters(args)))
+        return 0
+    if offset > 0:
+        _out(
+            f"showing {offset + 1}-{offset + len(hits)} of {total} results for \"{query}\" "
+            f"({len(index.entries)} entries indexed)"
+        )
+    else:
+        _out(f"{len(hits)} result{'s' if len(hits) != 1 else ''} for \"{query}\" ({len(index.entries)} entries indexed)")
+    for number, hit in enumerate(hits, start=offset + 1):
         name = hit["key"]
         _out(f"{number:2}. {name}  [{hit['source']} · {hit['kind']} · score {hit['score']}]" + (" (weak match)" if hit.get("low_confidence") else ""))
         _out(f"    {_short(hit['description'])}")
@@ -373,6 +402,9 @@ def _print_guidance(guide: dict | None) -> None:
 def _run_list(args: argparse.Namespace) -> int:
     if args.limit is not None and args.limit < 1:
         return _fail(args, "--limit must be a positive integer")
+    offset = getattr(args, "offset", 0)
+    if offset < 0:
+        return _fail(args, "--offset must be a non-negative integer")
     if args.keys_only and args.json:
         return _fail(args, "--keys-only cannot be combined with --json")
     if args.keys_only and args.count:
@@ -387,20 +419,32 @@ def _run_list(args: argparse.Namespace) -> int:
         else:
             _out(str(total))
         return 0
-    shown = entries[: args.limit] if args.limit is not None else entries
+    sliced = entries[offset:]
+    shown = sliced[: args.limit] if args.limit is not None else sliced
     if args.keys_only:
         for entry in shown:
             _out(entry["key"])
         return 0
     if args.json:
-        _print_json({"total": total, "entries": shown and [
-            {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")} for e in shown]})
+        _print_json({
+            "total": total,
+            "limit": args.limit,
+            "offset": offset,
+            "entries": shown and [
+                {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")} for e in shown
+            ],
+        })
         return 0
     width = max((len(e["key"]) for e in shown), default=0)
     for entry in shown:
         name = entry["key"]
         _out(f"{name:<{width}}  [{entry['source']}]  {_short(entry['description'], 90)}")
-    if args.limit is not None and len(shown) < total:
+    if offset > 0:
+        if shown:
+            _out(f"showing {offset + 1}-{offset + len(shown)} of {total} entries")
+        else:
+            _out(f"showing 0 of {total} entries (offset {offset})")
+    elif args.limit is not None and len(shown) < total:
         _out(f"showing {len(shown)} of {total} entries")
     else:
         _out(f"{len(shown)} entries")

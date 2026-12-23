@@ -409,5 +409,101 @@ class CliTests(IndexTestCase):
                 self.assertIn(msg, json.loads(out)["error"])
 
 
+    def test_search_and_list_offset_pagination(self):
+        # Full list baseline
+        code, all_raw, err = self.run_cli("list", "--sort", "key", "--json")
+        self.assertEqual((code, err), (0, ""))
+        all_payload = json.loads(all_raw)
+        all_keys = [e["key"] for e in all_payload["entries"]]
+        self.assertGreaterEqual(len(all_keys), 3)
+        self.assertEqual(all_payload["total"], len(all_keys))
+        self.assertEqual(all_payload["offset"], 0)
+        self.assertIsNone(all_payload["limit"])
+
+        # list --offset + --limit in JSON, text, --keys-only, and --count
+        code, page_raw, err = self.run_cli("list", "--sort", "key", "--offset", "1", "--limit", "2", "--json")
+        self.assertEqual((code, err), (0, ""))
+        page = json.loads(page_raw)
+        self.assertEqual(page["total"], len(all_keys))
+        self.assertEqual(page["limit"], 2)
+        self.assertEqual(page["offset"], 1)
+        self.assertEqual([e["key"] for e in page["entries"]], all_keys[1:3])
+
+        code, keys_out, err = self.run_cli("list", "--sort", "key", "--offset", "1", "--limit", "2", "--keys-only")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(keys_out.splitlines(), all_keys[1:3])
+
+        code, text_out, err = self.run_cli("list", "--sort", "key", "--offset", "1", "--limit", "1")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn(f"showing 2-2 of {len(all_keys)} entries", text_out)
+
+        # list --offset past end -> empty page, exit 0
+        code, past_raw, err = self.run_cli("list", "--offset", "999", "--json")
+        self.assertEqual((code, err), (0, ""))
+        past = json.loads(past_raw)
+        self.assertEqual(past["entries"], [])
+        self.assertEqual(past["total"], len(all_keys))
+        self.assertEqual(past["offset"], 999)
+
+        # list --count with --offset still reports total count cleanly
+        code, cnt_out, err = self.run_cli("list", "--offset", "1", "--count")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(cnt_out.strip(), str(len(all_keys)))
+
+        # search --offset + --limit in JSON, text, and --keys-only
+        code, s_all_raw, err = self.run_cli("search", "backoff", "--json")
+        self.assertEqual((code, err), (0, ""))
+        s_all = json.loads(s_all_raw)
+        s_keys = [r["key"] for r in s_all["results"]]
+        self.assertGreaterEqual(len(s_keys), 2)
+        self.assertEqual(s_all["total"], len(s_keys))
+        self.assertEqual(s_all["limit"], 10)
+        self.assertEqual(s_all["offset"], 0)
+
+        code, s_page_raw, err = self.run_cli("search", "backoff", "--offset", "1", "--limit", "1", "--json")
+        self.assertEqual((code, err), (0, ""))
+        s_page = json.loads(s_page_raw)
+        self.assertEqual(s_page["total"], len(s_keys))
+        self.assertEqual(s_page["limit"], 1)
+        self.assertEqual(s_page["offset"], 1)
+        self.assertEqual([r["key"] for r in s_page["results"]], s_keys[1:2])
+
+        code, s_keys_out, err = self.run_cli("search", "backoff", "--offset", "1", "--limit", "1", "--keys-only")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(s_keys_out.splitlines(), s_keys[1:2])
+
+        code, s_text_out, err = self.run_cli("search", "backoff", "--offset", "1", "--limit", "1")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn(f"showing 2-2 of {len(s_keys)} results", s_text_out)
+
+        # search --offset past end -> empty results, no false NO_MATCH_MESSAGE
+        code, s_past_raw, err = self.run_cli("search", "backoff", "--offset", "99", "--json")
+        self.assertEqual((code, err), (0, ""))
+        s_past = json.loads(s_past_raw)
+        self.assertEqual(s_past["results"], [])
+        self.assertEqual(s_past["total"], len(s_keys))
+        self.assertNotIn("message", s_past)
+
+        # Negative --offset rejected with exit 2 in text and JSON
+        for cmd in (["search", "backoff", "--offset", "-1"], ["list", "--offset", "-2"]):
+            code, _, err = self.run_cli(*cmd)
+            self.assertEqual(code, 2)
+            self.assertIn("--offset must be a non-negative integer", err)
+            code, out, err = self.run_cli(*cmd, "--json")
+            self.assertEqual((code, err), (2, ""))
+            self.assertIn("--offset must be a non-negative integer", json.loads(out)["error"])
+
+    def test_categories_tags_text_and_empty_min_entries(self):
+        code, text_out, err = self.run_cli("categories", "--tags", "--min-entries", "1", "--limit", "2")
+        self.assertEqual((code, err), (0, ""))
+        lines = [line for line in text_out.splitlines() if line.strip()]
+        self.assertGreaterEqual(len(lines), 1)
+        self.assertLessEqual(len(lines), 2)
+
+        code, empty_raw, err = self.run_cli("categories", "--tags", "--min-entries", "999", "--json")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(empty_raw), [])
+
+
 if __name__ == "__main__":
     unittest.main()
