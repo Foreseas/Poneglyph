@@ -4,7 +4,7 @@ description: "use this when taking a pressurized metered-dose inhaler (pMDI) for
 metadata:
   version: "1.0.0"
   status: "verified"
-  verified-by: "compared MDI vs DPI spacer compatibility, single-breath and tidal techniques, whistle warning, 30-60s puff spacing, and air-drying against Asthma + Lung UK spacer guidance"
+  verified-by: "compared pMDI vs DPI/BAI spacer compatibility, tidal-breathing technique, 1-minute puff wait, whistle warning, post-steroid mouth rinse, and air-drying/storage/replacement rules against Asthma + Lung UK and NHLBI"
   sources-checked: "2026-12-23"
   not-checked: "examples were not executed"
   resources: "references/background.md"
@@ -14,18 +14,18 @@ metadata:
 # Use a metered-dose asthma inhaler with a valved spacer
 
 ## When to use / not
-- Use with pressurized metered-dose inhalers (rescue albuterol/salbutamol or inhaled corticosteroid controllers) per your prescribed asthma/COPD action plan.
-- Never attach a dry-powder inhaler (Diskus, Turbuhaler, Ellipta) or soft-mist inhaler unless specifically designed for it. **Emergency red flag:** if rescue medication fails to relieve severe breathlessness, lips/nails turn blue, or you cannot speak in full sentences, call emergency services immediately.
+- Use with a pressurized metered-dose inhaler (pMDI / 'puffer') and spacer per your written Asthma Action Plan (Asthma + Lung UK / NHLBI).
+- Do NOT use a spacer with a dry-powder inhaler (DPI) or breath-actuated inhaler (BAI)—you do not need a spacer for those (check with your GP, nurse, or pharmacist if unsure; Asthma + Lung UK).
 
 ## Steps
-1. **Inspect, prime, and shake per your specific inhaler leaflet:** remove caps from both inhaler and spacer, check inside for stray objects/dust, and prime/shake strictly per the medication's instructions (some formulations require shaking, others do not).
-2. **Insert inhaler upright into spacer and exhale gently away from the mouthpiece:** stand or sit upright, tilt your chin slightly up, and breathe out comfortably away from the spacer.
-3. **Seal lips around mouthpiece, press ONE puff, and inhale slowly and deeply:** actuate 1 single puff into the chamber and immediately breathe in slowly through your mouth over **3–5 seconds** (if the spacer whistles, you are inhaling too fast—slow down).
-4. **Hold breath (or use tidal breathing if deep breath is not possible), then follow action-plan spacing:** hold up to 10 seconds (or take 4–5 calm tidal breaths through the valved spacer if unable to take one deep breath); if a second puff is prescribed, wait per your leaflet/action plan (typically 30–60 s)—**never spray 2 puffs into the spacer at once**.
-5. **Rinse mouth and spit after corticosteroid inhalers, and clean the spacer per its manual:** rinsing and spitting after steroid puffs lowers oral thrush/hoarseness risk; wash and air-dry the spacer strictly per its manufacturer's instructions (avoid towel-drying the inside of static-prone chambers).
+1. **Prepare inhaler and spacer (Asthma + Lung UK):** hold the inhaler upright, take caps off both inhaler and spacer, check nothing is inside the mouthpiece, shake the inhaler well, ensure any spacer valve faces upwards, and insert the inhaler into the back of the spacer.
+2. **Position and seal:** sit or stand up straight, tilt your chin slightly up to help medicine reach your lungs, and place your lips tightly around the spacer mouthpiece (or use a spacer mask if you cannot form a tight lip seal).
+3. **Press ONE puff and inhale calmly:** press the canister **once** to release one dose and breathe in and out slowly and steadily through your mouth into the spacer **five times** (tidal / multiple-breath technique—especially helpful if you cannot hold your breath for 5 seconds or during an asthma attack; ask your clinician if single-breath-and-hold is recommended for you). If a small-volume spacer **whistles**, you are breathing in too fast—slow down.
+4. **Wait before a second puff:** if a second puff is prescribed, remove the spacer from your mouth, **wait 1 minute**, shake the inhaler again, and repeat one puff at a time; replace both caps when finished.
+5. **Rinse after steroids and care for the spacer:** if the inhaler contains **steroids**, rinse your mouth with water and spit it out to reduce side effects. Clean the spacer apart in warm water with detergent (like washing-up liquid) and **leave it to air-dry** to reduce static; store in a breathable cloth bag (never a plastic bag, which builds static), and replace the spacer at least **every year** (or sooner if rubber valves become stiff/brittle; Asthma + Lung UK).
 
 ## Pitfalls
-- Firing two puffs into the spacer simultaneously—particles collide and stick to the walls instead of reaching the lungs.
-- Wiping the inside of a plastic spacer dry with a cloth towel, creating electrostatic charge that cuts delivered dose.
+- Breathing in too fast (causing a small-volume spacer to whistle) or firing multiple puffs at once instead of waiting 1 minute and shaking between puffs.
+- Storing a spacer in a plastic bag or skipping air-drying—builds static that makes medicine stick to the spacer walls instead of reaching your lungs (Asthma + Lung UK).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).

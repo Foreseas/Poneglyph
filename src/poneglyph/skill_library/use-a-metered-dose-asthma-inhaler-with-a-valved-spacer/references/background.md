@@ -1,17 +1,16 @@
 # Use a metered-dose asthma inhaler with a valved spacer: background
 
 ## Notes
-Valved holding chambers slow down the high-velocity aerosol plume so larger droplets settle in the chamber rather than coating the back of the throat.
+Asthma + Lung UK notes that priming a new spacer (if required by its leaflet), air-drying after washing with warm soapy water, and storing it in a breathable cloth bag rather than a plastic bag all reduce static so more medicine reaches the lungs.
 
 ## Result format
-Correct single-puff pMDI + spacer administration with post-steroid mouth rinse and static-free spacer care.
+Correct single-puff pMDI + spacer administration (tidal or clinician-advised single-breath technique), 1-minute wait before any second puff, post-steroid mouth rinse, and static-free spacer care.
 
 ## Failure cases
-- Spacer whistles loudly during inhalation: slow your breath down so inhalation lasts a steady 3–5 seconds.
-- Rescue inhaler needed more often than prescribed or symptoms worsen rapidly: follow your written Asthma Action Plan and seek urgent medical care.
+- Spacer whistles during inhalation: slow your breath down (Asthma + Lung UK).
+- Symptoms worsen or rescue inhaler is not helping: follow your written Asthma Action Plan for when to call your provider or go to the emergency room (NHLBI).
 
 ## Sources
-- CDC — How to Use an Inhaler with a Spacer (Fact Sheet): https://www.cdc.gov/asthma/pdfs/Inhaler_Spacer_FactSheet.pdf#page=1
-- Asthma + Lung UK — Using a Spacer with Tidal Breathing: https://www.asthmaandlung.org.uk/living-with/inhaler-videos/spacer-tidal
-- NHLBI / NIH: Asthma Management & Inhaler Technique Resources (https://www.nhlbi.nih.gov/health/asthma/treatment-action-plan)
+- Asthma + Lung UK — How to use a pMDI inhaler with a spacer (tidal breathing): https://www.asthmaandlung.org.uk/living-with/inhaler-videos/spacer-tidal
 - Asthma + Lung UK — Spacers: https://www.asthmaandlung.org.uk/symptoms-tests-treatments/treatments/spacers
+- NHLBI (NIH) — Asthma Treatment and Action Plan: https://www.nhlbi.nih.gov/health/asthma/treatment-action-plan
