@@ -13,4 +13,4 @@ A sediment-flushed, fully refilled and air-bled storage water heater operating q
 ## Sources
 - A. O. Smith — How to Drain & Flush A Water Heater (residential guide): https://www.hotwater.com/info-center/how-to-drain-a-water-heater.html
 - U.S. CPSC — Avoiding Tap Water Scalds (Publication 5098, 03/2012): https://www.cpsc.gov/s3fs-public/5098.pdf
-- A. O. Smith — Commercial Gas Water Heaters Manual (100338496.pdf, pp. 42 & 61; commercial reference for refill-before-firing & flood warnings): https://assets.hotwater.com/damroot/Original/10017/100338496.pdf#page=61
+- A. O. Smith — Commercial Gas Water Heaters Manual (100338496.pdf, commercial reference: p. 42 for refill-before-firing, p. 61 for 6-month interval & flood warnings): https://assets.hotwater.com/damroot/Original/10017/100338496.pdf#page=61
