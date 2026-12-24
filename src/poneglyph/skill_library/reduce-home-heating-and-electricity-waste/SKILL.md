@@ -2,10 +2,10 @@
 name: reduce-home-heating-and-electricity-waste
 description: "use this when lowering residential heating and electricity bills without sacrificing comfort: measuring baseline consumption, targeting the biggest loads (space heating, hot water, always-on appliances), sealing drafts, optimizing thermostat schedules and prioritizing high-ROI low-cost fixes. Not for full architectural energy retrofits."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
-  basis: "Umweltbundesamt Energiesparen im Haushalt & Warmwasser (2025-01-22); Verbraucherzentrale Heizung 10 Tipps (2026-09-24); co2online Heizkosten sparen (2026-09-22); DVGW Legionellen Kompaktinfo (2025-02)"
-  not-checked: "examples were not executed; energy.gov/energysaver sub-articles returned 404 or generic pages when checked and were replaced; exact ~70-80% temperate-climate heating+hot-water share, <EUR 50 upgrade threshold, 30-40 C eco laundry, and old-freezer replacement breakeven vary by household/region/tariff"
+  basis: "Umweltbundesamt Energiesparen im Haushalt (2024-08-15) & Warmwasser (2025-01-22); Verbraucherzentrale Heizung 10 Tipps (2026-09-24); co2online Heizkosten sparen (2026-09-22); DVGW Legionellen Kompaktinfo (2025-02)"
+  not-checked: "examples were not executed; energy.gov/energysaver sub-articles returned 404 or generic pages when checked and were replaced; <EUR 50 upgrade threshold, 30-40 C eco laundry, and old-freezer replacement breakeven vary by household/region/tariff"
   resources: "references/background.md"
   tags: "household, energy, heating, electricity, savings, sustainability"
   example-task: "Audit a 3-room apartment's annual 3,200 kWh electricity and gas heating usage to find the top 5 zero- and low-cost savings."
