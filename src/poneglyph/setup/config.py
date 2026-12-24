@@ -3832,33 +3832,82 @@ def _toml10_strip_hash_comment(text: str) -> str:
     return text
 
 
-def _toml10_parse_quoted_command_value(raw: str) -> str | None:
-    raw = raw.strip()
-    if len(raw) < 2:
-        return None
-    if raw[0] == '"' and raw[-1] == '"':
-        chars: list[str] = []
-        index = 1
-        while index < len(raw) - 1:
-            char = raw[index]
-            if char == "\\":
-                if index + 1 >= len(raw) - 1:
-                    return None
-                nxt = raw[index + 1]
-                if nxt == "n":
-                    chars.append("\n")
-                elif nxt == "t":
-                    chars.append("\t")
-                else:
-                    chars.append(nxt)
-                index += 2
-                continue
+_TOML10_BASIC_ESCAPES = {
+    "b": "\x08",
+    "t": "\t",
+    "n": "\n",
+    "f": "\x0c",
+    "r": "\r",
+    '"': '"',
+    "\\": "\\",
+}
+
+
+def _toml10_malformed_escape() -> str:
+    return "malformed TOML: invalid escape sequence"
+
+
+def _toml10_read_hex_codepoint(
+    raw: str, start: int, digits: int, content_end: int
+) -> tuple[int | None, str | None]:
+    if start + digits > content_end:
+        return None, _toml10_malformed_escape()
+    chunk = raw[start : start + digits]
+    if len(chunk) != digits:
+        return None, _toml10_malformed_escape()
+    for char in chunk:
+        if char not in "0123456789abcdefABCDEF":
+            return None, _toml10_malformed_escape()
+    code = int(chunk, 16)
+    if 0xD800 <= code <= 0xDFFF or code > 0x10FFFF:
+        return None, _toml10_malformed_escape()
+    return code, None
+
+
+def _toml10_decode_basic_string_content(body: str) -> tuple[str | None, str | None]:
+    chars: list[str] = []
+    index = 0
+    end = len(body)
+    while index < end:
+        char = body[index]
+        if char != "\\":
             chars.append(char)
             index += 1
-        return "".join(chars)
+            continue
+        if index + 1 >= end:
+            return None, _toml10_malformed_escape()
+        nxt = body[index + 1]
+        if nxt in _TOML10_BASIC_ESCAPES:
+            chars.append(_TOML10_BASIC_ESCAPES[nxt])
+            index += 2
+            continue
+        if nxt == "u":
+            code, err = _toml10_read_hex_codepoint(body, index + 2, 4, end)
+            if err is not None:
+                return None, err
+            chars.append(chr(code))
+            index += 6
+            continue
+        if nxt == "U":
+            code, err = _toml10_read_hex_codepoint(body, index + 2, 8, end)
+            if err is not None:
+                return None, err
+            chars.append(chr(code))
+            index += 10
+            continue
+        return None, _toml10_malformed_escape()
+    return "".join(chars), None
+
+
+def _toml10_parse_quoted_command_value(raw: str) -> tuple[str | None, str | None]:
+    raw = raw.strip()
+    if len(raw) < 2:
+        return None, None
+    if raw[0] == '"' and raw[-1] == '"':
+        return _toml10_decode_basic_string_content(raw[1:-1])
     if raw[0] == "'" and raw[-1] == "'":
-        return raw[1:-1]
-    return None
+        return raw[1:-1], None
+    return None, None
 
 
 def _toml10_unclosed_table_header_error(
@@ -4031,7 +4080,9 @@ def _toml10_scan_line(
         if "=" in body:
             key, _, value = body.partition("=")
             if key.strip() == "command":
-                parsed = _toml10_parse_quoted_command_value(value)
+                parsed, parse_err = _toml10_parse_quoted_command_value(value)
+                if parse_err is not None:
+                    return depth, multiline, parse_err, section, command_assignment
                 if parsed is not None:
                     command_assignment = parsed
                 elif not value.strip():

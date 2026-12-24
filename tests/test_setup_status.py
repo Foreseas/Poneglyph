@@ -268,7 +268,71 @@ _CODEX_TOML_FIXTURES: tuple[tuple[str, tuple[bool, str | None, str | None]], ...
         '[ mcp_servers . poneglyph ]\ncommand = "x"\n',
         (True, "x", None),
     ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\u006f"\n',
+        (True, "o", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\u00e4"\n',
+        (True, "ä", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\U0001F600"\n',
+        (True, "😀", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "a\\tb\\nc\\f\\r\\"\\\\"\n',
+        (True, "a\tb\nc\x0c\r\"\\", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\b"\n',
+        (True, "\x08", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = 'a\\u006f'\n",
+        (True, "a\\u006f", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = 'a\\t'\n",
+        (True, "a\\t", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\q"\n',
+        (False, None, "malformed TOML: invalid escape sequence"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\uZZZZ"\n',
+        (False, None, "malformed TOML: invalid escape sequence"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\u12"\n',
+        (False, None, "malformed TOML: invalid escape sequence"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\uD800"\n',
+        (False, None, "malformed TOML: invalid escape sequence"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "\\U00110000"\n',
+        (False, None, "malformed TOML: invalid escape sequence"),
+    ),
 )
+
+
+def _assert_codex_toml_result(
+    testcase: unittest.TestCase,
+    result: tuple[bool, str | None, str | None],
+    expected: tuple[bool, str | None, str | None],
+) -> None:
+    found, command, error = result
+    exp_found, exp_command, exp_error = expected
+    if exp_error is not None and exp_error.startswith("malformed TOML: "):
+        testcase.assertFalse(found)
+        testcase.assertIsNone(command)
+        testcase.assertIsNotNone(error)
+        testcase.assertTrue(error.startswith("malformed TOML: "))
+        return
+    testcase.assertEqual(result, expected)
 
 
 class CodexTomlFallbackParserTests(unittest.TestCase):
@@ -281,18 +345,26 @@ class CodexTomlFallbackParserTests(unittest.TestCase):
     def test_codex_toml_fixtures(self) -> None:
         for index, (text, expected) in enumerate(_CODEX_TOML_FIXTURES):
             with self.subTest(index=index):
-                self.assertEqual(self.parse_fallback(text), expected)
+                _assert_codex_toml_result(self, self.parse_fallback(text), expected)
 
     def test_fallback_matches_tomllib_when_available(self) -> None:
         try:
             import tomllib  # noqa: F401
         except ModuleNotFoundError:
             self.skipTest("tomllib not available")
-        for index, (text, _expected) in enumerate(_CODEX_TOML_FIXTURES):
+        for index, (text, expected) in enumerate(_CODEX_TOML_FIXTURES):
             with self.subTest(index=index):
                 tomllib_result = setup_config._parse_codex_toml_command(text)
                 fallback_result = self.parse_fallback(text)
+                if (
+                    expected[2] is not None
+                    and expected[2].startswith("malformed TOML: ")
+                ):
+                    _assert_codex_toml_result(self, fallback_result, expected)
+                    _assert_codex_toml_result(self, tomllib_result, expected)
+                    continue
                 self.assertEqual(fallback_result, tomllib_result)
+                self.assertEqual(fallback_result, expected)
 
 
 if __name__ == "__main__":
