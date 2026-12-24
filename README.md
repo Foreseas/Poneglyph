@@ -172,12 +172,12 @@ Skills left out of the Gemini package are listed in `GEMINI_OMITTED` in
 `SKILL.md` and `index.md` of the package. At the moment the list is empty, so the Gemini
 package holds every library skill.
 
-**Gemini app: the earlier package was rejected.** In a test on 2026-12-24 the Gemini app
-rejected the earlier Gemini package, which listed raw URLs for the skill texts, in its
-security scan and gave no reason. Attaching that ZIP to a chat did not help either: in one
-test Gemini could not unpack it and answered without the catalog. The new self-contained
-Gemini package has not been uploaded or tested, and it is not known why the earlier one was
-rejected.
+**Gemini app: the package does not work there at the moment.** In tests on 2026-12-24 the Gemini app
+accepted neither version of the package. It rejected the earlier version, which listed raw URLs
+for the skill texts, in its security scan. It could not save the self-contained version, which
+was uploaded once. The app gave no reason in either case, so the cause is unknown. Attaching the
+earlier ZIP to a chat did not help either: in one test Gemini could not unpack it and answered
+without the catalog.
 
 **Claude: untested.** To try it, upload `dist/claude/poneglyph-skill.zip`: "Plugins" in the sidebar >
 Add > "Upload plugin". In the older sidebar the path is Customize > Skills > + > Create skill >

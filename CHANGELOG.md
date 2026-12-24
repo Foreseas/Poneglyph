@@ -12,7 +12,9 @@
   unchanged. Skills left out on purpose are listed with a reason in `GEMINI_OMITTED` and named
   in the package; the list is empty at the moment. The Claude package is unchanged. The Gemini
   app rejected the earlier package in its security scan in a test on 2026-12-24, without a
-  reason. The new self-contained package has not been uploaded or tested.
+  reason. The self-contained package was uploaded once on the same day; the app could not save it
+  and gave no reason. The cause is unknown. The package does not work in the Gemini app at the
+  moment.
 
 ### Fixed
 
