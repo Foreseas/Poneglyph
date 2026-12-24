@@ -9,8 +9,7 @@
   different program folder".
 - On Windows, the installer uses long path names, so a home or temporary folder given as an
   8.3 short name (for example `RUNNER~1`) no longer makes the install fail with "the installed
-  program does not start". `poneglyph uninstall` no longer fails on Windows because the
-  running `python.exe` of its own virtual environment cannot delete itself.
+  program does not start".
 - On Windows, the installer no longer reports "the installed program does not start"
   when the program folder path contains spaces.
 - On Windows, setup no longer reports "USERPROFILE and HOMEDRIVE/HOMEPATH resolve to
@@ -20,8 +19,9 @@
   header as an invalid configuration instead of "not configured".
 - On Windows, `poneglyph uninstall` no longer fails with "Access is denied" for the
   `python.exe` of its own virtual environment: the launcher runs the removal with the Python
-  outside the program folder.
-
+  outside the program folder and returns the exit code of the removal.
+- On Windows, the launcher reads the path of its Python relative to its own folder, so a
+  user name with umlauts no longer breaks the start of the program.
 - The skill file `poneglyph/SKILL.md` written by `tools/install.py` now quotes its `description`,
   which contains `: `, so the frontmatter is valid YAML. An update replaces the earlier unquoted file
   written by this installer; a file edited by the user stays as it is.

@@ -197,6 +197,39 @@ class TestInstall(InstallerTestCase):
         self.assertEqual(removed.returncode, 0, removed.stderr.decode(errors="replace"))
         self.assertEqual(snapshot(home), before)
 
+    def test_home_with_umlaut_space_and_ampersand(self) -> None:
+        special = self.tmp / "Jürgen Müller & Co"
+        self.home.rename(special)
+        self.home = special
+        for key in list(self.env):
+            self.env[key] = self.env[key].replace(str(self.tmp / "home"), str(special))
+        if os.name == "nt":
+            self.program = special / "AppData" / "Local" / "Poneglyph"
+        elif sys.platform == "darwin":
+            self.program = special / "Library" / "Application Support" / "Poneglyph"
+        else:
+            self.program = special / ".local" / "share" / "poneglyph"
+        self.agent(".grok")
+        before = snapshot(special)
+        self.install()
+        version = self.run_program("--version")
+        self.assertEqual(version.returncode, 0, version.stderr.decode(errors="replace"))
+        search = self.run_program("search", "password hashing", "--limit", "1")
+        self.assertEqual(search.returncode, 0, search.stderr.decode(errors="replace"))
+        skill = special / ".grok" / "skills" / "poneglyph" / "SKILL.md"
+        text = skill.read_text(encoding="utf-8")
+        self.assertTrue(any(str(item) in text for item in self.launcher_spellings()), text)
+        if os.name == "nt":
+            stored = (self.program / "bin" / "runtime.txt").read_text(encoding="utf-8").strip()
+            self.assertFalse(os.path.isabs(stored), stored)
+            self.assertTrue(stored.isascii(), stored)
+        self.install()
+        again = self.run_program("--version")
+        self.assertEqual(again.returncode, 0, again.stderr.decode(errors="replace"))
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode(errors="replace"))
+        self.assertEqual(snapshot(special), before)
+
     def test_codex_folder_gets_the_shared_agents_skill_folder(self) -> None:
         self.agent(".codex")
         self.install()

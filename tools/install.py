@@ -579,14 +579,41 @@ def create_venv(target: Path) -> Path | None:
     return python if python.exists() else None
 
 
+def console_safe_path(path: Path) -> str:
+    """Windows: an absolute path that cmd can read back in any console code page.
+
+    set /p reads the console code page, not UTF-8. If the path is not ASCII, use its
+    8.3 short name when that is ASCII; otherwise keep the path as it is."""
+    text = str(path)
+    if text.isascii():
+        return text
+    try:
+        import ctypes
+        buffer = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetShortPathNameW(text, buffer, len(buffer))
+    except (ImportError, AttributeError, OSError):
+        return text
+    if length and buffer.value.isascii():
+        return buffer.value
+    return text
+
+
 def write_launchers(root: Path, runtime: Path) -> None:
     bin_dir = root / "bin"
     bin_dir.mkdir(parents=True, exist_ok=True)
     (bin_dir / "launch.py").write_text(LAUNCH_PY, encoding="utf-8")
-    (bin_dir / "runtime.txt").write_text(str(runtime) + "\n", encoding="utf-8")
+    stored_runtime = str(runtime)
+    if os.name == "nt":
+        # Relative to bin (ASCII for the own virtual environment), so the launcher does not
+        # depend on the console code page when the path contains characters such as umlauts.
+        try:
+            stored_runtime = os.path.relpath(runtime, bin_dir)
+        except ValueError:  # different drive
+            stored_runtime = console_safe_path(runtime)
+    (bin_dir / "runtime.txt").write_text(stored_runtime + "\n", encoding="utf-8")
     base = Path(getattr(sys, "_base_executable", None) or sys.executable)
     if os.name == "nt" and base.is_file() and not _inside(base, root):
-        (bin_dir / "base-runtime.txt").write_text(str(base) + "\n", encoding="utf-8")
+        (bin_dir / "base-runtime.txt").write_text(console_safe_path(base) + "\n", encoding="utf-8")
     for name in ("poneglyph", "poneglyph-mcp"):
         cmd = bin_dir / f"{name}.cmd"
         cmd.write_bytes((
@@ -594,6 +621,7 @@ def write_launchers(root: Path, runtime: Path) -> None:
             "setlocal\r\n"
             "set \"PONEGLYPH_RUNTIME=\"\r\n"
             "if exist \"%~dp0runtime.txt\" set /p PONEGLYPH_RUNTIME=<\"%~dp0runtime.txt\"\r\n"
+            "if defined PONEGLYPH_RUNTIME if not \"%PONEGLYPH_RUNTIME:~1,1%\"==\":\" if not \"%PONEGLYPH_RUNTIME:~0,1%\"==\"\\\" set \"PONEGLYPH_RUNTIME=%~dp0%PONEGLYPH_RUNTIME%\"\r\n"
             + ("set \"PONEGLYPH_LAUNCH_MODE=mcp\"\r\n" if name.endswith("-mcp") else "")
             + ("if /i \"%~1\"==\"uninstall\" if exist \"%~dp0base-runtime.txt\" "
                "if exist \"%~dp0..\\install.py\" goto uninstall\r\n" if name == "poneglyph" else "")
@@ -844,6 +872,8 @@ def do_install(args: argparse.Namespace, env=None) -> int:
         versions_dir(root).mkdir(exist_ok=True)
         runtime_file = root / "bin" / "runtime.txt"
         previous_runtime = runtime_file.read_text(encoding="utf-8").strip() if runtime_file.is_file() else None
+        if previous_runtime and not os.path.isabs(previous_runtime):
+            previous_runtime = os.path.normpath(os.path.join(str(root / "bin"), previous_runtime))
         if previous is None:
             clean_versions(root, None)  # leftovers of an interrupted first install
         new_version, venv_python = stage_version(root, source)

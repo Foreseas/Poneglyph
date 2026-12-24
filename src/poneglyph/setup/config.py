@@ -3808,12 +3808,55 @@ def _parse_codex_toml_command(text: str) -> tuple[bool, str | None, str | None]:
         return True, cmd.strip() if isinstance(cmd, str) and cmd.strip() else None, None
 
     # Minimal section scanner for Python 3.10
+    # Only a line that starts a table header outside arrays and strings and does not
+    # close it on the same line is reported; anything less certain is left alone.
+    depth = 0
+    multiline = None
     for raw_line in text.splitlines():
-        line = raw_line.split("#", 1)[0].strip()
-        if line.startswith("[") and not line.endswith("]"):
-            return False, None, f"malformed TOML: unclosed table header {line!r}"
-        if line.count('[') != line.count(']') and line.startswith("["):
-            return False, None, f"malformed TOML: unclosed table header {line!r}"
+        if multiline:
+            if multiline in raw_line:
+                multiline = None
+            continue
+        for triple in ('"' * 3, "'" * 3):
+            if raw_line.count(triple) % 2 == 1:
+                multiline = triple
+        if multiline:
+            before = raw_line[:raw_line.index(multiline)]
+            if before.strip():
+                continue
+            continue
+        stripped = raw_line.strip()
+        if depth == 0 and stripped.startswith("["):
+            body = stripped[2:] if stripped.startswith("[[") else stripped[1:]
+            quote = None
+            closed = False
+            for char in body:
+                if quote:
+                    if char == quote:
+                        quote = None
+                elif char in (chr(39), chr(34)):
+                    quote = char
+                elif char == "]":
+                    closed = True
+                    break
+                elif char == "[":
+                    break
+            if not closed:
+                return False, None, f"malformed TOML: unclosed table header {stripped!r}"
+            continue
+        quote = None
+        for char in stripped:
+            if quote:
+                if char == quote:
+                    quote = None
+            elif char in (chr(39), chr(34)):
+                quote = char
+            elif char == "#":
+                break
+            elif char == "[":
+                depth += 1
+            elif char == "]":
+                depth = max(0, depth - 1)
     in_section = False
     found = False
     for raw_line in text.splitlines():

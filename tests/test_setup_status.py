@@ -159,5 +159,28 @@ class SetupStatusTests(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 2)
 
 
+class CodexTomlFallbackParserTests(unittest.TestCase):
+    """The Python 3.10 scanner (no tomllib) must not call valid configs malformed."""
+
+    def parse(self, text: str):
+        with patch.dict(sys.modules, {"tomllib": None}):
+            return setup_config._parse_codex_toml_command(text)
+
+    def test_nested_array_lines_are_not_table_headers(self) -> None:
+        text = 'notify = [\n  ["a", "b"],\n]\n[mcp_servers.poneglyph]\ncommand = "x"\n'
+        self.assertEqual(self.parse(text), (True, "x", None))
+
+    def test_hash_inside_quoted_table_name(self) -> None:
+        text = '[mcp_servers."a#b"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n'
+        self.assertEqual(self.parse(text), (True, "x", None))
+
+    def test_unclosed_table_header_is_malformed(self) -> None:
+        text = "[mcp_servers.poneglyph\nbroken = [\n"
+        found, command, error = self.parse(text)
+        self.assertFalse(found)
+        self.assertIsNotNone(error)
+        self.assertIn("unclosed table header", error)
+
+
 if __name__ == "__main__":
     unittest.main()

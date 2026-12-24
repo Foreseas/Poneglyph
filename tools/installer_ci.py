@@ -167,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     check = Check()
     base = Path(tempfile.mkdtemp(prefix="poneglyph-installer-ci-"))
-    home = base / "home with spaces"  # spaces in the path must work too
+    home = base / "Jürgen Müller & Co"  # umlaut, space and ampersand in the path must work too
     try:
         for folder in (".grok", ".claude/skills/other-skill", ".agents"):
             (home / folder).mkdir(parents=True, exist_ok=True)
