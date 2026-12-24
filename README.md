@@ -143,21 +143,41 @@ python3 tools/build_browser_skill.py            # writes dist/claude/ and dist/g
 python3 tools/build_browser_skill.py --target gemini --out-dir /tmp/pkg
 ```
 
-Claude and the Gemini app want different ZIP layouts, so there are two files with the same
+Claude and the Gemini app want different ZIP layouts, and the two packages have different
 content. `--target claude` puts the files in one top folder `poneglyph/`, `--target gemini`
 puts `SKILL.md` at the ZIP root. Without `--target` the script writes both. It uses only
-Python's standard library and only files committed to git.
+Python's standard library and only files committed to git. The same input gives the same ZIP
+bytes. The script checks the result against the upload limits and stops with an error if one
+is broken.
 
-The package holds a `SKILL.md` with short instructions, a catalog of all library skills split
-by topic (name, short description, status and the full raw URL of each skill; a skill can be
-in two topics), an index with one line per topic, and a list of all skill names by topic, the full
-text of the skills marked `verified`, and the MIT license as `LICENSE.md`. The same input gives the
-same ZIP bytes. The script checks the result against the upload limits and stops with an error
-if one is broken.
+**Claude package** (`dist/claude/poneglyph-skill.zip`): a `SKILL.md` with short instructions,
+a catalog of all library skills split by topic (name, short description, status and the full
+raw URL of each skill; a skill can be in two topics), an index with one line per topic, a list
+of all skill names by topic, the full text of the skills marked `verified`, and the MIT license
+as `LICENSE.md`.
 
-**Gemini app: does not work at the moment.** In a test on 2026-12-24 the Gemini app rejected
-`dist/gemini/poneglyph-skill.zip` in its security scan and gave no reason. Attaching the ZIP to a
-chat does not help either: in one test Gemini could not unpack it and answered without the catalog.
+**Gemini package** (`dist/gemini/poneglyph-skill.zip`): self-contained. It holds a `SKILL.md`
+with short instructions, an overview `index.md`, index parts that list every included skill
+in alphabetical order with its status and the file and heading of its full text, topic files
+under `skills/` with the full text of each included skill and of its reference files, and the
+MIT license as `LICENSE.md`. Several skills share one topic file. The skill texts, their
+frontmatter and the reference files are copied unchanged from the library; the package only
+adds headings, status lines and markers around them. Nothing in the generated parts tells the
+reader to load anything from the web; links inside the skill texts stay as they are, as
+evidence. Relative links in a skill to its reference files are not separate files in the
+package; the note at each skill says where the text of those files is.
+
+Skills left out of the Gemini package are listed in `GEMINI_OMITTED` in
+`tools/build_browser_skill.py`, each with a short reason, and named with that reason in
+`SKILL.md` and `index.md` of the package. At the moment the list is empty, so the Gemini
+package holds every library skill.
+
+**Gemini app: the earlier package was rejected.** In a test on 2026-12-24 the Gemini app
+rejected the earlier Gemini package, which listed raw URLs for the skill texts, in its
+security scan and gave no reason. Attaching that ZIP to a chat did not help either: in one
+test Gemini could not unpack it and answered without the catalog. The new self-contained
+Gemini package has not been uploaded or tested, and it is not known why the earlier one was
+rejected.
 
 **Claude: untested.** To try it, upload `dist/claude/poneglyph-skill.zip`: "Plugins" in the sidebar >
 Add > "Upload plugin". In the older sidebar the path is Customize > Skills > + > Create skill >

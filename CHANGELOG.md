@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Changed
+
+- Browser skill package: the Gemini package built by `tools/build_browser_skill.py --target gemini`
+  is now self-contained. It holds the full text of every included library skill and of its
+  reference files in topic files under `skills/`, plus an overview `index.md` and index parts
+  that name the file and heading of each skill and show its status. The generated parts no
+  longer list raw URLs or tell the reader to fetch skill texts. Skill texts are copied
+  unchanged. Skills left out on purpose are listed with a reason in `GEMINI_OMITTED` and named
+  in the package; the list is empty at the moment. The Claude package is unchanged. The Gemini
+  app rejected the earlier package in its security scan in a test on 2026-12-24, without a
+  reason. The new self-contained package has not been uploaded or tested.
+
 ### Fixed
 
 - `poneglyph uninstall` works when the home folder is reached through a symbolic link

@@ -67,6 +67,10 @@ def catalog_entries_by_file(entries: dict[str, bytes], prefix: str) -> dict[str,
     return by_file
 
 
+def claude_entries(test) -> dict[str, bytes]:
+    return {n[len("poneglyph/"):]: v for n, v in test.built["claude"][1].items()}
+
+
 def git_bytes(path: str) -> bytes:
     return subprocess.run(["git", "-C", str(REPO), "show", f"HEAD:{path}"], check=True, capture_output=True).stdout
 
@@ -93,14 +97,22 @@ class BrowserSkillTests(unittest.TestCase):
                     assert "SKILL.md" in entries
                     assert not any(n.startswith("poneglyph/") for n in entries)
                     tops = {n.split("/")[0] for n in entries}
-                assert tops <= {"SKILL.md", "catalog", "verified", "LICENSE.md"}
-                assert prefix + "catalog/index.md" in entries
+                if target == "claude":
+                    assert tops <= {"SKILL.md", "catalog", "verified", "LICENSE.md"}
+                    assert prefix + "catalog/index.md" in entries
+                else:
+                    assert tops <= {"SKILL.md", "index.md", "index", "skills", "LICENSE.md"}
+                    assert "index.md" in entries
                 assert prefix + "LICENSE.md" in entries
                 assert entries[prefix + "LICENSE.md"] == (REPO / "LICENSE").read_bytes()
 
-    def test_same_content_for_both_targets(self):
-        claude = {n[len("poneglyph/"):]: v for n, v in self.built["claude"][1].items()}
-        assert claude == self.built["gemini"][1]
+    def test_claude_keeps_the_catalog_layout_and_gemini_is_self_contained(self):
+        claude = {n[len("poneglyph/"):] for n in self.built["claude"][1]}
+        gemini = set(self.built["gemini"][1])
+        assert "catalog/index.md" in claude and "catalog/names.md" in claude
+        assert not any(n.startswith("skills/") for n in claude)
+        assert "index.md" in gemini and any(n.startswith("skills/") for n in gemini)
+        assert not any(n.startswith("catalog/") or n.startswith("verified/") for n in gemini)
 
     def test_limits(self):
         for target in bbs.TARGETS:
@@ -136,7 +148,7 @@ class BrowserSkillTests(unittest.TestCase):
     def test_every_library_skill_at_least_once_and_never_twice_in_one_file(self):
         names = library_names()
         assert len(names) > 1000
-        for target, prefix in (("claude", "poneglyph/"), ("gemini", "")):
+        for target, prefix in (("claude", "poneglyph/"),):
             by_file = catalog_entries_by_file(self.built[target][1], prefix)
             listed = {n for names_in_file in by_file.values() for n in names_in_file}
             assert listed == names
@@ -147,7 +159,7 @@ class BrowserSkillTests(unittest.TestCase):
             assert max(per_skill.values()) <= 2
 
     def test_other_is_small_and_catalog_files_are_not_large(self):
-        entries = self.built["gemini"][1]
+        entries = claude_entries(self)
         by_file = catalog_entries_by_file(entries, "")
         other = {n for rel, names_in_file in by_file.items()
                  if rel == "catalog/other.md" or rel.startswith("catalog/other-") for n in names_in_file}
@@ -159,7 +171,7 @@ class BrowserSkillTests(unittest.TestCase):
             assert len(self.built[target][1]) <= 100
 
     def test_index_lists_topics_with_description_and_count(self):
-        entries = self.built["gemini"][1]
+        entries = claude_entries(self)
         index = entries["catalog/index.md"].decode("utf-8")
         assert f"{len(library_names())} different skills" in index
         by_file = catalog_entries_by_file(entries, "")
@@ -175,14 +187,14 @@ class BrowserSkillTests(unittest.TestCase):
                 assert desc in index, topic
 
     def test_names_file_lists_every_skill_name(self):
-        entries = self.built["gemini"][1]
+        entries = claude_entries(self)
         text = entries["catalog/names.md"].decode("utf-8")
         listed = {line.strip() for line in text.splitlines() if re.fullmatch(r"[a-z0-9-]+", line.strip())}
         assert listed == library_names()
         assert "**" not in text and "https://raw.githubusercontent.com/Foreseas/Poneglyph/main/src/poneglyph/skill_library/<name>/SKILL.md" in text
 
     def test_large_topic_is_split_by_subtopic(self):
-        _, entries, skills = bbs.build(REPO, "gemini")
+        _, entries, skills = bbs.build(REPO, "claude")
         bbs.assign_topics(skills)
         files = bbs.plan_catalog(skills, limit=20 * 1024)
         assert len(files) > len({f.topic for f in files})
@@ -194,7 +206,7 @@ class BrowserSkillTests(unittest.TestCase):
         assert set(listed) == {s.name for s in skills}
 
     def test_skill_md_offers_grep_and_index_routes(self):
-        text = self.built["gemini"][1]["SKILL.md"].decode("utf-8")
+        text = self.built["claude"][1]["poneglyph/SKILL.md"].decode("utf-8")
         assert "grep -rhi -A1" in text and "catalog/" in text
         assert "catalog/index.md" in text and "catalog/names.md" in text
         assert "## Topics" not in text
@@ -204,12 +216,12 @@ class BrowserSkillTests(unittest.TestCase):
 
     def test_every_url_maps_to_a_tracked_file(self):
         tracked = set(git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines())
-        for name, _, url in catalog_entries(self.built["gemini"][1], ""):
+        for name, _, url in catalog_entries(claude_entries(self), ""):
             assert url == f"{RAW_BASE}{name}/SKILL.md"
             assert url[len("https://raw.githubusercontent.com/Foreseas/Poneglyph/main/"):] in tracked
 
     def test_status_labels_match_the_library(self):
-        listed = catalog_entries(self.built["gemini"][1], "")
+        listed = catalog_entries(claude_entries(self), "")
         content = bbs.head_files(REPO, sorted({f"{LIBRARY}/{name}/SKILL.md" for name, _, _ in listed}))
         for name, status, _ in listed:
             text = content[f"{LIBRARY}/{name}/SKILL.md"].decode("utf-8")
@@ -219,7 +231,7 @@ class BrowserSkillTests(unittest.TestCase):
             assert status == expected, name
 
     def test_verified_skills_included_in_full(self):
-        entries = self.built["gemini"][1]
+        entries = claude_entries(self)
         verified = {n for n, s, _ in catalog_entries(entries, "") if s == "verified"}
         assert verified
         included = {n[len("verified/"):].split("/")[0] for n in entries if n.startswith("verified/")}
@@ -244,7 +256,7 @@ class BrowserSkillTests(unittest.TestCase):
         assert runs[0] == runs[1]
 
     def test_nothing_outside_allowed_content(self):
-        entries = self.built["gemini"][1]
+        entries = claude_entries(self)
         tracked = set(git(REPO, "ls-tree", "-r", "--name-only", "HEAD").splitlines())
         verified = {n for n, s, _ in catalog_entries(entries, "") if s == "verified"}
         for name, data in entries.items():
@@ -283,7 +295,8 @@ class BrowserSkillTests(unittest.TestCase):
         (lib / "alpha-skill" / "notes.txt").write_text("untracked", encoding="utf-8")
         # An uncommitted edit to a tracked file must not get in either.
         (lib / "beta-skill" / "SKILL.md").write_text("---\nname: beta-skill\ndescription: CHANGED\n---\n", encoding="utf-8")
-        _, entries, skills = bbs.build(repo, "gemini")
+        _, entries, skills = bbs.build(repo, "claude")
+        entries = {n[len("poneglyph/"):]: v for n, v in entries.items()}
         names = {n for n, _, _ in catalog_entries(entries, "")}
         assert names == {"alpha-skill", "beta-skill"}
         catalog = b"".join(v for k, v in entries.items() if k.startswith("catalog/"))
@@ -297,14 +310,268 @@ class BrowserSkillTests(unittest.TestCase):
                             capture_output=True, encoding="utf-8", errors="replace")
         assert ok.returncode == 0, ok.stderr
         bad = subprocess.run([sys.executable, str(SCRIPT), "--target", "gemini", "--out-dir", str(tmp_path / "bad"),
-                              "--max-files", "10"], capture_output=True, encoding="utf-8", errors="replace")
+                              "--max-files", "3"], capture_output=True, encoding="utf-8", errors="replace")
         assert bad.returncode != 0
-        assert "limit is 10" in bad.stderr
+        assert "limit is 3" in bad.stderr
         assert not (tmp_path / "bad" / "poneglyph-skill.zip").exists()
 
     def test_dist_is_git_ignored(self):
         r = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", "dist/claude/poneglyph-skill.zip"])
         assert r.returncode == 0
+
+
+# ---------------------------------------------------------------- gemini: self-contained package
+
+LIB_PREFIX = LIBRARY + "/"
+
+
+def library_files() -> dict[str, list[str]]:
+    """Skill name -> tracked files of that skill at HEAD."""
+    out: dict[str, list[str]] = {}
+    for path in git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines():
+        rest = path[len(LIB_PREFIX):]
+        if "/" in rest:
+            out.setdefault(rest.split("/")[0], []).append(path)
+    return {n: sorted(p) for n, p in out.items() if f"{LIB_PREFIX}{n}/SKILL.md" in p}
+
+
+def split_frontmatter(data: bytes) -> tuple[bytes, bytes]:
+    lines = data.split(b"\n")
+    for i in range(1, len(lines)):
+        if lines[i] == b"---":
+            head = b"\n".join(lines[: i + 1]) + b"\n"
+            return head, data[len(head):]
+    return b"", data
+
+
+def raw_status(skill_md: bytes) -> str:
+    front, _ = split_frontmatter(skill_md)
+    m = re.search(rb'^  status:\s*"?([^"\n]*?)"?\s*$', front, re.M)
+    if not m or not m.group(1).strip():
+        return "no status"
+    return m.group(1).decode("utf-8").strip()
+
+
+def marked(text: str, begin: str, end: str) -> bytes | None:
+    i = text.find(begin + "\n")
+    if i < 0:
+        return None
+    i += len(begin) + 1
+    j = text.find("\n" + end, i)
+    if j < 0:
+        return None
+    return text[i:j + 1].encode("utf-8")
+
+
+INDEX_LINE = re.compile(r'^- (\S+) \(([^)]+)\): `([^`]+)`, heading "([^"]+)"\.')
+
+
+class GeminiSelfContainedTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data, cls.entries, cls.skills = bbs.build(REPO, "gemini")
+        cls.library = library_files()
+
+    def skill_blocks(self) -> dict[str, tuple[str, str]]:
+        """Skill name -> (file, block text from its heading to the next skill heading)."""
+        blocks: dict[str, tuple[str, str]] = {}
+        self.block_counts: Counter = Counter()
+        for name in sorted(self.entries):
+            if not name.startswith("skills/"):
+                continue
+            text = self.entries[name].decode("utf-8")
+            for part in re.split(r"^## Skill: ", text, flags=re.M)[1:]:
+                skill = part.split("\n", 1)[0].strip()
+                self.block_counts[skill] += 1
+                blocks[skill] = (name, part)
+        return blocks
+
+    def index_lines(self) -> list[tuple[str, str, str, str]]:
+        found = []
+        for name in sorted(self.entries):
+            if name.startswith("index/"):
+                for line in self.entries[name].decode("utf-8").split("\n"):
+                    m = INDEX_LINE.match(line)
+                    if m:
+                        found.append(m.groups())
+        return found
+
+    def omitted_names(self) -> set[str]:
+        return {name for name, _ in bbs.GEMINI_OMITTED}
+
+    def test_layout_and_limits(self):
+        for required in ("SKILL.md", "index.md", "LICENSE.md"):
+            assert required in self.entries
+        assert len(self.entries) <= 100
+        assert all(n.endswith(".md") for n in self.entries)
+        assert all(b"\r" not in v for v in self.entries.values())
+        assert self.entries["LICENSE.md"] == git_bytes("LICENSE")
+        sizes = [len(v) for n, v in self.entries.items() if n.startswith("skills/")]
+        assert sizes and max(sizes) <= 100 * 1024
+
+    def test_every_included_skill_once_in_full_and_byte_identical(self):
+        blocks = self.skill_blocks()
+        included = set(self.library) - self.omitted_names()
+        assert set(blocks) == included
+        assert all(c == 1 for c in self.block_counts.values())
+        assert len(included) + len(self.omitted_names()) == len(self.library)
+        refs_checked = 0
+        for skill, (_, block) in blocks.items():
+            skill_md = git_bytes(f"{LIB_PREFIX}{skill}/SKILL.md")
+            front, body = split_frontmatter(skill_md)
+            got = marked(block, f"<!-- BEGIN SKILL TEXT: {skill} -->", f"<!-- END SKILL TEXT: {skill} -->")
+            assert got == body, skill
+            assert front in block.encode("utf-8"), skill
+            for p in self.library[skill]:
+                if p == f"{LIB_PREFIX}{skill}/SKILL.md":
+                    continue
+                rel = p[len(f"{LIB_PREFIX}{skill}/"):]
+                got = marked(block, f"<!-- BEGIN REFERENCE FILE: {skill}/{rel} -->",
+                             f"<!-- END REFERENCE FILE: {skill}/{rel} -->")
+                assert got == git_bytes(p), p
+                assert f"### Reference file: {skill}/{rel}\n" in block, p
+                refs_checked += 1
+        assert refs_checked > 0
+
+    def test_index_points_to_every_included_skill(self):
+        blocks = self.skill_blocks()
+        lines = self.index_lines()
+        names = [n for n, _, _, _ in lines]
+        assert len(names) == len(set(names))
+        assert set(names) == set(blocks)
+        for skill, _, path, heading in lines:
+            assert path in self.entries, skill
+            assert heading == f"Skill: {skill}"
+            assert blocks[skill][0] == path, skill
+            assert f"\n## {heading}\n" in "\n" + self.entries[path].decode("utf-8"), skill
+        overview = self.entries["index.md"].decode("utf-8")
+        for name in self.entries:
+            if name.startswith("index/") or name.startswith("skills/"):
+                assert f"`{name}`" in overview, name
+
+    def test_status_is_shown_unchanged_in_index_and_at_the_skill(self):
+        blocks = self.skill_blocks()
+        index_status = {n: s for n, s, _, _ in self.index_lines()}
+        seen = Counter()
+        for skill, (_, block) in blocks.items():
+            expected = raw_status(git_bytes(f"{LIB_PREFIX}{skill}/SKILL.md"))
+            m = re.match(r"\S+\n\n- Status: ([^\n]+)\n", block)
+            assert m, skill
+            assert m.group(1) == expected, skill
+            assert index_status[skill] == expected, skill
+            seen[expected] += 1
+        assert set(seen) <= {"verified", "partial", "unverified", "no status"}
+        assert seen["no status"] > 0 and seen["verified"] > 0
+
+    def test_reference_files_and_relative_links_are_explained(self):
+        for skill, (_, block) in self.skill_blocks().items():
+            refs = [p for p in self.library[skill] if p != f"{LIB_PREFIX}{skill}/SKILL.md"]
+            if refs:
+                assert "they are not separate files in this package" in block, skill
+            else:
+                assert "- Reference files of this skill: none." in block, skill
+
+    def generated_text(self) -> dict[str, str]:
+        out = {}
+        for name, data in self.entries.items():
+            if name == "LICENSE.md":
+                continue
+            text = data.decode("utf-8")
+            if name.startswith("skills/"):
+                text = re.sub(r"<!-- BEGIN (SKILL TEXT|REFERENCE FILE): [^>]+-->\n.*?\n<!-- END \1: [^>]+-->",
+                              "", text, flags=re.S)
+                text = re.sub(r"````markdown\n.*?\n````\n", "", text, flags=re.S)
+            if name.startswith("index/"):
+                text = "\n".join(INDEX_LINE.match(ln).group(0) if INDEX_LINE.match(ln) else ln
+                                  for ln in text.split("\n"))
+            out[name] = text
+        return out
+
+    def test_generated_parts_have_no_external_address_or_fetch_instruction(self):
+        generated = self.generated_text()
+        assert any(n.startswith("skills/") for n in generated)
+        for name, text in generated.items():
+            assert not re.search(r"https?://|www\.|githubusercontent", text, re.I), name
+            assert not re.search(r"\b(fetch|download|retrieve)\w*\s+(the|its|their)\b", text, re.I), name
+            assert "raw url" not in text.lower(), name
+        skill_md = self.entries["SKILL.md"].decode("utf-8")
+        assert "self-contained" in skill_md
+        desc = json.loads(skill_md.splitlines()[2].split(":", 1)[1].strip())
+        assert "self-contained" in desc and "full text" in desc
+
+    def test_omitted_skills_exist_and_are_listed_with_a_reason(self):
+        for name, reason in bbs.GEMINI_OMITTED:
+            assert name in self.library, name
+            assert reason.strip(), name
+            for fname in ("SKILL.md", "index.md"):
+                assert f"- {name}: {reason}" in self.entries[fname].decode("utf-8"), (name, fname)
+        if not bbs.GEMINI_OMITTED:
+            assert "No skill was left out" in self.entries["index.md"].decode("utf-8")
+
+    def test_omitted_skill_is_named_in_the_package_and_not_included(self):
+        victim = sorted(self.library)[0]
+        _, entries, _ = bbs.build(REPO, "gemini", omitted=((victim, "test reason"),))
+        blocks = [n for n in entries if n.startswith("skills/")
+                  and f"\n## Skill: {victim}\n" in entries[n].decode("utf-8")]
+        assert blocks == []
+        index = b"".join(v for n, v in entries.items() if n.startswith("index/")).decode("utf-8")
+        assert f"\n- {victim} (" not in index
+        for fname in ("SKILL.md", "index.md"):
+            assert f"- {victim}: test reason" in entries[fname].decode("utf-8")
+
+    def test_unknown_omitted_name_fails(self):
+        with self.assertRaises(bbs.BuildError) as ctx:
+            bbs.build(REPO, "gemini", omitted=(("no-such-skill-in-the-library", "gone"),))
+        assert "not in the library" in str(ctx.exception)
+        with self.assertRaises(bbs.BuildError):
+            bbs.build(REPO, "gemini", omitted=((sorted(self.library)[0], "  "),))
+
+    def test_file_limit_is_enforced(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        tmp = Path(folder.name)
+        bad = subprocess.run([sys.executable, str(SCRIPT), "--target", "gemini", "--out-dir", str(tmp),
+                              "--max-files", "3"], capture_output=True, encoding="utf-8", errors="replace",
+                             timeout=300)
+        assert bad.returncode == 1, bad.stderr
+        assert "limit is 3" in bad.stderr
+        assert not (tmp / "poneglyph-skill.zip").exists()
+        entries = dict(self.entries)
+        for i in range(101 - len(entries)):
+            entries[f"skills/extra-{i:03d}.md"] = b"extra\n"
+        assert len(entries) == 101
+        problems = bbs.validate_gemini(bbs.write_zip(entries), REPO, self.skills)
+        assert any("101 files, limit is 100" in p for p in problems), problems
+
+    def test_changed_skill_text_is_detected(self):
+        entries = dict(self.entries)
+        target = sorted(n for n in entries if n.startswith("skills/"))[0]
+        text = entries[target]
+        i = text.index(b"<!-- BEGIN SKILL TEXT: ")
+        j = text.index(b"\n", i) + 1
+        entries[target] = text[:j] + b"changed " + text[j:]
+        problems = bbs.validate_gemini(bbs.write_zip(entries), REPO, self.skills)
+        assert any("skill text differs" in p for p in problems), problems
+
+    def test_generated_fetch_instruction_or_raw_url_is_detected(self):
+        for injected in (b"\nFor every other skill, fetch the full raw URL printed in the entry.\n",
+                         b"\nhttps://raw.githubusercontent.com/Foreseas/Poneglyph/main/x/SKILL.md\n"):
+            for fname in ("SKILL.md", "index.md"):
+                entries = dict(self.entries)
+                entries[fname] = entries[fname] + injected
+                problems = bbs.validate_gemini(bbs.write_zip(entries), REPO, self.skills)
+                assert any("generated text mentions" in p for p in problems), (fname, injected, problems)
+
+    def test_upgraded_status_is_detected(self):
+        entries = dict(self.entries)
+        lines = self.index_lines()
+        victim, old = next((n, s) for n, s, _, _ in lines if s != "verified")
+        for name in list(entries):
+            if name.startswith("index/"):
+                entries[name] = entries[name].replace(f"- {victim} ({old}): ".encode(),
+                                                      f"- {victim} (verified): ".encode())
+        problems = bbs.validate_gemini(bbs.write_zip(entries), REPO, self.skills)
+        assert any("index status" in p for p in problems), problems
 
 
 if __name__ == "__main__":
