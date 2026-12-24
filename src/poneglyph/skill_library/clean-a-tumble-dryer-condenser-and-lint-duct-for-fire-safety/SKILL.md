@@ -1,11 +1,11 @@
 ---
 name: clean-a-tumble-dryer-condenser-and-lint-duct-for-fire-safety
-description: "use this when a vented, condenser, or heat-pump tumble dryer takes longer to dry, overheats, or has not had its condenser coils, moisture sensor bars, and exhaust duct cleared of flammable lint. Not for gas-line or heating-element electrical repairs."
+description: "use this when a vented or removable-condenser tumble dryer takes longer to dry, overheats, or has not had its condenser, moisture sensor bars, and exhaust duct cleared of flammable lint. Not for heat-pump dryers (see clean-and-maintain-heat-pump-tumble-dryers) or gas-line/electrical repairs."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "USFA Clothes Dryer Fire Safety Flyer PDF; NFPA Clothes Dryer Safety Tip Sheet & Research page; Bosch Home Appliances dryer cleaning support (non-self-cleaning condensers)"
-  not-checked: "examples were not executed; previous NFPA URL (/home-fire-safety/clothes-dryers) returned 404 and was replaced; NFPA tip-sheet graphic/PDF full body was not parsed; fabric-softener water-pool test, annual duct-brush interval, and vinyl/foil hose specifics reflect general fire-safety practice"
+  not-checked: "examples were not executed; previous NFPA URL (/home-fire-safety/clothes-dryers) returned 404 and was replaced; NFPA tip-sheet graphic/PDF full body was not parsed; fabric-softener water-pool test, 1-3 month condenser range (Bosch specifies monthly), and vinyl/foil hose specifics reflect general fire-safety practice"
   resources: "references/background.md"
   tags: "household, appliances, fire-safety, laundry, maintenance, energy"
   example-task: "Clear lint from a vented dryer's screen, rear rigid metal exhaust duct, and outdoor flapper hood to restore airflow and lower fire risk."

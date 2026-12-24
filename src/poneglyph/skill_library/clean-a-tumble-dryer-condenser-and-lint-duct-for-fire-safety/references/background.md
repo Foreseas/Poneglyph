@@ -13,5 +13,5 @@ A fire-safe, high-airflow tumble dryer with clean filters, unobstructed condense
 ## Sources
 - [U.S. Fire Administration (USFA): Clothes Dryer Fire Safety Flyer (PDF)](https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf)
 - [NFPA: Clothes Dryer Safety Tip Sheet](https://www.nfpa.org/downloadable-resources/safety-tip-sheets/clothes-dryer-safety-tip-sheet)
-- [NFPA Research: Home Fires Involving Clothes Dryers and Washing Machines](https://www.nfpa.org/News-and-Research/Data-research-and-tools/US-Fire-Problem/Home-fires-involving-clothes-dryers-and-washing-machines)
+- [NFPA Research: Home Fires Involving Clothes Dryers and Washing Machines](https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-fires-involving-clothes-dryers-and-washing-machines)
 - [Bosch Home Appliances: How to clean your tumble dryer](https://www.bosch-home.com/kw/en/customer-service/get-support/support-dryers-seo-update)
