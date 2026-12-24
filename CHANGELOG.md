@@ -34,7 +34,9 @@
   all library skills by topic with full raw URLs, the full text of the `verified` skills, and the
   license. Topics come from a fixed topic table; a skill can be in two topics, and a list of all
   skill names by topic helps when the topic is unclear. The build is reproducible and checks the
-  upload limits. Upload and use in a browser chat were not tested.
+  upload limits. Use the ZIP in the app's skill upload, not as a chat attachment (one Gemini test
+  accepted the attachment but could not unpack it). Skill upload remains untested. One raw GitHub
+  skill URL opened in a Gemini app chat was quoted correctly; Claude was not tested.
 
 - One-sentence setup: `tools/install.py` installs Poneglyph in its own folder with its own virtual
   environment, without pip, pipx, uv or git, and writes one skill file `poneglyph/SKILL.md` into the

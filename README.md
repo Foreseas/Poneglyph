@@ -157,9 +157,11 @@ if one is broken.
 
 Upload `dist/claude/poneglyph-skill.zip` in Claude: "Plugins" in the sidebar > Add >
 "Upload plugin". In the older sidebar the path is Customize > Skills > + > Create skill >
-"Upload a skill". Upload `dist/gemini/poneglyph-skill.zip` in the Gemini app under Skills. The upload
-and the use in a browser chat were not tested, and it is not known whether these chats can fetch the raw
-GitHub URLs.
+"Upload a skill". Upload `dist/gemini/poneglyph-skill.zip` in the Gemini app under Skills. Put the ZIP
+in each app's skill upload, not in the chat as an attachment. In one Gemini app test the chat accepted
+the ZIP as an attachment but could not unpack it and answered without the catalog. The skill upload
+itself is still untested. In one Gemini app test in a normal chat, one raw GitHub URL for one skill
+opened and was quoted correctly; Claude was not tested.
 
 ## Other ways to install
 
