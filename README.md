@@ -133,6 +133,32 @@ again and uninstalls, then checks that the home folder is the same as before. No
 
 Cursor was not tested.
 
+## AI in the browser
+
+For AI chats that cannot run commands, such as Claude in the browser or the Gemini app,
+`tools/build_browser_skill.py` builds one skill package, `poneglyph-skill.zip`:
+
+```sh
+python3 tools/build_browser_skill.py            # writes dist/claude/ and dist/gemini/
+python3 tools/build_browser_skill.py --target gemini --out-dir /tmp/pkg
+```
+
+Claude and the Gemini app want different ZIP layouts, so there are two files with the same
+content. `--target claude` puts the files in one top folder `poneglyph/`, `--target gemini`
+puts `SKILL.md` at the ZIP root. Without `--target` the script writes both. It uses only
+Python's standard library and only files committed to git.
+
+The package holds a `SKILL.md` with short instructions, a catalog of all library skills split
+by topic (name, short description, status and the full raw URL of each skill), the full text
+of the skills marked `verified`, and the MIT license as `LICENSE.md`. The same input gives the
+same ZIP bytes. The script checks the result against the upload limits and stops with an error
+if one is broken.
+
+Upload `dist/claude/poneglyph-skill.zip` in Claude under Plugins > Add, or
+`dist/gemini/poneglyph-skill.zip` in the Gemini app under Skills. The upload and the use in a
+browser chat were not tested, and it is not known whether these chats can fetch the raw
+GitHub URLs.
+
 ## Other ways to install
 
 You need Python 3.10 or newer and git.
