@@ -41,7 +41,9 @@ FOREIGN_SKILL = "---\nname: other-skill\ndescription: A skill that was there bef
 
 
 def log(message: str) -> None:
-    print(message, flush=True)
+    # A Windows console may use a code page such as cp1252; never crash on a character it cannot show.
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    print(message.encode(encoding, "backslashreplace").decode(encoding, "replace"), flush=True)
 
 
 def tree(root: Path) -> dict[str, str]:
