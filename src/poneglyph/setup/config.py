@@ -3810,53 +3810,133 @@ def _parse_codex_toml_command(text: str) -> tuple[bool, str | None, str | None]:
     # Minimal section scanner for Python 3.10
     # Only a line that starts a table header outside arrays and strings and does not
     # close it on the same line is reported; anything less certain is left alone.
+
+    def _table_header_is_closed(stripped: str) -> bool:
+        if stripped.startswith("[["):
+            index = 2
+            close = "]]"
+        elif stripped.startswith("["):
+            index = 1
+            close = "]"
+        else:
+            return True
+        quote: str | None = None
+        while index < len(stripped):
+            char = stripped[index]
+            if quote == "'":
+                if char == "'":
+                    quote = None
+                index += 1
+                continue
+            if quote == '"':
+                if char == "\\":
+                    index += 2
+                    continue
+                if char == '"':
+                    quote = None
+                index += 1
+                continue
+            if char in ("'", '"'):
+                quote = char
+                index += 1
+                continue
+            if close == "]]":
+                if stripped[index : index + 2] == "]]":
+                    return True
+                index += 1
+                continue
+            if char == "]":
+                return True
+            index += 1
+        return False
+
+    def _multiline_closes_on_line(line: str, delim: str) -> bool:
+        if delim == '"""':
+            index = 0
+            while index < len(line):
+                if line[index] == "\\":
+                    index += 2
+                    continue
+                if line[index : index + 3] == '"""':
+                    return True
+                index += 1
+            return False
+        return "'''" in line
+
+    def _scan_line_outside_multiline(line: str) -> str | None:
+        """Return multiline delimiter still open at end of line, or None."""
+        nonlocal depth
+        index = 0
+        in_single = False
+        in_double = False
+        while index < len(line):
+            if in_single:
+                if line[index] == "'":
+                    in_single = False
+                index += 1
+                continue
+            if in_double:
+                if line[index] == "\\":
+                    index += 2
+                    continue
+                if line[index] == '"':
+                    in_double = False
+                index += 1
+                continue
+            triple = line[index : index + 3]
+            if triple in ('"""', "'''"):
+                remainder = line[index + 3 :]
+                if triple == '"""':
+                    if not _multiline_closes_on_line(remainder, '"""'):
+                        return triple
+                    close_at = 0
+                    while close_at < len(remainder):
+                        if remainder[close_at] == "\\":
+                            close_at += 2
+                            continue
+                        if remainder[close_at : close_at + 3] == '"""':
+                            close_at += 3
+                            index = index + 3 + close_at
+                            break
+                        close_at += 1
+                    else:
+                        return triple
+                    continue
+                close = remainder.find("'''")
+                if close < 0:
+                    return triple
+                index = index + 3 + close + 3
+                continue
+            if line[index] == "#":
+                break
+            if line[index] == "'":
+                in_single = True
+                index += 1
+                continue
+            if line[index] == '"':
+                in_double = True
+                index += 1
+                continue
+            if line[index] == "[":
+                depth += 1
+            elif line[index] == "]":
+                depth = max(0, depth - 1)
+            index += 1
+        return None
+
     depth = 0
-    multiline = None
+    multiline: str | None = None
     for raw_line in text.splitlines():
         if multiline:
-            if multiline in raw_line:
+            if _multiline_closes_on_line(raw_line, multiline):
                 multiline = None
-            continue
-        for triple in ('"' * 3, "'" * 3):
-            if raw_line.count(triple) % 2 == 1:
-                multiline = triple
-        if multiline:
-            before = raw_line[:raw_line.index(multiline)]
-            if before.strip():
-                continue
             continue
         stripped = raw_line.strip()
         if depth == 0 and stripped.startswith("["):
-            body = stripped[2:] if stripped.startswith("[[") else stripped[1:]
-            quote = None
-            closed = False
-            for char in body:
-                if quote:
-                    if char == quote:
-                        quote = None
-                elif char in (chr(39), chr(34)):
-                    quote = char
-                elif char == "]":
-                    closed = True
-                    break
-                elif char == "[":
-                    break
-            if not closed:
+            if not _table_header_is_closed(stripped):
                 return False, None, f"malformed TOML: unclosed table header {stripped!r}"
             continue
-        quote = None
-        for char in stripped:
-            if quote:
-                if char == quote:
-                    quote = None
-            elif char in (chr(39), chr(34)):
-                quote = char
-            elif char == "#":
-                break
-            elif char == "[":
-                depth += 1
-            elif char == "]":
-                depth = max(0, depth - 1)
+        multiline = _scan_line_outside_multiline(stripped)
     in_section = False
     found = False
     for raw_line in text.splitlines():
@@ -3864,7 +3944,10 @@ def _parse_codex_toml_command(text: str) -> tuple[bool, str | None, str | None]:
         if not line:
             continue
         if line.startswith("[") and line.endswith("]"):
-            header = line[1:-1].strip()
+            if line.startswith("[[") and line.endswith("]]"):
+                header = line[2:-2].strip()
+            else:
+                header = line[1:-1].strip()
             in_section = header in {"mcp_servers.poneglyph", 'mcp_servers."poneglyph"'}
             if in_section:
                 found = True

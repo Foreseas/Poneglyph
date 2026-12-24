@@ -181,6 +181,68 @@ class CodexTomlFallbackParserTests(unittest.TestCase):
         self.assertIsNotNone(error)
         self.assertIn("unclosed table header", error)
 
+    def test_escaped_quote_and_bracket_in_double_quoted_table_header(self) -> None:
+        text = '[mcp_servers."a\\"[b"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n'
+        self.assertEqual(self.parse(text), (True, "x", None))
+
+    def test_escaped_backslash_before_closing_quote_in_table_header(self) -> None:
+        text = '[mcp_servers."a\\\\"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n'
+        self.assertEqual(self.parse(text), (True, "x", None))
+
+    def test_escaped_quote_bracket_in_value_does_not_mask_unclosed_header(self) -> None:
+        text = 'foo = "a\\"["\n[mcp_servers.poneglyph\n'
+        found, command, error = self.parse(text)
+        self.assertFalse(found)
+        self.assertIsNotNone(error)
+        self.assertIn("unclosed table header", error)
+
+    def test_literal_backslash_in_single_quoted_value(self) -> None:
+        text = "foo = 'a\\\\'\n[mcp_servers.poneglyph\n"
+        found, command, error = self.parse(text)
+        self.assertFalse(found)
+        self.assertIsNotNone(error)
+        self.assertIn("unclosed table header", error)
+
+    def test_literal_backslash_single_quoted_then_comment_and_header(self) -> None:
+        text = "foo = 'a\\\\'\n# comment\n[mcp_servers.poneglyph\n"
+        found, command, error = self.parse(text)
+        self.assertFalse(found)
+        self.assertIsNotNone(error)
+        self.assertIn("unclosed table header", error)
+
+    def test_triple_quotes_in_comment_do_not_hide_unclosed_header(self) -> None:
+        text = '# """\n[mcp_servers.poneglyph\n'
+        found, command, error = self.parse(text)
+        self.assertFalse(found)
+        self.assertIsNotNone(error)
+        self.assertIn("unclosed table header", error)
+
+    def test_triple_quotes_in_single_quoted_string_do_not_hide_unclosed_header(self) -> None:
+        text = "x = '\"\"\"'\n[mcp_servers.poneglyph\n"
+        found, command, error = self.parse(text)
+        self.assertFalse(found)
+        self.assertIsNotNone(error)
+        self.assertIn("unclosed table header", error)
+
+    def test_multiline_string_with_bracket_like_text_is_valid(self) -> None:
+        text = 'prompt = """\n[not a header\n"""\n[mcp_servers.poneglyph]\ncommand = "x"\n'
+        self.assertEqual(self.parse(text), (True, "x", None))
+
+    def test_escaped_triple_quote_inside_multiline_string(self) -> None:
+        text = 'prompt = """ \\""" still open """\n[mcp_servers.poneglyph]\ncommand = "x"\n'
+        self.assertEqual(self.parse(text), (True, "x", None))
+
+    def test_array_of_tables_header_requires_double_closing_bracket(self) -> None:
+        text = "[[mcp_servers.poneglyph]\ncommand = \"x\"\n"
+        found, command, error = self.parse(text)
+        self.assertFalse(found)
+        self.assertIsNotNone(error)
+        self.assertIn("unclosed table header", error)
+
+    def test_array_of_tables_header_with_double_closing_bracket(self) -> None:
+        text = "[[mcp_servers.poneglyph]]\ncommand = \"x\"\n"
+        self.assertEqual(self.parse(text), (True, "x", None))
+
 
 if __name__ == "__main__":
     unittest.main()
