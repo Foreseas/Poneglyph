@@ -3780,6 +3780,290 @@ def _extract_json_status(
     }
 
 
+def _codex_toml_extract_command(data: object) -> tuple[bool, str | None, str | None]:
+    if not isinstance(data, dict):
+        return False, None, "config root must be a TOML table"
+    servers = data.get("mcp_servers")
+    if servers is None:
+        return False, None, None
+    if not isinstance(servers, dict):
+        return False, None, "mcp_servers must be a TOML table"
+    entry = servers.get("poneglyph")
+    if entry is None:
+        return False, None, None
+    if not isinstance(entry, dict):
+        return False, None, "mcp_servers.poneglyph must be a TOML table"
+    cmd = entry.get("command")
+    return True, cmd.strip() if isinstance(cmd, str) and cmd.strip() else None, None
+
+
+def _toml10_normalize_table_path(header: str) -> str:
+    header = header.strip()
+    if '"' not in header and "'" not in header:
+        return "".join(header.split())
+    return header
+
+
+def _toml10_strip_hash_comment(text: str) -> str:
+    quote: str | None = None
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if quote == "'":
+            if char == "'":
+                quote = None
+            index += 1
+            continue
+        if quote == '"':
+            if char == "\\":
+                index += 2
+                continue
+            if char == '"':
+                quote = None
+            index += 1
+            continue
+        if char in ("'", '"'):
+            quote = char
+            index += 1
+            continue
+        if char == "#":
+            return text[:index]
+        index += 1
+    return text
+
+
+def _toml10_parse_quoted_command_value(raw: str) -> str | None:
+    raw = raw.strip()
+    if len(raw) < 2:
+        return None
+    if raw[0] == '"' and raw[-1] == '"':
+        chars: list[str] = []
+        index = 1
+        while index < len(raw) - 1:
+            char = raw[index]
+            if char == "\\":
+                if index + 1 >= len(raw) - 1:
+                    return None
+                nxt = raw[index + 1]
+                if nxt == "n":
+                    chars.append("\n")
+                elif nxt == "t":
+                    chars.append("\t")
+                else:
+                    chars.append(nxt)
+                index += 2
+                continue
+            chars.append(char)
+            index += 1
+        return "".join(chars)
+    if raw[0] == "'" and raw[-1] == "'":
+        return raw[1:-1]
+    return None
+
+
+def _toml10_unclosed_table_header_error(
+    line_no: int, line: str, *, array_table: bool
+) -> str:
+    if array_table and line.endswith("]"):
+        column = len(line)
+    else:
+        column = len(line) + 1
+    kind = "array declaration" if array_table else "table declaration"
+    return (
+        f"malformed TOML: Expected ']]' at the end of an {kind} (at line {line_no}, column {column})"
+        if array_table
+        else f"malformed TOML: Expected ']' at the end of a table declaration (at line {line_no}, column {column})"
+    )
+
+
+def _toml10_table_header_is_closed(stripped: str) -> tuple[bool, bool]:
+    """Return (is_closed, is_array_table_header)."""
+    if stripped.startswith("[["):
+        index = 2
+        is_array = True
+    elif stripped.startswith("["):
+        index = 1
+        is_array = False
+    else:
+        return True, False
+    quote: str | None = None
+    while index < len(stripped):
+        char = stripped[index]
+        if quote == "'":
+            if char == "'":
+                quote = None
+            index += 1
+            continue
+        if quote == '"':
+            if char == "\\":
+                index += 2
+                continue
+            if char == '"':
+                quote = None
+            index += 1
+            continue
+        if char in ("'", '"'):
+            quote = char
+            index += 1
+            continue
+        if is_array:
+            if stripped[index : index + 2] == "]]":
+                return True, is_array
+            index += 1
+            continue
+        if char == "]":
+            return True, is_array
+        index += 1
+    return False, is_array
+
+
+def _toml10_advance_multiline(line: str, index: int, delim: str) -> tuple[int, bool]:
+    """Return (next_index, closed_on_line)."""
+    if delim == '"""':
+        while index < len(line):
+            if line[index] == "\\":
+                index += 2
+                continue
+            if line[index : index + 3] == '"""':
+                return index + 3, True
+            index += 1
+        return index, False
+    found = line.find("'''", index)
+    if found < 0:
+        return len(line), False
+    return found + 3, True
+
+
+_TOML10_NO_COMMAND = object()
+
+
+def _toml10_scan_line(
+    line: str,
+    line_no: int,
+    *,
+    depth: int,
+    multiline: str | None,
+    in_section: bool,
+) -> tuple[int, str | None, str | None, bool, object]:
+    """Return depth, multiline, parse_error, in_section, and command assignment if any."""
+    index = 0
+    in_single = False
+    in_double = False
+    section = in_section
+    command_assignment: object = _TOML10_NO_COMMAND
+
+    if index == 0 and depth == 0 and multiline is None:
+        stripped = _toml10_strip_hash_comment(line).strip()
+        if stripped.startswith("["):
+            closed, is_array = _toml10_table_header_is_closed(stripped)
+            if not closed:
+                return (
+                    depth,
+                    multiline,
+                    _toml10_unclosed_table_header_error(
+                        line_no, stripped, array_table=is_array
+                    ),
+                    section,
+                    command_assignment,
+                )
+            if is_array and stripped.endswith("]]"):
+                path = _toml10_normalize_table_path(stripped[2:-2])
+                if path == "mcp_servers.poneglyph":
+                    return (
+                        depth,
+                        multiline,
+                        "mcp_servers.poneglyph must be a TOML table",
+                        section,
+                        command_assignment,
+                    )
+                section = False
+            elif not is_array and stripped.endswith("]"):
+                path = _toml10_normalize_table_path(stripped[1:-1])
+                section = path in {"mcp_servers.poneglyph", 'mcp_servers."poneglyph"'}
+            return depth, multiline, None, section, command_assignment
+
+    while index < len(line):
+        if multiline is not None:
+            index, closed = _toml10_advance_multiline(line, index, multiline)
+            if not closed:
+                return depth, multiline, None, section, command_assignment
+            multiline = None
+            continue
+        if in_single:
+            if line[index] == "'":
+                in_single = False
+            index += 1
+            continue
+        if in_double:
+            if line[index] == "\\":
+                index += 2
+                continue
+            if line[index] == '"':
+                in_double = False
+            index += 1
+            continue
+        triple = line[index : index + 3]
+        if triple in ('"""', "'''"):
+            index += 3
+            index, closed = _toml10_advance_multiline(line, index, triple)
+            if not closed:
+                multiline = triple
+                return depth, multiline, None, section, command_assignment
+            continue
+        if line[index] == "#":
+            break
+        if line[index] == "'":
+            in_single = True
+            index += 1
+            continue
+        if line[index] == '"':
+            in_double = True
+            index += 1
+            continue
+        if line[index] == "[":
+            depth += 1
+        elif line[index] == "]":
+            depth = max(0, depth - 1)
+        index += 1
+
+    if section and multiline is None and depth == 0:
+        body = _toml10_strip_hash_comment(line).strip()
+        if "=" in body:
+            key, _, value = body.partition("=")
+            if key.strip() == "command":
+                parsed = _toml10_parse_quoted_command_value(value)
+                if parsed is not None:
+                    command_assignment = parsed
+                elif not value.strip():
+                    command_assignment = None
+    return depth, multiline, None, section, command_assignment
+
+
+def _parse_codex_toml_command_fallback(text: str) -> tuple[bool, str | None, str | None]:
+    depth = 0
+    multiline: str | None = None
+    in_section = False
+    found = False
+    command: str | None = None
+    for line_no, raw_line in enumerate(text.splitlines(), 1):
+        depth, multiline, error, in_section, command_assignment = _toml10_scan_line(
+            raw_line,
+            line_no,
+            depth=depth,
+            multiline=multiline,
+            in_section=in_section,
+        )
+        if error is not None:
+            return False, None, error
+        if in_section:
+            found = True
+        if command_assignment is not _TOML10_NO_COMMAND:
+            command = command_assignment  # type: ignore[assignment]
+    if found:
+        return True, command, None
+    return False, None, None
+
+
 def _parse_codex_toml_command(text: str) -> tuple[bool, str | None, str | None]:
     """Return (found, command, parse_error) for [mcp_servers.poneglyph] in Codex config.toml."""
     try:
@@ -3792,172 +4076,9 @@ def _parse_codex_toml_command(text: str) -> tuple[bool, str | None, str | None]:
             data = tomllib.loads(text)
         except Exception as error:
             return False, None, f"malformed TOML: {error}"
-        if not isinstance(data, dict):
-            return False, None, "config root must be a TOML table"
-        servers = data.get("mcp_servers")
-        if servers is None:
-            return False, None, None
-        if not isinstance(servers, dict):
-            return False, None, "mcp_servers must be a TOML table"
-        entry = servers.get("poneglyph")
-        if entry is None:
-            return False, None, None
-        if not isinstance(entry, dict):
-            return False, None, "mcp_servers.poneglyph must be a TOML table"
-        cmd = entry.get("command")
-        return True, cmd.strip() if isinstance(cmd, str) and cmd.strip() else None, None
+        return _codex_toml_extract_command(data)
 
-    # Minimal section scanner for Python 3.10
-    # Only a line that starts a table header outside arrays and strings and does not
-    # close it on the same line is reported; anything less certain is left alone.
-
-    def _table_header_is_closed(stripped: str) -> bool:
-        if stripped.startswith("[["):
-            index = 2
-            close = "]]"
-        elif stripped.startswith("["):
-            index = 1
-            close = "]"
-        else:
-            return True
-        quote: str | None = None
-        while index < len(stripped):
-            char = stripped[index]
-            if quote == "'":
-                if char == "'":
-                    quote = None
-                index += 1
-                continue
-            if quote == '"':
-                if char == "\\":
-                    index += 2
-                    continue
-                if char == '"':
-                    quote = None
-                index += 1
-                continue
-            if char in ("'", '"'):
-                quote = char
-                index += 1
-                continue
-            if close == "]]":
-                if stripped[index : index + 2] == "]]":
-                    return True
-                index += 1
-                continue
-            if char == "]":
-                return True
-            index += 1
-        return False
-
-    def _multiline_closes_on_line(line: str, delim: str) -> bool:
-        if delim == '"""':
-            index = 0
-            while index < len(line):
-                if line[index] == "\\":
-                    index += 2
-                    continue
-                if line[index : index + 3] == '"""':
-                    return True
-                index += 1
-            return False
-        return "'''" in line
-
-    def _scan_line_outside_multiline(line: str) -> str | None:
-        """Return multiline delimiter still open at end of line, or None."""
-        nonlocal depth
-        index = 0
-        in_single = False
-        in_double = False
-        while index < len(line):
-            if in_single:
-                if line[index] == "'":
-                    in_single = False
-                index += 1
-                continue
-            if in_double:
-                if line[index] == "\\":
-                    index += 2
-                    continue
-                if line[index] == '"':
-                    in_double = False
-                index += 1
-                continue
-            triple = line[index : index + 3]
-            if triple in ('"""', "'''"):
-                remainder = line[index + 3 :]
-                if triple == '"""':
-                    if not _multiline_closes_on_line(remainder, '"""'):
-                        return triple
-                    close_at = 0
-                    while close_at < len(remainder):
-                        if remainder[close_at] == "\\":
-                            close_at += 2
-                            continue
-                        if remainder[close_at : close_at + 3] == '"""':
-                            close_at += 3
-                            index = index + 3 + close_at
-                            break
-                        close_at += 1
-                    else:
-                        return triple
-                    continue
-                close = remainder.find("'''")
-                if close < 0:
-                    return triple
-                index = index + 3 + close + 3
-                continue
-            if line[index] == "#":
-                break
-            if line[index] == "'":
-                in_single = True
-                index += 1
-                continue
-            if line[index] == '"':
-                in_double = True
-                index += 1
-                continue
-            if line[index] == "[":
-                depth += 1
-            elif line[index] == "]":
-                depth = max(0, depth - 1)
-            index += 1
-        return None
-
-    depth = 0
-    multiline: str | None = None
-    for raw_line in text.splitlines():
-        if multiline:
-            if _multiline_closes_on_line(raw_line, multiline):
-                multiline = None
-            continue
-        stripped = raw_line.strip()
-        if depth == 0 and stripped.startswith("["):
-            if not _table_header_is_closed(stripped):
-                return False, None, f"malformed TOML: unclosed table header {stripped!r}"
-            continue
-        multiline = _scan_line_outside_multiline(stripped)
-    in_section = False
-    found = False
-    for raw_line in text.splitlines():
-        line = raw_line.split("#", 1)[0].strip()
-        if not line:
-            continue
-        if line.startswith("[") and line.endswith("]"):
-            if line.startswith("[[") and line.endswith("]]"):
-                header = line[2:-2].strip()
-            else:
-                header = line[1:-1].strip()
-            in_section = header in {"mcp_servers.poneglyph", 'mcp_servers."poneglyph"'}
-            if in_section:
-                found = True
-            continue
-        if in_section and "=" in line:
-            key, _, val = line.partition("=")
-            if key.strip() == "command":
-                cleaned = val.strip().strip('"').strip("'")
-                return True, cleaned or None, None
-    return found, None, None
+    return _parse_codex_toml_command_fallback(text)
 
 
 def _inspect_codex_status() -> dict[str, Any]:

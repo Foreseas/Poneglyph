@@ -159,89 +159,140 @@ class SetupStatusTests(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 2)
 
 
-class CodexTomlFallbackParserTests(unittest.TestCase):
-    """The Python 3.10 scanner (no tomllib) must not call valid configs malformed."""
+_CODEX_TOML_FIXTURES: tuple[tuple[str, tuple[bool, str | None, str | None]], ...] = (
+    (
+        'notify = [\n  ["a", "b"],\n]\n[mcp_servers.poneglyph]\ncommand = "x"\n',
+        (True, "x", None),
+    ),
+    (
+        '[mcp_servers."a#b"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n',
+        (True, "x", None),
+    ),
+    (
+        "[mcp_servers.poneglyph\nbroken = [\n",
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']' at the end of a table declaration (at line 1, column 23)",
+        ),
+    ),
+    (
+        '[mcp_servers."a\\"[b"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n',
+        (True, "x", None),
+    ),
+    (
+        '[mcp_servers."a\\\\"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n',
+        (True, "x", None),
+    ),
+    (
+        'foo = "a\\"["\n[mcp_servers.poneglyph\n',
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']' at the end of a table declaration (at line 2, column 23)",
+        ),
+    ),
+    (
+        "foo = 'a\\\\'\n[mcp_servers.poneglyph\n",
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']' at the end of a table declaration (at line 2, column 23)",
+        ),
+    ),
+    (
+        "foo = 'a\\\\'\n# comment\n[mcp_servers.poneglyph\n",
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']' at the end of a table declaration (at line 3, column 23)",
+        ),
+    ),
+    (
+        '# """\n[mcp_servers.poneglyph\n',
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']' at the end of a table declaration (at line 2, column 23)",
+        ),
+    ),
+    (
+        "x = '\"\"\"'\n[mcp_servers.poneglyph\n",
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']' at the end of a table declaration (at line 2, column 23)",
+        ),
+    ),
+    (
+        'prompt = """\n[not a header\n"""\n[mcp_servers.poneglyph]\ncommand = "x"\n',
+        (True, "x", None),
+    ),
+    (
+        'prompt = """ \\""" still open """\n[mcp_servers.poneglyph]\ncommand = "x"\n',
+        (True, "x", None),
+    ),
+    (
+        "[[mcp_servers.poneglyph]\ncommand = \"x\"\n",
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']]' at the end of an array declaration (at line 1, column 24)",
+        ),
+    ),
+    (
+        "[[mcp_servers.poneglyph]]\ncommand = \"x\"\n",
+        (False, None, "mcp_servers.poneglyph must be a TOML table"),
+    ),
+    (
+        'a = ["""\nx\n"""]\n[mcp_servers.poneglyph\n',
+        (
+            False,
+            None,
+            "malformed TOML: Expected ']' at the end of a table declaration (at line 4, column 23)",
+        ),
+    ),
+    (
+        'x = """\n[mcp_servers.poneglyph]\ncommand = "fake"\n"""\n',
+        (False, None, None),
+    ),
+    (
+        'x = """\n[mcp_servers.poneglyph]\ncommand = "fake"\n"""\n[mcp_servers.poneglyph]\ncommand = "real"\n',
+        (True, "real", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "/a#b/x"\n',
+        (True, "/a#b/x", None),
+    ),
+    (
+        '[ mcp_servers . poneglyph ]\ncommand = "x"\n',
+        (True, "x", None),
+    ),
+)
 
-    def parse(self, text: str):
+
+class CodexTomlFallbackParserTests(unittest.TestCase):
+    """The Python 3.10 scanner (no tomllib) must match tomllib semantics."""
+
+    def parse_fallback(self, text: str):
         with patch.dict(sys.modules, {"tomllib": None}):
             return setup_config._parse_codex_toml_command(text)
 
-    def test_nested_array_lines_are_not_table_headers(self) -> None:
-        text = 'notify = [\n  ["a", "b"],\n]\n[mcp_servers.poneglyph]\ncommand = "x"\n'
-        self.assertEqual(self.parse(text), (True, "x", None))
+    def test_codex_toml_fixtures(self) -> None:
+        for index, (text, expected) in enumerate(_CODEX_TOML_FIXTURES):
+            with self.subTest(index=index):
+                self.assertEqual(self.parse_fallback(text), expected)
 
-    def test_hash_inside_quoted_table_name(self) -> None:
-        text = '[mcp_servers."a#b"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n'
-        self.assertEqual(self.parse(text), (True, "x", None))
-
-    def test_unclosed_table_header_is_malformed(self) -> None:
-        text = "[mcp_servers.poneglyph\nbroken = [\n"
-        found, command, error = self.parse(text)
-        self.assertFalse(found)
-        self.assertIsNotNone(error)
-        self.assertIn("unclosed table header", error)
-
-    def test_escaped_quote_and_bracket_in_double_quoted_table_header(self) -> None:
-        text = '[mcp_servers."a\\"[b"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n'
-        self.assertEqual(self.parse(text), (True, "x", None))
-
-    def test_escaped_backslash_before_closing_quote_in_table_header(self) -> None:
-        text = '[mcp_servers."a\\\\"]\ncommand = "y"\n\n[mcp_servers.poneglyph]\ncommand = "x"\n'
-        self.assertEqual(self.parse(text), (True, "x", None))
-
-    def test_escaped_quote_bracket_in_value_does_not_mask_unclosed_header(self) -> None:
-        text = 'foo = "a\\"["\n[mcp_servers.poneglyph\n'
-        found, command, error = self.parse(text)
-        self.assertFalse(found)
-        self.assertIsNotNone(error)
-        self.assertIn("unclosed table header", error)
-
-    def test_literal_backslash_in_single_quoted_value(self) -> None:
-        text = "foo = 'a\\\\'\n[mcp_servers.poneglyph\n"
-        found, command, error = self.parse(text)
-        self.assertFalse(found)
-        self.assertIsNotNone(error)
-        self.assertIn("unclosed table header", error)
-
-    def test_literal_backslash_single_quoted_then_comment_and_header(self) -> None:
-        text = "foo = 'a\\\\'\n# comment\n[mcp_servers.poneglyph\n"
-        found, command, error = self.parse(text)
-        self.assertFalse(found)
-        self.assertIsNotNone(error)
-        self.assertIn("unclosed table header", error)
-
-    def test_triple_quotes_in_comment_do_not_hide_unclosed_header(self) -> None:
-        text = '# """\n[mcp_servers.poneglyph\n'
-        found, command, error = self.parse(text)
-        self.assertFalse(found)
-        self.assertIsNotNone(error)
-        self.assertIn("unclosed table header", error)
-
-    def test_triple_quotes_in_single_quoted_string_do_not_hide_unclosed_header(self) -> None:
-        text = "x = '\"\"\"'\n[mcp_servers.poneglyph\n"
-        found, command, error = self.parse(text)
-        self.assertFalse(found)
-        self.assertIsNotNone(error)
-        self.assertIn("unclosed table header", error)
-
-    def test_multiline_string_with_bracket_like_text_is_valid(self) -> None:
-        text = 'prompt = """\n[not a header\n"""\n[mcp_servers.poneglyph]\ncommand = "x"\n'
-        self.assertEqual(self.parse(text), (True, "x", None))
-
-    def test_escaped_triple_quote_inside_multiline_string(self) -> None:
-        text = 'prompt = """ \\""" still open """\n[mcp_servers.poneglyph]\ncommand = "x"\n'
-        self.assertEqual(self.parse(text), (True, "x", None))
-
-    def test_array_of_tables_header_requires_double_closing_bracket(self) -> None:
-        text = "[[mcp_servers.poneglyph]\ncommand = \"x\"\n"
-        found, command, error = self.parse(text)
-        self.assertFalse(found)
-        self.assertIsNotNone(error)
-        self.assertIn("unclosed table header", error)
-
-    def test_array_of_tables_header_with_double_closing_bracket(self) -> None:
-        text = "[[mcp_servers.poneglyph]]\ncommand = \"x\"\n"
-        self.assertEqual(self.parse(text), (True, "x", None))
+    def test_fallback_matches_tomllib_when_available(self) -> None:
+        try:
+            import tomllib  # noqa: F401
+        except ModuleNotFoundError:
+            self.skipTest("tomllib not available")
+        for index, (text, _expected) in enumerate(_CODEX_TOML_FIXTURES):
+            with self.subTest(index=index):
+                tomllib_result = setup_config._parse_codex_toml_command(text)
+                fallback_result = self.parse_fallback(text)
+                self.assertEqual(fallback_result, tomllib_result)
 
 
 if __name__ == "__main__":
