@@ -36,7 +36,7 @@ jobs:
   test:
     name: unittest (windows-latest, python 3.10.11)
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45  # about 20 on a normal day
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

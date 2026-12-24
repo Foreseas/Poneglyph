@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,7 +153,7 @@ class TestInstall(InstallerTestCase):
             skill = folder / "poneglyph" / "SKILL.md"
             self.assertTrue(skill.is_file(), skill)
             text = skill.read_text(encoding="utf-8")
-            self.assertTrue(any(str(item) in text for item in self.launcher_spellings()), text)
+            self.assertTrue(any(installer.shell_command(item) in text for item in self.launcher_spellings()), text)
             self.assertIn("find", text)
             self.assertIn("never permission", text)
         self.assertEqual((grok / "config.toml").read_text(encoding="utf-8"), "model = 'x'\n")
@@ -218,7 +218,7 @@ class TestInstall(InstallerTestCase):
         self.assertEqual(search.returncode, 0, search.stderr.decode(errors="replace"))
         skill = special / ".grok" / "skills" / "poneglyph" / "SKILL.md"
         text = skill.read_text(encoding="utf-8")
-        self.assertTrue(any(str(item) in text for item in self.launcher_spellings()), text)
+        self.assertTrue(any(installer.shell_command(item) in text for item in self.launcher_spellings()), text)
         if os.name == "nt":
             stored = (self.program / "bin" / "runtime.txt").read_text(encoding="utf-8").strip()
             self.assertFalse(os.path.isabs(stored), stored)
@@ -481,7 +481,7 @@ class TestPlatformPaths(unittest.TestCase):
         windows_skill = installer.render_skill(windows_command, "windows").decode()
         self.assertIn('    "C:/Users/a b/Poneglyph/bin/poneglyph.cmd" find "', windows_skill)
         self.assertIn("cmd.exe needs it in double quotes", windows_skill)
-        self.assertNotIn("cmd.exe", installer.render_skill(Path("/p/bin/poneglyph"), "linux").decode())
+        self.assertNotIn("cmd.exe", installer.render_skill(PurePosixPath("/p/bin/poneglyph"), "linux").decode())
 
     def test_windows_paths_survive_git_bash(self) -> None:
         # An unquoted backslash path loses its backslashes in Git Bash, which Claude Code uses on Windows.
@@ -501,7 +501,7 @@ class TestPlatformPaths(unittest.TestCase):
             installer.download("http://example.com/x.zip")
 
     def test_skill_frontmatter(self) -> None:
-        text = installer.render_skill(Path("/p/bin/poneglyph"), "linux").decode()
+        text = installer.render_skill(PurePosixPath("/p/bin/poneglyph"), "linux").decode()
         self.assertTrue(text.startswith('---\nname: poneglyph\ndescription: "'))
         self.assertLessEqual(len(installer.SKILL_DESCRIPTION), 1024)
         self.assertIn('/p/bin/poneglyph find "', text)
