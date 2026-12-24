@@ -2,13 +2,13 @@
 name: clean-and-maintain-heat-pump-tumble-dryers
 description: "use this when a heat-pump tumble dryer takes longer to dry, smells musty, or shows filter warnings and you need to clean the lint filters, condenser fins, condensate tank, and moisture sensor safely. Not for electrical repairs or refrigerant leaks."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
-  basis: "Umweltbundesamt Wäschetrockner (Energieeffizienz); Bosch Home Appliances How to clean your tumble dryer"
+  basis: "Umweltbundesamt Wäschetrockner (Energieeffizienz, 2026-03-12); Bosch Home Appliances How to clean your tumble dryer"
   not-checked: "examples were not executed; monthly softener-wax rinse, condensate-drawer biofilm note, foam-filter air-drying rules, and soft-brush vacuuming of exposed evaporator fins vary by brand/model manual and were not verified across multiple manufacturers"
   resources: "references/background.md"
   tags: "household, appliances, tumble-dryer, heat-pump, maintenance, energy"
-  example-task: "Your heat-pump dryer now needs two cycles to dry towels; clean the secondary foam filter, evaporator fins, and humidity sensor."
+  example-task: "Your heat-pump dryer now needs two cycles to dry towels; clean the secondary foam filter, evaporator fins (if user-accessible per manual), and humidity sensor."
 ---
 # Clean and maintain heat-pump tumble dryers
 
