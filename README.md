@@ -81,6 +81,8 @@ From a downloaded ZIP of the repository, on any system: `python tools/install.py
 | Gemini CLI | `~/.gemini/skills/poneglyph/SKILL.md` |
 | Codex, and any agent that reads the shared folder | `~/.agents/skills/poneglyph/SKILL.md` (also when only `~/.codex` exists) |
 
+As of June 18, 2026, Gemini CLI no longer serves individual Google accounts (free tier, Google AI Pro and Ultra). API key authentication and enterprise licenses continue to work, and Google points individual users to Antigravity CLI (`agy`). See [An important update: Transitioning Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
+
 An agent counts as present when its folder exists. If none is found, the program is still installed and
 the installer prints how to add the skill file for an agent with `--agent NAME`. If a
 `poneglyph/SKILL.md` already exists and was not written by this installer, nothing is changed and the
@@ -133,55 +135,24 @@ again and uninstalls, then checks that the home folder is the same as before. No
 
 Cursor was not tested.
 
-## AI in the browser
+## Use it from an AI agent (MCP)
 
-For AI chats that cannot run commands, such as Claude in the browser or the Gemini app,
-`tools/build_browser_skill.py` builds one skill package, `poneglyph-skill.zip`:
+Poneglyph includes an MCP server that speaks stdio. Paste this block into any MCP host that starts
+local stdio servers (the common `mcpServers` format):
 
-```sh
-python3 tools/build_browser_skill.py            # writes dist/claude/ and dist/gemini/
-python3 tools/build_browser_skill.py --target gemini --out-dir /tmp/pkg
+```json
+{
+  "mcpServers": {
+    "poneglyph": {
+      "command": "poneglyph-mcp"
+    }
+  }
+}
 ```
 
-Claude and the Gemini app want different ZIP layouts, and the two packages have different
-content. `--target claude` puts the files in one top folder `poneglyph/`, `--target gemini`
-puts `SKILL.md` at the ZIP root. Without `--target` the script writes both. It uses only
-Python's standard library and only files committed to git. The same input gives the same ZIP
-bytes. The script checks the result against the upload limits and stops with an error if one
-is broken.
-
-**Claude package** (`dist/claude/poneglyph-skill.zip`): a `SKILL.md` with short instructions,
-a catalog of all library skills split by topic (name, short description, status and the full
-raw URL of each skill; a skill can be in two topics), an index with one line per topic, a list
-of all skill names by topic, the full text of the skills marked `verified`, and the MIT license
-as `LICENSE.md`.
-
-**Gemini package** (`dist/gemini/poneglyph-skill.zip`): self-contained. It holds a `SKILL.md`
-with short instructions, an overview `index.md`, index parts that list every included skill
-in alphabetical order with its status and the file and heading of its full text, topic files
-under `skills/` with the full text of each included skill and of its reference files, and the
-MIT license as `LICENSE.md`. Several skills share one topic file. The skill texts, their
-frontmatter and the reference files are copied unchanged from the library; the package only
-adds headings, status lines and markers around them. Nothing in the generated parts tells the
-reader to load anything from the web; links inside the skill texts stay as they are, as
-evidence. Relative links in a skill to its reference files are not separate files in the
-package; the note at each skill says where the text of those files is.
-
-Skills left out of the Gemini package are listed in `GEMINI_OMITTED` in
-`tools/build_browser_skill.py`, each with a short reason, and named with that reason in
-`SKILL.md` and `index.md` of the package. At the moment the list is empty, so the Gemini
-package holds every library skill.
-
-**Gemini app: the package does not work there at the moment.** In tests on 2026-12-24 the Gemini app
-accepted neither version of the package. It rejected the earlier version, which listed raw URLs
-for the skill texts, in its security scan. It could not save the self-contained version, which
-was uploaded once. The app gave no reason in either case, so the cause is unknown. Attaching the
-earlier ZIP to a chat did not help either: in one test Gemini could not unpack it and answered
-without the catalog.
-
-**Claude: untested.** To try it, upload `dist/claude/poneglyph-skill.zip`: "Plugins" in the sidebar >
-Add > "Upload plugin". In the older sidebar the path is Customize > Skills > + > Create skill >
-"Upload a skill". Use the skill upload, not a chat attachment.
+`poneglyph-mcp` is installed next to `poneglyph`. If your host cannot find it, put its absolute path in `command`
+(`poneglyph setup --print-config` prints a block with exact paths).
+Details: [MCP contract](docs/mcp-contract.md).
 
 ## Other ways to install
 
@@ -208,25 +179,6 @@ or use the uv line above. `pip install --user pipx` fails on current Debian/Ubun
 and reopen the terminal before the `pipx install` line. To work on Poneglyph itself, see
 [Development](docs/development.md#installing-from-a-checkout). Problems? See [Troubleshooting](docs/troubleshooting.md).
 
-## Use it from an AI agent (MCP)
-
-Poneglyph includes an MCP server that speaks stdio. Paste this block into any MCP host that starts
-local stdio servers (the common `mcpServers` format):
-
-```json
-{
-  "mcpServers": {
-    "poneglyph": {
-      "command": "poneglyph-mcp"
-    }
-  }
-}
-```
-
-`poneglyph-mcp` is installed next to `poneglyph`. If your host cannot find it, put its absolute path in `command`
-(`poneglyph setup --print-config` prints a block with exact paths).
-Details: [MCP contract](docs/mcp-contract.md).
-
 ## Commands
 
 | Command | What it does |
@@ -250,6 +202,28 @@ Details: [MCP contract](docs/mcp-contract.md).
 | `uninstall` | Remove an installation made by `tools/install.py`: its program folder and the skill files it wrote. |
 
 Every command accepts `-h`. All options are listed in [Commands in detail](docs/development.md#commands-in-detail).
+
+## AI in the browser
+
+For chats that cannot run commands, `python3 tools/build_browser_skill.py` builds
+`dist/claude/poneglyph-skill.zip` and `dist/gemini/poneglyph-skill.zip` using only the
+Python standard library and committed files. The same input gives the same ZIP bytes;
+the script checks upload limits and stops if one is broken. `--target` writes one
+package; `--out-dir` sets the output folder.
+
+The Claude package has a catalog of library skills by topic and the full text of
+`verified` skills. The Gemini package is self-contained: full text of all included
+library skills and their reference files, with no web loading. `GEMINI_OMITTED` is
+currently empty.
+
+**Gemini app: the package does not work there at the moment.** In tests on 2026-12-24,
+neither version was accepted: the earlier URL-catalog version was rejected in its
+security scan, the self-contained version could not be saved (uploaded once), no reason
+was given in either case, and attaching the earlier ZIP to a chat failed to unpack.
+
+**Claude: untested.** Upload `dist/claude/poneglyph-skill.zip` via Plugins > Add >
+"Upload plugin" (older sidebar: Customize > Skills > + > Create skill > "Upload a
+skill") — skill upload, not chat attachment.
 
 ## Documentation
 
