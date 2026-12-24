@@ -195,7 +195,7 @@ def test_large_topic_is_split_by_subtopic():
 
 def test_skill_md_offers_grep_and_index_routes(built):
     text = built["gemini"][1]["SKILL.md"].decode("utf-8")
-    assert "grep -ril" in text and "catalog/" in text
+    assert "grep -rhi -A1" in text and "catalog/" in text
     assert "catalog/index.md" in text and "catalog/names.md" in text
     assert "## Topics" not in text
     desc = json.loads(text.splitlines()[2].split(":", 1)[1].strip())
