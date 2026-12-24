@@ -1,7 +1,7 @@
 # Flush sediment from a residential tank water heater: background
 
 ## Notes
-Annual flushing reduces popping noises caused by steam bubbles trapped under mineral scale and improves thermal efficiency.
+Regular flushing removes sediment buildup and reduces popping/rumbling noises caused by bubbles escaping through mineral scale. **Interval note:** A. O. Smith's residential web guide recommends flushing *at least once a year* (always check your model manual); its *Commercial Gas Water Heaters* manual (100338496.pdf, p. 61) recommends *every 6 months* for commercial units and also warns that flooded water heaters must be replaced, not repaired.
 
 ## Result format
 A sediment-flushed, fully refilled and air-bled storage water heater operating quietly and safely.
@@ -11,5 +11,6 @@ A sediment-flushed, fully refilled and air-bled storage water heater operating q
 - Drain valve drips after closing: do not leave a leaking drain valve in service—shut off the supply/energy if needed and have a licensed plumber replace the valve.
 
 ## Sources
-- A.O. Smith — Residential Water Heater Installation & Maintenance Manual (Draining & Flushing): https://assets.hotwater.com/damroot/Original/10017/100338496.pdf#page=61
-- U.S. CPSC — Tap Water Scald Prevention Guidelines: https://www.cpsc.gov/s3fs-public/5098.pdf
+- A. O. Smith — How to Drain & Flush A Water Heater (residential guide): https://www.hotwater.com/info-center/how-to-drain-a-water-heater.html
+- U.S. CPSC — Avoiding Tap Water Scalds (Publication 5098, 03/2012): https://www.cpsc.gov/s3fs-public/5098.pdf
+- A. O. Smith — Commercial Gas Water Heaters Manual (100338496.pdf, pp. 42 & 61; commercial reference for refill-before-firing & flood warnings): https://assets.hotwater.com/damroot/Original/10017/100338496.pdf#page=61
