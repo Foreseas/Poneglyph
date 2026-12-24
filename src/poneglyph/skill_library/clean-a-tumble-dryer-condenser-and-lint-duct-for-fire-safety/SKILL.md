@@ -2,7 +2,7 @@
 name: clean-a-tumble-dryer-condenser-and-lint-duct-for-fire-safety
 description: "use this when a vented or removable-condenser tumble dryer takes longer to dry, overheats, or has not had its condenser, moisture sensor bars, and exhaust duct cleared of flammable lint. Not for heat-pump dryers (see clean-and-maintain-heat-pump-tumble-dryers) or gas-line/electrical repairs."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   status: "partial"
   basis: "USFA Clothes Dryer Fire Safety Flyer PDF; NFPA Clothes Dryer Safety Tip Sheet & Research page; Bosch Home Appliances dryer cleaning support (non-self-cleaning condensers)"
   not-checked: "examples were not executed; previous NFPA URL (/home-fire-safety/clothes-dryers) returned 404 and was replaced; NFPA tip-sheet graphic/PDF full body was not parsed; fabric-softener water-pool test, 1-3 month condenser range (Bosch specifies monthly), and vinyl/foil hose specifics reflect general fire-safety practice"
@@ -24,7 +24,7 @@ metadata:
 5. **Clear behind the dryer and check vented exhaust ducts to the exterior:** remove lint behind the unit, check that the venting is not damaged, crushed or restricted, brush/vacuum lint from rigid metal ducting and exterior flapper hood, verify the outdoor vent covering opens while running, and replace crushed plastic/foil accordion hoses with smooth rigid/semi-rigid metal ducting.
 
 ## Pitfalls
-- Using thin white vinyl or flimsy foil accordion vent hoses on vented dryers — they trap lint and restrict airflow.
+- Using thin white vinyl or flimsy foil accordion vent hoses on vented dryers — they trap lint and restrict airflow, which raises the fire risk.
 - Damaging removable condenser fins with sharp objects or running a dryer without all filters properly reinstalled.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
