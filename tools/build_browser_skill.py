@@ -88,13 +88,27 @@ def tracked_files(repo: Path) -> list[str]:
     return sorted(p for p in out.decode("utf-8").split("\0") if p)
 
 
-def head_bytes(repo: Path, path: str) -> bytes:
+def head_files(repo: Path, paths: list[str]) -> dict[str, bytes]:
+    """Content of the paths at HEAD, read with one git process (a process per file is slow on Windows)."""
+    request = "".join(f"HEAD:{path}\n" for path in paths).encode("utf-8")
     try:
-        return subprocess.run(
-            ["git", "-C", str(repo), "show", f"HEAD:{path}"], check=True, capture_output=True
+        out = subprocess.run(
+            ["git", "-C", str(repo), "cat-file", "--batch"], input=request, check=True, capture_output=True
         ).stdout
-    except subprocess.CalledProcessError as exc:
-        raise BuildError(f"cannot read {path} from HEAD") from exc
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise BuildError(f"cannot read files from HEAD in {repo}: {exc}") from exc
+    files: dict[str, bytes] = {}
+    pos = 0
+    for path in paths:
+        end = out.index(b"\n", pos)
+        header = out[pos:end].split(b" ")
+        if len(header) != 3 or header[1] != b"blob":
+            raise BuildError(f"cannot read {path} from HEAD")
+        start = end + 1
+        pos = start + int(header[2])
+        files[path] = out[start:pos]
+        pos += 1  # newline after the content
+    return files
 
 
 def _scalar(raw: str) -> str:
@@ -179,12 +193,12 @@ def read_library(repo: Path) -> tuple[list[LibrarySkill], dict[str, list[str]]]:
             rest = path[len(prefix):]
             if "/" in rest:
                 by_dir[rest.split("/", 1)[0]].append(path)
+    entries = {name: f"{prefix}{name}/SKILL.md" for name in sorted(by_dir)}
+    entries = {name: path for name, path in entries.items() if path in by_dir[name]}
+    content = head_files(repo, list(entries.values()))
     skills = []
-    for name in sorted(by_dir):
-        entry = f"{prefix}{name}/SKILL.md"
-        if entry not in by_dir[name]:
-            continue
-        top, meta = parse_frontmatter(head_bytes(repo, entry).decode("utf-8"))
+    for name, entry in entries.items():
+        top, meta = parse_frontmatter(content[entry].decode("utf-8"))
         skills.append(LibrarySkill(name, top.get("description", ""), split_list(meta.get("tags", "")), meta.get("status")))
     if not skills:
         raise BuildError(f"no tracked skills found under {LIBRARY}")
@@ -497,14 +511,14 @@ def build_files(repo: Path) -> tuple[dict[str, bytes], list[LibrarySkill]]:
     files["catalog/names.md"] = build_names(skills, catalog).encode("utf-8")
     for f in catalog:
         files[f.path] = build_topic(f.title, f.members).encode("utf-8")
-    prefix = LIBRARY + "/"
-    for s in verified:
-        for path in sorted(by_dir[s.name]):
-            rel = path[len(prefix):]
-            files[f"verified/{rel}"] = head_bytes(repo, path)
     if "LICENSE" not in tracked_files(repo):
         raise BuildError("LICENSE is not tracked by git")
-    files["LICENSE.md"] = head_bytes(repo, "LICENSE")
+    prefix = LIBRARY + "/"
+    paths = [path for s in verified for path in sorted(by_dir[s.name])]
+    content = head_files(repo, [*paths, "LICENSE"])
+    for path in paths:
+        files[f"verified/{path[len(prefix):]}"] = content[path]
+    files["LICENSE.md"] = content["LICENSE"]
     return files, skills
 
 
