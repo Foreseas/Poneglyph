@@ -2,7 +2,7 @@
 name: drill-safely-into-walls-and-avoid-hidden-cables
 description: "use this when you need to drill holes in masonry, concrete or drywall for shelves, TVs or curtain rails without hitting electrical cables or water pipes, and choose the right bit, plug and fixing. Not for structural load calculations or work on live electrics."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   status: "partial"
   basis: "Gira DIN 18015-3 installation-zone guide (incl. middle zone 100-130 cm), fischer perforated-brick & DuoPower guides/datasheets, and Bosch DIY wall-detector guide"
   not-checked: "examples were not executed; eye-protection/two-hands/tile-taping tips, older/DIY diagonal-wiring caveat, straight-line socket/switch zone precaution, stop-whenever-unsure rule, and copper/water hit procedure are general DIY safety practice not verbatim in cited pages"
@@ -25,7 +25,7 @@ metadata:
 6. Wear eye protection, hold the drill with both hands, and vacuum dust; for tile, tape the spot and start without hammer. If you hit something soft or see copper/water: stop immediately, switch off power/water, and call an electrician or plumber.
 
 ## Pitfalls
-- Drilling directly above or beside a socket or switch.
+- Drilling directly above, below or beside a socket or switch.
 - Switching off the breaker **before** scanning with a live-wire detector (it cannot sense unenergized cables).
 - Assuming older homes or DIY wiring follow DIN 18015-3 zones (diagonal runs exist).
 - Using hammer mode in perforated brick: it shatters the inner webs and sharply reduces holding strength.
