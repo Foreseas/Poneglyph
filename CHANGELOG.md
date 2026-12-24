@@ -75,7 +75,8 @@
 - Check labels: every result says how well a skill was checked (compared with its sources, tested with or without a gain, not checked yet).
 - 67 groups of skills that cover the same task (`overlaps.json`, 142 skills). None was removed or merged; they are shown together and no longer
   compete with each other.
-- `categories --topics`: 28 topics for the whole library, also as filter for `search`, `find`, `list` and in the web UI.
+- `categories --topics`: 29 topics for the whole library, also as filter for `search`, `find`, `list` and in the web UI.
+- Eight skills for making Roblox games, with search phrases in English and German and the topic `game-development`.
 - Lint rule `exclusion-unmarked` for a point under "When to use / not" that does not say that it is an exclusion.
 - Nine new question sets (740 questions, 21 of them moved from the older sets), a quality gate over all sets in CI (job "search quality"), and `--find` and `--totals` for
   `tools/eval_search.py`.

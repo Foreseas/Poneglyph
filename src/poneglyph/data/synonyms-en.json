@@ -652,6 +652,13 @@
   "nix shell",
   "pinned toolchain"
  ],
+ "build-roblox-experiences": [
+  "make a roblox game",
+  "roblox tycoon",
+  "start roblox project",
+  "rojo project setup",
+  "roblox studio game"
+ ],
  "build-robust-lookup-formulas-in-excel": [
   "xlookup",
   "index match",
@@ -1646,6 +1653,13 @@
   "code interviews",
   "analyze open answers",
   "codebook themes"
+ ],
+ "design-roblox-ui": [
+  "roblox gui",
+  "roblox shop screen",
+  "roblox inventory menu",
+  "roblox hud",
+  "screengui mobile"
  ],
  "design-survey-questionnaires": [
   "questionnaire",
@@ -2795,6 +2809,13 @@
   "moderate q and a",
   "fireside chat"
  ],
+ "monetize-roblox-experiences": [
+  "sell game pass",
+  "robux shop",
+  "developer product receipt",
+  "processreceipt",
+  "roblox purchases"
+ ],
  "mount-a-wall-bracket-securely-into-studs-or-masonry": [
   "tv mount",
   "pull-up bar wall",
@@ -2837,6 +2858,13 @@
   "remote work request",
   "hybrid work proposal"
  ],
+ "network-roblox-clients": [
+  "remoteevent exploit",
+  "roblox anti cheat",
+  "secure remote events",
+  "sync roblox state",
+  "fireserver validation"
+ ],
  "normalize-audio-loudness-for-streaming": [
   "even out volume",
   "episodes different loudness",
@@ -2875,6 +2903,13 @@
   "hero image slow",
   "largest element loads late",
   "core web vitals"
+ ],
+ "optimize-roblox-performance": [
+  "roblox game lags",
+  "roblox low fps",
+  "roblox memory leak",
+  "roblox loads slowly",
+  "microprofiler"
  ],
  "order-a-multilingual-german-civil-status-certificate": [
   "international birth certificate german",
@@ -3019,6 +3054,13 @@
   "clean shrimp",
   "devein prawns",
   "shell shrimp"
+ ],
+ "persist-roblox-player-data": [
+  "save roblox player data",
+  "datastore data loss",
+  "profileservice",
+  "save leaderstats",
+  "roblox session locking"
  ],
  "pet-proof-a-home-against-common-toxic-plants-and-foods": [
   "toxic plants cat",
@@ -4364,6 +4406,13 @@
   "shortlist products",
   "compare shop photos"
  ],
+ "script-roblox-gameplay": [
+  "roblox combat system",
+  "roblox dash ability",
+  "roblox round system",
+  "roblox checkpoint",
+  "roblox hit detection"
+ ],
  "script-short-videos": [
   "reel script",
   "tiktok script",
@@ -5617,6 +5666,13 @@
  "write-research-briefs": [
   "fact sheet",
   "due diligence note"
+ ],
+ "write-roblox-luau": [
+  "luau script",
+  "roblox scripting",
+  "luau types",
+  "modulescript",
+  "roblox lua"
  ],
  "write-robust-bash-scripts": [
   "bash script continues after error",

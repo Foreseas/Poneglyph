@@ -876,6 +876,12 @@
   "entwicklungsumgebung gleich alle",
   "nix develop"
  ],
+ "build-roblox-experiences": [
+  "roblox spiel erstellen",
+  "roblox spiel programmieren",
+  "roblox tycoon bauen",
+  "rojo einrichten"
+ ],
  "build-robust-lookup-formulas-in-excel": [
   "sverweis",
   "xverweis",
@@ -2337,6 +2343,12 @@
   "offene antworten auswerten",
   "interviews codieren",
   "kategorien bilden antworten"
+ ],
+ "design-roblox-ui": [
+  "roblox menü gestalten",
+  "roblox oberfläche",
+  "roblox inventar anzeige",
+  "roblox shop gui"
  ],
  "design-survey-questionnaires": [
   "fragebogen erstellen",
@@ -4019,6 +4031,12 @@
   "panel moderieren",
   "fragerunde publikum"
  ],
+ "monetize-roblox-experiences": [
+  "robux verdienen",
+  "gamepass verkaufen",
+  "roblox käufe einbauen",
+  "kauf doppelt vergeben"
+ ],
  "mount-a-wall-bracket-securely-into-studs-or-masonry": [
   "tv wandhalterung",
   "klimmzugstange",
@@ -4066,6 +4084,12 @@
   "chef homeoffice überzeugen",
   "remote arbeiten fragen",
   "flexible arbeitszeit"
+ ],
+ "network-roblox-clients": [
+  "remoteevent absichern",
+  "roblox cheater verhindern",
+  "roblox exploits verhindern",
+  "roblox client server"
  ],
  "normalize-audio-loudness-for-streaming": [
   "podcast lautstärke angleichen",
@@ -4126,6 +4150,12 @@
   "pagespeed",
   "hauptbild lädt langsam",
   "core web vitals ladezeit"
+ ],
+ "optimize-roblox-performance": [
+  "roblox spiel ruckelt",
+  "roblox laggt",
+  "roblox wenig fps",
+  "roblox speicherverbrauch"
  ],
  "order-a-multilingual-german-civil-status-certificate": [
   "geburtsurkunde international",
@@ -4305,6 +4335,12 @@
   "garnelen schälen",
   "garnelen darm entfernen",
   "scampi vorbereiten"
+ ],
+ "persist-roblox-player-data": [
+  "roblox spielstand speichern",
+  "datastore datenverlust",
+  "spielerdaten speichern",
+  "roblox inventar speichern"
  ],
  "pet-proof-a-home-against-common-toxic-plants-and-foods": [
   "giftige pflanzen katze",
@@ -6185,6 +6221,12 @@
   "produktbilder nebeneinander",
   "viele produkte vorauswahl",
   "shop bilder vergleichen"
+ ],
+ "script-roblox-gameplay": [
+  "roblox kampfsystem",
+  "roblox fähigkeit cooldown",
+  "roblox rundensystem",
+  "roblox checkpoint"
  ],
  "script-short-videos": [
   "kurzvideo skript schreiben",
@@ -8201,6 +8243,12 @@
   "recherche bericht",
   "kurzdossier",
   "marktrecherche zusammenfassen"
+ ],
+ "write-roblox-luau": [
+  "luau skript schreiben",
+  "roblox skript",
+  "luau typen",
+  "modulescript"
  ],
  "write-robust-bash-scripts": [
   "bash skript",

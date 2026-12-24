@@ -40,7 +40,7 @@ Read one with: poneglyph open library/prevent-heat-exhaustion-and-recognize-heat
 If none fits, continue without a skill.
 
 $ poneglyph find "book a table for two"
-No clear skill for "book a table for two" (1172 searched).
+No clear skill for "book a table for two" (1180 searched).
 ...
 ```
 
@@ -49,10 +49,10 @@ instead, and `open NAME` one skill in full. Queries can be English or German.
 
 ## Why
 
-- **1,172 general skills.** Security, APIs, distributed systems, data, testing and front end, but also household, garden,
+- **1,180 general skills.** Security, APIs, distributed systems, data, testing, front end and Roblox games, but also household, garden,
   health, travel, money and office work, plus your own folders of skills and notes. `poneglyph categories --topics` shows what is there.
 - **It says how well each skill was checked.** 28 skills were compared with the sources they cite, 41 more in part. 247 were
-  tried in a blind test with one question each: 117 gave a better answer, 130 did not. The other 856 are not checked yet, and every
+  tried in a blind test with one question each: 117 gave a better answer, 130 did not. The other 864 are not checked yet, and every
   result says so.
 - **It says no.** On held-out questions without a matching skill, 92 % get a clear "no skill" instead of a random hit
   ([what was measured](docs/search-v2-proof.md)).

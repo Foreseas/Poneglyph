@@ -1,4 +1,4 @@
-"""Topics of the bundled skills, for browsing: 28 groups such as "security" or "garden-and-plants".
+"""Topics of the bundled skills, for browsing: 29 groups such as "security" or "garden-and-plants".
 
 A skill gets its topic from its tags and the words of its name, by a fixed table: one topic, or two when
 the second fits almost as well. The table is used by the index (`poneglyph categories --topics`, the web
@@ -70,6 +70,8 @@ TOPICS = [
   "code-quality feature-flags quality-assurance python rust go golang nodejs node event-loop regex regular-expressions pull-requests code-review github  unicode timezones i18n files crash-safe strace ripgrep editorconfig pre-commit monorepos semantic-versioning npm qr-codes architecture-decision-records  java dotnet csharp javascript-language git cli bash shell scripting powershell debugging code-review refactoring legacy-code makefile makefiles windows command-line dev programming"),
  ("ai-and-agents", "AI models, LLMs, prompts, AI agents, RAG, embeddings",
   "ai ai-agents llm llms prompt prompts rag embeddings agent agents machine-learning ml"),
+ ("game-development", "making games: Roblox, Luau, gameplay, game interfaces, multiplayer, player data, monetization",
+  "game-development gamedev gameplay roblox luau rojo robux gamepass datastore hud game-interface humanoid microprofiler roblox-ui roblox-monetization roblox-networking roblox-performance roblox-data roblox-gameplay unity unreal godot"),
  ("testing", "software testing, unit tests, integration tests, end-to-end tests, test quality",
   "testing tests test unit-tests integration-tests e2e playwright testcontainers property-based-tests mutation-testing load-tests flaky"),
 ]
