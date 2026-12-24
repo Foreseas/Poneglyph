@@ -20,8 +20,8 @@
 - On Windows, `poneglyph uninstall` no longer fails with "Access is denied" for the
   `python.exe` of its own virtual environment: the launcher runs the removal with the Python
   outside the program folder and returns the exit code of the removal.
-- On Windows, the launcher reads the path of its Python relative to its own folder, so a
-  user name with umlauts no longer breaks the start of the program.
+- On Windows, the launcher stores the path of its Python relative to its own folder, so a
+  user name with umlauts does not depend on the code page of the console.
 - The skill file `poneglyph/SKILL.md` written by `tools/install.py` now quotes its `description`,
   which contains `: `, so the frontmatter is valid YAML. An update replaces the earlier unquoted file
   written by this installer; a file edited by the user stays as it is.

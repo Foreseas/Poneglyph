@@ -9,6 +9,19 @@ example "store passwords safely" or "add retries with backoff". Poneglyph lets a
 find the right skill for a task and read it, through a command line, a small local web UI, or the
 MCP tools `skill_list`, `skill_search` and `skill_open`.
 
+## Set up with one sentence
+
+Copy this sentence to your AI agent:
+
+> Set up Poneglyph from https://github.com/Foreseas/Poneglyph
+
+The agent runs the installer below. It puts the program in its own folder and writes one skill file
+`poneglyph/SKILL.md` into the skill folder of each AI agent it finds on your computer, so later sessions
+know how to search and open skills. It needs Python 3.10 or newer, but no pip, pipx, uv or git, and it
+does not change any configuration file.
+
+Example search and read:
+
 ```console
 $ poneglyph search "password hashing" --limit 3
 3 results for "password hashing" (1172 entries indexed)
@@ -44,18 +57,7 @@ name: store-and-verify-passwords
 
 Skills are not systematically verified against their cited sources. Health and first-aid content is not a substitute for professional advice; check the original source before relying on it.
 
-## Set up with one sentence
-
-Copy this sentence to your AI agent:
-
-> Set up Poneglyph from https://github.com/Foreseas/Poneglyph
-
-The agent runs the installer below. It puts the program in its own folder and writes one skill file
-`poneglyph/SKILL.md` into the skill folder of each AI agent it finds on your computer, so later sessions
-know how to search and open skills. It needs Python 3.10 or newer, but no pip, pipx, uv or git, and it
-does not change any configuration file.
-
-### Set up yourself
+## Set up yourself
 
 Linux and macOS:
 
@@ -100,7 +102,7 @@ the previous version keeps working. A skill file that you edited after installat
 ~/.local/share/poneglyph/bin/poneglyph uninstall
 ```
 
-On macOS use `~/Library/Application Support/Poneglyph/bin/poneglyph uninstall`, on Windows
+On macOS use `~/"Library/Application Support/Poneglyph/bin/poneglyph" uninstall`, on Windows
 `"%LOCALAPPDATA%\Poneglyph\bin\poneglyph.cmd" uninstall`, or run the installer with `--uninstall`.
 Removal deletes only the files listed in the installer's manifest and the program folder. A listed skill
 file that changed since installation is kept and reported, and folders are removed only when empty.
@@ -112,7 +114,24 @@ Tested on Linux (Debian) with Python 3.13: installation from the checkout, from 
 downloaded script, update, interrupted update and removal. Also tested there: Grok CLI set up Poneglyph
 from the sentence above, and new Grok CLI sessions then searched and
 opened skills for ordinary tasks without being told to.
-Windows, macOS, Claude Code, Codex, Cursor and Gemini CLI were not tested.
+
+Claude Code 2.1.357, Codex CLI 0.180.0 and Gemini CLI 0.74.1 were checked on Linux, without login,
+in a separate home folder with the skill file written by the installer:
+
+- Claude Code lists `poneglyph` among its skills and slash commands in the init event of
+  `claude -p "hi" --output-format stream-json --verbose`.
+- Codex CLI lists `poneglyph` under "Available skills" in `codex debug prompt-input`.
+- Gemini CLI lists `poneglyph` in `gemini skills list`.
+
+With the skill file removed, none of the three lists it. With the earlier skill file whose header was
+not valid YAML, all three still list it. Whether a session uses the skill was not tested for these
+three, because that needs a login.
+
+On GitHub's Windows, macOS and Ubuntu machines with Python 3.12, a CI job installs from the checkout into
+a separate home folder whose path contains an umlaut, spaces and `&`, searches, opens a skill, installs
+again and uninstalls, then checks that the home folder is the same as before. No AI agent runs in that job.
+
+Cursor was not tested.
 
 ## Other ways to install
 
