@@ -2,7 +2,7 @@
 name: winterize-outdoor-plumbing-and-gardens
 description: "use this when preparing a house exterior, garden, hoses, outdoor faucets, irrigation lines and power-tool batteries before the first hard freeze: shutting off and draining exterior spigots, insulating exposed pipes, protecting tender plants and storing tools safely. Not for indoor radiator bleeding."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "American Red Cross Preventing & Thawing Frozen Pipes; GDV Versicherer warnen vor Frostschäden (2026-01-06); RHS Preventing winter damage, Overwintering tender plants: wrapping & Fleece and crop covers"
   not-checked: "examples were not executed; 5-10 C Mediterranean pot overwintering temperature, terracotta pot feet, ~40-60% Li-ion battery winter charge (STIHL KA-06715 returned only a hub page), ~9% water expansion, gutter cleaning and compressed-air blowout details reflect general practice — check tool/battery manuals for exact storage specs"
@@ -27,6 +27,6 @@ metadata:
 
 ## Pitfalls
 - Leaving a splitter or hose nozzle attached to an outdoor spigot during a cold snap, splitting the pipe inside the wall.
-- Wrapping evergreens in non-breathable plastic film or leaving covers on through mild spells, causing sweating, condensation, rot and sunburn.
+- Wrapping evergreens in non-breathable plastic film or leaving covers on through mild spells, causing sweating, condensation and possible rot (RHS).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
