@@ -2,10 +2,10 @@
 name: repressurize-a-sealed-combi-boiler-heating-system
 description: "use this when a home sealed central-heating boiler shows low system pressure (below ~1.0 bar cold) after bleeding radiators and you need to top it up safely via the filling loop without over-pressurizing. Not for open-vented header-tank systems or gas/combustion repairs."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "Vaillant UK Advice: How to repressurise a boiler"
-  not-checked: "examples were not executed; DIN EN 12828 is a paid standard (not opened); exact figures 2.8 bar / 0.8 bar / 3.0 bar PRV, backflow disconnection wording, and corrosion-inhibitor dilution note reflect typical residential heating practice rather than quotes on the cited Vaillant page"
+  not-checked: "examples were not executed; DIN EN 12828 is a paid standard (not opened); exact figures 2.8 bar / 0.8 bar / 3.0 bar PRV, backflow disconnection wording, overpressure shutdown advice (do not blindly drain radiators), and corrosion-inhibitor dilution note reflect typical residential heating practice rather than quotes on the cited Vaillant page"
   resources: "references/background.md"
   tags: "household, heating, boiler, diy, plumbing, maintenance"
   example-task: "Your combi boiler gauge dropped to 0.6 bar after bleeding the upstairs radiators and the boiler locked out with a low-pressure code."
