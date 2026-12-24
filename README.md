@@ -149,14 +149,16 @@ puts `SKILL.md` at the ZIP root. Without `--target` the script writes both. It u
 Python's standard library and only files committed to git.
 
 The package holds a `SKILL.md` with short instructions, a catalog of all library skills split
-by topic (name, short description, status and the full raw URL of each skill), the full text
-of the skills marked `verified`, and the MIT license as `LICENSE.md`. The same input gives the
+by topic (name, short description, status and the full raw URL of each skill; a skill can be
+in two topics), an index with one line per topic, and a list of all skill names by topic, the full
+text of the skills marked `verified`, and the MIT license as `LICENSE.md`. The same input gives the
 same ZIP bytes. The script checks the result against the upload limits and stops with an error
 if one is broken.
 
-Upload `dist/claude/poneglyph-skill.zip` in Claude under Plugins > Add, or
-`dist/gemini/poneglyph-skill.zip` in the Gemini app under Skills. The upload and the use in a
-browser chat were not tested, and it is not known whether these chats can fetch the raw
+Upload `dist/claude/poneglyph-skill.zip` in Claude: "Plugins" in the sidebar > Add >
+"Upload plugin". In the older sidebar the path is Customize > Skills > + > Create skill >
+"Upload a skill". Upload `dist/gemini/poneglyph-skill.zip` in the Gemini app under Skills. The upload
+and the use in a browser chat were not tested, and it is not known whether these chats can fetch the raw
 GitHub URLs.
 
 ## Other ways to install

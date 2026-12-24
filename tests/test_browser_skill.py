@@ -54,7 +54,7 @@ def catalog_entries(entries: dict[str, bytes], prefix: str) -> list[tuple[str, s
     found = []
     for name in sorted(entries):
         rel = name[len(prefix):]
-        if not rel.startswith("catalog/") or rel == "catalog/index.md":
+        if not rel.startswith("catalog/") or rel in ("catalog/index.md", "catalog/names.md"):
             continue
         lines = entries[name].decode("utf-8").splitlines()
         for i, line in enumerate(lines):
@@ -118,14 +118,89 @@ def test_frontmatter_is_valid(built, target, prefix):
     assert loaded == {"name": "poneglyph", "description": desc}
 
 
-def test_every_library_skill_exactly_once(built):
+def catalog_entries_by_file(entries: dict[str, bytes], prefix: str) -> dict[str, list[str]]:
+    by_file: dict[str, list[str]] = {}
+    for name in sorted(entries):
+        rel = name[len(prefix):]
+        if not rel.startswith("catalog/") or rel in ("catalog/index.md", "catalog/names.md"):
+            continue
+        by_file[rel] = re.findall(r"^- \*\*([^*]+)\*\* \(", entries[name].decode("utf-8"), re.M)
+    return by_file
+
+
+def test_every_library_skill_at_least_once_and_never_twice_in_one_file(built):
     names = library_names()
     assert len(names) > 1000
     for target, prefix in (("claude", "poneglyph/"), ("gemini", "")):
-        entries = catalog_entries(built[target][1], prefix)
-        counts = Counter(n for n, _, _ in entries)
-        assert set(counts) == names
-        assert all(c == 1 for c in counts.values())
+        by_file = catalog_entries_by_file(built[target][1], prefix)
+        listed = {n for names_in_file in by_file.values() for n in names_in_file}
+        assert listed == names
+        for rel, names_in_file in by_file.items():
+            counts = Counter(names_in_file)
+            assert all(c == 1 for c in counts.values()), rel
+        per_skill = Counter(n for names_in_file in by_file.values() for n in names_in_file)
+        assert max(per_skill.values()) <= 2
+
+
+def test_other_is_small_and_catalog_files_are_not_large(built):
+    entries = built["gemini"][1]
+    by_file = catalog_entries_by_file(entries, "")
+    other = {n for rel, names_in_file in by_file.items()
+             if rel == "catalog/other.md" or rel.startswith("catalog/other-") for n in names_in_file}
+    assert len(other) <= 60
+    for name, data in entries.items():
+        if name.startswith("catalog/"):
+            assert len(data) <= 60 * 1024, (name, len(data))
+    for target in bbs.TARGETS:
+        assert len(built[target][1]) <= 100
+
+
+def test_index_lists_topics_with_description_and_count(built):
+    entries = built["gemini"][1]
+    index = entries["catalog/index.md"].decode("utf-8")
+    assert f"{len(library_names())} different skills" in index
+    by_file = catalog_entries_by_file(entries, "")
+    lines = [line for line in index.splitlines() if line.startswith("- ")]
+    assert len(lines) >= 20
+    mentioned = set()
+    for line in lines:
+        assert re.search(r"\(\d+ skills?\)", line), line
+        mentioned |= set(re.findall(r"`(catalog/[^`]+\.md)`", line))
+    assert mentioned == set(by_file)
+    for topic, desc, _ in bbs.TABLE:
+        if any(f"catalog/{topic}" in m for m in by_file):
+            assert desc in index, topic
+
+
+def test_names_file_lists_every_skill_name(built):
+    entries = built["gemini"][1]
+    text = entries["catalog/names.md"].decode("utf-8")
+    listed = {line.strip() for line in text.splitlines() if re.fullmatch(r"[a-z0-9-]+", line.strip())}
+    assert listed == library_names()
+    assert "**" not in text and "https://raw.githubusercontent.com/Foreseas/Poneglyph/main/src/poneglyph/skill_library/<name>/SKILL.md" in text
+
+
+def test_large_topic_is_split_by_subtopic():
+    _, entries, skills = bbs.build(REPO, "gemini")
+    bbs.assign_topics(skills)
+    files = bbs.plan_catalog(skills, limit=20 * 1024)
+    assert len(files) > len({f.topic for f in files})
+    for f in files:
+        assert len(bbs.build_topic(f.title, f.members).encode("utf-8")) <= 20 * 1024 or len(f.members) == 1
+        if f.stem != f.topic:
+            assert f.stem.startswith(f.topic + "-")
+    listed = Counter(s.name for f in files for s in f.members)
+    assert set(listed) == {s.name for s in skills}
+
+
+def test_skill_md_offers_grep_and_index_routes(built):
+    text = built["gemini"][1]["SKILL.md"].decode("utf-8")
+    assert "grep -ril" in text and "catalog/" in text
+    assert "catalog/index.md" in text and "catalog/names.md" in text
+    assert "## Topics" not in text
+    desc = json.loads(text.splitlines()[2].split(":", 1)[1].strip())
+    for word in ("security", "APIs", "databases"):
+        assert word in desc
 
 
 def test_every_url_maps_to_a_tracked_file(built):

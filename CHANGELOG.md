@@ -32,8 +32,9 @@
   without commands. It writes one layout for Claude (top folder `poneglyph/`) and one for the
   Gemini app (`SKILL.md` at the ZIP root), both with the same content: instructions, a catalog of
   all library skills by topic with full raw URLs, the full text of the `verified` skills, and the
-  license. The build is reproducible and checks the upload limits. Upload and use in a browser
-  chat were not tested.
+  license. Topics come from a fixed topic table; a skill can be in two topics, and a list of all
+  skill names by topic helps when the topic is unclear. The build is reproducible and checks the
+  upload limits. Upload and use in a browser chat were not tested.
 
 - One-sentence setup: `tools/install.py` installs Poneglyph in its own folder with its own virtual
   environment, without pip, pipx, uv or git, and writes one skill file `poneglyph/SKILL.md` into the
