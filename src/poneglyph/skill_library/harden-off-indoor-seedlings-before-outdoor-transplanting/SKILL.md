@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Moving tender seedlings started indoors under grow lights or in a warm greenhouse out into garden beds or patio containers.
-- Hardy seeds sown directly in outdoor soil or already-acclimated nursery plants kept outside.
+- Not for hardy seeds sown directly in outdoor soil or already-acclimated nursery plants kept outside.
 
 ## Steps
 1. Separate sheltered daytime acclimation from permanent outdoor transplanting: start brief, sheltered daytime outings once daytime air is mild, and wait to leave seedlings out overnight or transplant permanently until night lows safely match your crop's tolerance (after last frost and >=10 °C / 50 °F for warm-season crops like tomatoes, peppers, and basil).

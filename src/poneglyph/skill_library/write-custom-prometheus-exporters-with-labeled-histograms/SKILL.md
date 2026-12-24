@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are adding `/metrics` instrumentation to a service and need accurate latency percentiles (`histogram_quantile`) without blowing up TSDB memory.
-- You want to log individual per-request user IDs or trace payloads (use structured logs or OpenTelemetry traces instead).
+- Not when you want to log individual per-request user IDs or trace payloads (use structured logs or OpenTelemetry traces instead).
 
 ## Steps
 1. Follow Prometheus metric naming conventions: `snake_case`, base SI units in the suffix (`_seconds`, `_bytes`, `_total` for counters), and one consistent unit per metric (never mix ms and seconds).

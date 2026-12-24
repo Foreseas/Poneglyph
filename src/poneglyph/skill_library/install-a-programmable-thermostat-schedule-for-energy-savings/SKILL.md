@@ -14,7 +14,7 @@ metadata:
 
 ## When to use / not
 - Optimizing an already-installed programmable or smart thermostat for winter heating or summer cooling efficiency.
-- Wiring line-voltage (120V/240V) baseboard thermostats or modifying boiler control circuits (call a licensed HVAC technician or electrician).
+- Not for wiring line-voltage (120V/240V) baseboard thermostats or modifying boiler control circuits (call a licensed HVAC technician or electrician).
 
 ## Steps
 1. Identify your heating system type and thermal response first: check how fast your home recovers before setting deep setbacks—gas/oil furnaces handle deeper setbacks well, whereas air-source HEAT PUMPS with electric auxiliary strips or high-mass hydronic underfloor loops should use smaller **1–2 °C (2–4 °F)** setbacks or adaptive recovery.

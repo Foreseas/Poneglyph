@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before taking PTO, medical leave, or multi-day conference travel where you will not respond to incoming messages.
-- Public outage notifications or permanent employee departure forwarding.
+- Not for public outage notifications or permanent employee departure forwarding.
 
 ## Steps
 1. Confirm your backup contact(s) in advance—never name a colleague in an auto-reply without getting their explicit agreement and handing over active context.

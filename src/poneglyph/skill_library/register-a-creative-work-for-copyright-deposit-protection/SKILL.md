@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You have finished an original literary, musical, visual, or software work and want formal public proof of authorship and statutory remedies.
-- You are trying to protect a brand name/logo (use trademark) or a functional technical invention (use patent).
+- Not when you are trying to protect a brand name/logo (use trademark) or a functional technical invention (use patent).
 
 ## Steps
 1. Understand baseline automatic protection: under the Berne Convention, copyright arises automatically without registration (note that whether fixation in a tangible medium is required varies by country, e.g., required in the US/UK, not strictly required in some civil-law jurisdictions)—no 'poor man's mailed envelope' is a substitute.

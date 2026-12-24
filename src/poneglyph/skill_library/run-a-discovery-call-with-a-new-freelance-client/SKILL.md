@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A prospective client has inquired about a project and you need structured answers before quoting a price or timeline.
-- Cold outbound prospecting or formal public-sector tender submissions with fixed Q&A rules.
+- Not for cold outbound prospecting or formal public-sector tender submissions with fixed Q&A rules.
 
 ## Steps
 1. Send a 4-bullet agenda with the calendar invite (goals, current situation, constraints/timeline, next steps) so the client knows what to expect.

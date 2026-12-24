@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - A person has life-threatening external bleeding (blood flowing continuously or spurting, blood volume equal to about half a soda can—or even less in a small child or infant, signs of shock, or severe bleeding from limb amputation).
-- Bleeding is minor or the scene is still unsafe.
+- Not when bleeding is minor or the scene is still unsafe.
 
 ## Steps
 1. Check scene safety first, wear disposable gloves if available (if bleeding is life-threatening and you do not have gloves, begin care immediately and wash hands thoroughly afterward), and call emergency services (112 / 911 / 999) immediately.

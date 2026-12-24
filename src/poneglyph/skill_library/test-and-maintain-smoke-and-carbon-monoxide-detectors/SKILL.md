@@ -14,7 +14,7 @@ metadata:
 
 ## When to use / not
 - You are performing monthly tests, moving into a home, or investigating an intermittent low-battery chirp.
-- A smoke or CO alarm is actively sounding—evacuate immediately to fresh air and call emergency services from outside (do NOT wait for a continuous tone or try to silence/reset it indoors).
+- Not when a smoke or CO alarm is actively sounding—evacuate immediately to fresh air and call emergency services from outside (do NOT wait for a continuous tone or try to silence/reset it indoors).
 
 ## Steps
 1. Verify coverage per your local code (under **US NFPA/CPSC** guidelines: smoke alarms inside every bedroom, outside each sleeping area, and on every level including basements; CO alarms outside each sleeping area and on EVERY level of the home—check local/national rules such as **Landesbauordnung** / **DIN 14676** in Germany).

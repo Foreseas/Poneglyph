@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A team repository needs guardrails preventing direct pushes, untested merges, or unreviewed changes to sensitive paths (auth, infra, migrations).
-- You are working in a throwaway personal scratch repo with no collaborators or deployment pipeline.
+- Not when you are working in a throwaway personal scratch repo with no collaborators or deployment pipeline.
 
 ## Steps
 1. Create `.github/CODEOWNERS` (gitignore-style last-match-wins precedence) assigning GitHub teams (`@org/security-team`, `@org/platform`) rather than single individuals to sensitive paths—including `/.github/CODEOWNERS` itself, `/infra/`, `/db/migrations/`, and `/.github/workflows/`—and verify zero syntax errors in GitHub's file view.

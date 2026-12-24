@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are parking a motorcycle for more than 4–6 weeks over winter and want an effortless spring startup.
-- You ride the motorcycle regularly every 1–2 weeks through mild winter weather.
+- Not when you ride the motorcycle regularly every 1–2 weeks through mild winter weather.
 
 ## Steps
 1. Wash and dry the bike thoroughly, wax painted bodywork, coat exposed unpainted metal lightly with corrosion inhibitor (never on brake rotors/pads), and clean/lube the drive chain.

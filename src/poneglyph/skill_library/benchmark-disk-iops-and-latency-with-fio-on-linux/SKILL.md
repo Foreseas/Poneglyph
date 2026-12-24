@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Validating cloud EBS/PD volume performance, comparing NVMe drives, or diagnosing suspected storage latency bottlenecks.
-- Running `fio` directly against a mounted raw block device (`/dev/nvme0n1`) with write workloads—THAT PERMANENTLY DESTROYS THE FILESYSTEM.
+- Never run `fio` directly against a mounted raw block device (`/dev/nvme0n1`) with write workloads—THAT PERMANENTLY DESTROYS THE FILESYSTEM.
 
 ## Steps
 1. NEVER pass a mounted raw block device (`/dev/sdX`, `/dev/nvmeXnY`) to a write test—first verify the target mount point, free disk space, and current I/O load, create a private new test directory (e.g., `mktemp -d /mnt/target/fio-XXXXXX`), and point `--filename` at a fresh scratch file inside it (only test raw unmounted blank disks intentionally).

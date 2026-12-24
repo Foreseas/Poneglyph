@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Mixes or voice edits sound muddy, boomy, or lopsided in a small room and you want the biggest free acoustic improvement before buying gear.
-- You are calibrating a multi-channel Dolby Atmos dubbing stage.
+- Not when you are calibrating a multi-channel Dolby Atmos dubbing stage.
 
 ## Steps
 1. Orient the desk symmetrically along the SHORTER wall firing down the long dimension of the room whenever layout permits, keeping equal distance from left and right side walls.

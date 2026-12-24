@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - An infant or young child (usually 6 months to 5 years) with a fever suddenly becomes unresponsive, stiffens, twitches, or shakes.
-- Diagnosing epilepsy or adjusting prescribed anti-seizure medication—consult a pediatric clinician.
+- Not for diagnosing epilepsy or adjusting prescribed anti-seizure medication—consult a pediatric clinician.
 
 ## Steps
 1. Stay calm, note the start and end time of the seizure, move dangerous nearby objects away, protect the child's head with your hands or something soft (without covering nose or mouth), and do NOT restrain movements or put anything in their mouth.

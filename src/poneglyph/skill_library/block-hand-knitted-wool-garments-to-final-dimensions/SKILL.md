@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Finishing a newly knitted wool sweater, shawl, or lace piece—or reshaping a hand-washed wool garment.
-- 100% acrylic knits that require gentle steam-blocking (wet-blocking barely sets acrylic) or delicate dry-clean-only structured tailoring.
+- Not for 100% acrylic knits that require gentle steam-blocking (wet-blocking barely sets acrylic) or delicate dry-clean-only structured tailoring.
 
 ## Steps
 1. Check the yarn fiber and dye fastness first: test a small damp swatch on a white paper towel if using saturated hand-dyed reds/blues.

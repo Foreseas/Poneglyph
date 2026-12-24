@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are combining hot milk or cream with raw egg yolks on the stovetop and want a glossy, food-safe, lump-free custard.
-- You are baking a set custard in ramekins inside an oven bain-marie.
+- Not when you are baking a set custard in ramekins inside an oven bain-marie.
 
 ## Steps
 1. Whisk egg yolks with the recipe's sugar immediately after combining (leaving raw sugar sitting unwhisked on yolks draws out moisture and creates stubborn dry clumps).

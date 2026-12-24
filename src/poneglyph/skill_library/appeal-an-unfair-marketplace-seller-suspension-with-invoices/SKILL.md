@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A legitimate online seller account or product listing is suspended for authenticity, IP, or metric flags and you have verifiable documentation.
-- You sold counterfeit/unauthorized goods or want to open a stealth duplicate account (which violates platform terms and triggers permanent bans).
+- Not when you sold counterfeit/unauthorized goods or want to open a stealth duplicate account (which violates platform terms and triggers permanent bans).
 
 ## Steps
 1. Read the exact suspension notice line by line to identify the precise policy cited (inauthentic complaint, IP/trademark claim, late shipment rate, KYC verification) before writing anything.

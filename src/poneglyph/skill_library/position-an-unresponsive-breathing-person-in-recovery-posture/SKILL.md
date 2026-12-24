@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - A person is unresponsive but breathing normally—placing them on their side keeps the airway open and lets vomit or fluid drain away (St John Ambulance / Red Cross).
-- The person is NOT breathing or is **only gasping**—call emergency services (999 / 112 / 911), get an AED, and **start CPR immediately** (Red Cross).
+- Not when the person is NOT breathing or is **only gasping**—call emergency services (999 / 112 / 911), get an AED, and **start CPR immediately** (Red Cross).
 
 ## Steps
 1. Check responsiveness and breathing for **no more than 10 seconds** using shout-tap-shout; if unresponsive and not breathing or only gasping, call emergency services and start CPR + AED immediately (Red Cross).

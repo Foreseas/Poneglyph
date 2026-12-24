@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are testing Go functions across many edge cases or comparing CPU/allocation performance of two Go implementations.
-- You are load-testing distributed HTTP services across a network (use k6 or vegeta instead).
+- Not when you are load-testing distributed HTTP services across a network (use k6 or vegeta instead).
 
 ## Steps
 1. Define a slice (or map) of named test-case structs (`name`, inputs, `want`, `wantErr`) and execute each case inside `t.Run(tc.name, func(t *testing.T) { ... })` so failures print the exact failing case name and individual cases can be filtered via `go test -run TestFoo/edge_case`.

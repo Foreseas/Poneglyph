@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Setting up a microphone before recording podcasts, narration, tutorials, or remote interviews.
-- Live concert front-of-house mixing or complex analog console summing.
+- Not for live concert front-of-house mixing or complex analog console summing.
 
 ## Steps
 1. Position the microphone 10 to 15 cm (4 to 6 inches) from your mouth, angled slightly off-axis (around 30 degrees) with a pop filter to reduce plosives.

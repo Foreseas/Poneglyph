@@ -14,7 +14,7 @@ metadata:
 
 ## When to use / not
 - Setting up rented or purchased crutches or a walking cane after a minor leg injury or for balance support.
-- Neurological gait disorders, severe balance impairment, or post-surgical weight-bearing protocols—have a physical therapist fit and train the user.
+- Not for neurological gait disorders, severe balance impairment, or post-surgical weight-bearing protocols—have a physical therapist fit and train the user.
 
 ## Steps
 1. Wear the actual flat, non-slip shoes you will walk in while fitting any mobility aid, and stand upright with relaxed shoulders.

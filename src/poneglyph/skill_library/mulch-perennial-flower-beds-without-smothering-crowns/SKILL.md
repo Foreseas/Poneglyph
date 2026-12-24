@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - In spring after soil warms and weeds are pulled, or in autumn to insulate roots and replenish organic matter.
-- Waterlogged bog beds or Mediterranean/xeriscape rock-garden plants that prefer mineral gravel mulch over moisture-holding wood bark.
+- Not for waterlogged bog beds or Mediterranean/xeriscape rock-garden plants that prefer mineral gravel mulch over moisture-holding wood bark.
 
 ## Steps
 1. Weed the bed thoroughly and water dry soil deeply BEFORE spreading mulch—mulching over dry soil locks out light rain.

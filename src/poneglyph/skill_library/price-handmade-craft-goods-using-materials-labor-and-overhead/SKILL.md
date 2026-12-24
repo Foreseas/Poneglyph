@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You make physical handmade products and need a repeatable unit-economics formula covering materials, time, overhead, and platform fees.
-- You are pricing high-volume manufactured imports or software subscriptions.
+- Not when you are pricing high-volume manufactured imports or software subscriptions.
 
 ## Steps
 1. Calculate direct material cost per unit: raw materials, consumables (glue, glaze, thread), packaging/labels, and average waste/spoilage percentage (typically 5–15%).

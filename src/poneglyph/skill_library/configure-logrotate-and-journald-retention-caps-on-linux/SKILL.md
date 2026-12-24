@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Hardening any Linux VM or container host against 100%-full `/var/log` outages, or cleaning up bloated journal files.
-- Designing multi-terabyte centralized log shipping pipelines (Loki, OpenSearch, Datadog).
+- Not for designing multi-terabyte centralized log shipping pipelines (Loki, OpenSearch, Datadog).
 
 ## Steps
 1. Cap `systemd-journald` cleanly via a drop-in `/etc/systemd/journald.conf.d/99-retention.conf` starting with the `[Journal]` section header, setting `SystemMaxUse=500M`, `SystemKeepFree=1G`, `MaxFileSec=1week`, and `MaxRetentionSec=30day`, then restart `systemd-journald`.

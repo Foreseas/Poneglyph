@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before an initial membership term ends, after a price increase, or when relocating or facing long-term medical inability to attend.
-- Active litigation or debt-collection lawsuits where a consumer-rights lawyer or formal legal aid is required.
+- Not for active litigation or debt-collection lawsuits where a consumer-rights lawyer or formal legal aid is required.
 
 ## Steps
 1. Locate the signed contract, general terms and conditions (T&Cs), and welcome confirmation showing the exact start date and minimum term.

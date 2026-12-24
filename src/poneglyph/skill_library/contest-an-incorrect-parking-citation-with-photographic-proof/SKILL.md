@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You received a parking citation that contains a factual error (valid payment, broken meter, missing/obscured signage, wrong plate/location).
-- You parked illegally in a fire lane, crosswalk, or clearly signed no-parking zone without a valid exemption.
+- Not when you parked illegally in a fire lane, crosswalk, or clearly signed no-parking zone without a valid exemption.
 
 ## Steps
 1. Before moving the car, take wide and close-up photos showing the vehicle position relative to the curb, all nearby signs (including obscured/missing signs), meter display, and dashboard permit/receipt.

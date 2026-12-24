@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You need clean, editable smartphone video clips that cut together smoothly without brightness pumping or shaky framing.
-- You are capturing live action sports requiring specialized action cameras or high-speed cinema rigs.
+- Not when you are capturing live action sports requiring specialized action cameras or high-speed cinema rigs.
 
 ## Steps
 1. Wipe the rear lenses with a microfiber cloth, enable Airplane Mode / Do Not Disturb, and lock orientation (landscape 16:9 for YouTube/web or vertical 9:16 for Reels/Shorts—never mix both in one edit).

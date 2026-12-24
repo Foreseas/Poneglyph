@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Converting a lawn strip, perennial bed, or sunny balcony into high-value habitat for native bees, butterflies, and beneficial insects.
-- Managing commercial Apis mellifera honeybee hives (which requires beekeeping training and local hive registration).
+- Not for managing commercial Apis mellifera honeybee hives (which requires beekeeping training and local hive registration).
 
 ## Steps
 1. Start by checking your exact region, soil/sun exposure, and regional native bloom calendar, then map continuous three-season coverage using regionally native species (e.g., North America: wild columbine, native milkweed, purple coneflower, native asters/goldenrod; Central Europe: goat willow, lungwort, meadow sage, yarrow, native knapweed/heather—never plant North American species such as Canada goldenrod outside their native range).

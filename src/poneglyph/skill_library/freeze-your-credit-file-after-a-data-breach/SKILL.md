@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Your personal identifiers (SSN, national ID, date of birth, address) were leaked in a breach or you suspect someone may open credit in your name.
-- Disputing already-opened fraudulent accounts or unauthorized charges on an existing card (handle those with the creditor and fraud department immediately).
+- Not for disputing already-opened fraudulent accounts or unauthorized charges on an existing card (handle those with the creditor and fraud department immediately).
 
 ## Steps
 1. Place a security freeze directly with ALL THREE nationwide US consumer credit bureaus—Equifax, Experian, and TransUnion—through each bureau's official website (free under federal law, 15 U.S.C. 1681c-1; outside the US, follow your country's separate bureau/fraud-notice process rather than expecting a US-style freeze).

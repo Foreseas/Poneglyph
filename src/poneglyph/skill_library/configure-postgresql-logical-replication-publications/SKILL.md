@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Streaming specific tables to another PostgreSQL cluster or performing a near-zero-downtime major version upgrade (e.g., PG 15 → PG 17).
-- Full-cluster synchronous high-availability failover (use physical streaming replication / Patroni instead).
+- Not for full-cluster synchronous high-availability failover (use physical streaming replication / Patroni instead).
 
 ## Steps
 1. On the publisher, set `wal_level = logical` (requires a PostgreSQL restart), confirm `max_replication_slots` and `max_wal_senders` have headroom, and set `max_slot_wal_keep_size` alongside free-disk monitoring (note: WAL eviction enforces at checkpoints, so disk can still grow transiently between checkpoints).

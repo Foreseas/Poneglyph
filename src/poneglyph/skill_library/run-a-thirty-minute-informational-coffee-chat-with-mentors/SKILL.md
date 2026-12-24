@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are exploring a career pivot, industry, or company culture and someone generous agreed to give you 30 minutes.
-- You have been scheduled for a formal hiring interview with a recruiter or hiring panel.
+- Not when you have been scheduled for a formal hiring interview with a recruiter or hiring panel.
 
 ## Steps
 1. Send a calendar invite with a 2-sentence agenda and video link/location at least 48 hours ahead, confirming the exact 30-minute duration.

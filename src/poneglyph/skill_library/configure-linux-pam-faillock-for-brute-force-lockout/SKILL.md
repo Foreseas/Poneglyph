@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Hardening interactive console, sudo, or password-authenticated Linux services against online brute-force password guessing.
-- Assuming SSH key login is completely unaffected by PAM: SSH key auth skips PAM `auth` password checks (when `PasswordAuthentication no` and `KbdInteractiveAuthentication no` are both disabled), but still passes through PAM `account` checks if `UsePAM yes` is enabled.
+- Do not assume that SSH key login is completely unaffected by PAM: SSH key auth skips PAM `auth` password checks (when `PasswordAuthentication no` and `KbdInteractiveAuthentication no` are both disabled), but still passes through PAM `account` checks if `UsePAM yes` is enabled.
 
 ## Steps
 1. Keep an active root shell open before editing any `/etc/pam.d/*` file—a typo in PAM configuration can lock out every user immediately.

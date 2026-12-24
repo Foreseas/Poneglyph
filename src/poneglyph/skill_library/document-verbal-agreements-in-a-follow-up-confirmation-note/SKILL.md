@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Immediately after any call, meeting, or in-person conversation where scope, deadlines, pricing, or responsibilities were agreed verbally.
-- Replacing legally required written deeds, formal employment contracts, or real-estate agreements.
+- Not for replacing legally required written deeds, formal employment contracts, or real-estate agreements.
 
 ## Steps
 1. Send the confirmation email within 2 to 4 hours of the conversation while details are fresh for both parties.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Recording talking-head videos, documentary interviews, or presentations using a clip-on or concealed lavalier mic.
-- Multi-channel live theater RF spectrum coordination across 16+ wireless bodypacks.
+- Not for multi-channel live theater RF spectrum coordination across 16+ wireless bodypacks.
 
 ## Steps
 1. Place the capsule centered on the sternum—about 15 to 20 cm (6 to 8 inches) below the mouth—so volume stays even when the speaker turns their head left or right.

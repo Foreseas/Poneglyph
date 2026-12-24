@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A small business, club, or office maintains an imprest petty cash box and needs clean month-end bookkeeping and fraud controls.
-- You are auditing multi-branch retail cash registers or statutory cash-flow statements.
+- Not when you are auditing multi-branch retail cash registers or statutory cash-flow statements.
 
 ## Steps
 1. Assign one single custodian to the locked petty cash box and establish a fixed authorized imprest float (e.g., 200 or 300 in local currency) with a per-purchase cap (e.g., 30–50).

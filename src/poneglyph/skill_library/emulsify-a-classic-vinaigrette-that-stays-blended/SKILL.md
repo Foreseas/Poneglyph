@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Preparing fresh homemade salad dressings, grain-bowl dressings, or warm vegetable vinaigrettes.
-- Room-temperature storage of fresh garlic or fresh herbs in oil without validated acidification (botulism risk—refrigerate immediately at <=4 °C and discard after at most 4 days).
+- Not for room-temperature storage of fresh garlic or fresh herbs in oil without validated acidification (botulism risk—refrigerate immediately at <=4 °C and discard after at most 4 days).
 
 ## Steps
 1. Start with the classic baseline ratio: 3 parts oil (extra-virgin olive oil or neutral oil) to 1 part acid (wine vinegar, apple cider vinegar, or fresh lemon juice)—adjust toward 2:1 for assertive or creamy dressings.

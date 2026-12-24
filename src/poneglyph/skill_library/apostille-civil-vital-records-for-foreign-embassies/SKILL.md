@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A foreign authority, university, or registry requires official international authentication of a domestic public document.
-- Both countries are inside the EU and the specific civil status document is exempt from apostille under EU Regulation 2016/1191.
+- Not when both countries are inside the EU and the specific civil status document is exempt from apostille under EU Regulation 2016/1191.
 
 ## Steps
 1. Check the HCCH Apostille status table (including entry-into-force dates and any mutual objections between the specific issuing and destination countries) to confirm that the Convention applies between that country pair.

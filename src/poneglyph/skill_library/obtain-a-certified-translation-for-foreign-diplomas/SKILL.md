@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - An admissions office, licensing board, or government agency requires a legally recognized translation of academic records.
-- You only need an informal summary of a syllabus for personal reading.
+- Not when you only need an informal summary of a syllabus for personal reading.
 
 ## Steps
 1. Confirm the receiving institution's exact rule: some jurisdictions require a court-sworn/publicly appointed translator (e.g., German 'beeidigter Übersetzer'), while others (e.g., USCIS) accept any competent translator's signed Certificate of Accuracy.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A Kafka consumer group suffers repeated rebalance loops, duplicate deliveries, or stalls permanently on a single malformed poison-pill record.
-- You are sizing broker disk retention or configuring MirrorMaker cross-datacenter replication.
+- Not when you are sizing broker disk retention or configuring MirrorMaker cross-datacenter replication.
 
 ## Steps
 1. Eliminate stop-the-world rebalances via one of two separate paths: either perform a two-phase rolling migration of the classic assignor to `CooperativeStickyAssignor` (first add alongside the existing assignor, then drop the old assignor), OR migrate to the new KIP-848 server-side consumer group protocol (`group.protocol=consumer`) per your broker upgrade guide.

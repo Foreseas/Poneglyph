@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Time-series logs, metrics, or events in Elasticsearch are filling disks or creating thousands of tiny oversharded daily indices.
-- You are managing mutable entity indices with frequent in-place updates/deletes by document ID (use standard indices, not append-only data streams).
+- Not when you are managing mutable entity indices with frequent in-place updates/deletes by document ID (use standard indices, not append-only data streams).
 
 ## Steps
 1. Define an ILM policy (`PUT _ilm/policy/logs-90d`) using a valid single value for size-based rollover FIRST (e.g., `max_primary_shard_size: "40gb"`) paired with a time cap (`max_age: "7d"` or `"30d"`) rather than rigid daily indices that create tiny 10 MB shards.

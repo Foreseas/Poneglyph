@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Every 3 to 5 years when clumps outgrow their space, bloom less, or develop a dead hollow ring in the center.
-- Deep tap-rooted perennials that hate division (e.g., Oriental poppies, baptisia, butterfly weed, lupines) or during peak summer heatwaves.
+- Not for deep tap-rooted perennials that hate division (e.g., Oriental poppies, baptisia, butterfly weed, lupines) or during peak summer heatwaves.
 
 ## Steps
 1. Time the division correctly: divide summer/autumn bloomers and warm-season ornamental grasses in EARLY SPRING just as new shoots emerge (5–10 cm tall); divide spring bloomers (like iris) in late summer/early autumn.

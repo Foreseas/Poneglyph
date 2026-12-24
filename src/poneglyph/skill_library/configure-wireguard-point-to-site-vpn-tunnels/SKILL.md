@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Connecting remote laptops or branch servers securely to a private VPC/home subnet over an encrypted WireGuard tunnel.
-- Large dynamic mesh networks requiring automated SSO key distribution (consider Tailscale/Headscale or Nebula on top of WireGuard).
+- Not for large dynamic mesh networks requiring automated SSO key distribution (consider Tailscale/Headscale or Nebula on top of WireGuard).
 
 ## Steps
 1. Generate Curve25519 keypairs on EACH host with restrictive permissions (`umask 077 && wg genkey | tee private.key | wg pubkey > public.key`) and optionally a shared `wg genpsk` preshared key for post-quantum defense-in-depth—never transmit private keys.

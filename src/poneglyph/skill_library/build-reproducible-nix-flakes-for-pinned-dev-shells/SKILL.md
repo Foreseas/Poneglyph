@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Team members hit 'works on my machine' bugs from mismatched local toolchains and want deterministic, lockfile-pinned dev environments.
-- Contributors cannot install Nix (e.g., locked-down corporate Windows laptops without WSL2—use Dev Containers instead).
+- Not when contributors cannot install Nix (e.g., locked-down corporate Windows laptops without WSL2—use Dev Containers instead).
 
 ## Steps
 1. Enable flakes once in `~/.config/nix/nix.conf` (`experimental-features = nix-command flakes`), initialize `flake.nix` at the repo root, and declare a currently supported stable NixOS release branch such as `inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";` (rather than an EOL branch or unpinned channel).

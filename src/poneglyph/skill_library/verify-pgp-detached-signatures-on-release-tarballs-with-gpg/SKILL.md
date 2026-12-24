@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You download an executable, ISO, or source tarball from a mirror and want cryptographic proof it was signed by the genuine project maintainer.
-- The project signs releases exclusively with Sigstore Cosign or Minisign instead of OpenPGP.
+- Not when the project signs releases exclusively with Sigstore Cosign or Minisign instead of OpenPGP.
 
 ## Steps
 1. Download the release artifact (`app-1.2.tar.gz`), its detached signature (`app-1.2.tar.gz.asc` or `.sig`), and—if signed indirectly—the signed `SHA256SUMS` + `SHA256SUMS.asc`.

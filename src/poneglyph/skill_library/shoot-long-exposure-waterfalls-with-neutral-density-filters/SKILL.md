@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Photographing waterfalls, streams, or coastal waves in daylight when you want smooth water motion (typically 0.5 to 4 seconds).
-- Nighttime star-trail photography or handheld street photography without tripod support.
+- Not for nighttime star-trail photography or handheld street photography without tripod support.
 
 ## Steps
 1. Set up a sturdy tripod on firm ground (avoid shaky wooden bridges or soft mud), level the camera, and turn OFF in-body/lens image stabilization (IBIS/IS) when locked on a tripod if your camera manual recommends it.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You need to pack a structured suit jacket inside a regular carry-on suitcase and arrive with minimal creasing.
-- You already have a dedicated tri-fold garment bag and overhead closet space.
+- Not when you already have a dedicated tri-fold garment bag and overhead closet space.
 
 ## Steps
 1. Empty every pocket completely (coins, pens, business cards imprint permanent dents into wool) and keep the jacket unbuttoned.

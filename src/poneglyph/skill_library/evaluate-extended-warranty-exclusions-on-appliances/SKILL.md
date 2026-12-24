@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A retailer offers a paid protection plan at checkout and you want an objective break-even and exclusion check.
-- You already have a broken appliance and need to pursue a statutory defect remedy or manufacturer RMA.
+- Not when you already have a broken appliance and need to pursue a statutory defect remedy or manufacturer RMA.
 
 ## Steps
 1. Check what protection you already have for free: mandatory statutory defect rights (e.g., 2-year EU legal guarantee), manufacturer warranty duration, and any credit card extended warranty benefit.

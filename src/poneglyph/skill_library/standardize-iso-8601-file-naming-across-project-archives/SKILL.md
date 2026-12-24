@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Organizing shared project deliverables, financial records, or long-term archives so files sort chronologically by name everywhere.
-- Automated CMS asset pipelines that require UUID filenames or source-code repositories managed by language conventions.
+- Not for automated CMS asset pipelines that require UUID filenames or source-code repositories managed by language conventions.
 
 ## Steps
 1. Define a consistent 3-to-4-part pattern: `YYYY-MM-DD_project-or-entity_document-type_v01.ext` (for example, `2026-11-15_acme-corp_signed-contract_v01.pdf`).

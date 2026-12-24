@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You want to cut legitimate commercial cold calls and addressed postal advertising systematically.
-- Fraudulent scam calls or spoofed robocalls—those ignore opt-out lists and require carrier call-blocking and regulatory reporting.
+- Not for fraudulent scam calls or spoofed robocalls—those ignore opt-out lists and require carrier call-blocking and regulatory reporting.
 
 ## Steps
 1. Register your phone numbers on your national Do-Not-Call registry (US: donotcall.gov; UK: tpsonline.org.uk; Germany: cold calling consumers without prior opt-in is already illegal under UWG §7, and violations can be reported to Bundesnetzagentur).

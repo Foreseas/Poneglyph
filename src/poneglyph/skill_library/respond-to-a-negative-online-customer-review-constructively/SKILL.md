@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A dissatisfied customer leaves a public negative review and future prospective buyers will read how you handle mistakes.
-- The review involves an active lawsuit, safety recall, or suspected fake/spam extortion—follow platform abuse reporting and legal counsel instead.
+- Not when the review involves an active lawsuit, safety recall, or suspected fake/spam extortion—follow platform abuse reporting and legal counsel instead.
 
 ## Steps
 1. Pause before replying (wait at least 1–2 hours if you feel defensive) and verify the internal order/service facts privately first.

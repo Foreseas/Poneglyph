@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Shooting studio product, food, or still-life photos where critical focus, lighting consistency, and client review on a calibrated display matter.
-- Fast-moving event photography or setting up a camera as an HDMI/UVC webcam for video calls.
+- Not for fast-moving event photography or setting up a camera as an HDMI/UVC webcam for video calls.
 
 ## Steps
 1. Check camera compatibility with your tethering software (Capture One, Lightroom Classic, Darktable, or the camera maker's utility) and switch the camera USB connection mode to `PC Remote` / `Tether` (not Mass Storage).

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A group needs broad, fresh options for a well-defined problem and traditional open verbal brainstorming tends to stall or get dominated by 1–2 speakers.
-- Simple binary decisions that one owner should just make, or formal board resolutions.
+- Not for simple binary decisions that one owner should just make, or formal board resolutions.
 
 ## Steps
 1. Frame ONE sharp, specific prompt beforehand (for example, 'How might we cut new-customer setup time from 30 minutes to 10 minutes?') and share 2 minutes of factual constraints.

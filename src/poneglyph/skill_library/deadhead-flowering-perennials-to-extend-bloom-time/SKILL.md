@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Throughout late spring and summer as flower heads fade, wilt, or turn brown on repeat-blooming perennials and annuals.
-- Plants grown specifically for ornamental seed heads, winter bird food (e.g., late-season coneflowers/rudbeckia), or decorative rose hips.
+- Not for plants grown specifically for ornamental seed heads, winter bird food (e.g., late-season coneflowers/rudbeckia), or decorative rose hips.
 
 ## Steps
 1. Use clean, sharp bypass snips or secateurs (or pinch soft stems with thumb and forefinger) so cuts heal cleanly without crushing stems.

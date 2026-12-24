@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A nonfiction book or long reference manual has locked pagination and needs a human-curated subject index.
-- Page numbers are still shifting during active layout edits—wait until final page proofs are frozen.
+- Not when page numbers are still shifting during active layout edits—wait until final page proofs are frozen.
 
 ## Steps
 1. Wait until layout and pagination are 100% locked; read through the proofs chapter by chapter marking substantive discussions of concepts, names, and terms—skip passing one-word mentions.

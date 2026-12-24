@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - Maintaining personal home CPAP masks/hoses/humidifier tanks or reusable nebulizer parts.
-- Sharing nebulizers between people with cystic fibrosis (CFF advises each person with CF in the same home have their own nebulizer and do treatments in separate rooms).
+- Not for sharing nebulizers between people with cystic fibrosis (CFF advises each person with CF in the same home have their own nebulizer and do treatments in separate rooms).
 
 ## Steps
 1. Always follow your specific device manufacturer's instructions first—never put any machine with an electrical cord into water or other liquids (wipe the outside of corded CPAP units with a damp towel per FDA).

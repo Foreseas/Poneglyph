@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Delivering a report longer than 5 pages to busy stakeholders who need the bottom line, key numbers, and required decision up front.
-- Peer-reviewed journal abstracts governed by publisher word-count templates or external PR announcements.
+- Not for peer-reviewed journal abstracts governed by publisher word-count templates or external PR announcements.
 
 ## Steps
 1. Write the executive summary last, after the full report's findings, numbers, and recommendations are finalized.

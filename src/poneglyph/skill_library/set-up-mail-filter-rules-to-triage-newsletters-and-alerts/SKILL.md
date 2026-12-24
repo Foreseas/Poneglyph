@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Automated notifications, receipts, and newsletters drown out real human emails in your primary inbox.
-- Enterprise Exchange transport rules, DKIM/DMARC authentication setup, or bulk phishing remediation.
+- Not for enterprise Exchange transport rules, DKIM/DMARC authentication setup, or bulk phishing remediation.
 
 ## Steps
 1. Keep your folder/label taxonomy minimal—start with 4 high-value buckets: `01-Receipts`, `02-Newsletters`, `03-Notifications`, and `04-Finance-Admin`.

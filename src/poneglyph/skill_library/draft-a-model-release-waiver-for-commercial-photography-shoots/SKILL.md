@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Recognizable people appear in photos or video intended for advertising, promotion, stock libraries, or commercial licensing.
-- You are shooting purely editorial news coverage in a public space (though check local personality-rights laws such as German KUG § 22–23 before publishing).
+- Not when you are shooting purely editorial news coverage in a public space (though check local personality-rights laws such as German KUG § 22–23 before publishing).
 
 ## Steps
 1. Separate statutory legal requirements (e.g., right of publicity, KunstUrhG § 22, GDPR) from stock-agency contractual rules: commercial, promotional, or stock use of a recognizable person generally requires written consent, and many jurisdictions also require consent for non-commercial publication unless a statutory exception applies.

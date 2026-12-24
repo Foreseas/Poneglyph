@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A minor traffic collision occurs and you need complete, neutral evidence for insurers while staying safe.
-- Anyone is injured, trapped, dizzy, or intoxicated, or vehicles block high-speed traffic—call emergency services immediately.
+- Not when anyone is injured, trapped, dizzy, or intoxicated, or vehicles block high-speed traffic—call emergency services immediately.
 
 ## Steps
 1. Check everyone for injuries first; switch on hazard lights, put on high-visibility vests, and move out of live traffic immediately—for minor fender-benders in Germany (§ 34 StVO), clear the roadway promptly rather than lingering in traffic; follow country-specific rules for warning-triangle placement and reporting.

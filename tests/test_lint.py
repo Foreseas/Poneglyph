@@ -504,6 +504,22 @@ class RunnerTests(LintCase):
         self.assertEqual(result_rules, {"heading-duplicate", "heading-empty-section"})
 
 
+    def test_an_exclusion_must_say_that_it_is_one(self):
+        def rules(*points: str, heading: str = "When to use / not") -> list[str]:
+            folder = self.root / "price-crafts"
+            folder.mkdir(exist_ok=True)
+            (folder / "SKILL.md").write_text(
+                "---\nname: price-crafts\ndescription: Price handmade goods with a formula.\n---\n\n"
+                f"# Price crafts\n\n## {heading}\n" + "".join(f"- {point}\n" for point in points) + "\n## Steps\n1. Add up.\n",
+                encoding="utf-8")
+            return [(f["rule"], f["line"]) for f in lint.lint_skill(folder)["findings"]]
+
+        self.assertEqual(rules("You sell handmade goods.", "You sell software."), [("exclusion-unmarked", 10)])
+        for limit in ("Not when you sell software.", "Never sell software.", "**See a doctor** first.", "Do not guess prices."):
+            self.assertEqual(rules("You sell handmade goods.", limit), [], limit)
+        self.assertEqual(rules("You sell handmade goods."), [])  # one point is a reason to use it
+        self.assertEqual(rules("You sell crafts.", "You sell art.", heading="When to use"), [])
+
     def test_list_rules_filtering_and_categories_and_sarif_properties(self):
         # Every rule has a valid category in RULE_CATEGORIES
         valid_categories = {"metadata", "structure", "security", "variant"}

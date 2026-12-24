@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before an annual or mid-year review where goals were missed, expectations shifted, or you need to clarify your impact objectively.
-- Active retaliation, harassment, or wrongful-termination disputes where HR counsel or an employment lawyer is needed.
+- Not for active retaliation, harassment, or wrongful-termination disputes where HR counsel or an employment lawyer is needed.
 
 ## Steps
 1. Re-read your role description, written goals from the start of the cycle, and any prior 1:1 notes to see which criteria were explicit.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A recorded voice track has AC/fan hum, microphone bumps, harsh P-pops, or inconsistent volume levels.
-- You are mixing multi-track musical instruments or mastering commercial broadcast cinema stems.
+- Not when you are mixing multi-track musical instruments or mastering commercial broadcast cinema stems.
 
 ## Steps
 1. Duplicate the raw recording first so you never overwrite the original untouched WAV/FLAC master.

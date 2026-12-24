@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are compiling family history or local historical research from digitized microfilm, census rolls, or municipal archives.
-- You are citing standard contemporary peer-reviewed journal articles or textbooks.
+- Not when you are citing standard contemporary peer-reviewed journal articles or textbooks.
 
 ## Steps
 1. Distinguish the original record from the digital derivative: cite BOTH the physical original source (jurisdiction, record group, year, sheet/page, dwelling/line) AND the exact online platform/microfilm roll where you viewed the image.

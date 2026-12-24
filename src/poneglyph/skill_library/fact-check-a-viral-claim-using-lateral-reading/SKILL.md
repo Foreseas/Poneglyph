@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before sharing, citing, or acting on a surprising social post, headline, chart, or forwarded message.
-- Formal legal chain-of-custody authentication or peer review of primary scientific datasets.
+- Not for formal legal chain-of-custody authentication or peer review of primary scientific datasets.
 
 ## Steps
 1. Pause before reading the source's own About page; open a new browser tab to investigate who runs the site or account (lateral reading).

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A school, club, or charity is hosting a fundraiser with donated baskets, vouchers, or experiences sold via silent bidding.
-- You are running a high-volume multi-hundred-item gala better served by mobile-bidding software.
+- Not when you are running a high-volume multi-hundred-item gala better served by mobile-bidding software.
 
 ## Steps
 1. Assign every attending guest a unique bidder number at check-in paired with their name and mobile phone number so bid sheets stay legible and fast to write.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A client, partner, or employer sends a standard NDA before sharing project details and you need to spot business red flags quickly.
-- High-value M&A deals, patent licensing, or disputed clauses—always engage a qualified lawyer in your jurisdiction.
+- Not for high-value M&A deals, patent licensing, or disputed clauses—always engage a qualified lawyer in your jurisdiction.
 
 ## Steps
 1. Confirm whether the NDA is one-way or mutual: if you will also share proprietary methods, pricing, or prototypes, request a mutual NDA.

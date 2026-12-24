@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Road signs require snow chains or packed snow/ice exceeds winter-tire traction.
-- Your vehicle owner's manual explicitly prohibits chains on the fitted wheel/tire size due to brake-line or strut clearance.
+- Not when your vehicle owner's manual explicitly prohibits chains on the fitted wheel/tire size due to brake-line or strut clearance.
 
 ## Steps
 1. Verify in the vehicle manual which axle is driven (front, rear, or recommended axle for AWD) and confirm chain clearance for your exact tire size (e.g., 205/55 R16).

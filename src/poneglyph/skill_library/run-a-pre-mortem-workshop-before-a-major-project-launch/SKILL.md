@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A high-stakes project, launch, or migration is planned and you want candid risk discovery before groupthink locks in.
-- Analyzing an outage that already happened (use a blameless postmortem instead).
+- Not for analyzing an outage that already happened (use a blameless postmortem instead).
 
 ## Steps
 1. Invite 5 to 10 people across roles who will build, operate, or support the project, and share a 1-page launch brief beforehand.

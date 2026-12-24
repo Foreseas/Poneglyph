@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A process or container dies unexpectedly with exit code 137 (`Killed`) and you need to distinguish host OOM, cgroup memory-limit OOM, and external `kill -9`.
-- Profiling language-specific object allocations inside an already-identified leaking app.
+- Not for profiling language-specific object allocations inside an already-identified leaking app.
 
 ## Steps
 1. Check kernel logs immediately for OOM records: run `dmesg -T | grep -iE 'oom|killed process|memory cgroup'` or `journalctl -k --since '2 hours ago' | grep -iE 'oom-kill|killed process'`.

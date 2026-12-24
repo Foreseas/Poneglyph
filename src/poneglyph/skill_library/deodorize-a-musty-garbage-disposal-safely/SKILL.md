@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A kitchen sink garbage disposal smells sour or musty despite draining normally.
-- Disposal hums without spinning (jammed flywheel—use the bottom hex wrench with power OFF), leaks underneath, or drain is completely blocked.
+- Not when disposal hums without spinning (jammed flywheel—use the bottom hex wrench with power OFF), leaks underneath, or drain is completely blocked.
 
 ## Steps
 1. NEVER put your hand or fingers inside the garbage disposal chamber—even when switched off, treat the grind chamber as off-limits.

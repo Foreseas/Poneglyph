@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A Rust CLI or service runs slower or uses more RAM than expected and you need exact function-level CPU and heap allocation counts.
-- You haven't switched from debug mode to `--release` yet (debug Rust runs 10–50x slower).
+- Not when you haven't switched from debug mode to `--release` yet (debug Rust runs 10–50x slower).
 
 ## Steps
 1. Add a dedicated `[profile.profiling]` section in `Cargo.toml` (`inherits = "release"`, `debug = true`) and pass `RUSTFLAGS="-C force-frame-pointers=yes"` when building so you profile optimized code with full symbols and unwindable stacks.

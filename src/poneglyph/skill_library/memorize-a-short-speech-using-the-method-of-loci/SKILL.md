@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You want to deliver a structured talk without staring at notes and without freezing if you forget a single word.
-- You must recite a legally prescribed oath or word-for-word stage play line.
+- Not when you must recite a legally prescribed oath or word-for-word stage play line.
 
 ## Steps
 1. Distill your speech into 6–12 distinct sequential beats (opening hook, core points, stories, closing call-to-action)—memorize IDEAS and transitions, not 1,500 rigid words.

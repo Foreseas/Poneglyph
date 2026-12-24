@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Voice recordings or video calls sound boxy, hollow, or reverberant in a bare room with hard walls and floors.
-- Blocking outside traffic, construction, or neighbor noise (soundproofing requires mass and airtight sealing, not absorption).
+- Not for blocking outside traffic, construction, or neighbor noise (soundproofing requires mass and airtight sealing, not absorption).
 
 ## Steps
 1. Clap sharply in the center of the room and at your desk to locate metallic flutter echo between parallel hard walls.

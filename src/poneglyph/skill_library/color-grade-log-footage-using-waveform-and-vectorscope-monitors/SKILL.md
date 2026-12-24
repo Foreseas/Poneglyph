@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Camera Log footage looks flat and gray in your editor and you need accurate, consistent exposure and natural skin tones across shots.
-- You shot standard Rec.709 camera footage that already has baked-in contrast and color space.
+- Not when you shot standard Rec.709 camera footage that already has baked-in contrast and color space.
 
 ## Steps
 1. Set up a color-managed pipeline or place ONE official Color Space Transform (CST) / technical LUT at the END of your chain (exact Camera Gamut + Log Gamma -> Rec.709 Gamma 2.4) so grading operates cleanly in wide Log space without double-applying an output transform.

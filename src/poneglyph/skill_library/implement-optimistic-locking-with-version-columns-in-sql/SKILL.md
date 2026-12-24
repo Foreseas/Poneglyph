@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Concurrent users or workers read a record, edit it over seconds or minutes, and save it back where conflicts are occasional rather than constant.
-- Ultra-high-contention single rows (e.g., 500 concurrent updates/sec to one flash-sale counter), where pessimistic `SELECT ... FOR UPDATE` or atomic `UPDATE stock = stock - 1 WHERE stock >= 1` avoids retry storms.
+- Not for ultra-high-contention single rows (e.g., 500 concurrent updates/sec to one flash-sale counter), where pessimistic `SELECT ... FOR UPDATE` or atomic `UPDATE stock = stock - 1 WHERE stock >= 1` avoids retry storms.
 
 ## Steps
 1. Add a non-null integer `version BIGINT NOT NULL DEFAULT 1` column to the mutable entity table (avoid relying solely on `updated_at` timestamps, which can collide within the same millisecond or skew across clocks).

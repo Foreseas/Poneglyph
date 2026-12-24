@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Free-text entries ('Done', 'done ', 'Completed') are breaking pivot tables, COUNTIF summaries, or filters.
-- You need strict database referential integrity or role-based row-level access control.
+- Not when you need strict database referential integrity or role-based row-level access control.
 
 ## Steps
 1. Create a dedicated `Lists` tab holding each allowed option set in its own clean column with a header (e.g., `Lists!A2:A20` for Status).

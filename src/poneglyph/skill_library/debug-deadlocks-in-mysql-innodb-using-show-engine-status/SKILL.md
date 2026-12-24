@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Application logs show MySQL Error 1213 (`Deadlock found when trying to get lock; try restarting transaction`) and you need the root cause.
-- Queries are simply slow from missing indexes without mutual lock cycles (use `EXPLAIN ANALYZE` and slow query log first).
+- Not when queries are simply slow from missing indexes without mutual lock cycles (use `EXPLAIN ANALYZE` and slow query log first).
 
 ## Steps
 1. Capture the most recent deadlock graph via `SHOW ENGINE INNODB STATUS\G` under `LATEST DETECTED DEADLOCK`; for recurring deadlocks, temporarily enable `innodb_print_all_deadlocks = ON` so every cycle is recorded in the MySQL error log (disable afterward and protect error-log access because logged SQL statements may contain sensitive values).

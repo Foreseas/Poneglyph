@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Spring and autumn seasonal shedding ('blowing coat') or weekly maintenance on double-coated breeds to prevent painful matting and hot spots.
-- Red, oozing, scabby skin (hot spots/dermatitis) or severe pelted mats tightly glued to the skin—consult a veterinarian or professional groomer.
+- Not for red, oozing, scabby skin (hot spots/dermatitis) or severe pelted mats tightly glued to the skin—consult a veterinarian or professional groomer.
 
 ## Steps
 1. NEVER shave a healthy double-coated dog down to the skin unless medically required by a veterinarian—shaving disrupts the protective guard-hair/undercoat cycle, risks permanent patchy regrowth ('post-clipping alopecia'), and exposes skin to sunburn and overheating.

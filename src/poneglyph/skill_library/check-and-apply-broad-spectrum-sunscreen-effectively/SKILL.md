@@ -14,7 +14,7 @@ metadata:
 
 ## When to use / not
 - Before outdoor work, sports, beach days, or winter snow exposure whenever the UV Index is 3 or higher.
-- Infants under 6 months old (keep out of direct sun with shade and UPF clothing per AAD/pediatric guidance) or severe blistering sunburn with fever/chills (seek medical care).
+- Not for infants under 6 months old (keep out of direct sun with shade and UPF clothing per AAD/pediatric guidance) or severe blistering sunburn with fever/chills (seek medical care).
 
 ## Steps
 1. Check the label for THREE essentials: Broad-Spectrum (UVA and UVB; look for the circled UVA logo in the EU or PA+++/++++ in Asia), SPF 30 or higher (SPF 50+ for fair skin, high altitude, or intense sun), and Water-Resistant (labeled 40 or 80 minutes under US FDA rules) if swimming or sweating.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Securing any tall or heavy furniture (dressers, wardrobes, bookcases, freestanding TVs) in homes with young children or in earthquake-prone regions.
-- Structural load-bearing wall shelving or overhead kitchen cabinetry requiring specialized French cleats or structural fasteners.
+- Not for structural load-bearing wall shelving or overhead kitchen cabinetry requiring specialized French cleats or structural fasteners.
 
 ## Steps
 1. Identify every tip-over hazard: chests of drawers (especially when multiple drawers open), tall bookcases, wardrobes, and freestanding TVs.

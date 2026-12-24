@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Launching a multi-page translation, app localization, or multi-translator documentation project where inconsistent terminology would confuse users.
-- Large-scale ISO 30042 TBX enterprise terminology databases managed by dedicated computational linguists.
+- Not for large-scale ISO 30042 TBX enterprise terminology databases managed by dedicated computational linguists.
 
 ## Steps
 1. Extract 30 to 100 high-frequency, domain-specific, or ambiguous terms from the source text: product feature names, UI labels, legal/compliance terms, and recurring verbs.

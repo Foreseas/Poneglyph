@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are driving an EV beyond single-charge range and need fast, predictable public DC charging stops.
-- You are installing a home wallbox or troubleshooting internal high-voltage traction battery faults.
+- Not when you are installing a home wallbox or troubleshooting internal high-voltage traction battery faults.
 
 ## Steps
 1. Confirm your vehicle's DC connector standard (CCS1, CCS2, NACS, or CHAdeMO) and peak DC kW acceptance rate before selecting stations; check recent driver check-ins on PlugShare or your navigation app.

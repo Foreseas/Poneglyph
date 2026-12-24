@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You return from a camping trip or need to clean and store a down sleeping bag for months without ruining its insulating loft.
-- The shell fabric has an open rip leaking feathers—patch the tear with Tenacious Tape BEFORE washing or tumbling.
+- Not when the shell fabric has an open rip leaking feathers—patch the tear with Tenacious Tape BEFORE washing or tumbling.
 
 ## Steps
 1. Unpack the sleeping bag immediately upon getting home—never leave a damp bag compressed in its stuff sack, where mildew and clumped feathers ruin insulation.

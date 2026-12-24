@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You have trimmed duck skin/fat, raw pork leaf fat or fatback (trim off all pink meat scraps and stop at pale-gold cracklings for neutral pastry lard), or bacon drippings and want clean refrigerated cooking fat without burnt bits.
-- Spoiled, sour-smelling, or repeatedly overheated deep-frying oil (discard used oil safely in a sealed container in trash, never down the drain).
+- Not for spoiled, sour-smelling, or repeatedly overheated deep-frying oil (discard used oil safely in a sealed container in trash, never down the drain).
 
 ## Steps
 1. Cut raw duck skin/fat or pork trimmings into uniform 1–2 cm cubes (semi-freezing for 20 minutes makes slicing easier).

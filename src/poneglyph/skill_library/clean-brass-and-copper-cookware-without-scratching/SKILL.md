@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Restoring shine to tarnished solid copper cookware, copper kettles, or unlacquered solid brass hardware.
-- Lacquered decorative brass (acids strip the clear lacquer) or museum/historic antiques (consult a conservator).
+- Not for lacquered decorative brass (acids strip the clear lacquer) or museum/historic antiques (consult a conservator).
 
 ## Steps
 1. Test first with a magnet and visual check: strong magnetic attraction indicates steel underneath (copper-plated steel—use mild dish soap only), while a non-magnetic result alone does not prove solid copper (e.g., copper-clad aluminum or austenitic stainless steel). Check whether a clear glossy lacquer coat is present.

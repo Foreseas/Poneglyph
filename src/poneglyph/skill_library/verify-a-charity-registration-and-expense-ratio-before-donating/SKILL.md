@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before donating to an unfamiliar organization, crowdfunding appeal, or urgent disaster-relief campaign.
-- Institutional grant underwriting or legal structuring of a charitable trust.
+- Not for institutional grant underwriting or legal structuring of a charitable trust.
 
 ## Steps
 1. Confirm the organization's exact legal name and tax-exempt registration in the official national registry (US: IRS Tax Exempt Organization Search; UK: the appropriate regional register for England & Wales, Scotland, or Northern Ireland; Germany: the official BZSt Zuwendungsempfängerregister—the Vereinsregister or DZI seal alone does not prove current tax-exempt Gemeinnützigkeit).

@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - Rapid onset of severe allergic symptoms (closing airways, throat/tongue swelling, wheezing, hoarseness, breathing difficulty, dizziness/fainting, or widespread hives with severe symptoms) in someone with a prescribed epinephrine auto-injector.
-- Delaying emergency care or using antihistamines instead of epinephrine for airway, breathing, or circulation problems.
+- Never delay emergency care, and never use antihistamines instead of epinephrine, for airway, breathing, or circulation problems.
 
 ## Steps
 1. Recognize anaphylaxis immediately: sudden difficulty breathing, throat/tongue swelling, wheezing, hoarseness, dizziness/collapse, or hives with systemic symptoms after allergen exposure.

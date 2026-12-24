@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You want to make a durable, flat-opening 16- to 48-page booklet or notebook with simple hand tools.
-- Your book exceeds ~12–16 folded sheets (64 pages)—thick single signatures bulge; use multi-signature Coptic or kettle-stitch binding instead.
+- Not when your book exceeds ~12–16 folded sheets (64 pages)—thick single signatures bulge; use multi-signature Coptic or kettle-stitch binding instead.
 
 ## Steps
 1. Check paper grain direction first by gently flexing sheets both ways (the direction with less resistance is the grain)—orient grain PARALLEL to the spine fold so pages lie flat without rippling.

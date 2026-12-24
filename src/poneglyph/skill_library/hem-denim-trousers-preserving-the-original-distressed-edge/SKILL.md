@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Jeans are too long and you want them shortened cleanly without losing the factory faded hem texture.
-- The jeans are heavily tapered skinny legs where a large length reduction (>8 cm) makes the reattached hem noticeably narrower than the upper calf without letting out side seams.
+- Not when the jeans are heavily tapered skinny legs where a large length reduction (>8 cm) makes the reattached hem noticeably narrower than the upper calf without letting out side seams.
 
 ## Steps
 1. Wash and dry the jeans once before measuring so future shrinkage is already accounted for, then try them on with your typical shoes and pin the exact desired finished length.

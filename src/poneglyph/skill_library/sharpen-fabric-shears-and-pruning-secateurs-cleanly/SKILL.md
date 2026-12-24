@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Bypass pruners chew plant stems instead of slicing cleanly, or beveled household/craft shears snag fabric.
-- Convex or hollow-ground professional hair-styling shears or serrated pinking shears (send those to a specialist blade grinder).
+- Not for convex or hollow-ground professional hair-styling shears or serrated pinking shears (send those to a specialist blade grinder).
 
 ## Steps
 1. Check manufacturer blade geometry and spring tension BEFORE disassembling (skip hollow-ground or serrated/micro-serrated shears, which require specialist grinding); release/secure return springs safely, clean sap and rust off secateurs with alcohol/mineral spirits, and only disassemble if designed for user reassembly.

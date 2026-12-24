@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before a road trip involving a roof cargo box, ski carrier, kayak, or roof-mounted bicycle racks.
-- Commercial cargo vans with specialized ladder racks or hitch-mounted trailer loads.
+- Not for commercial cargo vans with specialized ladder racks or hitch-mounted trailer loads.
 
 ## Steps
 1. Check your vehicle owner's manual for the maximum DYNAMIC roof load (commonly 50 to 75 kg / 110 to 165 lb)—and subtract the weight of the crossbars, mounts, and cargo box itself from your usable payload.

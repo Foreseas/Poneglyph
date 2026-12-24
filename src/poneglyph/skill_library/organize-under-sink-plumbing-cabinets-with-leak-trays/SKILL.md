@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Setting up a new home, reorganizing cluttered cleaning supplies under the sink, or preventing hidden water damage.
-- Active dripping pipes, corroded angle stops, or rotted cabinet floors requiring plumbing or carpentry repair first.
+- Not for active dripping pipes, corroded angle stops, or rotted cabinet floors requiring plumbing or carpentry repair first.
 
 ## Steps
 1. Empty the cabinet, wipe the floor dry, and inspect supply lines, drain/P-trap connections, and appliance drain hoses sequentially with a dry paper towel—do NOT touch electrical appliances/disposal housings while running, and stop immediately (shutting off power at the breaker) if water is near any electrical outlet or wiring.

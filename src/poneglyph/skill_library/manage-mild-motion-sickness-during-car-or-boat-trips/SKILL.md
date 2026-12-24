@@ -14,7 +14,7 @@ metadata:
 
 ## When to use / not
 - Preparing for or managing mild motion-induced nausea, dizziness, or cold sweats during car, ferry, bus, or flight travel.
-- Severe persistent vomiting, inability to keep fluids down, sudden vertigo unrelated to travel, severe headache, or neurologic symptoms—seek medical care.
+- Not for severe persistent vomiting, inability to keep fluids down, sudden vertigo unrelated to travel, severe headache, or neurologic symptoms—seek medical care.
 
 ## Steps
 1. Choose the lowest-motion seat before departure: front passenger seat (or driving) in cars, over the wing on airplanes, middle/lower deck near the waterline on boats, and forward-facing window seats on trains/buses.

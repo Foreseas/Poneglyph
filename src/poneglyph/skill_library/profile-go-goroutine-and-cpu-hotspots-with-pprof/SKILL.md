@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A Go service has rising memory/goroutine counts, elevated tail latency, or high CPU utilization under load.
-- Profiling non-Go native C libraries or OS kernel drivers (use Linux `perf` or eBPF).
+- Not for profiling non-Go native C libraries or OS kernel drivers (use Linux `perf` or eBPF).
 
 ## Steps
 1. Bind `net/http/pprof` handlers ONLY to a private loopback or admin port (`127.0.0.1:6060`), NEVER on the public internet-facing HTTP mux (exposing `/debug/pprof` leaks memory/env details and enables DoS).

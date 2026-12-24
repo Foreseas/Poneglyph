@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Your application must render rich HTML (from Markdown, WYSIWYG editors, or email previews) supplied by untrusted users.
-- Plain-text strings—never use an HTML sanitizer when `textContent` or framework auto-escaping (`{{ text }}`) suffices.
+- Not for plain-text strings—never use an HTML sanitizer when `textContent` or framework auto-escaping (`{{ text }}`) suffices.
 
 ## Steps
 1. Avoid rendering raw HTML whenever possible: default to plain text (`textContent`) or safe structured JSON AST rendering; use HTML sanitization ONLY where rich formatting is genuinely required.

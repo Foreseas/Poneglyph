@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A solid hardwood tabletop has deep scratches, white heat/water rings, or flaking clear coat that polish cannot fix.
-- The table is thin wood veneer over particleboard (risk of sanding through) or a pre-1978 painted piece that may contain lead paint (test for lead first).
+- Not when the table is thin wood veneer over particleboard (risk of sanding through) or a pre-1978 painted piece that may contain lead paint (test for lead first).
 
 ## Steps
 1. Confirm the top is solid wood (check end-grain continuity—STOP if it is veneer) and select ventilation, eye protection, chemical-resistant gloves, and respiratory protection strictly per each product's Safety Data Sheet (note: particulate dust masks protect against sanding dust ONLY, NOT solvent vapors—use organic-vapor cartridges where required).

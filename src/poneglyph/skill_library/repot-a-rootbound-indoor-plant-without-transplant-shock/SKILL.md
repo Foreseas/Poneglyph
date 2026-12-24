@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Roots circle tightly around the root ball, emerge from drainage holes, or water runs straight through the pot within seconds.
-- Dormant winter plants unless suffering from root rot, or newly purchased plants still acclimating to your home (wait 2–4 weeks).
+- Not for dormant winter plants unless suffering from root rot, or newly purchased plants still acclimating to your home (wait 2–4 weeks).
 
 ## Steps
 1. Choose a new pot only 2.5 to 5 cm (1 to 2 inches) wider in diameter than the current container, with unobstructed drainage holes.

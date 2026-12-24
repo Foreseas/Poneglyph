@@ -45,6 +45,7 @@ RULES: dict[str, tuple[str, str]] = {
     "link-outside": ("warning", "relative Markdown link that leaves the skill folder"),
     "heading-duplicate": ("warning", "duplicate sibling Markdown heading under the same parent section"),
     "heading-empty-section": ("warning", "Markdown heading with no body content or subheadings before the next section"),
+    "exclusion-unmarked": ("warning", "the last point under \"When to use / not\" does not say that it is an exclusion"),
     "pipe-to-shell": ("warning", "curl or wget piped into a shell (script: error)"),
     "rm-rf-root": ("warning", "rm -rf on /, ~ or $HOME (script: error)"),
     "secret-aws-key": ("error", "AWS access key id (AKIA/ASIA + 16 characters)"),
@@ -77,6 +78,7 @@ RULE_CATEGORIES: dict[str, str] = {
     "link-outside": "structure",
     "heading-duplicate": "structure",
     "heading-empty-section": "structure",
+    "exclusion-unmarked": "structure",
     "pipe-to-shell": "security",
     "rm-rf-root": "security",
     "secret-aws-key": "security",
@@ -283,6 +285,34 @@ def _check_headings(text: str) -> Iterable[dict[str, Any]]:
             )
 
 
+_USE_HEADING = re.compile(r"when to use\s*/\s*(?:when )?not", re.IGNORECASE)
+# How a point that limits a skill starts: an exclusion ("Not for ..."), a prohibition, or a warning.
+_LIMIT_START = re.compile(
+    r"\W*(?:not|do not|don't|never|no|skip|avoid|stop|see|call|always|if|with|for|discard|acute|food-safety|nicht|nie|kein\w*)\b",
+    re.IGNORECASE)
+
+
+def _check_exclusion(text: str) -> Iterable[dict[str, Any]]:
+    """Under "When to use / not" the last of several points must say that it limits the skill.
+
+    "You sell software subscriptions." after "You sell handmade goods." reads like a second reason to use
+    the skill; "Not when you sell software subscriptions." does not."""
+    lines = text.splitlines()
+    for heading in frontmatter.extract_headings(text):
+        if not _USE_HEADING.fullmatch(heading["title"].strip()):
+            continue
+        points = []
+        for number in range(heading["line"], len(lines)):  # heading["line"] counts from 1
+            line = lines[number]
+            if line.startswith("#"):
+                break
+            if line.startswith(("- ", "* ")):
+                points.append((number + 1, line[2:]))
+        if len(points) > 1 and not _LIMIT_START.match(points[-1][1]):
+            yield _finding("exclusion-unmarked", "SKILL.md", points[-1][0],
+                           f"start it with \"Not for\" or \"Not when\": {points[-1][1][:60].rstrip()!r}")
+
+
 def _check_variant(metadata: Any) -> list[dict[str, Any]]:
     """Shape of the optional variant keys (docs/variants.md); a skill without them is fine."""
     from poneglyph.variants import KEYS, SLUG, canonical, vocabulary
@@ -420,6 +450,7 @@ def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | 
                 if body.count("\n") + 1 > MAX_BODY_LINES:
                     findings.append(_finding("size-long", "SKILL.md", None, f"{body.count(chr(10)) + 1} lines"))
                 findings.extend(_check_headings(entry_text))
+                findings.extend(_check_exclusion(entry_text))
     files = _skill_files(folder)
     total = 0
     if len(files) > MAX_PACKAGE_FILES:

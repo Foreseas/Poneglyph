@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A program exits with an unhelpful error ('file not found', 'permission denied'), hangs silently, or ignores a config file and you need exact OS-level facts.
-- High-throughput latency-sensitive production processes (ptrace pauses the target twice per syscall and can slow it 10x–50x; use `bpftrace`/`perf` instead).
+- Not for high-throughput latency-sensitive production processes (ptrace pauses the target twice per syscall and can slow it 10x–50x; use `bpftrace`/`perf` instead).
 
 ## Steps
 1. Narrow the trace scope BEFORE running `strace` so output stays readable and overhead stays low: use `-e trace=file` (path lookups/opens), `-e trace=network` (sockets/connects), `-e trace=process` (exec/fork), or `-e trace=%desc`.

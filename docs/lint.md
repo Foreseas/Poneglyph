@@ -56,6 +56,7 @@ Structure checks:
 | `link-outside` | warning | a relative link that leaves the skill folder |
 | `heading-duplicate` | warning | duplicate sibling Markdown heading under the same parent section |
 | `heading-empty-section` | warning | Markdown heading with no body content or subheadings before the next section |
+| `exclusion-unmarked` | warning | the last of several points under "When to use / not" does not start as a limit ("Not for ...", "Not when ...", "Never ...", "See a doctor ..."), so it reads like one more reason to use the skill |
 | `variant-incomplete` | error | `metadata.variant-family` without `variant` or the other way round; `variant-default` without both ([variants](variants.md)) |
 | `variant-invalid` | error | a variant value that is not a lowercase hyphenated slug, or `variant-default` that is not true or false |
 | `variant-unknown` | warning | a variant family or variant the search vocabulary does not know, so a query cannot name it |

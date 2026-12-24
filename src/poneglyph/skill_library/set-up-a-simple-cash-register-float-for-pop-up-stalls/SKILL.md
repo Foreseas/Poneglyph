@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are taking cash payments at a temporary market stall, bake sale, or pop-up shop and need smooth change-making plus clean reconciliation.
-- Any operation (permanent or pop-up) subject to local fiscal cash-register, receipt-issuance, or daily-ledger mandates (e.g., German KassenSichV/TSE when using electronic POS) without verifying applicable national tax rules first.
+- Not for any operation (permanent or pop-up) subject to local fiscal cash-register, receipt-issuance, or daily-ledger mandates (e.g., German KassenSichV/TSE when using electronic POS) without verifying applicable national tax rules first.
 
 ## Steps
 1. Round stall prices to whole currency units (e.g., EUR 5, 10, 12, 25) whenever possible to cut small-coin handling in half.

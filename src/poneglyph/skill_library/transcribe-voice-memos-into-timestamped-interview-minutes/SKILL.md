@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You recorded a research interview, oral history, or brainstorming memo and need searchable, verifiable written minutes.
-- You require legally certified verbatim court reporting or have not obtained participant recording consent.
+- Not when you require legally certified verbatim court reporting or have not obtained participant recording consent.
 
 ## Steps
 1. Confirm recording consent AND permitted transcription/sharing scope (who may read transcripts, whether cloud STT is prohibited) before processing, and store raw audio in an access-controlled folder.

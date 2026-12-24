@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are hiring a tradesperson for structural, electrical, plumbing, roofing, or high-value home work.
-- You are resolving an existing workmanship defect after completion (use consumer mediation or legal counsel).
+- Not when you are resolving an existing workmanship defect after completion (use consumer mediation or legal counsel).
 
 ## Steps
 1. Collect the contractor's exact legal business name, physical address, and jurisdiction-specific registration (US: state contractor board ID where required; Germany: business registration plus Handwerkskammer / Handwerksrolle entry under § 1 HwO for regulated crafts).

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Multiple collaborators enter numbers into a spreadsheet template and keep accidentally typing over formulas.
-- You need strong security to hide confidential salaries or secrets—worksheet protection is an anti-accident guardrail, not encryption.
+- Not when you need strong security to hide confidential salaries or secrets—worksheet protection is an anti-accident guardrail, not encryption.
 
 ## Steps
 1. Visually color-code editable input cells (e.g., light blue fill) so users immediately see where they are supposed to type.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Shipping schema changes in production relational databases (PostgreSQL, MySQL, SQLite) under zero-downtime or fast-rollback requirements.
-- Recovering from accidental `DROP TABLE` or storage corruption (use PITR backup restoration instead).
+- Not for recovering from accidental `DROP TABLE` or storage corruption (use PITR backup restoration instead).
 
 ## Steps
 1. Separate destructive changes from releases using the Expand-and-Contract pattern: Release 1 ADDS the new column/table (nullable or with safe default) and dual-writes; Release 2 backfills and switches reads; Release 3 drops the obsolete column only after rollback is no longer needed.

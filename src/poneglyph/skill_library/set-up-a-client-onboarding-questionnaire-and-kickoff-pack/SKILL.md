@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A client has signed the agreement and paid the deposit, and you want a smooth transition into active project execution.
-- Regulated banking/legal Know-Your-Customer (KYC) or anti-money-laundering identity verification.
+- Not for regulated banking/legal Know-Your-Customer (KYC) or anti-money-laundering identity verification.
 
 ## Steps
 1. Trigger onboarding only after both the signed agreement and initial deposit/PO have cleared.

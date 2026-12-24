@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Once a week (typically Friday afternoon or Sunday evening) to regain control over open loops, messages, and upcoming commitments.
-- Deep backlog refactoring of 5,000+ legacy emails or quarterly OKR planning sessions.
+- Not for deep backlog refactoring of 5,000+ legacy emails or quarterly OKR planning sessions.
 
 ## Steps
 1. Minutes 0–8 (Capture & Clear): Sweep physical notes, chat bookmarks, and active inbox items into your task list; handle only a bounded set of quick <=2-minute items (cap total quick-wins so they do not eat the whole review) and archive processed mail.

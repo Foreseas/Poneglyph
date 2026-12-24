@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - Someone exposed to cold air, wind, or cold water shows shivering (which may stop as body temperature drops), cold pale dry skin, clumsiness, slurred speech, slow shallow breathing, confusion, or drowsiness.
-- Any suspected hypothermia (body temperature below 35 °C / 95 °F)—call emergency medical services (112 / 911 / 999) IMMEDIATELY and do not drive to A&E.
+- With any suspected hypothermia (body temperature below 35 °C / 95 °F), call emergency medical services (112 / 911 / 999) IMMEDIATELY and do not drive to A&E.
 
 ## Steps
 1. Call emergency services (112 / 911 / 999) immediately whenever hypothermia is suspected (do not drive yourself to A&E), and watch for worsening signs: shivering that stops as temperature drops, slurred speech, slow shallow breathing, clumsiness, confusion, drowsiness, or loss of consciousness.

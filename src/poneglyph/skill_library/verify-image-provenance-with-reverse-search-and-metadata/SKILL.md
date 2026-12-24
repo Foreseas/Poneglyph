@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before citing, republishing, or trusting a striking photo or video frame from social media or messaging apps.
-- Legal chain-of-custody authentication or certified forensic pixel analysis.
+- Not for legal chain-of-custody authentication or certified forensic pixel analysis.
 
 ## Steps
 1. Check privacy, confidentiality, and legal rights BEFORE uploading any image to external reverse-search engines (never upload private/embargoed photos publicly); then run cleared images or clean video keyframes through at least two engines (Google Lens, TinEye sorted by 'Oldest', Yandex Images).

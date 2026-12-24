@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are hitching and loading a utility trailer for moving, landscaping, or equipment transport.
-- The loaded trailer exceeds your tow vehicle's rated Gross Combined Weight Rating (GCWR), tongue-weight rating, or license class limit.
+- Not when the loaded trailer exceeds your tow vehicle's rated Gross Combined Weight Rating (GCWR), tongue-weight rating, or license class limit.
 
 ## Steps
 1. Check both the vehicle manual and trailer VIN plate for maximum towing capacity, maximum hitch tongue weight, and tire load/pressure ratings—never exceed the lowest-rated component.

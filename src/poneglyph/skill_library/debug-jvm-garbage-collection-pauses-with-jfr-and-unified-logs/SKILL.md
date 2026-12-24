@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A Java application exhibits periodic tail-latency spikes, heartbeat timeouts, or high GC CPU overhead.
-- The JVM is crashing with `OutOfMemoryError: Java heap space` before pausing (capture a heap dump with `-XX:+HeapDumpOnOutOfMemoryError` and inspect retained sets in Eclipse MAT).
+- Not when the JVM is crashing with `OutOfMemoryError: Java heap space` before pausing (capture a heap dump with `-XX:+HeapDumpOnOutOfMemoryError` and inspect retained sets in Eclipse MAT).
 
 ## Steps
 1. Enable low-overhead Unified GC + Safepoint logging in Java 17/21: `-Xlog:gc*,safepoint:file=/var/log/app/gc.log:time,uptime,level,tags:filecount=5,filesize=20M` (never skip `safepoint`, which reveals whether pauses are GC or time-to-safepoint).

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - After replacing a headlight assembly, noticing uneven cutoff lines, or receiving oncoming flashes after a bulb swap.
-- Vehicles with fault-coded adaptive matrix LEDs, dynamic HID auto-levelers, or crash-damaged front mounts—use a shop optical aimer.
+- Not for vehicles with fault-coded adaptive matrix LEDs, dynamic HID auto-levelers, or crash-damaged front mounts—use a shop optical aimer.
 
 ## Steps
 1. Confirm tire pressures are at spec, remove heavy trunk cargo, set any dashboard headlight-leveling dial to `0`, and verify the new bulb is seated squarely in its locking tabs.

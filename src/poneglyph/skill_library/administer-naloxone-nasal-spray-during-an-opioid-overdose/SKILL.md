@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - Someone is unresponsive with slow, shallow, or stopped breathing, very small (pinpoint) pupils, gasping or gurgling sounds, or bluish/grayish skin color, and opioid exposure is suspected (even if unsure—naloxone will not harm someone overdosing on non-opioid drugs).
-- Delaying an emergency call or leaving the person alone after they wake up.
+- Never delay the emergency call, and never leave the person alone after they wake up.
 
 ## Steps
 1. Check responsiveness (loud voice or firm rub on the middle of the chest) and check breathing; if unresponsive and not breathing normally, CALL EMERGENCY SERVICES (911 / 112 / 999) IMMEDIATELY, get an AED, and begin CPR (or compression-only CPR per training) right away.

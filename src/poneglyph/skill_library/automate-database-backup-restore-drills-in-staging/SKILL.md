@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You already take automated database backups (pgBackRest, WAL-G, `pg_dump`, RDS snapshots) and need continuous proof they actually restore cleanly.
-- Initial production backup encryption/retention policy design (set up encrypted off-site backups first).
+- Not for initial production backup encryption/retention policy design (set up encrypted off-site backups first).
 
 ## Steps
 1. Provision a strictly ISOLATED restore target (ephemeral VM, container, or isolated staging VPC) with ZERO outbound network access to production webhooks, email/SMS providers, or payment APIs.

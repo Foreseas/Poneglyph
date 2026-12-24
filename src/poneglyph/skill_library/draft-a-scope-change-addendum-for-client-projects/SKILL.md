@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A client requests deliverables, revisions, or expedited deadlines beyond the signed statement of work (SOW).
-- The request is a minor bug fix or clarification clearly inside the original agreed deliverables.
+- Not when the request is a minor bug fix or clarification clearly inside the original agreed deliverables.
 
 ## Steps
 1. Check the master agreement's amendment clause first (required written form, authorized signatories, and approval path), then reference the original agreement title, date, and sequential change order number (e.g., Change Order #02) with explicit approval signature/date fields.

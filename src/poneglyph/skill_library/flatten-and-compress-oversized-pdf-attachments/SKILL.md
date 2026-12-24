@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A portal or mail server rejects a PDF for size, or interactive annotations/layers render inconsistently across viewers.
-- The PDF carries a cryptographic digital signature (PAdES/DocuSign) that breaks if re-saved, or requires 300+ DPI CMYK print output.
+- Not when the PDF carries a cryptographic digital signature (PAdES/DocuSign) that breaks if re-saved, or requires 300+ DPI CMYK print output.
 
 ## Steps
 1. Check whether the PDF has an active digital signature first; if signed, do NOT re-encode or split it (any modification invalidates the signature)—share the unaltered original via a secure download link instead.

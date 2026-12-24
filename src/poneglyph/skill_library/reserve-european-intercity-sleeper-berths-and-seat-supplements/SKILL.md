@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are planning an overnight European rail journey or using an Eurail/Interrail pass on trains that require mandatory seat or berth reservations.
-- You are taking regional commuter trains that have unreserved open seating.
+- Not when you are taking regional commuter trains that have unreserved open seating.
 
 ## Steps
 1. Book directly on the operating national railway's website or app (e.g., `nightjet.com` / `oebb.at` for Nightjet, `bahn.de` for DB, `sncf-connect.com` for France, `trenitalia.com` for Italy) rather than third-party resellers that add markups and hide compartment options.

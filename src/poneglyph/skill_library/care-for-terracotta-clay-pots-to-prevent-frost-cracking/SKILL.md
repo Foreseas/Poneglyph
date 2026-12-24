@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - In autumn before temperatures drop below 0 °C (32 °F), or when reusing salt-crusted clay planters in spring.
-- Certified frost-proof vitrified stoneware or thick high-fired Impruneta terracotta rated for your climate zone (though drainage elevation still helps).
+- Not for certified frost-proof vitrified stoneware or thick high-fired Impruneta terracotta rated for your climate zone (though drainage elevation still helps).
 
 ## Steps
 1. Understand why terracotta cracks: standard low-fired clay is porous and absorbs water; when wet clay or wet potting soil freezes, expanding ice splits the pot walls.

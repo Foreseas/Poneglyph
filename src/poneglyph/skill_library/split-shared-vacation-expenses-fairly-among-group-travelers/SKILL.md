@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A group of friends or family shares uneven expenses (different nights stayed, alcohol vs non-alcohol, varied payers) on a trip.
-- Everyone pays their own bills individually at every stop.
+- Not when everyone pays their own bills individually at every stop.
 
 ## Steps
 1. Agree on the ground rules BEFORE booking: base settlement currency, whether lodging splits by night stayed or by room tier, and whether alcohol/luxury extras split separately from shared groceries.

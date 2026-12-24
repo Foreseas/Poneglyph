@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Building slide decks, reports, or data charts for mixed audiences where roughly 1 in 12 men and 1 in 200 women have color-vision deficiency.
-- Full HTML/ARIA keyboard-navigation compliance testing for interactive web applications.
+- Not for full HTML/ARIA keyboard-navigation compliance testing for interactive web applications.
 
 ## Steps
 1. Meet WCAG AA contrast ratios on every slide and verify palette hue separation AND luminance contrast separately: at least 4.5:1 for normal text, 3:1 for large text (>=18 pt regular / >=14 pt bold), and >=3:1 for essential graphical elements per WCAG 1.4.11 Non-text Contrast.

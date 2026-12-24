@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are framing a valuable, sentimental, or limited-edition paper print or photograph to last decades without damage.
-- You are dry-mounting disposable commercial signage where reversibility does not matter.
+- Not when you are dry-mounting disposable commercial signage where reversibility does not matter.
 
 ## Steps
 1. Wash and dry hands thoroughly (or wear clean cotton/nitrile gloves) and work on a clean, dust-free flat surface.

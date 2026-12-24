@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You have receipts in multiple currencies and need an auditable reimbursement sheet matching card statements.
-- You are preparing statutory financial statements or VAT returns under local GAAP/IFRS.
+- Not when you are preparing statutory financial statements or VAT returns under local GAAP/IFRS.
 
 ## Steps
 1. Separate cash receipts from corporate or personal card transactions in distinct columns with ISO 4217 currency codes (EUR, USD, JPY).

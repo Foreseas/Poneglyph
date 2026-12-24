@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A Linux process is burning high CPU and you need exact stack-level attribution of where cycles are spent.
-- The bottleneck is I/O wait, lock sleep, or off-CPU blocking (use off-CPU eBPF tracing instead of on-CPU sampling).
+- Not when the bottleneck is I/O wait, lock sleep, or off-CPU blocking (use off-CPU eBPF tracing instead of on-CPU sampling).
 
 ## Steps
 1. Install matching kernel tools (`linux-tools-$(uname -r)`) and ensure target binaries are compiled with debug symbols and frame pointers (`-fno-omit-frame-pointer`) or DWARF unwind info (`--call-graph dwarf`).

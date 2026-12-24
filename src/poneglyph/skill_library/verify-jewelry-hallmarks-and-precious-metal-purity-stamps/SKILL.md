@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are evaluating secondhand, vintage, or estate jewelry and want to decode purity marks and spot plated imitations.
-- You are valuing high-value bullion or rare gems—always obtain a non-destructive XRF spectrometer test or certified appraisal.
+- Not when you are valuing high-value bullion or rare gems—always obtain a non-destructive XRF spectrometer test or certified appraisal.
 
 ## Steps
 1. Inspect the inside shank, clasp, or bail under bright light with a 10x loupe, verifying BOTH the metal type and country rules (a bare fineness number like `925` or `750` alone neither proves the metal nor guarantees authenticity—e.g., `950` can denote platinum, palladium, or silver depending on accompanying symbols).

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Securing Linux servers (Debian/Ubuntu/RHEL/Arch) using the native kernel `nftables` framework instead of deprecated `iptables`.
-- Complex Kubernetes CNI/Cilium network policies or multi-interface enterprise BGP routers.
+- Not for complex Kubernetes CNI/Cilium network policies or multi-interface enterprise BGP routers.
 
 ## Steps
 1. Define a single `table inet filter` (covers both IPv4 and IPv6 atomically) inside `/etc/nftables.conf` and scope reloads strictly to your own table (`table inet filter; flush table inet filter;`) rather than `flush ruleset`, which wipes tables owned by Docker, fail2ban, or libvirt.

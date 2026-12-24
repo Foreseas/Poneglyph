@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Moving Terraform or OpenTofu from a single laptop to team/CI usage, or catching manual cloud-console changes before they break deploys.
-- Authoring cloud-provider resource modules or migrating between completely different IaC engines.
+- Not for authoring cloud-provider resource modules or migrating between completely different IaC engines.
 
 ## Steps
 1. Store state ONLY in a versioned, encrypted remote backend (e.g., S3 with SSE-KMS + native S3 lockfile `use_lockfile = true` or DynamoDB lock table, GCS with object versioning, or Terraform Cloud)—NEVER commit `terraform.tfstate` to Git (it contains plaintext secrets).

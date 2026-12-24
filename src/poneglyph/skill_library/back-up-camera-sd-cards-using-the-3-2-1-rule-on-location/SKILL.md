@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You shoot important events, travel, or client work and must protect memory-card media before formatting anything.
-- You only take casual phone photos already auto-synced continuously to a verified cloud library.
+- Not when you only take casual phone photos already auto-synced continuously to a verified cloud library.
 
 ## Steps
 1. Shoot to dual camera card slots in Backup/Mirror mode whenever your camera body supports it so a single card failure mid-shoot loses zero frames.

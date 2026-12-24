@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Setting up a repeatable, error-free invoice template for freelance or small-business billing before exporting each invoice to PDF.
-- Jurisdictions or B2B mandates requiring structured e-invoices (such as EN 16931 / XRechnung / ZUGFeRD XML) where dedicated invoicing software is required.
+- Not for jurisdictions or B2B mandates requiring structured e-invoices (such as EN 16931 / XRechnung / ZUGFeRD XML) where dedicated invoicing software is required.
 
 ## Steps
 1. Include every legally required header field for your jurisdiction: your business name, address, tax/VAT ID, client details, unique sequential invoice number, invoice date, service/delivery date, and payment due date.

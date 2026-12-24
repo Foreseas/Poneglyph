@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Informal polite requests failed and recurring excessive noise disrupts quiet enjoyment during statutory or lease quiet hours.
-- There is an immediate safety threat, domestic violence, or emergency—call local emergency services instead.
+- Not when there is an immediate safety threat, domestic violence, or emergency—call local emergency services instead.
 
 ## Steps
 1. Notify the landlord promptly without waiting weeks if disruption is serious, while building a factual noise log as supporting evidence (in Germany, note the type of noise, date/time, duration, and frequency, plus witness initials where available).

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Peeling price tags, shipping labels, or old masking tape residue off glass, metal, painted surfaces, or consumer plastics.
-- Cured two-part epoxy, superglue on delicate electronics screens, or antique varnished furniture.
+- Not for cured two-part epoxy, superglue on delicate electronics screens, or antique varnished furniture.
 
 ## Steps
 1. Identify the substrate BEFORE choosing a method: GLASS and bare stainless steel tolerate mild solvents and wet-glass razor scrapers, whereas PLASTICS (acrylic, polycarbonate, ABS) and coated/electronic surfaces can craze, cloud, or be damaged by acetone, alcohol, or heat (power off and follow manufacturer care rules for electronics—never soak or overheat housings/screens).

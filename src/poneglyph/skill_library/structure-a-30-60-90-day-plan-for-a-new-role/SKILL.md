@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Starting a new job, stepping into a promoted role, or presenting a structured onboarding plan during a final interview.
-- Multi-year corporate roadmaps or formal HR probation-policy documents.
+- Not for multi-year corporate roadmaps or formal HR probation-policy documents.
 
 ## Steps
 1. Anchor the plan around 3 themes: Days 1–30 (Learn & Listen), Days 31–60 (Contribute & Quick Wins), and Days 61–90 (Own & Optimize).

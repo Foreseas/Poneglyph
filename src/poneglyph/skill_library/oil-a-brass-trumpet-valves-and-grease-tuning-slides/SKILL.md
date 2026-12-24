@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Valves feel sluggish or dry, tuning slides drag stiffly, or you are doing weekly instrument care.
-- A slide or mouthpiece is completely frozen/seized—never use pliers or force; take it to a brass repair technician.
+- Not when a slide or mouthpiece is completely frozen/seized—never use pliers or force; take it to a brass repair technician.
 
 ## Steps
 1. Set the trumpet securely on a padded towel, unscrew one top valve cap at a time (never pull all three pistons out simultaneously unless laid out in strict 1-2-3 order), and pull the piston straight up.

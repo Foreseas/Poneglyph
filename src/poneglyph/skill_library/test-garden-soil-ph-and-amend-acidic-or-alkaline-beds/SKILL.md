@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before establishing a new vegetable bed, lawn, or acid-loving border (blueberries, rhododendrons), or when plants show nutrient-deficiency yellowing despite fertilizing.
-- Large-scale commercial farm acreage or suspected heavy-metal/industrial soil contamination (requires specialized environmental lab panels).
+- Not for large-scale commercial farm acreage or suspected heavy-metal/industrial soil contamination (requires specialized environmental lab panels).
 
 ## Steps
 1. Collect a composite sample: dig 6 to 10 subsamples 15 cm (6 in) deep across the same bed using a clean trowel, remove surface mulch/roots, mix thoroughly in a clean plastic bucket, and air-dry.

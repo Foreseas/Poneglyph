@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Constant small interruptions (paying bills, scheduling appointments, short phone calls) are shredding deep-work blocks.
-- A task is genuinely time-critical (medical emergency, same-day flight change, active service outage).
+- Not when a task is genuinely time-critical (medical emergency, same-day flight change, active service outage).
 
 ## Steps
 1. Capture every non-urgent micro-task (calls, forms, post-office stops, prescription refills) into a single `@Admin-Batch` or `@Errands` inbox list instead of acting on it mid-focus.

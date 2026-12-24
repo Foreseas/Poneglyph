@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - An issued invoice has passed its payment due date and you need structured, professional follow-up.
-- Insolvency filings, court payment orders (e.g., German Mahnbescheid), or disputed breach-of-contract claims requiring legal counsel.
+- Not for insolvency filings, court payment orders (e.g., German Mahnbescheid), or disputed breach-of-contract claims requiring legal counsel.
 
 ## Steps
 1. Verify your own records first: confirm the payment did not arrive under a different reference, check that the invoice went to the right Accounts Payable email, and attach the PDF invoice again in every reminder.

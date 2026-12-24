@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You are ordering a tailored suit, blazer, or dress shirt online and need consistent body measurements without guessing.
-- You are fitting a bespoke garment in person where the master tailor takes proprietary posture and slope readings directly.
+- Not when you are fitting a bespoke garment in person where the master tailor takes proprietary posture and slope readings directly.
 
 ## Steps
 1. Wear a fitted dress shirt, well-fitting trousers, and normal dress shoes (empty all pockets), stand relaxed looking straight ahead—never flex, suck in your stomach, or look down at the tape—and ALWAYS have a second person hold the flexible fiberglass tailor's tape.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You lack the bandwidth, budget, or desire to attend or take on a commitment and want a kind, unambiguous refusal.
-- You are rejecting a formal employment contract or commercial vendor proposal.
+- Not when you are rejecting a formal employment contract or commercial vendor proposal.
 
 ## Steps
 1. Respond promptly (within 24–48 hours for social invites or deadlines) so the host or organizer can invite someone else without awkward waiting.

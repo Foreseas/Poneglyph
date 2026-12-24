@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A C/C++ program segfaults intermittently, corrupts heap memory, or leaks RAM across test runs.
-- You are profiling pure CPU speed—sanitizers and Valgrind add 2x to 20x runtime overhead and distort timings.
+- Not when you are profiling pure CPU speed—sanitizers and Valgrind add 2x to 20x runtime overhead and distort timings.
 
 ## Steps
 1. Compile a dedicated sanitizer build with GCC or Clang: `-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined` (ASan catches heap/stack/global buffer overflows & use-after-free at ~2x slowdown; UBSan catches signed integer overflow, null deref, and misaligned access).

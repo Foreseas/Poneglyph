@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Every 6 to 12 months (more often with shedding pets), or when the fridge runs constantly, feels warm on the sides, or struggles to hold 3–4 °C.
-- Modern units with fully enclosed internal/skin-condenser walls (check the manual first) or compressors making clicking/grinding noises—call a technician.
+- Not for modern units with fully enclosed internal/skin-condenser walls (check the manual first) or compressors making clicking/grinding noises—call a technician.
 
 ## Steps
 1. Consult the refrigerator manual to locate the condenser coils and open ONLY areas explicitly designated for user maintenance (never open sealed electrical or compressor compartments).

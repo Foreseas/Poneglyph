@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - A chemical splash (acid, alkali such as lye/bleach/oven or drain cleaner/concrete/mortar) or loose dust/debris enters the eye.
-- Something has pierced, cut, or become embedded in the eyeball—do NOT rub or apply any pressure; seek emergency medical/ophthalmology care immediately (AAO/NHS).
+- Not when something has pierced, cut, or become embedded in the eyeball—do NOT rub or apply any pressure; seek emergency medical/ophthalmology care immediately (AAO/NHS).
 
 ## Steps
 1. **Wash your hands thoroughly with soap and water** first so no chemical or soap remains on them, and **remove contact lenses** if wearing them (Mayo Clinic; NHS also advises not wearing contact lenses until the eye is better).

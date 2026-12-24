@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Visualizing a 5-to-30-task project schedule for stakeholders who already use spreadsheets and do not need dedicated PM tools.
-- Multi-hundred-task engineering schedules with automatic resource leveling and earned-value tracking.
+- Not for multi-hundred-task engineering schedules with automatic resource leveling and earned-value tracking.
 
 ## Steps
 1. Create a clean task table with columns: Task Name, Owner, Start Date, End Date, Duration (`=End - Start + 1`), and Status.

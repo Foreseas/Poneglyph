@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - An online merchant missed the promised delivery date, stopped responding, or refused a refund after a lost shipment.
-- Bank transfers (SEPA credit transfer), cryptocurrency payments, or disputes where the merchant is actively issuing a refund.
+- Not for bank transfers (SEPA credit transfer), cryptocurrency payments, or disputes where the merchant is actively issuing a refund.
 
 ## Steps
 1. Identify the earliest applicable dispute deadline FIRST (never let a statutory or issuer deadline expire while waiting on merchant or wallet replies), and contact the merchant in writing stating the order number, missed delivery date, and a short firm deadline.

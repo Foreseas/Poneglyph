@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A delivered parcel shows visible exterior damage or contains broken items upon opening.
-- Commercial B2B palletized freight governed by CMR/Incoterms bills of lading.
+- Not for commercial B2B palletized freight governed by CMR/Incoterms bills of lading.
 
 ## Steps
 1. First check for hazards—if the parcel is leaking unknown liquid, hot, hissing, smoking, or contains a damaged lithium battery, keep your distance and do NOT open it (notify the carrier/emergency services as needed). Otherwise, photograph the unopened box from all six sides immediately, including a sharp close-up of the shipping label, tracking barcode, and every dent, tear, or stain.

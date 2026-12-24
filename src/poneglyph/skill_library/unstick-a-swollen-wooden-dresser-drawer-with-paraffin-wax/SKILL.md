@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - A traditional wood-on-wood drawer sticks or jams during humid summer months or drags noisily.
-- The drawer uses modern steel roller or ball-bearing glides (check bent brackets or use dry silicone/PTFE spray on metal glides instead).
+- Not when the drawer uses modern steel roller or ball-bearing glides (check bent brackets or use dry silicone/PTFE spray on metal glides instead).
 
 ## Steps
 1. Empty the drawer completely to lighten weight, then inspect the wooden side runners, center rail, and top/bottom edges for shiny burnished rub marks showing exactly where wood is binding.

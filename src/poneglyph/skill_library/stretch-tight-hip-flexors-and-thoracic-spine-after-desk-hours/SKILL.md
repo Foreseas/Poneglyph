@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You feel general muscular stiffness in your hips, mid-back, or shoulders after long periods at a desk.
-- You experience radiating numbness/tingling down a leg or arm, sharp shooting pain, or recent spinal/hip surgery—consult a physical therapist or physician first.
+- Not when you experience radiating numbness/tingling down a leg or arm, sharp shooting pain, or recent spinal/hip surgery—consult a physical therapist or physician first.
 
 ## Steps
 1. Start with 60 seconds of slow diaphragmatic breathing and cat-cow spinal glides on hands and knees to warm joints gently before static holds.

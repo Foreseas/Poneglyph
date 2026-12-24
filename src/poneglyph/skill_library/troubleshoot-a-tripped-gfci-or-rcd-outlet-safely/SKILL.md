@@ -15,7 +15,7 @@ metadata:
 ## When to use / not
 - Power suddenly drops on wet-area outlets (bathroom, kitchen, garage, garden) and a GFCI outlet button or panel RCD/FI switch has tripped.
 - Smell of burning plastic, scorch marks, buzzing/crackling sounds, or any internal wiring repair—shut off the main breaker **only if completely dry and safe**, and call a licensed electrician immediately.
-- Standing water around outlets or the panel—**do NOT enter standing water, approach, or touch the panel**; keep clear and call a licensed electrician or emergency services (per CDC).
+- Not with standing water around outlets or the panel—**do NOT enter standing water, approach, or touch the panel**; keep clear and call a licensed electrician or emergency services (per CDC).
 
 ## Steps
 1. Inspect visually first: check for water splashes, steam, scorch marks, melted plugs, or burning odors; if any hazard is present, do NOT touch or reset—call a licensed electrician.

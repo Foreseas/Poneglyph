@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Setting up a new shared drive or untangling a cluttered team repository where people cannot find current files.
-- Regulated legal-hold archives or automated document-management systems with mandatory metadata schemas.
+- Not for regulated legal-hold archives or automated document-management systems with mandatory metadata schemas.
 
 ## Steps
 1. Audit the top-level folders currently in use and group active work into 5 to 8 mutually exclusive domains (for example, 01-Admin, 02-Clients, 03-Projects, 04-Templates, 99-Archive).

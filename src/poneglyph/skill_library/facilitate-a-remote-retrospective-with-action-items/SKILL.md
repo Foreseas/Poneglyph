@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Closing a sprint, release, or project phase with a distributed team to reflect on what worked and fix recurring friction.
-- Blameless outage postmortems requiring timeline forensics or interpersonal HR grievances.
+- Not for blameless outage postmortems requiring timeline forensics or interpersonal HR grievances.
 
 ## Steps
 1. Prepare a shared digital board before the call with three simple columns (What went well, What slowed us down, Ideas to try) and review last session's action items.

@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Enforcing artifact provenance and dependency visibility in CI/CD pipelines or verifying upstream container images and releases.
-- Verifying traditional Debian APT or RPM GPG repository metadata.
+- Not for verifying traditional Debian APT or RPM GPG repository metadata.
 
 ## Steps
 1. Always reference and verify container images by immutable SHA-256 DIGEST (`registry/app@sha256:...`), never by mutable tags like `:latest` or `:v1`.

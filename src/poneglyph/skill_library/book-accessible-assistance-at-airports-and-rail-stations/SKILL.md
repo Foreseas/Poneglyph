@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Traveling with reduced mobility, temporary injury, sensory impairment, or hidden disabilities requiring step-free boarding or escort through terminals.
-- In-flight medical oxygen, stretcher transport, or fit-to-fly medical clearance (those require airline medical-desk MEDIF approval).
+- Not for in-flight medical oxygen, stretcher transport, or fit-to-fly medical clearance (those require airline medical-desk MEDIF approval).
 
 ## Steps
 1. Request Special Service Request (SSR) assistance early via Manage Booking or the operator's accessibility desk: under EU rules give at least 48 hours' notice for air (EU Reg. 1107/2006) and 24 hours for rail (EU Reg. 2021/782); under US ACAA rules (14 CFR Part 382), airlines must provide standard airport wheelchair/boarding assistance even without advance notice, though certain specialized accommodations require 48 hours' notice.

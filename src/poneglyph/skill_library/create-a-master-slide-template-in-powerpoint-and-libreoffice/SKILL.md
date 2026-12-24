@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You or a team repeatedly fix misaligned titles, mismatched fonts, and drifting logos across presentation decks.
-- You are creating a one-off visual poster or graphic better built in vector design software.
+- Not when you are creating a one-off visual poster or graphic better built in vector design software.
 
 ## Steps
 1. Set the slide aspect ratio first (16:9 widescreen) before designing anything so shapes and placeholders do not stretch later.

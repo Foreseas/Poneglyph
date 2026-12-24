@@ -15,7 +15,7 @@ metadata:
 
 ## When to use / not
 - Someone in the home has acute vomiting or diarrhea consistent with norovirus and you need to stop household transmission.
-- Severe dehydration, vomiting lasting more than 2 days, diarrhoea lasting more than 7 days (NHS), or vulnerable infants/older adults—seek medical advice promptly.
+- Not for severe dehydration, vomiting lasting more than 2 days, diarrhoea lasting more than 7 days (NHS), or vulnerable infants/older adults—seek medical advice promptly.
 
 ## Steps
 1. Wash hands thoroughly with soap and running water for at least **20 seconds** after toilet use, cleaning, and before eating—alcohol-based hand sanitizers/gels do NOT kill or work well against norovirus (CDC/NHS).

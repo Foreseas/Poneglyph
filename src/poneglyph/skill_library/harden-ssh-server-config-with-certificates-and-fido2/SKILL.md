@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Hardening Linux servers or bastion hosts running OpenSSH 8.2+ against credential stuffing and stolen static SSH keys.
-- Legacy appliances stuck on OpenSSH <8.2 without FIDO2 (`-sk`) support or Windows WinRM administration.
+- Not for legacy appliances stuck on OpenSSH <8.2 without FIDO2 (`-sk`) support or Windows WinRM administration.
 
 ## Steps
 1. Keep an active root/sudo SSH session open AND verify out-of-band console access (cloud serial console or IPMI) BEFORE changing any `sshd` settings.

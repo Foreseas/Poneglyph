@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Before a day hike or multi-day backpacking trip with telescoping or folding trekking poles.
-- Glacier self-arrest or technical steep snow/ice climbing where an ice axe and crampons are mandatory.
+- Not for glacier self-arrest or technical steep snow/ice climbing where an ice axe and crampons are mandatory.
 
 ## Steps
 1. Baseline flat-ground length: stand upright wearing your hiking boots, plant the pole tip beside your foot, and adjust the shaft so your elbow bends at a comfortable 90-degree angle (typically ~68% of your height).

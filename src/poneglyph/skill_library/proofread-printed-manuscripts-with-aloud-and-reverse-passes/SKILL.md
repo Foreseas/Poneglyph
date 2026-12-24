@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Content editing is locked and you need a systematic final sweep for typographical, consistency, and formatting defects.
-- You are still rewriting arguments, cutting chapters, or reorganizing document structure.
+- Not when you are still rewriting arguments, cutting chapters, or reorganizing document structure.
 
 ## Steps
 1. Separate proofreading from writing by waiting at least 24 hours, then change the visual medium: print on paper or switch a separate working copy to an unfamiliar serif font at 130% zoom (leaving the production layout untouched).

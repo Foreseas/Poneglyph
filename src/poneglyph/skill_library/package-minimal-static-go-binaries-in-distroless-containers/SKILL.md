@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - You want minimal attack surface (no shell, no package manager, ~2–15 MB image) and fast cold starts for a Go service.
-- Your Go binary links dynamically via CGO to C libraries (use `distroless/base-debian12:nonroot` or `cc-debian12` instead of `static`).
+- Not when your Go binary links dynamically via CGO to C libraries (use `distroless/base-debian12:nonroot` or `cc-debian12` instead of `static`).
 
 ## Steps
 1. Use a 2-stage Dockerfile with a named builder stage using a currently supported Go image (e.g., `FROM --platform=$BUILDPLATFORM golang:1.25-bookworm@sha256:... AS builder`), declare `ARG TARGETARCH` inside that stage, copy `go.mod`/`go.sum` first for layer caching, then copy source.
