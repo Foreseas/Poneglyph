@@ -154,7 +154,7 @@ class TestInstall(InstallerTestCase):
             self.assertTrue(skill.is_file(), skill)
             text = skill.read_text(encoding="utf-8")
             self.assertTrue(any(str(item) in text for item in self.launcher_spellings()), text)
-            self.assertIn("search", text)
+            self.assertIn("find", text)
             self.assertIn("never permission", text)
         self.assertEqual((grok / "config.toml").read_text(encoding="utf-8"), "model = 'x'\n")
         self.assertEqual((claude / "CLAUDE.md").read_text(encoding="utf-8"), "rules\n")
@@ -263,6 +263,31 @@ class TestInstall(InstallerTestCase):
         self.assertTrue((self.home / ".grok" / "skills" / "poneglyph" / "SKILL.md").is_file())
         self.assertEqual(self.run_program("--version").returncode, 0)
 
+    def test_install_builds_the_index_and_find_gives_a_skill(self) -> None:
+        self.agent(".claude")
+        done = self.install()
+        self.assertTrue((self.program / "state" / "index.json").is_file())
+        report = done.stdout.decode("utf-8", "replace")
+        self.assertIn("with /permissions: Bash(", report)  # said, never done: no agent file but the skill changes
+        self.assertEqual([p.name for p in (self.home / ".claude").iterdir()], ["skills"])
+        found = self.run_program("find", "export a csv for excel")
+        self.assertEqual(found.returncode, 0, found.stderr)
+        text = found.stdout.decode("utf-8")
+        self.assertIn("[poneglyph] library/export-csv-safely", text)
+        self.assertIn("# ", text)
+        listed = self.run_program("find", "heat stroke first aid").stdout.decode("utf-8")
+        # The hint names the installed program, not a name that may not be on the PATH.
+        self.assertTrue(any(f"Read one with: {installer.shell_command(path)} open " in listed
+                            for path in self.launcher_spellings()), listed)
+
+    def test_a_failed_index_build_is_only_a_note(self) -> None:
+        with mock.patch.object(installer, "run_program", side_effect=OSError("no index today")):
+            self.assertIn("no index today", installer.build_index(self.program))
+
+    def test_no_permission_hint_without_claude(self) -> None:
+        self.agent(".grok")
+        self.assertNotIn(b"/permissions", self.install().stdout)
+
     def test_rerun_updates_and_keeps_one_version(self) -> None:
         self.agent(".grok")
         self.install()
@@ -366,9 +391,9 @@ class TestInstall(InstallerTestCase):
         self.agent(".grok")
         self.install()
         text = (spaced / ".grok" / "skills" / "poneglyph" / "SKILL.md").read_text(encoding="utf-8")
-        candidates = [installer.quote_command(str(item)) for item in self.launcher_spellings()]
+        candidates = [installer.shell_command(item) for item in self.launcher_spellings()]
         self.assertTrue(all(item.startswith(("'", '"')) for item in candidates), candidates)
-        self.assertTrue(any(item + " search" in text for item in candidates), text)
+        self.assertTrue(any(item + " find" in text for item in candidates), text)
         search = self.run_program("search", "password hashing", "--limit", "1")
         self.assertEqual(search.returncode, 0, search.stderr.decode(errors="replace"))
         self.assertEqual(self.run_program("uninstall").returncode, 0)
@@ -454,7 +479,15 @@ class TestPlatformPaths(unittest.TestCase):
                          '"C:\\Users\\a b\\poneglyph.cmd"')
         windows_command = Path("C:/Users/a b/Poneglyph/bin/poneglyph.cmd")
         windows_skill = installer.render_skill(windows_command, "windows").decode()
-        self.assertIn('"' + str(windows_command) + '" search', windows_skill)
+        self.assertIn('    "C:/Users/a b/Poneglyph/bin/poneglyph.cmd" find "', windows_skill)
+        self.assertIn("cmd.exe needs it in double quotes", windows_skill)
+        self.assertNotIn("cmd.exe", installer.render_skill(Path("/p/bin/poneglyph"), "linux").decode())
+
+    def test_windows_paths_survive_git_bash(self) -> None:
+        # An unquoted backslash path loses its backslashes in Git Bash, which Claude Code uses on Windows.
+        command = installer.shell_command("C:\\Users\\ab\\Poneglyph\\bin\\poneglyph.cmd", "windows")
+        self.assertEqual(command, "C:/Users/ab/Poneglyph/bin/poneglyph.cmd")
+        self.assertEqual(installer.shell_command("/home/a b/poneglyph", "linux"), "'/home/a b/poneglyph'")
 
     def test_ref_urls_are_https(self) -> None:
         self.assertEqual(installer.ref_url("main"), "https://github.com/Foreseas/Poneglyph/archive/refs/heads/main.zip")
@@ -471,6 +504,9 @@ class TestPlatformPaths(unittest.TestCase):
         text = installer.render_skill(Path("/p/bin/poneglyph"), "linux").decode()
         self.assertTrue(text.startswith('---\nname: poneglyph\ndescription: "'))
         self.assertLessEqual(len(installer.SKILL_DESCRIPTION), 1024)
+        self.assertIn('/p/bin/poneglyph find "', text)
+        self.assertIn("/p/bin/poneglyph open <key>", text)
+        self.assertIn("never permission", text)
 
 
 if __name__ == "__main__":

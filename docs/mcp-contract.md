@@ -99,6 +99,12 @@ with `isError: false`.
   The result has `confident` (boolean: at least one hit in the whole result is strong) and, only when `confident` is false, `match_hint` (`hint` keeps its old meaning): "No matching skill for this query; answer without one." when there is no hit, or a warning that only weak matches were found.
   Both fields use the same weak-match rule as `low_confidence`, so hits, order and scores are unchanged. These fields come after `hint` and before `guidance`.
   Only when a skill with variant metadata is involved: hits with a variant carry `variant`, the result ends with `variants`, and hits of a named variant can move up ([Variants](variants.md)). Catalogs without variant metadata return exactly the fields and order above.
+- `skill_search` only, added after 0.2.6 (additive, nothing above changes): `answer` is the decision of
+  [`poneglyph find`](search.md#find-one-decision) for the query. `outcome` is `"open"` (one clear skill), `"choose"` (up to three) or `"none"`,
+  `next` says in one sentence what to do, and `skills` lists the skills it is about, each with `id`, `description` and `check` (how well it
+  was checked). It comes from the multilingual ranker of the command line and may name another skill than the first hit in `skills`. It stands after
+  `confident` and `match_hint` and is missing only when the query contains no usable word for that ranker. A host that uses only
+  `answer` can pass `limit` 1 to keep the reply short.
 - `skill_open` without `resource`: the skill fields plus `content` (the full
   `SKILL.md`), `encoding` (`utf-8`), `metadata`, `compatibility` (string or
   `null`), `resources` (each `path`, `bytes`, `sha256`), and `usage`.

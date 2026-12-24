@@ -29,7 +29,7 @@ from poneglyph.sources import SourceError, add_local_source, load_sources  # noq
 def doc(slug, **options):
     item = dict(id=slug, key="library/" + slug, source="library", kind="skill",
                 title=slug, description="", tags=[], categories=["library"],
-                body="", path="example.md", modified="", version=None, shadowed_by=None)
+                body="", path="example.md", modified="", version=None, shadowed_by=None, trust=None, topics=[])
     item.update(options)
     return item
 
@@ -231,13 +231,13 @@ class IndexHardeningTest(IndexTestCase):
         update = self.command("update", "--json")
         self.assertTrue(json.loads(update.stdout)["written"])
 
-    def test_a_weak_leader_does_not_hide_a_real_match(self):
+    def test_a_mere_mention_is_no_match_and_does_not_hide_one(self):
         pool = [doc(f"item-{n}") for n in range(38)]
-        pool.append(doc("alternate", expansions=["alpha", "bravo", "charlie", "delta"]))
+        pool.append(doc("alternate", body="alpha bravo charlie delta"))  # mentions the words, names nothing
         query = "alpha bravo charlie delta"
         with patch.object(index, "lexicon", return_value=Lexicon()):
             self.assertEqual(index.Index({"entries": pool}).search(query), [])
-            pool.append(doc("actual", description="alpha bravo"))
+            pool.append(doc("actual", tags=["alpha"], description="alpha bravo"))
             catalog = index.Index({"entries": pool})
             hits = catalog.search(query, limit=1)
             self.assertEqual([e["id"] for e in hits], ["actual"])

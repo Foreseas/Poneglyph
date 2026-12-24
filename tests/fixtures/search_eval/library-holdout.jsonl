@@ -1,0 +1,120 @@
+{"q": "ripgrep search large repo", "expect": ["search-code-fast-with-ripgrep-and-fd"], "lang": "en", "style": "short"}
+{"q": "Ich muss meinem Chef jede Woche kurz schreiben, wie das Projekt steht, mit Ampel", "expect": ["write-status-reports", "write-a-concise-executive-project-status-update-with-rag-flags"], "lang": "de", "style": "question"}
+{"q": "I'm scared of losing all my phone pictures, what's the safest way to keep copies", "expect": ["back-up-personal-photos"], "lang": "en", "style": "question"}
+{"q": "unit tests schreiben", "expect": ["write-unit-tests"], "lang": "de", "style": "short"}
+{"q": "hiking pole length", "expect": ["adjust-trekking-poles-for-uphill-and-downhill-hikes"], "lang": "en", "style": "short"}
+{"q": "Unsere App soll auf Polnisch und Arabisch laufen, wie mache ich das mit den Mehrzahlformen richtig?", "expect": ["implement-i18n-pluralization-and-formatting"], "lang": "de", "style": "question"}
+{"q": "how do I get my two year old a daycare spot, which papers and deadlines matter", "expect": ["manage-childcare-and-school-enrollment-applications"], "lang": "en", "style": "question"}
+{"q": "krankenhausaufenthalt vorbereiten", "expect": ["prepare-for-planned-hospital-stay-and-discharge"], "lang": "de", "style": "short"}
+{"q": "circuit breaker implementation", "expect": ["implement-circuit-breakers-with-half-open-probes", "design-circuit-breakers"], "lang": "en", "style": "short"}
+{"q": "Ich ziehe nach Spanien, wie melde ich mich in Deutschland ab?", "expect": ["deregister-your-german-residence-when-moving-abroad-abmeldung"], "lang": "de", "style": "question"}
+{"q": "my ears ring after gigs, how do I avoid damaging them", "expect": ["protect-hearing-at-concerts-work-and-with-headphones", "fit-and-wear-earplugs-properly-for-concerts-and-power-tools"], "lang": "en", "style": "question"}
+{"q": "python speicherleck finden", "expect": ["debug-memory-leaks-in-python-programs", "profile-and-fix-memory-leaks-in-services"], "lang": "de", "style": "short"}
+{"q": "wet blocking knitted sweater", "expect": ["block-hand-knitted-wool-garments-to-final-dimensions"], "lang": "en", "style": "short"}
+{"q": "Mein Skript stürzt ab, weil die CSV 8 GB groß ist und nicht in den Speicher passt", "expect": ["process-large-files-in-chunks"], "lang": "de", "style": "question"}
+{"q": "I have to give a ten minute toast without notes, how can I remember it", "expect": ["memorize-a-short-speech-using-the-method-of-loci"], "lang": "en", "style": "question"}
+{"q": "trace kontext über kafka weitergeben", "expect": ["propagate-opentelemetry-trace-context-across-queues", "instrument-distributed-tracing-with-opentelemetry"], "lang": "de", "style": "short"}
+{"q": "airline lost my suitcase compensation", "expect": ["claim-airline-baggage-delay-or-damage-under-montreal-convention", "claim-lost-luggage"], "lang": "en", "style": "short"}
+{"q": "Ich habe zu Unrecht einen Strafzettel fürs Parken bekommen, wie lege ich Einspruch ein?", "expect": ["contest-an-incorrect-parking-citation-with-photographic-proof"], "lang": "de", "style": "question"}
+{"q": "my cat hates it when I trim her nails, how do I do it without a fight", "expect": ["clip-dog-and-cat-claws-without-stress"], "lang": "en", "style": "question"}
+{"q": "json parser benchmark strenge prüfung", "expect": ["benchmark-json-parsers-before-hardening-hot-paths"], "lang": "de", "style": "short"}
+{"q": "understand my payslip deductions", "expect": ["read-payslips", "read-a-german-payslip-and-verify-deductions"], "lang": "en", "style": "short"}
+{"q": "In unserem CRM stehen Handynummern mal mit 0049 und mal mit 0, wie speichert man das einheitlich?", "expect": ["store-and-format-telephone-numbers"], "lang": "de", "style": "question"}
+{"q": "my scheduled AI agent burns tokens every hour even when nothing changed", "expect": ["gate-recurring-agent-runs"], "lang": "en", "style": "question"}
+{"q": "klare hühnerbrühe kochen", "expect": ["make-crystal-clear-chicken-or-vegetable-consomme-stock", "make-bone-and-vegetable-stock-from-scraps"], "lang": "de", "style": "short"}
+{"q": "introduce second cat to resident cat", "expect": ["introduce-a-new-cat-to-the-household", "acclimate-a-newly-adopted-cat-to-a-new-apartment"], "lang": "en", "style": "short"}
+{"q": "Mein Kind hat hohes Fieber und krampft, was soll ich tun?", "expect": ["respond-to-a-febrile-seizure-in-an-infant-or-toddler"], "lang": "de", "style": "question"}
+{"q": "postgres still reads the table even though there's an index, can I index only active rows", "expect": ["add-covering-and-partial-postgresql-indexes"], "lang": "en", "style": "question"}
+{"q": "gläser für umzug einpacken", "expect": ["pack-fragile-glassware-and-electronics-for-a-long-distance-move"], "lang": "de", "style": "short"}
+{"q": "replace cracked tile grout", "expect": ["re-grout-cracked-bathroom-tile-joints-cleanly"], "lang": "en", "style": "short"}
+{"q": "Ich brauche Regeln für unseren Discord-Server, an die sich alle halten sollen", "expect": ["write-community-guidelines-and-moderation-rules"], "lang": "de", "style": "question"}
+{"q": "flying with only a cabin bag, what am I allowed to put in it", "expect": ["pack-carry-on-luggage", "pack-carry-on-liquids-batteries-for-airport-security"], "lang": "en", "style": "question"}
+{"q": "kafka partitionen anzahl", "expect": ["design-kafka-topic-partitioning"], "lang": "de", "style": "short"}
+{"q": "rental car damage photos pickup", "expect": ["prepare-a-car-rental-inspection-and-return", "rent-cars-abroad"], "lang": "en", "style": "short"}
+{"q": "Welche Größe brauche ich beim Fahrradhelm und wie fest muss er sitzen?", "expect": ["choose-and-fit-a-bike-helmet"], "lang": "de", "style": "question"}
+{"q": "when do I pull my garlic out of the ground and how do I dry it", "expect": ["harvest-and-cure-homegrown-garlic-bulbs-for-storage"], "lang": "en", "style": "question"}
+{"q": "podcast folge aufnehmen", "expect": ["prepare-and-record-podcast-episodes"], "lang": "de", "style": "short"}
+{"q": "tsconfig strict mode", "expect": ["configure-typescript-strictness"], "lang": "en", "style": "short"}
+{"q": "Ein Kollege arbeitet unsauber, wie sage ich ihm das, ohne ihn zu verletzen?", "expect": ["give-constructive-feedback", "handle-difficult-conversations"], "lang": "de", "style": "question"}
+{"q": "how can I put a branch of my grandpa's apple tree onto a new rootstock", "expect": ["graft-fruit-tree-scions-using-a-whip-and-tongue-cut"], "lang": "en", "style": "question"}
+{"q": "go programm kleines docker image", "expect": ["package-minimal-static-go-binaries-in-distroless-containers", "write-small-secure-dockerfiles"], "lang": "de", "style": "short"}
+{"q": "s3 upload link expiry", "expect": ["secure-s3-buckets-and-presigned-urls"], "lang": "en", "style": "short"}
+{"q": "In meiner Aufnahme brummt es und bei P und B ploppt das Mikro", "expect": ["remove-background-hum-and-plosives-from-podcast-recordings", "tame-plosive-pops-and-sibilance-in-vocal-recordings"], "lang": "de", "style": "question"}
+{"q": "google says our biggest element shows up after 4 seconds", "expect": ["optimize-largest-contentful-paint"], "lang": "en", "style": "question"}
+{"q": "configmap änderung pods neu laden", "expect": ["reload-kubernetes-config-and-secrets"], "lang": "de", "style": "short"}
+{"q": "stretches after sitting all day", "expect": ["stretch-tight-hip-flexors-and-thoracic-spine-after-desk-hours", "stretch-for-mobility"], "lang": "en", "style": "short"}
+{"q": "Ich will Lampen und Thermostate automatisch steuern, aber ohne Cloud", "expect": ["set-up-a-privacy-first-local-smart-home"], "lang": "de", "style": "question"}
+{"q": "I want to reach my home server from my laptop through my own vpn", "expect": ["configure-wireguard-point-to-site-vpn-tunnels"], "lang": "en", "style": "question"}
+{"q": "suchranking optimierung gleiche ergebnisse beweisen", "expect": ["verify-search-ranker-optimizations-by-equivalence"], "lang": "de", "style": "short"}
+{"q": "reusable github actions workflow", "expect": ["write-maintainable-github-actions-workflows"], "lang": "en", "style": "short"}
+{"q": "In Redis verschwinden Schlüssel, obwohl sie noch gültig sein müssten", "expect": ["use-redis-expiry-and-eviction-correctly"], "lang": "de", "style": "question"}
+{"q": "how do I find out if my new prompt really gives better answers than the old one", "expect": ["evaluate-llm-outputs-with-blind-comparisons"], "lang": "en", "style": "question"}
+{"q": "excel csv führende nullen weg", "expect": ["clean-imported-csv-dates-and-leading-zeros-in-spreadsheets"], "lang": "de", "style": "short"}
+{"q": "postgres text search tsvector", "expect": ["implement-postgres-full-text-search"], "lang": "en", "style": "short"}
+{"q": "Mein Trockner braucht ewig und riecht muffig, was muss ich sauber machen?", "expect": ["clean-and-maintain-heat-pump-tumble-dryers", "clean-a-tumble-dryer-condenser-and-lint-duct-for-fire-safety"], "lang": "de", "style": "question"}
+{"q": "our heating bill is huge, what can we change without freezing", "expect": ["reduce-home-heating-and-electricity-waste", "save-household-energy"], "lang": "en", "style": "question"}
+{"q": "webfonts schneller laden", "expect": ["load-web-fonts-efficiently"], "lang": "de", "style": "short"}
+{"q": "open oysters at home", "expect": ["shuck-fresh-oysters-with-a-stiff-knife-and-towel"], "lang": "en", "style": "short"}
+{"q": "Ich will ein MKV in MP4 umwandeln und kleiner machen", "expect": ["convert-video-files-with-ffmpeg"], "lang": "de", "style": "question"}
+{"q": "we do nightly dumps but nobody ever checked whether they can be restored", "expect": ["verify-backup-restores-with-automated-smoke-tests", "automate-database-backup-restore-drills-in-staging", "back-up-and-restore-postgres-databases"], "lang": "en", "style": "question"}
+{"q": "aws iam minimale rechte", "expect": ["scope-cloud-iam-least-privilege"], "lang": "de", "style": "short"}
+{"q": "sew button on shirt", "expect": ["sew-a-missing-button-and-mend-a-split-seam", "repair-buttons-hems-and-small-tears-in-clothing"], "lang": "en", "style": "short"}
+{"q": "Mein Stromvertrag läuft aus, wie finde ich einen günstigeren Anbieter?", "expect": ["compare-energy-and-internet-tariffs"], "lang": "de", "style": "question"}
+{"q": "I want to expose request durations from my own app to prometheus", "expect": ["write-custom-prometheus-exporters-with-labeled-histograms", "choose-metric-types-and-histogram-buckets"], "lang": "en", "style": "question"}
+{"q": "google konto verbundene apps entfernen", "expect": ["audit-and-revoke-unused-third-party-oauth-app-permissions"], "lang": "de", "style": "short"}
+{"q": "demand letter unpaid refund", "expect": ["prepare-a-small-claims-demand-letter-with-deadline-and-proof"], "lang": "en", "style": "short"}
+{"q": "Die Öllampe leuchtet, wie prüfe ich den Ölstand und fülle nach?", "expect": ["check-and-top-up-car-engine-oil-and-fluids", "check-and-top-up-car-coolant-brake-fluid-and-engine-oil"], "lang": "de", "style": "question"}
+{"q": "docker stop always takes ten seconds and then kills our app", "expect": ["handle-signals-and-pid1-in-containers", "implement-graceful-shutdown-for-http-servers-on-sigterm"], "lang": "en", "style": "question"}
+{"q": "scoped service in singleton dotnet", "expect": ["use-dotnet-dependency-injection-lifetimes"], "lang": "de", "style": "short"}
+{"q": "airflow backfill duplicate rows", "expect": ["rerun-etl-jobs-safely"], "lang": "en", "style": "short"}
+{"q": "Ich lasse das Bad neu machen und will drei Handwerker vergleichen", "expect": ["plan-home-renovation-quotes"], "lang": "de", "style": "question"}
+{"q": "the grinder under my kitchen sink smells rotten", "expect": ["deodorize-a-musty-garbage-disposal-safely"], "lang": "en", "style": "question"}
+{"q": "bash skript bei fehler abbrechen", "expect": ["write-robust-bash-scripts"], "lang": "de", "style": "short"}
+{"q": "word letters from excel list", "expect": ["run-mail-merge"], "lang": "en", "style": "short"}
+{"q": "Eine Firma hat Geld per Lastschrift abgebucht, obwohl ich das nie erlaubt habe", "expect": ["dispute-an-unauthorized-sepa-direct-debit-charge", "spot-and-respond-to-a-bank-chargeback-or-fraud"], "lang": "de", "style": "question"}
+{"q": "my climbing rose only flowers at the very top", "expect": ["train-climbing-roses-horizontally-for-more-blooms"], "lang": "en", "style": "question"}
+{"q": "papierkram zuhause ordnen", "expect": ["organize-personal-documents", "archive-and-name-digital-documents"], "lang": "de", "style": "short"}
+{"q": "lower electricity bill at home", "expect": ["save-household-energy", "reduce-home-heating-and-electricity-waste"], "lang": "en", "style": "short"}
+{"q": "Was ziehe ich bei einer Wanderung im Novemberregen an?", "expect": ["choose-and-layer-technical-clothing-for-cold-wet-hikes"], "lang": "de", "style": "question"}
+{"q": "I owe money on three credit cards, which one should I clear first", "expect": ["plan-debt-payoff"], "lang": "en", "style": "question"}
+{"q": "postgres not null nachträglich große tabelle", "expect": ["enforce-foreign-key-and-not-null-migrations-without-table-locks", "run-safe-postgresql-schema-migrations", "migrate-live-schemas"], "lang": "de", "style": "short"}
+{"q": "read difficult nonfiction take notes", "expect": ["read-and-summarize-dense-nonfiction-books", "read-nonfiction-critically", "summarize-books"], "lang": "en", "style": "short"}
+{"q": "Unsere Besprechungen dauern ewig und am Ende ist nichts entschieden", "expect": ["run-effective-meetings"], "lang": "de", "style": "question"}
+{"q": "we have forty ideas and time for five, how do we pick", "expect": ["prioritize-tasks-with-impact-and-effort"], "lang": "en", "style": "question"}
+{"q": "kubernetes ingress 404", "expect": ["route-traffic-with-kubernetes-ingress"], "lang": "de", "style": "short"}
+{"q": "put on snow chains", "expect": ["install-snow-chains-on-passenger-car-tires"], "lang": "en", "style": "short"}
+{"q": "Ich möchte nur zwei Tabellen laufend in eine zweite Postgres-Datenbank spiegeln", "expect": ["configure-postgresql-logical-replication-publications"], "lang": "de", "style": "question"}
+{"q": "my hostas have got too big, can I split them", "expect": ["divide-overgrown-perennial-clumps-in-spring-or-autumn", "divide-overcrowded-ornamental-grasses-and-hostas"], "lang": "en", "style": "question"}
+{"q": "kunde will mehr als vereinbart nachtrag", "expect": ["draft-a-scope-change-addendum-for-client-projects"], "lang": "de", "style": "short"}
+{"q": "json logs request id", "expect": ["configure-structured-json-logging-with-correlation-ids", "write-useful-structured-logs"], "lang": "en", "style": "short"}
+{"q": "Wir wollen Nachrichten aufs iPhone und auf Android schicken, auch wenn die App zu ist", "expect": ["implement-push-notifications-reliably"], "lang": "de", "style": "question"}
+{"q": "my girlfriend earns less than me, how do we split the rent fairly", "expect": ["plan-shared-household-finances"], "lang": "en", "style": "question"}
+{"q": "abwesenheitsnotiz schreiben", "expect": ["draft-a-clear-out-of-office-auto-reply-with-escalation-contacts"], "lang": "de", "style": "short"}
+{"q": "audit trail admin actions", "expect": ["write-tamper-evident-audit-logs"], "lang": "en", "style": "short"}
+{"q": "Jemand ist bewusstlos, atmet aber normal, wie lege ich ihn hin?", "expect": ["position-an-unresponsive-breathing-person-in-recovery-posture"], "lang": "de", "style": "question"}
+{"q": "should my tables use uuid or just an auto increment number", "expect": ["choose-primary-key-types"], "lang": "en", "style": "question"}
+{"q": "fersenschmerz morgens dehnen", "expect": ["ease-plantar-fasciitis-morning-heel-pain-with-stretches"], "lang": "de", "style": "short"}
+{"q": "magazine style article page", "expect": ["apply-editorial-ui-style"], "lang": "en", "style": "short"}
+{"q": "Unsere Pipeline lädt bei jedem Lauf alle Pakete neu herunter", "expect": ["cache-ci-dependencies-correctly"], "lang": "de", "style": "question"}
+{"q": "where do I put my speakers on the desk so the bass isn't boomy", "expect": ["tune-studio-monitor-placement-in-an-untreated-bedroom"], "lang": "en", "style": "question"}
+{"q": "mikrofon pegel einstellen", "expect": ["calibrate-microphone-gain-staging-for-voice-recording"], "lang": "de", "style": "short"}
+{"q": "crispy roast chicken skin", "expect": ["render-crispy-poultry-skin-by-dry-brining-uncovered-overnight", "spatchcock-a-whole-chicken-for-even-roasting"], "lang": "en", "style": "short"}
+{"q": "Meine Vanillesauce gerinnt immer, sobald das Eigelb dazukommt", "expect": ["scald-and-temper-egg-yolks-for-custard-bases-without-curdling"], "lang": "de", "style": "question"}
+{"q": "our shared drive is full of final_v2_new files, how should we name them", "expect": ["standardize-iso-8601-file-naming-across-project-archives", "archive-and-name-digital-documents"], "lang": "en", "style": "question"}
+{"q": "browser lädt textdatei herunter statt anzeigen", "expect": ["serve-local-text-files-with-explicit-mime-types"], "lang": "de", "style": "short"}
+{"q": "compost smells bad", "expect": ["balance-greens-and-browns-in-a-backyard-compost-bin", "build-and-maintain-a-home-compost", "balance-carbon-and-nitrogen-layers-in-a-small-tumbler-composter"], "lang": "en", "style": "short"}
+{"q": "Worauf achte ich, wenn ich den Code eines Kollegen vor dem Mergen prüfe?", "expect": ["review-pull-requests"], "lang": "de", "style": "question"}
+{"q": "the neighbours party every night and I want to write to my landlord", "expect": ["draft-a-formal-noise-complaint-letter-to-a-landlord", "manage-noise-and-neighbor-disputes"], "lang": "en", "style": "question"}
+{"q": "streit im meeting beruhigen", "expect": ["de-escalate-a-heated-stakeholder-disagreement-in-meetings", "handle-difficult-conversations"], "lang": "de", "style": "short"}
+{"q": "enum duplicated in several places", "expect": ["keep-enum-registries-single-source"], "lang": "en", "style": "short"}
+{"q": "In meiner Gefriertruhe ist alles voller Eis, wie taue ich sie ab?", "expect": ["defrost-a-manual-freezer-safely-without-puncturing-cooling-lines"], "lang": "de", "style": "question"}
+{"q": "I can't decide between four laptops", "expect": ["compare-products-before-buying", "run-weighted-decision-matrices"], "lang": "en", "style": "question"}
+{"q": "entity framework langsame abfrage n+1", "expect": ["write-efficient-ef-core-queries", "eliminate-n-plus-one-orm-queries-with-batch-loading"], "lang": "de", "style": "short"}
+{"q": "go service high cpu profiling", "expect": ["profile-go-goroutine-and-cpu-hotspots-with-pprof"], "lang": "en", "style": "short"}
+{"q": "Mein Container beendet sich mit Exit-Code 137", "expect": ["diagnose-linux-oom-killer-events-and-cgroup-memory-limits", "set-container-resource-limits", "debug-crashlooping-kubernetes-pods"], "lang": "de", "style": "question"}
+{"q": "my landlord in Berlin wants 600 euros extra for utilities, can I contest that", "expect": ["verify-and-dispute-a-german-utility-ancillary-cost-bill", "read-utility-and-service-charge-bills"], "lang": "en", "style": "question"}
+{"q": "commit nachricht formulieren", "expect": ["write-clear-git-commit-messages"], "lang": "de", "style": "short"}
+{"q": "restic encrypted backup", "expect": ["automate-local-backups-with-restic"], "lang": "en", "style": "short"}
+{"q": "Ich habe ein Lied komponiert, wie weise ich nach, dass es von mir ist?", "expect": ["register-a-creative-work-for-copyright-deposit-protection"], "lang": "de", "style": "question"}
+{"q": "two job offers, different pros and cons, how do I decide rationally", "expect": ["run-weighted-decision-matrices"], "lang": "en", "style": "question"}
+{"q": "flink verspätete events", "expect": ["handle-late-and-out-of-order-events"], "lang": "de", "style": "short"}

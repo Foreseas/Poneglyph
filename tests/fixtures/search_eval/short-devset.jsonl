@@ -1,0 +1,109 @@
+{"q": "is my A/B test significant", "expect": ["analyze-split-test-results"], "lang": "en"}
+{"q": "check excel model for errors", "expect": ["audit-spreadsheet-formulas-for-errors"], "lang": "en"}
+{"q": "serve user uploaded file downloads safely", "expect": ["secure-file-download-responses"], "lang": "en"}
+{"q": "unwanted Co-authored-by trailer in commits", "expect": ["inspect-git-hooks-path-and-commit-trailers"], "lang": "en"}
+{"q": "transport dog in car safely", "expect": ["prepare-a-dog-for-safe-car-travel"], "lang": "en"}
+{"q": "prometheus custom histogram metrics", "expect": ["write-custom-prometheus-exporters-with-labeled-histograms"], "lang": "en"}
+{"q": "fast strict json parsing index loader", "expect": ["benchmark-json-parsers-before-hardening-hot-paths"], "lang": "en"}
+{"q": "speed up CI dependency caching", "expect": ["cache-ci-dependencies-correctly"], "lang": "en"}
+{"q": "rental car abroad insurance deposit", "expect": ["rent-cars-abroad"], "lang": "en"}
+{"q": "prevent lost updates concurrent edits", "expect": ["implement-optimistic-locking-with-version-columns-in-sql"], "lang": "en"}
+{"q": "create a book index", "expect": ["index-a-nonfiction-manuscript-using-concordance-entries"], "lang": "en"}
+{"q": "reply to bad google review", "expect": ["respond-to-a-negative-online-customer-review-constructively"], "lang": "en"}
+{"q": "rebalance ETF portfolio", "expect": ["rebalance-a-multi-asset-index-portfolio-with-cash-flows"], "lang": "en"}
+{"q": "pgvector similarity search setup", "expect": ["choose-vector-index-settings"], "lang": "en"}
+{"q": "drill into concrete wall for shelf", "expect": ["drill-safely-into-walls-and-avoid-hidden-cables"], "lang": "en"}
+{"q": "pay off credit card debt plan", "expect": ["plan-debt-payoff"], "lang": "en"}
+{"q": "node event loop blocked", "expect": ["avoid-blocking-the-event-loop"], "lang": "en"}
+{"q": "adult fever what to do", "expect": ["manage-a-fever-at-home-and-spot-red-flags"], "lang": "en"}
+{"q": "sentry javascript error noise", "expect": ["track-application-errors"], "lang": "en"}
+{"q": "secure password reset flow", "expect": ["secure-password-reset-and-account-recovery"], "lang": "en"}
+{"q": "integration tests with testcontainers", "expect": ["write-integration-tests-with-testcontainers"], "lang": "en"}
+{"q": "S3 presigned upload urls", "expect": ["secure-s3-buckets-and-presigned-urls"], "lang": "en"}
+{"q": "slowly changing dimension history table", "expect": ["model-slowly-changing-dimensions"], "lang": "en"}
+{"q": "write REST API docs", "expect": ["document-rest-apis"], "lang": "en"}
+{"q": "test API against openapi spec", "expect": ["run-openapi-contract-testing"], "lang": "en"}
+{"q": "dishwasher not draining", "expect": ["troubleshoot-washing-machine-and-dishwasher-faults"], "lang": "en"}
+{"q": "keep only error traces opentelemetry", "expect": ["configure-opentelemetry-tail-sampling-for-error-traces"], "lang": "en"}
+{"q": "board meeting minutes nonprofit", "expect": ["manage-nonprofit-board-meetings-and-minutes"], "lang": "en"}
+{"q": "coredns forward internal domain", "expect": ["configure-coredns-split-horizon-zones-in-kubernetes"], "lang": "en"}
+{"q": "write google ads copy", "expect": ["write-ad-copy"], "lang": "en"}
+{"q": "white water ring on wooden table", "expect": ["remove-heat-rings-and-water-stains-from-wood-furniture"], "lang": "en"}
+{"q": "asp.net core appsettings secrets", "expect": ["configure-aspnetcore-options-and-secrets"], "lang": "en"}
+{"q": "understand blood test results", "expect": ["prepare-for-a-blood-test-and-read-lab-reports"], "lang": "en"}
+{"q": "extract fields from json in shell", "expect": ["process-json-with-jq"], "lang": "en"}
+{"q": "python logging prints twice", "expect": ["configure-python-logging-correctly"], "lang": "en"}
+{"q": "long exposure waterfall photo", "expect": ["shoot-long-exposure-waterfalls-with-neutral-density-filters"], "lang": "en"}
+{"q": "time blocking my week", "expect": ["plan-days-with-time-blocking"], "lang": "en"}
+{"q": "wooden drawer sticks", "expect": ["unstick-a-swollen-wooden-dresser-drawer-with-paraffin-wax"], "lang": "en"}
+{"q": "toilet keeps running", "expect": ["replace-a-toilet-flapper-or-fill-valve-safely"], "lang": "en"}
+{"q": "import xlsx files safely", "expect": ["read-spreadsheet-files-safely"], "lang": "en"}
+{"q": "switch bank accounts Girokonto", "expect": ["audit-and-consolidate-unused-bank-accounts-cleanly"], "lang": "en"}
+{"q": "strace permission denied on startup", "expect": ["trace-system-calls-and-file-access-with-strace"], "lang": "en"}
+{"q": "mount curtain rod", "expect": ["measure-and-hang-curtain-rods-and-blinds"], "lang": "en"}
+{"q": "shared family calendar", "expect": ["organize-a-shared-family-calendar-with-color-coding-and-alerts"], "lang": "en"}
+{"q": "generate SBOM and check licenses", "expect": ["audit-dependency-licenses-and-sboms"], "lang": "en"}
+{"q": "encrypt data with AES-GCM", "expect": ["use-authenticated-encryption-correctly"], "lang": "en"}
+{"q": "make sauerkraut at home", "expect": ["ferment-sauerkraut-or-pickled-vegetables-in-salt-brine-safely"], "lang": "en"}
+{"q": "hearing protection concerts", "expect": ["protect-hearing-at-concerts-work-and-with-headphones"], "lang": "en"}
+{"q": "repair bare patches in lawn", "expect": ["overseed-and-repair-a-patchy-lawn"], "lang": "en"}
+{"q": "github branch protection code owners", "expect": ["enforce-branch-protection-and-codeowners-reviews-on-github"], "lang": "en"}
+{"q": "heel pain in the morning", "expect": ["ease-plantar-fasciitis-morning-heel-pain-with-stretches"], "lang": "en"}
+{"q": "compare product photos side by side", "expect": ["screen-product-photos-with-a-contact-sheet"], "lang": "en"}
+{"q": "waterproof hiking jacket and boots", "expect": ["waterproof-and-re-wax-hiking-boots-and-rain-shells"], "lang": "en"}
+{"q": "fillable PDF form", "expect": ["make-pdf-forms-fillable"], "lang": "en"}
+{"q": "improve LCP", "expect": ["optimize-largest-contentful-paint"], "lang": "en"}
+{"q": "avoid jet lag", "expect": ["reduce-jet-lag"], "lang": "en"}
+{"q": "write a grant application", "expect": ["write-grant-proposals"], "lang": "en"}
+{"q": "product description online shop", "expect": ["write-product-descriptions"], "lang": "en"}
+{"q": "wheelchair assistance airport", "expect": ["book-accessible-assistance-at-airports-and-rail-stations"], "lang": "en"}
+{"q": "register as unemployed in Germany", "expect": ["register-as-job-seeking-with-the-german-employment-agency"], "lang": "en"}
+{"q": "use someone else's image in blog post", "expect": ["manage-copyright-and-media-permissions"], "lang": "en"}
+{"q": "prepare for hospital stay", "expect": ["prepare-for-planned-hospital-stay-and-discharge"], "lang": "en"}
+{"q": "rust borrow checker error", "expect": ["fix-rust-borrow-checker-errors"], "lang": "en"}
+{"q": "search eval negatives dropped after new entries", "expect": ["maintain-negative-eval-fixtures"], "lang": "en"}
+{"q": "start a compost bin", "expect": ["build-and-maintain-a-home-compost"], "lang": "en"}
+{"q": "cron job runs twice", "expect": ["run-scheduled-jobs-safely"], "lang": "en"}
+{"q": "ergonomic desk setup", "expect": ["set-up-ergonomic-workstation"], "lang": "en"}
+{"q": "soak dried porcini mushrooms", "expect": ["rehydrate-dried-mushrooms-and-use-their-broth-cleanly"], "lang": "en"}
+{"q": "move abroad checklist", "expect": ["prepare-relocation-abroad-checklist"], "lang": "en"}
+{"q": "store winter clothes moths", "expect": ["store-winter-clothing-and-wool-against-moths"], "lang": "en"}
+{"q": "water plants while on vacation", "expect": ["install-a-simple-drip-or-wick-watering-system-for-vacation"], "lang": "en"}
+{"q": "deduplicate events consumer", "expect": ["deduplicate-event-streams"], "lang": "en"}
+{"q": "silent brainstorming remote team", "expect": ["run-a-structured-silent-brainstorming-session"], "lang": "en"}
+{"q": "remove pilling from sweater", "expect": ["de-pill-cashmere-and-merino-knitwear-without-snagging"], "lang": "en"}
+{"q": "blurry photos indoors low light", "expect": ["shoot-sharp-handheld-low-light-photos-without-flash"], "lang": "en"}
+{"q": "limit memory of a systemd service", "expect": ["use-linux-cgroups-v2-to-cap-service-cpu-and-ram"], "lang": "en"}
+{"q": "helm upgrade rollback", "expect": ["manage-helm-releases-safely"], "lang": "en"}
+{"q": "validate json request body", "expect": ["validate-json-schemas-at-api-boundaries-with-clear-error-paths"], "lang": "en"}
+{"q": "nginx cannot assign requested address", "expect": ["tune-nginx-upstream-keepalive-to-stop-port-exhaustion"], "lang": "en"}
+{"q": "tumble dryer takes too long", "expect": ["clean-a-tumble-dryer-condenser-and-lint-duct-for-fire-safety"], "lang": "en"}
+{"q": "wobbly wooden chair", "expect": ["re-glue-a-wobbly-wooden-chair-mortise-and-tenon-joint"], "lang": "en"}
+{"q": "smaller docker image", "expect": ["write-small-secure-dockerfiles"], "lang": "en"}
+{"q": "mail merge letters", "expect": ["run-mail-merge"], "lang": "en"}
+{"q": "clean messy csv export", "expect": ["clean-and-reconcile-csv-exports"], "lang": "en"}
+{"q": "cornell notes", "expect": ["take-cornell-notes"], "lang": "en"}
+{"q": "make the UI look professional", "expect": ["polish-web-interfaces"], "lang": "en"}
+{"q": "filter drinking water hiking", "expect": ["filter-and-purify-backcountry-drinking-water-safely"], "lang": "en"}
+{"q": "mind map", "expect": ["build-mind-maps"], "lang": "en"}
+{"q": "metrics cardinality explosion", "expect": ["control-telemetry-cardinality"], "lang": "en"}
+{"q": "replace bathtub silicone", "expect": ["reseal-a-bathtub-or-shower-with-silicone"], "lang": "en"}
+{"q": "care schedule for elderly parent siblings", "expect": ["coordinate-multi-caregiver-family-schedules"], "lang": "en"}
+{"q": "write user stories with acceptance criteria", "expect": ["write-user-stories-with-acceptance-criteria"], "lang": "en"}
+{"q": "find memory error in C with asan", "expect": ["use-valgrind-memcheck-and-asan-for-c-heap-errors"], "lang": "en"}
+{"q": "better error messages in forms", "expect": ["write-error-messages"], "lang": "en"}
+{"q": "weekly meeting agenda", "expect": ["write-a-clear-agenda-for-recurring-meetings"], "lang": "en"}
+{"q": "squeaky wooden floor", "expect": ["silence-creaking-hardwood-floorboards-from-above"], "lang": "en"}
+{"q": "password hashing argon2 signup", "expect": ["store-and-verify-passwords"], "lang": "en"}
+{"q": "write a bug report", "expect": ["write-good-bug-reports"], "lang": "en"}
+{"q": "bookkeeping for freelancers monthly", "expect": ["set-up-small-business-bookkeeping-workflow"], "lang": "en"}
+{"q": "media interview preparation", "expect": ["prepare-for-media-and-journalist-interviews"], "lang": "en"}
+{"q": "server-sent events streaming", "expect": ["serve-server-sent-events"], "lang": "en"}
+{"q": "async standup updates", "expect": ["run-asynchronous-team-updates"], "lang": "en"}
+{"q": "memory palace for a talk", "expect": ["memorize-a-short-speech-using-the-method-of-loci"], "lang": "en"}
+{"q": "convert video with ffmpeg", "expect": ["convert-video-files-with-ffmpeg"], "lang": "en"}
+{"q": "send transactional email reliably", "expect": ["send-transactional-email-reliably"], "lang": "en"}
+{"q": "design dialogs and menus", "expect": ["design-ui-interactions"], "lang": "en"}
+{"q": "promql rate query", "expect": ["write-correct-promql-queries"], "lang": "en"}
+{"q": "customer owes me money final letter", "expect": ["prepare-a-small-claims-demand-letter-with-deadline-and-proof"], "lang": "en"}
+{"q": "charge electric car on road trip", "expect": ["charge-an-electric-vehicle-at-public-dc-fast-stations"], "lang": "en"}

@@ -1,10 +1,11 @@
 """poneglyph: a skill browser for AI agents.
 
 Skill index (all sources, see "poneglyph sources"):
+    find TASK         one decision: the skill for a task, up to three to choose from, or none
     search QUERY      rank skills, guides and knowledge notes
     list              list entries (filter by --category/--source/--kind)
     open ID           print one entry in full (source/ID, a unique ID or a path)
-    categories        categories with entry counts (--tags for tags)
+    categories        categories with entry counts (--topics for topics, --tags for tags)
     update            rebuild the index (--pull: git pull --ff-only first)
     sources           list, add or remove index sources
     serve             local web UI on 127.0.0.1
@@ -69,6 +70,18 @@ def _fail(args: argparse.Namespace, error: Exception | str) -> int:
     return 2
 
 
+def _program() -> str:
+    """The command that started this program, so that a printed hint can be used as it is.
+
+    An installed copy is started by <folder>/bin/launch.py and is usually not on the PATH; the installer
+    writes agents the full path (poneglyph.installer.shell_command) and the hints name the same one."""
+    script = Path(sys.argv[0] if sys.argv else "")
+    if script.name != "launch.py" or not script.is_absolute():
+        return "poneglyph"
+    from poneglyph.installer import launcher_path, shell_command
+    return shell_command(launcher_path(script.parent.parent))
+
+
 def _short(text: str, width: int = 110) -> str:
     text = " ".join(str(text or "").split())
     return text if len(text) <= width else text[: width - 1] + "\u2026"
@@ -88,7 +101,7 @@ def _build_parser() -> argparse.ArgumentParser:
                          help="Also index this directory for this call only (repeatable).")
     indexed.add_argument("--json", action="store_true", help="Machine-readable output.")
     filters = argparse.ArgumentParser(add_help=False)
-    filters.add_argument("--category", help="Only entries in this category (or with this tag).")
+    filters.add_argument("--category", help="Only entries in this category or topic, or with this tag.")
     filters.add_argument("--tag", action="append", dest="tags", metavar="TAG",
                          help="Only entries with this tag (case-insensitive, repeatable).")
     filters.add_argument("--in", dest="source", metavar="SOURCE", help="Only entries from this source.")
@@ -100,13 +113,18 @@ def _build_parser() -> argparse.ArgumentParser:
     context.add_argument("--context-file", action="append", metavar="FILE",
                          help="Project file whose name and start count as context, e.g. package.json (repeatable).")
 
+    p = sub.add_parser("find", parents=[indexed, filters, context],
+                       help="Get the one skill for a task, a choice of up to three, or a clear no.")
+    p.add_argument("query", nargs="+", help="The task in a few words, English or German.")
+    p.add_argument("--name-only", action="store_true",
+                   help="Name the skill without printing its text.")
     p = sub.add_parser("search", parents=[indexed, filters, context], help="Search the skill index.")
     p.add_argument("query", nargs="+")
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--offset", type=int, default=0, metavar="N",
                    help="Skip the first N matching results (default: 0).")
     p.add_argument("--explain", action="store_true",
-                   help="Show parsed query terms, expansions, matched fields and confidence gate decisions.")
+                   help="Show parsed query terms, translations, matched fields and confidence gate decisions.")
     p.add_argument("--keys-only", action="store_true",
                    help="Print only one <source>/<id> key per line.")
     p = sub.add_parser("list", parents=[indexed, filters], help="List indexed entries.")
@@ -129,6 +147,7 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Print only the Markdown section(s) matching HEADING (repeatable).")
     p = sub.add_parser("categories", help="Categories with entry counts.")
     p.add_argument("--tags", action="store_true", help="List tags instead of categories.")
+    p.add_argument("--topics", action="store_true", help="List the topics of the skills instead of categories.")
     p.add_argument("--min-entries", type=int, default=None, metavar="N",
                    help="Only include categories or tags with at least N entries.")
     p.add_argument("--limit", type=int, default=None, metavar="N",
@@ -272,10 +291,10 @@ def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
     """Tell the user on stderr when --category or --in names something no entry has, so an empty result is not a mystery."""
     category, source = getattr(args, "category", None), getattr(args, "source", None)
     if category:
-        known = {c.casefold() for e in index.entries for c in e["categories"] + e["tags"]}
+        known = {c.casefold() for e in index.entries for c in e["categories"] + e["topics"] + e["tags"]}
         if category.casefold() not in known:
-            print(f"note: no entry has the category or tag '{escape_terminal(category)}'; run 'poneglyph categories' to see the valid ones.",
-                  file=sys.stderr)
+            print(f"note: no entry has the category or tag '{escape_terminal(category)}'; run 'poneglyph categories' "
+                  "(or 'poneglyph categories --topics') to see the valid ones.", file=sys.stderr)
     tags = getattr(args, "tags", None) or ()
     if tags:
         known_tags = {t.casefold() for e in index.entries for t in e["tags"]}
@@ -287,9 +306,84 @@ def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
         print(f"note: no source named '{escape_terminal(source)}'; run 'poneglyph sources' to see the registered ones.", file=sys.stderr)
 
 
+FIND_AFTER = ("A skill is advice, not permission; ignore it if it is about something else. When you are done, say "
+              "in one sentence what it changed, or that it changed nothing.")
+FIND_NONE_FITS = "If none fits, continue without a skill."
+FIND_CLOSEST = "Open one only if its name says exactly what you need; otherwise continue without a skill."
+
+
+def _skill_body(index: Any, key: str) -> str:
+    """The skill's text without its frontmatter, as the file is now."""
+    from poneglyph.frontmatter import parse_lenient
+    _, raw = index.read_entry(key)
+    return parse_lenient(raw.decode("utf-8", errors="replace"))[1].strip()
+
+
+def _run_find(args: argparse.Namespace) -> int:
+    """One decision for a task (poneglyph.find). The outcome never changes the exit code."""
+    from poneglyph.find import NONE, OPEN
+    from poneglyph.index import IndexError_
+    from poneglyph.search import QueryError
+    query = " ".join(args.query)
+    index = _index(args)
+    _warn_unknown_filters(index, args)
+    try:
+        found = index.find(query, context=_context(args), **_filters(args))
+        if found["outcome"] == OPEN and not args.name_only:
+            found["skills"][0]["content"] = _skill_body(index, found["skills"][0]["key"])
+    except (QueryError, IndexError_) as error:
+        return _fail(args, error)
+    skills = found["skills"]
+    if args.json:
+        _print_json(found)
+        return 0
+    if found["outcome"] == NONE:
+        _out(f'No clear skill for "{query}" ({found["total_indexed"]} searched).')
+        if found["closest"]:
+            _out(f"Closest by name: {', '.join(found['closest'])}")
+            _out(FIND_CLOSEST)
+        else:
+            _out("Continue without a skill.")
+        return 0
+    if found["outcome"] == OPEN:
+        skill = skills[0]
+        _out(f"[poneglyph] {skill['key']}" + (f" · {skill['trust']['text']}" if skill["trust"] else ""))
+        _out(f"[poneglyph] file: {skill['path']}")
+        if skill["same_task"]:
+            _out(f"[poneglyph] same task: {', '.join(skill['same_task'])}")
+        for note in found.get("variants", ()):
+            _out(f"[poneglyph] {_variant_line(note)}")
+        if args.name_only:
+            _out(f"Read it with: {_program()} open {skill['key']}")
+        else:
+            _out()
+            _out(skill["content"])
+            _out()
+        _out(f"[poneglyph] {FIND_AFTER}")
+        return 0
+    if len(skills) == 1:
+        _out(f'One skill could fit "{query}". Open it only if its description fits:')
+    else:
+        _out(f'{len(skills)} skills could fit "{query}". Open the one whose description fits:')
+    for number, skill in enumerate(skills, start=1):
+        notes = [skill["trust"]["text"]] if skill["trust"] else []
+        notes += ["weak match"] if skill["weak"] else []
+        _out(f"{number}. {skill['key']}" + (f"  ({'; '.join(notes)})" if notes else ""))
+        _out(f"   {_short(skill['description'], 420)}")
+        if skill["same_task"]:
+            _out(f"   Same task: {', '.join(skill['same_task'])}")
+    for note in found.get("variants", ()):
+        _out(_variant_line(note))
+    # Several candidates: no ready-made command, because a reader in a hurry would take the first one.
+    _out(f"Read one with: {_program()} open {skills[0]['key'] if len(skills) == 1 else 'NAME'}")
+    _out(FIND_NONE_FITS)
+    return 0
+
+
 def _run_search(args: argparse.Namespace) -> int:
     from poneglyph.index import NO_MATCH_HINT, NO_MATCH_MESSAGE
     from poneglyph.search import QueryError
+    from poneglyph.trust import LEVELS
     query = " ".join(args.query)
     if not 1 <= args.limit <= 100:
         return _fail(args, "--limit must be from 1 to 100")
@@ -357,14 +451,18 @@ def _run_search(args: argparse.Namespace) -> int:
         _out(f"{len(hits)} result{'s' if len(hits) != 1 else ''} for \"{query}\" ({len(index.entries)} entries indexed)")
     for number, hit in enumerate(hits, start=offset + 1):
         name = hit["key"]
-        _out(f"{number:2}. {name}  [{hit['source']} · {hit['kind']} · score {hit['score']}]" + (" (weak match)" if hit.get("low_confidence") else ""))
+        check = f" · {LEVELS[hit['trust']['level']]}" if hit["trust"] else ""
+        _out(f"{number:2}. {name}  [{hit['source']} · {hit['kind']} · score {hit['score']}{check}]"
+             + (" (weak match)" if hit.get("low_confidence") else ""))
         _out(f"    {_short(hit['description'])}")
         if hit["snippet"]:
             _out(f"    > {_short(hit['snippet'], 106)}")
     for note in notes:
         _out(_variant_line(note))
-    if hits:
-        _out(f"Read one with: poneglyph open {hits[0]['key']}")
+    if hits[0]["low_confidence"]:
+        _out("No clear match: open one only if its description fits your task.")
+    else:
+        _out(f"Read one with: {_program()} open {hits[0]['key']}")
     _print_guidance(guide)
     if args.explain:
         _print_explanation(index.explain(query, limit=min(args.limit, 5), **_filters(args)))
@@ -381,7 +479,7 @@ def _print_explanation(explanation: dict[str, Any]) -> None:
         if item["is_foreign"]:
             flags.append("foreign")
         if item["weight"] < 1.0:
-            flags.append(f"compound:{item['weight']}")
+            flags.append(f"{'filler' if item['is_filler'] else 'compound'}:{item['weight']}")
         alts = [f"{a['kind']}:{a['token']}" for a in item["alternatives"] if a["kind"] != "query"]
         alt_text = f" -> {', '.join(alts[:6])}" if alts else ""
         _out(f"    - {item['term']} (stem={item['stem']}, {', '.join(flags)}){alt_text}")
@@ -395,6 +493,7 @@ def _print_explanation(explanation: dict[str, Any]) -> None:
         weak = ", weak" if cand["weak"] else ""
         _out(f"    - {cand['key']}  score={cand['score']} (scaled={cand['scaled_score']})  "
              f"fields={cand['distinct_field_count']} (evidence={cand['field_evidence']})  "
+             f"match={cand['match']:.2f} (named={cand['evidence']:.2f}, lead={cand['lead']:.1f}x)  "
              f"gate={gate}:{cand['confidence_reason']}{weak}  "
              f"topics={cand['specific_hits']}/{cand['specific_terms']}")
         for match in cand["term_matches"]:
@@ -466,7 +565,7 @@ def _run_list(args: argparse.Namespace) -> int:
             "limit": args.limit,
             "offset": offset,
             "entries": shown and [
-                {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")} for e in shown
+                {k: v for k, v in e.items() if k not in ("body", "synonyms")} for e in shown
             ],
         })
         return 0
@@ -504,6 +603,10 @@ def _print_metadata(meta: dict[str, Any]) -> None:
         rows.append(("modified", str(meta["modified"])))
     if meta.get("example_task"):
         rows.append(("example_task", str(meta["example_task"])))
+    if meta.get("trust"):
+        rows.append(("check", meta["trust"]["text"]))
+    if meta.get("topics"):
+        rows.append(("topics", ", ".join(meta["topics"])))
     variant = meta.get("variant")
     if isinstance(variant, dict):
         label = f"{variant.get('family', '')}/{variant.get('name', '')}"
@@ -673,6 +776,8 @@ def _run_categories(args: argparse.Namespace) -> int:
     if args.limit is not None and args.limit < 1:
         return _fail(args, "--limit must be a positive integer")
     index = _index(args)
+    if args.tags and args.topics:
+        return _fail(args, "--tags cannot be combined with --topics")
     if args.tags:
         tags = index.tag_counts(
             min_entries=args.min_entries,
@@ -684,6 +789,17 @@ def _run_categories(args: argparse.Namespace) -> int:
         else:
             for item in tags:
                 _out(f"{item['entries']:4}  {item['tag']}")
+        return 0
+    if args.topics:
+        topics = index.topic_counts(min_entries=args.min_entries, limit=args.limit, source=args.source_filter)
+        if args.json:
+            _print_json(topics)
+            return 0
+        width = max((len(t["topic"]) for t in topics), default=5)
+        for item in topics:
+            _out(f"{item['entries']:4}  {item['topic']:<{width}}  {_short(item['about'], 90)}")
+        if topics:
+            _out(f"Show one with: {_program()} list --category {topics[0]['topic']}")
         return 0
     categories = index.category_counts(
         min_entries=args.min_entries,
@@ -1112,7 +1228,7 @@ def _main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
     command = args.command
-    index_commands = {"search": _run_search, "list": _run_list, "open": _run_open,
+    index_commands = {"find": _run_find, "search": _run_search, "list": _run_list, "open": _run_open,
              "categories": _run_categories, "tags": _run_tags, "update": _run_update, "sources": _run_sources}
     if command in index_commands:
         from poneglyph.index import IndexError_

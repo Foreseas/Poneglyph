@@ -1,4 +1,4 @@
-# Two jobs.
+# Three jobs.
 #
 # test: the unit test suite on Windows, because this project ships to a Windows
 # host: NTFS, path case and symlink behaviour are exactly the regressions a Linux
@@ -11,6 +11,10 @@
 # reporting "3.10.20" never existed on this platform. 3.10.11 is the floor of
 # requires-python (>=3.10) this runner can install. The number of tests grows with
 # the project, so no count is written here; the log of each run shows it.
+#
+# quality: the frozen question sets against the bundled library (about a minute), so
+# that a change to the ranking, the word lists or the skills cannot quietly make the
+# search worse. It needs no model and no network.
 #
 # installer: tools/installer_ci.py on Windows, macOS and Linux. In a throwaway HOME
 # it installs from the checkout, runs search and open, checks the agent skill
@@ -42,6 +46,20 @@ jobs:
         run: python --version
       - name: Test suite (documented in README)
         run: python -m unittest discover -s tests
+
+  quality:
+    name: search quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PONEGLYPH_EVAL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Question sets
+        run: python -m unittest discover -s tests -p "test_search_eval_thresholds.py" -v
 
   installer:
     name: installer (${{ matrix.os }})

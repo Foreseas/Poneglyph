@@ -29,16 +29,19 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from poneglyph import __version__
+from poneglyph import find as finding
 from poneglyph.frontmatter import first_heading, first_paragraph, parse_lenient
-from poneglyph.index_search import (IndexRanker, Lexicon, body_vocabulary, entry_flags, expansions, fold,
-                                    lexicon_files, load_lexicon, synonym_words)
+from poneglyph.index_search import (IndexRanker, Lexicon, body_vocabulary, entry_flags, fold, lexicon_files,
+                                    load_lexicon, synonym_words)
 from poneglyph.search import QueryError
+from poneglyph.topics import OTHER, topics_for
+from poneglyph.trust import LEVELS, trust_of
 from poneglyph.variants import Variant, rerank, variant_from, variant_keys
 from poneglyph.sources import Source, iter_source_files, load_sources, signature, snapshot_sources, var_dir, write_private
 
 __all__ = ["Ambiguous", "Index", "IndexError_", "NotFound", "build_index", "load_index", "index_path"]
 
-INDEX_SCHEMA = 4  # 4: entries carry "variant" (docs/variants.md)
+INDEX_SCHEMA = 5  # 5: entries carry "trust" and "topics", and no stored translations
 _SLUG = re.compile(r"[^a-z0-9.-]+")
 
 
@@ -137,6 +140,8 @@ def _entry(source: Source, path: Path) -> dict[str, Any]:
         "modified": datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat(timespec="seconds"),
         "body": body.strip(),
         "variant": variant.as_dict() if (variant := variant_from(nested) or variant_from(meta)) else None,
+        "trust": trust_of({**meta, **nested}, assume_unchecked=source.name == "library") if is_skill else None,
+        "topics": [topic for topic in topics_for(entry_id, tags) if topic != OTHER],
     }
 
 
@@ -219,7 +224,6 @@ def _scan(sources: list[Source], before: str) -> dict[str, Any]:
     for entry in entries:
         entry.update(entry_flags(entry, words))
         entry["synonyms"] = synonym_words(entry, words)
-        entry["expansions"] = expansions(entry, words)
         owner = owners.setdefault(entry["id"], entry["key"])
         entry["shadowed_by"] = None if owner == entry["key"] else owner
     payload = {
@@ -280,7 +284,8 @@ class Index:
                 kind: str | None = None, tags: Sequence[str] | None = None) -> list[dict[str, Any]]:
         wanted_tags = [tag.strip().casefold() for tag in (tags or ()) if tag and tag.strip()]
         def keep(entry: dict[str, Any]) -> bool:
-            if category and category.casefold() not in {c.casefold() for c in entry["categories"] + entry["tags"]}:
+            if category and category.casefold() not in {
+                    c.casefold() for c in entry["categories"] + entry["tags"] + entry["topics"]}:
                 return False
             if wanted_tags:
                 entry_tags = {t.casefold() for t in entry["tags"]}
@@ -337,13 +342,42 @@ class Index:
             entry = self.by_key[hit["key"]]
             results.append({**_summary(entry), "score": hit["score"], "matched_terms": hit["matched_terms"],
                             "snippet": _snippet(entry["body"], snippet_words),
-                            "low_confidence": weak[hit["key"]] if weak is not None else self._ranker.is_weak(hit)})
+                            "low_confidence": weak[hit["key"]] if weak is not None else self._ranker.is_weak(hit),
+                            "match": hit["match"], "sure": self._ranker.is_sure(hit)})
             if entry.get("variant"):
                 results[-1]["variant"] = entry["variant"]
         return results, notes
 
+    def find(self, query: str, *, context: str = "", **filters: Any) -> dict[str, Any]:
+        """One decision for a task: open a skill, choose between up to three, or none (see poneglyph.find).
+
+        "skills" holds what the outcome is about, "closest" the nearest names when nothing matched."""
+        hits, notes = self.search_variants(query, limit=20, context=context, **filters)
+        allowed = [entry["key"] for entry in self._filter(**filters)]
+        closest = [] if hits else self._ranker.rank(query, allowed)[:3]
+        if closest and finding.offer_anyway(closest[0]["match"], self.by_key[closest[0]["key"]]["tags"]):
+            hits = [{**_summary(self.by_key[closest[0]["key"]]), "score": closest[0]["score"],
+                     "match": closest[0]["match"], "low_confidence": True}]
+        overlaps = self._ranker.lexicon.overlaps
+        by_name = bool(hits) and any(note["selected"] and (note["pick"] or {}).get("id") == hits[0]["key"] for note in notes)
+        sure = bool(hits) and (by_name or hits[0].get("sure", False))
+        outcome, chosen = finding.decide(hits, sure=sure, careful=bool(hits) and finding.is_careful(hits[0]["tags"]),
+                                         overlaps=overlaps)
+        same = {entry["id"] for entry in chosen}
+        skills = []
+        for hit in chosen:
+            others = sorted(self.by_id[i]["key"] for i in overlaps.get(hit["id"], ()) if i in self.by_id and i not in same)
+            skills.append({**{k: hit[k] for k in ("id", "key", "title", "description", "source", "path", "trust", "match")},
+                           "weak": hit["low_confidence"], "same_task": others})
+        found = {"query": query, "total_indexed": len(self.entries), "outcome": outcome, "skills": skills}
+        if outcome == finding.NONE:
+            found["closest"] = [hit["key"] for hit in closest]
+        if notes:
+            found["variants"] = notes
+        return found
+
     def explain(self, query: str, *, limit: int = 5, **filters: Any) -> dict[str, Any]:
-        """Explain query parsing, expansions, top candidate scoring and confidence gate decisions."""
+        """Explain query parsing, translations, top candidate scoring and confidence gate decisions."""
         if self._ranker is None:
             self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
         allowed = [entry["key"] for entry in self._filter(**filters)]
@@ -526,6 +560,16 @@ class Index:
     def categories(self) -> list[dict[str, Any]]:
         return self.category_counts()
 
+    def topic_counts(self, *, min_entries: int | None = None, limit: int | None = None,
+                     source: str | None = None) -> list[dict[str, Any]]:
+        """Topics with their number of entries and a one-line description, largest first."""
+        from poneglyph.guidance import topic_counts
+        from poneglyph.topics import TOPIC_INFO
+        items = [dict(item, about=TOPIC_INFO.get(item["topic"], ""))
+                 for item in topic_counts(e for e in self.entries if source is None or e["source"] == source)
+                 if min_entries is None or item["entries"] >= min_entries]
+        return items if limit is None else items[:limit]
+
     def tag_counts(
         self,
         *,
@@ -563,7 +607,7 @@ def _variant(entry: dict[str, Any]) -> Variant | None:
 
 def _summary(entry: dict[str, Any]) -> dict[str, Any]:
     return {k: entry[k] for k in ("id", "key", "title", "description", "kind", "source", "categories",
-                                   "tags", "version", "path", "modified", "shadowed_by")}
+                                   "tags", "version", "path", "modified", "shadowed_by", "trust", "topics")}
 
 
 def _snippet(body: str, terms: list[str], width: int = 160) -> str:
@@ -596,8 +640,8 @@ def diff(old: dict[str, Any] | None, new: dict[str, Any]) -> dict[str, list[str]
     }
 
 
-_REQUIRED_ENTRY_KEYS = frozenset({"id", "key", "path", "sha256", "source", "kind", "categories", "tags",
-                                  "title", "description", "body", "modified", "version", "shadowed_by"})
+_REQUIRED_ENTRY_KEYS = frozenset({"id", "key", "path", "sha256", "source", "kind", "categories", "tags", "title",
+                                  "description", "body", "modified", "version", "shadowed_by", "trust", "topics"})
 _ENTRY_STR_FIELDS = ("id", "key", "path", "sha256", "source", "kind", "title", "description", "body", "modified")
 
 
@@ -625,6 +669,10 @@ def _valid_variant(value: Any) -> bool:
     return True
 
 
+def _valid_trust(value: Any) -> bool:
+    return value is None or (isinstance(value, dict) and value.get("level") in LEVELS and isinstance(value.get("text"), str))
+
+
 def _valid_stored_source(record: Any) -> bool:
     if not isinstance(record, dict):
         return False
@@ -641,11 +689,12 @@ def _valid_stored_entry(entry: Any) -> bool:
         return False
     if "example_task" in entry and not _optional_str(entry["example_task"]):
         return False
-    if not _str_list(entry["categories"]) or not _str_list(entry["tags"]):
+    if not _str_list(entry["categories"]) or not _str_list(entry["tags"]) or not _str_list(entry["topics"]):
         return False
-    for key in ("synonyms", "expansions"):
-        if key in entry and not _str_list(entry[key]):
-            return False
+    if "synonyms" in entry and not _str_list(entry["synonyms"]):
+        return False
+    if not _valid_trust(entry["trust"]):
+        return False
     for key in ("draft", "superseded"):
         if key in entry and not isinstance(entry[key], bool):
             return False

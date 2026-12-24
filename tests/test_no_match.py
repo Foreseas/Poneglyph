@@ -15,7 +15,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from poneglyph.cli import main  # noqa: E402
-from poneglyph.index_search import GATE_MIN_ENTRIES, IndexRanker, Lexicon, expansions, stem, synonym_words  # noqa: E402
+from poneglyph.index_search import ANSWER_MIN, GATE_MIN_ENTRIES, IndexRanker, Lexicon, stem, synonym_words  # noqa: E402
 from poneglyph.index import NO_MATCH_MESSAGE, load_index  # noqa: E402
 
 TOPICS = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"]
@@ -28,13 +28,13 @@ def corpus(count: int = 40) -> list[dict]:
         entries.append({
             "id": f"handle-{topic}-{number}", "key": f"library/handle-{topic}-{number}", "kind": "skill",
             "source": "library", "title": f"Handle {topic} {number}", "description": f"Use this to handle {topic} data safely.",
-            "tags": [topic], "categories": ["library"], "body": "", "example_task": None, "synonyms": [], "expansions": [],
+            "tags": [topic], "categories": ["library"], "body": "", "example_task": None, "synonyms": [],
         })
     entries.append({
         "id": "write-crash-safe-files", "key": "library/write-crash-safe-files", "kind": "skill", "source": "library",
         "title": "Write crash safe files", "description": "Make files that a program saves survive crashes.",
         "tags": ["files", "durability"], "categories": ["library"], "body": "", "example_task": None,
-        "synonyms": [], "expansions": [],
+        "synonyms": [],
     })
     return entries
 
@@ -44,7 +44,6 @@ def ranker(lexicon: Lexicon | None = None, entries: list[dict] | None = None) ->
     entries = entries if entries is not None else corpus()
     for item in entries:
         item["synonyms"] = synonym_words(item, lexicon)
-        item["expansions"] = expansions(item, lexicon)
     return IndexRanker(entries, lexicon)
 
 
@@ -149,38 +148,11 @@ class GenericCutoffTests(unittest.TestCase):
 
 
 
-class TwoMatchFloorAndContractionTests(unittest.TestCase):
+class ContractionTests(unittest.TestCase):
     def test_contraction_fragments_are_excluded_from_query_words(self):
         from poneglyph.index_search import query_words
         self.assertEqual(query_words("headphones won't pair"), ["headphones", "won", "pair"])
         self.assertEqual(query_words("it's working, they've tried, I'll check"), ["working", "tried", "check"])
-
-    def test_two_match_gate_rejects_very_low_scores(self):
-        from poneglyph.index_search import IndexRanker, GATE_MIN_ENTRIES, LONG_QUERY_MIN_SCORE, TWO_MATCH_MIN_SCORE
-        entries = [
-            {"key": f"lib/skill-{i}", "id": f"skill-{i}", "title": f"Skill {i}",
-             "description": f"Topic {i}", "tags": [f"tag{i}"], "categories": ["general"],
-             "kind": "skill", "body": ""}
-            for i in range(GATE_MIN_ENTRIES)
-        ]
-        ranker = IndexRanker(entries)
-        scale = ranker._score_scale()
-        self.assertFalse(ranker.is_confident({
-            "score": int((TWO_MATCH_MIN_SCORE - 10) * scale),
-            "specific_hits": 2, "specific_terms": 3,
-        }))
-        self.assertTrue(ranker.is_confident({
-            "score": int((TWO_MATCH_MIN_SCORE + 10) * scale),
-            "specific_hits": 2, "specific_terms": 3,
-        }))
-        self.assertFalse(ranker.is_confident({
-            "score": int((LONG_QUERY_MIN_SCORE - 10) * scale),
-            "specific_hits": 2, "specific_terms": 4,
-        }))
-        self.assertTrue(ranker.is_confident({
-            "score": int((LONG_QUERY_MIN_SCORE + 10) * scale),
-            "specific_hits": 2, "specific_terms": 4,
-        }))
 
 
 class LargeCatalogScalingTests(unittest.TestCase):
@@ -246,40 +218,43 @@ class ConfidenceAndTieBreakRefinementTests(unittest.TestCase):
         hits = IndexRanker(entries).rank("daemon")
         self.assertEqual(hits[0]["key"], "lib/write-daemon-services")
 
-    def test_one_of_four_topic_words_uses_standard_confidence_floors(self):
-        from poneglyph.index_search import (
-            IndexRanker,
-            LONG_QUERY_MIN_SCORE,
-            ONE_MATCH_MIN_SCORE,
-        )
+    def test_match_strength_grows_with_each_signal(self):
         ranker = IndexRanker(self._catalog())
-        scale = ranker._score_scale()
-        mid_score = int(270 * scale)
-        self.assertGreater(mid_score / scale, LONG_QUERY_MIN_SCORE)
-        self.assertLess(mid_score / scale, ONE_MATCH_MIN_SCORE)
-        one_of_four = {"score": mid_score, "specific_hits": 1, "specific_terms": 4, "foreign_terms": 0}
-        self.assertEqual(ranker.confidence_reason(one_of_four), (False, "below_confidence_floor"))
-        self.assertEqual(
-            ranker.confidence_reason({**one_of_four, "supported": True}),
-            (True, "supported_topic"),
-        )
-        high_score = int((ONE_MATCH_MIN_SCORE + 20) * scale)
-        self.assertEqual(
-            ranker.confidence_reason({**one_of_four, "score": high_score, "strong_topic": True}),
-            (True, "one_topic_high_score"),
-        )
-        two_of_four = {"score": int((LONG_QUERY_MIN_SCORE + 20) * scale), "specific_hits": 2, "specific_terms": 4}
-        self.assertEqual(ranker.confidence_reason(two_of_four), (True, "two_plus_topics"))
-        below_long_floor = {"score": int((LONG_QUERY_MIN_SCORE - 20) * scale), "specific_hits": 2, "specific_terms": 4}
-        self.assertEqual(ranker.confidence_reason(below_long_floor), (False, "two_plus_topics_below_floor"))
+        score = 400 * ranker._score_scale()
+        base = ranker.match_strength(score, 0.5, 1.2)
+        self.assertGreater(ranker.match_strength(2 * score, 0.5, 1.2), base)
+        self.assertGreater(ranker.match_strength(score, 0.9, 1.2), base)
+        self.assertGreater(ranker.match_strength(score, 0.5, 2.0), base)
+        self.assertLess(ranker.match_strength(score, 0.5, 0.5), base)  # behind another hit
+        for value in (base, ranker.match_strength(0, 0, 0), ranker.match_strength(1e9, 1, 1e9)):
+            self.assertTrue(0 <= value <= 1)
 
-    def test_one_topic_high_score_requires_strong_field_match(self):
-        from poneglyph.index_search import IndexRanker, ONE_MATCH_MIN_SCORE
+    def test_a_large_lead_counts_only_up_to_a_limit(self):
         ranker = IndexRanker(self._catalog())
-        scale = ranker._score_scale()
-        base = {"score": int((ONE_MATCH_MIN_SCORE + 20) * scale), "specific_hits": 1, "specific_terms": 2}
-        self.assertTrue(ranker.is_confident({**base, "strong_topic": True}))
-        self.assertFalse(ranker.is_confident({**base, "strong_topic": False}))
+        score = 400 * ranker._score_scale()
+        self.assertEqual(ranker.match_strength(score, 0.5, 3.0), ranker.match_strength(score, 0.5, 3000.0))
+
+    def test_the_gate_follows_the_match_strength(self):
+        ranker = IndexRanker(self._catalog())
+        self.assertEqual(ranker.confidence_reason({"match": ANSWER_MIN}), (True, "match_strength"))
+        self.assertEqual(ranker.confidence_reason({"match": ANSWER_MIN - 0.01}), (False, "match_below_floor"))
+        self.assertEqual(ranker.confidence_reason({"match": 0.0, "exact": True}), (True, "exact_id"))
+        self.assertEqual(ranker.confidence_reason({"match": 0.0, "named_alone": True}), (True, "named_alone"))
+        self.assertEqual(ranker.confidence_reason({"match": 0.0, "phrase": True}), (True, "phrase_match"))
+
+    def test_a_skill_for_the_same_task_is_no_rival(self):
+        entries = self._catalog() + [
+            {"key": f"lib/{name}", "id": name, "title": name.replace("-", " "), "description": "Rotate log files.",
+             "tags": ["logs"], "categories": ["general"], "kind": "skill", "body": ""}
+            for name in ("rotate-log-files", "rotate-log-files-daily")]
+        pair = {"rotate-log-files": frozenset({"rotate-log-files-daily"}),
+                "rotate-log-files-daily": frozenset({"rotate-log-files"})}
+        query = "rotate output files server"
+        rivals = IndexRanker(entries).rank(query)[0]
+        partners = IndexRanker(entries, Lexicon(overlaps=pair)).rank(query)[0]
+        self.assertEqual(rivals["score"], partners["score"])
+        self.assertGreater(partners["lead"], rivals["lead"])
+        self.assertGreater(partners["match"], rivals["match"])
 
 
 if __name__ == "__main__":

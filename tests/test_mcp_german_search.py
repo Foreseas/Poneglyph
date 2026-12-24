@@ -21,7 +21,7 @@ HIT_FIELDS = [("id", str), ("name", str), ("description", str), ("version", str)
               ("matched_terms", list), ("low_confidence", bool), ("match_quality", str)]
 RESULT_TYPES = {"skills": list, "total": int, "offset": int, "next_offset": (int, type(None)),
                 "catalog_fingerprint": str, "open_tool": str, "hint": str}
-OPTIONAL_RESULT_KEYS = ["confident", "match_hint", "guidance", "variants"]
+OPTIONAL_RESULT_KEYS = ["confident", "match_hint", "answer", "guidance", "variants"]
 
 
 class McpGermanSearchTests(unittest.TestCase):

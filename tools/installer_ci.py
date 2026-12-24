@@ -5,7 +5,7 @@ In a throwaway HOME with a few agent folders and an existing foreign skill file:
 
 1. record a hash of the tree;
 2. install from this checkout with tools/install.py;
-3. run search and open with the installed program;
+3. run find, search and open with the installed program;
 4. check each written poneglyph/SKILL.md: frontmatter is valid, and the program
    path named in it runs;
 5. install again: nothing outside the program folder changes, the skill files stay
@@ -149,7 +149,7 @@ def frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
 
 
 def command_from_skill(text: str) -> str | None:
-    match = re.search(r"terms \(English works best\): (.+?) search ", text)
+    match = re.search(r'^    (.+?) find "', text, re.MULTILINE)
     return match.group(1) if match else None
 
 
@@ -215,6 +215,10 @@ def main(argv: list[str] | None = None) -> int:
         search = run_launcher(launcher, ["search", "password hashing", "--limit", "3"], env)
         check.ok(search.returncode == 0 and b"library/store-and-verify-passwords" in search.stdout,
                  "installed program: search")
+        check.ok((program / "state" / "index.json").is_file(), "the skill index was built during the install")
+        found = run_launcher(launcher, ["find", "store passwords safely"], env)
+        check.ok(found.returncode == 0 and b"library/store-and-verify-passwords" in found.stdout
+                 and b"# Store and verify passwords" in found.stdout, "installed program: find prints the skill")
         opened = run_launcher(launcher, ["open", "library/store-and-verify-passwords"], env)
         check.ok(opened.returncode == 0 and b"Store and verify passwords" in opened.stdout,
                  "installed program: open")

@@ -56,7 +56,7 @@ Search ranks as usual, then:
 
 1. It looks for variant signals in the query and, when the query names none, in the optional
    context (framework names, file names, the target channel or style).
-2. A hit of a named variant scores twice its own score (if it already reached 35% of the best
+2. A hit of a named variant moves ahead of all other hits (if it already reached 35% of the best
    hit), and hits of other variants of that family score half. In the CLI search, a hit of a
    named variant also passes the no-match gate.
 3. When a family is implied (a cue word with one of its skills among the first hits, or the

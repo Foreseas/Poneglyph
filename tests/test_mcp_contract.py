@@ -271,7 +271,7 @@ class McpContractTests(unittest.TestCase):
     def test_search_payload_shape_and_order(self):
         found = self.payload("skill_search", {"query": FIXTURE_TERM})
         # "variants" is optional and additive (docs/variants.md), appended after the old fields
-        self.assertEqual(set(found) - {"variants"}, BROWSE_KEYS | {"confident"})
+        self.assertEqual(set(found) - {"variants"}, BROWSE_KEYS | {"confident", "answer"})
         if "variants" in found:
             self.assertEqual(list(found)[-1], "variants")
         hits = {hit["id"]: hit for hit in found["skills"]}

@@ -1,7 +1,7 @@
 """Query guide returned when a search finds nothing or only weak matches.
 
 The guide tells a calling agent how to search again in a targeted way: how to phrase a query,
-which categories exist, three example queries built from the index, the three closest entries and
+which topics (or categories) exist, three example queries built from the index, the three closest entries and
 the sentence that says when to proceed without a skill. It is deterministic and reads only the index.
 """
 
@@ -17,7 +17,9 @@ HOW_TO_SEARCH = ("How to search: use 2-4 core terms instead of a sentence, in Ge
 MAX_CATEGORIES = 8
 SHORT_DESCRIPTION = 90
 
-_SKIP_WORDS = {"skill", "skills", "guide", "note", "notes", "with", "without", "from", "into", "and", "after", "before", "over", "under", "that", "this", "your"}
+_SKIP_WORDS = {"skill", "skills", "guide", "note", "notes", "with", "without", "from", "into", "and", "after", "before", "over",
+               "under", "that", "this", "your", "clean", "clear", "correctly", "effective", "effectively", "safe", "safely",
+               "simple", "small", "structured"}
 
 
 def _short(text: str, width: int = SHORT_DESCRIPTION) -> str:
@@ -60,17 +62,27 @@ def example_queries(entries: Sequence[Mapping[str, Any]], count: int = 3) -> lis
     return queries
 
 
+def topic_counts(entries: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Topics of the entries with their number of entries, largest first (see poneglyph.topics)."""
+    counts = Counter(topic for entry in entries for topic in entry.get("topics") or ())
+    return [{"topic": topic, "entries": n} for topic, n in sorted(counts.items(), key=lambda item: (-item[1], item[0]))]
+
+
 def build_guidance(reason: str, categories: Iterable[Mapping[str, Any]], entries: Sequence[Mapping[str, Any]],
                    closest: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """Structured guide plus its text rendering. reason is "no_match" or "only_weak"."""
     cats = [{"category": c["category"], "entries": c["entries"]} for c in categories]
-    shown = cats[:MAX_CATEGORIES]
+    topics = topic_counts(entries)
+    # One category that holds the whole library says nothing; its topics do.
+    label, groups = ("Topics", [(t["topic"], t["entries"]) for t in topics]) if len(topics) > 1 else (
+        "Categories", [(c["category"], c["entries"]) for c in cats])
+    shown = groups[:MAX_CATEGORIES]
     examples = example_queries(entries)
     near = [{"id": c["id"], "description": _short(c.get("description", "")), "closest": True} for c in closest[:3]]
     lines = [HOW_TO_SEARCH]
     if shown:
-        more = f", and {len(cats) - len(shown)} more" if len(cats) > len(shown) else ""
-        lines.append("Categories: " + ", ".join(f"{c['category']} ({c['entries']})" for c in shown) + more + ".")
+        more = f", and {len(groups) - len(shown)} more" if len(groups) > len(shown) else ""
+        lines.append(f"{label}: " + ", ".join(f"{name} ({count})" for name, count in shown) + more + ".")
     if examples:
         lines.append("Example queries: " + "; ".join(examples) + ".")
     if near:
@@ -85,6 +97,7 @@ def build_guidance(reason: str, categories: Iterable[Mapping[str, Any]], entries
         "closest": near,
         "no_skill": NO_SKILL_SENTENCE,
         "text": "\n".join(lines),
+        "topics": topics,
     }
 
 

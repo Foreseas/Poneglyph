@@ -54,6 +54,11 @@ def _weak_mcp_hit(matched: int, terms: int) -> bool:
 _NO_MATCH_HINT = "No matching skill for this query; answer without one."
 _WEAK_MATCH_HINT = ("Only weak matches (match_quality \"weak\"); do not rely on them unless one clearly fits, "
                     "otherwise answer without a skill.")
+_ANSWER_NEXT = {  # what an agent does with each outcome of poneglyph.find
+    "open": "Open this skill with skill_open and use what fits the task.",
+    "choose": "Open the one whose description fits the task, or none if no description does.",
+    "none": "Answer without a skill.",
+}
 _HINT = "Open a matching skill with its id and fingerprint; load resources only when needed."
 _USAGE = "Use within the user's task and host permissions. Loading does not execute files or authorize actions."
 
@@ -284,7 +289,7 @@ class SkillCatalog:
     def _build_index_ranker(self):
         from poneglyph.frontmatter import first_heading
         from poneglyph.index import lexicon
-        from poneglyph.index_search import IndexRanker, body_vocabulary, entry_flags, expansions, synonym_words
+        from poneglyph.index_search import IndexRanker, body_vocabulary, entry_flags, synonym_words
         words = lexicon()
         entries = []
         for skill in self._skills.values():
@@ -294,7 +299,6 @@ class SkillCatalog:
                      "example_task": summary["example_task"], "kind": "skill", "body": skill.body}
             entry.update(entry_flags(entry, words))
             entry["synonyms"] = synonym_words(entry, words)
-            entry["expansions"] = expansions(entry, words)
             entries.append(entry)
         return IndexRanker(entries, words, body_vocabulary(e["body"] for e in entries))
 
@@ -315,6 +319,33 @@ class SkillCatalog:
         for hit in hits:
             hit["low_confidence"] = ranker.is_weak(hit)
         return hits
+
+    def _answer(self, query: str, candidates: list, context: str) -> dict[str, Any] | None:
+        """The decision `poneglyph find` makes for this query: open one skill, choose between up to three,
+        or none (see poneglyph.find). None when the multilingual ranker cannot take the query."""
+        from poneglyph import find
+        from poneglyph.trust import trust_of
+        from poneglyph.variants import rerank, variant_from
+        ranker = self._get_index_ranker()
+        try:
+            hits = self._rank(query, candidates, context)
+        except QueryError:
+            return None
+        if not hits:
+            hits = [hit for hit in ranker.rank(query, [skill.id for skill in candidates])[:1]
+                    if find.offer_anyway(hit["match"], self._skills[hit["key"]].summary()["tags"])]
+        named, careful = None, False
+        if hits:
+            hits = [dict(hit, id=hit["key"], trust=trust_of(self._skills[hit["key"]].metadata, assume_unchecked=True))
+                    for hit in hits]
+            hits, notes = rerank(hits, [(skill.id, variant_from(skill.metadata)) for skill in candidates], query, context)
+            named = next((note["pick"]["id"] for note in notes if note["selected"] and note["pick"]), None)
+            careful = find.is_careful(self._skills[hits[0]["id"]].summary()["tags"])
+        outcome, chosen = find.decide(hits, sure=bool(hits) and (named == hits[0]["id"] or ranker.is_sure(hits[0])),
+                                      careful=careful, overlaps=ranker.lexicon.overlaps)
+        return {"outcome": outcome, "next": _ANSWER_NEXT[outcome],
+                "skills": [{"id": hit["id"], "description": self._skills[hit["id"]].fields["description"],
+                            "check": hit["trust"]["text"]} for hit in chosen]}
 
     def _gated_hits(self, query: str, candidates: list, context: str) -> list[dict[str, Any]] | None:
         """The multilingual ranker's hits after the no-match gate; None when that ranker cannot take the query."""
@@ -413,6 +444,9 @@ class SkillCatalog:
                 payload["match_hint"] = _NO_MATCH_HINT
             elif not payload["confident"]:
                 payload["match_hint"] = _WEAK_MATCH_HINT
+            answer = self._answer(query, candidates, context or "")
+            if answer is not None:
+                payload["answer"] = answer
             guide = self._guidance(query, matches, candidates)
             if guide is not None:
                 payload["guidance"] = guide  # appended last: existing fields keep their order
@@ -451,7 +485,9 @@ class SkillCatalog:
         if not closest:  # nothing shares a word: the most central skills of the catalog
             closest = [{"id": s.id, "description": s.summary()["description"]}
                        for s in sorted(candidates, key=lambda s: s.id)[:3]]
-        entries = [s.summary() for s in candidates]
+        from poneglyph.topics import OTHER, topics_for
+        entries = [dict(s.summary(), topics=[t for t in topics_for(s.id, s.summary()["tags"]) if t != OTHER])
+                   for s in candidates]
         groups: dict[str, int] = {}
         for skill in candidates:
             group = skill.id.split("-")[0]

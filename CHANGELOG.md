@@ -4,6 +4,33 @@
 
 ### Changed
 
+- **The search understands questions better.** On held-out questions over the whole library the right skill is now first for
+  80.8 % (before: 60.0 %), for whole German sentences 73.8 % (42.5 %), for short queries as an agent writes them 94.0 % (82.0 %).
+  Questions without a matching skill get a clear "no" for 91.8 % (83.5 %). Most of these questions were written by the author of
+  this change; see `docs/search-v2-proof.md` for what the numbers do and do not show. What changed:
+  - every bundled skill has English and German search phrases in everyday words (`synonyms-en.json`, `synonyms-de.json`,
+    `synonyms-symptoms.json` for health problems) and 2,169 more word pairs (`glossary-library.json`);
+  - German verb forms and split-off prefixes ("stürzt ... ab"), English nouns and verbs ("preparation", "prepare"), British and
+    American spellings, and closed compounds ("sign-up", "signup") find each other;
+  - about 1,500 everyday words no longer count against a skill that does not contain them;
+  - the no-match gate is one formula, the match strength from 0 to 1, fitted by `tools/calibrate_match.py` to practice questions. It
+    replaces the hand-set score limits; tests of those limits were replaced by tests of the match strength.
+- Translations are looked up at search time. The index no longer stores generated expansion words (index schema 5; an older index is
+  rebuilt by itself).
+- `search` prints the command to open a skill only when the first hit is clear, and names the check label of every hit. Hints name the
+  installed program with its full path when it is not on `PATH`.
+- The skill file that `tools/install.py` writes is shorter and built around `poneglyph find`. Its description names coding tasks first, so that
+  agents consider it there. On Windows it also shows a path that works in Git Bash. No agent session has been run with the new text yet.
+- The installer builds the index during installation, so the first search of an agent is not slower than the next. For Claude Code it prints
+  the one permission rule that allows `poneglyph find` without asking. It never changes a configuration file or a permission itself.
+- A hit of a variant that the query names moves ahead of all others when it reached 35 % of the best score; before, its score was doubled.
+- The query guide and the web UI list the topics of the library instead of a single category with all skills.
+- 152 skills: the point that says what a skill is not for now says so ("Not for ...", "Not when ..."). Before, "You are pricing software
+  subscriptions." stood below "You are pricing handmade goods." as if it were a second reason to use the skill.
+- Search evaluation: a skill for the same task as the expected one counts as right. 47 questions left the older sets of questions without a skill, because
+  a skill for them exists by now; four practice questions that a held-out set contained as well were removed. Of 81 everyday practice questions
+  without a skill, 84.0 % now get no hit (before: 90.1 %); the additional hits are marked as weak.
+- One recorded MCP call has other scores with the same skills in the same order, and the description of `skill_search` mentions `answer`.
 - Browser skill package: the Gemini package built by `tools/build_browser_skill.py --target gemini`
   is now self-contained. It holds the full text of every included library skill and of its
   reference files in topic files under `skills/`, plus an overview `index.md` and index parts
@@ -41,6 +68,17 @@
   written by this installer; a file edited by the user stays as it is.
 
 ### Added
+
+- New command `poneglyph find "<task>"`: one decision instead of a list. It prints the clear skill in full, offers up to three with their
+  descriptions, or says that there is no clear skill. Health and first-aid skills are never opened directly. MCP hosts get the same decision as the new
+  field `answer` of `skill_search`.
+- Check labels: every result says how well a skill was checked (compared with its sources, tested with or without a gain, not checked yet).
+- 67 groups of skills that cover the same task (`overlaps.json`, 142 skills). None was removed or merged; they are shown together and no longer
+  compete with each other.
+- `categories --topics`: 28 topics for the whole library, also as filter for `search`, `find`, `list` and in the web UI.
+- Lint rule `exclusion-unmarked` for a point under "When to use / not" that does not say that it is an exclusion.
+- Nine new question sets (740 questions, 21 of them moved from the older sets), a quality gate over all sets in CI (job "search quality"), and `--find` and `--totals` for
+  `tools/eval_search.py`.
 
 - Browser skill package: `tools/build_browser_skill.py` builds `poneglyph-skill.zip` for AI chats
   without commands. It writes one layout for Claude (top folder `poneglyph/`) and one for the

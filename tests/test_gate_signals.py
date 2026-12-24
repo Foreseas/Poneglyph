@@ -10,14 +10,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from poneglyph.index_search import IndexRanker, Lexicon, expansions, synonym_words  # noqa: E402
+from poneglyph.index_search import IndexRanker, Lexicon, synonym_words  # noqa: E402
 from test_no_match import corpus  # noqa: E402
 
 
 def entry(name: str, *, tags=(), description="", example=None) -> dict:
     return {"id": name, "key": f"library/{name}", "kind": "skill", "source": "library", "title": name.replace("-", " "),
             "description": description, "tags": list(tags), "categories": ["library"], "body": "",
-            "example_task": example, "synonyms": [], "expansions": []}
+            "example_task": example, "synonyms": []}
 
 
 def engine(*extra: dict) -> IndexRanker:
@@ -25,7 +25,6 @@ def engine(*extra: dict) -> IndexRanker:
     lexicon = Lexicon()
     for item in entries:
         item["synonyms"] = synonym_words(item, lexicon)
-        item["expansions"] = expansions(item, lexicon)
     return IndexRanker(entries, lexicon)
 
 
@@ -90,9 +89,8 @@ class GateMechanisms(unittest.TestCase):
                         *shared)
         hit = top(ranker, "cache invalidation")
         self.assertEqual(hit["key"], "library/design-cache-invalidation")
-        self.assertTrue(hit["supported"])
         self.assertTrue(ranker.is_confident(hit))
-        self.assertFalse(top(ranker, "cache weather forecast")["supported"])
+        self.assertGreater(hit["match"], top(ranker, "cache weather forecast")["match"])
 
     def test_a_curated_synonym_with_fillers_names_the_entry(self):
         entries = corpus() + [entry("detect-data-races", tags=["concurrency"], description="Find races.")]
@@ -100,8 +98,6 @@ class GateMechanisms(unittest.TestCase):
         lexicon = Lexicon()
         for item in entries[:-1]:
             item["synonyms"] = synonym_words(item, lexicon)
-            item["expansions"] = expansions(item, lexicon)
-        entries[-1]["expansions"] = []
         ranker = IndexRanker(entries, lexicon)
         hit = top(ranker, "datenwettlauf erkennen go")
         self.assertEqual(hit["key"], "library/detect-data-races")

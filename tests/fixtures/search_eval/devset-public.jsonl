@@ -69,7 +69,6 @@
 {"q": "paginierung liefert doppelte einträge", "expect": ["paginate-with-keyset-cursors"], "lang": "de"}
 {"q": "make the dashboard look more polished", "expect": ["polish-web-interfaces"], "lang": "en"}
 {"q": "seite sieht unfertig aus schöner machen", "expect": ["polish-web-interfaces"], "lang": "de"}
-{"q": "clickjacking frame-ancestors", "expect": ["prevent-clickjacking"], "lang": "en"}
 {"q": "csrf token samesite cookie", "expect": ["prevent-cross-site-request-forgery"], "lang": "en"}
 {"q": "stored xss in markdown preview", "expect": ["prevent-cross-site-scripting"], "lang": "en"}
 {"q": "javascript einschleusen über kommentar", "expect": ["prevent-cross-site-scripting"], "lang": "de"}

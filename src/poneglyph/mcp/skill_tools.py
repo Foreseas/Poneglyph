@@ -33,7 +33,9 @@ _DEFINITIONS = [
     ("skill_search", "search",
      "Find self-contained skills for a task using concise English terms. Call this before answering "
      "a task that could have a matching skill, such as security, API, data, testing or deployment work. "
-     "Returns metadata only. Each hit has match_quality (\"strong\" or \"weak\") and the result has "
+     "Returns metadata only. Read answer first: it names the one skill to open, up to three to choose from "
+     "by their descriptions, or none; skills is the ranked list behind it (limit 3 keeps it short). "
+     "Each hit has match_quality (\"strong\" or \"weak\") and the result has "
      "confident (true when at least one hit is strong); if confident is false, answer without a skill "
      "unless a weak hit clearly fits. Open a match using its id and fingerprint.",
      {"type": "object", "properties": {**_BROWSE, "query": {"type": "string", "minLength": 1, "maxLength": 1000},

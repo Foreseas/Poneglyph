@@ -68,19 +68,36 @@ Pure standard library at runtime, Python 3.10+. Tests that pin compatibility:
   `python -I _mcp_bootstrap.py`) and the `bin/` wrappers.
 - `tests/test_search_ranking.py`: ranking of the bundled library.
 
-Layout: `search.py` (ranking), `frontmatter.py` (strict and tolerant parsing),
+- `tests/test_search_eval_thresholds.py`: floors for the question sets, run by the CI job "search quality"
+  (`PONEGLYPH_EVAL=1 python -m pytest tests/test_search_eval_thresholds.py`, about a minute).
+
+Layout: `search.py` (the 0.2 ranker that orders MCP hits), `index_search.py` (the ranker of the command line and the web UI)
+with `english.py`, `german.py` and `everyday.py` (word forms, everyday words) and `data/` (search phrases, translations, skills for
+the same task), `find.py` (open, choose or none), `trust.py` (check labels), `topics.py` (the topic table),
+`frontmatter.py` (strict and tolerant parsing),
 `library.py` (strict catalog behind MCP), `sources.py` and `index.py` (source index),
 `web.py` (web UI), `cli.py`, `mcp/` (JSON-RPC server and tools), `setup/` (host
 registration). `skills.py` re-exports `library` for code that imports the 0.2 path.
+
+## Changing the search
+
+1. Try the change on the practice sets: `tools/eval_search.py SET.jsonl`, with `--find` and `--negatives`
+   ([question sets](../tests/fixtures/search_eval/README.md)). Read their misses, they are there for that.
+2. A missing everyday phrase belongs into `data/synonyms-en.json` or `data/synonyms-de.json`, a missing translation into a
+   `glossary*.json`, two skills for the same task into `data/overlaps.json`. Change the ranker only when the reason is general.
+3. After a change to the ranker run `tools/calibrate_match.py` (about three minutes). It prints the numbers of the match strength fitted to the
+   practice sets, next to the current ones, and what each threshold lets through.
+4. Run the quality gate. Never look at single questions of a held-out set; a set that was looked at is a practice set from then on.
 
 ## Commands in detail
 
 | Command | What it does |
 | --- | --- |
-| `search QUERY [--limit N] [--offset N] [--category C] [--tag T] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--explain] [--keys-only] [--json]` | Ranked hits with source, score, description and a matching line; `--tag` is repeatable and case-insensitive; `--context` and `--context-file` add project context for [variant](variants.md) picks; `--explain` prints parsed query terms, expansions, matched fields, field-evidence tie-break metadata and confidence gate decisions; `--keys-only` prints one `<source>/<id>` key per line for shell pipelines. When nothing matches it prints "No matching skill found for ..." (exit code 0; with --json an empty "results" list and a "message"). |
+| `find TASK [--name-only] [--category C] [--tag T] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--json]` | One decision for a task: prints the clear skill in full, up to three candidates with their descriptions, or "No clear skill" with the three closest names. Exit code 0 for all three; 2 for a query without a usable word. See [Find](search.md#find-one-decision). |
+| `search QUERY [--limit N] [--offset N] [--category C] [--tag T] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--explain] [--keys-only] [--json]` | Ranked hits with source, score, description and a matching line; `--tag` is repeatable and case-insensitive; `--context` and `--context-file` add project context for [variant](variants.md) picks; `--explain` prints how each query term was read (everyday word, translation, typo repair), the matched fields and the match strength behind the gate decision; `--keys-only` prints one `<source>/<id>` key per line for shell pipelines. When nothing matches it prints "No matching skill found for ..." (exit code 0; with --json an empty "results" list and a "message"). |
 | `list [--category C] [--tag T] [--in SOURCE] [--kind K] [--sort key\|title\|source\|kind] [--limit N] [--offset N] [--count] [--keys-only] [--json]` | All entries (filtered, sorted, limited, counted with `--count`, or printed as one `<source>/<id>` key per line with `--keys-only`). `--tag` is repeatable and case-insensitive. |
 | `open ID [--raw] [--metadata] [--toc] [--section HEADING ...] [--json]` | One entry in full, read live from disk (`--metadata` prints structured metadata without the body; `--toc` lists Markdown ATX headings outside fenced code blocks; repeatable `--section HEADING` extracts one or more sections in requested order by case-insensitive exact or substring match—returning `sections` in `--json` for multi-section calls—and exits 1 with fuzzy `suggested_sections` and `available_sections` if any requested section is missing). `ID` is the full key `<source>/<id>`; a bare id works only when it names one entry (exit code 2 with the candidates otherwise; unknown keys return fuzzy `suggested_keys` in `--json` and a `did you mean:` hint on stderr). |
-| `categories [--tags] [--source S] [--min-entries N] [--limit N] [--json]` | Categories (or tags) with entry counts and sources, optionally filtered by `--source S` and `--min-entries N` and capped with `--limit N`. |
+| `categories [--topics] [--tags] [--source S] [--min-entries N] [--limit N] [--json]` | Categories, topics with a description (`--topics`) or tags with entry counts and sources, optionally filtered by `--source S` and `--min-entries N` and capped with `--limit N`. |
 | `tags [--min-entries N] [--limit N] [--source S] [--category C] [--json]` | Read-only tag entry counts (parity with Web `/api/tags`), optionally filtered by `--source`, `--category`, `--min-entries N`, and capped with `--limit N`. |
 | `update [--pull] [--check] [--format text\|json\|github] [--json]` | Rebuild the index and print per-source counts plus added/removed/changed entries. `--pull` runs `git pull --ff-only` on the install first when it has an upstream. `--check` compares a fresh scan against the stored index without writing to disk (exits 0 when up to date, 1 on drift or a missing/corrupt index; `--format github` emits GitHub Actions annotations and requires `--check`). |
 | `sources [list] / sources check [--format text\|json\|github] [--json] / sources add DIR [--name N] [--kind K] [--category C] [--pattern GLOB] / sources remove NAME` | Show, validate read-only (`check`: missing directories, unreadable paths, overlapping roots, broken symlinks, duplicate names; exit 1 on issues; `--format github` emits GitHub Actions annotations), or manage index sources. |

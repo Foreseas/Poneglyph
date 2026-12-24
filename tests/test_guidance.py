@@ -71,7 +71,11 @@ class BundledLibrary(unittest.TestCase):
         self.assertEqual(guide["reason"], "no_match")
         text = guide["text"]
         self.assertIn("2-4 core terms", text)
-        self.assertIn("Categories: library (", text)
+        self.assertIn("Topics: ", text)
+        self.assertIn("household (", text)
+        self.assertNotIn("library (", text)  # one category for everything helps nobody
+        self.assertEqual(guide["categories"][0]["category"], "library")
+        self.assertGreater(len(guide["topics"]), 20)
         self.assertEqual(len(guide["example_queries"]), 3)
         self.assertEqual(len(guide["closest"]), 3)
         self.assertTrue(all(c["closest"] is True for c in guide["closest"]))
@@ -97,7 +101,7 @@ class BundledLibrary(unittest.TestCase):
 
     def test_only_weak_matches_have_a_guide(self):
         found = None
-        for query in ("fehler beim backen vermeiden", "CMYK PDF Export aus InDesign mit 3mm Beschnittzugabe", "design lease",
+        for query in ("change a flat bike tire", "change a flat car tire", "fehler beim backen vermeiden", "CMYK PDF Export aus InDesign mit 3mm Beschnittzugabe", "design lease",
                       "cache leeren", "schema", "routine", "lock", "query"):
             hits = self.index.search(query)
             if hits and all(h["low_confidence"] for h in hits):

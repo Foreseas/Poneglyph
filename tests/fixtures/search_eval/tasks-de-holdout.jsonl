@@ -1,0 +1,80 @@
+{"q": "Unser Fitnessstudio will die Mitglieder zu neuen Öffnungszeiten befragen, sind die Fragen gut und wie viele Antworten brauchen wir?", "expect": ["design-survey-questionnaires"], "lang": "de"}
+{"q": "Spring macht beim Fehler kein Rollback, wenn die Methode sich selbst aufruft", "expect": ["avoid-spring-transactional-pitfalls"], "lang": "de"}
+{"q": "Leitfaden und Bewertungsbogen für ein strukturiertes Bewerbungsgespräch entwerfen", "expect": ["conduct-structured-hiring-interviews"], "lang": "de"}
+{"q": "Ein Kunde hat mir einen Rahmenvertrag geschickt, welche Klauseln sollte ich als Freelancer ändern lassen?", "expect": ["review-and-redline-commercial-contracts"], "lang": "de"}
+{"q": "Welches Licht brauche ich am Schreibtisch, damit nichts blendet und ich in Videocalls gut aussehe?", "expect": ["build-a-safe-home-workspace-lighting-plan"], "lang": "de"}
+{"q": "Screenreader sagen unsere kurzen Erfolgsmeldungen nicht an", "expect": ["announce-dynamic-content-with-live-regions"], "lang": "de"}
+{"q": "Die Systemprotokolle füllen die Festplatte, wie begrenze ich das journal auf 500 MB?", "expect": ["configure-logrotate-and-journald-retention-caps-on-linux"], "lang": "de"}
+{"q": "Testen, dass zwei gleichzeitige Überweisungen kein negatives Guthaben erzeugen", "expect": ["test-database-concurrency-and-deadlocks"], "lang": "de"}
+{"q": "Ein Kanban-Board nur für mich selbst einrichten", "expect": ["run-personal-kanban-boards"], "lang": "de"}
+{"q": "Meine Gartenschere ist stumpf und voller Harz", "expect": ["sharpen-fabric-shears-and-pruning-secateurs-cleanly"], "lang": "de"}
+{"q": "Wie viele Tage darf ein Kanadier dieses Jahr noch in den Schengen-Raum?", "expect": ["check-schengen-stay-limits-and-entry-rules"], "lang": "de"}
+{"q": "Anmeldung mit Passkeys auf unserer Webseite richtig umsetzen", "expect": ["secure-passkey-webauthn-authentication"], "lang": "de"}
+{"q": "Getrocknete Kichererbsen und Kidneybohnen richtig einweichen und kochen", "expect": ["cook-dried-beans-and-legumes-safely"], "lang": "de"}
+{"q": "Ein API-Token ist im Git-Verlauf gelandet, was jetzt?", "expect": ["audit-git-history-for-leaked-secrets"], "lang": "de"}
+{"q": "Mein Salatdressing aus Senf und Öl trennt sich immer wieder", "expect": ["emulsify-a-classic-vinaigrette-that-stays-blended"], "lang": "de"}
+{"q": "Mir ist jemand leicht hinten draufgefahren, was muss ich vor Ort festhalten?", "expect": ["document-a-fender-bender-collision-at-the-roadside"], "lang": "de"}
+{"q": "Der Gurt vom Rollladen im Schlafzimmer ist gerissen", "expect": ["replace-a-broken-roller-shutter-strap-gurtwickler"], "lang": "de"}
+{"q": "Datenbank-Passwörter automatisch wechseln, ohne dass Anfragen fehlschlagen", "expect": ["rotate-secrets-without-downtime"], "lang": "de"}
+{"q": "Im Kubernetes-Cluster soll nur ein bestimmter Dienst auf die Zahlungsdatenbank zugreifen dürfen", "expect": ["restrict-traffic-with-network-policies"], "lang": "de"}
+{"q": "Zwei Jobangebote vergleichen, eins mit Firmenanteilen und eins mit mehr Gehalt", "expect": ["evaluate-an-employer-equity-or-bonus-offer"], "lang": "de"}
+{"q": "Ein leerer Pfad ist durchgerutscht und der Test hat git init im falschen Ordner ausgeführt", "expect": ["enforce-data-invariants"], "lang": "de"}
+{"q": "In unserem Rust-Programm steht überall unwrap, wie macht man die Fehlerbehandlung ordentlich?", "expect": ["handle-errors-in-rust"], "lang": "de"}
+{"q": "Links zum Zurücksetzen des Passworts sicher erzeugen und speichern", "expect": ["generate-secure-random-tokens"], "lang": "de"}
+{"q": "Die Festplatte unter /var ist voll, obwohl die Dateien klein aussehen", "expect": ["diagnose-disk-space-exhaustion"], "lang": "de"}
+{"q": "Nach dem Lampenwechsel leuchten meine Scheinwerfer zu hoch", "expect": ["adjust-headlight-aim-after-replacing-automotive-bulbs"], "lang": "de"}
+{"q": "Python-Dienst verbraucht immer mehr Speicher, welche Zeile ist schuld?", "expect": ["debug-memory-leaks-in-python-programs"], "lang": "de"}
+{"q": "Zwei Wochen Thailand, mit welcher Karte zahle ich dort am wenigsten Gebühren?", "expect": ["pay-abroad-without-fees"], "lang": "de"}
+{"q": "Aus vielen Slack-Nachrichten einen kurzen Wochenstatus für die Chefs machen", "expect": ["write-a-concise-executive-project-status-update-with-rag-flags"], "lang": "de"}
+{"q": "Ein Sakko im Handgepäck transportieren, ohne dass es knittert", "expect": ["fold-a-tailored-wool-blazer-inside-out-for-wrinkle-free-packing"], "lang": "de"}
+{"q": "Ab wann komme ich aus meinem Fitnessvertrag raus?", "expect": ["cancel-consumer-contracts"], "lang": "de"}
+{"q": "Diese E-Mail ist zu lang, mach sie so, dass mein Chef das Budget freigibt", "expect": ["write-clear-business-emails"], "lang": "de"}
+{"q": "Kuvertüre für Pralinen so schmelzen, dass sie glänzt und knackt", "expect": ["temper-couverture-chocolate-reliably"], "lang": "de"}
+{"q": "Unser Python-Paket nutzt noch setup.py, das soll moderner werden", "expect": ["package-python-projects"], "lang": "de"}
+{"q": "Das nächtliche Datenbank-Backup läuft, aber niemand hat je die Wiederherstellung getestet", "expect": ["verify-backup-restores-with-automated-smoke-tests"], "lang": "de"}
+{"q": "Terraform will nach dem Umbenennen die Produktionsdatenbank löschen und neu anlegen", "expect": ["write-terraform-changes-safely"], "lang": "de"}
+{"q": "Hilfe mit dem Rollstuhl am Flughafen und beim Einsteigen in den Zug anmelden", "expect": ["book-accessible-assistance-at-airports-and-rail-stations"], "lang": "de"}
+{"q": "Endlich ein Termin beim Neurologen, wie bereite ich mich auf die kurzen 15 Minuten vor?", "expect": ["prepare-questions-for-a-specialist-medical-appointment"], "lang": "de"}
+{"q": "Ein Dienst startet nicht, wahrscheinlich fehlt eine Datei oder ein Recht, wie finde ich das mit strace heraus?", "expect": ["trace-system-calls-and-file-access-with-strace"], "lang": "de"}
+{"q": "Einen Abend mit 80 Gästen für unsere Tech-Community organisieren", "expect": ["plan-community-and-in-person-events"], "lang": "de"}
+{"q": "Verkaufsliste nach Region und Monat zusammenfassen", "expect": ["build-pivot-tables"], "lang": "de"}
+{"q": "Nach dem Umknicken den Knöchel fürs Basketballtraining tapen", "expect": ["apply-athletic-tape-to-an-ankle-without-skin-tears"], "lang": "de"}
+{"q": "Wie hoch müssen Stuhl und Monitor im Homeoffice sein?", "expect": ["set-up-an-ergonomic-sitting-and-standing-desk"], "lang": "de"}
+{"q": "Wir haben nie Traces zu den Fehlern, die wir untersuchen wollen", "expect": ["sample-traces-cost-effectively"], "lang": "de"}
+{"q": "Kleberreste vom Preisschild auf einer Plastikbox entfernen", "expect": ["remove-stickers-and-adhesive-residue-from-glass-and-plastic"], "lang": "de"}
+{"q": "PgBouncer vor PostgreSQL schalten, weil wir zu viele Verbindungen haben", "expect": ["configure-postgresql-connection-pooling"], "lang": "de"}
+{"q": "Zwei KI-Agenten schieben sich endlos dieselbe Aufgabe zu", "expect": ["limit-agent-handoff-loops"], "lang": "de"}
+{"q": "Whitepaper über Energiesparen in kleinen Bürogebäuden schreiben", "expect": ["write-white-papers"], "lang": "de"}
+{"q": "Begrüßungsmails für neue Newsletter-Abonnenten planen", "expect": ["plan-email-welcome-sequences"], "lang": "de"}
+{"q": "Eine Funktion in tausenden Dateien umbenennen, ohne node_modules anzufassen", "expect": ["replace-text-across-codebases-safely"], "lang": "de"}
+{"q": "Die Zahl der Goroutinen steigt den ganzen Tag immer weiter", "expect": ["prevent-goroutine-leaks"], "lang": "de"}
+{"q": "Unser Sportverein will 5.000 Euro Spenden sammeln und Spendenquittungen ausstellen", "expect": ["plan-a-charity-fundraiser-or-donation-drive"], "lang": "de"}
+{"q": "Lieferant schreibt, seine Bankverbindung habe sich geändert, ist die Rechnung echt?", "expect": ["verify-iban-and-payee-details-before-high-value-transfers"], "lang": "de"}
+{"q": "Über manipuliertes JSON mit __proto__ konnte jemand Eigenschaften in unsere Objekte einschleusen", "expect": ["prevent-prototype-pollution"], "lang": "de"}
+{"q": "Unser Grafana-Dashboard lädt langsam, weil Prometheus alles jedes Mal neu berechnet", "expect": ["configure-prometheus-recording-rules-for-fast-dashboards"], "lang": "de"}
+{"q": "Beim CSV-Export geht dem Server der Speicher aus", "expect": ["stream-large-http-responses"], "lang": "de"}
+{"q": "Die Testabdeckung ist hoch, trotzdem rutschen Fehler durch", "expect": ["run-mutation-testing"], "lang": "de"}
+{"q": "Eine zwei Gigabyte große CSV-Datei mit einer Parquet-Datei verknüpfen", "expect": ["query-csv-and-parquet-with-duckdb"], "lang": "de"}
+{"q": "Nach dem Speichern sieht der Nutzer noch kurz seinen alten Namen, weil von der Replik gelesen wird", "expect": ["design-read-after-write-consistency"], "lang": "de"}
+{"q": "Jeder Commit bekommt automatisch eine Co-authored-by-Zeile, woher kommt die?", "expect": ["inspect-git-hooks-path-and-commit-trailers"], "lang": "de"}
+{"q": "Mantelknopf annähen und einen aufgegangenen Hosensaum flicken", "expect": ["repair-buttons-hems-and-small-tears-in-clothing"], "lang": "de"}
+{"q": "Freitagsroutine für meine vielen kleinen Projekte als Selbstständiger", "expect": ["run-weekly-reviews"], "lang": "de"}
+{"q": "Ich gehe bald in Elternzeit und muss meine Projekte übergeben", "expect": ["document-a-handover-before-parental-leave-or-sabbatical"], "lang": "de"}
+{"q": "Einen Aufsatz darüber schreiben, ob Homeoffice produktiver macht", "expect": ["write-academic-essays"], "lang": "de"}
+{"q": "Zwanzig Studien in einer Tabelle gegenüberstellen und Lücken finden", "expect": ["synthesize-literature-with-a-structured-evidence-matrix"], "lang": "de"}
+{"q": "Meine große Funkie im Garten teilen", "expect": ["divide-overcrowded-ornamental-grasses-and-hostas"], "lang": "de"}
+{"q": "Haselnüsse und Pinienkerne gleichmäßig rösten, ohne dass sie verbrennen", "expect": ["roast-nuts-and-seeds-without-scorching"], "lang": "de"}
+{"q": "Auswahlliste und Datumsprüfung in eine Tabelle einbauen, damit niemand Unsinn einträgt", "expect": ["use-spreadsheet-data-validation"], "lang": "de"}
+{"q": "Unsere Spesenrichtlinie versteht keiner, schreib sie verständlich um", "expect": ["write-in-plain-technical-tone"], "lang": "de"}
+{"q": "Eine Studie behauptet, Spazierengehen halbiert das Depressionsrisiko, stimmt das?", "expect": ["appraise-research-papers"], "lang": "de"}
+{"q": "Ich möchte aus der Kirche austreten und keine Kirchensteuer mehr zahlen", "expect": ["file-a-german-church-tax-exit-kirchenaustritt"], "lang": "de"}
+{"q": "In requirements.txt sind keine festen Versionen, deshalb gehen Deployments kaputt", "expect": ["manage-python-dependencies-with-lockfiles"], "lang": "de"}
+{"q": "Eine Volkszählung von 1920 aus FamilySearch in der Ahnenforschung richtig zitieren", "expect": ["cite-archival-microfilm-and-census-schedules-in-genealogy"], "lang": "de"}
+{"q": "Ein Kunde konnte durch Ändern der Nummer in der URL fremde Rechnungen öffnen", "expect": ["enforce-object-level-authorization"], "lang": "de"}
+{"q": "Kunden bekommen Webhooks doppelt oder gar nicht und Stripe-Signaturen schlagen fehl", "expect": ["deliver-and-verify-webhooks"], "lang": "de"}
+{"q": "Erweitertes Führungszeugnis für den neuen Arbeitgeber beantragen", "expect": ["request-official-records-and-certificates"], "lang": "de"}
+{"q": "Mit Karte und Kompass eine Bergtour planen, Missweisung beachten", "expect": ["read-a-topographic-map-and-set-magnetic-declination-on-a-compass"], "lang": "de"}
+{"q": "Nach unserem Wochenmeeting weiß nie jemand, wer was bis wann macht", "expect": ["capture-actionable-meeting-notes-with-owners-and-deadlines"], "lang": "de"}
+{"q": "Welche Matratze passt zu mir als Seitenschläfer?", "expect": ["compare-mattresses-before-buying"], "lang": "de"}
+{"q": "Unsere Lambda verarbeitet Nachrichten aus SQS doppelt", "expect": ["design-aws-lambda-functions"], "lang": "de"}
+{"q": "Neue Babyflaschen auskochen und trocknen", "expect": ["sterilize-baby-feeding-bottles-and-pacifiers-thoroughly"], "lang": "de"}

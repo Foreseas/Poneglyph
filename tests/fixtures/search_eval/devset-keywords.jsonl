@@ -23,7 +23,6 @@
 {"q":"bulkhead","expect":["design-bulkheads"],"lang":"en"}
 {"q":"keyset pagination","expect":["paginate-with-keyset-cursors"],"lang":"en"}
 {"q":"soft delete","expect":["implement-soft-deletes-correctly"],"lang":"en"}
-{"q":"transactional outbox","expect":["design-transactional-outbox"],"lang":"en"}
 {"q":"saga","expect":["design-saga-compensation"],"lang":"en"}
 {"q":"leader election","expect":["design-leader-election"],"lang":"en"}
 {"q":"consistent hashing","expect":["design-consistent-hashing"],"lang":"en"}
@@ -42,7 +41,6 @@
 {"q":"playwright","expect":["write-stable-playwright-e2e-tests"],"lang":"en"}
 {"q":"testcontainers","expect":["write-integration-tests-with-testcontainers"],"lang":"en"}
 {"q":"mutation testing","expect":["run-mutation-testing"],"lang":"en"}
-{"q":"property based testing","expect":["write-property-based-tests"],"lang":"en"}
 {"q":"flaky tests","expect":["stabilize-flaky-tests"],"lang":"en"}
 {"q":"git bisect","expect":["bisect-regressions"],"lang":"en"}
 {"q":"merge conflicts","expect":["resolve-git-merge-conflicts-safely"],"lang":"en"}

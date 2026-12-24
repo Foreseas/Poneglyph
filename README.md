@@ -18,42 +18,50 @@ Copy this sentence to your AI agent:
 The agent runs the installer below. It puts the program in its own folder and writes one skill file
 `poneglyph/SKILL.md` into the skill folder of each AI agent it finds on your computer, so later sessions
 know how to search and open skills. It needs Python 3.10 or newer, but no pip, pipx, uv or git, and it
-does not change any configuration file.
+does not change any configuration file. Claude Code asks before it runs a command; the installer prints the one rule that
+allows `poneglyph find` without asking, and leaves it to you to add it.
 
-Example search and read:
+An agent asks with one command and gets one of three answers: a skill, a choice, or a clear no.
 
 ```console
-$ poneglyph search "password hashing" --limit 3
-3 results for "password hashing" (1172 entries indexed)
- 1. library/store-and-verify-passwords  [library · skill · score 792]
-    Use this when designing sign-up or login, choosing or tuning a password hash (Argon2id, scrypt, bcrypt, PBKDF…
-    > # Store and verify passwords
- 2. library/secure-password-reset-and-account-recovery  [library · skill · score 787]
-    Design, review or hunt bugs in forgot-password, password reset links and codes, email change and account reco…
-    > # Secure password reset and account recovery
- 3. library/rotate-secrets-without-downtime  [library · skill · score 482] (weak match)
-    Rotate shared secrets, API keys, DB passwords, and signing keys with overlapping validity so consumers never …
-    > Use when a **shared secret, API key, database password, HMAC secret, or
-Read one with: poneglyph open library/store-and-verify-passwords
+$ poneglyph find "export a csv for excel"
+[poneglyph] library/export-csv-safely · tested on 1 question: 20/20 with it, 14/20 without
+[poneglyph] file: .../skill_library/export-csv-safely/SKILL.md
+[poneglyph] same task: library/prevent-csv-formula-injection-when-exporting-user-generated-data
 
-$ poneglyph open library/store-and-verify-passwords --raw
----
-name: store-and-verify-passwords
+# Export CSV safely
 ...
-# Store and verify passwords
+
+$ poneglyph find "heat stroke first aid"
+One skill could fit "heat stroke first aid". Open it only if its description fits:
+1. library/prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs  (checked against sources on 2026-12-23)
+   use this when working, exercising, or traveling in high heat and humidity and needing to prevent heat illness, ...
+Read one with: poneglyph open library/prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs
+If none fits, continue without a skill.
+
+$ poneglyph find "book a table for two"
+No clear skill for "book a table for two" (1172 searched).
 ...
 ```
 
+Health and first-aid skills are never opened directly; their descriptions are always read first. `search` prints a ranked list
+instead, and `open NAME` one skill in full. Queries can be English or German.
+
 ## Why
 
-- **Better answers with a matching skill.** In a second blind A/B test with 38 software-engineering
-  tasks, an agent with the skill browser won 22 tasks against the same agent without it (13 losses,
-  3 ties; mean score 18.1 vs. 17.7 out of 20), and on the 8 tasks without a matching skill it opened
-  no skill and was not worse.
-- **1,172 general skills included.** Security, APIs, distributed systems, data, testing and front end,
-  plus your own folders of skills and notes.
+- **1,172 general skills.** Security, APIs, distributed systems, data, testing and front end, but also household, garden,
+  health, travel, money and office work, plus your own folders of skills and notes. `poneglyph categories --topics` shows what is there.
+- **It says how well each skill was checked.** 28 skills were compared with the sources they cite, 41 more in part. 247 were
+  tried in a blind test with one question each: 117 gave a better answer, 130 did not. The other 856 are not checked yet, and every
+  result says so.
+- **It says no.** On held-out questions without a matching skill, 92 % get a clear "no skill" instead of a random hit
+  ([what was measured](docs/search-v2-proof.md)).
 - **Nothing to run but Python.** Pure standard library: no runtime dependencies, no network calls
   and no model calls at search time.
+
+Does it make an agent better? In a blind A/B test with 38 software-engineering tasks, the agent with the skill browser won 22,
+lost 13 and tied 3 against the same agent without it (mean score 18.1 vs. 17.7 out of 20). That is a hint, not proof: with no real
+difference, a result this uneven comes up about one time in six (sign test, p = 0.18). On the 8 tasks without a matching skill it opened none and was not worse.
 
 Skills are not systematically verified against their cited sources. Health and first-aid content is not a substitute for professional advice; check the original source before relying on it.
 
@@ -129,6 +137,9 @@ With the skill file removed, none of the three lists it. With the earlier skill 
 not valid YAML, all three still list it. Whether a session uses the skill was not tested for these
 three, because that needs a login.
 
+The text of the skill file was rewritten around `poneglyph find` afterwards. The file format did not change, but no agent session has
+been run with the new text yet.
+
 On GitHub's Windows, macOS and Ubuntu machines with Python 3.12, a CI job installs from the checkout into
 a separate home folder whose path contains an umlaut, spaces and `&`, searches, opens a skill, installs
 again and uninstalls, then checks that the home folder is the same as before. No AI agent runs in that job.
@@ -163,13 +174,14 @@ pipx install git+https://github.com/Foreseas/Poneglyph.git
 # over SSH:  pipx install git+ssh://git@github.com/Foreseas/Poneglyph.git
 # or with uv: uv tool install git+https://github.com/Foreseas/Poneglyph.git
 
+poneglyph find "password hashing"
 poneglyph search "password hashing"
 poneglyph open library/store-and-verify-passwords
-poneglyph categories
+poneglyph categories --topics
 ```
 
-`search` prints ranked results with a key such as `library/store-and-verify-passwords`,
-`open` prints the whole skill, and `categories` shows what is in the index.
+`find` gives one answer, `search` prints ranked results with a key such as `library/store-and-verify-passwords`,
+`open` prints the whole skill, and `categories --topics` shows what the library covers.
 
 **Linux:** install pipx with your package manager, for example `sudo apt install pipx` on Debian/Ubuntu,
 or use the uv line above. `pip install --user pipx` fails on current Debian/Ubuntu with
@@ -183,10 +195,11 @@ and reopen the terminal before the `pipx install` line. To work on Poneglyph its
 
 | Command | What it does |
 | --- | --- |
-| `search QUERY` | Ranked hits for a query (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows term expansions, matched fields, field-evidence tie-break metadata and gate decisions; `--keys-only` prints one key per line); says "No matching skill found" when nothing fits. |
+| `find TASK` | One answer for a task: opens the clear skill, offers up to three to choose from, or says that there is none (`--name-only`, `--json`, same filters as `search`; [details](docs/search.md#find-one-decision)). |
+| `search QUERY` | Ranked hits for a query, each with its check label (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows how the query was read, the matched fields and why a hit counts; `--keys-only` prints one key per line); says "No matching skill found" when nothing fits. |
 | `list` | All indexed entries (`--sort`, `--limit`, `--offset`, `--count`, `--keys-only`). |
 | `open ID` | One entry in full, by its full key `<source>/<id>` (`--metadata`, `--toc`, repeatable `--section HEADING` for single or multi-section extraction with fuzzy `suggested_sections` and `available_sections` on miss; fuzzy `suggested_keys` on unknown key). |
-| `categories` | Categories (or `--tags`) with entry counts (`--min-entries`, `--limit`, `--source`). |
+| `categories` | Categories, `--topics` or `--tags` with entry counts (`--min-entries`, `--limit`, `--source`). |
 | `tags` | List tags with entry counts (`--min-entries`, `--limit`, `--source`, `--category`, `--json`). |
 | `update` | Rebuild the index and list what changed (`--check [--format text\|json\|github] [--json]` runs a read-only dry-run diff without writing). |
 | `sources` | List, add, remove or validate (`sources check [--format text\|json\|github] [--json]`) index sources. |
@@ -229,7 +242,8 @@ skill") — skill upload, not chat attachment.
 
 | Page | Contents |
 | --- | --- |
-| [Search and opening entries](docs/search.md) | How search works, query tips, opening entries, the web UI. |
+| [Search and opening entries](docs/search.md) | `find`, check labels, how search works, query tips, opening entries, the web UI. |
+| [Search quality](docs/search-v2-proof.md) | What was measured on held-out questions, and how far it carries. |
 | [Sources](docs/sources.md) | Add your own skills and notes, source configuration, [state and files](docs/sources.md#state-and-files). |
 | [Library format](docs/library-format.md) | The strict skill format used by the bundled library and MCP. |
 | [Variants](docs/variants.md) | Variant metadata, signals and the `variants` search field. |

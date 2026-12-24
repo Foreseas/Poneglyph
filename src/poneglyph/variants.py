@@ -25,13 +25,12 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
 __all__ = ["Variant", "variant_from", "detect", "rerank", "variant_keys", "vocabulary", "canonical",
-           "context_from_files", "KEYS", "SLUG", "VARIANT_BOOST", "VARIANT_FLOOR", "MAX_CONTEXT_CHARS"]
+           "context_from_files", "KEYS", "SLUG", "VARIANT_FLOOR", "MAX_CONTEXT_CHARS"]
 
 DATA = Path(__file__).resolve().parent / "data" / "variants.json"
 KEYS = ("variant-family", "variant", "variant-default")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-VARIANT_BOOST = 2  # a hit of an asked-for variant scores this many times its own score
-VARIANT_FLOOR = 0.35  # ... if it already scored this share of the best hit (no far-fetched jumps)
+VARIANT_FLOOR = 0.35  # a hit of an asked-for variant leads if it scored this share of the best hit (no far-fetched jumps)
 CUE_WINDOW = 5  # a family cue alone counts when a hit of that family is among the first hits
 MAX_CONTEXT_CHARS = 8000  # context text read for signals
 MAX_CONTEXT_FILE_BYTES = 64 * 1024
@@ -245,7 +244,7 @@ def rerank(hits: list[dict[str, Any]], catalog: Sequence[tuple[str, Variant | No
             for i in rows:
                 if canonical(family, found[i].name) in wanted:
                     if hits[i]["score"] >= VARIANT_FLOOR * top:
-                        scores[i] = hits[i]["score"] * VARIANT_BOOST
+                        scores[i] = top + hits[i]["score"]  # ahead of the rest, in their own order
                 else:
                     scores[i] = hits[i]["score"] // 2
             picks[family] = (wanted[0], default)

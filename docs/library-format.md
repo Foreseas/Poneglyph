@@ -23,10 +23,13 @@ See the [skill authoring guide](../src/poneglyph/skill_library/README.md).
 
 ## Optional review fields
 
-These `metadata` keys describe how far a skill was checked. They are optional and are not part of the search index.
+These `metadata` keys describe how far a skill was checked. They are optional and never change the search order. Every result shows
+them as one short label ("checked against sources on 2026-12-23", "tested on 1 question: 20/20 with it, 14/20 without", "not checked yet");
+[what each label means](search.md#how-well-was-a-skill-checked).
 
 - `status`: review state, for example `unverified`, `partial` or `verified`.
 - `verified-by` and `sources-checked`: who compared the text with its cited sources and on which date (`YYYY-MM-DD`). Use them only for a documented comparison with the cited sources; `status: verified` without both is flagged by the `verified-without-evidence` lint rule.
-- `evaluation`: the result of a comparison test (for example a blind A/B run). It is not a source check.
+- `evaluation`: the result of a comparison test (for example a blind A/B run). It is not a source check. The label reads the scores in the form
+  `with-skill 20/20 vs 14/20 without`; several questions are separated by commas.
 - `basis`: what the text was written from.
 - `not-checked`: what was not checked, such as examples that were not executed.

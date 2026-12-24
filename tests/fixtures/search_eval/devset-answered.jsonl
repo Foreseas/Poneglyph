@@ -1,0 +1,21 @@
+{"q": "zeugnis schreiben für mitarbeiter", "expect": ["write-reference-and-recommendation-letters", "request-a-german-qualified-employment-reference-arbeitszeugnis"], "lang": "de"}
+{"q": "urlaub planen italien", "expect": ["build-trip-itineraries"], "lang": "de"}
+{"q": "spanisch lernen app", "expect": ["learn-a-language-with-comprehensible-input"], "lang": "de"}
+{"q": "handyvertrag wechseln", "expect": ["cancel-consumer-contracts", "compare-subscription-plan-prices"], "lang": "de"}
+{"q": "erste hilfe bei verbrennung", "expect": ["manage-minor-kitchen-burns-and-know-when-to-seek-urgent-care"], "lang": "de"}
+{"q": "wie lange hält sich geöffnete milch im kühlschrank", "expect": ["store-food-safely-and-reduce-waste"], "lang": "de"}
+{"q": "waschmaschine pumpt nicht ab", "expect": ["clean-a-washing-machine-drain-pump-filter-and-rubber-boot", "troubleshoot-washing-machine-and-dishwasher-faults"], "lang": "de"}
+{"q": "welcher kleber hält porzellan dauerhaft zusammen", "expect": ["glue-broken-porcelain-or-ceramic-mugs-with-epoxy"], "lang": "de"}
+{"q": "schimmel im badezimmer entfernen", "expect": ["diagnose-and-prevent-indoor-mold", "prepare-an-apartment-for-mold-free-ventilation"], "lang": "de"}
+{"q": "halbmarathon in 8 wochen vorbereiten", "expect": ["plan-cardio-training"], "lang": "de"}
+{"q": "englisch vokabeln schneller lernen", "expect": ["learn-a-language-with-comprehensible-input", "design-an-effective-spaced-repetition-study-schedule", "write-flashcards"], "lang": "de"}
+{"q": "auto springt bei kälte nicht an", "expect": ["jump-start-a-car-battery-safely"], "lang": "de"}
+{"q": "wohnung streichen welche farbe", "expect": ["paint-interior-walls-without-streaks"], "lang": "de"}
+{"q": "spülmaschine riecht unangenehm", "expect": ["clean-a-dishwasher-filter-and-spray-arms"], "lang": "de"}
+{"q": "how to ask for a raise", "expect": ["prepare-for-negotiations"], "lang": "en"}
+{"q": "wlan bricht im schlafzimmer ständig ab", "expect": ["troubleshoot-home-wi-fi-dead-zones-and-interference"], "lang": "de"}
+{"q": "powerpoint vorlage firmenfarben", "expect": ["create-a-master-slide-template-in-powerpoint-and-libreoffice"], "lang": "de"}
+{"q": "podcast mikrofon rauschen entfernen", "expect": ["remove-background-hum-and-plosives-from-podcast-recordings"], "lang": "de"}
+{"q": "wifi keeps dropping in the bedroom", "expect": ["troubleshoot-home-wi-fi-dead-zones-and-interference"], "lang": "en"}
+{"q": "powerpoint template with brand colors", "expect": ["create-a-master-slide-template-in-powerpoint-and-libreoffice"], "lang": "en"}
+{"q": "remove background noise from podcast audio", "expect": ["remove-background-hum-and-plosives-from-podcast-recordings"], "lang": "en"}

@@ -10,26 +10,62 @@ passwords safely" or "add retries with backoff". Poneglyph lets an agent (or you
 find the right skill for a task and read it, through a command line, a small local
 web UI, or the MCP tools `skill_list`, `skill_search` and `skill_open`.
 
-It ships with a library of 80 general software engineering skills (security,
-APIs, distributed systems, data, testing, front end), and it can index your own
-folders of skills and notes as well. It is pure Python standard library: no
-runtime dependencies, no network calls, no model calls at search time.
+It ships with a library of 1,172 skills, from security, APIs and databases to household,
+health, travel and work, and it can index your own folders of skills and notes as well. It is
+pure Python standard library: no runtime dependencies, no network calls, no model calls at search time.
+
+## Find: one decision
+
+`poneglyph find "<the task in a few words>"` is the command for an agent in the middle of a task. It does not
+print a list of hits but one of three answers:
+
+| Answer | When | What it prints |
+| --- | --- | --- |
+| **open** | One skill is clear: a high match strength and no other skill close behind. | The full text of the skill, how well it was checked, and which other skills cover the same task. |
+| **choose** | Several skills could fit, or the match is only plausible. | Up to three skills with their descriptions and "If none fits, continue without a skill." |
+| **none** | Nothing matches. | "No clear skill", and the three closest names in case one says exactly what is needed. |
+
+- Skills about health and first aid are never opened directly, whatever the match, and they are offered earlier than
+  others: a mix-up there (heat stroke, stroke) can hurt someone, and "no skill" is the wrong answer to a badly described
+  emergency.
+- Skills that cover the same task (`src/poneglyph/data/overlaps.json`, each group checked by hand) do not compete with each other. The one
+  whose text was checked better leads when both fit about equally well, and it names the others. None is removed.
+- `--name-only` names the skill without its text, `--json` prints the same decision machine-readable, and the filters of `search`
+  (`--category`, `--tag`, `--in`, `--kind`, `--context`) work here too. The exit code is 0 for all three answers.
+- MCP hosts get the same decision as the field `answer` of `skill_search`.
+
+## How well was a skill checked?
+
+Every search result and every opened skill says it in one line, read from the skill's own metadata
+([review fields](library-format.md#optional-review-fields)):
+
+| Label | Meaning | Skills in the library |
+| --- | --- | --- |
+| checked against sources | The text was compared with the sources it cites. | 28 |
+| partly checked against sources | The same for a part of the text. | 41 |
+| tested, helped | Answers with the skill scored better than answers without it in a blind test. | 117 |
+| tested, no gain | The same test showed no difference or a worse result. | 130 |
+| not checked yet | None of this has happened. | 856 |
+
+A label says what was done, not that the content is right, and so far each test used a single question. Labels never change the
+order of the results.
 
 ## Query tips
 
 `search` prints ranked results with a key such as `library/store-and-verify-passwords`
-and the command to open the best one. `open` prints the whole skill. Queries work best as 2-4 core terms ("retry backoff", "sql injection", "flaky tests"); German and English both work.
+and, when the first hit is clear, the command to open it. `open` prints the whole skill. Queries work best as 2-6 words that name the task ("retry backoff", "cancel gym contract", "Wasserhahn tropft"); German and English both work, and so do whole sentences.
 If nothing fits, Poneglyph says "No matching skill found" instead of guessing, and prints a
-short guide with categories and example queries.
+short guide with topics and example queries.
 
 Other useful first commands:
 
-\`\`\`sh
-poneglyph categories              # what is in the index
+```sh
+poneglyph categories --topics     # what the library covers, by topic
+poneglyph search --category garden-and-plants "compost"
 poneglyph list                    # every entry
 poneglyph serve                   # web UI on http://127.0.0.1:8765/
 poneglyph search "rate limits" --json   # machine-readable output
-\`\`\`
+```
 
 ## Opening entries
 
@@ -59,39 +95,46 @@ standard library only; no model or network call happens per search.
 
 - Folding: case, German umlauts (`ä` to `ae`, `ö` to `oe`, `ü` to `ue`, `ß` to `ss`) and accents,
   so `Passwörter` and `passwoerter` match.
-- Stems: a light English and German suffix stemmer (`retries`/`retry`, `zeitzonen`/`zeitzone`).
+- Stems: a light English and German suffix stemmer (`retries`/`retry`, `zeitzonen`/`zeitzone`). Words that the rules would join
+  wrongly keep their own stem (Rechnung is no Rechner), and `english.py` lists nouns and verbs of the same task and British and American spellings
+  (`preparation`/`prepare`, `organise`/`organize`).
+- Verb forms: a German form is traced back to an infinitive the glossary knows, also when its prefix stands at the end of the clause
+  (`stürzt ... ab` to `abstürzen`, `gekaufte` to `kaufen`); see `german.py`.
+- Compounds: an unknown long German word is split into two known parts (`kleidungsstil`), and each part receives glossary
+  translations. Two words that an entry writes as one meet it (`heat stroke`, `heatstroke`), and an entry that writes `sign-up` is found with `signup`.
 - Typos: a word that occurs nowhere in the index is matched against the metadata vocabulary
-  with Damerau-Levenshtein (OSA) distance 1, or 2 for words of 8+ letters (`klediung` finds `kleidung`).
-- German compounds: an unknown long word is split into two known parts (`kleidungsstil`), and each part receives glossary translations.
-- Synonyms and translations: `src/poneglyph/data/synonyms*.json` lists search terms per entry
-  id and `glossary*.json` English/German word pairs (more files of the same names can be placed in
-  `<config dir>/lexicon/`). `update` stores each entry's synonym words
-  and the glossary translations of its metadata words in the index; a hit there scores below a
-  hit on the entry's own words, and the index is rebuilt when these files change. Both are plain
-  data, filtered on load (short plain terms only). The `-extra` files were generated and
-  filtered (see their `_comment`).
-- Ranking: identifier, title, tags, description and example task weigh most, then synonyms,
-  translations and the body. Real skills rank above guides and notes; notes marked as unreviewed
+  with Damerau-Levenshtein (OSA) distance 1, or 2 for words of 10+ letters (`klediung` finds `kleidung`).
+- Everyday words: `everyday.py` lists about 1,500 English and German words that carry the question, not its topic ("eigentlich", "anyone", "zwei"). They
+  count little, so a long sentence is not marked down because a skill does not contain them.
+- Search phrases: `src/poneglyph/data/synonyms*.json` lists, per entry id, how people ask for the task ("smoke alarm chirps",
+  "Abfluss verstopft"). A phrase that makes up the whole query counts much more than its words scattered over an entry. An entry without such phrases, such as one of your own
+  skills, is known by its id, title and longer tags instead.
+- Translations: `glossary*.json` holds English/German word pairs, looked up at search time. A translated hit scores below a hit on the word itself.
+  More files of all these names can be placed in `<config dir>/lexicon/`. They are plain data, filtered on load
+  (short plain terms only), and the index is rebuilt when they change.
+- Ranking: identifier, title, tags, description and example task weigh most, then search phrases,
+  translations and the body. A rare word counts more than a common one, and an entry that covers only a part of the query loses
+  score. Real skills rank above guides and notes; notes marked as unreviewed
   drafts ("Status: draft") or superseded ("(ersetzt)", "superseded by") rank lower; a
   `flags*.json` file in the lexicon folder can add markers. A query
   equal to an id ranks that entry first.
-- No-match gate: a query that only overlaps an entry by accident is answered with "No matching skill
+- Match strength: each hit has a `match` from 0 to 1, how likely it is the skill that was asked for. It is one formula over three signals: the
+  score, the share of the query that the entry's own fields name (rare words count more), and the lead over the best other skill. Its numbers are fitted by
+  `tools/calibrate_match.py` on the practice questions, not set by hand.
+- No-match gate: a best hit below a match strength of 0.2 is a coincidental overlap. The answer is then "No matching skill
   found" (CLI exit code 0, web UI and `/api/search` with a `message`) instead of unrelated hits.
-  The best hit counts as an answer when the query names it by id, or when it matches a topic word of
-  the query in its own fields (id, title, tags, description, example task, synonyms) with a score
-  that grows with the number of matching words. Common words ("write", "test", "api", a glossary
-  translation such as "schreiben" to "write") are no topic words, and a match through generated
-  expansion words alone does not count. Indexes with fewer than 30 entries are not gated.
+  A query that names an entry by id, a one-word query that is an entry's own name ("ssrf") and a query that spells a run of its id words ("cross site
+  scripting") always count. Indexes with fewer than 30 entries are not gated.
 - Query guide: when a search finds nothing or only weak matches, the answer also carries a short guide
   (at most about 120 words) so a caller can search again in a targeted way: how to phrase a query
-  (2-4 core terms, German or English, technical term plus activity), the categories with entry counts,
+  (2-4 core terms, German or English, technical term plus activity), the topics with entry counts,
   three example queries built from the index, the three closest entries marked "closest", and the
   sentence "If none fits, no skill exists for this task; proceed without one." The CLI prints it as a
   text block, `--json` and `/api/search` add the object `"guidance"` (structured fields plus
   `"text"`), and the MCP `skill_search` adds the same object as its last field. Answers with a
   strong hit do not contain it.
 - Weak matches: a returned hit is marked low confidence when it is not named by id, the index has at
-  least 30 entries and its score (scaled like the gate) is below 500. The CLI appends " (weak match)" to
+  least 30 entries and its match strength is below 0.5. The CLI appends " (weak match)" to
   that result line, the web UI shows "weak match", and `--json`, `/api/search` and the MCP tool
   `skill_search` add the field `"low_confidence": true/false` to each hit. Nothing is removed or
   reordered. The MCP `skill_search` uses its own rule: a hit is low confidence when the query has at
@@ -106,15 +149,13 @@ The MCP tools keep their own 0.2 ranker (`poneglyph.search`) for ordering; the g
 whether `skill_search` returns its hits or an empty list.
 
 Diagnostics: `poneglyph search QUERY --explain` (with or without `--json`) and `/api/explain?q=`
-report the parsed query terms, glossary/fuzzy/compound alternatives, per-term matched fields,
-field-evidence tie-break metadata (`field_evidence`, `distinct_field_count`, `matched_fields`) and
-the exact confidence gate decision.
+report the parsed query terms, which of them count as everyday words, their translations and typo repairs, the fields each term matched, the match
+strength with its signals (`evidence`, `lead`) and the gate decision.
 
-Quality checks (read-only): `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py SET.jsonl` measures Top-1/Top-3 on a
-JSONL query set (`{"q", "expect": [ids], "lang"}`); `python3 tools/delivery_test.py` runs
-`search` and `open --raw` in fresh processes for every real skill and compares the delivered
-bytes with the file on disk (sha256). `PONEGLYPH_CONFIG_DIR=/nonexistent PONEGLYPH_VAR=$(mktemp -d) python3 tools/eval_search.py --negatives SET.jsonl` measures the share of
-queries ({"q", "lang"}) that are correctly answered with no match.
+Quality checks (read-only): `tools/eval_search.py` measures a question set, with `--find` the decision of `poneglyph find` and with
+`--negatives` a set of questions without a matching skill. What was measured, and how far it carries, is in [Search quality](search-v2-proof.md).
+`python3 tools/delivery_test.py` runs `search` and `open --raw` in fresh processes for every real skill and compares the delivered
+bytes with the file on disk (sha256).
 
 ## Web UI
 
@@ -126,8 +167,8 @@ poneglyph serve --port 8765
 Pages: `/` (search box with `/`, `Esc` and `j`/`k` result navigation shortcuts, matched term
 highlighting, categories, sources, kinds, Top Tags sidebar, clickable tag pills, active filter chips,
 browse sorting via `?sort=key|title|source|kind`, browse pagination (100 entries per page by default, `?limit=` up to 100 and `?offset=`, previous/next links keep the active filters), results for `?q=`, `?category=`, `?source=`,
-`?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, expansions, field
-matches and confidence gate decisions) and `/skill/<key>` (metadata summary, clickable tag pills,
+`?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, translations, field
+matches and the gate decision; `?category=` also takes a topic) and `/skill/<key>` (metadata summary, clickable tag pills,
 copyable `poneglyph open` command bar, a table-of-contents anchor bar for multi-heading entries and full text).
 JSON: `/api/health` (with read-only `index_fresh`/`stale` metadata), `/api/list` (with optional `category`, `source`, `kind`, `tag`, `sort`, `limit`, `offset`), `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
 for structured metadata, `?toc=1` for Markdown headings, or `?section=<heading>` for one section without the full body), `/api/categories` and `/api/tags` (both with optional `min_entries`/`limit`), `/api/sources`,

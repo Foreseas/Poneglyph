@@ -1,0 +1,5717 @@
+{
+ "_comment": "English everyday search phrases per skill id, in words a person would type. Data only; filtered on load.",
+ "acclimate-a-newly-adopted-cat-to-a-new-apartment": [
+  "new cat first days home",
+  "shelter cat hiding",
+  "bringing kitten home",
+  "safe room for cat"
+ ],
+ "add-covering-and-partial-postgresql-indexes": [
+  "partial index",
+  "include columns index",
+  "heap fetches",
+  "smaller index"
+ ],
+ "add-schema-versioning-to-event-driven-messages": [
+  "change event format breaking consumers",
+  "message version",
+  "schema registry compatibility",
+  "protobuf evolution"
+ ],
+ "add-structured-data-markup": [
+  "rich results",
+  "json-ld product",
+  "star rating in search results",
+  "schema markup"
+ ],
+ "adjust-bicycle-derailleur-indexing-and-limit-screws": [
+  "bike shifting problems",
+  "gears slip",
+  "derailleur clicking",
+  "chain jumps",
+  "barrel adjuster"
+ ],
+ "adjust-headlight-aim-after-replacing-automotive-bulbs": [
+  "headlights too high",
+  "aim headlights",
+  "low beam blinding others",
+  "headlight alignment"
+ ],
+ "adjust-photo-exposure-and-color": [
+  "photo too dark",
+  "brighten picture",
+  "fix color cast",
+  "edit photos",
+  "white balance"
+ ],
+ "adjust-trekking-poles-for-uphill-and-downhill-hikes": [
+  "hiking poles height",
+  "walking poles downhill",
+  "how long poles",
+  "pole straps"
+ ],
+ "adjust-walking-crutches-and-canes-to-proper-height": [
+  "crutches height",
+  "walking stick length",
+  "cane too long",
+  "use crutches"
+ ],
+ "administer-liquid-oral-medication-to-a-reluctant-cat-by-syringe": [
+  "give cat medicine",
+  "cat spits out medicine",
+  "syringe medicine cat",
+  "liquid antibiotic cat"
+ ],
+ "administer-naloxone-nasal-spray-during-an-opioid-overdose": [
+  "narcan",
+  "heroin overdose",
+  "opioid overdose",
+  "fentanyl overdose",
+  "naloxone spray"
+ ],
+ "align-cross-functional-stakeholders-on-projects": [
+  "teams page",
+  "stakeholder buy-in",
+  "conflicting departments",
+  "stakeholder map"
+ ],
+ "analyze-competitors": [
+  "competitor research",
+  "who are my competitors",
+  "compare rivals",
+  "market landscape"
+ ],
+ "analyze-split-test-results": [
+  "a/b test results",
+  "is my ab test significant",
+  "conversion experiment",
+  "winning variant"
+ ],
+ "announce-dynamic-content-with-live-regions": [
+  "screen reader read message",
+  "toast accessible",
+  "status message announced"
+ ],
+ "anonymize-data-for-non-production": [
+  "mask customer data",
+  "fake data staging",
+  "pseudonymize",
+  "scrub personal data test database"
+ ],
+ "answer-gdpr-data-access-requests": [
+  "customer asks for his data",
+  "subject access request",
+  "data privacy request",
+  "dsar"
+ ],
+ "apostille-civil-vital-records-for-foreign-embassies": [
+  "birth certificate abroad",
+  "legalize marriage certificate",
+  "hague convention",
+  "embassy legalization"
+ ],
+ "appeal-an-unfair-marketplace-seller-suspension-with-invoices": [
+  "amazon seller account suspended",
+  "ebay ban appeal",
+  "plan of action amazon",
+  "listing removed"
+ ],
+ "apply-athletic-tape-to-an-ankle-without-skin-tears": [
+  "tape ankle",
+  "ankle support sports",
+  "ankle taping",
+  "zinc oxide tape"
+ ],
+ "apply-brutalist-ui-style": [
+  "neo-brutalism",
+  "thick black borders design",
+  "raw web design",
+  "bold ugly style"
+ ],
+ "apply-cold-and-heat-therapy-appropriately-for-muscle-strains": [
+  "ice or heat",
+  "pulled muscle ice pack",
+  "heating pad",
+  "strain cold pack"
+ ],
+ "apply-data-dense-dashboard-ui-style": [
+  "compact dashboard",
+  "admin panel design",
+  "lots of data on screen",
+  "dense table ui"
+ ],
+ "apply-editorial-ui-style": [
+  "magazine look website",
+  "long read layout",
+  "newspaper style page",
+  "elegant blog design"
+ ],
+ "apply-for-disability-or-chronic-illness-accommodations": [
+  "disability accommodation work",
+  "extra exam time disability",
+  "chronic illness at work",
+  "reasonable adjustments"
+ ],
+ "apply-for-housing-benefit-or-rent-subsidies": [
+  "help paying rent",
+  "rent subsidy",
+  "housing allowance",
+  "wohngeld"
+ ],
+ "apply-for-parental-allowance-and-child-benefits": [
+  "parental leave germany",
+  "child benefit",
+  "money after birth"
+ ],
+ "apply-for-university-credit-transfer": [
+  "transfer university credits",
+  "recognize courses",
+  "exchange semester credits",
+  "ects recognition"
+ ],
+ "apply-german-record-retention-periods": [
+  "how long keep invoices germany",
+  "record retention",
+  "when can I shred",
+  "bookkeeping retention"
+ ],
+ "apply-glassmorphism-ui-style": [
+  "frosted glass css",
+  "blurred transparent cards",
+  "backdrop-filter",
+  "glass effect"
+ ],
+ "apply-neumorphic-ui-style": [
+  "embossed buttons css",
+  "soft shadows design",
+  "neumorphism"
+ ],
+ "apply-playful-illustrative-ui-style": [
+  "playful ui",
+  "cartoon style app",
+  "mascot illustrations",
+  "fun colorful design"
+ ],
+ "apply-proper-handwashing-and-surface-hygiene-during-norovirus": [
+  "stomach flu cleaning",
+  "vomiting bug family",
+  "disinfect after vomiting",
+  "norovirus bleach"
+ ],
+ "appraise-research-papers": [
+  "is this study reliable",
+  "judge a scientific paper",
+  "critical appraisal",
+  "study quality"
+ ],
+ "archive-and-name-digital-documents": [
+  "organize pdf files",
+  "name scanned documents",
+  "digital filing",
+  "folder structure documents"
+ ],
+ "archive-old-family-prints-and-slides-with-consistent-metadata": [
+  "scan old photos",
+  "digitize slides",
+  "family pictures shoebox",
+  "scan resolution prints"
+ ],
+ "assemble-an-essential-home-basic-tool-kit": [
+  "basic tools for home",
+  "first apartment tool kit",
+  "what tools do I need",
+  "starter toolbox"
+ ],
+ "assess-thunderstorm-and-lightning-risk-on-exposed-trails": [
+  "lightning while hiking",
+  "storm on mountain",
+  "thunder distance",
+  "caught in thunderstorm"
+ ],
+ "attract-native-pollinators-with-staggered-bloom-plantings": [
+  "bee friendly flowers",
+  "plants for butterflies",
+  "pollinator garden",
+  "wildflowers balcony"
+ ],
+ "audit-and-clean-up-digital-cloud-storage": [
+  "google drive full",
+  "icloud storage full",
+  "free up cloud space",
+  "delete duplicate files cloud"
+ ],
+ "audit-and-consolidate-unused-bank-accounts-cleanly": [
+  "close old bank account",
+  "switch banks",
+  "move direct debits",
+  "too many bank accounts"
+ ],
+ "audit-and-negotiate-an-itemized-medical-or-dental-bill": [
+  "hospital bill too high",
+  "itemized medical bill",
+  "dentist overcharged",
+  "negotiate medical bill"
+ ],
+ "audit-and-revoke-unused-third-party-oauth-app-permissions": [
+  "connected apps google account",
+  "remove app access",
+  "sign in with google revoke",
+  "third party apps"
+ ],
+ "audit-and-rotate-expired-ssh-host-and-user-keys": [
+  "old ssh keys",
+  "clean authorized_keys",
+  "replace rsa key",
+  "rotate ssh keys"
+ ],
+ "audit-dependency-licenses-and-sboms": [
+  "dependency license check",
+  "generate sbom",
+  "gpl in dependencies",
+  "software bill of materials"
+ ],
+ "audit-git-history-for-leaked-secrets": [
+  "committed password",
+  "leaked api key git",
+  "env file pushed",
+  "gitleaks",
+  "secret in history"
+ ],
+ "audit-recurring-household-utility-meter-readings": [
+  "meter reading",
+  "electricity meter check",
+  "monthly payment too high utility",
+  "gas meter"
+ ],
+ "audit-spreadsheet-formulas-for-errors": [
+  "spreadsheet errors",
+  "check excel model",
+  "ref error",
+  "find formula mistakes"
+ ],
+ "automate-accessibility-testing-in-ci": [
+  "automated accessibility tests",
+  "axe in ci",
+  "wcag check pipeline",
+  "lighthouse accessibility"
+ ],
+ "automate-database-backup-restore-drills-in-staging": [
+  "test database restore",
+  "does our backup work",
+  "scheduled restore test"
+ ],
+ "automate-local-backups-with-restic": [
+  "encrypted backup folder",
+  "incremental backup",
+  "backup external drive",
+  "backup to s3"
+ ],
+ "automate-semantic-versioning-and-releases": [
+  "automatic version bump",
+  "semantic release",
+  "release tags automation"
+ ],
+ "autoscale-workloads-with-hpa": [
+  "scale pods automatically",
+  "hpa not scaling",
+  "more replicas under load"
+ ],
+ "avoid-async-pitfalls-in-dotnet": [
+  "c# await deadlock",
+  "task result hangs",
+  "async void crash",
+  "thread pool starvation"
+ ],
+ "avoid-backtest-overfitting": [
+  "trading strategy backtest",
+  "strategy fails live",
+  "curve fitting"
+ ],
+ "avoid-blocking-in-async-rust": [
+  "tokio stalls",
+  "async rust deadlock",
+  "holding lock across await"
+ ],
+ "avoid-blocking-the-event-loop": [
+  "node server freezes",
+  "event loop lag",
+  "cpu heavy node",
+  "asyncio slow callback"
+ ],
+ "avoid-common-go-gotchas": [
+  "golang pitfalls",
+  "nil interface not nil",
+  "slice append bug",
+  "loop variable goroutine"
+ ],
+ "avoid-dynamic-currency-conversion-and-foreign-atm-fees-abroad": [
+  "pay in local currency",
+  "atm fees abroad",
+  "conversion fee card",
+  "withdraw cash abroad"
+ ],
+ "avoid-react-useeffect-pitfalls": [
+  "useeffect infinite loop",
+  "effect runs twice",
+  "react rerenders forever"
+ ],
+ "avoid-spring-transactional-pitfalls": [
+  "transactional not rolling back",
+  "spring transaction ignored",
+  "self invocation proxy",
+  "checked exception rollback"
+ ],
+ "back-up-and-restore-postgres-databases": [
+  "restore postgres dump",
+  "backup postgresql database",
+  "pg_restore"
+ ],
+ "back-up-camera-sd-cards-using-the-3-2-1-rule-on-location": [
+  "copy sd card on location",
+  "photographer backup",
+  "memory card backup",
+  "wedding photos backup"
+ ],
+ "back-up-personal-photos": [
+  "save phone photos",
+  "never lose pictures",
+  "photo backup cloud or drive",
+  "family photos safe"
+ ],
+ "balance-carbon-and-nitrogen-layers-in-a-small-tumbler-composter": [
+  "tumbler compost",
+  "compost tumbler wet",
+  "rotating composter smells"
+ ],
+ "balance-greens-and-browns-in-a-backyard-compost-bin": [
+  "compost pile stinks",
+  "compost not heating",
+  "browns and greens",
+  "slimy compost"
+ ],
+ "batch-similar-errands-and-phone-calls-into-weekly-blocks": [
+  "group errands",
+  "all calls in one block",
+  "small tasks interrupt me",
+  "admin day"
+ ],
+ "benchmark-cli-commands-with-hyperfine": [
+  "time a command",
+  "compare script speed",
+  "command line benchmark",
+  "which command is faster"
+ ],
+ "benchmark-code-correctly": [
+  "microbenchmark",
+  "which implementation is faster",
+  "noisy benchmark",
+  "benchmarkdotnet"
+ ],
+ "benchmark-disk-iops-and-latency-with-fio-on-linux": [
+  "disk speed test linux",
+  "ssd iops",
+  "storage latency",
+  "slow disk"
+ ],
+ "benchmark-http-services-with-load-tests": [
+  "load test api",
+  "how many requests per second",
+  "stress test website",
+  "locust"
+ ],
+ "benchmark-json-parsers-before-hardening-hot-paths": [
+  "json parsing performance",
+  "duplicate keys json",
+  "strict json slow",
+  "json depth limit"
+ ],
+ "bind-a-handmade-pamphlet-notebook-using-a-three-hole-stitch": [
+  "sew a booklet",
+  "make own notebook",
+  "zine binding",
+  "pamphlet stitch"
+ ],
+ "blanch-and-shock-vegetables-for-freezing": [
+  "freeze vegetables",
+  "blanch green beans",
+  "freeze broccoli",
+  "ice bath vegetables"
+ ],
+ "bleed-and-balance-hydronic-radiators": [
+  "bleed radiator",
+  "radiator gurgling",
+  "radiator cold at top",
+  "radiator not getting hot"
+ ],
+ "block-hand-knitted-wool-garments-to-final-dimensions": [
+  "shape knitted sweater",
+  "stretch knitting to size",
+  "pin knitting",
+  "finish knitwear"
+ ],
+ "book-accessible-assistance-at-airports-and-rail-stations": [
+  "wheelchair at airport",
+  "assistance at train station",
+  "help boarding disabled",
+  "mobility service flight"
+ ],
+ "book-and-verify-group-travel": [
+  "holiday with friends",
+  "organize group trip",
+  "collect money for trip",
+  "group booking"
+ ],
+ "braise-tough-cuts-of-meat-for-tender-collagen-breakdown": [
+  "pot roast",
+  "tough meat tender",
+  "slow cook beef",
+  "stew meat chewy",
+  "short ribs"
+ ],
+ "brush-a-dog-or-cat-coat-and-check-for-ticks": [
+  "tick on dog",
+  "remove tick",
+  "brush matted fur",
+  "dog shedding"
+ ],
+ "brush-a-dogs-teeth-gradually-to-prevent-periodontal-disease": [
+  "brush dog teeth",
+  "dog bad breath",
+  "dog tartar",
+  "dog dental care"
+ ],
+ "build-a-basic-home-first-aid-kit": [
+  "first aid kit contents",
+  "home medicine cabinet",
+  "bandages at home",
+  "goes first aid box"
+ ],
+ "build-a-basic-rainwater-harvesting-barrel-with-overflow-diverter": [
+  "rain barrel",
+  "collect roof water",
+  "downspout barrel",
+  "water butt"
+ ],
+ "build-a-consistent-sleep-hygiene-and-wind-down-routine": [
+  "cannot fall asleep",
+  "bedtime routine",
+  "tired in the morning",
+  "phone before bed"
+ ],
+ "build-a-gantt-timeline-chart-in-a-spreadsheet": [
+  "project timeline excel",
+  "gantt chart",
+  "schedule bars spreadsheet",
+  "timeline google sheets"
+ ],
+ "build-a-home-emergency-preparedness-kit": [
+  "emergency supplies",
+  "go bag",
+  "disaster preparedness",
+  "water storage 72 hours"
+ ],
+ "build-a-lump-free-roux-for-bechamel-and-veloute-sauces": [
+  "lumpy sauce",
+  "thicken sauce with flour",
+  "white sauce",
+  "roux"
+ ],
+ "build-a-personal-insurance-coverage-audit": [
+  "which insurance do I need",
+  "review my policies",
+  "overinsured",
+  "insurance checkup"
+ ],
+ "build-a-raised-vegetable-bed": [
+  "raised garden bed",
+  "fill raised bed",
+  "wooden planter vegetables",
+  "garden box"
+ ],
+ "build-a-safe-home-workspace-lighting-plan": [
+  "desk lighting",
+  "home office lamp",
+  "glare on screen",
+  "light for video calls"
+ ],
+ "build-a-simple-daily-skincare-routine": [
+  "skincare for beginners",
+  "face cream order",
+  "dry skin face",
+  "cleanser moisturizer"
+ ],
+ "build-a-simple-sinking-fund-budget": [
+  "save for annual bills",
+  "irregular expenses",
+  "savings pots",
+  "car repair fund"
+ ],
+ "build-a-weekly-personal-review-routine": [
+  "weekly reset",
+  "plan my week",
+  "loose ends every week",
+  "weekly planning"
+ ],
+ "build-accessible-custom-widgets": [
+  "accessible dropdown",
+  "keyboard support custom component",
+  "aria tabs"
+ ],
+ "build-and-maintain-a-home-compost": [
+  "start composting",
+  "what can I compost",
+  "compost heap",
+  "turn compost"
+ ],
+ "build-cash-flow-forecasts-for-small-businesses": [
+  "business run cash",
+  "13 week cash flow",
+  "liquidity plan",
+  "forecast payments"
+ ],
+ "build-dropdown-validation-lists-in-google-sheets": [
+  "dropdown google sheets",
+  "pick list cell",
+  "data validation list sheets"
+ ],
+ "build-emergency-funds": [
+  "rainy day fund",
+  "how much savings emergency",
+  "financial cushion",
+  "three months expenses"
+ ],
+ "build-financial-and-scenario-models-in-spreadsheets": [
+  "financial model excel",
+  "business case spreadsheet",
+  "what if scenarios",
+  "unit economics"
+ ],
+ "build-html-emails": [
+  "email broken in outlook",
+  "html newsletter code",
+  "email template css",
+  "responsive email"
+ ],
+ "build-lasting-habits": [
+  "build a habit",
+  "stick with it",
+  "break bad habit",
+  "daily routine motivation"
+ ],
+ "build-mind-maps": [
+  "visual brainstorming",
+  "idea map",
+  "central topic branches"
+ ],
+ "build-offline-capable-service-workers": [
+  "offline website",
+  "service worker caching",
+  "works without internet"
+ ],
+ "build-only-affected-projects-in-monorepos": [
+  "monorepo ci slow",
+  "build only what changed"
+ ],
+ "build-outfits-on-a-budget": [
+  "cheap outfit",
+  "clothes on a budget",
+  "what to wear"
+ ],
+ "build-personal-reading-systems": [
+  "read more books",
+  "reading list",
+  "remember what I read",
+  "reading routine"
+ ],
+ "build-pivot-tables": [
+  "pivot table",
+  "totals by category",
+  "summarize spreadsheet",
+  "cross tab"
+ ],
+ "build-postgresql-job-queues-with-skip-locked": [
+  "job queue in database",
+  "queue without redis",
+  "background jobs postgres"
+ ],
+ "build-rag-retrieval-pipelines": [
+  "chat with my documents",
+  "vector search",
+  "chunk size",
+  "embeddings retrieval",
+  "llm company knowledge"
+ ],
+ "build-referral-programs": [
+  "refer a friend",
+  "referral bonus",
+  "customers recommend us",
+  "word of mouth program"
+ ],
+ "build-reproducible-nix-flakes-for-pinned-dev-shells": [
+  "same dev environment everyone",
+  "nix shell",
+  "pinned toolchain"
+ ],
+ "build-robust-lookup-formulas-in-excel": [
+  "xlookup",
+  "index match",
+  "lookup value other sheet",
+  "na error"
+ ],
+ "build-trip-itineraries": [
+  "travel plan",
+  "itinerary",
+  "three days in",
+  "city trip plan",
+  "holiday route"
+ ],
+ "build-user-personas": [
+  "target customer profile",
+  "create persona",
+  "who are our users"
+ ],
+ "buy-used-electronics": [
+  "used phone check",
+  "second hand laptop",
+  "refurbished",
+  "activation lock"
+ ],
+ "cache-ci-dependencies-correctly": [
+  "ci slow npm install",
+  "pipeline cache key",
+  "dependency cache",
+  "stale build cache"
+ ],
+ "calculate-compound-interest": [
+  "compound interest",
+  "20 years",
+  "savings growth",
+  "real return inflation"
+ ],
+ "calibrate-a-kitchen-thermometer-with-ice-water": [
+  "meat thermometer wrong",
+  "check kitchen thermometer",
+  "ice bath thermometer"
+ ],
+ "calibrate-a-monitor-with-a-colorimeter-for-accurate-photo-prints": [
+  "prints darker than screen",
+  "monitor calibration",
+  "screen colors off",
+  "color profile display"
+ ],
+ "calibrate-microphone-gain-staging-for-voice-recording": [
+  "mic too quiet",
+  "mic clipping",
+  "set gain",
+  "voice distorted recording",
+  "input level"
+ ],
+ "call-llm-apis-reliably": [
+  "openai api error",
+  "ai api rate limit",
+  "retry model call",
+  "streaming tokens"
+ ],
+ "cancel-a-german-broadcasting-fee-account-when-moving": [
+  "gez",
+  "german tv license",
+  "rundfunkbeitrag",
+  "tv fee moving together"
+ ],
+ "cancel-consumer-contracts": [
+  "cancel subscription germany",
+  "cancel contract",
+  "notice period",
+  "cancel phone plan",
+  "cancel gym"
+ ],
+ "cancel-stale-frontend-requests": [
+  "search shows old results",
+  "abort fetch",
+  "typeahead race"
+ ],
+ "capture-actionable-meeting-notes-with-owners-and-deadlines": [
+  "meeting notes",
+  "action items",
+  "who does what by when",
+  "summarize meeting"
+ ],
+ "capture-and-analyze-flamegraphs-with-perf-on-ubuntu": [
+  "which function uses cpu",
+  "cpu profile linux"
+ ],
+ "capture-network-traffic-for-debugging": [
+  "packet capture",
+  "connection drops",
+  "sniff traffic"
+ ],
+ "caramelize-sliced-onions-deeply-without-scorching": [
+  "caramelized onions",
+  "onions burn",
+  "sweet brown onions",
+  "french onion soup"
+ ],
+ "care-for-houseplants": [
+  "plant leaves yellow",
+  "houseplant dying",
+  "how often water plants",
+  "drooping leaves",
+  "brown tips"
+ ],
+ "care-for-mattresses-linens-and-duvets": [
+  "clean mattress",
+  "wash duvet",
+  "dust mites bed",
+  "wash pillows"
+ ],
+ "care-for-suede-and-nubuck-shoes-without-water-staining": [
+  "clean suede",
+  "water stains suede boots",
+  "nubuck care",
+  "salt marks shoes"
+ ],
+ "care-for-terracotta-clay-pots-to-prevent-frost-cracking": [
+  "clay pots crack frost",
+  "terracotta winter",
+  "white crust on pots",
+  "store planters winter"
+ ],
+ "challenge-an-erroneous-debt-collection-notice-in-writing": [
+  "collection letter wrong",
+  "debt already paid",
+  "dispute debt collector",
+  "fake collection notice"
+ ],
+ "challenge-an-inflated-estimated-electricity-meter-bill": [
+  "electricity bill estimated too high",
+  "wrong meter reading bill",
+  "dispute power bill"
+ ],
+ "charge-an-electric-vehicle-at-public-dc-fast-stations": [
+  "charge electric car highway",
+  "fast charger",
+  "charging station pay",
+  "ev long trip"
+ ],
+ "check-a-used-bicycle-before-buying": [
+  "buy second hand bike",
+  "used ebike battery",
+  "inspect used bicycle"
+ ],
+ "check-ai-generated-drafts": [
+  "check ai text",
+  "chatgpt made things up",
+  "verify ai output",
+  "hallucinated facts"
+ ],
+ "check-ai-legal-citations": [
+  "ai invented court case",
+  "verify legal citation",
+  "fake case law",
+  "check statute reference"
+ ],
+ "check-and-apply-broad-spectrum-sunscreen-effectively": [
+  "how much sunscreen",
+  "spf",
+  "reapply sunscreen",
+  "sun cream"
+ ],
+ "check-and-top-up-car-coolant-brake-fluid-and-engine-oil": [
+  "refill coolant",
+  "brake fluid low",
+  "read dipstick",
+  "fluids before road trip"
+ ],
+ "check-and-top-up-car-engine-oil-and-fluids": [
+  "add engine oil",
+  "oil light on",
+  "check motor oil",
+  "washer fluid"
+ ],
+ "check-build-artifact-freshness-before-rendering": [
+  "screenshot shows old version",
+  "change not visible after build",
+  "stale bundle",
+  "old build output"
+ ],
+ "check-clothing-care-labels-before-washing": [
+  "laundry symbols",
+  "care label",
+  "what temperature wash",
+  "wash wool",
+  "wash down jacket"
+ ],
+ "check-employment-contracts-before-signing": [
+  "review employment contract",
+  "new job contract",
+  "overtime clause",
+  "probation period"
+ ],
+ "check-rental-leases-before-signing": [
+  "review lease",
+  "rental agreement check",
+  "deposit limit",
+  "rent increase clause"
+ ],
+ "check-sale-discounts-before-buying": [
+  "is this deal real",
+  "fake discount",
+  "black friday price",
+  "strike through price"
+ ],
+ "check-schengen-stay-limits-and-entry-rules": [
+  "90 180 rule",
+  "schengen visa",
+  "long stay europe",
+  "visa free entry"
+ ],
+ "check-warranty-vs-statutory-guarantee-for-defective-goods": [
+  "store refuses refund broken",
+  "warranty or legal guarantee",
+  "seller sends me to manufacturer"
+ ],
+ "checkpoint-long-running-agent-work": [
+  "agent loses progress",
+  "save intermediate results",
+  "resume long task",
+  "context lost"
+ ],
+ "choose-and-fit-a-bike-helmet": [
+  "bike helmet size",
+  "helmet too loose",
+  "head circumference",
+  "kids helmet"
+ ],
+ "choose-and-layer-technical-clothing-for-cold-wet-hikes": [
+  "layering clothes",
+  "hiking clothes rain",
+  "base layer"
+ ],
+ "choose-and-license-fonts-for-projects": [
+  "commercial font license",
+  "can I use this font",
+  "font for logo",
+  "google fonts legal"
+ ],
+ "choose-blazor-render-modes": [
+  "blazor server or wasm",
+  "prerender runs twice",
+  "blazor static ssr"
+ ],
+ "choose-metric-types-and-histogram-buckets": [
+  "counter or gauge",
+  "histogram buckets",
+  "which prometheus metric type",
+  "measure latency"
+ ],
+ "choose-open-source-licenses-for-projects": [
+  "which license for my repo",
+  "mit or gpl",
+  "apache license",
+  "copyleft"
+ ],
+ "choose-parquet-partitioning-and-file-sizes": [
+  "parquet partition column",
+  "small files problem",
+  "data lake file size",
+  "iceberg partitioning"
+ ],
+ "choose-primary-key-types": [
+  "uuid or auto increment",
+  "primary key",
+  "bigint id"
+ ],
+ "choose-statistical-tests-for-comparisons": [
+  "which statistical test",
+  "chi square",
+  "compare two groups"
+ ],
+ "choose-travel-insurance": [
+  "travel insurance",
+  "trip cancellation cover",
+  "health insurance abroad",
+  "do I need insurance holiday"
+ ],
+ "choose-vector-index-settings": [
+  "hnsw settings",
+  "vector database slow",
+  "similarity search recall"
+ ],
+ "cite-archival-microfilm-and-census-schedules-in-genealogy": [
+  "cite census",
+  "genealogy sources",
+  "parish register citation",
+  "family history references"
+ ],
+ "claim-airline-baggage-delay-or-damage-under-montreal-convention": [
+  "damaged suitcase flight",
+  "delayed baggage compensation",
+  "property irregularity report"
+ ],
+ "claim-dental-and-vision-insurance-reimbursements": [
+  "dental insurance claim",
+  "crown reimbursement",
+  "glasses insurance",
+  "cost estimate dentist"
+ ],
+ "claim-eu-flight-delay-compensation": [
+  "flight delayed compensation",
+  "cancelled flight money",
+  "passenger rights",
+  "denied boarding"
+ ],
+ "claim-eu-rail-passenger-delay-compensation": [
+  "train late refund",
+  "rail delay compensation",
+  "deutsche bahn refund",
+  "passenger rights form"
+ ],
+ "claim-eu-vat-refunds-on-retail-purchases-at-airport-customs": [
+  "tax free shopping",
+  "vat refund airport",
+  "customs stamp export"
+ ],
+ "claim-lost-luggage": [
+  "lost suitcase",
+  "luggage missing",
+  "bag did not arrive",
+  "baggage claim desk"
+ ],
+ "claim-the-german-commuter-allowance": [
+  "commuting costs tax",
+  "deduct drive to work",
+  "distance allowance"
+ ],
+ "claim-warranty-for-defects": [
+  "broken product refund",
+  "complain to seller",
+  "repair or replacement",
+  "faulty item rights"
+ ],
+ "clean-a-camera-lens-and-sensor-safely": [
+  "dust spots photos",
+  "clean lens",
+  "sensor cleaning",
+  "fingerprint lens"
+ ],
+ "clean-a-dishwasher-filter-and-spray-arms": [
+  "dishwasher smells",
+  "dishes still dirty",
+  "water in dishwasher bottom",
+  "clean dishwasher filter"
+ ],
+ "clean-a-front-loading-washing-machine": [
+  "washing machine smells",
+  "mold on door seal",
+  "laundry smells musty",
+  "drum clean"
+ ],
+ "clean-a-kitchen-range-hood-grease-filter": [
+  "range hood filter",
+  "extractor fan greasy",
+  "cooker hood cleaning"
+ ],
+ "clean-a-tumble-dryer-condenser-and-lint-duct-for-fire-safety": [
+  "dryer lint",
+  "dryer fire hazard",
+  "clean condenser dryer",
+  "dryer overheating"
+ ],
+ "clean-a-washing-machine-drain-pump-filter-and-rubber-boot": [
+  "washing machine not draining",
+  "drain pump filter",
+  "drain error code",
+  "emergency drain hose"
+ ],
+ "clean-and-condition-leather-shoes-and-boots": [
+  "polish leather shoes",
+  "waterproof boots",
+  "leather care",
+  "shoe cream"
+ ],
+ "clean-and-disinfect-reusable-nebulizers-and-cpap-masks": [
+  "clean cpap",
+  "nebulizer cleaning",
+  "sleep apnea mask hygiene"
+ ],
+ "clean-and-lube-a-bicycle-drivetrain-safely": [
+  "oil bike chain",
+  "squeaky chain",
+  "degrease chain",
+  "dirty cassette"
+ ],
+ "clean-and-maintain-a-vacuum-cleaner": [
+  "vacuum lost suction",
+  "vacuum smells",
+  "hair in brush roll",
+  "vacuum filter"
+ ],
+ "clean-and-maintain-heat-pump-tumble-dryers": [
+  "heat pump dryer cleaning",
+  "dryer takes forever",
+  "dryer musty",
+  "lint heat exchanger"
+ ],
+ "clean-and-reconcile-csv-exports": [
+  "csv broken characters",
+  "clean bank export",
+  "semicolon comma csv",
+  "duplicate rows export"
+ ],
+ "clean-brass-and-copper-cookware-without-scratching": [
+  "polish copper pan",
+  "tarnished brass",
+  "copper cleaner lemon salt"
+ ],
+ "clean-clogged-bathroom-exhaust-fan-grilles-and-blades": [
+  "bathroom fan noisy",
+  "clean exhaust fan",
+  "fan not pulling air"
+ ],
+ "clean-eyeglasses-and-coated-filters-without-scratches": [
+  "clean glasses",
+  "smudged lenses",
+  "clean sunglasses",
+  "streaks on glasses"
+ ],
+ "clean-imported-csv-dates-and-leading-zeros-in-spreadsheets": [
+  "excel drops leading zeros",
+  "excel turns numbers into dates",
+  "zip codes csv",
+  "scientific notation excel"
+ ],
+ "clean-refrigerator-condenser-coils-to-lower-power-use": [
+  "fridge uses too much power",
+  "dusty fridge coils",
+  "fridge not cold enough"
+ ],
+ "clean-spreadsheet-data": [
+  "clean up excel list",
+  "remove extra spaces",
+  "split column",
+  "remove duplicates"
+ ],
+ "clip-dog-and-cat-claws-without-stress": [
+  "trim cat nails",
+  "cut dog claws",
+  "nail bleeding quick",
+  "cat fights nail trim"
+ ],
+ "close-a-deceased-relatives-subscriptions-and-bank-accounts": [
+  "death of parent accounts",
+  "cancel contracts deceased",
+  "close bank account dead relative"
+ ],
+ "collect-and-use-rainwater-in-a-small-garden": [
+  "use rainwater garden",
+  "water butt downpipe",
+  "collect water for plants"
+ ],
+ "color-grade-log-footage-using-waveform-and-vectorscope-monitors": [
+  "color correct video",
+  "slog3 to rec709",
+  "davinci resolve scopes",
+  "skin tones video"
+ ],
+ "compare-car-leasing-vs-financing-offers": [
+  "lease or buy car",
+  "car loan or lease",
+  "balloon payment"
+ ],
+ "compare-energy-and-internet-tariffs": [
+  "switch electricity provider",
+  "cheaper gas contract",
+  "internet plan comparison",
+  "broadband deal"
+ ],
+ "compare-floating-point-numbers-correctly": [
+  "float equality",
+  "rounding error float",
+  "isclose tolerance"
+ ],
+ "compare-grocery-unit-prices-and-spot-shrinkflation": [
+  "price per kilo",
+  "shrinkflation",
+  "smaller pack same price",
+  "bulk cheaper"
+ ],
+ "compare-insurance-policies": [
+  "liability insurance compare",
+  "contents insurance",
+  "insurance quotes"
+ ],
+ "compare-loan-offers-by-effective-rate": [
+  "compare loans",
+  "apr",
+  "zero percent financing",
+  "personal loan offer"
+ ],
+ "compare-mattresses-before-buying": [
+  "buy mattress",
+  "firm or soft mattress",
+  "back pain mattress",
+  "mattress trial"
+ ],
+ "compare-products-before-buying": [
+  "which one should I buy",
+  "compare products",
+  "choose laptop",
+  "product reviews"
+ ],
+ "compare-savings-accounts": [
+  "savings account interest",
+  "fixed deposit",
+  "where to park money"
+ ],
+ "compare-subscription-plan-prices": [
+  "monthly or yearly plan",
+  "subscription cost",
+  "compare plan prices"
+ ],
+ "compare-two-spreadsheet-versions": [
+  "compare two excel files",
+  "find differences lists",
+  "what changed spreadsheet"
+ ],
+ "compare-two-word-or-pdf-contract-revisions-cleanly": [
+  "compare two word documents",
+  "contract silently changed",
+  "diff pdf",
+  "redline without track changes"
+ ],
+ "compost-kitchen-scraps-in-a-small-worm-bin": [
+  "worm bin",
+  "indoor compost",
+  "vermicompost",
+  "kitchen waste apartment"
+ ],
+ "compress-and-archive-with-tar-and-zstd": [
+  "extract tar",
+  "zip folder linux",
+  "create archive terminal"
+ ],
+ "compress-http-responses": [
+  "enable gzip",
+  "compress api response"
+ ],
+ "compress-images-for-the-web": [
+  "shrink images",
+  "image too large",
+  "photos slow website"
+ ],
+ "conduct-a-clean-handover-before-leaving-a-job": [
+  "leaving job handover",
+  "hand over tasks",
+  "knowledge transfer",
+  "last weeks at work"
+ ],
+ "conduct-apartment-handover-inspection": [
+  "move out inspection",
+  "handover protocol flat",
+  "damage list moving in"
+ ],
+ "conduct-structured-exit-interviews": [
+  "exit interview",
+  "why employees leave",
+  "departing employee"
+ ],
+ "conduct-structured-hiring-interviews": [
+  "interview candidates",
+  "questions to ask applicants",
+  "score candidates",
+  "hiring"
+ ],
+ "configure-aspnetcore-options-and-secrets": [
+  "key vault dotnet"
+ ],
+ "configure-coredns-split-horizon-zones-in-kubernetes": [
+  "resolve internal domain in cluster",
+  "coredns forward",
+  "private dns kubernetes"
+ ],
+ "configure-docker-compose-dev-environments": [
+  "docker compose local",
+  "depends_on not waiting",
+  "wait for database container",
+  "compose dev"
+ ],
+ "configure-editorconfig-and-formatters": [
+  "consistent code formatting",
+  "tabs or spaces"
+ ],
+ "configure-elasticsearch-index-lifecycle-rollover-and-ilm": [
+  "delete old indices",
+  "elasticsearch disk full",
+  "data stream"
+ ],
+ "configure-email-sender-authentication": [
+  "emails go to spam",
+  "domain email rejected",
+  "sender reputation"
+ ],
+ "configure-envoy-outlier-detection-for-bad-endpoints": [
+  "one bad pod errors",
+  "eject unhealthy host",
+  "gray failure"
+ ],
+ "configure-http-client-connection-reuse": [
+  "reuse connections",
+  "port exhaustion",
+  "connection pool http client"
+ ],
+ "configure-http-strict-transport-security-with-safe-rollout": [
+  "enable hsts",
+  "force https"
+ ],
+ "configure-kafka-consumer-group-rebalancing-and-dlq-topics": [
+  "consumer keeps rebalancing",
+  "kafka lag",
+  "poison message dlq"
+ ],
+ "configure-linux-nftables-stateful-host-firewalls": [
+  "linux firewall",
+  "nftables rules",
+  "block ports server",
+  "default drop"
+ ],
+ "configure-linux-pam-faillock-for-brute-force-lockout": [
+  "lock account after failed logins",
+  "brute force linux login"
+ ],
+ "configure-log-rotation": [
+  "log files growing",
+  "disk full logs",
+  "log retention"
+ ],
+ "configure-logrotate-and-journald-retention-caps-on-linux": [
+  "limit journald size",
+  "journal too big",
+  "var log full",
+  "vacuum journal"
+ ],
+ "configure-mutual-tls-between-services": [
+  "client certificates between services",
+  "mtls internal",
+  "mutual authentication services"
+ ],
+ "configure-opentelemetry-tail-sampling-for-error-traces": [
+  "keep only error traces",
+  "tracing cost",
+  "collector sampling"
+ ],
+ "configure-pgbouncer-transaction-pooling-safely": [
+  "prepared statement does not exist",
+  "too many postgres clients"
+ ],
+ "configure-postgresql-connection-pooling": [
+  "pool size",
+  "hikaricp",
+  "connections exhausted"
+ ],
+ "configure-postgresql-logical-replication-publications": [
+  "replicate tables to another database",
+  "postgres replication"
+ ],
+ "configure-postgresql-statement-and-lock-timeouts-safely": [
+  "kill long running query",
+  "idle in transaction"
+ ],
+ "configure-prometheus-recording-rules-for-fast-dashboards": [
+  "grafana dashboard slow"
+ ],
+ "configure-python-logging-correctly": [
+  "python logs twice",
+  "logging shows nothing",
+  "set up logger",
+  "print vs logging"
+ ],
+ "configure-redis-persistence": [
+  "redis data lost after restart",
+  "rdb or aof",
+  "redis durability"
+ ],
+ "configure-reproducible-software-builds": [
+  "same source same binary",
+  "deterministic build"
+ ],
+ "configure-reverse-proxy-timeouts": [
+  "413 upload too large"
+ ],
+ "configure-structured-json-logging-with-correlation-ids": [
+  "json logging",
+  "request id in logs",
+  "trace logs across services"
+ ],
+ "configure-systemd-hardening-sandboxing-for-linux-services": [
+  "secure linux service",
+  "limit service permissions"
+ ],
+ "configure-typescript-strictness": [
+  "stricter typescript",
+  "ban any",
+  "nouncheckedindexedaccess"
+ ],
+ "configure-wireguard-point-to-site-vpn-tunnels": [
+  "own vpn",
+  "wireguard setup",
+  "access home network remotely"
+ ],
+ "contest-an-incorrect-parking-citation-with-photographic-proof": [
+  "fight parking ticket",
+  "parking fine appeal",
+  "ticket was valid"
+ ],
+ "control-llm-cost-and-latency": [
+  "ai costs too high",
+  "save tokens",
+  "llm response slow"
+ ],
+ "control-search-indexing-with-robots-and-canonicals": [
+  "page not on google",
+  "duplicate pages google",
+  "canonical tag"
+ ],
+ "control-severe-bleeding-with-direct-pressure-and-tourniquets": [
+  "heavy bleeding",
+  "blood spurting",
+  "pressure on wound"
+ ],
+ "control-telemetry-cardinality": [
+  "too many metrics",
+  "prometheus memory explodes",
+  "user id label",
+  "metrics bill"
+ ],
+ "convert-docx-to-pdf-without-layout-shifts": [
+  "word to pdf",
+  "pdf looks different from word",
+  "wrong fonts pdf"
+ ],
+ "convert-tables-between-pdf-and-spreadsheets": [
+  "pdf table to excel",
+  "bank statement pdf to csv",
+  "copy table from pdf"
+ ],
+ "convert-video-files-with-ffmpeg": [
+  "convert video",
+  "shrink video",
+  "extract audio"
+ ],
+ "cook-dried-beans-and-legumes-safely": [
+  "kidney beans toxic",
+  "soak chickpeas",
+  "cook dried beans",
+  "lentils"
+ ],
+ "cool-store-and-reheat-cooked-leftovers-outside-the-danger-zone": [
+  "leftovers how long",
+  "reheat rice",
+  "cool food fridge",
+  "meal prep safe"
+ ],
+ "coordinate-multi-caregiver-family-schedules": [
+  "share care for parent",
+  "siblings caregiving",
+  "care schedule elderly"
+ ],
+ "copy-edit-before-publishing": [
+  "proofread",
+  "check spelling",
+  "edit text before publishing",
+  "final read"
+ ],
+ "create-a-fillable-invoice-template-with-auto-totals": [
+  "invoice template excel",
+  "automatic totals invoice",
+  "bill template"
+ ],
+ "create-a-low-stress-vet-visit-routine-for-cats": [
+  "cat scared of vet",
+  "cat carrier training",
+  "cat go carrier"
+ ],
+ "create-a-master-slide-template-in-powerpoint-and-libreoffice": [
+  "slide master",
+  "company powerpoint template",
+  "consistent slides"
+ ],
+ "create-faithful-product-visualizations": [
+  "ai image real product",
+  "generate outfit picture",
+  "furniture room visualization"
+ ],
+ "create-lead-magnets": [
+  "freebie for email signup",
+  "free checklist download",
+  "grow email list"
+ ],
+ "create-printable-checklists-and-handouts": [
+  "printable checklist",
+  "worksheet",
+  "handout",
+  "one page flyer"
+ ],
+ "cure-homemade-gravadlax-salmon-safely": [
+  "cure salmon",
+  "gravlax",
+  "raw salmon parasites"
+ ],
+ "cycle-a-freshwater-aquarium-fishless-with-ammonia-tests": [
+  "new aquarium fish die",
+  "cycle fish tank",
+  "nitrite spike",
+  "ammonia test tank"
+ ],
+ "darn-a-small-hole-in-a-wool-sweater-invisibly": [
+  "moth hole sweater",
+  "mend knitwear",
+  "darning",
+  "fix jumper hole"
+ ],
+ "de-escalate-a-heated-stakeholder-disagreement-in-meetings": [
+  "meeting argument",
+  "colleagues fighting",
+  "tense discussion",
+  "calm down meeting"
+ ],
+ "de-escalate-angry-customer-or-client-situations": [
+  "angry customer",
+  "customer yelling",
+  "upset client email",
+  "complaint escalates"
+ ],
+ "de-pill-cashmere-and-merino-knitwear-without-snagging": [
+  "remove pilling",
+  "fuzz balls sweater",
+  "lint shaver"
+ ],
+ "deadhead-flowering-perennials-to-extend-bloom-time": [
+  "cut dead flowers",
+  "more blooms",
+  "remove faded flowers"
+ ],
+ "debug-crashlooping-kubernetes-pods": [
+  "pod keeps restarting"
+ ],
+ "debug-deadlocks-in-mysql-innodb-using-show-engine-status": [
+  "error 1213",
+  "innodb lock graph"
+ ],
+ "debug-jvm-garbage-collection-pauses-with-jfr-and-unified-logs": [
+  "java gc pause",
+  "long garbage collection",
+  "java freezes",
+  "gc log"
+ ],
+ "debug-kubernetes-dns-resolution": [
+  "slow dns in pod",
+  "service name not resolved"
+ ],
+ "debug-memory-leaks-in-python-programs": [
+  "python process grows",
+  "python ram keeps increasing"
+ ],
+ "debug-processes-with-strace-and-lsof": [
+  "process hangs linux",
+  "which file is open"
+ ],
+ "debug-tls-handshakes-with-openssl": [
+  "certificate error",
+  "https handshake failed",
+  "incomplete chain"
+ ],
+ "decline-a-social-or-volunteer-invitation-graciously": [
+  "say no politely",
+  "decline party invite",
+  "turn down volunteer role"
+ ],
+ "declutter-and-digitize-family-photo-archives": [
+  "sort boxes of photos",
+  "old albums digital",
+  "throw away duplicate photos"
+ ],
+ "decommission-a-vehicle-in-germany-kfz-abmeldung": [
+  "deregister car germany",
+  "scrap car",
+  "take car off road"
+ ],
+ "deduplicate-event-streams": [
+  "duplicate events",
+  "message processed twice",
+  "kafka duplicates",
+  "webhook sent twice"
+ ],
+ "defrost-a-manual-freezer-safely-without-puncturing-cooling-lines": [
+  "defrost freezer",
+  "ice in freezer",
+  "frozen drawer stuck"
+ ],
+ "delegate-tasks-clearly": [
+  "hand off work",
+  "stop doing everything myself",
+  "assign tasks team"
+ ],
+ "deodorize-a-musty-garbage-disposal-safely": [
+  "garbage disposal smells",
+  "sink disposal cleaning",
+  "insinkerator odor"
+ ],
+ "deregister-your-german-residence-when-moving-abroad-abmeldung": [
+  "leave germany paperwork",
+  "abmeldung",
+  "moving abroad deregister"
+ ],
+ "descale-a-kettle-coffee-maker-or-espresso-machine-safely": [
+  "remove limescale",
+  "descale coffee machine",
+  "vinegar kettle",
+  "citric acid"
+ ],
+ "desensitize-a-dog-to-fireworks-and-thunderstorm-noise-gradually": [
+  "dog afraid of fireworks",
+  "dog scared of thunder",
+  "noise phobia dog"
+ ],
+ "design-an-effective-spaced-repetition-study-schedule": [
+  "review schedule",
+  "leitner box",
+  "anki settings",
+  "when to repeat flashcards"
+ ],
+ "design-api-keys": [
+  "issue api keys",
+  "api key storage",
+  "key prefix",
+  "revoke customer key"
+ ],
+ "design-aws-lambda-functions": [
+  "lambda cold start",
+  "serverless function"
+ ],
+ "design-cli-tool-interfaces": [
+  "build command line tool",
+  "cli json output",
+  "terminal app ux"
+ ],
+ "design-effective-customer-and-user-surveys": [
+  "customer survey",
+  "satisfaction survey",
+  "survey response rate"
+ ],
+ "design-fillable-feedback-and-intake-forms": [
+  "online form",
+  "registration form event",
+  "form fields"
+ ],
+ "design-high-contrast-presentation-slides-for-colorblind-viewers": [
+  "colorblind slides",
+  "red green color blind",
+  "slide contrast"
+ ],
+ "design-infographics": [
+  "infographic",
+  "visualize numbers poster",
+  "process graphic"
+ ],
+ "design-json-schemas": [
+  "validate json",
+  "required fields json"
+ ],
+ "design-kafka-topic-partitioning": [
+  "create kafka topic",
+  "message order kafka",
+  "choose message key"
+ ],
+ "design-llm-tool-calling": [
+  "agent tools",
+  "mcp tool description",
+  "model picks wrong tool"
+ ],
+ "design-mongodb-document-schemas": [
+  "embed or reference",
+  "mongodb data model",
+  "16mb document"
+ ],
+ "design-onboarding-flows": [
+  "users drop off after signup",
+  "signup too long",
+  "first run experience",
+  "app onboarding"
+ ],
+ "design-openapi-descriptions": [
+  "write openapi spec",
+  "api contract sdk"
+ ],
+ "design-qualitative-coding-schemes": [
+  "code interviews",
+  "analyze open answers",
+  "codebook themes"
+ ],
+ "design-survey-questionnaires": [
+  "questionnaire",
+  "write survey questions",
+  "likert scale",
+  "employee survey"
+ ],
+ "design-zero-downtime-blue-green-deployments": [
+  "deploy without downtime",
+  "instant rollback",
+  "switch traffic"
+ ],
+ "detect-data-races": [
+  "find race condition",
+  "random wrong values threads",
+  "go -race"
+ ],
+ "diagnose-and-prevent-indoor-mold": [
+  "mold on wall",
+  "damp corner",
+  "condensation windows",
+  "musty smell room",
+  "remove mold",
+  "bathroom mold"
+ ],
+ "diagnose-and-treat-common-houseplant-fungus-gnats": [
+  "fungus gnats",
+  "tiny flies plant soil",
+  "little black flies houseplants",
+  "sticky traps"
+ ],
+ "diagnose-disk-space-exhaustion": [
+  "disk full linux",
+  "df du mismatch",
+  "inodes full"
+ ],
+ "diagnose-dns-resolution-with-dig": [
+  "check dns record",
+  "domain does not resolve",
+  "dig command",
+  "wrong nameserver",
+  "dns propagation"
+ ],
+ "diagnose-file-descriptor-exhaustion": [
+  "file descriptor leak"
+ ],
+ "diagnose-linux-oom-killer-events-and-cgroup-memory-limits": [
+  "process killed",
+  "out of memory linux",
+  "oom killer"
+ ],
+ "diagnose-postgres-deadlocks-and-lock-waits": [
+  "queries hang postgres",
+  "table locked",
+  "deadlock detected"
+ ],
+ "diagnose-postgresql-query-plans-with-explain-analyze-buffers": [
+  "read explain analyze",
+  "slow query postgres",
+  "query plan"
+ ],
+ "diagnose-tcp-resets-and-timeouts-with-ss-and-tcpdump": [
+  "connection drops randomly",
+  "idle timeout firewall"
+ ],
+ "digitize-vinyl-records-and-cassettes": [
+  "vinyl to mp3",
+  "cassette to computer",
+  "record lp"
+ ],
+ "disclose-influencer-partnerships": [
+  "label sponsored post",
+  "influencer ad disclosure",
+  "paid partnership",
+  "gifted product"
+ ],
+ "dispose-of-expired-medications-and-sharps-safely": [
+  "throw away old medicine",
+  "expired pills",
+  "needles disposal",
+  "medicine toilet"
+ ],
+ "dispose-resources-correctly-in-dotnet": [
+  "using statement",
+  "connection leak c#",
+  "dispose twice"
+ ],
+ "dispute-an-unauthorized-sepa-direct-debit-charge": [
+  "reverse direct debit",
+  "unauthorized withdrawal bank",
+  "sepa refund",
+  "money taken from account"
+ ],
+ "dispute-unexpected-service-and-medical-bills": [
+  "contractor bill too high",
+  "overcharged repair",
+  "garage invoice wrong",
+  "refuse to pay invoice"
+ ],
+ "dissolve-hard-water-limescale-on-glass-shower-enclosures": [
+  "shower glass limescale",
+  "clean shower door",
+  "hard water stains",
+  "soap scum"
+ ],
+ "divide-overcrowded-ornamental-grasses-and-hostas": [
+  "split ornamental grass",
+  "divide hosta",
+  "grass clump dead center"
+ ],
+ "divide-overgrown-perennial-clumps-in-spring-or-autumn": [
+  "split perennials",
+  "divide daylilies",
+  "divide iris",
+  "plants overcrowded bed"
+ ],
+ "document-a-damaged-parcel-delivery-for-carrier-claims": [
+  "parcel damaged",
+  "broken delivery claim",
+  "package crushed",
+  "shipping damage"
+ ],
+ "document-a-fender-bender-collision-at-the-roadside": [
+  "car accident what to do",
+  "minor crash report",
+  "exchange insurance",
+  "parking damage"
+ ],
+ "document-a-handover-before-parental-leave-or-sabbatical": [
+  "handover maternity leave",
+  "cover for my absence",
+  "long leave handover",
+  "sabbatical"
+ ],
+ "document-rest-apis": [
+  "write api docs",
+  "describe endpoints",
+  "api examples",
+  "developer documentation"
+ ],
+ "document-verbal-agreements-in-a-follow-up-confirmation-note": [
+  "confirm phone call in writing",
+  "verbal agreement email",
+  "recap call"
+ ],
+ "draft-a-clear-out-of-office-auto-reply-with-escalation-contacts": [
+  "auto reply vacation",
+  "away message"
+ ],
+ "draft-a-formal-noise-complaint-letter-to-a-landlord": [
+  "loud neighbor letter",
+  "noise complaint",
+  "tell landlord about noise"
+ ],
+ "draft-a-model-release-waiver-for-commercial-photography-shoots": [
+  "photo consent form",
+  "permission to use pictures"
+ ],
+ "draft-a-polite-price-increase-notice-for-retainer-clients": [
+  "raise my rates",
+  "price increase email",
+  "tell clients higher price"
+ ],
+ "draft-a-scope-change-addendum-for-client-projects": [
+  "extra work client",
+  "change order",
+  "scope creep",
+  "bill additional work"
+ ],
+ "drill-safely-into-walls-and-avoid-hidden-cables": [
+  "drill hole wall",
+  "avoid cables",
+  "stud finder",
+  "hit water pipe"
+ ],
+ "drive-safely-in-heavy-rain-fog-and-snow": [
+  "driving in fog",
+  "black ice",
+  "drive in snow"
+ ],
+ "dry-and-store-down-sleeping-bags-to-preserve-loft": [
+  "wash down sleeping bag",
+  "store sleeping bag",
+  "dry sleeping bag"
+ ],
+ "ease-plantar-fasciitis-morning-heel-pain-with-stretches": [
+  "heel pain",
+  "heel spur",
+  "foot hurts first steps",
+  "sole pain"
+ ],
+ "edit-short-videos-for-clarity": [
+  "cut video",
+  "trim tutorial",
+  "video editing beginner"
+ ],
+ "eliminate-n-plus-one-orm-queries-with-batch-loading": [
+  "n+1 queries",
+  "too many sql queries"
+ ],
+ "embed-fonts-and-check-bleed-margins-before-sending-print-pdfs": [
+  "embed fonts pdf",
+  "print shop rejects pdf",
+  "bleed missing",
+  "crop marks"
+ ],
+ "emulsify-a-broken-hollandaise-or-mayonnaise-sauce-quickly": [
+  "mayonnaise split",
+  "rescue hollandaise",
+  "curdled sauce"
+ ],
+ "emulsify-a-classic-vinaigrette-that-stays-blended": [
+  "salad dressing separates",
+  "oil and vinegar mustard"
+ ],
+ "emulsify-vinaigrettes-and-pan-sauces-without-splitting": [
+  "pan sauce butter",
+  "glossy sauce",
+  "sauce breaks",
+  "mount butter"
+ ],
+ "enforce-branch-protection-and-codeowners-reviews-on-github": [
+  "protect main branch",
+  "require review",
+  "block direct push"
+ ],
+ "enforce-foreign-key-and-not-null-migrations-without-table-locks": [
+  "add not null without lock",
+  "foreign key big table"
+ ],
+ "enforce-row-level-security-policies-in-postgresql": [
+  "row level security",
+  "tenant isolation postgres",
+  "rls policy"
+ ],
+ "estimate-a-statutory-pension-gap": [
+  "pension gap",
+  "will my pension be enough",
+  "retirement income germany"
+ ],
+ "estimate-figures-on-tax-and-agency-forms": [
+  "estimate income form",
+  "expected profit tax registration",
+  "guess revenue form"
+ ],
+ "estimate-market-size": [
+  "market size",
+  "how big is the market"
+ ],
+ "estimate-project-durations-with-ranges": [
+  "how long will it take",
+  "time estimate",
+  "add buffer",
+  "effort estimate"
+ ],
+ "evaluate-an-employer-equity-or-bonus-offer": [
+  "stock options offer",
+  "bonus worth",
+  "equity startup offer"
+ ],
+ "evaluate-extended-warranty-exclusions-on-appliances": [
+  "extended warranty worth it",
+  "protection plan appliance"
+ ],
+ "evaluate-home-solar-and-heat-pump-quotes": [
+  "solar panel quote",
+  "is solar worth it",
+  "heat pump offer"
+ ],
+ "evaluate-llm-outputs-with-blind-comparisons": [
+  "compare prompts",
+  "which model is better",
+  "rate ai answers",
+  "blind test"
+ ],
+ "evaluate-partnership-and-franchise-offers": [
+  "franchise offer",
+  "franchise fee",
+  "business partnership offer"
+ ],
+ "export-csv-safely": [
+  "generate csv",
+  "formula injection",
+  "csv opens wrong in excel",
+  "download as csv"
+ ],
+ "export-web-and-social-video-with-consistent-loudness-and-bitrate": [
+  "youtube upload settings",
+  "render settings",
+  "best bitrate",
+  "video looks bad after upload"
+ ],
+ "facilitate-a-remote-retrospective-with-action-items": [
+  "online retro",
+  "sprint retrospective",
+  "remote team lookback"
+ ],
+ "facilitate-brainstorming-workshops": [
+  "collect ideas group",
+  "creative workshop",
+  "run brainstorming"
+ ],
+ "facilitate-decision-and-alignment-workshops": [
+  "decide as a group",
+  "alignment workshop",
+  "agree on roadmap"
+ ],
+ "fact-check-a-viral-claim-using-lateral-reading": [
+  "fake news",
+  "is this post true",
+  "viral screenshot real",
+  "hoax"
+ ],
+ "fact-check-claims": [
+  "is this quote real",
+  "verify claim",
+  "find original source",
+  "check statistic"
+ ],
+ "ferment-crispy-lacto-fermented-dill-pickles-safely": [
+  "pickle cucumbers",
+  "sour pickles",
+  "dill pickles"
+ ],
+ "ferment-sauerkraut-or-pickled-vegetables-in-salt-brine-safely": [
+  "make sauerkraut",
+  "fermented cabbage",
+  "brine"
+ ],
+ "file-a-chargeback-for-undelivered-online-orders": [
+  "order never arrived",
+  "shop does not refund",
+  "chargeback",
+  "scam shop"
+ ],
+ "file-a-german-church-tax-exit-kirchenaustritt": [
+  "leave church germany",
+  "stop church tax",
+  "kirchensteuer"
+ ],
+ "file-a-german-income-tax-objection": [
+  "object tax assessment",
+  "tax office mistake",
+  "einspruch"
+ ],
+ "file-a-home-or-water-damage-insurance-claim-with-evidence": [
+  "water damage claim",
+  "burst pipe insurance",
+  "burglary claim",
+  "storm damage"
+ ],
+ "file-property-and-liability-insurance-claims": [
+  "report damage insurer",
+  "liability claim",
+  "broke someone's property"
+ ],
+ "filter-and-purify-backcountry-drinking-water-safely": [
+  "drink stream water",
+  "water filter camping",
+  "boil water hiking"
+ ],
+ "fit-and-adjust-a-bicycle-saddle-and-handlebar": [
+  "saddle height",
+  "knee pain cycling",
+  "handlebar height",
+  "numb hands bike"
+ ],
+ "fit-and-wear-earplugs-properly-for-concerts-and-power-tools": [
+  "foam earplugs",
+  "ear protection concert",
+  "earplugs fall out",
+  "hearing protection saw"
+ ],
+ "fix-a-running-toilet-cistern": [
+  "toilet keeps running",
+  "cistern leaking",
+  "toilet refills by itself",
+  "fill valve"
+ ],
+ "fix-rust-borrow-checker-errors": [
+  "lifetime error"
+ ],
+ "fix-ssr-hydration-mismatches": [
+  "hydration failed",
+  "server html differs"
+ ],
+ "flatten-and-compress-oversized-pdf-attachments": [
+  "pdf too large email",
+  "compress pdf",
+  "reduce pdf size"
+ ],
+ "flush-a-dogs-floppy-ears-with-veterinary-ear-cleanser": [
+  "clean dog ears",
+  "dog scratching ear",
+  "dog ear smell"
+ ],
+ "flush-chemical-or-debris-splashes-from-an-eye-immediately": [
+  "chemical in eye",
+  "rinse eye",
+  "bleach in eye",
+  "something splashed eye"
+ ],
+ "flush-sediment-from-a-residential-tank-water-heater": [
+  "flush water heater",
+  "water heater popping",
+  "sediment tank"
+ ],
+ "fold-a-tailored-wool-blazer-inside-out-for-wrinkle-free-packing": [
+  "pack suit jacket",
+  "blazer without wrinkles",
+  "fold suit"
+ ],
+ "fold-pleated-dumplings-and-gyoza-so-seams-stay-sealed": [
+  "fold gyoza",
+  "dumplings open while cooking",
+  "seal dumplings"
+ ],
+ "follow-xdg-base-directory-paths": [
+  "where to store config",
+  "appdata or home",
+  "cache directory app"
+ ],
+ "format-apa-7-references": [
+  "apa citation",
+  "reference list apa",
+  "in-text citation",
+  "et al"
+ ],
+ "frame-and-mat-paper-art-prints-with-acid-free-board": [
+  "frame a print",
+  "poster mat",
+  "artwork yellowing"
+ ],
+ "free-stuck-terminating-kubernetes-resources": [
+  "namespace will not delete",
+  "pod stuck deleting"
+ ],
+ "freeze-your-credit-file-after-a-data-breach": [
+  "credit freeze",
+  "identity theft",
+  "ssn leaked",
+  "equifax"
+ ],
+ "gate-recurring-agent-runs": [
+  "agent runs for nothing",
+  "cheap check before model",
+  "recurring ai job cost",
+  "nothing new exit"
+ ],
+ "generate-accessible-pdf-documents": [
+  "accessible pdf",
+  "tagged pdf"
+ ],
+ "generate-scannable-qr-codes": [
+  "create qr code",
+  "qr code not scanning",
+  "wifi qr code"
+ ],
+ "generate-secure-random-tokens": [
+  "random token",
+  "reset link token",
+  "invite code"
+ ],
+ "get-structured-output-from-llms": [
+  "llm return json",
+  "invalid json from model",
+  "structured output",
+  "extract fields llm"
+ ],
+ "give-constructive-feedback": [
+  "give feedback",
+  "criticize politely",
+  "tell employee mistake",
+  "praise and criticism"
+ ],
+ "glue-broken-porcelain-or-ceramic-mugs-with-epoxy": [
+  "glue mug handle",
+  "fix broken vase",
+  "repair ceramic"
+ ],
+ "graft-fruit-tree-scions-using-a-whip-and-tongue-cut": [
+  "graft apple tree",
+  "scion wood",
+  "fruit tree grafting"
+ ],
+ "groom-a-double-coated-dog-during-seasonal-shedding": [
+  "husky shedding",
+  "remove undercoat",
+  "dog blowing coat",
+  "deshedding"
+ ],
+ "groom-and-trim-a-dogs-nails-without-hitting-the-quick": [
+  "dog nails",
+  "dog nail grinder",
+  "dog nail bleeding"
+ ],
+ "handle-acute-household-water-damage-first-response": [
+  "burst pipe now",
+  "flooded kitchen",
+  "water coming through ceiling",
+  "stop leak"
+ ],
+ "handle-async-cancellation": [
+  "cancel async task",
+  "task keeps running after timeout",
+  "abort signal"
+ ],
+ "handle-browser-back-forward-cache": [
+  "back button shows old page",
+  "stale page after back"
+ ],
+ "handle-client-ip-behind-proxies": [
+  "real ip behind proxy",
+  "all users same ip"
+ ],
+ "handle-difficult-conversations": [
+  "difficult conversation",
+  "resolve conflict",
+  "raise awkward topic",
+  "confront someone"
+ ],
+ "handle-errors-idiomatically-in-go": [
+  "go error handling",
+  "wrap error go"
+ ],
+ "handle-errors-in-rust": [
+  "rust error handling",
+  "avoid unwrap"
+ ],
+ "handle-etxtbsy-and-atomic-binary-replacement-on-linux": [
+  "self update binary",
+  "replace running executable"
+ ],
+ "handle-http-redirects-in-clients": [
+  "follow redirects",
+  "post becomes get",
+  "too many redirects"
+ ],
+ "handle-json-serialization-in-dotnet": [
+  "camelcase json c#",
+  "migrate from newtonsoft",
+  "enum as string json"
+ ],
+ "handle-large-json-integers": [
+  "large id wrong in javascript",
+  "number rounded json",
+  "64 bit id string"
+ ],
+ "handle-late-and-out-of-order-events": [
+  "late events stream",
+  "events out of order",
+  "windowing"
+ ],
+ "handle-llm-refusals-in-pipelines": [
+  "model refuses task",
+  "empty model response",
+  "llm refusal",
+  "batch ai step failed"
+ ],
+ "handle-lost-or-stolen-passport-and-cards-abroad": [
+  "lost passport abroad",
+  "wallet stolen on holiday",
+  "block card travel",
+  "embassy emergency passport"
+ ],
+ "handle-mobile-app-background-execution": [
+  "app in background",
+  "ios background sync",
+  "workmanager",
+  "upload stops when app closed"
+ ],
+ "handle-node-process-errors": [
+  "unhandled promise rejection",
+  "node crashes",
+  "stream error node"
+ ],
+ "handle-null-in-sql-queries": [
+  "not in returns nothing",
+  "count ignores rows",
+  "left join missing rows"
+ ],
+ "handle-signals-and-pid1-in-containers": [
+  "docker stop slow",
+  "zombie processes",
+  "container ignores stop"
+ ],
+ "handle-sqlite-concurrency": [
+  "sqlite multiple writers"
+ ],
+ "handle-tenancy-deposit-and-move-out-disputes": [
+  "deposit not returned",
+  "landlord keeps deposit",
+  "unfair deduction",
+  "security deposit"
+ ],
+ "handle-windows-paths-and-file-locks": [
+  "path too long windows",
+  "file in use",
+  "access denied delete windows",
+  "reserved filename"
+ ],
+ "hang-heavy-mirrors-and-shelves-on-hollow-walls": [
+  "hang mirror drywall",
+  "shelf on plasterboard",
+  "wall anchors hollow",
+  "heavy picture"
+ ],
+ "harden-container-runtime-security": [
+  "container without root",
+  "limit container permissions",
+  "drop capabilities"
+ ],
+ "harden-dockerfiles-with-non-root-users-and-read-only-filesystems": [
+  "secure dockerfile",
+  "docker non-root user",
+  "read-only filesystem"
+ ],
+ "harden-off-indoor-seedlings-before-outdoor-transplanting": [
+  "move seedlings outside",
+  "tomatoes outdoors when",
+  "seedlings sunburn"
+ ],
+ "harden-ssh-server-config-with-certificates-and-fido2": [
+  "secure ssh server",
+  "disable password login ssh"
+ ],
+ "harvest-and-cure-homegrown-garlic-bulbs-for-storage": [
+  "harvest garlic",
+  "dry garlic",
+  "store garlic",
+  "garlic leaves brown"
+ ],
+ "hem-denim-trousers-preserving-the-original-distressed-edge": [
+  "shorten jeans",
+  "original hem",
+  "jeans too long"
+ ],
+ "hem-trouser-cuffs-by-hand-using-an-invisible-blind-stitch": [
+  "shorten trousers",
+  "hem pants by hand",
+  "blind stitch",
+  "dress pants too long"
+ ],
+ "implement-bloom-filters-to-skip-negative-db-lookups": [
+  "lookups for missing keys"
+ ],
+ "implement-circuit-breakers-with-half-open-probes": [
+  "code circuit breaker",
+  "downstream hangs",
+  "stop calling failing service"
+ ],
+ "implement-dark-mode": [
+  "dark theme website",
+  "night mode"
+ ],
+ "implement-graceful-shutdown-for-http-servers-on-sigterm": [
+  "shut down server cleanly",
+  "requests dropped on deploy",
+  "drain connections"
+ ],
+ "implement-i18n-pluralization-and-formatting": [
+  "localize app",
+  "plural forms",
+  "date format locale",
+  "currency format"
+ ],
+ "implement-long-running-operations-api": [
+  "report takes too long request",
+  "poll job status",
+  "async api"
+ ],
+ "implement-optimistic-locking-with-version-columns-in-sql": [
+  "two users overwrite each other",
+  "version column",
+  "optimistic lock"
+ ],
+ "implement-postgres-full-text-search": [
+  "full text search postgres",
+  "search text columns",
+  "ranking search results"
+ ],
+ "implement-push-notifications-reliably": [
+  "push notification",
+  "firebase message",
+  "push not arriving"
+ ],
+ "implement-rfc-7636-pkce-for-public-oauth-clients": [
+  "mobile app oauth"
+ ],
+ "implement-soft-deletes-correctly": [
+  "mark as deleted",
+  "undo delete",
+  "unique constraint deleted rows"
+ ],
+ "implement-totp-two-factor-authentication": [
+  "add 2fa",
+  "one time code login"
+ ],
+ "import-data-with-vendor-templates": [
+  "import template",
+  "upload csv to software",
+  "vendor import format",
+  "import contacts"
+ ],
+ "improve-interaction-to-next-paint": [
+  "page feels sluggish",
+  "click delay",
+  "laggy typing"
+ ],
+ "improve-sleep-habits": [
+  "sleep better",
+  "bad sleep",
+  "awake at night",
+  "caffeine sleep"
+ ],
+ "index-a-nonfiction-manuscript-using-concordance-entries": [
+  "book index",
+  "back of book index",
+  "index terms"
+ ],
+ "inject-faults-to-test-resilience": [
+  "test failures",
+  "simulate network errors"
+ ],
+ "inspect-and-replace-worn-bicycle-disc-brake-pads": [
+  "squeaky disc brake bike",
+  "change bike brake pads",
+  "brake rubbing"
+ ],
+ "inspect-git-hooks-path-and-commit-trailers": [
+  "remove co-authored-by",
+  "unknown git hook",
+  "signed-off-by appears"
+ ],
+ "inspect-network-sockets-and-ports-with-ss": [
+  "port in use",
+  "address already in use",
+  "list open ports",
+  "which process uses port"
+ ],
+ "inspect-structured-run-logs": [
+  "did the job really succeed",
+  "exit 0 but failed",
+  "read jsonl log",
+  "check run result"
+ ],
+ "inspect-used-cars-before-buying": [
+  "used car check",
+  "buy car private seller",
+  "test drive",
+  "hidden accident damage"
+ ],
+ "install-a-programmable-thermostat-schedule-for-energy-savings": [
+  "program thermostat",
+  "heating schedule",
+  "lower temperature at night"
+ ],
+ "install-a-simple-drip-or-wick-watering-system-for-vacation": [
+  "water plants vacation",
+  "self watering balcony",
+  "plants alone three weeks"
+ ],
+ "install-and-test-smoke-and-co-alarms": [
+  "mount smoke detector",
+  "carbon monoxide alarm",
+  "where to put smoke alarm"
+ ],
+ "install-furniture-anti-tip-straps-for-child-and-quake-safety": [
+  "dresser tipping child",
+  "anchor bookcase",
+  "anti-tip strap",
+  "tv falls over"
+ ],
+ "install-snow-chains-on-passenger-car-tires": [
+  "snow chains",
+  "fit tire chains",
+  "chain requirement mountain"
+ ],
+ "instrument-distributed-tracing-with-opentelemetry": [
+  "add opentelemetry",
+  "follow request through services"
+ ],
+ "introduce-a-new-cat-to-the-household": [
+  "second cat",
+  "cats fighting",
+  "cat meets dog",
+  "slow introduction pets"
+ ],
+ "irrigate-nasal-sinuses-with-boiled-saline-neti-pot": [
+  "nasal rinse",
+  "stuffy nose salt water",
+  "sinus rinse",
+  "neti pot"
+ ],
+ "issue-compliant-invoices-and-credit-notes": [
+  "write invoice",
+  "invoice",
+  "credit note",
+  "small business invoice"
+ ],
+ "jump-start-a-car-battery-safely": [
+  "car will not start",
+  "jumper cables",
+  "dead battery",
+  "booster pack"
+ ],
+ "keep-enum-registries-single-source": [
+  "enum defined twice",
+  "forgot to add new variant",
+  "duplicate list in code"
+ ],
+ "knot-a-bowline-clove-hitch-and-taut-line-hitch-in-camp": [
+  "knots camping",
+  "bowline",
+  "tie down tarp",
+  "guy line knot"
+ ],
+ "learn-a-language-with-comprehensible-input": [
+  "learn a language",
+  "learn spanish",
+  "language plan adult",
+  "listening practice"
+ ],
+ "learn-with-active-recall": [
+  "study better",
+  "test myself",
+  "forget what I learn",
+  "retrieval practice"
+ ],
+ "level-and-stabilize-a-vibrating-washing-machine": [
+  "washing machine shakes",
+  "loud spin cycle",
+  "washer walks"
+ ],
+ "limit-agent-handoff-loops": [
+  "agents call each other forever",
+  "bot loop",
+  "agent budget",
+  "multi agent cost"
+ ],
+ "lint-shell-scripts-with-shellcheck": [
+  "check shell script",
+  "quoting bug bash"
+ ],
+ "load-web-fonts-efficiently": [
+  "font loads slowly",
+  "invisible text loading",
+  "self host fonts"
+ ],
+ "lock-formula-cells-in-shared-excel-workbooks": [
+  "lock cells excel",
+  "protect formulas",
+  "sheet protection"
+ ],
+ "log-efficiently-with-dotnet-ilogger": [
+  "fast logging .net",
+  "log templates c#"
+ ],
+ "maintain-bicycles-for-daily-commuting": [
+  "bike maintenance",
+  "commuter bike care",
+  "abc check",
+  "bike winter"
+ ],
+ "maintain-household-coffee-and-espresso-machines": [
+  "clean espresso machine",
+  "coffee machine care",
+  "brew group",
+  "milk system"
+ ],
+ "maintain-negative-eval-fixtures": [
+  "negative test set",
+  "false positive search tests",
+  "out of scope queries"
+ ],
+ "maintain-wooden-furniture-and-cutting-boards": [
+  "oil wooden table",
+  "care for cutting board",
+  "dry cracked cutting board"
+ ],
+ "make-bone-and-vegetable-stock-from-scraps": [
+  "bone broth",
+  "vegetable stock leftovers",
+  "homemade broth"
+ ],
+ "make-clarified-butter-and-ghee-at-home": [
+  "ghee",
+  "clarify butter",
+  "high heat butter"
+ ],
+ "make-crystal-clear-chicken-or-vegetable-consomme-stock": [
+  "cloudy broth",
+  "consomme",
+  "clear soup"
+ ],
+ "make-lacto-fermented-vegetables-at-home": [
+  "ferment vegetables",
+  "pickle carrots salt",
+  "home fermentation"
+ ],
+ "make-ml-training-reproducible": [
+  "reproducible training",
+  "set seed",
+  "different results each run ml"
+ ],
+ "make-office-documents-accessible": [
+  "accessible word document",
+  "powerpoint screen reader",
+  "alt text office"
+ ],
+ "make-pdf-forms-fillable": [
+  "fillable pdf",
+  "pdf form fields",
+  "signature field pdf"
+ ],
+ "make-silky-homemade-mayonnaise-without-splitting": [
+  "homemade mayo",
+  "mayonnaise runny"
+ ],
+ "make-smooth-homemade-bechamel-and-mornay-sauce-without-lumps": [
+  "bechamel",
+  "cheese sauce",
+  "white sauce lasagna"
+ ],
+ "manage-a-fever-at-home-and-spot-red-flags": [
+  "reduce fever",
+  "fever adult",
+  "when to see doctor fever",
+  "high temperature"
+ ],
+ "manage-academic-bibliographies-and-citation-managers": [
+  "reference library",
+  "organize sources thesis"
+ ],
+ "manage-blazor-server-circuits-and-state": [
+  "blazor reconnecting",
+  "circuit lost",
+  "blazor server memory"
+ ],
+ "manage-childcare-and-school-enrollment-applications": [
+  "daycare place",
+  "kindergarten application",
+  "school enrollment",
+  "nursery waiting list"
+ ],
+ "manage-citations-with-reference-managers": [
+  "automatic citations word",
+  "zotero plugin",
+  "save sources browser"
+ ],
+ "manage-copyright-and-media-permissions": [
+  "use picture from internet",
+  "music in youtube video",
+  "copyright photo"
+ ],
+ "manage-dotfiles-across-machines": [
+  "sync zshrc",
+  "same terminal config two computers",
+  "chezmoi"
+ ],
+ "manage-email-login-addresses": [
+  "which email did I use",
+  "forgot login email",
+  "account linked email"
+ ],
+ "manage-environment-variables-and-dotenv": [
+  "env file",
+  "environment variables",
+  ".env committed",
+  "local secrets"
+ ],
+ "manage-estate-and-inheritance-admin": [
+  "inheritance paperwork",
+  "after someone dies",
+  "death certificate copies",
+  "probate"
+ ],
+ "manage-everyday-stress": [
+  "stressed at work",
+  "calm down",
+  "overwhelmed",
+  "relax daily"
+ ],
+ "manage-focus-in-dialogs-and-spa-navigation": [
+  "keyboard focus modal",
+  "focus lost",
+  "dialog escape",
+  "screen reader route change"
+ ],
+ "manage-git-submodules-and-subtrees": [
+  "repo inside repo",
+  "clone with submodules"
+ ],
+ "manage-go-modules-and-versions": [
+  "update go dependency",
+  "major version v2"
+ ],
+ "manage-helm-releases-safely": [
+  "helm upgrade failed",
+  "helm diff",
+  "chart values"
+ ],
+ "manage-household-food-allergies-and-cross-contact": [
+  "nut allergy kitchen",
+  "cross contamination",
+  "child food allergy",
+  "gluten free kitchen"
+ ],
+ "manage-httpclient-lifetimes-in-dotnet": [
+  "httpclient socket exhaustion",
+  "reuse httpclient"
+ ],
+ "manage-long-distance-and-international-pet-travel": [
+  "fly with dog",
+  "take cat abroad",
+  "pet passport",
+  "rabies titer travel"
+ ],
+ "manage-mild-motion-sickness-during-car-or-boat-trips": [
+  "car sick",
+  "seasick",
+  "child nauseous car",
+  "travel sickness"
+ ],
+ "manage-minor-kitchen-burns-and-know-when-to-seek-urgent-care": [
+  "burned hand",
+  "burn blister",
+  "scald hot water",
+  "cool a burn",
+  "burnt finger stove"
+ ],
+ "manage-noise-and-neighbor-disputes": [
+  "neighbor dispute",
+  "loud music next door",
+  "neighbor smell",
+  "property line"
+ ],
+ "manage-nonprofit-board-meetings-and-minutes": [
+  "board meeting club",
+  "association minutes",
+  "nonprofit agenda"
+ ],
+ "manage-personal-subscriptions-audit": [
+  "find unused subscriptions",
+  "recurring charges",
+  "cut monthly costs subscriptions"
+ ],
+ "manage-project-risks": [
+  "risk register",
+  "what could go wrong",
+  "risk matrix"
+ ],
+ "manage-public-incident-and-crisis-communications": [
+  "crisis communication",
+  "tell customers about outage",
+  "data breach notice",
+  "status page update"
+ ],
+ "manage-python-dependencies-with-lockfiles": [
+  "pin requirements",
+  "python dependency conflict"
+ ],
+ "manage-seasonal-pollen-allergies-at-home": [
+  "hay fever",
+  "pollen indoors",
+  "sneezing spring",
+  "pollen filter"
+ ],
+ "manage-student-loan-repayment-and-refinancing": [
+  "student loan repayment",
+  "pay back bafoeg",
+  "refinance student loan"
+ ],
+ "manage-terraform-state-locking-and-drift-detection": [
+  "state file s3"
+ ],
+ "manage-tls-certificates": [
+  "certificate expired",
+  "renew certificate",
+  "private ca"
+ ],
+ "manage-unpaid-invoices-and-reminders": [
+  "client does not pay",
+  "payment reminder",
+  "overdue invoice",
+  "late payment"
+ ],
+ "measure-and-fit-a-no-pull-dog-harness-without-chafing": [
+  "dog harness size",
+  "harness rubs",
+  "y harness"
+ ],
+ "measure-and-hang-curtain-rods-and-blinds": [
+  "hang curtains",
+  "curtain rod height",
+  "install blinds",
+  "measure window"
+ ],
+ "measure-and-log-home-blood-pressure": [
+  "measure blood pressure",
+  "blood pressure diary",
+  "cuff size",
+  "readings vary"
+ ],
+ "measure-body-dimensions-accurately-for-tailored-suiting": [
+  "measure for suit",
+  "body measurements",
+  "chest waist tape"
+ ],
+ "measure-feature-adoption": [
+  "do people use the feature",
+  "track usage",
+  "activation metric"
+ ],
+ "meet-color-contrast-requirements": [
+  "text contrast",
+  "wcag contrast",
+  "hard to read colors",
+  "4.5 to 1"
+ ],
+ "memorize-a-short-speech-using-the-method-of-loci": [
+  "memorize speech",
+  "memory palace",
+  "speak without notes"
+ ],
+ "mend-a-separated-metal-jacket-zipper-slider-with-pliers": [
+  "zipper splits open",
+  "fix zipper",
+  "broken jacket zipper"
+ ],
+ "merge-and-split-pdf-files": [
+  "combine pdfs",
+  "split pdf",
+  "delete page pdf",
+  "rotate pdf"
+ ],
+ "migrate-cron-scripts-to-lockfile-guarded-runs": [
+  "cron job overlaps",
+  "two instances running"
+ ],
+ "model-slowly-changing-dimensions": [
+  "scd type 2",
+  "history of changes warehouse"
+ ],
+ "moderate-panel-discussions-and-q-and-a": [
+  "panel discussion",
+  "moderate q and a",
+  "fireside chat"
+ ],
+ "mount-a-wall-bracket-securely-into-studs-or-masonry": [
+  "tv mount",
+  "pull-up bar wall",
+  "find stud",
+  "bike rack wall"
+ ],
+ "move-houseplants-and-aquariums-safely": [
+  "move plants",
+  "move fish tank",
+  "transport fish"
+ ],
+ "mulch-perennial-flower-beds-without-smothering-crowns": [
+  "bark mulch",
+  "mulch flower bed",
+  "how thick mulch"
+ ],
+ "name-brands-and-products": [
+  "company name",
+  "product name ideas",
+  "brand name check",
+  "trademark search"
+ ],
+ "negotiate-a-lower-bank-or-card-fee": [
+  "bank fee waived",
+  "account fee too high",
+  "annual fee credit card"
+ ],
+ "negotiate-a-vendor-renewal-or-saas-contract-with-benchmarks": [
+  "saas renewal price",
+  "negotiate software contract",
+  "unused seats"
+ ],
+ "negotiate-commercial-or-office-leases": [
+  "office lease",
+  "commercial rent",
+  "retail space"
+ ],
+ "negotiate-remote-or-hybrid-work-arrangements-with-metrics": [
+  "ask boss work from home",
+  "remote work request",
+  "hybrid work proposal"
+ ],
+ "normalize-audio-loudness-for-streaming": [
+  "even out volume",
+  "episodes different loudness",
+  "true peak"
+ ],
+ "normalize-line-endings-with-gitattributes": [
+  "line endings git",
+  "command not found",
+  "whole file diff"
+ ],
+ "obtain-a-certified-translation-for-foreign-diplomas": [
+  "sworn translator",
+  "translate diploma",
+  "certified translation"
+ ],
+ "ocr-scanned-documents": [
+  "make scanned pdf searchable",
+  "text recognition"
+ ],
+ "oil-a-brass-trumpet-valves-and-grease-tuning-slides": [
+  "trumpet valve sticks",
+  "valve oil",
+  "tuning slide stuck"
+ ],
+ "onboard-new-team-members": [
+  "new employee first day",
+  "onboarding plan",
+  "new hire checklist"
+ ],
+ "opt-out-of-telemarketing-and-postal-junk-mail-lists": [
+  "stop spam calls",
+  "junk mail",
+  "do not call list"
+ ],
+ "optimize-largest-contentful-paint": [
+  "hero image slow",
+  "largest element loads late",
+  "core web vitals"
+ ],
+ "order-a-multilingual-german-civil-status-certificate": [
+  "international birth certificate german",
+  "multilingual certificate",
+  "civil registry"
+ ],
+ "organize-a-shared-family-calendar-with-color-coding-and-alerts": [
+  "family calendar",
+  "kids appointments",
+  "shared calendar"
+ ],
+ "organize-a-shared-flat-chore-and-expense-plan": [
+  "chore chart roommates",
+  "split flat costs",
+  "roommate does not clean"
+ ],
+ "organize-and-label-a-home-breaker-panel": [
+  "label breaker box",
+  "which breaker",
+  "circuit map"
+ ],
+ "organize-charitable-estate-and-in-kind-donations": [
+  "donate clothes",
+  "donate furniture",
+  "clear out estate"
+ ],
+ "organize-digital-photo-libraries": [
+  "sort photos",
+  "delete duplicate pictures",
+  "photo library chaos"
+ ],
+ "organize-home-moving-and-address-changes": [
+  "plan a move",
+  "change address",
+  "moving company quotes",
+  "mail forwarding"
+ ],
+ "organize-personal-documents": [
+  "sort paperwork",
+  "home filing",
+  "which papers to keep",
+  "important documents folder"
+ ],
+ "organize-personal-medical-and-vaccination-records": [
+  "vaccination record",
+  "medical folder",
+  "emergency medical card"
+ ],
+ "organize-pet-care-and-vet-records": [
+  "pet records",
+  "dog vaccination papers",
+  "pet sitter sheet"
+ ],
+ "organize-under-sink-plumbing-cabinets-with-leak-trays": [
+  "under sink storage",
+  "leak under sink cabinet"
+ ],
+ "overseed-and-repair-a-patchy-lawn": [
+  "bare spots lawn",
+  "reseed grass",
+  "scarify",
+  "thin grass"
+ ],
+ "pack-a-winter-car-emergency-kit-and-check-battery-health": [
+  "winter car kit",
+  "stuck in snow car",
+  "test car battery",
+  "blanket shovel car"
+ ],
+ "pack-carry-on-liquids-batteries-for-airport-security": [
+  "liquids plane",
+  "power bank flight",
+  "batteries checked bag",
+  "airport security rules"
+ ],
+ "pack-carry-on-luggage": [
+  "cabin bag",
+  "hand luggage rules",
+  "carry on size",
+  "travel light"
+ ],
+ "pack-fragile-glassware-and-electronics-for-a-long-distance-move": [
+  "pack glasses",
+  "moving dishes",
+  "transport tv",
+  "wrap plates"
+ ],
+ "pack-prescription-medications-for-international-flights": [
+  "medication on plane",
+  "doctor letter travel",
+  "insulin flight",
+  "controlled drugs abroad"
+ ],
+ "package-minimal-static-go-binaries-in-distroless-containers": [
+  "small go docker image",
+  "static go binary",
+  "cgo disabled"
+ ],
+ "package-python-projects": [
+  "publish python package",
+  "upload pypi",
+  "make pip installable"
+ ],
+ "paint-interior-walls-without-streaks": [
+  "paint a wall",
+  "roller marks",
+  "patchy paint",
+  "paint a room"
+ ],
+ "parse-and-transform-json-with-jq": [
+  "reshape json shell",
+  "json to csv command line"
+ ],
+ "parse-command-line-arguments-with-argparse": [
+  "python script arguments",
+  "command line options python"
+ ],
+ "partition-large-postgres-tables": [
+  "huge postgres table",
+  "split table by month",
+  "drop old data fast",
+  "partitioning"
+ ],
+ "patch-a-torn-fiberglass-window-insect-screen-mesh": [
+  "hole in window screen",
+  "fix fly screen",
+  "replace mesh"
+ ],
+ "patch-small-nail-holes-and-hairline-cracks-in-interior-walls": [
+  "fill nail holes",
+  "holes in wall moving out",
+  "hairline crack",
+  "spackle"
+ ],
+ "pay-abroad-without-fees": [
+  "card abroad fee",
+  "pay on holiday",
+  "foreign transaction fee",
+  "best card travel"
+ ],
+ "peel-and-devein-raw-shrimp-keeping-tails-intact": [
+  "clean shrimp",
+  "devein prawns",
+  "shell shrimp"
+ ],
+ "pet-proof-a-home-against-common-toxic-plants-and-foods": [
+  "toxic plants cat",
+  "dog ate chocolate",
+  "poisonous for dogs",
+  "puppy proof home"
+ ],
+ "photograph-documents-and-receipts-clearly-with-a-phone": [
+  "scan document with phone",
+  "photo of receipt",
+  "blurry document photo"
+ ],
+ "photograph-documents-and-whiteboards-without-glare": [
+  "photo of whiteboard",
+  "glare on document photo",
+  "reflection paper picture"
+ ],
+ "photograph-products-for-shops": [
+  "product photos",
+  "ebay pictures",
+  "white background photo",
+  "shop images"
+ ],
+ "pin-github-actions-to-full-commit-shas": [
+  "pin github actions",
+  "action commit sha",
+  "supply chain workflow"
+ ],
+ "pitch-a-tent-for-wind-and-rain-drainage-in-camp": [
+  "set up tent",
+  "tent in wind",
+  "tent wet inside",
+  "where to pitch"
+ ],
+ "plan-a-career-change-with-a-skill-gap-analysis": [
+  "change career",
+  "switch profession",
+  "retrain",
+  "career pivot"
+ ],
+ "plan-a-charity-fundraiser-or-donation-drive": [
+  "raise money",
+  "donation campaign",
+  "charity event"
+ ],
+ "plan-a-house-move": [
+  "moving checklist",
+  "move timeline",
+  "moving to new apartment"
+ ],
+ "plan-a-household-budget": [
+  "monthly budget",
+  "track spending",
+  "money runs out",
+  "family budget",
+  "grocery budget"
+ ],
+ "plan-a-multi-day-hut-to-hut-alpine-hike": [
+  "hut to hut",
+  "multi day hike alps",
+  "alpine trek"
+ ],
+ "plan-a-small-home-dinner-party-timeline": [
+  "cook for guests",
+  "dinner timing",
+  "host dinner",
+  "menu for friends"
+ ],
+ "plan-accessible-trips": [
+  "travel with wheelchair",
+  "accessible hotel",
+  "disabled travel"
+ ],
+ "plan-and-run-a-quiet-deep-work-block": [
+  "focus time",
+  "constantly distracted",
+  "concentrate on work",
+  "no interruptions"
+ ],
+ "plan-and-run-employee-onboarding": [
+  "90 day onboarding",
+  "new employee plan",
+  "probation onboarding"
+ ],
+ "plan-balanced-weekly-meals": [
+  "meal plan",
+  "what to cook this week",
+  "shopping list"
+ ],
+ "plan-cardio-training": [
+  "start running",
+  "improve endurance",
+  "cardio plan",
+  "couch to 5k",
+  "half marathon training",
+  "train for a marathon"
+ ],
+ "plan-community-and-in-person-events": [
+  "organize conference",
+  "host meetup",
+  "event 100 people",
+  "venue capacity"
+ ],
+ "plan-days-with-time-blocking": [
+  "plan my day",
+  "time blocking",
+  "calendar blocks",
+  "get nothing done"
+ ],
+ "plan-debt-payoff": [
+  "pay off debt",
+  "credit card debt",
+  "which debt first",
+  "debt snowball"
+ ],
+ "plan-dns-changes-and-migrations": [
+  "move domain",
+  "lower ttl",
+  "change nameserver",
+  "switch dns provider"
+ ],
+ "plan-eldercare-and-care-level-applications": [
+  "care for elderly parent",
+  "care level",
+  "nursing home",
+  "pflegegrad"
+ ],
+ "plan-email-welcome-sequences": [
+  "welcome emails",
+  "new subscriber sequence",
+  "automated onboarding emails"
+ ],
+ "plan-event-photography-shot-lists": [
+  "photograph an event",
+  "shot list",
+  "party photographer"
+ ],
+ "plan-exam-study-schedules": [
+  "study plan",
+  "exam in four weeks",
+  "prepare for exams",
+  "too much material"
+ ],
+ "plan-home-renovation-quotes": [
+  "contractor quotes",
+  "compare bids renovation",
+  "bathroom remodel",
+  "cost estimate builder"
+ ],
+ "plan-multi-leg-rail-connections-with-realistic-transfer-buffers": [
+  "train connection",
+  "miss connecting train",
+  "transfer time",
+  "cross border train"
+ ],
+ "plan-natural-light-portrait-photography": [
+  "portrait photo",
+  "outdoor light photo",
+  "golden hour",
+  "window light"
+ ],
+ "plan-sabbatical-or-unpaid-career-break-finances": [
+  "fund a sabbatical",
+  "money for time off",
+  "unpaid leave budget"
+ ],
+ "plan-safe-medication-schedules-and-refills": [
+  "forget pills",
+  "medication schedule",
+  "pill organizer",
+  "prescription refill"
+ ],
+ "plan-shared-household-finances": [
+  "split costs couple",
+  "share rent",
+  "joint account",
+  "who pays what"
+ ],
+ "plan-small-events": [
+  "organize small event",
+  "team outing",
+  "club evening",
+  "family celebration"
+ ],
+ "plan-strength-training-splits": [
+  "gym plan",
+  "build muscle",
+  "workout split"
+ ],
+ "plan-webinars": [
+  "online workshop",
+  "live online session"
+ ],
+ "poach-eggs-and-fish-gently-without-overcooking": [
+  "poached egg",
+  "egg falls apart in water",
+  "poach salmon"
+ ],
+ "poach-whole-pears-in-spiced-syrup-without-mushiness": [
+  "pears in red wine",
+  "poached pears",
+  "fruit dessert syrup"
+ ],
+ "position-an-unresponsive-breathing-person-in-recovery-posture": [
+  "recovery position",
+  "unconscious but breathing",
+  "passed out person",
+  "roll on side"
+ ],
+ "prepare-a-bilingual-glossary-for-translation-projects": [
+  "translation glossary",
+  "consistent terms translation",
+  "term base"
+ ],
+ "prepare-a-brag-document-for-annual-performance-reviews": [
+  "list achievements work",
+  "performance review prep",
+  "year"
+ ],
+ "prepare-a-car-for-seasonal-weather-and-inspection": [
+  "car inspection",
+  "winter car prep",
+  "road trip car check",
+  "mot"
+ ],
+ "prepare-a-car-rental-inspection-and-return": [
+  "rental car return",
+  "rental car damage claim",
+  "pick up hire car"
+ ],
+ "prepare-a-dog-for-safe-car-travel": [
+  "dog in car",
+  "dog crate car",
+  "dog seat belt"
+ ],
+ "prepare-a-freelance-hourly-rate-calculation": [
+  "hourly rate freelancer",
+  "day rate",
+  "how much should I charge"
+ ],
+ "prepare-a-german-income-tax-receipt-folder": [
+  "receipts german tax",
+  "keep tax return",
+  "tax documents folder"
+ ],
+ "prepare-a-house-sitter-handover-guide-for-utilities-and-pets": [
+  "house sitter instructions",
+  "neighbor watches flat",
+  "instructions for guests home"
+ ],
+ "prepare-a-motorcycle-for-winter-garage-storage": [
+  "winterize motorcycle",
+  "store motorbike",
+  "fuel stabilizer"
+ ],
+ "prepare-a-non-disclosure-agreement-review-checklist": [
+  "review nda",
+  "sign nda",
+  "confidentiality agreement"
+ ],
+ "prepare-a-personal-emergency-document-binder": [
+  "emergency binder",
+  "important papers grab",
+  "documents in case I die"
+ ],
+ "prepare-a-personal-net-worth-and-liquidity-snapshot": [
+  "net worth",
+  "personal balance sheet",
+  "what do I own"
+ ],
+ "prepare-a-pet-emergency-go-bag-and-vet-record-summary": [
+  "pet emergency bag",
+  "evacuate with cat",
+  "disaster kit dog"
+ ],
+ "prepare-a-small-claims-demand-letter-with-deadline-and-proof": [
+  "final demand letter",
+  "someone owes me money",
+  "small claims",
+  "letter before action"
+ ],
+ "prepare-an-apartment-for-mold-free-ventilation": [
+  "air out apartment",
+  "humidity flat",
+  "condensation windows winter",
+  "prevent mold"
+ ],
+ "prepare-and-deliver-a-persuasive-product-demo": [
+  "product demo",
+  "show software to customer",
+  "sales demo"
+ ],
+ "prepare-and-record-podcast-episodes": [
+  "start a podcast",
+  "podcast interview",
+  "episode outline",
+  "record show"
+ ],
+ "prepare-and-rehearse-talks": [
+  "practice talk",
+  "stage fright",
+  "give a presentation",
+  "prepare a speech"
+ ],
+ "prepare-apostille-and-document-legalization": [
+  "legalize document",
+  "get apostille",
+  "document valid abroad"
+ ],
+ "prepare-clothing-and-shoes-for-seasonal-storage": [
+  "store winter clothes",
+  "store shoes",
+  "pack away coats"
+ ],
+ "prepare-customs-declarations-for-international-shipping": [
+  "customs form parcel",
+  "ship outside eu",
+  "commercial invoice"
+ ],
+ "prepare-cut-contour-files-for-print": [
+  "print stickers",
+  "die cut line",
+  "kiss cut",
+  "label contour"
+ ],
+ "prepare-for-a-blood-test-and-read-lab-reports": [
+  "fasting blood test",
+  "understand lab results",
+  "blood values",
+  "cholesterol result"
+ ],
+ "prepare-for-condo-and-hoa-owner-meetings": [
+  "owners meeting condo",
+  "hoa meeting",
+  "condo budget vote"
+ ],
+ "prepare-for-extreme-heatwaves-and-cold-snaps": [
+  "heat wave",
+  "cold snap",
+  "keep flat cool",
+  "elderly heat"
+ ],
+ "prepare-for-job-termination-and-severance-negotiation": [
+  "got fired",
+  "severance",
+  "termination agreement",
+  "laid off"
+ ],
+ "prepare-for-media-and-journalist-interviews": [
+  "journalist interview",
+  "press request",
+  "tv interview"
+ ],
+ "prepare-for-negotiations": [
+  "prepare negotiation",
+  "salary negotiation",
+  "negotiate price",
+  "ask for a raise"
+ ],
+ "prepare-for-notary-appointments-and-deeds": [
+  "notary appointment",
+  "house purchase notary",
+  "deed"
+ ],
+ "prepare-for-oral-exams": [
+  "oral exam",
+  "colloquium",
+  "speaking exam"
+ ],
+ "prepare-for-oral-exams-and-defenses": [
+  "defend thesis",
+  "viva",
+  "doctoral defense"
+ ],
+ "prepare-for-planned-hospital-stay-and-discharge": [
+  "hospital bag",
+  "prepare for surgery",
+  "after surgery at home"
+ ],
+ "prepare-for-power-outages": [
+  "power outage",
+  "cook without electricity",
+  "power cut"
+ ],
+ "prepare-for-sun-and-uv-protection-outdoors": [
+  "sun protection kids",
+  "avoid sunburn",
+  "upf clothing"
+ ],
+ "prepare-power-of-attorney-and-advance-directives": [
+  "power of attorney",
+  "living will",
+  "healthcare proxy"
+ ],
+ "prepare-print-ready-pdfs": [
+  "flyer for print shop",
+  "business card print file",
+  "cmyk 300 dpi",
+  "print file"
+ ],
+ "prepare-questions-for-a-specialist-medical-appointment": [
+  "questions for doctor",
+  "specialist visit",
+  "doctor appointment list"
+ ],
+ "prepare-receipts-for-tax-filing": [
+  "organize receipts taxes",
+  "shoebox of receipts",
+  "tax return documents"
+ ],
+ "prepare-relocation-abroad-checklist": [
+  "move abroad checklist",
+  "emigrate",
+  "relocate to another country"
+ ],
+ "prepare-talking-points-for-a-difficult-performance-review": [
+  "bad performance review",
+  "tough review meeting",
+  "boss criticism"
+ ],
+ "prepare-travel-health-and-vaccination-checklists": [
+  "travel vaccines",
+  "tropical trip health",
+  "altitude sickness"
+ ],
+ "press-and-dry-botanical-flowers-flat-for-framing": [
+  "press flowers",
+  "dry leaves",
+  "flower frame"
+ ],
+ "prevent-and-control-common-household-pests": [
+  "ants in kitchen",
+  "pantry moths",
+  "silverfish",
+  "fruit flies",
+  "mice in house",
+  "bugs"
+ ],
+ "prevent-and-treat-friction-foot-blisters-safely": [
+  "foot blister",
+  "shoes rub",
+  "blister hiking",
+  "popped blister"
+ ],
+ "prevent-application-deadlocks": [
+  "program hangs mutex",
+  "threads waiting for each other",
+  "deadlock in code"
+ ],
+ "prevent-csv-formula-injection-when-exporting-user-generated-data": [
+  "formula in export",
+  "equals sign cell attack"
+ ],
+ "prevent-data-leakage-in-ml-training": [
+  "model too good",
+  "test data in training",
+  "worse in production"
+ ],
+ "prevent-digital-eye-strain-and-desk-fatigue": [
+  "tired eyes screen",
+  "dry eyes computer",
+  "neck pain desk",
+  "20 20 20"
+ ],
+ "prevent-email-header-injection": [
+  "contact form abused",
+  "email header injection",
+  "crlf mail"
+ ],
+ "prevent-frozen-water-pipes-in-winter": [
+  "frozen pipe",
+  "pipes freeze",
+  "holiday home winter water"
+ ],
+ "prevent-goroutine-leaks": [
+  "goroutines keep growing",
+  "blocked channel go",
+  "go memory grows"
+ ],
+ "prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs": [
+  "heatstroke",
+  "sunstroke",
+  "overheated",
+  "collapsed in heat",
+  "heat exhaustion"
+ ],
+ "prevent-ldap-injection": [
+  "escape ldap filter",
+  "active directory login query"
+ ],
+ "prevent-moth-damage-in-wool-and-cashmere-wardrobes": [
+  "clothes moths",
+  "moths in wardrobe",
+  "holes in cashmere"
+ ],
+ "prevent-nosql-injection": [
+  "mongo query from user input",
+  "ne login bypass"
+ ],
+ "prevent-swimmers-ear-otitis-externa-after-pool-or-lake-swimming": [
+  "ear pain after swimming",
+  "water in ear",
+  "swimmers ear"
+ ],
+ "prevent-zip-slip-and-decompression-bombs-in-archives": [
+  "unsafe unzip",
+  "zip bomb",
+  "zip slip",
+  "extract upload"
+ ],
+ "price-handmade-craft-goods-using-materials-labor-and-overhead": [
+  "price handmade",
+  "etsy pricing",
+  "craft cost labor"
+ ],
+ "prioritize-tasks-with-impact-and-effort": [
+  "what to do first",
+  "too many tasks",
+  "important or urgent",
+  "rank ideas"
+ ],
+ "process-json-with-jq": [
+  "extract field json shell",
+  "kubectl json",
+  "jq select"
+ ],
+ "process-large-files-in-chunks": [
+  "file too big for memory",
+  "read csv in chunks",
+  "huge log file"
+ ],
+ "process-user-images-safely": [
+  "resize uploaded images",
+  "strip exif",
+  "image bomb"
+ ],
+ "profile-and-fix-memory-leaks-in-services": [
+  "memory leak service",
+  "ram keeps rising",
+  "restarts every few days"
+ ],
+ "profile-go-goroutine-and-cpu-hotspots-with-pprof": [
+  "go cpu usage",
+  "slow go service"
+ ],
+ "profile-rust-binaries-with-cargo-flamegraph-and-dhat": [
+  "slow rust program",
+  "heap allocations rust"
+ ],
+ "profile-sql-queries-with-explain-analyze": [
+  "slow sql query",
+  "read execution plan",
+  "index not used"
+ ],
+ "proofread-printed-manuscripts-with-aloud-and-reverse-passes": [
+  "proofread manuscript",
+  "find typos book",
+  "read aloud editing"
+ ],
+ "propagate-houseplants-from-stem-cuttings": [
+  "plant cuttings",
+  "root in water",
+  "propagate monstera"
+ ],
+ "propagate-opentelemetry-trace-context-across-queues": [
+  "broken trace",
+  "orphan spans",
+  "context kafka"
+ ],
+ "protect-hearing-at-concerts-work-and-with-headphones": [
+  "prevent tinnitus",
+  "headphones too loud",
+  "hearing damage",
+  "ears ringing"
+ ],
+ "protect-spreadsheet-cells-and-sheets": [
+  "protect sheet",
+  "lock spreadsheet",
+  "only allow input cells"
+ ],
+ "protect-tokens-on-mobile-devices": [
+  "store token app",
+  "mobile secrets"
+ ],
+ "prune-fruit-trees-in-late-winter": [
+  "prune apple tree",
+  "cut fruit tree",
+  "winter pruning"
+ ],
+ "prune-overgrown-lavender-bushes-without-cutting-into-old-wood": [
+  "cut back lavender",
+  "woody lavender"
+ ],
+ "prune-woody-herbs-and-fruit-shrubs-for-healthy-regrowth": [
+  "prune rosemary",
+  "cut currant bush",
+  "raspberry canes"
+ ],
+ "publish-dns-caa-records-to-restrict-certificate-issuers": [
+  "caa record",
+  "who may issue certificates"
+ ],
+ "publish-npm-packages-correctly": [
+  "publish npm package",
+  "missing types"
+ ],
+ "query-csv-and-parquet-with-duckdb": [
+  "sql on csv",
+  "query parquet locally"
+ ],
+ "query-geospatial-data-with-postgis": [
+  "stores near me query",
+  "radius search",
+  "distance coordinates"
+ ],
+ "query-postgres-jsonb-efficiently": [
+  "query json column"
+ ],
+ "re-glue-a-wobbly-wooden-chair-mortise-and-tenon-joint": [
+  "wobbly chair",
+  "loose chair leg",
+  "wood glue joint"
+ ],
+ "re-grout-cracked-bathroom-tile-joints-cleanly": [
+  "redo tile grout",
+  "crumbling grout",
+  "black grout"
+ ],
+ "re-pot-root-bound-houseplants-without-shock": [
+  "repot plant",
+  "roots coming out bottom",
+  "pot too small"
+ ],
+ "re-tension-a-sagging-roller-blind-spring-mechanism": [
+  "roller blind go",
+  "blind spring",
+  "sagging blind"
+ ],
+ "read-a-german-payslip-and-verify-deductions": [
+  "german payslip",
+  "lohnabrechnung",
+  "tax class",
+  "gross net germany"
+ ],
+ "read-a-topographic-map-and-set-magnetic-declination-on-a-compass": [
+  "map and compass",
+  "read hiking map",
+  "declination",
+  "navigate without gps"
+ ],
+ "read-and-summarize-dense-nonfiction-books": [
+  "get through textbook",
+  "understand hard book",
+  "book notes"
+ ],
+ "read-laundry-care-labels": [
+  "laundry tag meaning",
+  "dryer symbol",
+  "iron symbol"
+ ],
+ "read-nonfiction-critically": [
+  "read critically",
+  "evaluate argument",
+  "author bias"
+ ],
+ "read-nutrition-labels-and-ingredients": [
+  "nutrition facts",
+  "ingredient list",
+  "hidden sugar",
+  "per 100 g"
+ ],
+ "read-payslips": [
+  "understand payslip",
+  "what is deducted salary",
+  "net pay lower"
+ ],
+ "read-spreadsheet-files-safely": [
+  "parse xlsx",
+  "import excel in code",
+  "wrong dates xlsx",
+  "openpyxl"
+ ],
+ "read-utility-and-service-charge-bills": [
+  "service charge statement",
+  "utility settlement tenant",
+  "extra payment heating costs"
+ ],
+ "rebalance-a-multi-asset-index-portfolio-with-cash-flows": [
+  "rebalance portfolio",
+  "etf allocation",
+  "too much in stocks",
+  "world etf drift"
+ ],
+ "rebook-a-missed-airline-connection-on-a-single-ticket": [
+  "missed connecting flight",
+  "airline rebook",
+  "missed connection hotel"
+ ],
+ "recognize-anaphylaxis-and-use-an-epinephrine-auto-injector": [
+  "allergic shock",
+  "bee sting cannot breathe",
+  "throat swelling",
+  "severe allergic reaction"
+ ],
+ "recognize-hypothermia-stages-and-rewarm-safely": [
+  "hypothermia",
+  "fell in cold water",
+  "shivering badly",
+  "warm up frozen person"
+ ],
+ "recognize-phishing-messages": [
+  "phishing email",
+  "is this email real",
+  "scam sms",
+  "suspicious link",
+  "fake bank message"
+ ],
+ "recognize-stroke-signs-and-act-fast": [
+  "stroke",
+  "face drooping",
+  "slurred speech",
+  "sudden arm weakness",
+  "one side numb"
+ ],
+ "reconcile-multi-currency-expense-sheets-for-reimbursement": [
+  "travel expenses foreign currency",
+  "expense report exchange rate",
+  "convert receipts"
+ ],
+ "reconcile-petty-cash-vouchers-at-month-end-close": [
+  "petty cash",
+  "cash box difference",
+  "cash count month end"
+ ],
+ "reconcile-small-business-bank-statements-monthly": [
+  "match bank transactions invoices",
+  "monthly closing small business",
+  "bank reconciliation"
+ ],
+ "record-clean-lavalier-interviews-without-clothing-rustle": [
+  "clip on mic rustling",
+  "hide microphone shirt"
+ ],
+ "record-clean-screen-demos": [
+  "record screen",
+  "software walkthrough video",
+  "obs recording"
+ ],
+ "record-clean-spoken-audio-in-a-home-room": [
+  "record voice at home",
+  "echo voice recording",
+  "voiceover",
+  "mic distance"
+ ],
+ "record-smooth-smartphone-b-roll-with-locked-exposure": [
+  "shaky phone video",
+  "b-roll",
+  "lock exposure phone"
+ ],
+ "record-talking-head-videos": [
+  "film myself talking",
+  "video of me speaking",
+  "camera framing",
+  "look into lens"
+ ],
+ "redact-secrets-and-pii-in-logs": [
+  "passwords in logs",
+  "mask tokens log",
+  "personal data in logs"
+ ],
+ "redact-sensitive-data-in-pdfs": [
+  "redact pdf",
+  "black out text pdf",
+  "hide personal data pdf"
+ ],
+ "reduce-cumulative-layout-shift": [
+  "layout shift",
+  "content moves while loading",
+  "page jumps"
+ ],
+ "reduce-home-heating-and-electricity-waste": [
+  "lower heating costs",
+  "use less electricity",
+  "save on heating",
+  "energy bill too high"
+ ],
+ "reduce-jet-lag": [
+  "jet lag",
+  "time difference sleep",
+  "long haul flight tired"
+ ],
+ "reduce-rust-compile-times": [
+  "rust compile slow",
+  "cargo build takes forever",
+  "faster linker"
+ ],
+ "reduce-subscription-churn": [
+  "customers cancel",
+  "churn",
+  "retention subscription"
+ ],
+ "register-a-change-of-name-across-id-banks-and-contracts": [
+  "change name after marriage",
+  "new surname bank id",
+  "name change documents"
+ ],
+ "register-a-change-of-vehicle-address-and-insurance": [
+  "update car registration address",
+  "moved car papers"
+ ],
+ "register-a-creative-work-for-copyright-deposit-protection": [
+  "prove authorship",
+  "copyright registration",
+  "protect my book",
+  "protect my song"
+ ],
+ "register-a-new-address-in-germany": [
+  "register address germany",
+  "anmeldung",
+  "buergeramt appointment",
+  "landlord confirmation"
+ ],
+ "register-a-vehicle-and-transfer-plates": [
+  "register car",
+  "license plates",
+  "transfer car ownership",
+  "import car registration"
+ ],
+ "register-as-job-seeking-with-the-german-employment-agency": [
+  "register unemployed germany",
+  "arbeitsagentur",
+  "contract ending job seeker",
+  "unemployment benefit deadline"
+ ],
+ "rehydrate-dried-mushrooms-and-use-their-broth-cleanly": [
+  "soak dried mushrooms",
+  "porcini soaking",
+  "mushroom water"
+ ],
+ "reindex-search-without-downtime": [
+  "change elasticsearch mapping",
+  "rebuild index",
+  "alias switch"
+ ],
+ "relieve-benign-positional-vertigo-with-epley-maneuver-guidance": [
+  "vertigo",
+  "epley",
+  "dizzy when lying down",
+  "room spinning"
+ ],
+ "reload-kubernetes-config-and-secrets": [
+  "configmap not updating",
+  "pod uses old secret",
+  "restart on config change"
+ ],
+ "remove-background-hum-and-plosives-from-podcast-recordings": [
+  "remove hum audio",
+  "podcast noise",
+  "clean voice track",
+  "popping p"
+ ],
+ "remove-heat-rings-and-water-stains-from-wood-furniture": [
+  "water ring table",
+  "hot cup mark wood",
+  "white stain wood"
+ ],
+ "remove-mineral-scale-from-faucet-aerators-and-showerheads": [
+  "descale shower head",
+  "clogged aerator",
+  "faucet sprays sideways",
+  "low pressure tap"
+ ],
+ "remove-room-echo-with-low-cost-acoustic-treatment": [
+  "room echo",
+  "acoustic panels",
+  "hollow sound calls"
+ ],
+ "remove-stickers-and-adhesive-residue-from-glass-and-plastic": [
+  "remove sticker",
+  "glue residue",
+  "label off jar",
+  "sticky tape marks"
+ ],
+ "rename-database-columns-with-expand-and-contract-migrations": [
+  "rename column production",
+  "change column type without downtime"
+ ],
+ "render-crispy-poultry-skin-by-dry-brining-uncovered-overnight": [
+  "crispy skin chicken",
+  "dry brine",
+  "crackling duck skin"
+ ],
+ "render-duck-or-bacon-fat-cleanly-for-cooking": [
+  "render fat",
+  "duck fat",
+  "bacon grease",
+  "save drippings"
+ ],
+ "render-html-to-pdf-with-headless-chrome": [
+  "html to pdf",
+  "generate invoice pdf",
+  "page break print css"
+ ],
+ "rent-cars-abroad": [
+  "rent a car abroad",
+  "excess insurance rental",
+  "collision damage waiver",
+  "hire car"
+ ],
+ "repair-buttons-hems-and-small-tears-in-clothing": [
+  "sew on button",
+  "seam open",
+  "hole in trousers",
+  "mend clothes",
+  "loose hem"
+ ],
+ "repair-loose-cabinet-hinges-and-drawer-slides": [
+  "cabinet door sagging",
+  "hinge screw stripped",
+  "drawer sticks",
+  "cupboard door"
+ ],
+ "repair-small-holes-in-drywall-and-plaster": [
+  "hole in drywall",
+  "fill wall hole",
+  "dent plaster",
+  "patch wall"
+ ],
+ "replace-a-broken-bike-spoke-or-true-a-wobbly-wheel": [
+  "broken spoke",
+  "wheel wobbles",
+  "true wheel",
+  "buckled rim"
+ ],
+ "replace-a-broken-roller-shutter-strap-gurtwickler": [
+  "roller shutter strap broken",
+  "shutter belt",
+  "shutter stuck"
+ ],
+ "replace-a-standard-euro-profile-cylinder-door-lock": [
+  "change door lock",
+  "replace lock cylinder",
+  "lost keys lock",
+  "measure cylinder"
+ ],
+ "replace-a-toilet-flapper-or-fill-valve-safely": [
+  "toilet runs constantly",
+  "toilet flapper",
+  "phantom flush",
+  "slow refill toilet"
+ ],
+ "replace-silicone-sealant-around-baths-and-showers": [
+  "replace silicone",
+  "moldy caulk",
+  "bathtub seal",
+  "recaulk shower"
+ ],
+ "replace-text-across-codebases-safely": [
+  "find and replace many files",
+  "rename across project",
+  "bulk replace"
+ ],
+ "report-percentages-correctly": [
+  "percentage points",
+  "percent change",
+  "relative or absolute increase",
+  "wrong percent"
+ ],
+ "repot-a-rootbound-indoor-plant-without-transplant-shock": [
+  "bigger pot plant",
+  "houseplant roots circling",
+  "when to repot"
+ ],
+ "repot-phalaenopsis-orchids-into-coarse-pine-bark": [
+  "orchid rotten roots",
+  "orchid bark",
+  "moth orchid new pot"
+ ],
+ "repressurize-a-sealed-combi-boiler-heating-system": [
+  "boiler pressure low",
+  "refill heating system",
+  "combi boiler pressure"
+ ],
+ "request-a-certified-copy-or-apostille-of-documents": [
+  "certified copy",
+  "notarized copy",
+  "authenticate document"
+ ],
+ "request-a-german-pension-account-clarification": [
+  "pension record gaps",
+  "kontenklaerung",
+  "missing years pension"
+ ],
+ "request-a-german-qualified-employment-reference-arbeitszeugnis": [
+  "german reference letter",
+  "employer certificate"
+ ],
+ "request-a-schufa-free-data-copy": [
+  "schufa free",
+  "german credit report",
+  "credit file copy"
+ ],
+ "request-official-records-and-certificates": [
+  "police clearance certificate",
+  "order birth certificate",
+  "land register extract",
+  "criminal record check"
+ ],
+ "rerun-etl-jobs-safely": [
+  "etl duplicates",
+  "rerun failed job",
+  "dbt incremental",
+  "idempotent pipeline"
+ ],
+ "reseal-a-bathtub-or-shower-with-silicone": [
+  "caulk bathtub",
+  "remove old silicone",
+  "smooth silicone",
+  "shower tray gap"
+ ],
+ "reserve-european-intercity-sleeper-berths-and-seat-supplements": [
+  "night train",
+  "sleeper cabin",
+  "interrail seat reservation"
+ ],
+ "reset-tripped-circuit-breakers-and-rcds": [
+  "breaker tripped",
+  "no power in room",
+  "fuse box",
+  "rcd trips"
+ ],
+ "resolve-cli-tools-reliably-under-minimal-path": [
+  "path in systemd",
+  "works shell cron",
+  "wrong binary picked"
+ ],
+ "resolve-esm-and-commonjs-interop": [
+  "import vs require",
+  "commonjs esm"
+ ],
+ "resolve-git-merge-conflicts-safely": [
+  "merge conflict",
+  "rebase conflict",
+  "both modified"
+ ],
+ "respond-to-a-febrile-seizure-in-an-infant-or-toddler": [
+  "febrile seizure",
+  "child shaking fever",
+  "baby convulsion",
+  "toddler fit fever"
+ ],
+ "respond-to-a-negative-online-customer-review-constructively": [
+  "reply to bad review",
+  "one star review",
+  "angry google review"
+ ],
+ "respond-to-choking-in-adults-and-children": [
+  "choking",
+  "heimlich",
+  "child swallowed something",
+  "food stuck throat",
+  "back blows"
+ ],
+ "restore-tarnished-sterling-silver-flatware-without-abrasives": [
+  "clean silver",
+  "tarnished cutlery",
+  "black silver spoons"
+ ],
+ "restrict-traffic-with-network-policies": [
+  "isolate namespaces",
+  "block pod traffic",
+  "default deny"
+ ],
+ "restring-a-broken-beaded-necklace-with-crimp-beads": [
+  "broken pearl necklace",
+  "restring beads",
+  "crimp beads"
+ ],
+ "return-online-purchases-smoothly": [
+  "return online order",
+  "right of withdrawal",
+  "send back parcel",
+  "14 day return"
+ ],
+ "review-a-gym-or-club-membership-auto-renewal": [
+  "gym contract",
+  "membership renews automatically",
+  "get out of gym",
+  "cancel sports club"
+ ],
+ "review-and-redline-commercial-contracts": [
+  "review service agreement",
+  "liability clause",
+  "contract before signing",
+  "msa redline"
+ ],
+ "review-official-government-forms": [
+  "check government form",
+  "filled in form mistakes",
+  "application form review"
+ ],
+ "review-pull-requests": [
+  "review merge request",
+  "comment on code",
+  "look review"
+ ],
+ "rewrite-git-history-safely": [
+  "amend old commit",
+  "clean history",
+  "remove file from git history"
+ ],
+ "roast-nuts-and-seeds-without-scorching": [
+  "toast nuts",
+  "roast almonds",
+  "pumpkin seeds oven",
+  "burnt nuts"
+ ],
+ "roast-whole-spices-and-grind-fresh-masala-blends": [
+  "toast spices",
+  "make garam masala",
+  "curry powder blend"
+ ],
+ "rotate-logs-with-logrotate": [
+  "logrotate rule",
+  "compress logs",
+  "rotate daily",
+  "log file huge"
+ ],
+ "route-traffic-with-kubernetes-ingress": [
+  "set up ingress",
+  "domain to service kubernetes",
+  "cert manager ingress"
+ ],
+ "run-a-daily-workday-shutdown-ritual-for-focus": [
+  "switch off after work",
+  "end of day routine",
+  "thinking about work at night"
+ ],
+ "run-a-discovery-call-with-a-new-freelance-client": [
+  "first call client",
+  "discovery call",
+  "qualify lead"
+ ],
+ "run-a-pre-mortem-workshop-before-a-major-project-launch": [
+  "imagine failure",
+  "before launch risks"
+ ],
+ "run-a-silent-auction-bid-sheet-for-charity-fundraisers": [
+  "silent auction",
+  "charity auction",
+  "bid sheet"
+ ],
+ "run-a-structured-blameless-postmortem-for-non-engineering-teams": [
+  "event went wrong review",
+  "campaign failed lessons",
+  "non technical postmortem"
+ ],
+ "run-a-structured-book-club-discussion": [
+  "book club",
+  "discussion questions book",
+  "reading circle"
+ ],
+ "run-a-structured-silent-brainstorming-session": [
+  "silent idea generation",
+  "introverts brainstorm"
+ ],
+ "run-a-thirty-minute-informational-coffee-chat-with-mentors": [
+  "coffee chat",
+  "informational interview",
+  "ask someone about their job"
+ ],
+ "run-a-weekly-inbox-and-task-review-in-30-minutes": [
+  "weekly inbox clean",
+  "end of week reset",
+  "inbox zero"
+ ],
+ "run-apps-as-windows-services": [
+  "run program in background windows",
+  "service fails to start",
+  "start with windows"
+ ],
+ "run-asynchronous-team-updates": [
+  "replace status meeting",
+  "written standup",
+  "async standup",
+  "team across time zones"
+ ],
+ "run-customer-interviews": [
+  "talk to users",
+  "customer interview",
+  "interview guide",
+  "understand customer problem"
+ ],
+ "run-ef-core-migrations-in-production": [
+  "ef core migration production",
+  "idempotent script"
+ ],
+ "run-effective-meetings": [
+  "better meetings",
+  "meeting without outcome",
+  "run a meeting",
+  "too many meetings"
+ ],
+ "run-effective-one-on-one-check-ins": [
+  "one on one meeting",
+  "one to one agenda",
+  "talk with direct report"
+ ],
+ "run-large-data-backfills-safely": [
+  "update millions of rows",
+  "batch update big table",
+  "backfill column production"
+ ],
+ "run-mail-merge": [
+  "mail merge",
+  "print address labels",
+  "personalized letters",
+  "envelopes from list"
+ ],
+ "run-mutation-testing": [
+  "do my tests catch bugs",
+  "weak assertions"
+ ],
+ "run-openapi-contract-testing": [
+  "api does not match spec",
+  "contract test"
+ ],
+ "run-personal-kanban-boards": [
+  "kanban board",
+  "trello columns",
+  "limit work in progress"
+ ],
+ "run-post-project-retrospectives-and-lessons-learned": [
+  "project closing",
+  "what went well"
+ ],
+ "run-python-cpu-work-in-parallel": [
+  "python use all cores",
+  "speed up python loop",
+  "processpoolexecutor"
+ ],
+ "run-root-cause-analysis-with-five-whys-and-fishbone": [
+  "root cause",
+  "five whys",
+  "fishbone",
+  "problem keeps coming back"
+ ],
+ "run-safe-postgresql-schema-migrations": [
+  "add column production postgres",
+  "migration locks table",
+  "create index concurrently"
+ ],
+ "run-scheduled-jobs-safely": [
+  "nightly job",
+  "cron did not run",
+  "job runs on every replica",
+  "dst cron"
+ ],
+ "run-stateful-workloads-on-kubernetes": [
+  "database in kubernetes",
+  "persistent volume claim"
+ ],
+ "run-subprocesses-safely-in-python": [
+  "run command from python",
+  "shell true danger",
+  "capture output"
+ ],
+ "run-swot-analysis": [
+  "strengths weaknesses",
+  "opportunities threats"
+ ],
+ "run-systematic-literature-searches": [
+  "literature search",
+  "find studies"
+ ],
+ "run-team-retrospectives": [
+  "retrospective",
+  "improve team sprint"
+ ],
+ "run-usability-tests": [
+  "users get stuck",
+  "test prototype with people"
+ ],
+ "run-vendor-and-procurement-evaluations": [
+  "choose vendor",
+  "rfp",
+  "compare suppliers",
+  "software selection"
+ ],
+ "run-weekly-reviews": [
+  "weekly review",
+  "lost track of tasks"
+ ],
+ "run-weighted-decision-matrices": [
+  "make a decision",
+  "pros and cons",
+  "decision matrix",
+  "choose between options"
+ ],
+ "sample-traces-cost-effectively": [
+  "too many traces",
+  "tracing expensive",
+  "head sampling"
+ ],
+ "sanitize-untrusted-html-with-dompurify-and-allowlists": [
+  "render user html",
+  "safe markdown",
+  "rich text comments"
+ ],
+ "save-household-energy": [
+  "save energy",
+  "find power hogs",
+  "save hot water",
+  "cut electricity costs"
+ ],
+ "scald-and-temper-egg-yolks-for-custard-bases-without-curdling": [
+  "vanilla custard",
+  "egg curdles",
+  "creme anglaise",
+  "pastry cream",
+  "ice cream base"
+ ],
+ "scan-35mm-film-negatives-with-a-macro-digital-camera": [
+  "camera scan negatives",
+  "film strips digital",
+  "macro lens film"
+ ],
+ "schedule-jobs-with-systemd-timers": [
+  "replace cron",
+  "missed run catch up"
+ ],
+ "scope-cloud-iam-least-privilege": [
+  "restrict aws permissions",
+  "iam policy too broad",
+  "least privilege cloud"
+ ],
+ "scope-kubernetes-rbac": [
+  "serviceaccount permissions",
+  "cluster-admin"
+ ],
+ "screen-product-photos-with-a-contact-sheet": [
+  "product pictures side by side",
+  "shortlist products",
+  "compare shop photos"
+ ],
+ "script-short-videos": [
+  "reel script",
+  "tiktok script",
+  "short video text",
+  "hook first seconds"
+ ],
+ "search-code-fast-with-ripgrep-and-fd": [
+  "search code",
+  "find text in files",
+  "faster grep"
+ ],
+ "secure-electron-apps": [
+  "electron security",
+  "context isolation"
+ ],
+ "secure-file-download-responses": [
+  "safe file download",
+  "filename umlauts",
+  "download opens in browser"
+ ],
+ "secure-luggage-and-bicycles-on-a-car-roof-rack-safely": [
+  "load roof box",
+  "roof rack weight",
+  "bike on car"
+ ],
+ "secure-personal-online-accounts": [
+  "password manager",
+  "protect accounts",
+  "turn on two factor",
+  "same password everywhere"
+ ],
+ "secure-s3-buckets-and-presigned-urls": [
+  "public s3 bucket",
+  "temporary download link"
+ ],
+ "secure-websocket-connections": [
+  "secure websocket",
+  "check origin"
+ ],
+ "segment-citrus-fruit-into-membrane-free-supremes": [
+  "orange segments",
+  "cut citrus without skin"
+ ],
+ "sell-a-used-car-privately-and-safely": [
+  "sell my car privately",
+  "car sale contract",
+  "buyer test drive"
+ ],
+ "sell-used-items-online-safely": [
+  "sell on marketplace",
+  "avoid scam selling",
+  "price second hand"
+ ],
+ "send-transactional-email-reliably": [
+  "password reset email not arriving",
+  "send emails from app",
+  "esp"
+ ],
+ "serve-http-range-requests": [
+  "video seeking",
+  "resume download",
+  "range header"
+ ],
+ "serve-local-text-files-with-explicit-mime-types": [
+  "file downloads instead of showing",
+  "mime type local"
+ ],
+ "serve-ml-models-in-production": [
+  "deploy model",
+  "ml api",
+  "model serving"
+ ],
+ "serve-responsive-images-efficiently": [
+  "images too big on phone",
+  "lazy load images"
+ ],
+ "serve-server-sent-events": [
+  "stream tokens"
+ ],
+ "set-camera-white-balance-for-mixed-light": [
+  "orange indoor photos",
+  "white balance camera",
+  "mixed lighting"
+ ],
+ "set-container-resource-limits": [
+  "memory limit pod",
+  "cpu throttling"
+ ],
+ "set-go-http-server-timeouts": [
+  "go http server timeout"
+ ],
+ "set-grpc-deadlines-and-retries": [
+  "grpc call hangs"
+ ],
+ "set-linux-file-permissions": [
+  "group permissions"
+ ],
+ "set-security-response-headers": [
+  "nosniff"
+ ],
+ "set-up-a-client-onboarding-questionnaire-and-kickoff-pack": [
+  "new client onboarding",
+  "client questionnaire",
+  "kickoff agency"
+ ],
+ "set-up-a-german-freistellungsauftrag-for-investment-accounts": [
+  "tax free interest germany",
+  "savings allowance germany",
+  "capital gains tax germany"
+ ],
+ "set-up-a-german-healthcare-proxy-and-living-will": [
+  "living will germany",
+  "patientenverfuegung",
+  "decides coma"
+ ],
+ "set-up-a-privacy-first-local-smart-home": [
+  "smart home without cloud",
+  "automate lights",
+  "local home automation"
+ ],
+ "set-up-a-simple-cash-register-float-for-pop-up-stalls": [
+  "change float market stall",
+  "cash box fair",
+  "craft fair money"
+ ],
+ "set-up-a-two-envelope-receipt-system-for-reimbursements": [
+  "receipts for reimbursement",
+  "track expenses employer",
+  "medical receipts insurer"
+ ],
+ "set-up-an-ergonomic-sitting-and-standing-desk": [
+  "standing desk",
+  "sit stand desk",
+  "desk height"
+ ],
+ "set-up-content-security-policy-with-hashes-or-nonces": [
+  "set up csp",
+  "remove unsafe-inline",
+  "nonce script",
+  "strict-dynamic"
+ ],
+ "set-up-ergonomic-workstation": [
+  "back pain office",
+  "monitor height",
+  "adjust office chair",
+  "wrist pain mouse"
+ ],
+ "set-up-haproxy-graceful-drain-and-backend-probing": [
+  "haproxy drain",
+  "haproxy health check",
+  "take server out of rotation"
+ ],
+ "set-up-mail-filter-rules-to-triage-newsletters-and-alerts": [
+  "outlook rule",
+  "auto sort newsletters",
+  "sieve"
+ ],
+ "set-up-pre-commit-hooks": [
+  "format before commit",
+  "block secrets commit"
+ ],
+ "set-up-redis-sorted-set-delayed-job-scheduling": [
+  "delayed job redis",
+  "run later redis"
+ ],
+ "set-up-small-business-bookkeeping-workflow": [
+  "bookkeeping freelancer",
+  "monthly accounting",
+  "business account",
+  "track income expenses"
+ ],
+ "set-up-systemd-socket-activation-and-watchdog-restarts": [
+  "port 80 without root",
+  "sd_notify"
+ ],
+ "set-up-travel-esims-and-disable-expensive-roaming-charges": [
+  "esim travel",
+  "avoid roaming charges",
+  "mobile data abroad"
+ ],
+ "sew-a-missing-button-and-mend-a-split-seam": [
+  "sew shirt button",
+  "coat button fell off",
+  "ripped seam"
+ ],
+ "sharpen-and-hone-kitchen-knives-on-a-whetstone": [
+  "sharpen kitchen knife",
+  "dull knife",
+  "honing steel",
+  "whetstone angle"
+ ],
+ "sharpen-fabric-shears-and-pruning-secateurs-cleanly": [
+  "sharpen pruning shears",
+  "dull scissors"
+ ],
+ "sharpen-woodworking-bench-chisels-on-waterstones": [
+  "sharpen chisel",
+  "chisel nicks"
+ ],
+ "shield-dog-paws-from-deicing-salt-and-hot-asphalt": [
+  "dog paws salt",
+  "hot pavement dog",
+  "paw balm",
+  "dog boots"
+ ],
+ "ship-mobile-app-releases-safely": [
+  "release app update",
+  "halt bad release",
+  "force update"
+ ],
+ "shoot-long-exposure-waterfalls-with-neutral-density-filters": [
+  "waterfall photo",
+  "long exposure",
+  "silky water"
+ ],
+ "shoot-sharp-handheld-low-light-photos-without-flash": [
+  "blurry photos indoors",
+  "low light camera settings",
+  "noisy photos night"
+ ],
+ "shuck-fresh-oysters-with-a-stiff-knife-and-towel": [
+  "open oysters",
+  "oyster knife"
+ ],
+ "shut-off-main-water-gas-and-breaker-valves-in-a-home-emergency": [
+  "turn off main water",
+  "smell gas",
+  "shut gas valve",
+  "main breaker"
+ ],
+ "sign-and-verify-git-commits-with-ssh-keys": [
+  "sign commits",
+  "verified badge github",
+  "ssh commit signing"
+ ],
+ "silence-creaking-hardwood-floorboards-from-above": [
+  "squeaky floor",
+  "creaking floorboards",
+  "floor noise step"
+ ],
+ "size-database-connection-pools": [
+  "how many db connections",
+  "calculate pool size",
+  "serverless connections"
+ ],
+ "spatchcock-a-whole-chicken-for-even-roasting": [
+  "roast whole chicken",
+  "dry chicken breast",
+  "butterfly chicken"
+ ],
+ "speed-up-slow-ci-pipelines": [
+  "slow pipeline",
+  "speed up ci",
+  "parallel tests ci",
+  "build takes 40 minutes"
+ ],
+ "splint-a-suspected-forearm-fracture-while-awaiting-ems": [
+  "broken arm",
+  "broken wrist",
+  "improvised splint",
+  "immobilize fracture"
+ ],
+ "split-javascript-bundles": [
+  "javascript bundle too big",
+  "lazy load routes",
+  "first load js"
+ ],
+ "split-shared-vacation-expenses-fairly-among-group-travelers": [
+  "split trip costs",
+  "settle up friends",
+  "who owes whom"
+ ],
+ "split-text-into-columns": [
+  "split first last name",
+  "separate address columns",
+  "text to columns"
+ ],
+ "spot-and-respond-to-a-bank-chargeback-or-fraud": [
+  "unknown card charge",
+  "card fraud",
+  "charged twice",
+  "stolen card number"
+ ],
+ "spot-fake-reviews": [
+  "fake reviews",
+  "are these reviews real",
+  "suspicious five stars"
+ ],
+ "spread-pods-across-nodes-and-zones": [
+  "pods on different nodes",
+  "all pods on one node",
+  "zone outage"
+ ],
+ "stabilize-a-sprained-thumb-with-figure-eight-taping": [
+  "tape thumb",
+  "thumb sprain",
+  "jammed thumb"
+ ],
+ "standardize-iso-8601-file-naming-across-project-archives": [
+  "file naming convention",
+  "date in filename",
+  "final_v2 mess",
+  "consistent file names"
+ ],
+ "start-vegetable-seedlings-indoors-without-leggy-stems": [
+  "start tomatoes indoors",
+  "leggy seedlings",
+  "seed starting windowsill"
+ ],
+ "steam-fluffy-long-grain-and-short-grain-rice-consistently": [
+  "sticky rice problem",
+  "cook rice",
+  "fluffy basmati",
+  "rice water ratio"
+ ],
+ "steep-loose-leaf-green-and-oolong-tea-without-bitterness": [
+  "bitter green tea",
+  "tea temperature",
+  "steep time"
+ ],
+ "sterilize-baby-feeding-bottles-and-pacifiers-thoroughly": [
+  "sterilize baby bottles",
+  "clean pacifier",
+  "bottle hygiene newborn"
+ ],
+ "stick-to-physical-therapy-and-rehab-routines": [
+  "do physio exercises",
+  "rehab at home",
+  "keep up exercises injury"
+ ],
+ "store-and-format-telephone-numbers": [
+  "validate phone number",
+  "country code",
+  "phone format database"
+ ],
+ "store-food-safely-and-reduce-waste": [
+  "organize fridge",
+  "expired best before",
+  "food waste",
+  "still safe eat"
+ ],
+ "store-fresh-herbs-and-produce-to-last-longer": [
+  "keep lettuce fresh",
+  "store herbs",
+  "berries mold",
+  "vegetables wilt"
+ ],
+ "store-large-files-with-git-lfs": [
+  "large files git",
+  "repo too big",
+  "binary assets"
+ ],
+ "store-winter-clothing-and-wool-against-moths": [
+  "store winter coat",
+  "protect wool moths",
+  "store sweaters"
+ ],
+ "stratify-hardy-perennial-seeds-cold-in-a-refrigerator": [
+  "cold stratification",
+  "seeds in fridge",
+  "seeds do not germinate"
+ ],
+ "stream-large-http-responses": [
+  "large export memory",
+  "stream response",
+  "chunked transfer"
+ ],
+ "stream-unbuffered-cli-progress": [
+  "output delayed in pipe",
+  "progress bar missing",
+  "line buffering"
+ ],
+ "stretch-a-primed-cotton-canvas-over-wooden-bars": [
+  "stretch canvas",
+  "canvas frame",
+  "loose canvas"
+ ],
+ "stretch-for-mobility": [
+  "stretching",
+  "become flexible",
+  "warm up",
+  "stretch routine"
+ ],
+ "stretch-tight-hip-flexors-and-thoracic-spine-after-desk-hours": [
+  "tight hips sitting",
+  "stiff back after work",
+  "desk stretches"
+ ],
+ "strip-and-refinish-scratched-solid-hardwood-tabletops": [
+  "sand table top",
+  "scratched wooden table",
+  "refinish table"
+ ],
+ "strip-and-repaint-wooden-window-frames": [
+  "paint window frames",
+  "peeling paint window",
+  "wooden windows"
+ ],
+ "structure-a-30-60-90-day-plan-for-a-new-role": [
+  "first 90 days new job",
+  "plan for new role",
+  "new manager start"
+ ],
+ "structure-a-safe-return-to-running-after-a-break": [
+  "run again after break",
+  "back to running after illness",
+  "return after injury"
+ ],
+ "structure-a-shared-team-folder-taxonomy": [
+  "team folder structure",
+  "messy shared drive",
+  "sharepoint folders"
+ ],
+ "structure-long-form-books-and-guides": [
+  "write a book",
+  "nonfiction outline",
+  "plan chapters",
+  "write a guide"
+ ],
+ "structure-slide-decks": [
+  "presentation structure",
+  "storyline slides",
+  "too many slides"
+ ],
+ "study-for-multiple-choice-exams-effectively": [
+  "multiple choice test",
+  "certification exam study",
+  "elimination strategy"
+ ],
+ "submit-a-german-statutory-health-insurance-switch": [
+  "switch health insurer germany",
+  "krankenkasse wechsel",
+  "additional contribution increase"
+ ],
+ "summarize-books": [
+  "book summary",
+  "key ideas of a book",
+  "summarize nonfiction"
+ ],
+ "summarize-with-sumifs-and-countifs": [
+  "sumifs",
+  "sum with condition",
+  "countif",
+  "sales per month excel"
+ ],
+ "support-universal-links-and-app-links": [
+  "link opens app"
+ ],
+ "swap-streaking-windshield-wiper-blades-cleanly": [
+  "replace wiper blades",
+  "wipers streak",
+  "windshield smears"
+ ],
+ "sync-external-audio-tracks-with-camera-video-using-clap-slates": [
+  "sync audio and video",
+  "clapperboard",
+  "separate audio recorder"
+ ],
+ "sync-files-with-rsync-safely": [
+  "mirror folder",
+  "copy directory to server"
+ ],
+ "sync-search-synonyms-when-expanding-a-corpus": [
+  "maintain search synonyms",
+  "search worse after adding documents"
+ ],
+ "synthesize-literature-with-a-structured-evidence-matrix": [
+  "literature review",
+  "compare studies table",
+  "evidence matrix"
+ ],
+ "synthesize-multi-source-research-notes": [
+  "combine sources",
+  "summarize many articles",
+  "merge research notes"
+ ],
+ "take-cornell-notes": [
+  "lecture notes",
+  "note taking method",
+  "cue column"
+ ],
+ "take-linked-notes": [
+  "connect notes",
+  "second brain"
+ ],
+ "tame-plosive-pops-and-sibilance-in-vocal-recordings": [
+  "harsh s sounds",
+  "popping mic",
+  "pop filter",
+  "de-esser"
+ ],
+ "temper-couverture-chocolate-reliably": [
+  "temper chocolate",
+  "chocolate white streaks",
+  "pralines",
+  "couverture"
+ ],
+ "test-and-maintain-smoke-and-carbon-monoxide-detectors": [
+  "smoke detector chirping",
+  "change smoke alarm battery",
+  "test co detector"
+ ],
+ "test-aspnetcore-apis-with-webapplicationfactory": [
+  "integration test asp.net",
+  "api test c#"
+ ],
+ "test-async-code-reliably": [
+  "async test hangs",
+  "test passes without assert"
+ ],
+ "test-database-concurrency-and-deadlocks": [
+  "test concurrent transactions",
+  "test lost update",
+  "double spend test"
+ ],
+ "test-garden-soil-ph-and-amend-acidic-or-alkaline-beds": [
+  "soil ph test",
+  "acidic soil",
+  "lime garden",
+  "blueberries soil"
+ ],
+ "test-webhook-consumers-for-duplicates-and-reordering": [
+  "test duplicate webhook",
+  "test idempotent worker",
+  "out of order message test"
+ ],
+ "tether-a-mirrorless-camera-for-studio-still-life-shoots": [
+  "camera to laptop",
+  "tethered shooting",
+  "studio live view"
+ ],
+ "thaw-frozen-meat-and-seafood-safely-without-bacterial-growth": [
+  "defrost meat",
+  "thaw chicken",
+  "thaw fish",
+  "defrost in fridge"
+ ],
+ "tow-a-utility-trailer-with-balanced-tongue-weight": [
+  "tow a trailer",
+  "tongue weight",
+  "trailer sway",
+  "load trailer"
+ ],
+ "trace-system-calls-and-file-access-with-strace": [
+  "program cannot find file linux",
+  "syscalls"
+ ],
+ "track-application-errors": [
+  "collect javascript errors",
+  "frontend errors production"
+ ],
+ "track-changes-and-merge-document-edits": [
+  "track changes word",
+  "merge comments",
+  "several reviewers document"
+ ],
+ "track-personal-expenses": [
+  "track spending",
+  "where does my money go",
+  "expense app"
+ ],
+ "train-a-dog-to-walk-on-a-loose-leash": [
+  "dog pulls leash",
+  "leash training",
+  "puppy walk"
+ ],
+ "train-climbing-roses-horizontally-for-more-blooms": [
+  "climbing rose blooms on top",
+  "tie climbing rose",
+  "rose trellis"
+ ],
+ "transcribe-voice-memos-into-timestamped-interview-minutes": [
+  "transcribe voice memo",
+  "interview transcript",
+  "audio to text",
+  "speaker labels"
+ ],
+ "treat-a-minor-cut-or-scrape-safely": [
+  "small cut",
+  "scraped knee",
+  "cut finger",
+  "clean wound"
+ ],
+ "treat-minor-nosebleeds-and-recognize-emergency-red-flags": [
+  "nosebleed",
+  "nose bleeding",
+  "tilt head forward"
+ ],
+ "treat-sprains-and-strains-at-home": [
+  "sprained ankle",
+  "twisted ankle",
+  "pulled muscle",
+  "swollen foot"
+ ],
+ "triage-a-knocked-out-permanent-tooth-for-reimplantation": [
+  "tooth knocked out",
+  "lost tooth accident",
+  "tooth in milk"
+ ],
+ "triage-email-inbox": [
+  "too many emails",
+  "inbox overflowing",
+  "process email"
+ ],
+ "triage-tls-certificate-chain-and-sni-errors": [
+  "hostname mismatch",
+  "self signed certificate"
+ ],
+ "troubleshoot-a-tripped-gfci-or-rcd-outlet-safely": [
+  "gfci keeps tripping",
+  "bathroom outlet dead",
+  "rcd trips appliance"
+ ],
+ "troubleshoot-home-wi-fi-dead-zones-and-interference": [
+  "wifi weak",
+  "wifi drops",
+  "slow internet bedroom",
+  "router placement",
+  "wifi upstairs"
+ ],
+ "troubleshoot-washing-machine-and-dishwasher-faults": [
+  "washer error code",
+  "dishwasher not filling",
+  "washing machine leaks",
+  "dishwasher will not drain"
+ ],
+ "troubleshoot-windows-background-programs": [
+  "windows background app",
+  "keys not working in game",
+  "startup programs",
+  "app closes itself"
+ ],
+ "tune-nginx-upstream-keepalive-to-stop-port-exhaustion": [
+  "cannot assign requested address"
+ ],
+ "tune-postgres-autovacuum-and-bloat": [
+  "table bloat",
+  "dead tuples",
+  "wraparound"
+ ],
+ "tune-studio-monitor-placement-in-an-untreated-bedroom": [
+  "speaker placement desk",
+  "boomy bass",
+  "studio monitors position"
+ ],
+ "type-check-python-with-mypy-or-pyright": [
+  "python type checking"
+ ],
+ "understand-credit-reports-and-scores": [
+  "credit score",
+  "credit report",
+  "improve credit score",
+  "creditworthiness"
+ ],
+ "unstick-a-swollen-wooden-dresser-drawer-with-paraffin-wax": [
+  "stuck wooden drawer",
+  "drawer sticks humidity"
+ ],
+ "upgrade-postgres-major-versions": [
+  "upgrade postgres version",
+  "major version upgrade"
+ ],
+ "upload-large-files-resumably": [
+  "upload big files",
+  "resume upload"
+ ],
+ "use-a-metered-dose-asthma-inhaler-with-a-valved-spacer": [
+  "asthma inhaler",
+  "use inhaler correctly",
+  "spacer",
+  "puffer technique"
+ ],
+ "use-atomics-and-memory-ordering": [
+  "atomic variables"
+ ],
+ "use-authenticated-encryption-correctly": [
+  "encrypt data code",
+  "nonce reuse",
+  "encrypt database field"
+ ],
+ "use-conditional-formatting": [
+  "color cells automatically",
+  "conditional formatting",
+  "highlight rows excel"
+ ],
+ "use-curl-for-api-debugging": [
+  "test api terminal",
+  "show http headers",
+  "post request curl"
+ ],
+ "use-dotnet-dependency-injection-lifetimes": [
+  "dependency injection"
+ ],
+ "use-ebpf-bpftrace-one-liners-for-syscall-latency": [
+  "slow syscalls",
+  "latency histogram kernel"
+ ],
+ "use-etags-for-optimistic-concurrency": [
+  "412 precondition",
+  "two clients edit"
+ ],
+ "use-git-worktrees-for-parallel-branches": [
+  "several branches at once",
+  "hotfix without stash"
+ ],
+ "use-http-status-codes-consistently": [
+  "which status code",
+  "404 or 400",
+  "rest error codes",
+  "return 201"
+ ],
+ "use-java-virtual-threads-correctly": [
+  "blocking io java"
+ ],
+ "use-linux-cgroups-v2-to-cap-service-cpu-and-ram": [
+  "limit memory of service linux",
+  "cpu limit process"
+ ],
+ "use-materialized-views": [
+  "cache report query postgres"
+ ],
+ "use-nullable-reference-types-in-csharp": [
+  "avoid nullreferenceexception",
+  "nullable warnings"
+ ],
+ "use-redis-expiry-and-eviction-correctly": [
+  "redis full",
+  "redis keys disappear",
+  "eviction policy"
+ ],
+ "use-redis-streams-as-a-work-queue": [
+  "redis queue loses jobs"
+ ],
+ "use-spreadsheet-data-validation": [
+  "allow only certain values excel",
+  "dropdown excel",
+  "validate input spreadsheet"
+ ],
+ "use-sqlalchemy-sessions-correctly": [
+  "lazy load error"
+ ],
+ "use-sqlite-wal-mode-and-busy-timeout-for-concurrent-readers": [
+  "sqlite locked while reading"
+ ],
+ "use-ssh-securely-and-efficiently": [
+  "host key changed",
+  "port forwarding"
+ ],
+ "use-subresource-integrity-hashes-for-cdn-scripts": [
+  "tampered cdn file",
+  "integrity attribute",
+  "script hash"
+ ],
+ "use-tmux-for-persistent-sessions": [
+  "keep running after disconnect",
+  "screen session",
+  "detach terminal"
+ ],
+ "use-valgrind-memcheck-and-asan-for-c-heap-errors": [
+  "c memory error",
+  "find segfault",
+  "addresssanitizer",
+  "buffer overflow c"
+ ],
+ "use-workload-identity-instead-of-static-keys": [
+  "no cloud keys in ci",
+  "keyless auth"
+ ],
+ "validate-data-quality-in-pipelines": [
+  "wrong numbers dashboard",
+  "data quality checks",
+  "null values pipeline",
+  "schema drift"
+ ],
+ "validate-json-schemas-at-api-boundaries-with-clear-error-paths": [
+  "validate api input json schema",
+  "error path json"
+ ],
+ "validate-numeric-env-vars-in-shell-scripts": [
+  "check env var is number",
+  "invalid timeout value bash"
+ ],
+ "validate-openapi-schemas-against-live-responses": [
+  "openapi does not match response",
+  "api docs outdated"
+ ],
+ "validate-request-payloads-strictly": [
+  "input validation api",
+  "reject bad request"
+ ],
+ "verify-a-charity-registration-and-expense-ratio-before-donating": [
+  "is this charity legit",
+  "charity rating",
+  "donation scam",
+  "where does my donation go"
+ ],
+ "verify-a-contractors-license-and-liability-coverage": [
+  "check contractor license",
+  "insured contractor",
+  "hire builder safely"
+ ],
+ "verify-and-dispute-a-german-utility-ancillary-cost-bill": [
+  "nebenkostenabrechnung",
+  "dispute utility statement germany",
+  "landlord wants extra payment"
+ ],
+ "verify-backup-restores-with-automated-smoke-tests": [
+  "test backup",
+  "can we restore",
+  "backup useless",
+  "restore check"
+ ],
+ "verify-container-image-signatures-with-cosign": [
+  "sign image",
+  "verify container origin"
+ ],
+ "verify-downloads-with-checksums-and-signatures": [
+  "check download",
+  "sha256 compare",
+  "iso checksum"
+ ],
+ "verify-email-attachments-before-sending": [
+  "forgot attachment",
+  "wrong file attached",
+  "check attachment before send"
+ ],
+ "verify-iban-and-payee-details-before-high-value-transfers": [
+  "check iban",
+  "large bank transfer",
+  "wrong account number",
+  "invoice fraud"
+ ],
+ "verify-image-provenance-with-reverse-search-and-metadata": [
+  "is this photo real",
+  "reverse image search",
+  "where is this picture from"
+ ],
+ "verify-jewelry-hallmarks-and-precious-metal-purity-stamps": [
+  "gold stamp",
+  "585 750",
+  "real gold test",
+  "silver 925"
+ ],
+ "verify-mtls-client-certificates-in-reverse-proxies": [
+  "nginx client certificate",
+  "partner certificate webhook"
+ ],
+ "verify-oidc-discovery-and-jwks-kid-rollover": [
+  "kid not found",
+  "refresh jwks",
+  "validate id token",
+  "identity provider key rotation"
+ ],
+ "verify-pgp-detached-signatures-on-release-tarballs-with-gpg": [
+  "gpg verify",
+  "tarball signature",
+  "asc file",
+  "import signing key"
+ ],
+ "verify-product-listings-before-recommending": [
+  "wrong product link",
+  "is this the exact item",
+  "still in stock",
+  "correct variant"
+ ],
+ "verify-reported-bugs-before-fixing": [
+  "reproduce bug",
+  "is the bug report true",
+  "cannot reproduce",
+  "check before fixing"
+ ],
+ "verify-review-findings-before-applying": [
+  "check review findings",
+  "ai second opinion code",
+  "are these findings real",
+  "audit results"
+ ],
+ "verify-search-ranker-optimizations-by-equivalence": [
+  "faster search same results",
+  "prove ranking unchanged",
+  "golden results"
+ ],
+ "verify-software-artifacts-with-cosign-and-sboms": [
+  "sign release binary",
+  "build provenance",
+  "attestation"
+ ],
+ "version-static-assets-with-content-hashes": [
+  "browser shows old css",
+  "hash in filename",
+  "users see old version"
+ ],
+ "vet-freelance-project-listings": [
+  "freelance job legit",
+  "project posting check",
+  "contract gig red flags"
+ ],
+ "wait-for-build-bundle-mtime-before-visual-snapshots": [
+  "screenshot too early",
+  "visual test stale",
+  "wait for rebuild"
+ ],
+ "watch-files-for-changes-reliably": [
+  "watch folder",
+  "hot reload not triggering",
+  "detect file change"
+ ],
+ "water-bath-can-high-acid-preserves": [
+  "make jam",
+  "canning",
+  "preserve fruit jars",
+  "sterile jars"
+ ],
+ "waterproof-and-re-wax-hiking-boots-and-rain-shells": [
+  "rewaterproof jacket",
+  "boots leak",
+  "rain jacket soaks through",
+  "dwr spray"
+ ],
+ "wax-and-edge-tune-downhill-skis-or-a-snowboard-at-home": [
+  "wax skis",
+  "sharpen edges",
+  "snowboard wax"
+ ],
+ "whip-stiff-egg-white-meringue-peaks-without-weeping": [
+  "egg whites not stiff",
+  "meringue",
+  "whip egg whites",
+  "pavlova"
+ ],
+ "winterize-outdoor-plumbing-and-gardens": [
+  "winterize garden",
+  "outdoor tap winter",
+  "garden hose frost",
+  "drain irrigation"
+ ],
+ "wrap-up-work-before-a-hard-deadline": [
+  "deadline in two hours",
+  "not finished in time",
+  "cut scope",
+  "stop on time"
+ ],
+ "write-a-clear-agenda-for-recurring-meetings": [
+  "meeting agenda",
+  "agenda template",
+  "recurring meeting plan"
+ ],
+ "write-a-clear-decision-memo-with-options-and-trade-offs": [
+  "decision memo",
+  "options paper",
+  "recommendation to management"
+ ],
+ "write-a-clear-executive-summary-for-a-long-report": [
+  "one page summary",
+  "shorten long report",
+  "boss only reads summary"
+ ],
+ "write-a-concise-executive-project-status-update-with-rag-flags": [
+  "weekly update to boss",
+  "traffic light status",
+  "client status mail"
+ ],
+ "write-a-polite-overdue-payment-reminder-sequence": [
+  "polite payment reminder",
+  "overdue client",
+  "second reminder"
+ ],
+ "write-about-pages": [
+  "about us page",
+  "company introduction",
+  "who we are"
+ ],
+ "write-academic-essays": [
+  "term paper",
+  "university essay",
+  "thesis statement",
+  "write introduction"
+ ],
+ "write-accessible-forms-and-errors": [
+  "accessible form",
+  "form errors screen reader",
+  "missing label",
+  "autofill"
+ ],
+ "write-accessible-svg-icons-and-charts": [
+  "svg alt text",
+  "accessible icon",
+  "chart screen reader",
+  "aria-hidden icon"
+ ],
+ "write-ad-copy": [
+  "ad text",
+  "google ad headline",
+  "facebook ad text"
+ ],
+ "write-app-store-listings": [
+  "app description",
+  "play store text",
+  "app keywords",
+  "app screenshots"
+ ],
+ "write-architecture-decision-records": [
+  "document technical decision",
+  "build"
+ ],
+ "write-blog-posts": [
+  "blog article",
+  "write post website",
+  "article outline"
+ ],
+ "write-brand-voice-guidelines": [
+  "tone of voice",
+  "brand language",
+  "how do we sound"
+ ],
+ "write-business-plans": [
+  "business plan",
+  "startup plan for bank",
+  "founder plan"
+ ],
+ "write-case-studies": [
+  "customer success story",
+  "reference project",
+  "case study"
+ ],
+ "write-changelogs": [
+  "list of changes per version",
+  "what changed in release"
+ ],
+ "write-clear-business-emails": [
+  "work email",
+  "email to my boss",
+  "formal email",
+  "professional message"
+ ],
+ "write-clear-git-commit-messages": [
+  "good commit title"
+ ],
+ "write-clear-rfp-and-vendor-briefs": [
+  "request for proposal",
+  "agency brief",
+  "invite bids"
+ ],
+ "write-community-guidelines-and-moderation-rules": [
+  "forum rules",
+  "group rules",
+  "moderate community",
+  "code of conduct"
+ ],
+ "write-contract-tests-between-services": [
+  "frontend backend break",
+  "consumer driven contract"
+ ],
+ "write-correct-promql-queries": [
+  "rate vs increase",
+  "prometheus query wrong"
+ ],
+ "write-cron-expressions-correctly": [
+  "every five minutes",
+  "run every monday",
+  "last day of month cron"
+ ],
+ "write-custom-prometheus-exporters-with-labeled-histograms": [
+  "own metrics prometheus",
+  "write exporter",
+  "metrics endpoint"
+ ],
+ "write-customer-support-replies": [
+  "answer customer",
+  "support reply",
+  "respond to complaint",
+  "refund email"
+ ],
+ "write-deterministic-database-migration-rollbacks": [
+  "undo migration",
+  "database rollback deploy"
+ ],
+ "write-dotnet-background-services": [
+  "hintergrunddienst dotnet"
+ ],
+ "write-effective-gitignore-files": [
+  "do not commit files",
+  "ignore node_modules",
+  "already tracked file"
+ ],
+ "write-efficient-ef-core-queries": [
+  "ef core slow",
+  "include too much",
+  "linq query slow"
+ ],
+ "write-efficient-pandas-code": [
+  "pandas slow",
+  "replace apply",
+  "dataframe memory"
+ ],
+ "write-error-messages": [
+  "error text users",
+  "friendly error message",
+  "say fails"
+ ],
+ "write-executive-summaries": [
+  "summary for leadership",
+  "key findings one page"
+ ],
+ "write-faq-pages": [
+  "frequently asked questions",
+  "help page"
+ ],
+ "write-flashcards": [
+  "flashcards",
+  "make anki cards",
+  "study cards"
+ ],
+ "write-fuzz-tests-for-parsers-and-decoders": [
+  "parser crash input",
+  "random input test"
+ ],
+ "write-github-issue-and-pr-templates": [
+  "issue template",
+  "bug form github",
+  "pr template"
+ ],
+ "write-good-bug-reports": [
+  "bug report",
+  "report a bug",
+  "steps to reproduce"
+ ],
+ "write-grant-proposals": [
+  "grant application",
+  "foundation funding",
+  "funding proposal"
+ ],
+ "write-how-to-guides": [
+  "write instructions",
+  "step by step guide",
+  "user manual",
+  "tutorial text"
+ ],
+ "write-in-persuasive-tone": [
+  "convince readers",
+  "sales text",
+  "persuasive writing"
+ ],
+ "write-in-plain-technical-tone": [
+  "plain technical writing",
+  "clear instructions style",
+  "no fluff"
+ ],
+ "write-in-warm-conversational-tone": [
+  "friendly tone",
+  "personal message",
+  "warm email",
+  "sound human"
+ ],
+ "write-incident-postmortems": [
+  "outage report",
+  "incident review",
+  "what went wrong production"
+ ],
+ "write-integration-tests-with-testcontainers": [
+  "integration test database",
+  "real database in tests"
+ ],
+ "write-interface-microcopy": [
+  "button label",
+  "empty state text",
+  "tooltip wording",
+  "confirm dialog text"
+ ],
+ "write-landing-page-copy": [
+  "landing page text",
+  "sales page",
+  "homepage headline"
+ ],
+ "write-linkedin-posts": [
+  "company update linkedin"
+ ],
+ "write-load-tests-that-measure-correctly": [
+  "load test script",
+  "k6 script",
+  "realistic load"
+ ],
+ "write-maintainable-github-actions-workflows": [
+  "clean up github actions",
+  "duplicate workflow",
+  "composite action"
+ ],
+ "write-makefiles-correctly": [
+  "makefile"
+ ],
+ "write-meeting-minutes": [
+  "meeting minutes",
+  "write protocol",
+  "record decisions"
+ ],
+ "write-minimal-reproducible-examples": [
+  "minimal example",
+  "reduce failing code",
+  "stack overflow question"
+ ],
+ "write-okrs": [
+  "quarterly goals",
+  "measurable goals"
+ ],
+ "write-plain-language-summaries": [
+  "simplify legal text",
+  "explain official letter",
+  "easy language"
+ ],
+ "write-portable-posix-shell-scripts-without-bashisms": [
+  "sh not bash",
+  "alpine script error",
+  "bad substitution"
+ ],
+ "write-powershell-scripts": [
+  "ps1 script",
+  "automate windows"
+ ],
+ "write-press-releases": [
+  "press release",
+  "media announcement",
+  "news for journalists"
+ ],
+ "write-product-descriptions": [
+  "product description",
+  "shop item text",
+  "amazon bullet points"
+ ],
+ "write-readme-files": [
+  "describe project github",
+  "quick start docs"
+ ],
+ "write-reference-and-recommendation-letters": [
+  "letter of recommendation",
+  "reference for colleague",
+  "recommend a student"
+ ],
+ "write-regular-expressions": [
+  "regular expression",
+  "match pattern",
+  "validate email regex"
+ ],
+ "write-release-notes-for-users": [
+  "announce new feature",
+  "what's new",
+  "update notes users"
+ ],
+ "write-reliable-airflow-dags": [
+  "dag not running"
+ ],
+ "write-research-briefs": [
+  "fact sheet",
+  "due diligence note"
+ ],
+ "write-robust-bash-scripts": [
+  "bash script continues after error",
+  "deploy script",
+  "exit code script"
+ ],
+ "write-safe-database-seeds-and-fixtures": [
+  "test data database",
+  "seed script",
+  "demo data"
+ ],
+ "write-safe-sqlite-schema-migrations": [
+  "alter sqlite table"
+ ],
+ "write-semantic-html": [
+  "html structure",
+  "div soup",
+  "heading levels",
+  "landmarks"
+ ],
+ "write-sincere-apology-messages": [
+  "apology email",
+  "say sorry",
+  "apologize to customer",
+  "admit mistake"
+ ],
+ "write-small-secure-dockerfiles": [
+  "docker image too big",
+  "write dockerfile",
+  "layer cache"
+ ],
+ "write-sql-window-functions-correctly": [
+  "top n per group",
+  "running total sql",
+  "latest row per user"
+ ],
+ "write-stable-playwright-e2e-tests": [
+  "playwright flaky",
+  "e2e test unstable",
+  "browser test waits"
+ ],
+ "write-standard-operating-procedures": [
+  "work instruction",
+  "document process"
+ ],
+ "write-status-reports": [
+  "status report",
+  "project progress",
+  "weekly report"
+ ],
+ "write-systemd-services": [
+  "run program as service linux",
+  "service file",
+  "start on boot linux"
+ ],
+ "write-table-driven-subtests-and-benchmarks-in-golang": [
+  "go table tests",
+  "testing.b"
+ ],
+ "write-tamper-evident-audit-logs": [
+  "who changed what",
+  "tamper proof log"
+ ],
+ "write-terraform-changes-safely": [
+  "review terraform plan",
+  "terraform destroys resource",
+  "forces replacement"
+ ],
+ "write-unit-tests": [
+  "write test for function",
+  "edge cases"
+ ],
+ "write-upserts-correctly": [
+  "upsert"
+ ],
+ "write-useful-structured-logs": [
+  "good logs",
+  "what to log",
+  "structured logging"
+ ],
+ "write-user-stories-with-acceptance-criteria": [
+  "acceptance criteria",
+  "given when then"
+ ],
+ "write-video-subtitles": [
+  "subtitles",
+  "srt file",
+  "captions video"
+ ],
+ "write-white-papers": [
+  "white paper",
+  "industry report",
+  "thought leadership"
+ ],
+ "write-x-threads": [
+  "x post"
+ ]
+}

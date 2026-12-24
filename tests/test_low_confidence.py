@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from poneglyph import library  # noqa: E402
 from poneglyph.cli import main  # noqa: E402
-from poneglyph.index_search import WEAK_SCORE, IndexRanker, Lexicon, expansions, synonym_words  # noqa: E402
+from poneglyph.index_search import SURE_LEAD, SURE_MIN, WEAK_BELOW, IndexRanker, Lexicon, synonym_words  # noqa: E402
 from poneglyph.index import load_index  # noqa: E402
 from poneglyph.library import _weak_mcp_hit  # noqa: E402
 
@@ -30,7 +30,7 @@ def corpus() -> list[dict]:
         entries.append({
             "id": f"handle-{topic}-{number}", "key": f"library/handle-{topic}-{number}", "kind": "skill",
             "source": "library", "title": f"Handle {topic} {number}", "description": f"Use this to handle {topic} data safely.",
-            "tags": [topic], "categories": ["library"], "body": "", "example_task": None, "synonyms": [], "expansions": [],
+            "tags": [topic], "categories": ["library"], "body": "", "example_task": None, "synonyms": [],
         })
     return entries
 
@@ -41,21 +41,26 @@ class WeakRule(unittest.TestCase):
         entries = corpus()
         for item in entries:
             item["synonyms"] = synonym_words(item, lexicon)
-            item["expansions"] = expansions(item, lexicon)
         self.engine = IndexRanker(entries, lexicon)
 
-    def test_low_score_is_weak_and_high_score_is_not(self):
-        scale = self.engine._score_scale()  # the corpus is smaller than the reference, so scores are scaled
-        self.assertTrue(self.engine.is_weak({"score": int((WEAK_SCORE - 1) * scale), "exact": False}))
-        self.assertFalse(self.engine.is_weak({"score": int(WEAK_SCORE * scale) + 1, "exact": False}))
-        self.assertFalse(self.engine.is_weak({"score": int((WEAK_SCORE + 500) * scale), "exact": False}))
+    def test_a_low_match_strength_is_weak_and_a_high_one_is_not(self):
+        self.assertTrue(self.engine.is_weak({"match": WEAK_BELOW - 0.01, "exact": False}))
+        self.assertFalse(self.engine.is_weak({"match": WEAK_BELOW, "exact": False}))
+        self.assertFalse(self.engine.is_weak({"match": 1.0, "exact": False}))
+
+    def test_only_a_clear_hit_is_sure(self):
+        self.assertFalse(self.engine.is_sure({"match": SURE_MIN - 0.01, "lead": 9.0, "exact": False}))
+        self.assertFalse(self.engine.is_sure({"match": 1.0, "lead": SURE_LEAD - 0.01, "exact": False}))  # a near tie
+        self.assertTrue(self.engine.is_sure({"match": SURE_MIN, "lead": SURE_LEAD, "exact": False}))
+        self.assertTrue(self.engine.is_sure({"match": 0.0, "exact": True}))
+        self.assertGreater(SURE_MIN, WEAK_BELOW)
 
     def test_an_entry_named_by_id_is_never_weak(self):
-        self.assertFalse(self.engine.is_weak({"score": 10, "exact": True}))
+        self.assertFalse(self.engine.is_weak({"match": 0.0, "exact": True}))
 
     def test_small_indexes_are_not_marked(self):
         small = IndexRanker(corpus()[:5], Lexicon())
-        self.assertFalse(small.is_weak({"score": 10, "exact": False}))
+        self.assertFalse(small.is_weak({"match": 0.0, "exact": False}))
 
     def test_mcp_rule(self):
         self.assertTrue(_weak_mcp_hit(1, 5))

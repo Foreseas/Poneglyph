@@ -70,6 +70,17 @@ be usable without opening every reference. Scripts and
 binary assets can be packaged as resources, but Poneglyph only returns their data.
 Text resources use UTF-8; binary resources are returned as base64 in JSON.
 
+When a skill has a section `## When to use / not`, its last point says what the skill is not for, and says so in its first words: "Not for
+...", "Not when ...", "Never ...". "You are pricing software subscriptions." after "You are pricing handmade goods." reads like a second reason to
+use the skill. `poneglyph lint` reports such a point as `exclusion-unmarked`.
+
+## Being found
+
+The search knows a bundled skill by its id, title, tags, description and by curated phrases: how a person asks for the task, not a translation of its title.
+For a new skill add three to five to `src/poneglyph/data/synonyms-en.json` and as many to `synonyms-de.json` ("smoke alarm chirps", "Rauchmelder piept"); a phrase has at
+most five words. If another skill covers the same task, add both to a group in `overlaps.json`, so that they are shown together instead of competing. Give the
+skill a topic through its tags (`poneglyph categories --topics`). Then check it: `poneglyph find "<how someone would ask>"`.
+
 ## Discovery and loading
 
 `skill_list` and `skill_search` return metadata only. Search weights names, tags,

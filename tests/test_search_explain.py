@@ -97,26 +97,17 @@ class SearchExplainTests(IndexTestCase):
                 "body": f"Body text for topic{i} and extra details.",
                 "kind": "skill",
                 "synonyms": [],
-                "expansions": [],
             }
             for i in range(40)
         ]
         ranker = IndexRanker(entries, Lexicon())
         cases = [
-            {"key": "lib/skill-0", "score": 100, "exact": True, "specific_hits": 0, "specific_terms": 1},
-            {"key": "lib/skill-0", "score": 100, "named_alone": True, "specific_hits": 0, "specific_terms": 1},
-            {"key": "lib/skill-0", "score": 100, "phrase": True, "specific_hits": 0, "specific_terms": 1},
-            {"key": "lib/skill-0", "score": 900, "specific_hits": 0, "specific_terms": 0},
-            {"key": "lib/skill-0", "score": 50, "specific_hits": 0, "specific_terms": 0},
-            {"key": "lib/skill-0", "score": 900, "specific_hits": 0, "specific_terms": 2},
-            {"key": "lib/skill-0", "score": 600, "specific_hits": 2, "specific_terms": 2},
-            {"key": "lib/skill-0", "score": 50, "specific_hits": 2, "specific_terms": 2},
-            {"key": "lib/skill-0", "score": 900, "specific_hits": 1, "specific_terms": 1},
-            {"key": "lib/skill-0", "score": 50, "specific_hits": 1, "specific_terms": 1},
-            {"key": "lib/skill-0", "score": 900, "specific_hits": 1, "specific_terms": 2},
-            {"key": "lib/skill-0", "score": 300, "specific_hits": 1, "specific_terms": 2, "supported": True},
-            {"key": "lib/skill-0", "score": 300, "specific_hits": 1, "specific_terms": 4},
-            {"key": "lib/skill-0", "score": 50, "specific_hits": 1, "specific_terms": 3},
+            {"key": "lib/skill-0", "match": 0.0, "exact": True},
+            {"key": "lib/skill-0", "match": 0.0, "named_alone": True},
+            {"key": "lib/skill-0", "match": 0.0, "phrase": True},
+            {"key": "lib/skill-0", "match": 0.95},
+            {"key": "lib/skill-0", "match": 0.05},
+            *ranker.rank("topic1 workflows"),
         ]
         for hit in cases:
             passed, reason = ranker.confidence_reason(hit)

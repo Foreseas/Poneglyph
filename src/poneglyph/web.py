@@ -41,6 +41,7 @@ from poneglyph.index import (
 )
 from poneglyph.sources import load_sources, signature
 from poneglyph.search import QueryError
+from poneglyph.trust import LEVELS
 
 __all__ = ["make_server", "serve", "LOOPBACK_HOSTS"]
 
@@ -108,6 +109,7 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .badge-info{background:#e7ecf3;color:#1d3557;border:1px solid #cdd8e4}
 .badge-warn{background:#fff3cd;color:#856404;border:1px solid #f0d78c}
 .badge-fail{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+.badge-muted{background:#eee;color:#555;border:1px solid #ddd}
 .doc-card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px 14px;margin:10px 0}
 .doc-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .doc-details{margin:6px 0 0;padding-left:18px;font-size:13px;color:#444}
@@ -208,9 +210,20 @@ def _highlight(text: Any, terms: list[str] | None) -> str:
     return "".join(f"<mark>{_e(part)}</mark>" if idx % 2 == 1 else _e(part) for idx, part in enumerate(parts))
 
 
+_CHECK_BADGES = {"sources": "ok", "sources-partly": "info", "helped": "ok", "no-gain": "info", "unchecked": "muted"}
+
+
+def _check_html(trust: dict[str, str] | None) -> str:
+    """The badge that says how well a skill was checked (poneglyph.trust); the details are its tooltip."""
+    if not trust:
+        return ""
+    return (f"<span class='badge badge-{_CHECK_BADGES[trust['level']]}' title='{_e(trust['text'])}'>"
+            f"{_e(LEVELS[trust['level']])}</span>")
+
+
 def _hit_html(entry: dict, highlight_terms: list[str] | None = None) -> str:
     chips = "".join(
-        f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in entry["categories"]
+        f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in [*entry["categories"], *entry.get("topics", ())]
     ) + "".join(
         f"<a class='chip chip-tag' href='{_e(_url(tag=t))}'>{_e(t)}</a>" for t in (entry.get("tags") or ())
     )
@@ -219,7 +232,7 @@ def _hit_html(entry: dict, highlight_terms: list[str] | None = None) -> str:
     terms = highlight_terms or entry.get("matched_terms") or None
     snippet = f"<div class=snip>{_highlight(entry['snippet'], terms)}</div>" if entry.get("snippet") else ""
     return (f"<div class=hit><a href='{_e(_entry_link(entry))}'>{_highlight(entry['id'], terms)}</a> "
-            f"<span class=meta>{_e(entry['source'])} · {_e(entry['kind'])}{score}</span>{weak}<br>"
+            f"<span class=meta>{_e(entry['source'])} · {_e(entry['kind'])}{score}</span>{_check_html(entry.get('trust'))}{weak}<br>"
             f"{chips}<div>{_highlight(entry['description'], terms)}</div>{snippet}</div>")
 
 
@@ -486,6 +499,13 @@ class _Handler(BaseHTTPRequestHandler):
                           c["category"], c["entries"], cat_active == c["category"])
                 for c in index.categories()
             )
+            topics = index.topic_counts()
+            if topics:
+                nav += "<br><b>Topics</b>" + "".join(
+                    _nav_link(_url(q=q, category=t["topic"], source=src_active, kind=kind_active, tag=tag_active, explain=explain_active, sort=sort_active),
+                              t["topic"], t["entries"], cat_active == t["topic"])
+                    for t in topics
+                )
             nav += "<br><b>Sources</b>" + "".join(
                 _nav_link(_url(q=q, category=cat_active, source=s["name"], kind=kind_active, tag=tag_active, explain=explain_active, sort=sort_active),
                           s["name"], s["entries"], src_active == s["name"])
@@ -559,7 +579,7 @@ class _Handler(BaseHTTPRequestHandler):
                 sliced = all_entries[offset:]
                 shown = sliced[:limit] if limit is not None else sliced
                 entries_out = [
-                    {k: v for k, v in e.items() if k not in ("body", "synonyms", "expansions")}
+                    {k: v for k, v in e.items() if k not in ("body", "synonyms")}
                     for e in shown
                 ]
                 self._json(
@@ -1113,7 +1133,7 @@ class _Handler(BaseHTTPRequestHandler):
                 extracted.append(sec)
 
         cat_chips = "".join(
-            f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in opened["categories"]
+            f"<a class=chip href='{_e(_url(category=c))}'>{_e(c)}</a>" for c in opened["categories"] + opened["topics"]
         )
         tag_chips = "".join(
             f"<a class='chip chip-tag' href='{_e(_url(tag=t))}'>{_e(t)}</a>" for t in opened["tags"]
@@ -1125,6 +1145,10 @@ class _Handler(BaseHTTPRequestHandler):
             ("Tags", ", ".join(meta.get("tags", opened["tags"])) or "-"),
             ("Path", str(meta.get("path", opened["path"]))),
         ]
+        if meta.get("trust"):
+            summary_rows.insert(0, ("Check", str(meta["trust"]["text"])))
+        if meta.get("topics"):
+            summary_rows.append(("Topics", ", ".join(meta["topics"])))
         if meta.get("version"):
             summary_rows.append(("Version", str(meta["version"])))
         if meta.get("bytes") is not None:

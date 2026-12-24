@@ -1,0 +1,100 @@
+{"q": "reduce LLM token cost and latency", "expect": ["control-llm-cost-and-latency"], "lang": "en"}
+{"q": "graphql query depth limit security", "expect": ["harden-graphql-apis"], "lang": "en"}
+{"q": "project risk assessment workshop", "expect": ["manage-project-risks"], "lang": "en"}
+{"q": "announce new feature to users", "expect": ["write-release-notes-for-users"], "lang": "en"}
+{"q": "Kitaplatz beantragen", "expect": ["manage-childcare-and-school-enrollment-applications"], "lang": "de"}
+{"q": "publish npm library", "expect": ["publish-npm-packages-correctly"], "lang": "en"}
+{"q": "go http server timeouts production", "expect": ["set-go-http-server-timeouts"], "lang": "en"}
+{"q": "Waschmaschine wandert beim Schleudern", "expect": ["level-and-stabilize-a-vibrating-washing-machine"], "lang": "de"}
+{"q": "pack suit jacket in suitcase", "expect": ["fold-a-tailored-wool-blazer-inside-out-for-wrinkle-free-packing"], "lang": "en"}
+{"q": "stretching routine before workout", "expect": ["stretch-for-mobility"], "lang": "en"}
+{"q": "moldy caulk around shower", "expect": ["replace-silicone-sealant-around-baths-and-showers"], "lang": "en"}
+{"q": "cope with everyday stress", "expect": ["manage-everyday-stress"], "lang": "en"}
+{"q": "minimal reproducible example", "expect": ["write-minimal-reproducible-examples"], "lang": "en"}
+{"q": "Butterschmalz selbst herstellen", "expect": ["make-clarified-butter-and-ghee-at-home"], "lang": "de"}
+{"q": "scan receipts with phone", "expect": ["photograph-documents-and-receipts-clearly-with-a-phone"], "lang": "en"}
+{"q": "outbox pattern kafka", "expect": ["design-transactional-outbox"], "lang": "en"}
+{"q": "enable brotli compression", "expect": ["compress-http-responses"], "lang": "en"}
+{"q": "sticker sheet cut lines", "expect": ["prepare-cut-contour-files-for-print"], "lang": "en"}
+{"q": "QR-Code für Flyer erstellen", "expect": ["generate-scannable-qr-codes"], "lang": "de"}
+{"q": "burst pipe insurance claim", "expect": ["file-a-home-or-water-damage-insurance-claim-with-evidence"], "lang": "en"}
+{"q": "hole in wool sweater mending", "expect": ["darn-a-small-hole-in-a-wool-sweater-invisibly"], "lang": "en"}
+{"q": "handover before parental leave", "expect": ["document-a-handover-before-parental-leave-or-sabbatical"], "lang": "en"}
+{"q": "wheelchair friendly vacation planning", "expect": ["plan-accessible-trips"], "lang": "en"}
+{"q": "Aufbewahrungsfrist Rechnungen", "expect": ["apply-german-record-retention-periods"], "lang": "de"}
+{"q": "frozen water pipes", "expect": ["prevent-frozen-water-pipes-in-winter"], "lang": "en"}
+{"q": "clear voiceover recording at home", "expect": ["record-clean-spoken-audio-in-a-home-room"], "lang": "en"}
+{"q": "blazor server memory usage per user", "expect": ["manage-blazor-server-circuits-and-state"], "lang": "en"}
+{"q": "homemade bone broth", "expect": ["make-bone-and-vegetable-stock-from-scraps"], "lang": "en"}
+{"q": "Windows Programm im Hintergrund stört Tastatur", "expect": ["troubleshoot-windows-background-programs"], "lang": "de"}
+{"q": "travel expenses foreign currency", "expect": ["reconcile-multi-currency-expense-sheets-for-reimbursement"], "lang": "en"}
+{"q": "reusable github actions workflow", "expect": ["write-maintainable-github-actions-workflows"], "lang": "en"}
+{"q": "wireguard vpn setup", "expect": ["configure-wireguard-point-to-site-vpn-tunnels"], "lang": "en"}
+{"q": "bike wheel wobbles broken spoke", "expect": ["replace-a-broken-bike-spoke-or-true-a-wobbly-wheel"], "lang": "en"}
+{"q": "Stromanbieter wechseln", "expect": ["compare-energy-and-internet-tariffs"], "lang": "de"}
+{"q": "split household costs with partner", "expect": ["plan-shared-household-finances"], "lang": "en"}
+{"q": "remove price sticker from glass", "expect": ["remove-stickers-and-adhesive-residue-from-glass-and-plastic"], "lang": "en"}
+{"q": "weekly review routine", "expect": ["build-a-weekly-personal-review-routine"], "lang": "en"}
+{"q": "customer discovery interviews", "expect": ["run-customer-interviews"], "lang": "en"}
+{"q": "ssrf protection webhook urls", "expect": ["prevent-server-side-request-forgery"], "lang": "en"}
+{"q": "kafka consumer rebalance storm", "expect": ["configure-kafka-consumer-group-rebalancing-and-dlq-topics"], "lang": "en"}
+{"q": "Hüfte dehnen nach langem Sitzen", "expect": ["stretch-tight-hip-flexors-and-thoracic-spine-after-desk-hours"], "lang": "de"}
+{"q": "manage dotfiles across machines", "expect": ["manage-dotfiles-across-machines"], "lang": "en"}
+{"q": "dog pulls on leash", "expect": ["train-a-dog-to-walk-on-a-loose-leash"], "lang": "en"}
+{"q": "limit agent to agent messages", "expect": ["limit-agent-handoff-loops"], "lang": "en"}
+{"q": "repaint wooden window frames", "expect": ["strip-and-repaint-wooden-window-frames"], "lang": "en"}
+{"q": "Fotos sortieren und archivieren", "expect": ["organize-digital-photo-libraries"], "lang": "de"}
+{"q": "cancel Rundfunkbeitrag moving in together", "expect": ["cancel-a-german-broadcasting-fee-account-when-moving"], "lang": "en"}
+{"q": "faster rust compile times", "expect": ["reduce-rust-compile-times"], "lang": "en"}
+{"q": "connection reset by peer debugging linux", "expect": ["diagnose-tcp-resets-and-timeouts-with-ss-and-tcpdump"], "lang": "en"}
+{"q": "pack dishes and monitor for moving", "expect": ["pack-fragile-glassware-and-electronics-for-a-long-distance-move"], "lang": "en"}
+{"q": "compare two excel lists", "expect": ["compare-two-spreadsheet-versions"], "lang": "en"}
+{"q": "Hitzschlag erkennen", "expect": ["prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs"], "lang": "de"}
+{"q": "prepare supplier price negotiation", "expect": ["prepare-for-negotiations"], "lang": "en"}
+{"q": "career change skills gap", "expect": ["plan-a-career-change-with-a-skill-gap-analysis"], "lang": "en"}
+{"q": "Blumen pressen", "expect": ["press-and-dry-botanical-flowers-flat-for-framing"], "lang": "de"}
+{"q": "financial model spreadsheet structure", "expect": ["build-financial-and-scenario-models-in-spreadsheets"], "lang": "en"}
+{"q": "bpftrace tail latency", "expect": ["use-ebpf-bpftrace-one-liners-for-syscall-latency"], "lang": "en"}
+{"q": "saline nasal rinse", "expect": ["irrigate-nasal-sinuses-with-boiled-saline-neti-pot"], "lang": "en"}
+{"q": "dead letter queue design", "expect": ["design-dead-letter-and-poison-messages"], "lang": "en"}
+{"q": "Rücklagen für Autoreparatur und Versicherung", "expect": ["build-a-simple-sinking-fund-budget"], "lang": "de"}
+{"q": "disk iops benchmark", "expect": ["benchmark-disk-iops-and-latency-with-fio-on-linux"], "lang": "en"}
+{"q": "two factor authentication totp", "expect": ["implement-totp-two-factor-authentication"], "lang": "en"}
+{"q": "ef core migrations deployment", "expect": ["run-ef-core-migrations-in-production"], "lang": "en"}
+{"q": "subdomain takeover check", "expect": ["prevent-subdomain-takeover"], "lang": "en"}
+{"q": "Haupthahn und Sicherungskasten finden", "expect": ["shut-off-main-water-gas-and-breaker-valves-in-a-home-emergency"], "lang": "de"}
+{"q": "print ready pdf bleed", "expect": ["prepare-print-ready-pdfs"], "lang": "en"}
+{"q": "store winter coats over summer", "expect": ["prepare-clothing-and-shoes-for-seasonal-storage"], "lang": "en"}
+{"q": "translation glossary terms", "expect": ["prepare-a-bilingual-glossary-for-translation-projects"], "lang": "en"}
+{"q": "decision matrix compare options", "expect": ["run-weighted-decision-matrices"], "lang": "en"}
+{"q": "Heuschnupfen Pollen in der Wohnung", "expect": ["manage-seasonal-pollen-allergies-at-home"], "lang": "de"}
+{"q": "clothes moth larvae", "expect": ["prevent-moth-damage-in-wool-and-cashmere-wardrobes"], "lang": "en"}
+{"q": "Mindesthaltbarkeit abgelaufen Kühlschrank ordnen", "expect": ["store-food-safely-and-reduce-waste"], "lang": "de"}
+{"q": "active recall studying", "expect": ["learn-with-active-recall"], "lang": "en"}
+{"q": "python cli argparse subcommands", "expect": ["parse-command-line-arguments-with-argparse"], "lang": "en"}
+{"q": "postgres too many connections", "expect": ["configure-postgresql-connection-pooling"], "lang": "en"}
+{"q": "host header injection", "expect": ["prevent-host-header-attacks"], "lang": "en"}
+{"q": "dotnet background worker service", "expect": ["write-dotnet-background-services"], "lang": "en"}
+{"q": "maintain a changelog", "expect": ["write-changelogs"], "lang": "en"}
+{"q": "push notifications ios android", "expect": ["implement-push-notifications-reliably"], "lang": "en"}
+{"q": "query csv and parquet with duckdb", "expect": ["query-csv-and-parquet-with-duckdb"], "lang": "en"}
+{"q": "Schnittwunde am Finger versorgen", "expect": ["treat-a-minor-cut-or-scrape-safely"], "lang": "de"}
+{"q": "sql explain analyze slow query", "expect": ["profile-sql-queries-with-explain-analyze"], "lang": "en"}
+{"q": "anki review schedule for exam", "expect": ["design-an-effective-spaced-repetition-study-schedule"], "lang": "en"}
+{"q": "Asthmaspray mit Spacer benutzen", "expect": ["use-a-metered-dose-asthma-inhaler-with-a-valved-spacer"], "lang": "de"}
+{"q": "is this news story true", "expect": ["fact-check-a-viral-claim-using-lateral-reading"], "lang": "en"}
+{"q": "lessons learned after failed launch", "expect": ["run-a-structured-blameless-postmortem-for-non-engineering-teams"], "lang": "en"}
+{"q": "freeze fresh vegetables", "expect": ["blanch-and-shock-vegetables-for-freezing"], "lang": "en"}
+{"q": "cron job overlaps itself", "expect": ["migrate-cron-scripts-to-lockfile-guarded-runs"], "lang": "en"}
+{"q": "log files fill disk", "expect": ["configure-log-rotation"], "lang": "en"}
+{"q": "Paket ins Ausland Zollerklärung", "expect": ["prepare-customs-declarations-for-international-shipping"], "lang": "de"}
+{"q": "Pendlerpauschale Steuererklärung", "expect": ["claim-the-german-commuter-allowance"], "lang": "en"}
+{"q": "clean camera lens and sensor", "expect": ["clean-a-camera-lens-and-sensor-safely"], "lang": "en"}
+{"q": "neo brutalist website design", "expect": ["apply-brutalist-ui-style"], "lang": "en"}
+{"q": "dropdown list google sheets", "expect": ["build-dropdown-validation-lists-in-google-sheets"], "lang": "en"}
+{"q": "bike saddle height knee pain", "expect": ["fit-and-adjust-a-bicycle-saddle-and-handlebar"], "lang": "en"}
+{"q": "entity framework n+1 queries", "expect": ["write-efficient-ef-core-queries"], "lang": "en"}
+{"q": "scoped service from singleton .net", "expect": ["use-dotnet-dependency-injection-lifetimes"], "lang": "en"}
+{"q": "mobile app staged rollout", "expect": ["ship-mobile-app-releases-safely"], "lang": "en"}
+{"q": "review word document with several people", "expect": ["track-changes-and-merge-document-edits"], "lang": "en"}
+{"q": "redact personal data in logs", "expect": ["redact-secrets-and-pii-in-logs"], "lang": "en"}

@@ -97,7 +97,10 @@
   "exponential",
   "deadline",
   "zeitueberschreitung",
-  "haengt"
+  "haengt",
+  "timeouts wiederholungen",
+  "timeouts retries",
+  "wiederholungsversuche"
  ],
  "design-backpressure-and-bounded-queues": [
   "backpressure",
@@ -133,7 +136,8 @@
   "redis",
   "memcached",
   "ttl",
-  "cache leeren"
+  "cache leeren",
+  "cache invalidierung"
  ],
  "design-change-data-capture": [
   "cdc",
@@ -790,7 +794,9 @@
   "datenbank langsam",
   "postgres",
   "mysql",
-  "abfrage optimieren"
+  "abfrage optimieren",
+  "sql abfrage langsam",
+  "slow sql query"
  ],
  "verify-jwt-tokens": [
   "jwt",

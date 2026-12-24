@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from index_helpers import IndexTestCase  # noqa: E402
 from poneglyph.index_search import (  # noqa: E402
-    DATA_DIR, IndexRanker, Lexicon, _max_typos, entry_flags, expansions, fold, lexicon_files, load_lexicon,
+    DATA_DIR, IndexRanker, Lexicon, _max_typos, cognates, entry_flags, fold, is_filler, lexicon_files, load_lexicon,
     osa_distance, query_words, split_compound, stem, synonym_words, words,
 )
 from poneglyph.index import load_index  # noqa: E402
@@ -124,11 +124,27 @@ class LexiconTests(unittest.TestCase):
         self.assertEqual(lexicon.translate("Klamotten"), {"clothing"})
         self.assertTrue(lexicon.fingerprint)
 
-    def test_synonyms_and_translations_become_expansion_words(self):
+    def test_curated_phrases_become_synonym_words(self):
         lexicon = Lexicon({"classic-style": ["Kleidung", "Herren Mode"]}, {stem("clothing"): {"kleidung"}})
         item = entry("workflows/classic-style", description="use this when searching clothing")
         self.assertEqual(synonym_words(item, lexicon), ["kleidung", "herren", "mode"])
-        self.assertEqual(expansions(item, lexicon), ["kleidung"])
+
+    def test_overlaps_are_symmetric_and_bad_groups_are_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.write(folder, "overlaps.json", {"groups": [["a", "b"], ["b", "c", 5], ["alone"], "junk", 7]})
+            lexicon = load_lexicon(folder)
+        self.assertEqual(lexicon.overlaps, {"a": {"b"}, "b": {"a", "c"}, "c": {"b"}})
+
+    def test_checked_in_overlaps_name_real_skills(self):
+        library = {path.parent.name for path in (DATA_DIR.parent / "skill_library").glob("*/SKILL.md")}
+        overlaps = load_lexicon(DATA_DIR).overlaps
+        self.assertTrue(overlaps)
+        self.assertLessEqual(set(overlaps), library)
+
+    def test_checked_in_phrases_belong_to_real_skills(self):
+        library = {path.parent.name for path in (DATA_DIR.parent / "skill_library").glob("*/SKILL.md")}
+        self.assertEqual({key for key in load_lexicon(DATA_DIR).synonyms if key not in library}, set())
 
     def test_checked_in_lexicon_is_clean_and_outside_the_skill_library(self):
         self.assertNotIn("skill_library", str(DATA_DIR))
@@ -141,7 +157,7 @@ class LexiconTests(unittest.TestCase):
 
 
 class Ranking(unittest.TestCase):
-    def test_expansion_weighs_less_than_own_words_and_skills_beat_notes(self):
+    def test_synonym_weighs_less_than_own_words_and_skills_beat_notes(self):
         lexicon = Lexicon({"own-words": [], "via-synonym": ["kleidung"]}, {})
         ranker = IndexRanker([
             entry("workflows/via-synonym", synonyms=["kleidung"]),
@@ -189,17 +205,71 @@ class IndexSearchV2(IndexTestCase):
         for query in ("outfit kleidung", "Klamotten", "klediung stil", "kleidungsstil"):
             self.assertEqual(index.search(query)[0]["id"], "classic-style", query)
 
-    def test_index_stores_expansions_flags_and_vocabulary(self):
+    def test_index_stores_synonyms_flags_and_vocabulary(self):
         self.write(self.workflows / "classic-style" / "SKILL.md", CLASSIC)
         self.write(self.tmp / "user-config" / "lexicon" / "synonyms.json",
                    json.dumps({"classic-style": ["Kleidung", "Klamotten"]}))
         index = load_index(refresh=True)
         item = index.resolve("classic-style")
         self.assertIn("kleidung", item["synonyms"])
-        self.assertIn("kleidung", item["expansions"])
+        self.assertNotIn("expansions", item)  # translations are looked up at search time
         self.assertFalse(item["draft"])
         self.assertIn("lexicon", index.data)
         self.assertIsInstance(index.data["body_vocabulary"], list)
+
+
+class QueryUnderstanding(unittest.TestCase):
+    """How the words of a question are read before anything is ranked."""
+
+    def ranker(self, *extra: dict, lexicon: Lexicon | None = None) -> IndexRanker:
+        plain = [entry(f"lib/other-{n}", title=f"Unrelated topic {n}", description=f"Notes on subject {n}") for n in range(40)]
+        return IndexRanker([*extra, *plain], lexicon or Lexicon())
+
+    def test_everyday_words_name_no_topic(self):
+        for word in ("morgen", "eigentlich", "everything", "usually", "7", "42"):
+            self.assertTrue(is_filler(word), word)
+        for word in ("passwort", "bad", "kind", "start", "2fa", "404"):  # Bad and Kind are nouns in German
+            self.assertFalse(is_filler(word), word)
+        hit = self.ranker(entry("lib/descale-kettle", description="Descale a kettle.")).rank("usually descale my kettle outdoors")[0]
+        self.assertEqual((hit["specific_hits"], hit["specific_terms"]), (2, 3))  # outdoors is a word, not a filler
+
+    def test_a_question_of_everyday_words_only_is_still_searched(self):
+        terms = self.ranker()._terms("everything usually")
+        self.assertEqual([term.filler for term in terms], [False, False])
+
+    def test_two_words_an_entry_writes_as_one(self):
+        ranker = self.ranker(entry("lib/recognize-heatstroke", description="Recognize heatstroke early."),
+                             entry("lib/recognize-stroke", description="Recognize a stroke early."))
+        self.assertEqual(ranker.rank("heat stroke")[0]["key"], "lib/recognize-heatstroke")
+        self.assertEqual(ranker.rank("stroke")[0]["key"], "lib/recognize-stroke")
+
+    def test_a_curated_phrase_beats_the_same_words_scattered(self):
+        lexicon = Lexicon({"whole": ["night alarm chirps"], "scattered": ["night bus", "alarm clock", "bird chirps"]})
+        entries = [entry(f"lib/{name}", synonyms=synonym_words({"id": name}, lexicon)) for name in ("whole", "scattered")]
+        hits = {hit["key"]: hit for hit in self.ranker(*entries, lexicon=lexicon).rank("alarm chirps at night")}
+        self.assertGreater(hits["lib/whole"]["score"], hits["lib/scattered"]["score"])
+        self.assertEqual(hits["lib/whole"]["phrase_share"], 1.0)
+
+    def test_a_single_word_is_no_phrase(self):
+        lexicon = Lexicon({"request-hedging": ["hedge"]})
+        ranker = self.ranker(entry("lib/request-hedging", synonyms=["hedge"]), lexicon=lexicon)
+        self.assertEqual(ranker.rank("plant a hedge")[0]["phrase_share"], 0.0)
+
+    def test_german_verbs_lead_to_their_english_cognates(self):
+        vocabulary = ["normalize", "normalization", "invalidate", "invalidation", "replication", "partition", "valid", "part"]
+        self.assertEqual(cognates("normalisierung", vocabulary), ["normalization", "normalize"])
+        self.assertEqual(cognates("invalidiert", vocabulary), ["invalidate", "invalidation"])
+        self.assertEqual(cognates("replizieren", vocabulary), ["replication"])
+        self.assertEqual(cognates("partitionieren", vocabulary), ["partition"])
+        self.assertEqual(cognates("papier", vocabulary), [])
+        self.assertEqual(cognates("frieren", vocabulary), [])
+
+    def test_unrelated_words_keep_their_own_stem(self):
+        for one, other in (("rechnung", "rechner"), ("leiter", "leitung"), ("messer", "messen"), ("wartung", "warten"),
+                           ("wandern", "wand"), ("shower", "show"), ("folder", "fold"), ("dresser", "dress")):
+            self.assertNotEqual(stem(one), stem(other), (one, other))
+        for one, other in (("rechnung", "rechnungen"), ("leiter", "leitern"), ("showers", "shower"), ("buchen", "buchung")):
+            self.assertEqual(stem(one), stem(other), (one, other))
 
 
 class LexiconFlags(unittest.TestCase):
@@ -255,7 +325,7 @@ class LazyBodyCountEquivalence(unittest.TestCase):
 
 
     def test_lazy_meta_postings_and_stem_suffix_table_consistency(self):
-        from poneglyph.index_search import _DE_SUFFIXES, _english_stem, fold, words
+        from poneglyph.index_search import _DE_SUFFIXES, _OWN_STEMS, _english_stem, fold, words
 
         # ASCII fast path in words() matches fold()
         for sample in ("", "Hello-World 123", "Passwörter überprüfen", "café naïve"):
@@ -286,12 +356,12 @@ class LazyBodyCountEquivalence(unittest.TestCase):
                             break
                     else:
                         break
-            self.assertEqual(stem(folded), expected)
+            self.assertEqual(stem(folded), _OWN_STEMS.get(folded, expected))
 
         # Lazy meta postings populate on demand and stay consistent across calls
         entries = [
             entry("lib/alpha", description="Password hashing with Argon2id", synonyms=["passwort", 123]),
-            entry("lib/beta", description="Docker compose networking", expansions=["container", None]),
+            entry("lib/beta", description="Docker compose networking", synonyms=["container", None]),
         ]
         ranker = IndexRanker(entries)
         self.assertEqual(ranker._meta_postings, {})
@@ -327,8 +397,7 @@ class LazyBodyCountEquivalence(unittest.TestCase):
             stem("richtlinie"): {"policy"},
         })
         entries = [
-            entry("lib/password-policy", title="Enforce password policy", description="Rules for password policy",
-                  expansions=["passwort", "richtlinie"]),
+            entry("lib/password-policy", title="Enforce password policy", description="Rules for password policy"),
             *[entry(f"lib/other-{i}", title=f"Unrelated topic {i}", description=f"Notes on subject {i}") for i in range(12)],
         ]
         keys = [e["key"] for e in entries]
