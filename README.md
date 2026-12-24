@@ -155,13 +155,13 @@ text of the skills marked `verified`, and the MIT license as `LICENSE.md`. The s
 same ZIP bytes. The script checks the result against the upload limits and stops with an error
 if one is broken.
 
-Upload `dist/claude/poneglyph-skill.zip` in Claude: "Plugins" in the sidebar > Add >
-"Upload plugin". In the older sidebar the path is Customize > Skills > + > Create skill >
-"Upload a skill". Upload `dist/gemini/poneglyph-skill.zip` in the Gemini app under Skills. Put the ZIP
-in each app's skill upload, not in the chat as an attachment. In one Gemini app test the chat accepted
-the ZIP as an attachment but could not unpack it and answered without the catalog. The skill upload
-itself is still untested. In one Gemini app test in a normal chat, one raw GitHub URL for one skill
-opened and was quoted correctly; Claude was not tested.
+**Gemini app: does not work at the moment.** In a test on 2026-12-24 the Gemini app rejected
+`dist/gemini/poneglyph-skill.zip` in its security scan and gave no reason. Attaching the ZIP to a
+chat does not help either: in one test Gemini could not unpack it and answered without the catalog.
+
+**Claude: untested.** To try it, upload `dist/claude/poneglyph-skill.zip`: "Plugins" in the sidebar >
+Add > "Upload plugin". In the older sidebar the path is Customize > Skills > + > Create skill >
+"Upload a skill". Use the skill upload, not a chat attachment.
 
 ## Other ways to install
 
