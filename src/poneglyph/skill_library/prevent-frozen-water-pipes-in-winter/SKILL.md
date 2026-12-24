@@ -2,10 +2,10 @@
 name: prevent-frozen-water-pipes-in-winter
 description: "use this when frost is forecast and you need to protect water pipes, outdoor taps, garden lines or an unheated holiday home from freezing and bursting, or when a pipe has already frozen. Not for central-heating antifreeze chemistry or plumbing replacement."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "American Red Cross Preventing & Thawing Frozen Pipes; GDV Versicherer warnen vor Frostschäden (2026-01-06) & Gefrorene Leitungen verhindern (2023-01-10)"
-  not-checked: "examples were not executed; exact 13 mm foam sleeve thickness and ~9% water expansion figure were not specified on the opened Red Cross/GDV pages (check pipe-insulation specs and local building codes); US Red Cross 55 F away baseline and German GDV heater-guidance vary by region/climate"
+  not-checked: "examples were not executed; ~9% water expansion figure was not specified on the opened Red Cross/GDV pages (check pipe-insulation specs and local building codes); US Red Cross 55 F away baseline and German GDV heater-guidance vary by region/climate"
   resources: "references/background.md"
   tags: "household, plumbing, winter, frost-protection, homeowner"
   example-task: "Winterize the outdoor tap and garage pipes before a week of -10 °C and thaw a frozen kitchen supply line safely."
