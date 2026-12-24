@@ -2,10 +2,10 @@
 name: build-a-home-emergency-preparedness-kit
 description: "use this when assembling a household supply reserve and grab-and-go bag for power outages, severe storms, water disruptions or short evacuations: calculating 72-hour to 10-day water and shelf-stable food quantities, backup light/power/radio, critical document copies, cash, medication buffers and rotation dates. Not for wilderness survival or basic first-aid kit assembly alone."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "BBK Vorsorgen für Krisen und Katastrophen PDF (11/2025, 2. Aufl.) and Bevorraten page; FEMA Ready.gov Build A Kit and Power Outages (06/04/2026)"
-  not-checked: "examples were not executed; specific pantry items, encrypted USB backup, twice-yearly reminder interval (BBK gives annual as an example), under-bed bins, and utility priority-restoration lists reflect general household preparedness practice"
+  not-checked: "examples were not executed; specific pantry items, encrypted USB backup, twice-yearly reminder interval (BBK gives annual as an example), under-bed bins, cool-dark water storage wording, meeting-point/out-of-area contact plan, and utility priority-restoration lists reflect general household preparedness practice"
   resources: "references/background.md"
   tags: "household, emergency, preparedness, resilience, blackout, checklist"
   example-task: "Create a compact 10-day home blackout and water-outage supply list plus grab-bag checklist for a 2-person apartment."
@@ -26,7 +26,7 @@ metadata:
 7. **Agree on a household communication plan**: pick one local meeting point and one out-of-area contact person; schedule a regular calendar reminder (at least annually per BBK example, or twice yearly) to check batteries, water, and medication expiry.
 
 ## Pitfalls
-- Using charcoal grills, camping gas stoves, or portable generators indoors or near openings — deadly carbon monoxide risk (keep them outdoors, at least **20 ft / ~6 m** from windows, doors, and attached garages).
+- Using charcoal grills, camping gas stoves, or portable generators indoors or near openings — deadly carbon monoxide risk (keep them outdoors, at least **20 ft / ~6 m, US Ready.gov** from windows, doors, and attached garages).
 - Buying emergency food nobody in the household likes, leading to expired waste instead of rotation.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
