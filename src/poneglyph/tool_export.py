@@ -21,6 +21,7 @@ EXPORT_FORMATS = ("openai", "anthropic", "mcp", "openapi")
 
 # How each tool maps onto the shell interface, for the OpenAPI document.
 _CLI_EQUIVALENTS = {
+    "skill_find": "python -m poneglyph skills find QUERY [--limit N]",
     "skill_list": "python -m poneglyph skills list [--tag TAG] [--limit N] [--offset N]",
     "skill_search": "python -m poneglyph skills search QUERY [--tag TAG] [--limit N] [--offset N]",
     "skill_open": "python -m poneglyph skills open ID [--fingerprint FP] [--resource PATH]",

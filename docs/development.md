@@ -59,7 +59,7 @@ bumping the CI interpreter.
 
 Pure standard library at runtime, Python 3.10+. Tests that pin compatibility:
 
-- `tests/test_mcp_contract.py`: the 0.2 MCP contract (unchanged from 0.2.3).
+- `tests/test_mcp_contract.py`: the MCP contract (the three tools of 0.2 as they were in 0.2.3, and `skill_find`).
 - `tests/test_mcp_compat.py`: complete tool results compared with
   `tests/fixtures/mcp_compat/golden.json`, captured from the 0.2.3 engine by
   `tools/capture_mcp_golden.py` (run that script with the old engine on `PYTHONPATH` to
@@ -73,7 +73,7 @@ Pure standard library at runtime, Python 3.10+. Tests that pin compatibility:
 
 Layout: `search.py` (the 0.2 ranker that orders MCP hits), `index_search.py` (the ranker of the command line and the web UI)
 with `english.py`, `german.py` and `everyday.py` (word forms, everyday words) and `data/` (search phrases, translations, skills for
-the same task), `find.py` (open, choose or none), `trust.py` (check labels), `topics.py` (the topic table),
+the same task), `find.py` (length and wording of the short list that agents choose from), `trust.py` (check labels), `topics.py` (the topic table),
 `frontmatter.py` (strict and tolerant parsing),
 `library.py` (strict catalog behind MCP), `sources.py` and `index.py` (source index),
 `web.py` (web UI), `cli.py`, `mcp/` (JSON-RPC server and tools), `setup/` (host
@@ -83,20 +83,23 @@ registration). `skills.py` re-exports `library` for code that imports the 0.2 pa
 
 1. Try the change on the practice sets: `tools/eval_search.py SET.jsonl`, with `--find` and `--negatives`
    ([question sets](../tests/fixtures/search_eval/README.md)). Read their misses, they are there for that.
-2. A missing everyday phrase belongs into `data/synonyms-en.json` or `data/synonyms-de.json`, a missing translation into a
-   `glossary*.json`, two skills for the same task into `data/overlaps.json`. Change the ranker only when the reason is general.
-3. After a change to the ranker run `tools/calibrate_match.py` (about three minutes). It prints the numbers of the match strength fitted to the
+2. What counts for agents is whether the right skill is in the list of eight, not whether it is first: they search with English key words
+   and choose by the description. For them a clear description helps more than any word list. **A new skill needs no entry in a word list.**
+3. The word lists help people who search in German or in everyday words. If such a question misses its skill, the phrase belongs into
+   `data/synonyms-en.json` or `data/synonyms-de.json`, a missing translation into a `glossary*.json`, two skills for the same task into
+   `data/overlaps.json`. Change the ranker only when the reason is general.
+4. After a change to the ranker run `tools/calibrate_match.py` (about three minutes). It prints the numbers of the match strength fitted to the
    practice sets, next to the current ones, and what each threshold lets through.
-4. Run the quality gate. Never look at single questions of a held-out set; a set that was looked at is a practice set from then on.
+5. Run the quality gate. Never look at single questions of a held-out set; a set that was looked at is a practice set from then on.
 
 ## Commands in detail
 
 | Command | What it does |
 | --- | --- |
-| `find TASK [--name-only] [--category C] [--tag T] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--json]` | One decision for a task: prints the clear skill in full, up to three candidates with their descriptions, or "No clear skill" with the three closest names. Exit code 0 for all three; 2 for a query without a usable word. See [Find](search.md#find-one-decision). |
+| `find WORDS [--limit N] [--category C] [--tag T] [--in SOURCE] [--kind K] [--json]` | A short list to choose from: up to eight skills (`--limit`, 1 to 20) with name, check label and one or two sentences, best match first. The first line says when nothing matches well. Exit code 0, also when nothing matches; 2 for wrong options or a query without a word. See [Find](search.md#find-a-short-list-to-choose-from). |
 | `search QUERY [--limit N] [--offset N] [--category C] [--tag T] [--in SOURCE] [--kind K] [--context TEXT] [--context-file FILE] [--explain] [--keys-only] [--json]` | Ranked hits with source, score, description and a matching line; `--tag` is repeatable and case-insensitive; `--context` and `--context-file` add project context for [variant](variants.md) picks; `--explain` prints how each query term was read (everyday word, translation, typo repair), the matched fields and the match strength behind the gate decision; `--keys-only` prints one `<source>/<id>` key per line for shell pipelines. When nothing matches it prints "No matching skill found for ..." (exit code 0; with --json an empty "results" list and a "message"). |
 | `list [--category C] [--tag T] [--in SOURCE] [--kind K] [--sort key\|title\|source\|kind] [--limit N] [--offset N] [--count] [--keys-only] [--json]` | All entries (filtered, sorted, limited, counted with `--count`, or printed as one `<source>/<id>` key per line with `--keys-only`). `--tag` is repeatable and case-insensitive. |
-| `open ID [--raw] [--metadata] [--toc] [--section HEADING ...] [--json]` | One entry in full, read live from disk (`--metadata` prints structured metadata without the body; `--toc` lists Markdown ATX headings outside fenced code blocks; repeatable `--section HEADING` extracts one or more sections in requested order by case-insensitive exact or substring match—returning `sections` in `--json` for multi-section calls—and exits 1 with fuzzy `suggested_sections` and `available_sections` if any requested section is missing). `ID` is the full key `<source>/<id>`; a bare id works only when it names one entry (exit code 2 with the candidates otherwise; unknown keys return fuzzy `suggested_keys` in `--json` and a `did you mean:` hint on stderr). |
+| `open ID [--raw] [--file PATH] [--metadata] [--toc] [--section HEADING ...] [--json]` | One entry in full, read live from disk; the header lines name the check label and the other files of the skill, and `--file PATH` prints one of those files (`--metadata` prints structured metadata without the body; `--toc` lists Markdown ATX headings outside fenced code blocks; repeatable `--section HEADING` extracts one or more sections in requested order by case-insensitive exact or substring match—returning `sections` in `--json` for multi-section calls—and exits 1 with fuzzy `suggested_sections` and `available_sections` if any requested section is missing). `ID` is the full key `<source>/<id>`; a bare id works only when it names one entry (exit code 2 with the candidates otherwise; unknown keys return fuzzy `suggested_keys` in `--json` and a `did you mean:` hint on stderr). |
 | `categories [--topics] [--tags] [--source S] [--min-entries N] [--limit N] [--json]` | Categories, topics with a description (`--topics`) or tags with entry counts and sources, optionally filtered by `--source S` and `--min-entries N` and capped with `--limit N`. |
 | `tags [--min-entries N] [--limit N] [--source S] [--category C] [--json]` | Read-only tag entry counts (parity with Web `/api/tags`), optionally filtered by `--source`, `--category`, `--min-entries N`, and capped with `--limit N`. |
 | `update [--pull] [--check] [--format text\|json\|github] [--json]` | Rebuild the index and print per-source counts plus added/removed/changed entries. `--pull` runs `git pull --ff-only` on the install first when it has an upstream. `--check` compares a fresh scan against the stored index without writing to disk (exits 0 when up to date, 1 on drift or a missing/corrupt index; `--format github` emits GitHub Actions annotations and requires `--check`). |
@@ -106,10 +109,10 @@ registration). `skills.py` re-exports `library` for code that imports the 0.2 pa
 | `lint [PATH ...] [--strict] [--min-score N] [--summary-only] [--category CAT] [--rule CODE] [--ignore-rule CODE] [--list-rules] [--format text\|json\|sarif\|github] [--json]` | Lint skills for structure, 0–100 score and security patterns. `--category` (`metadata`, `structure`, `security`, `variant`), `--rule` and `--ignore-rule` are repeatable and validate known categories/rule codes; `--min-score N` fails with exit code 1 if any skill scores below `N`; `--summary-only` prints only aggregate counts; `--list-rules` prints the rule catalog (with `category` metadata: `metadata`, `structure`, `security`, `variant`, filterable with `--category` / `--rule` / `--ignore-rule`) without needing a path; `--format sarif` emits SARIF 2.1.0 JSON with `properties.category` on each rule; `--format github` emits percent-escaped GitHub Actions annotations. |
 | `lock [--out FILE] [--check] [--json]` | Write a lockfile of content hashes for configured sources, or verify against it (`--check`, exit 1 on drift with added/removed/changed keys and short hash prefixes). |
 | `doctor [--check NAME] [--strict] [--format text\|json\|github] [--json]` | Read-only check of Python runtime, configured sources, unified source integrity (overlapping roots, duplicate source names, missing/unreadable paths, broken symlinks, unreadable `SKILL.md` files, duplicate keys), index freshness and read-only diff counts (`added`/`modified`/`removed`, `metadata_drift`), lockfile status, MCP availability and MCP client setups (`clients`); `--check NAME` is repeatable to run targeted checks, `--strict` exits 1 on warnings or errors, and `--format github` emits GitHub Actions annotations for warn/error checks. |
-| `skills list/search/open/validate/index` | The MCP catalog as JSON, same payloads as the MCP tools (0.2 CLI). |
+| `skills find/list/search/open/validate/index` | The MCP catalog as JSON, same payloads as the MCP tools. |
 | `mcp` | Run the MCP stdio server (also `bin/poneglyph-mcp` and `python -m poneglyph.mcp`). |
 | `tools export --format openai/anthropic/mcp/openapi` | MCP tool definitions for other runtimes. |
-| `setup [--client ...] [--dry-run] [--status [--json]] [--print-config]` | Register the MCP server with agent hosts, or inspect supported client configs read-only with `--status [--json]`. |
+| `setup [--client ...] [--dry-run] [--status [--json]] [--print-config]` | Register the MCP server with agent hosts, or inspect supported client configs read-only with `--status [--json]` (it also says when a host starts another copy of Poneglyph: `this_copy` is `true`, `false` or `null` for unclear). |
 
 Every index command also takes `--source DIR` (repeatable) to include a directory
 for that one call without registering it.

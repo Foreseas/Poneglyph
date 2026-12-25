@@ -159,7 +159,7 @@ class CliTests(IndexTestCase):
 
     def test_tools_export(self):
         code, out, _ = self.run_cli("tools", "export", "--format", "mcp")
-        self.assertEqual([t["name"] for t in json.loads(out)["tools"]], ["skill_list", "skill_search", "skill_open"])
+        self.assertEqual([t["name"] for t in json.loads(out)["tools"]], ["skill_find", "skill_open", "skill_search", "skill_list"])
 
 
     def test_sources_list_json_emits_json_error_on_bad_config(self):

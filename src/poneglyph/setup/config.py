@@ -22,6 +22,7 @@ from typing import Any, Iterator, Sequence
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
+from poneglyph.installer import SKILL_DESCRIPTION, launcher_path, mcp_launch
 from poneglyph.jsonutil import strict_json_loads
 from poneglyph.retrieval_policy import RETRIEVAL_POLICY
 from poneglyph.terminal import escape_terminal
@@ -58,6 +59,8 @@ _END_MARKER = "<!-- poneglyph:instructions:end -->"
 # Managed-template versions that predate the current wording, accepted for
 # in-place upgrade of setup-owned files that a user has not modified.
 _PREVIOUS_KIRO_STEERING_SHA256 = (
+    # Versions 0.2.0 to 0.2.6: skill_search and skill_list, before skill_find.
+    "9acc8e401fea7c1324e38b0d9173715757ee795c6ea8ef2289c9e550524a3cd0",
     "2d62236241699281ff097b9a2e288ebe4a2723d00e43c911ad0d571662a0cd6a",
     "202e60b39ccfc9d3a0814ccb4cafb65aa2d9a6898d06288918144c30d451c369",
     # Task-domain retrieval policy before portable skill browsing.
@@ -88,6 +91,8 @@ _PREVIOUS_KIRO_STEERING_SHA256 = (
     "237d28d30bdd3efbf85cb1dab20e222a1f69070c841dd19f081880c0e9c28282",
 )
 _PREVIOUS_COMMAND_SKILL_SHA256 = (
+    # Versions 0.2.0 to 0.2.6: skill_search and skill_list, before skill_find.
+    "33441dc908700601028930689ebfbc19aa98c320fad45a16a7ea372b4483452c",
     "0b5909ed2d8440f2d98b93d515ed4ce9c11aec8ef410bbede0c12d5f8b76d2b6",
     "179095295eaa02f29799b358b6be22833a13a04e7d67255652f9846f39fd3ef0",
     # Task-domain command router before portable skill browsing.
@@ -113,6 +118,8 @@ _PREVIOUS_COMMAND_SKILL_SHA256 = (
     "1ef5569f7c46c59643d9da80674be219527b6260bd9130349dc5fd88a4761324",
 )
 _PREVIOUS_OPENCODE_INSTRUCTIONS_SHA256 = (
+    # Versions 0.2.0 to 0.2.6: skill_search and skill_list, before skill_find.
+    "298d400e5c6ddd14263d3eedca4b12cfe447046dccc0c42c49cac5177decc6cd",
     "950bb0ebce56aeb99e262b4972c688c849965085af030d6fdd5b68e51abd8a4b",
     "123f3a1a94629a4d852cac43bf9c193d580290fcadcc0b6d858c836196ee90d6",
     "a3babb709b5b7d37b0b7bc93f24599be2a49e8cd3f10c3490ef1760b560b760f",
@@ -155,26 +162,25 @@ _KIRO_STEERING = (
     f"{RETRIEVAL_POLICY}\n"
 )
 
-_COMMAND_SKILL = """---
+_COMMAND_SKILL = f"""---
 name: poneglyph
-description: Discover and load task-relevant skills from Poneglyph when building websites, refining interfaces, debugging, or using reusable methods. Also handles /poneglyph skill browsing and host setup.
+description: {json.dumps(SKILL_DESCRIPTION, ensure_ascii=False)}
 ---
 
 # Poneglyph
 
 """ + RETRIEVAL_POLICY + """
 
-## Integration commands
+## Commands
 
-Prefer the MCP tools. When MCP is unavailable, use the equivalent CLI:
+Prefer the MCP tools. When MCP is unavailable, use the same steps in the shell:
 
-- `python -m poneglyph skills search "website design responsive layout"`
-- `python -m poneglyph skills list`
-- `python -m poneglyph skills open <id> --fingerprint <hash>`
-- `python -m poneglyph skills open <id> --fingerprint <hash> --resource <path>`
+- `python -m poneglyph find "csv export excel"`
+- `python -m poneglyph open <name>`
+- `python -m poneglyph open <name> --file <path>`
 
-For an explicit `/poneglyph` request, map `list`, `search`, and `open` to these
-skill operations. `/poneglyph help` describes browsing without making changes.
+For an explicit `/poneglyph` request, search for its words, or open the skill it names.
+`/poneglyph help` describes browsing without making changes.
 `/poneglyph setup` runs `python -m poneglyph setup`, preserving supplied client
 and dry-run options. Setup updates user-level MCP configuration and this skill.
 For package updates, use the checkout's `python tools/install.py`.
@@ -245,13 +251,12 @@ class _MigrationJournal:
 def build_launch_spec(*, mcp_args: Sequence[str] = ()) -> LaunchSpec:
     """Return a cwd/environment-independent launch for the current package."""
 
-    executable = str(Path(sys.executable).resolve(strict=True))
-    bootstrap = str(
-        (Path(__file__).resolve().parent.parent / "_mcp_bootstrap.py").resolve(
-            strict=True
-        )
+    package = Path(__file__).resolve().parent.parent
+    executable, bootstrap = mcp_launch(package) or (
+        Path(sys.executable).resolve(strict=True),
+        (package / "_mcp_bootstrap.py").resolve(strict=True),
     )
-    return LaunchSpec(executable, ("-I", bootstrap, *tuple(mcp_args)), {})
+    return LaunchSpec(str(executable), ("-I", str(bootstrap), *tuple(mcp_args)), {})
 
 
 def _legacy_curation_launch_spec(
@@ -3131,6 +3136,26 @@ def _configure_codex(
         return _configure_codex_once(executable, spec, dry_run=False)
 
 
+def _written_by_installer(path: Path) -> bool:
+    """Whether tools/install.py wrote this skill file and nobody changed it since."""
+    from poneglyph import installer
+
+    original = _read_regular_file(path)
+    if original is None:
+        return False
+    try:
+        manifest = installer.read_manifest(installer.program_dir()) or {}
+    except installer.InstallError:
+        return False
+    digest = hashlib.sha256(original).hexdigest()
+    return any(
+        isinstance(entry, dict)
+        and entry.get("sha256") == digest
+        and _same_path(Path(str(entry.get("path"))), path)
+        for entry in manifest.get("files", [])
+    )
+
+
 def _skill_file_plans(client: str) -> tuple[_FilePlan, ...]:
     """Upgrade the browser skill and retire only unchanged generated research assets."""
     if client == "kiro":
@@ -3149,13 +3174,19 @@ def _skill_file_plans(client: str) -> tuple[_FilePlan, ...]:
         raise SetupError(f"unsupported client: {client}")
     plans: list[_FilePlan] = []
     for root in roots:
-        plans.append(
-            _owned_file_plan(
-                root / "skills" / "poneglyph" / "SKILL.md",
-                _COMMAND_SKILL,
-                previous_sha256=_PREVIOUS_COMMAND_SKILL_SHA256,
+        skill = root / "skills" / "poneglyph" / "SKILL.md"
+        if _written_by_installer(skill):
+            # It explains the same steps with the installed program; the installer updates and removes it.
+            current = _read_regular_file(skill)
+            plans.append(_FilePlan(skill, current, current))
+        else:
+            plans.append(
+                _owned_file_plan(
+                    skill,
+                    _COMMAND_SKILL,
+                    previous_sha256=_PREVIOUS_COMMAND_SKILL_SHA256,
+                )
             )
-        )
         plans.append(
             _retired_owned_file_plan(
                 root / "skills" / "poneglyph-expand" / "SKILL.md",
@@ -4246,6 +4277,30 @@ def _inspect_opencode_status() -> dict[str, Any]:
     }
 
 
+def _starts_this_copy(command: str, config: Path) -> bool | None:
+    """Whether a host configuration starts the running copy of Poneglyph; None if it does not say (read-only)."""
+    start = Path(build_launch_spec().args[1])
+    names = [str(start)]
+    if start.parent.parent.name == "mcp":  # installed by tools/install.py: the launcher next to it is the same server
+        launcher = launcher_path(start.parents[2])
+        names.append(str(launcher.with_name("poneglyph-mcp" + launcher.suffix)))
+    try:
+        text = config.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    text = re.sub(r"\\u([0-9a-fA-F]{4})", lambda match: chr(int(match[1], 16)), text)
+    if os.name == "nt":  # two backslashes, one backslash and a slash separate the same folders
+        text = re.sub(r"[\\/]+", "/", text).casefold()
+        names = [name.replace("\\", "/").casefold() for name in names]
+    if any(name in text for name in names):
+        return True
+    if "poneglyph/_mcp_bootstrap.py" in text:
+        return False
+    if "poneglyph.mcp" in text and os.path.isabs(command):
+        return _normalized_command(command) == _normalized_command(sys.executable)
+    return None
+
+
 def inspect_setup_status(clients: Sequence[str] | None = None) -> dict[str, Any]:
     """Inspect supported MCP client config locations read-only and report per-client status."""
     requested = list(clients or ("auto",))
@@ -4283,6 +4338,8 @@ def inspect_setup_status(clients: Sequence[str] | None = None) -> dict[str, Any]
     for item in records:
         status = item["status"]
         summary[status] = summary.get(status, 0) + 1
+        if status in ("configured", "stale_command"):
+            item["this_copy"] = status == "configured" and _starts_this_copy(item["command"], Path(item["config_path"]))
     return {"clients": records, "summary": summary}
 
 
@@ -4300,6 +4357,8 @@ def run_setup_status(clients: Sequence[str] | None = None, *, as_json: bool = Fa
             line = f"{item['client']}: {item['status']} ({item['config_path']})"
             if item.get("detail"):
                 line += f" — {item['detail']}"
+            if item["status"] == "configured" and item["this_copy"] is False:
+                line += " (another copy of Poneglyph than this one)"
             print(escape_terminal(line))
     summary = report["summary"]
     has_issues = (

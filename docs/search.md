@@ -8,35 +8,33 @@ Poneglyph is a shared skill browser for AI agents. A *skill* is a Markdown file
 (`SKILL.md`) with step-by-step guidance for one kind of task, for example "store
 passwords safely" or "add retries with backoff". Poneglyph lets an agent (or you)
 find the right skill for a task and read it, through a command line, a small local
-web UI, or the MCP tools `skill_list`, `skill_search` and `skill_open`.
+web UI, or the MCP tools `skill_find` and `skill_open` (and `skill_search` and `skill_list` for more details).
 
 It ships with a library of 1,182 skills, from security, APIs and databases to household,
 health, travel and work, and it can index your own folders of skills and notes as well. It is
 pure Python standard library: no runtime dependencies, no network calls, no model calls at search time.
 
-## Find: one decision
+## Find: a short list to choose from
 
-`poneglyph find "<the task in a few words>"` is the command for an agent in the middle of a task. It does not
-print a list of hits but one of three answers:
+`poneglyph find "<2 to 6 key words>"` is the command for an agent in the middle of a task. It lists up to eight skills, best
+match first, each with its name, its [check label](#how-well-was-a-skill-checked) and one or two sentences. The agent picks the
+one that fits the task and reads it with `poneglyph open NAME`.
 
-| Answer | When | What it prints |
-| --- | --- | --- |
-| **open** | One skill is clear: a high match strength and no other skill close behind. | The full text of the skill, how well it was checked, and which other skills cover the same task. |
-| **choose** | Several skills could fit, or the match is only plausible. | Up to three skills with their descriptions and "If none fits, continue without a skill." |
-| **none** | Nothing matches. | "No clear skill", and the three closest names in case one says exactly what is needed. |
+**The program searches, the agent chooses.** A search sees a few words; the agent knows the whole task. So the order is only a
+hint, and a wrong first place does no harm as long as the right skill is in the list
+([how often it is](search-v2-proof.md#is-the-right-skill-in-the-list-of-find)).
 
-- Skills about health and first aid are never opened directly, whatever the match, and they are offered earlier than
-  others: a mix-up there (heat stroke, stroke) can hurt someone, and "no skill" is the wrong answer to a badly described
-  emergency.
-- Skills that cover the same task (`src/poneglyph/data/overlaps.json`, each group checked by hand) do not compete with each other. The one
-  whose text was checked better leads when both fit about equally well, and it names the others. None is removed.
-- `--name-only` names the skill without its text, `--json` prints the same decision machine-readable, and the filters of `search`
-  (`--category`, `--tag`, `--in`, `--kind`, `--context`) work here too. The exit code is 0 for all three answers.
-- MCP hosts get the same decision as the field `answer` of `skill_search`.
+- When no skill matches well, the list starts with `No skill matches "..." well` and shows the closest ones all the same: one of
+  them can be right when the task was put in other words. When no skill contains a word of the query, there is no list.
+- If none fits, the agent searches once more with other English words, or goes on without a skill. That is a normal result.
+- The sentences are the start of the skill's description and, if there is one, its "Not for ..." part, cut to about 200 and 90 characters.
+- `--limit N` sets the length of the list (1 to 20), `--json` prints it with key, full description and path, and the filters of
+  `search` (`--category`, `--tag`, `--in`, `--kind`) work here too. The exit code is 0, also when nothing matches.
+- MCP hosts get the same list from the tool [`skill_find`](mcp-contract.md#contract).
 
 ## How well was a skill checked?
 
-Every search result and every opened skill says it in one line, read from the skill's own metadata
+Every result and every opened skill says it in one line, read from the skill's own metadata
 ([review fields](library-format.md#optional-review-fields)):
 
 | Label | Meaning | Skills in the library |
@@ -73,8 +71,12 @@ Search understands German, English and mixed queries, synonyms, typos and word f
 (see [How search works](#how-search-works)). `open` accepts the full key `<source>/<id>` (`library/store-and-verify-passwords`),
 which is the form search results and the hint after a search print, a bare id only when it names
 exactly one entry, or a file path, and
-prints one header line followed by the file; `--raw` into a pipe prints only the file, byte for byte, and
-`--json` everything machine-readable. Unknown ids get "did you mean" suggestions.
+prints up to three header lines (the entry, how well it was checked, its other files) followed by the file; `--raw` into a pipe
+prints only the file, byte for byte, and `--json` everything machine-readable. Unknown ids get "did you mean" suggestions.
+
+Many skills have further files such as `references/secret-rotation-tables.md`, which hold tables and details for special cases. The
+header names them, the text of the skill says when they are needed, and `open NAME --file references/secret-rotation-tables.md`
+prints one of them. Only the files that the header lists can be opened this way.
 
 A bare id that names entries in several sources is ambiguous: `open` (also with `--raw` or `--json`)
 prints nothing on stdout, lists every candidate on stderr as `<source>/<id>` with its path, and exits
@@ -152,8 +154,8 @@ Diagnostics: `poneglyph search QUERY --explain` (with or without `--json`) and `
 report the parsed query terms, which of them count as everyday words, their translations and typo repairs, the fields each term matched, the match
 strength with its signals (`evidence`, `lead`) and the gate decision.
 
-Quality checks (read-only): `tools/eval_search.py` measures a question set, with `--find` the decision of `poneglyph find` and with
-`--negatives` a set of questions without a matching skill. What was measured, and how far it carries, is in [Search quality](search-v2-proof.md).
+Quality checks (read-only): `tools/eval_search.py` measures a question set, with `--find` how often the right skill is in the list of
+`poneglyph find` and with `--negatives` a set of questions without a matching skill. What was measured, and how far it carries, is in [Search quality](search-v2-proof.md).
 `python3 tools/delivery_test.py` runs `search` and `open --raw` in fresh processes for every real skill and compares the delivered
 bytes with the file on disk (sha256).
 

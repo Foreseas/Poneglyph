@@ -149,7 +149,7 @@ def frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
 
 
 def command_from_skill(text: str) -> str | None:
-    match = re.search(r'^    (.+?) find "', text, re.MULTILINE)
+    match = re.search(r'^ {4,}(\S.*?) find "', text, re.MULTILINE)
     return match.group(1) if match else None
 
 
@@ -217,11 +217,11 @@ def main(argv: list[str] | None = None) -> int:
                  "installed program: search")
         check.ok((program / "state" / "index.json").is_file(), "the skill index was built during the install")
         found = run_launcher(launcher, ["find", "store passwords safely"], env)
-        check.ok(found.returncode == 0 and b"library/store-and-verify-passwords" in found.stdout
-                 and b"# Store and verify passwords" in found.stdout, "installed program: find prints the skill")
-        opened = run_launcher(launcher, ["open", "library/store-and-verify-passwords"], env)
-        check.ok(opened.returncode == 0 and b"Store and verify passwords" in opened.stdout,
-                 "installed program: open")
+        check.ok(found.returncode == 0 and b"- store-and-verify-passwords" in found.stdout,
+                 "installed program: find lists the skill")
+        opened = run_launcher(launcher, ["open", "store-and-verify-passwords"], env)
+        check.ok(opened.returncode == 0 and b"# Store and verify passwords" in opened.stdout,
+                 "installed program: open prints the skill named by find")
 
         skills = [home / agent / "skills" / "poneglyph" / "SKILL.md" for agent in (".grok", ".claude", ".agents")]
         for skill in skills:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure skill search quality on a JSONL query set (Top-1 / Top-3, and the decision of "poneglyph find").
+"""Measure skill search quality on a JSONL query set (Top-1 / Top-3, and the short list of "poneglyph find").
 
 Each line: {"q": "...", "expect": ["skill-id", ...], "lang": "de|en|mix"}.
 A query counts as a Top-k hit when any expected id is among the first k results
@@ -9,8 +9,8 @@ expected one (src/poneglyph/data/overlaps.json) is right too. Read-only.
 With --negatives the set holds queries that no entry answers ({"q": "...", "lang": "..."}; an
 "expect" list must be empty or absent). A negative is correct when the search reports no match.
 
---find measures what "poneglyph find" does with each query instead: opens the right skill, offers it among
-up to three, names it as the closest one, or fails.
+--find measures the list of "poneglyph find" instead, from which an agent picks: is the right skill in it, is it
+the first one, and does the list say that nothing matches well.
 
 --totals prints no single query. Use it for the held-out sets: whoever reads their misses starts to tune on them.
 
@@ -77,14 +77,9 @@ def accepted(expect: Iterable[str]) -> set[str]:
     return ids.union(*(lexicon().overlaps.get(entry.split("/", 1)[-1], frozenset()) for entry in ids))
 
 
-# What "poneglyph find" can do with a query, best first. Queries without a skill: "clear no" is right.
-FIND_WITH_SKILL = ("opened right", "offered", "named as closest", "not found", "opened wrong")
-FIND_WITHOUT_SKILL = ("clear no", "offered", "opened wrong")
-
-
 def evaluate_find(cases: list[dict], index=None) -> dict:
-    """How often each outcome of Index.find occurs. The outcomes of a query with a skill and of one without
-    differ, so a set must hold only one kind (load_set checks that)."""
+    """What the list of `poneglyph find` holds. Shares in percent: the right skill comes "first", it is anywhere
+    "in the list", and the list says "no good match". A query without a skill has only the last one."""
     index = index or load_index()
     rows = []
     for case in cases:
@@ -92,23 +87,15 @@ def evaluate_find(cases: list[dict], index=None) -> dict:
             found = index.find(case["q"])
         except QueryError as error:
             raise SystemExit(f"invalid query at line {case['line']}: {error}") from error
-        ids = [skill["id"] for skill in found["skills"]]
-        if case["expect"]:
-            right = accepted(case["expect"])
-            right |= {key.split("/", 1)[-1] for key in right}
-            if found["outcome"] == "open":
-                outcome = "opened right" if ids[0] in right else "opened wrong"
-            elif right & set(ids):
-                outcome = "offered"
-            else:
-                closest = {key.split("/", 1)[-1] for key in found.get("closest", ())}
-                outcome = "named as closest" if right & closest else "not found"
-        else:
-            outcome = {"open": "opened wrong", "choose": "offered", "none": "clear no"}[found["outcome"]]
-        rows.append({**case, "outcome": outcome, "got": ids or found.get("closest", [])})
-    counts = Counter(row["outcome"] for row in rows)
-    order = FIND_WITH_SKILL if cases and cases[0]["expect"] else FIND_WITHOUT_SKILL
-    return {"n": len(rows), "share": {name: round(100 * counts[name] / len(rows), 1) for name in order}, "rows": rows}
+        right = {key.split("/", 1)[-1] for key in accepted(case["expect"])}
+        ids = [skill["key"].split("/", 1)[-1] for skill in found["skills"]]
+        rows.append({**case, "rank": next((n for n, name in enumerate(ids, 1) if name in right), None),
+                     "good_match": found["good_match"], "got": ids})
+    share = {"no good match": sum(not row["good_match"] for row in rows)}
+    if cases and cases[0]["expect"]:
+        share = {"first": sum(row["rank"] == 1 for row in rows),
+                 "in the list": sum(row["rank"] is not None for row in rows), **share}
+    return {"n": len(rows), "share": {name: round(100 * count / len(rows), 1) for name, count in share.items()}, "rows": rows}
 
 
 def evaluate_negatives(cases: list[dict], index=None) -> dict:
@@ -201,7 +188,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("set", type=Path)
     parser.add_argument("--negatives", action="store_true", help="the set holds queries that must return no match")
-    parser.add_argument("--find", action="store_true", help='measure the decision of "poneglyph find"')
+    parser.add_argument("--find", action="store_true", help='measure the list of "poneglyph find"')
     parser.add_argument("--totals", action="store_true", help="print no single query (for held-out sets)")
     parser.add_argument("--json", type=Path)
     parser.add_argument("--md", type=Path)
@@ -227,10 +214,9 @@ def main(argv=None) -> int:
         print(f"  skipped non-JSON lines: {skipped}")
     if args.find:
         print(f"{label}: N={result['n']} " + ", ".join(f"{name} {share}%" for name, share in result["share"].items()))
-        good = ("clear no",) if args.negatives else ("opened right", "offered")
         for r in () if args.totals else result["rows"]:
-            if r["outcome"] not in good:
-                print(f"  {r['outcome']}, line {r['line']}: {r['q']!r} -> {', '.join(r['got'])}")
+            if r["good_match"] if args.negatives else r["rank"] is None:
+                print(f"  MISS line {r['line']}: {r['q']!r} -> {', '.join(r['got'][:4])}")
         return 0
     if args.negatives:
         print(f"{label}: N={result['n']} correctly rejected={result['rejected']} ({result['share']}%)")

@@ -45,7 +45,12 @@ WITHOUT_SKILL = {
     "negatives-holdout.jsonl": 86.0, "library-negatives-holdout.jsonl": 87.0, "library-negatives-dev.jsonl": 84.0,
     "devset-negatives.jsonl": 87.0, "devset-negatives-everyday.jsonl": 79.0, "devset-negatives-tech.jsonl": 94.0,
 }
-OPENED_WRONG_MAX = 3.0  # share of questions for which "find" opens a wrong skill without asking, in any set
+# Lowest accepted share of questions whose skill is in the list of `poneglyph find` (percent).
+IN_THE_LIST = {
+    "holdout-public.jsonl": 96.0, "library-holdout.jsonl": 92.0, "tasks-de-holdout.jsonl": 91.0, "short-holdout.jsonl": 95.0,
+    "devset-public.jsonl": 97.0, "devset-keywords.jsonl": 97.0, "library-devset.jsonl": 95.0, "tasks-de-devset.jsonl": 95.0,
+    "short-devset.jsonl": 97.0, "devset-answered.jsonl": 90.0,
+}
 
 
 @unittest.skipUnless(os.environ.get("PONEGLYPH_EVAL") == "1", "set PONEGLYPH_EVAL=1 to run the quality gate")
@@ -78,13 +83,13 @@ class SearchQualityGate(unittest.TestCase):
                 cases, _ = eval_search.load_set(FIXTURES / name, negatives=True)
                 self.assertGreaterEqual(eval_search.evaluate_negatives(cases, self.index)["share"], floor)
 
-    def test_find_hardly_ever_opens_a_wrong_skill(self):
+    def test_the_short_list_holds_the_right_skill(self):
         import eval_search
-        for name in (*WITH_SKILL, *WITHOUT_SKILL):
+        self.assertEqual(set(IN_THE_LIST), set(WITH_SKILL))
+        for name, floor in IN_THE_LIST.items():
             with self.subTest(set=name):
-                cases, _ = eval_search.load_set(FIXTURES / name, negatives=name in WITHOUT_SKILL)
-                share = eval_search.evaluate_find(cases, self.index)["share"]
-                self.assertLessEqual(share["opened wrong"], OPENED_WRONG_MAX)
+                cases, _ = eval_search.load_set(FIXTURES / name)
+                self.assertGreaterEqual(eval_search.evaluate_find(cases, self.index)["share"]["in the list"], floor)
 
 
 class FrozenFixtures(unittest.TestCase):

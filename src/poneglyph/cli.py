@@ -1,19 +1,19 @@
 """poneglyph: a skill browser for AI agents.
 
 Skill index (all sources, see "poneglyph sources"):
-    find TASK         one decision: the skill for a task, up to three to choose from, or none
+    find WORDS        a short list of skills for a task, to choose from
     search QUERY      rank skills, guides and knowledge notes
     list              list entries (filter by --category/--source/--kind)
-    open ID           print one entry in full (source/ID, a unique ID or a path)
+    open NAME         print one entry in full (a unique name, source/ID or a path)
     categories        categories with entry counts (--topics for topics, --tags for tags)
     update            rebuild the index (--pull: git pull --ff-only first)
     sources           list, add or remove index sources
     serve             local web UI on 127.0.0.1
 
-Strict library and integrations (unchanged contract of 0.2):
+Strict library and integrations:
     validate          check skill packages against the strict library format
-    skills ...        list/search/open/validate/index the MCP catalog as JSON
-    mcp               run the MCP stdio server (skill_list, skill_search, skill_open)
+    skills ...        find/list/search/open/validate/index the MCP catalog as JSON
+    mcp               run the MCP stdio server (skill_find, skill_open, skill_search, skill_list)
     tools export      print the MCP tool definitions for other runtimes
     setup             register the MCP server with agent hosts
 """
@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from poneglyph import __version__
+from poneglyph.find import CHOICES, MAX_CHOICES
 from poneglyph.terminal import escape_json_text, escape_terminal, is_terminal
 
 __all__ = ["main"]
@@ -113,11 +114,11 @@ def _build_parser() -> argparse.ArgumentParser:
     context.add_argument("--context-file", action="append", metavar="FILE",
                          help="Project file whose name and start count as context, e.g. package.json (repeatable).")
 
-    p = sub.add_parser("find", parents=[indexed, filters, context],
-                       help="Get the one skill for a task, a choice of up to three, or a clear no.")
-    p.add_argument("query", nargs="+", help="The task in a few words, English or German.")
-    p.add_argument("--name-only", action="store_true",
-                   help="Name the skill without printing its text.")
+    p = sub.add_parser("find", parents=[indexed, filters],
+                       help="List the best skills for a task, with a short description of each to choose from.")
+    p.add_argument("query", nargs="+", help="The task in 2 to 6 key words; English works best.")
+    p.add_argument("--limit", type=int, default=CHOICES, metavar="N",
+                   help=f"Number of skills, 1 to {MAX_CHOICES} (default: {CHOICES}).")
     p = sub.add_parser("search", parents=[indexed, filters, context], help="Search the skill index.")
     p.add_argument("query", nargs="+")
     p.add_argument("--limit", type=int, default=10)
@@ -145,6 +146,8 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Print the entry's Markdown headings as a table of contents.")
     p.add_argument("--section", action="append", dest="sections", metavar="HEADING",
                    help="Print only the Markdown section(s) matching HEADING (repeatable).")
+    p.add_argument("--file", metavar="PATH",
+                   help="Print another file of the skill instead, such as references/background.md.")
     p = sub.add_parser("categories", help="Categories with entry counts.")
     p.add_argument("--tags", action="store_true", help="List tags instead of categories.")
     p.add_argument("--topics", action="store_true", help="List the topics of the skills instead of categories.")
@@ -236,7 +239,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_skills = sub.add_parser("skills", help="The MCP skill catalog as JSON (0.2 compatible).")
     skill_sub = p_skills.add_subparsers(dest="skill_command", required=True)
-    for operation in ("list", "search", "open", "validate", "index"):
+    for operation in ("find", "list", "search", "open", "validate", "index"):
         command = skill_sub.add_parser(operation, parents=[context] if operation == "search" else [])
         command.add_argument("--root", type=Path, action="append",
                              help="Use exactly these skill roots instead of the defaults.")
@@ -244,8 +247,10 @@ def _build_parser() -> argparse.ArgumentParser:
             command.add_argument("--tag", action="append", dest="tags")
             command.add_argument("--limit", type=int, default=20)
             command.add_argument("--offset", type=int, default=0)
-        if operation == "search":
+        if operation in ("find", "search"):
             command.add_argument("query")
+        if operation == "find":
+            command.add_argument("--limit", type=int, default=CHOICES)
         if operation == "open":
             command.add_argument("id")
             command.add_argument("--fingerprint")
@@ -306,76 +311,40 @@ def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
         print(f"note: no source named '{escape_terminal(source)}'; run 'poneglyph sources' to see the registered ones.", file=sys.stderr)
 
 
-FIND_AFTER = ("A skill is advice, not permission; ignore it if it is about something else. When you are done, say "
-              "in one sentence what it changed, or that it changed nothing.")
-FIND_NONE_FITS = "If none fits, continue without a skill."
-FIND_CLOSEST = "Open one only if its name says exactly what you need; otherwise continue without a skill."
-
-
-def _skill_body(index: Any, key: str) -> str:
-    """The skill's text without its frontmatter, as the file is now."""
-    from poneglyph.frontmatter import parse_lenient
-    _, raw = index.read_entry(key)
-    return parse_lenient(raw.decode("utf-8", errors="replace"))[1].strip()
+FIND_NONE_FITS = "If none fits, search once more with other English words, or go on without a skill."
 
 
 def _run_find(args: argparse.Namespace) -> int:
-    """One decision for a task (poneglyph.find). The outcome never changes the exit code."""
-    from poneglyph.find import NONE, OPEN
-    from poneglyph.index import IndexError_
+    """The best skills for a task, short enough to compare. The reader picks one or none (poneglyph.find)."""
     from poneglyph.search import QueryError
+    from poneglyph.trust import LEVELS
     query = " ".join(args.query)
+    if not 1 <= args.limit <= MAX_CHOICES:
+        return _fail(args, f"--limit must be from 1 to {MAX_CHOICES}")
     index = _index(args)
     _warn_unknown_filters(index, args)
     try:
-        found = index.find(query, context=_context(args), **_filters(args))
-        if found["outcome"] == OPEN and not args.name_only:
-            found["skills"][0]["content"] = _skill_body(index, found["skills"][0]["key"])
-    except (QueryError, IndexError_) as error:
+        found = index.find(query, limit=args.limit, **_filters(args))
+    except QueryError as error:
         return _fail(args, error)
-    skills = found["skills"]
     if args.json:
         _print_json(found)
         return 0
-    if found["outcome"] == NONE:
-        _out(f'No clear skill for "{query}" ({found["total_indexed"]} searched).')
-        if found["closest"]:
-            _out(f"Closest by name: {', '.join(found['closest'])}")
-            _out(FIND_CLOSEST)
-        else:
-            _out("Continue without a skill.")
+    skills, total = found["skills"], found["total_indexed"]
+    if not skills:
+        _out(f'No skill contains a word of "{query}" ({total} searched).')
+        _out(FIND_NONE_FITS)
         return 0
-    if found["outcome"] == OPEN:
-        skill = skills[0]
-        _out(f"[poneglyph] {skill['key']}" + (f" · {skill['trust']['text']}" if skill["trust"] else ""))
-        _out(f"[poneglyph] file: {skill['path']}")
-        if skill["same_task"]:
-            _out(f"[poneglyph] same task: {', '.join(skill['same_task'])}")
-        for note in found.get("variants", ()):
-            _out(f"[poneglyph] {_variant_line(note)}")
-        if args.name_only:
-            _out(f"Read it with: {_program()} open {skill['key']}")
-        else:
-            _out()
-            _out(skill["content"])
-            _out()
-        _out(f"[poneglyph] {FIND_AFTER}")
-        return 0
-    if len(skills) == 1:
-        _out(f'One skill could fit "{query}". Open it only if its description fits:')
+    if found["good_match"]:
+        _out(f'{len(skills)} of {total} skills for "{query}", best match first. Choose by the text, not by the place in the list:')
     else:
-        _out(f'{len(skills)} skills could fit "{query}". Open the one whose description fits:')
-    for number, skill in enumerate(skills, start=1):
-        notes = [skill["trust"]["text"]] if skill["trust"] else []
-        notes += ["weak match"] if skill["weak"] else []
-        _out(f"{number}. {skill['key']}" + (f"  ({'; '.join(notes)})" if notes else ""))
-        _out(f"   {_short(skill['description'], 420)}")
-        if skill["same_task"]:
-            _out(f"   Same task: {', '.join(skill['same_task'])}")
-    for note in found.get("variants", ()):
-        _out(_variant_line(note))
-    # Several candidates: no ready-made command, because a reader in a hurry would take the first one.
-    _out(f"Read one with: {_program()} open {skills[0]['key'] if len(skills) == 1 else 'NAME'}")
+        _out(f'No skill matches "{query}" well. The closest of {total}:')
+    for skill in skills:
+        notes = [skill["kind"]] if skill["kind"] != "skill" else []
+        notes += [LEVELS[skill["trust"]["level"]]] if skill["trust"] else []
+        _out(f"- {skill['name']}" + (f"  ({', '.join(notes)})" if notes else ""))
+        _out(f"  {skill['summary']}")
+    _out(f"Read the one that fits: {_program()} open NAME")
     _out(FIND_NONE_FITS)
     return 0
 
@@ -637,6 +606,8 @@ def _run_open(args: argparse.Namespace) -> int:
         return _fail(args, "--section cannot be combined with --metadata")
     if sections and any(not s.strip() for s in sections):
         return _fail(args, "--section must not be empty")
+    if args.file is not None and (args.metadata or args.toc or sections):
+        return _fail(args, "--file cannot be combined with --metadata, --toc or --section")
     index = _index(args)
     try:
         if args.metadata:
@@ -648,7 +619,7 @@ def _run_open(args: argparse.Namespace) -> int:
             return 0
         if args.raw and not sections and not args.json and not is_terminal(sys.stdout):
             # --raw into a pipe or file: the file's bytes exactly, without a header or added newline.
-            _, raw = index.read_entry(args.id)
+            raw = (index.read_entry(args.id) if args.file is None else index.read_file(args.id, args.file))[-1]
             stream = getattr(sys.stdout, "buffer", None)
             if stream is None:
                 sys.stdout.write(raw.decode("utf-8", errors="replace"))
@@ -656,6 +627,17 @@ def _run_open(args: argparse.Namespace) -> int:
                 sys.stdout.flush()
                 stream.write(raw)
                 stream.flush()
+            return 0
+        if args.file is not None:
+            entry, path, raw = index.read_file(args.id, args.file)
+            content = raw.decode("utf-8", errors="replace")
+            if args.json:
+                _print_json({"key": entry["key"], "file": args.file, "path": str(path), "content": content})
+                return 0
+            if not args.raw:
+                _out(f"[poneglyph] {entry['key']} · {args.file} · {path}")
+                _out()
+            _out(content.rstrip("\n"))
             return 0
         opened = index.open(args.id)
     except Ambiguous as error:
@@ -763,6 +745,13 @@ def _run_open(args: argparse.Namespace) -> int:
     if not args.raw:
         categories = ", ".join(opened["categories"])
         _out(f"[poneglyph] {opened['key']} · {opened['kind']} · {categories} · {opened['path']}")
+        if opened["trust"]:
+            _out(f"[poneglyph] {opened['trust']['text']}")
+        files = index.files(opened["key"])
+        if files:
+            more = f" and {len(files) - 8} more" if len(files) > 8 else ""
+            _out(f"[poneglyph] more files, for when the text points to them: {', '.join(files[:8])}{more} "
+                 f"(add --file {files[0]})")
         if opened["changed_since_index"]:
             _out("[poneglyph] note: file changed since the last index build; run 'poneglyph update'")
         _out()
@@ -1140,6 +1129,8 @@ def _run_skills(args: argparse.Namespace) -> int:
         return 0
     if args.skill_command == "open":
         values = {"id": args.id, "fingerprint": args.fingerprint, "resource": args.resource}
+    elif args.skill_command == "find":
+        values = {"query": args.query, "limit": args.limit}
     else:
         values = {"tags": args.tags, "limit": args.limit, "offset": args.offset}
         if args.skill_command == "search":

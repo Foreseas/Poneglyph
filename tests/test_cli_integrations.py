@@ -32,7 +32,7 @@ from poneglyph.skill_index import INDEX_SCHEMA_VERSION, build_skill_index, estim
 from poneglyph.skills import BUNDLED_SKILLS, load_skill_catalog
 from poneglyph.tool_export import EXPORT_FORMATS, export_tools
 
-TOOL_NAMES = ["skill_list", "skill_search", "skill_open"]
+TOOL_NAMES = ["skill_find", "skill_open", "skill_search", "skill_list"]
 
 INDEX_SKILL_MD = (
     "---\n"

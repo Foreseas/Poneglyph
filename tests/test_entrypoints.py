@@ -53,7 +53,7 @@ class McpStdioTests(unittest.TestCase):
         self.assertEqual(info["name"], "poneglyph")
         self.assertRegex(info["version"], r"\A0\.2\.\d+\Z")
         tools = [t for t in responses[2]["result"]["tools"]]
-        self.assertEqual(sorted(t["name"] for t in tools), ["skill_list", "skill_open", "skill_search"])
+        self.assertEqual(sorted(t["name"] for t in tools), ["skill_find", "skill_list", "skill_open", "skill_search"])
         self.assertTrue(all(isinstance(t["inputSchema"], dict) for t in tools))
         listing = json.loads(responses[3]["result"]["content"][0]["text"])
         self.assertGreaterEqual(listing["total"], 1)

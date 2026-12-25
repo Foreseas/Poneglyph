@@ -1,4 +1,4 @@
-"""`poneglyph find`: one decision for a task, and the check labels and topics it shows."""
+"""`poneglyph find`: a short list to choose from, and the check labels and topics it shows."""
 
 from __future__ import annotations
 
@@ -17,51 +17,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from poneglyph import cli  # noqa: E402
 from poneglyph.cli import main  # noqa: E402
-from poneglyph.find import CAREFUL_TAGS, CHOICE_SHARE, CHOOSE, MAX_CHOICES, NONE, OPEN, decide, is_careful  # noqa: E402
+from poneglyph.find import BRIEF, BRIEF_LIMITS, CHOICES, brief  # noqa: E402
 from poneglyph.index import load_index  # noqa: E402
-from poneglyph.index_search import SURE_LEAD, SURE_MIN  # noqa: E402
 from poneglyph.topics import OTHER, TOPIC_INFO, topics_for  # noqa: E402
 from poneglyph.trust import LEVELS, trust_of  # noqa: E402
 
 
-def hit(name: str, score: int = 1000, level: str = "unchecked") -> dict:
-    return {"id": name, "key": f"library/{name}", "score": score, "trust": {"level": level, "text": level}}
+class Brief(unittest.TestCase):
+    """One or two sentences of a description, short enough to compare eight of them."""
 
+    def test_the_opening_goes_and_the_limits_stay(self):
+        self.assertEqual(brief("use this when you clean a drain by hand. Not for burst pipes."),
+                         "When you clean a drain by hand. Not for burst pipes.")
+        self.assertEqual(brief("Use this skill for release notes."), "For release notes.")
+        self.assertEqual(brief("Use Redis streams safely."), "Use Redis streams safely.")
+        self.assertEqual(brief(""), "")
 
-class Decision(unittest.TestCase):
-    def names(self, hits, **options) -> tuple[str, list[str]]:
-        options = {"sure": False, "careful": False, "overlaps": {}, **options}
-        outcome, chosen = decide(hits, **options)
-        return outcome, [item["id"] for item in chosen]
+    def test_a_long_text_is_cut_at_a_word_and_still_names_its_limits(self):
+        text = brief("use this when " + "sorting many small parts, " * 30 + "always. Not for " + "very large parts " * 20 + ".")
+        first, limits = text.split("\u2026 Not for")
+        self.assertLessEqual(len(first), BRIEF)
+        self.assertTrue(first.endswith(("sorting", "many", "small", "parts")), first[-20:])
+        self.assertLessEqual(len("Not for" + limits), BRIEF_LIMITS)
+        self.assertTrue(limits.endswith("\u2026"))
 
-    def test_the_three_outcomes(self):
-        hits = [hit("a"), hit("b", 900), hit("c", 800), hit("d", 700)]
-        self.assertEqual(self.names([]), (NONE, []))
-        self.assertEqual(self.names(hits, sure=True), (OPEN, ["a"]))
-        self.assertEqual(self.names(hits), (CHOOSE, ["a", "b", "c"]))
-        self.assertEqual(MAX_CHOICES, 3)
-
-    def test_a_distant_hit_is_no_candidate(self):
-        near, far = int(1000 * CHOICE_SHARE), int(1000 * CHOICE_SHARE) - 1
-        self.assertEqual(self.names([hit("a"), hit("b", near), hit("c", far)]), (CHOOSE, ["a", "b"]))
-
-    def test_health_skills_are_chosen_never_opened(self):
-        self.assertEqual(self.names([hit("a"), hit("b", 900)], sure=True, careful=True), (CHOOSE, ["a", "b"]))
-        self.assertTrue(is_careful(["Health"]))
-        self.assertTrue(is_careful(["burns", "first-aid"]))
-        self.assertFalse(is_careful(["healthcheck"]))
-
-    def test_a_skill_for_the_same_task_takes_no_place_in_the_choice(self):
-        overlaps = {"a": {"b"}, "b": {"a"}}
-        self.assertEqual(self.names([hit("a"), hit("b", 950), hit("c", 900)], overlaps=overlaps), (CHOOSE, ["a", "c"]))
-
-    def test_the_better_checked_of_two_equal_skills_leads(self):
-        overlaps = {"a": {"b"}, "b": {"a"}}
-        pair = [hit("a"), hit("b", 800, "sources"), hit("c", 700)]
-        self.assertEqual(self.names(pair, sure=True, overlaps=overlaps), (OPEN, ["b"]))
-        self.assertEqual(self.names(pair, overlaps=overlaps), (CHOOSE, ["b", "c"]))
-        self.assertEqual(self.names([hit("a"), hit("b", 300, "sources")], sure=True, overlaps=overlaps), (OPEN, ["a"]))
-        self.assertEqual(self.names([hit("a"), hit("b", 900, "sources")], sure=True), (OPEN, ["a"]))  # not the same task
+    def test_a_word_longer_than_the_line_is_cut_too(self):
+        self.assertEqual(len(brief("x" * 900)), BRIEF)
 
 
 class CheckLabels(unittest.TestCase):
@@ -116,81 +97,68 @@ class BundledLibrary(unittest.TestCase):
             code = main(list(argv))
         return code, out.getvalue()
 
-    def test_a_clear_task_gets_the_skill_itself(self):
+    def test_a_task_gets_a_list_to_choose_from(self):
         code, out = self.run_cli("find", "export a csv for excel")
         lines = out.splitlines()
-        self.assertEqual(code, 0)
-        self.assertTrue(lines[0].startswith("[poneglyph] library/export-csv-safely · tested on 1 question: "))
-        self.assertTrue(lines[1].startswith("[poneglyph] file: ") and lines[1].endswith("SKILL.md"))
-        self.assertIn("same task: library/prevent-csv-formula-injection", lines[2])
-        self.assertIn("\n# Export CSV safely\n", out)
-        self.assertNotIn("example-task:", out)  # the frontmatter is no help for the task
-        self.assertIn("not permission", lines[-1])
-
-    def test_name_only_prints_no_text(self):
-        code, out = self.run_cli("find", "--name-only", "export a csv for excel")
-        self.assertIn("Read it with: poneglyph open library/export-csv-safely", out)
+        self.assertEqual((code, len(lines)), (0, 1 + 2 * CHOICES + 2))
+        self.assertTrue(lines[0].startswith(f"{CHOICES} of {len(self.index.entries)} skills for \"export a csv for excel\""))
+        self.assertEqual(lines[1], "- export-csv-safely  (tested, helped)")
+        self.assertTrue(lines[2].startswith("  When generating CSV or spreadsheet exports"))
+        # No ready-made command for the first one: the descriptions decide, not the order.
+        self.assertEqual(lines[-2], "Read the one that fits: poneglyph open NAME")
+        self.assertIn("go on without a skill", lines[-1])
         self.assertNotIn("# Export CSV safely", out)
 
-    def test_a_health_question_lists_descriptions(self):
-        code, out = self.run_cli("find", "heat stroke first aid")
+    def test_every_name_in_the_list_can_be_opened(self):
+        for skill in self.index.find("heat stroke first aid")["skills"]:
+            self.assertEqual(self.index.resolve(skill["name"])["key"], skill["key"])
+
+    def test_a_question_without_a_skill_still_shows_the_closest_ones(self):
+        code, out = self.run_cli("find", "book a table for two")
         self.assertEqual(code, 0)
-        self.assertIn("could fit", out.splitlines()[0])
-        self.assertIn("1. library/prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs", out)
-        self.assertIn("checked against sources", out)
-        self.assertIn("If none fits, continue without a skill.", out)
-        self.assertNotIn("## When to use", out)
-        # No ready-made command for the first of several: the descriptions decide.
-        self.assertIn("Read one with: poneglyph open NAME", self.run_cli("find", "wie lange muss ein ei kochen")[1])
+        self.assertTrue(out.startswith('No skill matches "book a table for two" well. The closest of '))
+        self.assertEqual(out.count("\n- "), CHOICES)
+        code, out = self.run_cli("find", "xqzvkw")
+        self.assertEqual((code, len(out.splitlines())), (0, 2))
+        self.assertTrue(out.startswith('No skill contains a word of "xqzvkw" ('))
 
-    def test_no_skill_is_a_clear_answer_with_exit_code_zero(self):
-        code, out = self.run_cli("find", "rezept für lasagne")
-        self.assertEqual(code, 0)
-        self.assertTrue(out.startswith('No clear skill for "rezept für lasagne" ('))
-        self.assertEqual(len(out.splitlines()), 3)
-        code, out = self.run_cli("find", "--json", "xqzvkw")
-        self.assertEqual((code, json.loads(out)["outcome"], json.loads(out)["closest"]), (0, "none", []))
-        self.assertIn("Continue without a skill.", self.run_cli("find", "xqzvkw")[1])
+    def test_json_has_the_same_list(self):
+        found = json.loads(self.run_cli("find", "--json", "--limit", "3", "export a csv for excel")[1])
+        self.assertEqual(list(found), ["query", "total_indexed", "good_match", "skills"])
+        self.assertTrue(found["good_match"])
+        self.assertEqual(len(found["skills"]), 3)
+        self.assertEqual(list(found["skills"][0]), ["name", "summary", "key", "title", "description", "source", "kind", "path",
+                                                   "trust", "match"])
+        self.assertFalse(json.loads(self.run_cli("find", "--json", "book a table for two")[1])["good_match"])
 
-    def test_json_has_the_same_decision(self):
-        found = json.loads(self.run_cli("find", "--json", "export a csv for excel")[1])
-        self.assertEqual(found["outcome"], "open")
-        self.assertEqual(list(found["skills"][0]), ["id", "key", "title", "description", "source", "path", "trust", "match",
-                                                   "weak", "same_task", "content"])
-        self.assertTrue(found["skills"][0]["content"].startswith("# Export CSV safely\n"))
-        self.assertGreaterEqual(found["skills"][0]["match"], SURE_MIN)
-        chosen = json.loads(self.run_cli("find", "--json", "heat stroke first aid")[1])
-        self.assertEqual(chosen["outcome"], "choose")
-        self.assertNotIn("content", chosen["skills"][0])
-
-    def test_no_health_skill_is_ever_opened_by_its_own_words(self):
-        careful = [e for e in self.index.entries if {t.casefold() for t in e["tags"]} & CAREFUL_TAGS]
-        self.assertGreater(len(careful), 50)
-        for entry in careful[::6]:
-            found = self.index.find(entry["title"])
-            self.assertNotEqual((found["outcome"], found["skills"][0]["id"]), ("open", entry["id"]), entry["id"])
+    def test_the_limit_is_checked(self):
+        for limit in ("0", "21"):
+            with redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(main(["find", "--limit", limit, "csv"]), 2)
+            self.assertIn("--limit must be from 1 to 20", err.getvalue())
 
     def test_a_badly_described_emergency_still_offers_the_skill(self):
         found = self.index.find("Meine Mutter redet plötzlich undeutlich und ein Mundwinkel hängt")
-        self.assertEqual(found["outcome"], "choose")
-        self.assertEqual(found["skills"][0]["id"], "recognize-stroke-signs-and-act-fast")
+        self.assertIn("recognize-stroke-signs-and-act-fast", [s["name"] for s in found["skills"]])
 
-    def test_a_near_tie_is_a_choice_however_well_both_fit(self):
-        found = self.index.find("wooden drawer sticks")
-        self.assertEqual(found["outcome"], "choose")
-        self.assertIn("unstick-a-swollen-wooden-dresser-drawer-with-paraffin-wax", [s["id"] for s in found["skills"]])
-        ranker = self.index._ranker
-        self.assertTrue(ranker.is_sure({"match": 0.9, "lead": SURE_LEAD}))
-        self.assertFalse(ranker.is_sure({"match": 0.9, "lead": SURE_LEAD - 0.1}))
-
-    def test_the_exact_name_is_always_sure(self):
+    def test_the_exact_name_comes_first(self):
         for name in ("write-crash-safe-files", "library/write-crash-safe-files"):
             found = self.index.find(name)
-            self.assertEqual((found["outcome"], found["skills"][0]["id"]), ("open", "write-crash-safe-files"))
+            self.assertEqual((found["good_match"], found["skills"][0]["name"]), (True, "write-crash-safe-files"))
+
+    def test_open_names_the_check_and_the_other_files(self):
+        lines = self.run_cli("open", "rotate-secrets-without-downtime")[1].splitlines()
+        self.assertTrue(lines[0].startswith("[poneglyph] library/rotate-secrets-without-downtime · skill · "))
+        self.assertTrue(lines[1].startswith("[poneglyph] checked against sources on "))
+        self.assertIn("references/secret-rotation-tables.md", lines[2])
+        self.assertEqual(lines[3], "")
+        code, out = self.run_cli("open", "rotate-secrets-without-downtime", "--file", "references/secret-rotation-tables.md")
+        self.assertEqual(code, 0)
+        self.assertIn("# Secret-rotation decision tables", out)
 
     def test_filters_apply(self):
         found = self.index.find("export a csv for excel", category="garden-and-plants")
-        self.assertNotIn("export-csv-safely", [s["id"] for s in found["skills"]])
+        self.assertNotIn("export-csv-safely", [s["name"] for s in found["skills"]])
 
     def test_an_unusable_question_is_an_error(self):
         err = io.StringIO()
@@ -222,29 +190,29 @@ class BundledLibrary(unittest.TestCase):
 
 
 class EvaluationTool(unittest.TestCase):
-    def test_each_outcome_is_counted_once(self):
+    def test_the_list_is_measured_by_the_place_of_the_right_skill(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
         import eval_search
 
         class Index:
-            answers = {
-                "right": {"outcome": "open", "skills": [{"id": "claim-warranty-for-defects"}]},
-                "wrong": {"outcome": "open", "skills": [{"id": "write-flashcards"}]},
-                "choice": {"outcome": "choose", "skills": [{"id": "write-flashcards"}, {"id": "claim-warranty-for-defects"}]},
-                "named": {"outcome": "none", "skills": [], "closest": ["library/claim-warranty-for-defects"]},
-                "lost": {"outcome": "none", "skills": [], "closest": []},
+            lists = {
+                "first": (True, ["claim-warranty-for-defects", "write-flashcards"]),
+                "second": (True, ["write-flashcards", "claim-warranty-for-defects"]),
+                "weak": (False, ["claim-warranty-for-defects"]),
+                "missing": (True, ["write-flashcards"]),
             }
 
             def find(self, query):
-                return self.answers[query]
+                good, names = self.lists[query]
+                return {"good_match": good, "skills": [{"key": f"library/{name}"} for name in names]}
 
         # the expected skill has a twin for the same task, which is right as well (overlaps.json)
         expect = ["check-warranty-vs-statutory-guarantee-for-defective-goods"]
-        cases = [{"line": n, "q": q, "expect": expect, "lang": "en"} for n, q in enumerate(Index.answers)]
+        cases = [{"line": n, "q": q, "expect": expect, "lang": "en"} for n, q in enumerate(Index.lists)]
         self.assertEqual(eval_search.evaluate_find(cases, Index())["share"],
-                         {name: 20.0 for name in eval_search.FIND_WITH_SKILL})
-        cases = [{"line": n, "q": q, "expect": [], "lang": "en"} for n, q in enumerate(("lost", "wrong", "choice", "named"))]
-        self.assertEqual(eval_search.evaluate_find(cases, Index())["share"], {"clear no": 50.0, "offered": 25.0, "opened wrong": 25.0})
+                         {"first": 50.0, "in the list": 75.0, "no good match": 25.0})
+        cases = [{"line": n, "q": q, "expect": [], "lang": "en"} for n, q in enumerate(("weak", "missing"))]
+        self.assertEqual(eval_search.evaluate_find(cases, Index())["share"], {"no good match": 50.0})
 
 
 class ProgramName(unittest.TestCase):

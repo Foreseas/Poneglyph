@@ -68,7 +68,7 @@ class MatchQualityTests(unittest.TestCase):
         for query in ("retry backoff", "lentil soup recipe", "zzqxjv", "request"):
             with self.subTest(query=query):
                 found = self.search(query, limit=100)
-                added = {"confident", "match_hint", "answer"}
+                added = {"confident", "match_hint"}
                 # "variants" is optional and additive (docs/variants.md), appended after the old fields
                 self.assertEqual([k for k in found if k not in added | {"guidance", "variants"}], OLD_RESULT_KEYS)
                 if "variants" in found:
@@ -89,18 +89,6 @@ class MatchQualityTests(unittest.TestCase):
                 self.assertEqual(page, min(found["total"], 100))
                 self.assertEqual(found["next_offset"], page if found["total"] > page else None)
 
-    def test_answer_is_one_decision(self):
-        clear = self.search("export a csv for excel", limit=1)["answer"]
-        self.assertEqual((clear["outcome"], [s["id"] for s in clear["skills"]]), ("open", ["export-csv-safely"]))
-        self.assertEqual(list(clear["skills"][0]), ["id", "description", "check"])
-        self.assertIn("skill_open", clear["next"])
-        health = self.search("heat stroke first aid")["answer"]
-        self.assertEqual(health["outcome"], "choose")  # health skills are chosen, never opened unasked
-        self.assertEqual(health["skills"][0]["id"], "prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs")
-        self.assertEqual(self.search("lentil soup recipe")["answer"],
-                         {"outcome": "none", "next": "Answer without a skill.", "skills": []})
-        self.assertEqual(self.search("glassmorphism login card")["answer"]["outcome"], "open")  # the variant is named
-
     def test_skill_list_is_untouched(self):
         result = self.rpc("tools/call", {"name": "skill_list", "arguments": {"limit": 2}})
         listed = json.loads(result["content"][0]["text"])
@@ -110,12 +98,13 @@ class MatchQualityTests(unittest.TestCase):
 
     def test_descriptions_say_when_to_call_each_tool(self):
         tools = {tool["name"]: tool["description"] for tool in self.rpc("tools/list", {})["tools"]}
-        self.assertIn("before answering a task that could have a matching skill", tools["skill_search"])
-        self.assertIn("match_quality", tools["skill_search"])
-        self.assertIn("confident", tools["skill_search"])
-        self.assertIn("after skill_search or skill_list", tools["skill_open"])
-        self.assertIn("skill_search finds nothing", tools["skill_list"])
-        self.assertIn("fingerprint", tools["skill_search"])  # the old sentence is still there
+        self.assertIn("Call this first, before you start a task", tools["skill_find"])
+        self.assertIn("after skill_find showed a skill that fits", tools["skill_open"])
+        # The long answers point to the short one.
+        self.assertIn("To pick a skill for a task use skill_find", tools["skill_search"])
+        self.assertIn("To pick a skill for a task use skill_find", tools["skill_list"])
+        for field in ("match_quality", "confident", "fingerprint"):
+            self.assertIn(field, tools["skill_search"])
 
 
 if __name__ == "__main__":

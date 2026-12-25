@@ -80,6 +80,39 @@ class SkillSetupTests(unittest.TestCase):
         self.assertEqual(skill.read_text(), "My custom skill")
         self.assertFalse((self.kiro / "settings/mcp.json").exists())
 
+    def test_a_skill_file_of_the_installer_stays_as_it_is(self):
+        """tools/install.py and `poneglyph setup` can both be used, in any order."""
+        from poneglyph import installer
+        program = self.root / "program"
+        program.mkdir()
+        skill = self.kiro / "skills/poneglyph/SKILL.md"
+        skill.parent.mkdir(parents=True)
+        text = installer.render_skill(installer.launcher_path(program))
+        skill.write_bytes(text)
+        with patch.dict(os.environ, {"PONEGLYPH_HOME": str(program)}):
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(self.run_setup("kiro"), 2)  # not recorded by an installation
+            installer.write_manifest(program, {"format": installer.MANIFEST_FORMAT, "files": [
+                {"path": str(skill), "sha256": hashlib.sha256(text).hexdigest()}]})
+            self.assertEqual(self.run_setup("kiro"), 0)
+            self.assertEqual(skill.read_bytes(), text)
+            self.assertTrue((self.kiro / "settings/mcp.json").is_file())
+            skill.write_bytes(text + b"\nMy note.\n")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(self.run_setup("kiro"), 2)  # changed by the user since
+
+    def test_the_text_of_released_versions_is_upgraded(self):
+        self.assertEqual(self.run_setup("kiro"), 0)
+        written = {path: path.read_bytes() for path in (self.kiro / "skills/poneglyph/SKILL.md", self.kiro / "steering/poneglyph.md")
+                   if path.is_file()}
+        self.assertTrue(written)
+        self.assertIn(b"skill_find", b"".join(written.values()))
+        # Texts of 0.2.0 to 0.2.6; the current one must be in the installer's list as well.
+        self.assertIn("33441dc908700601028930689ebfbc19aa98c320fad45a16a7ea372b4483452c", config._PREVIOUS_COMMAND_SKILL_SHA256)
+        from poneglyph.installer import SETUP_SKILL_SHA256
+        self.assertIn(hashlib.sha256(config._COMMAND_SKILL.encode("utf-8")).hexdigest(), SETUP_SKILL_SHA256)
+        self.assertLessEqual(set(config._PREVIOUS_COMMAND_SKILL_SHA256), SETUP_SKILL_SHA256)
+
     def test_opencode_upgrades_publisher_and_preserves_custom_skill_root(self):
         self.opencode.mkdir()
         path = self.opencode / "opencode.json"

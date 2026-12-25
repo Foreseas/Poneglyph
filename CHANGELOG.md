@@ -19,11 +19,17 @@
   rebuilt by itself).
 - `search` prints the command to open a skill only when the first hit is clear, and names the check label of every hit. Hints name the
   installed program with its full path when it is not on `PATH`.
-- The skill file that `tools/install.py` writes is shorter and built around `poneglyph find`. Its description names coding tasks first, so that
-  agents consider it there. On Windows it also shows a path that works in Git Bash. Codex CLI ran `find` by itself in seven of
-  seven test tasks with a suitable skill; the limits of that test are in the README under "What was tested".
-- The installer builds the index during installation, so the first search of an agent is not slower than the next. For Claude Code it prints
-  the one permission rule that allows `poneglyph find` without asking. It never changes a configuration file or a permission itself.
+- **Poneglyph searches, the agent chooses.** Everything an agent reads (the skill file of `tools/install.py`, the MCP instructions and tool
+  descriptions, the files written by `poneglyph setup`) now describes the same three steps: search with 2 to 6 English key words, choose from a short list by
+  the description, read the skill that fits or go on without one. Until now agents were told to use `skill_search`, whose answer
+  has 5,600 to 7,300 tokens; the list of `skill_find` has 400 to 800. What sessions with a real agent showed is in the README under "What was tested".
+- The description in the skill file names coding tasks first, so that agents consider it there, and on Windows the file shows a path that
+  works in Git Bash.
+- The installer builds the index during installation, so the first search of an agent is not slower than the next. It prints what only
+  the user should change: for Claude Code the two permission rules that allow `find` and `open` without asking, and for Codex one line for
+  `AGENTS.md`, because Codex shows its model the names of skills without their descriptions. It never changes a configuration file or a permission itself.
+- The word lists are no longer a duty: a new skill needs no search phrases. They help questions in German; with English key words, the right
+  skill is in the list almost as often without them (`docs/search-v2-proof.md`).
 - A hit of a variant that the query names moves ahead of all others when it reached 35 % of the best score; before, its score was doubled.
 - The query guide and the web UI list the topics of the library instead of a single category with all skills.
 - 152 skills: the point that says what a skill is not for now says so ("Not for ...", "Not when ..."). Before, "You are pricing software
@@ -50,16 +56,14 @@
   character. Before, `   =1+2` with leading spaces passed. New: XlsxWriter also writes formulas from strings, and LibreOffice evaluates them
   when it converts a CSV file on a server.
 - `polish-web-interfaces`: fix widths and states before editing, work in at most three rounds, and name what was not checked.
-- The descriptions and tags of all these skills are unchanged. Of the 741 practice questions, `find` answers one differently since the two new
-  skills were added: a German question about outdated search hits now gets "no clear skill" instead of three weak suggestions.
-  The totals of all held-out question sets are the same as before.
+- The descriptions and tags of all these skills are unchanged, and the totals of all held-out question sets are the same as before.
 - Browser skill package for Claude: `verified` skills whose files no longer fit into the limit of 100 files are listed with their address.
   Before, the build stopped. Small skills are included first.
 - Browser skill package for Gemini: when the skills no longer fit into 100 files, the files grow in steps of 5 % instead of 25 % and stay below 100 KiB.
-- Search evaluation: a skill for the same task as the expected one counts as right. 47 questions left the older sets of questions without a skill, because
+- Search evaluation: a skill for the same task as the expected one counts as right. 48 questions left the sets of questions without a skill, because
   a skill for them exists by now; four practice questions that a held-out set contained as well were removed. Of 81 everyday practice questions
   without a skill, 84.0 % now get no hit (before: 90.1 %); the additional hits are marked as weak.
-- One recorded MCP call has other scores with the same skills in the same order, and the description of `skill_search` mentions `answer`.
+- One recorded MCP call has other scores with the same skills in the same order.
 - Browser skill package: the Gemini package built by `tools/build_browser_skill.py --target gemini`
   is now self-contained. It holds the full text of every included library skill and of its
   reference files in topic files under `skills/`, plus an overview `index.md` and index parts
@@ -74,6 +78,10 @@
 
 ### Fixed
 
+- An MCP server registered from an installation of `tools/install.py` keeps working after an update. Before, the entry that `poneglyph setup`
+  wrote or `--print-config` printed named the folder of one version, which the next update removes. Run `poneglyph setup` once to replace an old entry.
+- `poneglyph setup` and `tools/install.py` can be used one after the other in any order. Before, each refused to continue when it found the skill
+  file of the other. A file that you changed is still left alone.
 - `poneglyph uninstall` works when the home folder is reached through a symbolic link
   (macOS `/var` -> `/private/var`): it no longer stops with "the install manifest names a
   different program folder".
@@ -98,12 +106,14 @@
 
 ### Added
 
-- New command `poneglyph find "<task>"`: one decision instead of a list. It prints the clear skill in full, offers up to three with their
-  descriptions, or says that there is no clear skill. Health and first-aid skills are never opened directly. MCP hosts get the same decision as the new
-  field `answer` of `skill_search`.
+- New command `poneglyph find "<key words>"` and new MCP tool `skill_find`: a short list of up to eight skills with one or two sentences and the
+  check label of each, made for an agent that chooses. It says when nothing matches well and shows the closest skills all the same.
+- `poneglyph open` names the check label and the further files of a skill, and `open NAME --file references/...` prints one of them.
+- The installer says when an agent's configuration starts another copy of Poneglyph as MCP server, and `setup --status` shows it (`this_copy`). Only
+  `poneglyph setup` changes such an entry.
 - Check labels: every result says how well a skill was checked (compared with its sources, tested with or without a gain, not checked yet).
-- 67 groups of skills that cover the same task (`overlaps.json`, 142 skills). None was removed or merged; they are shown together and no longer
-  compete with each other.
+- 67 groups of skills that cover the same task (`overlaps.json`, 142 skills). None was removed or merged; they no longer weaken each other's
+  match strength.
 - `categories --topics`: 29 topics for the whole library, also as filter for `search`, `find`, `list` and in the web UI.
 - Eight skills for making Roblox games, with search phrases in English and German and the topic `game-development`.
 - Two skills with search phrases in English and German: `prevent-crlf-and-header-injection` (header injection, response splitting and forged log

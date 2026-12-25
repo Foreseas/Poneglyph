@@ -127,7 +127,7 @@ class FreshInstallTest(unittest.TestCase):
         handshake = self.run_step("mcp handshake", [python, client, json.dumps(generic)])
         report = json.loads(handshake.stdout.decode("utf-8").strip().splitlines()[-1])
         self.assertEqual(report["server"], "poneglyph")
-        self.assertEqual(report["tools"], ["skill_list", "skill_open", "skill_search"])
+        self.assertEqual(report["tools"], ["skill_find", "skill_list", "skill_open", "skill_search"])
         self.assertFalse(report["is_error"])
         self.assertEqual(report["top"][0], "store-and-verify-passwords")
 

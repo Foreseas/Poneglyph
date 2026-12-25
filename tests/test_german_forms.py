@@ -68,9 +68,8 @@ class EverydayWords(unittest.TestCase):
                     ("Umzug in sechs Wochen innerhalb der Stadt planen", "plan-a-house-move"),
                     ("Meine Monstera ist zu lang geworden, ich möchte Stecklinge ziehen", "propagate-houseplants-from-stem-cuttings")):
                 found = index.find(question)
-                self.assertNotEqual(found["outcome"], "none", question)
-                offered = {s["id"] for s in found["skills"]} | {k.split("/")[1] for s in found["skills"] for k in s["same_task"]}
-                self.assertIn(skill, offered, question)
+                self.assertTrue(found["good_match"], question)
+                self.assertIn(skill, [s["name"] for s in found["skills"]], question)
 
 
 if __name__ == "__main__":

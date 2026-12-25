@@ -83,6 +83,27 @@ class SetupStatusTests(unittest.TestCase):
         self.assertEqual(by_client["claude"]["status"], "stale_command")
         self.assertEqual(by_client["agy"]["status"], "not_configured")
 
+    def test_an_entry_for_another_copy_is_named(self):
+        spec = setup_config.build_launch_spec()
+        config = Path(self.env["CLAUDE_CONFIG_DIR"]) / ".claude.json"
+        config.parent.mkdir(parents=True)
+        cases = [
+            (spec.command, list(spec.args), True),
+            (sys.executable, ["-I", str(self.root / "old" / "poneglyph" / "_mcp_bootstrap.py")], False),
+            (sys.executable, ["-m", "poneglyph.mcp"], True),
+            (sys.executable, ["serve.py"], None),  # says nothing about the copy
+        ]
+        with patch.dict(os.environ, self.env, clear=False):
+            for command, args, expected in cases:
+                with self.subTest(args=args):
+                    config.write_text(json.dumps({"mcpServers": {"poneglyph": {"command": command, "args": args}}}), encoding="utf-8")
+                    record = setup_config.inspect_setup_status(["claude"])["clients"][0]
+                    self.assertEqual((record["status"], record["this_copy"]), ("configured", expected))
+                    out = io.StringIO()
+                    with redirect_stdout(out):
+                        setup_config.run_setup_status(["claude"])
+                    self.assertEqual("(another copy of Poneglyph than this one)" in out.getvalue(), expected is False)
+
     def test_corrupted_json_and_non_dict_roots_produce_invalid_config(self):
         cases = [
             "{broken json",

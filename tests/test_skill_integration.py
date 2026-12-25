@@ -144,11 +144,16 @@ class SkillProcessTests(unittest.TestCase):
     def test_pagination_and_tags_cover_every_skill_once(self):
         ids, offset = [], 0
         while offset is not None:
-            page = self.success("skill_list", {"limit": 1, "offset": offset})
+            page = self.success("skill_list", {"limit": 50, "offset": offset})  # every call reads the whole library
             ids.extend(skill["id"] for skill in page["skills"])
             offset = page["next_offset"]
-        self.assertEqual(len(ids), self.bundled_count + 1)
-        self.assertEqual(len(set(ids)), self.bundled_count + 1)
+        total = self.bundled_count + 1
+        self.assertEqual(len(ids), total)
+        self.assertEqual(len(set(ids)), total)
+        for offset in (0, 1, total - 2, total - 1):  # the smallest pages, at both ends
+            page = self.success("skill_list", {"limit": 1, "offset": offset})
+            self.assertEqual([skill["id"] for skill in page["skills"]], [ids[offset]])
+            self.assertEqual(page["next_offset"], offset + 1 if offset + 1 < total else None)
         page = self.success("skill_list", {"tags": ["fixture"]})
         self.assertEqual([skill["id"] for skill in page["skills"]], ["integration-fixture"])
         self.assertEqual(self.success("skill_search", {"query": "qzxvnonexistent"})["skills"], [])

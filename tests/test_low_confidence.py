@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from poneglyph import library  # noqa: E402
 from poneglyph.cli import main  # noqa: E402
-from poneglyph.index_search import SURE_LEAD, SURE_MIN, WEAK_BELOW, IndexRanker, Lexicon, synonym_words  # noqa: E402
+from poneglyph.index_search import WEAK_BELOW, IndexRanker, Lexicon, synonym_words  # noqa: E402
 from poneglyph.index import load_index  # noqa: E402
 from poneglyph.library import _weak_mcp_hit  # noqa: E402
 
@@ -47,13 +47,6 @@ class WeakRule(unittest.TestCase):
         self.assertTrue(self.engine.is_weak({"match": WEAK_BELOW - 0.01, "exact": False}))
         self.assertFalse(self.engine.is_weak({"match": WEAK_BELOW, "exact": False}))
         self.assertFalse(self.engine.is_weak({"match": 1.0, "exact": False}))
-
-    def test_only_a_clear_hit_is_sure(self):
-        self.assertFalse(self.engine.is_sure({"match": SURE_MIN - 0.01, "lead": 9.0, "exact": False}))
-        self.assertFalse(self.engine.is_sure({"match": 1.0, "lead": SURE_LEAD - 0.01, "exact": False}))  # a near tie
-        self.assertTrue(self.engine.is_sure({"match": SURE_MIN, "lead": SURE_LEAD, "exact": False}))
-        self.assertTrue(self.engine.is_sure({"match": 0.0, "exact": True}))
-        self.assertGreater(SURE_MIN, WEAK_BELOW)
 
     def test_an_entry_named_by_id_is_never_weak(self):
         self.assertFalse(self.engine.is_weak({"match": 0.0, "exact": True}))

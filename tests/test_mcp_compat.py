@@ -25,7 +25,7 @@ GOLDEN = json.loads((ROOT / "tests" / "fixtures" / "mcp_compat" / "golden.json")
 
 
 ADDED_HIT_FIELDS = ("match_quality", "variant")
-ADDED_RESULT_FIELDS = ("confident", "match_hint", "answer", "variants")
+ADDED_RESULT_FIELDS = ("confident", "match_hint", "variants")
 
 
 def without_additive_fields(call: dict) -> dict:

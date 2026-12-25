@@ -52,6 +52,15 @@ _BROWSE_PROPERTIES = {
     "offset": {"type": "integer", "minimum": 0, "maximum": 5000, "default": 0},
 }
 REFERENCE_INPUT_SCHEMAS = {
+    "skill_find": {  # added after 0.2.6
+        "type": "object",
+        "properties": {
+            "query": {"type": "string", "minLength": 1, "maxLength": 1000},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 20, "default": 8},
+        },
+        "required": ["query"],
+        "additionalProperties": False,
+    },
     "skill_list": {
         "type": "object",
         "properties": _BROWSE_PROPERTIES,
@@ -268,10 +277,29 @@ class McpContractTests(unittest.TestCase):
         none = self.payload("skill_list", {"tags": [FIXTURE_TAG, "no-such-tag-anywhere"]})
         self.assertEqual((none["skills"], none["total"], none["next_offset"]), ([], 0, None))
 
+    def test_find_gives_a_short_list_and_nothing_else(self):
+        found = self.payload("skill_find", {"query": FIXTURE_TERM})
+        self.assertEqual(list(found), ["skills", "good_match", "next"])
+        self.assertEqual(found["skills"][0], {
+            "id": FIXTURE_ID, "summary": f"Fixture skill for the MCP contract tests ({FIXTURE_TERM}).", "check": "not checked yet"})
+        self.assertIs(found["good_match"], True)
+        self.assertIn("skill_open", found["next"])
+        broad = self.payload("skill_find", {"query": "website design"})
+        self.assertEqual(len(broad["skills"]), 8)
+        self.assertEqual(len(self.payload("skill_find", {"query": "website design", "limit": 2})["skills"]), 2)
+        self.assertLess(len(json.dumps(broad)), 5000)  # an agent reads the whole answer
+        # Without a good match the closest skills still come, and the answer says so.
+        weak = self.payload("skill_find", {"query": "book a table for two"})
+        self.assertIs(weak["good_match"], False)
+        self.assertEqual(len(weak["skills"]), 8)
+        self.assertTrue(weak["next"].startswith("Nothing matches these words well"))
+        nothing = self.payload("skill_find", {"query": "zzqxjv"})
+        self.assertEqual((nothing["skills"], nothing["good_match"]), ([], False))
+
     def test_search_payload_shape_and_order(self):
         found = self.payload("skill_search", {"query": FIXTURE_TERM})
         # "variants" is optional and additive (docs/variants.md), appended after the old fields
-        self.assertEqual(set(found) - {"variants"}, BROWSE_KEYS | {"confident", "answer"})
+        self.assertEqual(set(found) - {"variants"}, BROWSE_KEYS | {"confident"})
         if "variants" in found:
             self.assertEqual(list(found)[-1], "variants")
         hits = {hit["id"]: hit for hit in found["skills"]}
@@ -328,6 +356,11 @@ class McpContractTests(unittest.TestCase):
     # -- errors ----------------------------------------------------------
     def test_caller_errors_are_plain_text_tool_results(self):
         cases = [
+            ("skill_find", {}, "query is required"),
+            ("skill_find", {"query": "x", "tags": ["a"]}, "unknown skill tool argument"),
+            ("skill_find", {"query": "!!! ---"}, "query must contain a word or number"),
+            ("skill_find", {"query": "q" * 1001}, "query must contain 1..1000 characters"),
+            ("skill_find", {"query": "x", "limit": 21}, "limit must be an integer from 1 to 20"),
             ("skill_search", {}, "query is required"),
             ("skill_search", {"query": None}, "query is required"),
             ("skill_open", {}, "id is required"),
@@ -369,10 +402,10 @@ class McpContractTests(unittest.TestCase):
         (broken / "bad-skill" / "SKILL.md").write_bytes(b"no frontmatter\n")
         self.use_skill_roots(self.root, broken)
         for name, arguments in [("skill_list", {}), ("skill_search", {"query": FIXTURE_TERM}),
-                                ("skill_open", {"id": FIXTURE_ID})]:
+                                ("skill_find", {"query": FIXTURE_TERM}), ("skill_open", {"id": FIXTURE_ID})]:
             with self.subTest(tool=name):
                 self.assertIn("bad-skill", self.tool_error(name, arguments))
-        self.assertEqual(len(self.rpc("tools/list", {})["result"]["tools"]), 3)
+        self.assertEqual(len(self.rpc("tools/list", {})["result"]["tools"]), 4)
 
     def test_protocol_level_errors(self):
         self.assertEqual(INVALID_PARAMS, -32602)

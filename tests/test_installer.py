@@ -263,26 +263,43 @@ class TestInstall(InstallerTestCase):
         self.assertTrue((self.home / ".grok" / "skills" / "poneglyph" / "SKILL.md").is_file())
         self.assertEqual(self.run_program("--version").returncode, 0)
 
-    def test_install_builds_the_index_and_find_gives_a_skill(self) -> None:
+    def test_install_builds_the_index_and_find_lists_skills(self) -> None:
         self.agent(".claude")
         done = self.install()
         self.assertTrue((self.program / "state" / "index.json").is_file())
         report = done.stdout.decode("utf-8", "replace")
         self.assertIn("with /permissions: Bash(", report)  # said, never done: no agent file but the skill changes
+        self.assertIn(" find *) and Bash(", report)
+        self.assertIn(" open *)", report)
         self.assertEqual([p.name for p in (self.home / ".claude").iterdir()], ["skills"])
         found = self.run_program("find", "export a csv for excel")
         self.assertEqual(found.returncode, 0, found.stderr)
-        text = found.stdout.decode("utf-8")
-        self.assertIn("[poneglyph] library/export-csv-safely", text)
-        self.assertIn("# ", text)
-        listed = self.run_program("find", "heat stroke first aid").stdout.decode("utf-8")
+        listed = found.stdout.decode("utf-8")
+        self.assertIn("\n- export-csv-safely  (", listed.replace("\r\n", "\n"))
         # The hint names the installed program, not a name that may not be on the PATH.
-        self.assertTrue(any(f"Read one with: {installer.shell_command(path)} open " in listed
+        self.assertTrue(any(f"Read the one that fits: {installer.shell_command(path)} open NAME" in listed
                             for path in self.launcher_spellings()), listed)
+        opened = self.run_program("open", "export-csv-safely")
+        self.assertEqual(opened.returncode, 0, opened.stderr)
+        self.assertIn("# Export CSV safely", opened.stdout.decode("utf-8"))
 
     def test_a_failed_index_build_is_only_a_note(self) -> None:
         with mock.patch.object(installer, "run_program", side_effect=OSError("no index today")):
             self.assertIn("no index today", installer.build_index(self.program))
+
+    def test_codex_needs_a_line_in_its_rules(self) -> None:
+        """Codex shows its model no descriptions of skills. Said, never done."""
+        codex = self.agent(".codex")
+        env = dict(self.env)
+        hint = installer.codex_hint(env)
+        self.assertIn(str(codex / "AGENTS.md"), hint)
+        self.assertIn("the skill `poneglyph`", hint)
+        (codex / "AGENTS.md").write_text("Use tabs.\n", encoding="utf-8")
+        self.assertIn(installer.CODEX_LINE, self.install().stdout.decode("utf-8", "replace"))
+        self.assertEqual((codex / "AGENTS.md").read_text(encoding="utf-8"), "Use tabs.\n")
+        (codex / "AGENTS.md").write_text(f"Use tabs.\n{installer.CODEX_LINE}\n", encoding="utf-8")
+        self.assertEqual(installer.codex_hint(env), "")
+        self.assertEqual(installer.codex_hint({**env, "CODEX_HOME": str(self.home / "none")}), "")
 
     def test_no_permission_hint_without_claude(self) -> None:
         self.agent(".grok")
@@ -299,6 +316,31 @@ class TestInstall(InstallerTestCase):
         self.assertEqual(len(self.manifest()["files"]), len(first["files"]))
         self.assertIn("(unchanged)", done.stdout.decode())
         self.assertEqual(self.run_program("--version").returncode, 0)
+
+    def test_a_registered_mcp_server_survives_an_update(self) -> None:
+        self.agent(".grok")
+        config = self.home / ".claude.json"
+        old = {"mcpServers": {"poneglyph": {"command": sys.executable, "args": ["-I", str(self.tmp / "old" / "poneglyph" / "_mcp_bootstrap.py")]}}}
+        config.write_text(json.dumps(old), encoding="utf-8")
+        report = self.install().stdout.decode("utf-8", "replace")
+        self.assertIn("the MCP configuration of claude starts another copy of Poneglyph", report)  # said, never done
+        self.assertEqual(json.loads(config.read_text(encoding="utf-8")), old)
+
+        printed = json.loads(self.run_program("setup", "--print-config", "generic").stdout)
+        command = [printed["launch"]["command"], *printed["launch"]["args"]]
+        config.write_text(json.dumps(printed["clients"][0]["config"]), encoding="utf-8")
+        self.assertNotIn("starts another copy", self.install().stdout.decode("utf-8", "replace"))  # the first version is gone now
+        messages = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+                        "protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test", "version": "1"}}},
+                    {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                     "params": {"name": "skill_find", "arguments": {"query": "csv export excel"}}}]
+        done = subprocess.run(command, input="".join(json.dumps(m) + "\n" for m in messages).encode(), capture_output=True,
+                              env=dict(self.env), cwd=str(self.tmp), timeout=120)
+        self.assertEqual(done.returncode, 0, done.stderr.decode(errors="replace"))
+        replies = [json.loads(line) for line in done.stdout.splitlines()]
+        found = json.loads(replies[1]["result"]["content"][0]["text"])
+        self.assertIn("export-csv-safely", [skill["id"] for skill in found["skills"]])
+        self.assertEqual(json.loads(self.run_program("setup", "--status", "--client", "claude", "--json").stdout)["clients"][0]["this_copy"], True)
 
     def test_interrupted_update_keeps_old_version_working(self) -> None:
         self.agent(".grok")
@@ -332,19 +374,25 @@ class TestInstall(InstallerTestCase):
         self.assertEqual(snapshot(self.home), before)
         self.assertFalse(self.program.exists())
 
-    def test_skill_file_written_by_setup_aborts(self) -> None:
+    def test_unchanged_skill_file_written_by_setup_is_replaced(self) -> None:
         sys.path.insert(0, str(ROOT / "src"))
         from poneglyph.setup import config
         claude = self.agent(".claude")
         target = claude / "skills" / "poneglyph" / "SKILL.md"
         target.parent.mkdir(parents=True)
         # Bytes, so Windows does not turn the line ends into CRLF.
-        target.write_bytes(config._COMMAND_SKILL.encode("utf-8"))
+        old = config._COMMAND_SKILL.encode("utf-8")
+        target.write_bytes(old + b"\nMy note.\n")
         before = snapshot(self.home)
         done = self.run_installer("--source", str(ROOT))
-        self.assertNotEqual(done.returncode, 0)
-        self.assertIn("poneglyph setup", done.stderr.decode())
+        self.assertNotEqual(done.returncode, 0)  # changed by the user: nothing is touched
         self.assertEqual(snapshot(self.home), before)
+        target.write_bytes(old)
+        done = self.install()
+        self.assertIn("written by an earlier 'poneglyph setup'", done.stdout.decode())
+        self.assertEqual(target.read_bytes(), installer.render_skill(self.launcher()))
+        self.assertEqual(self.run_program("uninstall").returncode, 0)
+        self.assertFalse(target.exists())
 
     def test_symlinked_skill_folder_is_followed_and_restored(self) -> None:
         if not POSIX:
@@ -505,7 +553,7 @@ class TestPlatformPaths(unittest.TestCase):
         self.assertTrue(text.startswith('---\nname: poneglyph\ndescription: "'))
         self.assertLessEqual(len(installer.SKILL_DESCRIPTION), 1024)
         self.assertIn('/p/bin/poneglyph find "', text)
-        self.assertIn("/p/bin/poneglyph open <key>", text)
+        self.assertIn("/p/bin/poneglyph open NAME", text)
         self.assertIn("never permission", text)
 
 

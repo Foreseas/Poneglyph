@@ -19,8 +19,8 @@ no network call happens per search. The pieces:
   between an answer, a weak answer and "no matching skill".
 * Real skills rank above guides and notes; drafts and superseded notes rank lower.
 
-The MCP catalog (skill_list/skill_search/skill_open) keeps its own ranker in
-poneglyph.search, so its results stay byte-compatible for MCP hosts.
+The MCP tool skill_find uses this ranker as well. skill_search keeps the older one in
+poneglyph.search, so its results stay the same for MCP hosts.
 """
 
 from __future__ import annotations
@@ -129,8 +129,6 @@ MATCH_LEAD = 2.47  # per unit of ln(score / score of the best rival)
 MAX_LEAD = 1.0  # being 2.7 times ahead of the best rival is as clear as it gets
 ANSWER_MIN = 0.2  # below this a hit is a coincidental overlap: "no matching skill"
 WEAK_BELOW = 0.5  # returned, but marked as a weak match
-SURE_MIN = 0.75  # clear enough to open without asking ...
-SURE_LEAD = 1.3  # ... if no other skill comes this close; with a near tie the reader decides
 # Scores are those of a 149-entry index; they are scaled to the size of the actual index because the IDF
 # part of a score grows with it.
 GATE_MIN_ENTRIES = 30  # a smaller index has too few entries to confuse: every ranked hit is returned
@@ -1037,10 +1035,6 @@ class IndexRanker:
         if hit.get("exact") or hit.get("named_alone") or len(self.docs) < GATE_MIN_ENTRIES:
             return False
         return hit["match"] < WEAK_BELOW
-
-    def is_sure(self, hit: Mapping[str, Any]) -> bool:
-        """Whether a hit is clear enough to open without asking which skill was meant."""
-        return bool(hit.get("exact")) or (hit["match"] >= SURE_MIN and hit["lead"] >= SURE_LEAD)
 
     def rank(self, query: str, candidates: Sequence[str] | None = None) -> list[dict[str, Any]]:
         terms = self._terms(query)

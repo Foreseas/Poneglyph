@@ -1,4 +1,4 @@
-"""The strict skill catalog behind the MCP tools skill_list, skill_search and skill_open.
+"""The strict skill catalog behind the MCP tools skill_find, skill_open, skill_search and skill_list.
 
 A catalog is a snapshot of skill packages: folders that hold a SKILL.md in the
 strict library format (see poneglyph.frontmatter) plus the supporting files
@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Sequence
 
+from poneglyph.find import CHOICES, MAX_CHOICES, brief
 from poneglyph.frontmatter import NAME_PATTERN, FormatError, parse_strict
 from poneglyph.search import Document, QueryError, Ranker, query_terms
 
@@ -38,7 +39,7 @@ MAX_PACKAGE_FILES = 64
 MAX_SKILLS = 5000
 MAX_OFFSET = MAX_SKILLS  # skill_list/skill_search offset bound; part of the published MCP tool schema
 MAX_CONTEXT = 4000  # skill_search context characters (variant signals, docs/variants.md)
-OPERATIONS = {"list": "skill_list", "search": "skill_search", "open": "skill_open"}
+OPERATIONS = {"find": "skill_find", "open": "skill_open", "search": "skill_search", "list": "skill_list"}
 
 def _weak_mcp_hit(matched: int, terms: int) -> bool:
     """Whether a skill_search hit matched too few of the query terms to be trusted.
@@ -54,11 +55,9 @@ def _weak_mcp_hit(matched: int, terms: int) -> bool:
 _NO_MATCH_HINT = "No matching skill for this query; answer without one."
 _WEAK_MATCH_HINT = ("Only weak matches (match_quality \"weak\"); do not rely on them unless one clearly fits, "
                     "otherwise answer without a skill.")
-_ANSWER_NEXT = {  # what an agent does with each outcome of poneglyph.find
-    "open": "Open this skill with skill_open and use what fits the task.",
-    "choose": "Open the one whose description fits the task, or none if no description does.",
-    "none": "Answer without a skill.",
-}
+_FIND_NEXT = ("Choose by the summaries, not by the order, and load the one that fits with skill_open. "
+              "If none fits, search once more with other English words, or go on without a skill.")
+_FIND_NEXT_WEAK = "Nothing matches these words well; these are only the closest skills. " + _FIND_NEXT
 _HINT = "Open a matching skill with its id and fingerprint; load resources only when needed."
 _USAGE = "Use within the user's task and host permissions. Loading does not execute files or authorize actions."
 
@@ -302,14 +301,17 @@ class SkillCatalog:
             entries.append(entry)
         return IndexRanker(entries, words, body_vocabulary(e["body"] for e in entries))
 
-    def _rank(self, query: str, candidates: list, context: str) -> list[dict[str, Any]]:
-        """Ranked hits of the candidates, each with a "low_confidence" flag.
+    def _gated_hits(self, query: str, candidates: list, context: str) -> list[dict[str, Any]] | None:
+        """The multilingual ranker's hits, each with a "low_confidence" flag; None when it cannot take the query.
 
-        As in the CLI, leading hits that only share a coincidental word with the query are dropped, so a
-        query without a matching skill returns no hits (a variant the query names always qualifies)."""
+        As in `poneglyph search`, leading hits that only share a coincidental word with the query are dropped, so
+        a query without a matching skill returns no hits (a variant the query names always qualifies)."""
         from poneglyph.variants import variant_from, variant_keys
         ranker = self._get_index_ranker()
-        hits = ranker.rank(query, [skill.id for skill in candidates])
+        try:
+            hits = ranker.rank(query, [skill.id for skill in candidates])
+        except QueryError:
+            return None
         catalog = [(skill.id, variant_from(skill.metadata)) for skill in candidates]
         named = variant_keys(catalog, query, context) if hits and any(v for _, v in catalog) else set()
         if hits and not ranker.is_confident(hits[0]) and hits[0]["key"] not in named:
@@ -320,39 +322,27 @@ class SkillCatalog:
             hit["low_confidence"] = ranker.is_weak(hit)
         return hits
 
-    def _answer(self, query: str, candidates: list, context: str) -> dict[str, Any] | None:
-        """The decision `poneglyph find` makes for this query: open one skill, choose between up to three,
-        or none (see poneglyph.find). None when the multilingual ranker cannot take the query."""
-        from poneglyph import find
-        from poneglyph.trust import trust_of
-        from poneglyph.variants import rerank, variant_from
+    def find(self, query: str, *, limit: int = CHOICES) -> dict[str, Any]:
+        """The best skills for a task with one or two sentences each, for a reader who picks one or none.
+
+        The same list as `poneglyph find` (see poneglyph.find): nothing is left out because of its score."""
+        if not isinstance(query, str) or not query.strip() or len(query) > 1000:
+            raise SkillError("query must contain 1..1000 characters")
+        if type(limit) is not int or not 1 <= limit <= MAX_CHOICES:
+            raise SkillError(f"limit must be an integer from 1 to {MAX_CHOICES}")
+        from poneglyph.trust import LEVELS, trust_of
         ranker = self._get_index_ranker()
         try:
-            hits = self._rank(query, candidates, context)
-        except QueryError:
-            return None
-        if not hits:
-            hits = [hit for hit in ranker.rank(query, [skill.id for skill in candidates])[:1]
-                    if find.offer_anyway(hit["match"], self._skills[hit["key"]].summary()["tags"])]
-        named, careful = None, False
-        if hits:
-            hits = [dict(hit, id=hit["key"], trust=trust_of(self._skills[hit["key"]].metadata, assume_unchecked=True))
-                    for hit in hits]
-            hits, notes = rerank(hits, [(skill.id, variant_from(skill.metadata)) for skill in candidates], query, context)
-            named = next((note["pick"]["id"] for note in notes if note["selected"] and note["pick"]), None)
-            careful = find.is_careful(self._skills[hits[0]["id"]].summary()["tags"])
-        outcome, chosen = find.decide(hits, sure=bool(hits) and (named == hits[0]["id"] or ranker.is_sure(hits[0])),
-                                      careful=careful, overlaps=ranker.lexicon.overlaps)
-        return {"outcome": outcome, "next": _ANSWER_NEXT[outcome],
-                "skills": [{"id": hit["id"], "description": self._skills[hit["id"]].fields["description"],
-                            "check": hit["trust"]["text"]} for hit in chosen]}
-
-    def _gated_hits(self, query: str, candidates: list, context: str) -> list[dict[str, Any]] | None:
-        """The multilingual ranker's hits after the no-match gate; None when that ranker cannot take the query."""
-        try:
-            return self._rank(query, candidates, context)
-        except QueryError:
-            return None
+            hits = ranker.rank(query, list(self._skills))
+        except QueryError as error:
+            raise SkillError(str(error)) from error
+        good = bool(hits) and ranker.is_confident(hits[0])
+        found = []
+        for hit in hits[:limit]:
+            skill = self._skills[hit["key"]]
+            found.append({"id": skill.id, "summary": brief(skill.fields["description"]),
+                          "check": LEVELS[trust_of(skill.metadata, assume_unchecked=True)["level"]]})
+        return {"skills": found, "good_match": good, "next": _FIND_NEXT if good else _FIND_NEXT_WEAK}
 
     def _matches_of(self, hits: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
         """skill_search entries for hits of the multilingual ranker, used when the plain word ranker found
@@ -444,9 +434,6 @@ class SkillCatalog:
                 payload["match_hint"] = _NO_MATCH_HINT
             elif not payload["confident"]:
                 payload["match_hint"] = _WEAK_MATCH_HINT
-            answer = self._answer(query, candidates, context or "")
-            if answer is not None:
-                payload["answer"] = answer
             guide = self._guidance(query, matches, candidates)
             if guide is not None:
                 payload["guidance"] = guide  # appended last: existing fields keep their order
@@ -641,12 +628,15 @@ def validate_arguments(operation: str, arguments: dict) -> None:
     """Reject unknown, missing required and null arguments with caller-facing text."""
     if operation not in OPERATIONS:
         raise ValueError(f"unknown skill operation: {operation}")
-    allowed = {"id", "fingerprint", "resource"} if operation == "open" else {"tags", "limit", "offset"}
-    if operation == "search":
-        allowed |= {"query", "context"}
+    allowed = {
+        "find": {"query", "limit"},
+        "open": {"id", "fingerprint", "resource"},
+        "search": {"query", "context", "tags", "limit", "offset"},
+        "list": {"tags", "limit", "offset"},
+    }[operation]
     if set(arguments) - allowed:
         raise SkillError("unknown skill tool argument")
-    required = {"open": "id", "search": "query"}.get(operation)
+    required = {"find": "query", "open": "id", "search": "query"}.get(operation)
     if required and arguments.get(required) is None:
         raise SkillError(f"{required} is required")
     for name, value in arguments.items():
@@ -662,11 +652,13 @@ def call(operation: str, arguments: dict,
     if operation == "open":
         return catalog.open(arguments["id"], fingerprint=arguments.get("fingerprint"),
                             resource=arguments.get("resource"))
+    if operation == "find":
+        return catalog.find(**arguments)
     return catalog.browse(**arguments)
 
 
 class SkillService:
-    """One code path for MCP and CLI: list, search and open on a fresh snapshot per call."""
+    """One code path for MCP and CLI: find, open, search and list on a fresh snapshot per call."""
 
     def __init__(self, loader: Callable[[], SkillCatalog] = load_skill_catalog):
         self._loader = loader
@@ -676,6 +668,9 @@ class SkillService:
 
     def call(self, operation: str, arguments: dict) -> dict[str, Any]:
         return call(operation, arguments, self._loader)
+
+    def find(self, **arguments: Any) -> dict[str, Any]:
+        return self.call("find", arguments)
 
     def list(self, **arguments: Any) -> dict[str, Any]:
         return self.call("list", arguments)

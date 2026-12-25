@@ -223,7 +223,7 @@ class SkillInterfaceTests(unittest.TestCase):
             server = build_server()
             response = server.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})
             names = {tool["name"] for tool in response["result"]["tools"]}
-            self.assertEqual(names, {"skill_list", "skill_search", "skill_open"})
+            self.assertEqual(names, {"skill_find", "skill_open", "skill_search", "skill_list"})
             result = server.handle({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "skill_list"}})
             self.assertFalse(result["result"]["isError"])
 

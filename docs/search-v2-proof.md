@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-Measured on the bundled library (1,172 skills) without any user configuration, with the question sets in
+Measured on the bundled library (1,172 skills unless stated otherwise) without any user configuration, with the question sets in
 [`tests/fixtures/search_eval/`](../tests/fixtures/search_eval/README.md). "Before" is version 0.2.6 as of
 commit `bc2797f`, "now" is the search described in [How search works](search.md#how-search-works). Both were
 measured with the same questions and the same rule: a skill that covers the same task as the expected one is right.
@@ -26,17 +26,31 @@ from 77 % to 85 % in English and from 43 % to 77 % in German.
 | `library-negatives-holdout` | 60 | 83.3 % | 91.7 % | 6.7 % | 1.7 % |
 | `negatives-holdout` | 37 | 83.8 % | 91.9 % | 5.4 % | 2.7 % |
 
-## What `poneglyph find` does with them
+## Is the right skill in the list of `find`?
 
-| Set | Opens the right skill | Offers it (up to 3) | Only names it as closest | Does not find it | Opens a wrong skill |
-| --- | --- | --- | --- | --- | --- |
-| `library-holdout` | 51.7 % | 30.8 % | 11.7 % | 5.0 % | 0.8 % |
-| `tasks-de-holdout` | 33.8 % | 43.8 % | 16.2 % | 3.8 % | 2.5 % |
-| `short-holdout` | 78.0 % | 17.0 % | 2.0 % | 1.0 % | 2.0 % |
-| `holdout-public` | 85.4 % | 11.2 % | 2.1 % | 1.2 % | 0.0 % |
+`poneglyph find` and the MCP tool `skill_find` list up to eight skills, and the agent chooses. So what counts is whether the right skill is
+in the list, and whether the list says so when nothing matches well. Measured with the library of 1,182 skills.
 
-Of the 97 held-out questions without a skill, 89 got a clear "no", 7 got descriptions to choose from and 1 opened a
-wrong skill.
+| Held-out set | Questions | Right skill first | Right skill in the list | List marked "no good match" |
+| --- | --- | --- | --- | --- |
+| `short-holdout`: 2 to 6 words, as an agent searches | 100 | 95.0 % | 99.0 % | 3.0 % |
+| `holdout-public`: the first 80 skills | 240 | 96.7 % | 99.6 % | 3.3 % |
+| `library-holdout`: everyday questions, whole library | 120 | 88.3 % | 96.7 % | 16.7 % |
+| `tasks-de-holdout`: whole German sentences | 80 | 87.5 % | 96.2 % | 20.0 % |
+| `library-negatives-holdout`: no skill exists | 60 | | | 91.7 % |
+| `negatives-holdout`: no skill exists | 37 | | | 91.9 % |
+
+- "First" is higher here than in the tables above, because `find` shows the closest skills also when nothing matches well.
+- Ten skills instead of eight gained nothing on the practice questions.
+- The word lists matter for German, hardly for English. Without all of them (search phrases, translations), the right skill was still in
+  the list for 93 to 100 % of the English practice questions, depending on the set, but only for 42 to 67 % of the German ones (with
+  them: 97 to 100 % and 100 %). That is why agents are told to search with English key words.
+- An earlier version of `find` decided by itself: open one skill, offer up to three, or say no. Of 35 practice tasks with a skill, it opened the
+  right one for 16, offered it for 16, found nothing for 2 and opened a wrong one for 1. An agent (Codex CLI, model gpt-6.3-astra) that
+  searched with its own words and chose from the list of eight named a right skill for all 35 (twice another one for the same task), and none
+  for the 15 tasks without a skill that were mixed in. With 50 other practice tasks it was right for all 35 with a skill and for 14 of 15
+  without; the last one is a question about a Roblox script, for which it named the skill for Luau scripts. It has since moved to
+  `devset-answered`.
 
 ## How far these numbers carry
 
@@ -47,9 +61,10 @@ wrong skill.
   near ties came after the first run. The first run gave 82.5 % for `library-holdout` and 73.8 % for
   `tasks-de-holdout`. No single question of a held-out set was looked at.
 - **On practice questions one number got worse:** of 81 everyday questions without a skill, 84.0 % now get no hit, before
-  90.1 %. The extra hits are marked as weak, and `find` opens none of them.
+  90.1 %. The extra hits are marked as weak.
 - **They measure whether the right skill is found, not whether it helps.** For that see the `evaluation` field of a skill.
-- **Whether an agent asks at all is not measured here.** That depends on the agent and needs sessions with a model.
+- **Whether an agent asks at all is not measured here.** That depends on the agent; what a few sessions showed is in the README under
+  ["What was tested"](../README.md#what-was-tested).
 
 `tests/test_search_eval_thresholds.py` holds a floor a few points below each of these numbers; the CI job
 "search quality" fails when a change falls below it.

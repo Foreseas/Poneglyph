@@ -23,6 +23,8 @@ import hashlib
 import json
 import os
 import re
+import stat
+from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,7 +39,8 @@ from poneglyph.search import QueryError
 from poneglyph.topics import OTHER, topics_for
 from poneglyph.trust import LEVELS, trust_of
 from poneglyph.variants import Variant, rerank, variant_from, variant_keys
-from poneglyph.sources import Source, iter_source_files, load_sources, signature, snapshot_sources, var_dir, write_private
+from poneglyph.sources import (Source, _is_link, iter_source_files, load_sources, signature, snapshot_sources, var_dir,
+                               write_private)
 
 __all__ = ["Ambiguous", "Index", "IndexError_", "NotFound", "build_index", "load_index", "index_path"]
 
@@ -143,6 +146,32 @@ def _entry(source: Source, path: Path) -> dict[str, Any]:
         "trust": trust_of({**meta, **nested}, assume_unchecked=source.name == "library") if is_skill else None,
         "topics": [topic for topic in topics_for(entry_id, tags) if topic != OTHER],
     }
+
+
+MAX_FILES = 64  # files listed of one skill folder
+
+
+def _folder_files(folder: Path) -> list[str]:
+    """Relative paths of the files next to a SKILL.md: no links, no hidden files, no nested skills."""
+    found: list[str] = []
+    pending = [folder]
+    while pending and len(found) < MAX_FILES:
+        parent = pending.pop()
+        try:
+            children = sorted(os.scandir(parent), key=lambda child: child.name)
+            if parent != folder and any(child.name == "SKILL.md" for child in children):
+                continue  # another skill, an entry of its own
+            for child in children:
+                info = os.lstat(child.path)
+                if child.name.startswith((".", "__")) or _is_link(info):
+                    continue
+                if stat.S_ISDIR(info.st_mode):
+                    pending.append(Path(child.path))
+                elif stat.S_ISREG(info.st_mode) and not (parent == folder and child.name == "SKILL.md"):
+                    found.append(Path(child.path).relative_to(folder).as_posix())
+        except OSError:
+            continue
+    return sorted(found[:MAX_FILES])
 
 
 NO_MATCH_MESSAGE = "No matching skill found"
@@ -310,78 +339,70 @@ class Index:
             raise ValueError(f"unknown sort field: {sort}")
         return sorted(entries, key=sort_keys[sort])
 
+    def _get_ranker(self) -> IndexRanker:
+        if self._ranker is None:
+            self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
+        return self._ranker
+
     def search(self, query: str, *, limit: int = 10, **filters: Any) -> list[dict[str, Any]]:
         return self.search_variants(query, limit=limit, **filters)[0]
 
     def search_variants(self, query: str, *, limit: int = 10, context: str = "",
                         **filters: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         """Results plus variant notes (docs/variants.md); the notes are empty when no entry with a variant is involved."""
-        if self._ranker is None:
-            self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
         allowed = [entry["key"] for entry in self._filter(**filters)]
-        hits = self._ranker.rank(query, allowed)  # raises QueryError
+        ranker = self._get_ranker()
+        hits = ranker.rank(query, allowed)  # raises QueryError
         pool = [self.by_key[key] for key in allowed]
         catalog = [(entry["key"], _variant(entry)) for entry in pool]
         has_variants = any(variant for _, variant in catalog)
         named = variant_keys(catalog, query, context) if has_variants and hits else set()
-        if hits and not self._ranker.is_confident(hits[0]) and hits[0]["key"] not in named:
+        if hits and not ranker.is_confident(hits[0]) and hits[0]["key"] not in named:
             # Coincidental word overlap is not a match. Skip such leaders and keep the first
             # qualifying hit below them, or report "no match" if there is none. A hit of a
             # variant the query names (docs/variants.md) qualifies too.
             start = next((i for i, hit in enumerate(hits)
-                          if self._ranker.is_confident(hit) or hit["key"] in named), len(hits))
+                          if ranker.is_confident(hit) or hit["key"] in named), len(hits))
             hits = hits[start:]
         notes: list[dict[str, Any]] = []
         weak = None
         if hits and has_variants:
-            weak = {hit["key"]: self._ranker.is_weak(hit) for hit in hits}
+            weak = {hit["key"]: ranker.is_weak(hit) for hit in hits}
             hits, notes = rerank(hits, catalog, query, context, ident=lambda hit: hit["key"])
-        snippet_words = self._ranker.snippet_words(query) if hits else []
+        snippet_words = ranker.snippet_words(query) if hits else []
         results = []
         for hit in hits[:limit]:
             entry = self.by_key[hit["key"]]
             results.append({**_summary(entry), "score": hit["score"], "matched_terms": hit["matched_terms"],
                             "snippet": _snippet(entry["body"], snippet_words),
-                            "low_confidence": weak[hit["key"]] if weak is not None else self._ranker.is_weak(hit),
-                            "match": hit["match"], "sure": self._ranker.is_sure(hit)})
+                            "low_confidence": weak[hit["key"]] if weak is not None else ranker.is_weak(hit),
+                            "match": hit["match"]})
             if entry.get("variant"):
                 results[-1]["variant"] = entry["variant"]
         return results, notes
 
-    def find(self, query: str, *, context: str = "", **filters: Any) -> dict[str, Any]:
-        """One decision for a task: open a skill, choose between up to three, or none (see poneglyph.find).
+    def find(self, query: str, *, limit: int = finding.CHOICES, **filters: Any) -> dict[str, Any]:
+        """The best hits for a task in ranking order, for a reader who picks one of them or none (see poneglyph.find).
 
-        "skills" holds what the outcome is about, "closest" the nearest names when nothing matched."""
-        hits, notes = self.search_variants(query, limit=20, context=context, **filters)
-        allowed = [entry["key"] for entry in self._filter(**filters)]
-        closest = [] if hits else self._ranker.rank(query, allowed)[:3]
-        if closest and finding.offer_anyway(closest[0]["match"], self.by_key[closest[0]["key"]]["tags"]):
-            hits = [{**_summary(self.by_key[closest[0]["key"]]), "score": closest[0]["score"],
-                     "match": closest[0]["match"], "low_confidence": True}]
-        overlaps = self._ranker.lexicon.overlaps
-        by_name = bool(hits) and any(note["selected"] and (note["pick"] or {}).get("id") == hits[0]["key"] for note in notes)
-        sure = bool(hits) and (by_name or hits[0].get("sure", False))
-        outcome, chosen = finding.decide(hits, sure=sure, careful=bool(hits) and finding.is_careful(hits[0]["tags"]),
-                                         overlaps=overlaps)
-        same = {entry["id"] for entry in chosen}
+        Nothing is left out because of its score. "good_match" is false when even the first hit is no more
+        than a coincidental word overlap. The "name" of a skill is what `open` takes."""
+        ranker = self._get_ranker()
+        hits = ranker.rank(query, [entry["key"] for entry in self._filter(**filters)])  # raises QueryError
+        names = Counter(entry["id"] for entry in self.entries)
         skills = []
-        for hit in chosen:
-            others = sorted(self.by_id[i]["key"] for i in overlaps.get(hit["id"], ()) if i in self.by_id and i not in same)
-            skills.append({**{k: hit[k] for k in ("id", "key", "title", "description", "source", "path", "trust", "match")},
-                           "weak": hit["low_confidence"], "same_task": others})
-        found = {"query": query, "total_indexed": len(self.entries), "outcome": outcome, "skills": skills}
-        if outcome == finding.NONE:
-            found["closest"] = [hit["key"] for hit in closest]
-        if notes:
-            found["variants"] = notes
-        return found
+        for hit in hits[:limit]:
+            entry = self.by_key[hit["key"]]
+            skills.append({"name": entry["id"] if names[entry["id"]] == 1 else entry["key"],
+                           "summary": finding.brief(entry["description"]),
+                           **{k: entry[k] for k in ("key", "title", "description", "source", "kind", "path", "trust")},
+                           "match": hit["match"]})
+        return {"query": query, "total_indexed": len(self.entries),
+                "good_match": bool(hits) and ranker.is_confident(hits[0]), "skills": skills}
 
     def explain(self, query: str, *, limit: int = 5, **filters: Any) -> dict[str, Any]:
         """Explain query parsing, translations, top candidate scoring and confidence gate decisions."""
-        if self._ranker is None:
-            self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
         allowed = [entry["key"] for entry in self._filter(**filters)]
-        return self._ranker.explain(query, allowed, limit=limit)
+        return self._get_ranker().explain(query, allowed, limit=limit)
 
     def guidance(self, query: str, results: list[dict[str, Any]], **filters: Any) -> dict[str, Any] | None:
         """The query guide when the search found nothing or only weak matches, otherwise None."""
@@ -389,11 +410,9 @@ class Index:
         reason = guide.needs_guidance(results)
         if reason is None:
             return None
-        if self._ranker is None:
-            self._ranker = IndexRanker(self.entries, lexicon(), self.data.get("body_vocabulary"))
         allowed = [entry["key"] for entry in self._filter(**filters)]
         closest = []
-        ranked = self._ranker.rank(query, allowed)
+        ranked = self._get_ranker().rank(query, allowed)
         if results:  # start at the first shown result, after any skipped leaders
             start = next((i for i, hit in enumerate(ranked) if hit["key"] == results[0]["key"]), 0)
             ranked = ranked[start:]
@@ -517,6 +536,23 @@ class Index:
         entry, raw = self.read_entry(name)
         stale = hashlib.sha256(raw).hexdigest() != entry["sha256"]
         return {**_summary(entry), "content": raw.decode("utf-8", errors="replace"), "changed_since_index": stale}
+
+    def files(self, name: str) -> list[str]:
+        """The other files of a skill, such as references/background.md; none for a note that is a single file."""
+        path = Path(self.resolve(name)["path"])
+        return _folder_files(path.parent) if path.name == "SKILL.md" else []
+
+    def read_file(self, name: str, file: str) -> tuple[dict[str, Any], Path, bytes]:
+        """The entry, the path and the bytes of one of its other files, named exactly as in files()."""
+        entry = self.resolve(name)
+        files = self.files(entry["key"])
+        if file not in files:  # an exact name from the list, so no path can lead out of the folder
+            raise IndexError_(f"{entry['key']} has no file {file!r}" + (f"; its files: {', '.join(files)}" if files else ""))
+        path = Path(entry["path"]).parent / file
+        try:
+            return entry, path, path.read_bytes()
+        except OSError as error:
+            raise IndexError_(f"cannot read {file} of {entry['key']}: {error}") from error
 
     def metadata(self, name: str) -> dict[str, Any]:
         """Structured metadata for one entry without its markdown body."""

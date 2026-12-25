@@ -73,7 +73,10 @@ A catalog without variant metadata returns exactly what it returned before.
 takes `--context TEXT` and `--context-file FILE` (the file name and the start of the file,
 e.g. `package.json`), both repeatable, on `poneglyph search` and `poneglyph skills search`.
 
-When a skill with a variant is involved, results gain two additive fields:
+`find` and `skill_find` have no such option: their short list shows the skills of all variants side by side, and the agent
+chooses by the description.
+
+When a skill with a variant is involved, results of `search` and `skill_search` gain two additive fields:
 
 - on each hit with a variant: `variant`: `{"family", "name", "default"}`;
 - on the result: `variants`, a list with one entry per involved family:

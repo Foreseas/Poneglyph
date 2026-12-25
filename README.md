@@ -6,8 +6,8 @@ A shared skill browser for AI agents.
 
 A *skill* is a Markdown file (`SKILL.md`) with step-by-step guidance for one kind of task, for
 example "store passwords safely" or "add retries with backoff". Poneglyph lets an agent (or you)
-find the right skill for a task and read it, through a command line, a small local web UI, or the
-MCP tools `skill_list`, `skill_search` and `skill_open`.
+find the right skill for a task and read it, through a command line, a small local web UI, or
+MCP tools.
 
 ## Set up with one sentence
 
@@ -18,34 +18,34 @@ Copy this sentence to your AI agent:
 The agent runs the installer below. It puts the program in its own folder and writes one skill file
 `poneglyph/SKILL.md` into the skill folder of each AI agent it finds on your computer, so later sessions
 know how to search and open skills. It needs Python 3.10 or newer, but no pip, pipx, uv or git, and it
-does not change any configuration file. Claude Code asks before it runs a command; the installer prints the one rule that
-allows `poneglyph find` without asking, and leaves it to you to add it.
+does not change any configuration file or permission. Two things it only prints, for you to add if you like: the two rules that
+let Claude Code run `poneglyph find` and `poneglyph open` without asking each time, and for Codex one line for `~/.codex/AGENTS.md`,
+because Codex shows its model the names of skills but not what they are for.
 
-An agent asks with one command and gets one of three answers: a skill, a choice, or a clear no.
+Then the agent searches when a task calls for it, chooses from a short list and reads the skill:
 
 ```console
-$ poneglyph find "export a csv for excel"
-[poneglyph] library/export-csv-safely · tested on 1 question: 20/20 with it, 14/20 without
-[poneglyph] file: .../skill_library/export-csv-safely/SKILL.md
-[poneglyph] same task: library/prevent-csv-formula-injection-when-exporting-user-generated-data
+$ poneglyph find "csv export excel"
+8 of 1182 skills for "csv export excel", best match first. Choose by the text, not by the place in the list:
+- export-csv-safely  (tested, helped)
+  When generating CSV or spreadsheet exports from user-controlled data, especially files opened in Excel, LibreOffice ...
+- prevent-csv-formula-injection-when-exporting-user-generated-data  (not checked yet)
+  When a web app or reporting tool exports user-supplied strings (names, comments, support tickets, addresses) to ...
+...
+Read the one that fits: poneglyph open NAME
+If none fits, search once more with other English words, or go on without a skill.
+
+$ poneglyph open export-csv-safely
+[poneglyph] library/export-csv-safely · skill · library · .../skill_library/export-csv-safely/SKILL.md
+[poneglyph] tested on 1 question: 20/20 with it, 14/20 without
 
 # Export CSV safely
 ...
-
-$ poneglyph find "heat stroke first aid"
-One skill could fit "heat stroke first aid". Open it only if its description fits:
-1. library/prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs  (checked against sources on 2026-12-23)
-   use this when working, exercising, or traveling in high heat and humidity and needing to prevent heat illness, ...
-Read one with: poneglyph open library/prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs
-If none fits, continue without a skill.
-
-$ poneglyph find "book a table for two"
-No clear skill for "book a table for two" (1182 searched).
-...
 ```
 
-Health and first-aid skills are never opened directly; their descriptions are always read first. `search` prints a ranked list
-instead, and `open NAME` one skill in full. Queries can be English or German.
+**The program searches, the agent chooses.** A search sees a few words, the agent knows the whole task. So Poneglyph does not guess
+which skill is meant: it only has to bring the right one into the list. When nothing matches well, the first line says so.
+`search` prints ranked hits with more details. Queries can be English or German; English works best.
 
 ## Why
 
@@ -54,8 +54,8 @@ instead, and `open NAME` one skill in full. Queries can be English or German.
 - **It says how well each skill was checked.** 41 skills were compared with the sources they cite, 42 more in part. 244 others
   were tried in a blind test with one question each: 116 gave a better answer, 128 did not. The other 855 are not checked yet, and every
   result says so.
-- **It says no.** On held-out questions without a matching skill, 92 % get a clear "no skill" instead of a random hit
-  ([what was measured](docs/search-v2-proof.md)).
+- **The right skill is in the list.** For 98 % of 540 held-out questions, the right skill was among the eight shown. For 92 % of 97 questions
+  without a skill, the list said that nothing matches well ([what was measured, and how far it carries](docs/search-v2-proof.md)).
 - **Nothing to run but Python.** Pure standard library: no runtime dependencies, no network calls
   and no model calls at search time.
 
@@ -93,8 +93,8 @@ As of June 18, 2026, Gemini CLI no longer serves individual Google accounts (fre
 
 An agent counts as present when its folder exists. If none is found, the program is still installed and
 the installer prints how to add the skill file for an agent with `--agent NAME`. If a
-`poneglyph/SKILL.md` already exists and was not written by this installer, nothing is changed and the
-installer names the file. Start a new agent session after installing.
+`poneglyph/SKILL.md` already exists that Poneglyph did not write, or that was edited after `poneglyph setup` wrote it,
+nothing is changed and the installer names the file. Start a new agent session after installing.
 
 The program lives in `~/.local/share/poneglyph` (Linux), `~/Library/Application Support/Poneglyph` (macOS)
 or `%LOCALAPPDATA%\Poneglyph` (Windows). The skill file contains its full path, so `poneglyph` does not
@@ -138,15 +138,19 @@ not valid YAML, all three still list it. Whether a session uses the skill was no
 and Gemini CLI, because that needs a login.
 
 The text of the skill file was rewritten around `poneglyph find` afterwards; the file format did not change.
-On 2026-12-25 Codex CLI 0.179.0 got ten short tasks on Windows with the new file in the project folder,
-without a word about Poneglyph in the task. In all seven tasks with a suitable skill, four about code and
-three from everyday life, it ran `find` by itself. For a simple fact and a one-line edit it did not. Two of
-the seven needed a second run, because the sandbox of the first run could not start the Microsoft Store
-version of PowerShell.
+On 2026-12-25 Codex CLI 0.179.0 (model gpt-6.3-astra) worked with the new file on Windows. The tasks did not mention Poneglyph:
 
-What this does not show: the global `AGENTS.md` on that machine has a paragraph about Poneglyph. Since
+- **It searches by itself.** In all six tasks with a suitable skill, three about code and three from everyday life, it searched with a
+  few English key words and read a skill that fits. For a poem it searched twice, saw nothing suitable and wrote it without a skill; for
+  the translation of one sentence it did not search. Ten tasks with an earlier wording of the file went the same way (seven of seven).
+- **The agent chooses, not the ranking.** In three of the six tasks, the skill it read was not the first in the list.
+- **It chooses well.** In two more sessions it had to name the skill for 100 practice questions, or none, using only `poneglyph find`. For all
+  70 with a suitable skill it named a right one (68 times the expected skill, twice another one for the same task), and for 29 of the 30
+  others none. For "roblox leaderboard script" it named the skill for Luau scripts, which is newer than the question set.
+
+What this does not show: it was one agent with one model, and the global `AGENTS.md` on that machine has a paragraph about Poneglyph. Since
 version 0.176.0, [Codex CLI shows the model only the names of skills, not their descriptions](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli).
-Without such a paragraph, Codex may not notice what the skill is for; that was not tested.
+Without such a paragraph, Codex may not notice what the skill is for; that was not tested. This is why the installer prints a line to add.
 
 On GitHub's Windows, macOS and Ubuntu machines with Python 3.12, a CI job installs from the checkout into
 a separate home folder whose path contains an umlaut, spaces and `&`, searches, opens a skill, installs
@@ -169,9 +173,12 @@ local stdio servers (the common `mcpServers` format):
 }
 ```
 
-`poneglyph-mcp` is installed next to `poneglyph`. If your host cannot find it, put its absolute path in `command`
-(`poneglyph setup --print-config` prints a block with exact paths).
-Details: [MCP contract](docs/mcp-contract.md).
+`poneglyph-mcp` is installed next to `poneglyph`. If your host cannot find it, use the block with exact paths that
+`poneglyph setup --print-config` prints; it stays valid when the program is updated. The agent gets `skill_find` (a short list to choose
+from) and `skill_open` (the whole skill), and `skill_search` and `skill_list` for more details. Details: [MCP contract](docs/mcp-contract.md).
+
+If an older copy of Poneglyph is already registered as MCP server, the installer says so and leaves it as it is;
+`poneglyph setup --dry-run` shows what `poneglyph setup` would change.
 
 ## Other ways to install
 
@@ -183,13 +190,13 @@ pipx install git+https://github.com/Foreseas/Poneglyph.git
 # or with uv: uv tool install git+https://github.com/Foreseas/Poneglyph.git
 
 poneglyph find "password hashing"
+poneglyph open store-and-verify-passwords
 poneglyph search "password hashing"
-poneglyph open library/store-and-verify-passwords
 poneglyph categories --topics
 ```
 
-`find` gives one answer, `search` prints ranked results with a key such as `library/store-and-verify-passwords`,
-`open` prints the whole skill, and `categories --topics` shows what the library covers.
+`find` prints a short list to choose from, `open` the whole skill, `search` ranked results with more details, and
+`categories --topics` shows what the library covers.
 
 **Linux:** install pipx with your package manager, for example `sudo apt install pipx` on Debian/Ubuntu,
 or use the uv line above. `pip install --user pipx` fails on current Debian/Ubuntu with
@@ -203,10 +210,10 @@ and reopen the terminal before the `pipx install` line. To work on Poneglyph its
 
 | Command | What it does |
 | --- | --- |
-| `find TASK` | One answer for a task: opens the clear skill, offers up to three to choose from, or says that there is none (`--name-only`, `--json`, same filters as `search`; [details](docs/search.md#find-one-decision)). |
+| `find WORDS` | A short list to choose from: up to eight skills with one or two sentences each, best match first; says when nothing matches well (`--limit`, `--json`, same filters as `search`; [details](docs/search.md#find-a-short-list-to-choose-from)). |
 | `search QUERY` | Ranked hits for a query, each with its check label (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows how the query was read, the matched fields and why a hit counts; `--keys-only` prints one key per line); says "No matching skill found" when nothing fits. |
 | `list` | All indexed entries (`--sort`, `--limit`, `--offset`, `--count`, `--keys-only`). |
-| `open ID` | One entry in full, by its full key `<source>/<id>` (`--metadata`, `--toc`, repeatable `--section HEADING` for single or multi-section extraction with fuzzy `suggested_sections` and `available_sections` on miss; fuzzy `suggested_keys` on unknown key). |
+| `open NAME` | One entry in full, by its name or its full key `<source>/<id>`, and with `--file` one of its further files (`--metadata`, `--toc`, repeatable `--section HEADING` for single or multi-section extraction with fuzzy `suggested_sections` and `available_sections` on miss; fuzzy `suggested_keys` on unknown key). |
 | `categories` | Categories, `--topics` or `--tags` with entry counts (`--min-entries`, `--limit`, `--source`). |
 | `tags` | List tags with entry counts (`--min-entries`, `--limit`, `--source`, `--category`, `--json`). |
 | `update` | Rebuild the index and list what changed (`--check [--format text\|json\|github] [--json]` runs a read-only dry-run diff without writing). |
@@ -216,10 +223,10 @@ and reopen the terminal before the `pipx install` line. To work on Poneglyph its
 | `lint` | Score skills 0-100 and scan them for risky content (`--category`, `--rule`/`--ignore-rule`, `--list-rules` with rule categories, `--format text\|json\|sarif\|github`, [details](docs/lint.md)). |
 | `lock` | Write a lockfile of content hashes for the sources, or check it for drift with `--check` ([details](docs/lockfile.md)). |
 | `doctor` | Read-only check of runtime, sources, unified source integrity (overlapping roots, duplicate names, missing/unreadable paths, broken symlinks, unreadable `SKILL.md`, duplicate keys), index freshness and read-only diff counts (`added`/`modified`/`removed`, `metadata_drift`), lockfile, MCP and client setups (`--check NAME`, `--strict`, `--format text\|json\|github`, `--json`). |
-| `skills list` | The MCP skill catalog as JSON (same payloads as the MCP tools); subcommands `list`, `search`, `open`, `validate`, `index`. |
+| `skills list` | The MCP skill catalog as JSON (same payloads as the MCP tools); subcommands `find`, `list`, `search`, `open`, `validate`, `index`. |
 | `mcp` | Run the MCP stdio server. |
 | `tools export --format mcp` | Tool definitions for other runtimes (`--format` openai, anthropic, mcp or openapi). |
-| `setup` | Register the MCP server with agent hosts (`--status [--json]` inspects client configs read-only). |
+| `setup` | Register the MCP server with agent hosts (`--dry-run` only shows the changes, `--status [--json]` inspects client configs read-only). |
 | `uninstall` | Remove an installation made by `tools/install.py`: its program folder and the skill files it wrote. |
 
 Every command accepts `-h`. All options are listed in [Commands in detail](docs/development.md#commands-in-detail).
