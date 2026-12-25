@@ -25,6 +25,9 @@
   has 5,600 to 7,300 tokens; the list of `skill_find` has 400 to 800. What sessions with a real agent showed is in the README under "What was tested".
 - The description in the skill file names coding tasks first, so that agents consider it there, and on Windows the file shows a path that
   works in Git Bash.
+- `poneglyph open` prints a skill without the metadata at the top of its file, on average 30 % of what an agent had to read before; `--raw` prints
+  the file as it is. The web page of a skill shows its description instead, and the package for the Gemini app has 84 files instead of 96
+  (100 are allowed).
 - The installer builds the index during installation, so the first search of an agent is not slower than the next. It prints what only
   the user should change: for Claude Code the two permission rules that allow `find` and `open` without asking, and for Codex one line for
   `AGENTS.md`, because Codex shows its model the names of skills without their descriptions. It never changes a configuration file or a permission itself.
@@ -146,7 +149,8 @@
 - `poneglyph open` names the check label and the further files of a skill, and `open NAME --file references/...` prints one of them.
 - The installer says when an agent's configuration starts another copy of Poneglyph as MCP server, and `setup --status` shows it (`this_copy`). Only
   `poneglyph setup` changes such an entry.
-- Check labels: every result says how well a skill was checked (compared with its sources, tested with or without a gain, not checked yet).
+- Check labels: results and opened skills say how a skill was checked (compared with its sources, tested with or without a gain). A skill
+  for which neither was done has no label.
 - 67 groups of skills that cover the same task (`overlaps.json`, 142 skills). None was removed or merged; they no longer weaken each other's
   match strength.
 - `categories --topics`: 29 topics for the whole library, also as filter for `search`, `find`, `list` and in the web UI.

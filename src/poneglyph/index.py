@@ -143,7 +143,7 @@ def _entry(source: Source, path: Path) -> dict[str, Any]:
         "modified": datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat(timespec="seconds"),
         "body": body.strip(),
         "variant": variant.as_dict() if (variant := variant_from(nested) or variant_from(meta)) else None,
-        "trust": trust_of({**meta, **nested}, assume_unchecked=source.name == "library") if is_skill else None,
+        "trust": trust_of({**meta, **nested}) if is_skill else None,
         "topics": [topic for topic in topics_for(entry_id, tags) if topic != OTHER],
     }
 

@@ -139,7 +139,7 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Print only one <source>/<id> key per line.")
     p = sub.add_parser("open", parents=[indexed], help="Print one entry in full.")
     p.add_argument("id", help="Full key source/id (a bare id only if it names one entry), or a file path.")
-    p.add_argument("--raw", action="store_true", help="Only the file content, no header line.")
+    p.add_argument("--raw", action="store_true", help="Only the file, exactly as it is: no header lines, and a skill with its metadata.")
     p.add_argument("--metadata", action="store_true",
                    help="Print structured entry metadata without the file content.")
     p.add_argument("--toc", action="store_true",
@@ -591,7 +591,8 @@ def _print_metadata(meta: dict[str, Any]) -> None:
 
 
 def _run_open(args: argparse.Namespace) -> int:
-    from poneglyph.frontmatter import extract_headings, extract_section, suggest_sections
+    from poneglyph.frontmatter import extract_headings, extract_section, skill_parts, suggest_sections
+    from poneglyph.trust import not_covered
     from poneglyph.index import Ambiguous, NotFound
     if args.metadata and args.raw:
         return _fail(args, "--metadata cannot be combined with --raw")
@@ -744,9 +745,13 @@ def _run_open(args: argparse.Namespace) -> int:
         return 0
     if not args.raw:
         categories = ", ".join(opened["categories"])
+        text, left_out = opened["content"], ""
+        if opened["kind"] == "skill":
+            metadata, text = skill_parts(text)
+            left_out = not_covered(metadata)
         _out(f"[poneglyph] {opened['key']} · {opened['kind']} · {categories} · {opened['path']}")
         if opened["trust"]:
-            _out(f"[poneglyph] {opened['trust']['text']}")
+            _out(f"[poneglyph] {opened['trust']['text']}" + (f"; not covered: {left_out}" if left_out else ""))
         files = index.files(opened["key"])
         if files:
             more = f" and {len(files) - 8} more" if len(files) > 8 else ""
@@ -755,6 +760,8 @@ def _run_open(args: argparse.Namespace) -> int:
         if opened["changed_since_index"]:
             _out("[poneglyph] note: file changed since the last index build; run 'poneglyph update'")
         _out()
+        _out(text.rstrip("\n"))
+        return 0
     _out(opened["content"].rstrip("\n"))
     return 0
 

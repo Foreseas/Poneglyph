@@ -264,6 +264,16 @@ def parse_lenient(text: str) -> tuple[dict[str, Any], str]:
     return data, body
 
 
+def skill_parts(text: str) -> tuple[dict[str, Any], str]:
+    """A SKILL.md as a reader needs it: its metadata as one flat mapping, and the text without that header.
+
+    The header is on average 30 % of a skill. It is there for the search and for reviews; who opens a skill has
+    already chosen it by its name and description. A file that is nothing but a header stays as it is."""
+    meta, body = parse_lenient(text)
+    nested = meta.get("metadata") if isinstance(meta.get("metadata"), dict) else {}
+    return {**meta, **nested}, body.strip("\r\n") if body.strip() else text
+
+
 def first_heading(body: str) -> str | None:
     in_fence = False
     for line in body.splitlines():
@@ -315,6 +325,11 @@ def _body_lines_with_offset(text: str) -> tuple[list[str], int]:
             if lines[idx].rstrip() in ("---", "..."):
                 return lines[idx + 1:], idx + 2
     return lines, 1
+
+
+def body_start(text: str) -> int:
+    """1-based line number of the first line after the frontmatter; 1 when there is none."""
+    return _body_lines_with_offset(text)[1]
 
 
 def _scan_headings(lines: list[str], start_line: int) -> list[dict[str, Any]]:

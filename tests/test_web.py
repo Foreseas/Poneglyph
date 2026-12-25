@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from index_helpers import IndexTestCase  # noqa: E402
+from poneglyph.index import load_index  # noqa: E402
 from poneglyph.web import make_server, serve_in_thread  # noqa: E402
 
 
@@ -194,7 +195,20 @@ class WebTests(IndexTestCase):
         self.assertIsInstance(stats["kinds"], list)
         self.assertIn("version", stats)
 
+    def test_a_skill_page_shows_the_description_and_no_metadata_header(self):
+        _, _, skill = self.get("/skill/library/design-backoff-and-timeouts")
+        self.assertIn("<p>Set timeouts and retry with exponential backoff and jitter.</p>", skill)
+        self.assertIn("# Backoff", skill)
+        for line in ("name: design-backoff", "description: ", "example-task: ", "tags: "):
+            self.assertNotIn(line, skill)
+        # A note is shown as it is, and a jump from the contents still lands on its heading.
+        self.write(self.guides / "trip.md", "---\nstatus: booked\n---\n\n# Trip\n\n## Train\n\nEarly.\n")
+        _, _, note = self.get("/skill/handbooks/trip")
+        self.assertIn("status: booked", note)
+        self.assertIn("<span id='toc-2' class=toc-target>## Train</span>", note)
+
     def test_etag_and_if_none_match_returns_304(self):
+        load_index()  # stored, so that both answers name the same build time
         with urllib.request.urlopen(self.base + "/api/stats", timeout=10) as response:
             etag = response.headers["ETag"]
             self.assertTrue(etag and etag.startswith('"') and etag.endswith('"'))

@@ -34,7 +34,7 @@ hint, and a wrong first place does no harm as long as the right skill is in the 
 
 ## How well was a skill checked?
 
-Every result and every opened skill says it in one line, read from the skill's own metadata
+If something was done to check a skill, results and the opened skill say so with a short label. It is read from the skill's own metadata
 ([review fields](library-format.md#optional-review-fields)):
 
 | Label | Meaning | Skills in the library |
@@ -43,10 +43,10 @@ Every result and every opened skill says it in one line, read from the skill's o
 | partly checked against sources | The same for a part of the text. | 42 |
 | tested, helped | Answers with the skill scored better than answers without it in a blind test. | 116 |
 | tested, no gain | The same test showed no difference or a worse result. | 128 |
-| not checked yet | None of this has happened. | 835 |
 
-A label says what was done, not that the content is right, and so far each test used a single question. Labels never change the
-order of the results.
+The other 835 skills have no label: their text was neither compared with its sources nor tested. A label says what was done, not that
+the content is right, and so far each test used a single question. When a skill was compared with its sources, `open` also names what the
+comparison did not cover. Labels never change the order of the results.
 
 ## Query tips
 
@@ -71,8 +71,9 @@ Search understands German, English and mixed queries, synonyms, typos and word f
 (see [How search works](#how-search-works)). `open` accepts the full key `<source>/<id>` (`library/store-and-verify-passwords`),
 which is the form search results and the hint after a search print, a bare id only when it names
 exactly one entry, or a file path, and
-prints up to three header lines (the entry, how well it was checked, its other files) followed by the file; `--raw` into a pipe
-prints only the file, byte for byte, and `--json` everything machine-readable. Unknown ids get "did you mean" suggestions.
+prints up to three header lines (the entry, how it was checked, its other files) followed by the text. A skill comes without the
+metadata at the top of its file: that is on average 30 % of the file and serves the search, not the reader. `--raw` into a pipe
+prints the whole file, byte for byte, `--json` everything machine-readable and `--metadata` the main fields. Unknown ids get "did you mean" suggestions.
 
 Many skills have further files such as `references/secret-rotation-tables.md`, which hold tables and details for special cases. The
 header names them, the text of the skill says when they are needed, and `open NAME --file references/secret-rotation-tables.md`
@@ -170,7 +171,7 @@ Pages: `/` (search box with `/`, `Esc` and `j`/`k` result navigation shortcuts, 
 highlighting, categories, sources, kinds, Top Tags sidebar, clickable tag pills, active filter chips,
 browse sorting via `?sort=key|title|source|kind`, browse pagination (100 entries per page by default, `?limit=` up to 100 and `?offset=`, previous/next links keep the active filters), results for `?q=`, `?category=`, `?source=`,
 `?kind=`, `?tag=`, and an optional `?explain=1` toggle rendering matched terms, translations, field
-matches and the gate decision; `?category=` also takes a topic) and `/skill/<key>` (metadata summary, clickable tag pills,
+matches and the gate decision; `?category=` also takes a topic) and `/skill/<key>` (description, metadata summary, clickable tag pills,
 copyable `poneglyph open` command bar, a table-of-contents anchor bar for multi-heading entries and full text).
 JSON: `/api/health` (with read-only `index_fresh`/`stale` metadata), `/api/list` (with optional `category`, `source`, `kind`, `tag`, `sort`, `limit`, `offset`), `/api/search?q=` (with optional `limit`/`offset` pagination returning `total`, `limit`, `offset`), `/api/explain?q=`, `/api/entry/<key>` (plus `?metadata=1`
 for structured metadata, `?toc=1` for Markdown headings, or `?section=<heading>` for one section without the full body), `/api/categories` and `/api/tags` (both with optional `min_entries`/`limit`), `/api/sources`,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import importlib.util
 import io
 import json
@@ -43,7 +44,7 @@ def library_names() -> set[str]:
     return names
 
 
-def catalog_entries(entries: dict[str, bytes], prefix: str) -> list[tuple[str, str, str]]:
+def catalog_entries(entries: dict[str, bytes], prefix: str) -> list[tuple[str, str | None, str]]:
     found = []
     for name in sorted(entries):
         rel = name[len(prefix):]
@@ -51,7 +52,7 @@ def catalog_entries(entries: dict[str, bytes], prefix: str) -> list[tuple[str, s
             continue
         lines = entries[name].decode("utf-8").splitlines()
         for i, line in enumerate(lines):
-            m = re.match(r"^- \*\*([^*]+)\*\* \((verified|partial|not checked)\): ", line)
+            m = re.match(r"^- \*\*([^*]+)\*\*(?: \(([^)]+)\))?: ", line)
             if m:
                 found.append((m.group(1), m.group(2), lines[i + 1].strip()))
     return found
@@ -63,7 +64,7 @@ def catalog_entries_by_file(entries: dict[str, bytes], prefix: str) -> dict[str,
         rel = name[len(prefix):]
         if not rel.startswith("catalog/") or rel in ("catalog/index.md", "catalog/names.md"):
             continue
-        by_file[rel] = re.findall(r"^- \*\*([^*]+)\*\* \(", entries[name].decode("utf-8"), re.M)
+        by_file[rel] = re.findall(r"^- \*\*([^*]+)\*\*(?: \([^)]+\))?: ", entries[name].decode("utf-8"), re.M)
     return by_file
 
 
@@ -71,8 +72,24 @@ def claude_entries(test) -> dict[str, bytes]:
     return {n[len("poneglyph/"):]: v for n, v in test.built["claude"][1].items()}
 
 
+@functools.cache
+def files_at_head() -> dict[str, bytes]:
+    """The whole library and the license as committed, read by one git process: one per file takes minutes."""
+    paths = [*git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines(), "LICENSE"]
+    out = subprocess.run(["git", "-C", str(REPO), "cat-file", "--batch"], check=True, capture_output=True,
+                         input="".join(f"HEAD:{path}\n" for path in paths).encode("utf-8")).stdout
+    found, start = {}, 0
+    for path in paths:  # "<object> blob <size>\n<content>\n" for each path
+        line_end = out.index(b"\n", start)
+        size = int(out[start:line_end].split()[2])
+        found[path] = out[line_end + 1:line_end + 1 + size]
+        start = line_end + 1 + size + 1
+    assert start == len(out)
+    return found
+
+
 def git_bytes(path: str) -> bytes:
-    return subprocess.run(["git", "-C", str(REPO), "show", f"HEAD:{path}"], check=True, capture_output=True).stdout
+    return files_at_head()[path]
 
 
 class BrowserSkillTests(unittest.TestCase):
@@ -220,15 +237,15 @@ class BrowserSkillTests(unittest.TestCase):
             assert url == f"{RAW_BASE}{name}/SKILL.md"
             assert url[len("https://raw.githubusercontent.com/Foreseas/Poneglyph/main/"):] in tracked
 
-    def test_status_labels_match_the_library(self):
+    def test_only_compared_skills_have_a_status_label(self):
         listed = catalog_entries(claude_entries(self), "")
         content = bbs.head_files(REPO, sorted({f"{LIBRARY}/{name}/SKILL.md" for name, _, _ in listed}))
         for name, status, _ in listed:
             text = content[f"{LIBRARY}/{name}/SKILL.md"].decode("utf-8")
             m = re.search(r'^  status:\s*"?([a-z-]+)"?\s*$', text, re.M)
             raw = m.group(1) if m else None
-            expected = raw if raw in ("verified", "partial") else "not checked"
-            assert status == expected, name
+            assert status == (raw if raw in ("verified", "partial") else None), name
+        assert {status for _, status, _ in listed} == {"verified", "partial", None}
 
     def test_verified_skills_included_in_full(self):
         entries = claude_entries(self)
@@ -375,12 +392,10 @@ def split_frontmatter(data: bytes) -> tuple[bytes, bytes]:
     return b"", data
 
 
-def raw_status(skill_md: bytes) -> str:
+def label_of(skill_md: bytes) -> str | None:
     front, _ = split_frontmatter(skill_md)
-    m = re.search(rb'^  status:\s*"?([^"\n]*?)"?\s*$', front, re.M)
-    if not m or not m.group(1).strip():
-        return "no status"
-    return m.group(1).decode("utf-8").strip()
+    m = re.search(rb'^  status:\s*"?(verified|partial)"?\s*$', front, re.M)
+    return m.group(1).decode("utf-8") if m else None
 
 
 def marked(text: str, begin: str, end: str) -> bytes | None:
@@ -394,7 +409,7 @@ def marked(text: str, begin: str, end: str) -> bytes | None:
     return text[i:j + 1].encode("utf-8")
 
 
-INDEX_LINE = re.compile(r'^- (\S+) \(([^)]+)\): `([^`]+)`, heading "([^"]+)"\.')
+INDEX_LINE = re.compile(r'^- (\S+?)(?: \(([^)]+)\))?: `([^`]+)`, heading "([^"]+)"\.')
 
 
 class GeminiSelfContainedTests(unittest.TestCase):
@@ -417,7 +432,7 @@ class GeminiSelfContainedTests(unittest.TestCase):
                 blocks[skill] = (name, part)
         return blocks
 
-    def index_lines(self) -> list[tuple[str, str, str, str]]:
+    def index_lines(self) -> list[tuple[str, str | None, str, str]]:
         found = []
         for name in sorted(self.entries):
             if name.startswith("index/"):
@@ -449,10 +464,9 @@ class GeminiSelfContainedTests(unittest.TestCase):
         refs_checked = 0
         for skill, (_, block) in blocks.items():
             skill_md = git_bytes(f"{LIB_PREFIX}{skill}/SKILL.md")
-            front, body = split_frontmatter(skill_md)
+            _, body = split_frontmatter(skill_md)
             got = marked(block, f"<!-- BEGIN SKILL TEXT: {skill} -->", f"<!-- END SKILL TEXT: {skill} -->")
             assert got == body, skill
-            assert front in block.encode("utf-8"), skill
             for p in self.library[skill]:
                 if p == f"{LIB_PREFIX}{skill}/SKILL.md":
                     continue
@@ -480,19 +494,24 @@ class GeminiSelfContainedTests(unittest.TestCase):
             if name.startswith("index/") or name.startswith("skills/"):
                 assert f"`{name}`" in overview, name
 
-    def test_status_is_shown_unchanged_in_index_and_at_the_skill(self):
+    def test_only_compared_skills_have_a_status_in_index_and_at_the_skill(self):
         blocks = self.skill_blocks()
         index_status = {n: s for n, s, _, _ in self.index_lines()}
         seen = Counter()
         for skill, (_, block) in blocks.items():
-            expected = raw_status(git_bytes(f"{LIB_PREFIX}{skill}/SKILL.md"))
-            m = re.match(r"\S+\n\n- Status: ([^\n]+)\n", block)
-            assert m, skill
+            expected = label_of(git_bytes(f"{LIB_PREFIX}{skill}/SKILL.md"))
+            head = block[: block.index("- Reference files of this skill: ")]
+            m = re.fullmatch(r"\S+\n\n(?:- Status: ([^\n]+)\n(?:- Not covered: [^\n]+\n)?)?", head)
+            assert m, (skill, head)
             assert m.group(1) == expected, skill
             assert index_status[skill] == expected, skill
             seen[expected] += 1
-        assert set(seen) <= {"verified", "partial", "unverified", "no status"}
-        assert seen["no status"] > 0 and seen["verified"] > 0
+        assert set(seen) == {"verified", "partial", None}
+
+    def test_no_review_notes_of_skills_that_were_not_compared(self):
+        """A skill without a label stands there without a remark; the metadata of the files stays out."""
+        for name, text in self.generated_text().items():
+            assert not re.search(r"unverified|^  (status|not-checked|evaluation|tags): ", text, re.M), name
 
     def test_reference_files_and_relative_links_are_explained(self):
         for skill, (_, block) in self.skill_blocks().items():
@@ -511,7 +530,6 @@ class GeminiSelfContainedTests(unittest.TestCase):
             if name.startswith("skills/"):
                 text = re.sub(r"<!-- BEGIN (SKILL TEXT|REFERENCE FILE): [^>]+-->\n.*?\n<!-- END \1: [^>]+-->",
                               "", text, flags=re.S)
-                text = re.sub(r"````markdown\n.*?\n````\n", "", text, flags=re.S)
             if name.startswith("index/"):
                 text = "\n".join(INDEX_LINE.match(ln).group(0) if INDEX_LINE.match(ln) else ln
                                   for ln in text.split("\n"))
@@ -546,7 +564,7 @@ class GeminiSelfContainedTests(unittest.TestCase):
                   and f"\n## Skill: {victim}\n" in entries[n].decode("utf-8")]
         assert blocks == []
         index = b"".join(v for n, v in entries.items() if n.startswith("index/")).decode("utf-8")
-        assert f"\n- {victim} (" not in index
+        assert not re.search(rf"^- {re.escape(victim)}(?: \(|: )", index, re.M)
         for fname in ("SKILL.md", "index.md"):
             assert f"- {victim}: test reason" in entries[fname].decode("utf-8")
 
@@ -596,11 +614,10 @@ class GeminiSelfContainedTests(unittest.TestCase):
     def test_upgraded_status_is_detected(self):
         entries = dict(self.entries)
         lines = self.index_lines()
-        victim, old = next((n, s) for n, s, _, _ in lines if s != "verified")
+        victim = next(n for n, s, _, _ in lines if s is None)
         for name in list(entries):
             if name.startswith("index/"):
-                entries[name] = entries[name].replace(f"- {victim} ({old}): ".encode(),
-                                                      f"- {victim} (verified): ".encode())
+                entries[name] = entries[name].replace(f"\n- {victim}: ".encode(), f"\n- {victim} (verified): ".encode())
         problems = bbs.validate_gemini(bbs.write_zip(entries), REPO, self.skills)
         assert any("index status" in p for p in problems), problems
 

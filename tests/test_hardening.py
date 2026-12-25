@@ -106,6 +106,16 @@ class IndexHardeningTest(IndexTestCase):
         self.write(index.index_path(), '{"entries":[{}]}')
         self.assertEqual(self.command("update", "--json").returncode, 0)
 
+    def test_an_index_with_a_label_that_is_gone_is_rebuilt(self):
+        """Older versions stored "not checked yet" for a skill without any check; now it has no label."""
+        index.load_index()
+        stored = json.loads(index.index_path().read_text(encoding="utf-8"))
+        for entry in stored["entries"]:
+            entry["trust"] = {"level": "unchecked", "text": "not checked yet"} if entry["kind"] == "skill" else None
+        self.write(index.index_path(), json.dumps(stored))
+        self.assertIsNone(index.read_stored())
+        self.assertEqual({entry["trust"] for entry in index.load_index().entries}, {None})
+
     def test_file_edited_during_scan_is_not_stored_as_current(self):
         original = index._entry
         changed = False

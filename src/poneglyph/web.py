@@ -26,7 +26,7 @@ from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
 from poneglyph import __version__
 from poneglyph.doctor import CHECK_NAMES, exit_code as doctor_exit_code, run_doctor
-from poneglyph.frontmatter import extract_headings, extract_section, suggest_sections
+from poneglyph.frontmatter import body_start, extract_headings, extract_section, skill_parts, suggest_sections
 from poneglyph.index import (
     INDEX_SCHEMA,
     NO_MATCH_HINT,
@@ -41,7 +41,7 @@ from poneglyph.index import (
 )
 from poneglyph.sources import load_sources, signature
 from poneglyph.search import QueryError
-from poneglyph.trust import LEVELS
+from poneglyph.trust import LEVELS, not_covered
 
 __all__ = ["make_server", "serve", "LOOPBACK_HOSTS"]
 
@@ -210,11 +210,11 @@ def _highlight(text: Any, terms: list[str] | None) -> str:
     return "".join(f"<mark>{_e(part)}</mark>" if idx % 2 == 1 else _e(part) for idx, part in enumerate(parts))
 
 
-_CHECK_BADGES = {"sources": "ok", "sources-partly": "info", "helped": "ok", "no-gain": "info", "unchecked": "muted"}
+_CHECK_BADGES = {"sources": "ok", "sources-partly": "info", "helped": "ok", "no-gain": "info"}
 
 
 def _check_html(trust: dict[str, str] | None) -> str:
-    """The badge that says how well a skill was checked (poneglyph.trust); the details are its tooltip."""
+    """The badge that says how a skill was checked (poneglyph.trust), if it was; the details are its tooltip."""
     if not trust:
         return ""
     return (f"<span class='badge badge-{_CHECK_BADGES[trust['level']]}' title='{_e(trust['text'])}'>"
@@ -1145,6 +1145,12 @@ class _Handler(BaseHTTPRequestHandler):
             ("Tags", ", ".join(meta.get("tags", opened["tags"])) or "-"),
             ("Path", str(meta.get("path", opened["path"]))),
         ]
+        first_line, about = 1, ""
+        if opened["kind"] == "skill":  # without its metadata header, like `poneglyph open`: the page has rows for that
+            left_out = not_covered(skill_parts(opened["content"])[0])
+            if left_out:
+                summary_rows.insert(0, ("Not covered", left_out))
+            first_line, about = body_start(opened["content"]), f"<p>{_e(opened['description'])}</p>"
         if meta.get("trust"):
             summary_rows.insert(0, ("Check", str(meta["trust"]["text"])))
         if meta.get("topics"):
@@ -1208,6 +1214,8 @@ class _Handler(BaseHTTPRequestHandler):
                 toc_html = ""
         else:
             section_banner = ""
+            numbered = list(enumerate(opened["content"].splitlines(keepends=True), start=1))
+            shown_lines = numbered[first_line - 1:] or numbered
             if len(headings) >= 2:
                 toc_parts: list[str] = []
                 for idx, h in enumerate(headings, start=1):
@@ -1226,7 +1234,7 @@ class _Handler(BaseHTTPRequestHandler):
                 )
                 line_to_anchor = {h["line"]: f"toc-{idx}" for idx, h in enumerate(headings, start=1)}
                 content_parts: list[str] = []
-                for line_no, raw_line in enumerate(opened["content"].splitlines(keepends=True), start=1):
+                for line_no, raw_line in shown_lines:
                     anchor = line_to_anchor.get(line_no)
                     if anchor is not None:
                         line_text = raw_line.rstrip("\r\n")
@@ -1237,12 +1245,13 @@ class _Handler(BaseHTTPRequestHandler):
                 content_html = "".join(content_parts)
             else:
                 toc_html = ""
-                content_html = _e(opened["content"])
+                content_html = _e("".join(line for _, line in shown_lines))
             page_title = opened["id"]
 
         body = (f"<p class=back><a href='/'>← Back to all entries</a></p>"
                 f"<h2>{_e(opened['title'])}</h2><p class=meta>{_e(opened['key'])} · {_e(opened['kind'])} · "
-                f"{_e(opened['path'])}</p>{cat_chips}{tag_chips}{meta_dl}{copy_bar}{section_banner}{toc_html}{note}<pre>{content_html}</pre>")
+                f"{_e(opened['path'])}</p>{about}{cat_chips}{tag_chips}{meta_dl}{copy_bar}{section_banner}{toc_html}{note}"
+                f"<pre>{content_html}</pre>")
         self._html(page_title, body, index=index, head_only=head_only)
 
 

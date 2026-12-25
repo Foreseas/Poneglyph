@@ -1,14 +1,14 @@
-"""How well a skill has been checked, read from its own frontmatter and said in one short line.
+"""How a skill was checked, read from its own frontmatter and said in one short line.
 
-Four different things can be known about a skill, and a reader should not have to know the metadata
+Three different things can be known about a skill, and a reader should not have to know the metadata
 fields to tell them apart:
 
 * its text was compared with the sources it cites (`status: verified`, or `partial` for a part of it),
 * answers with and without it were scored in a blind test (`evaluation`) and it helped,
-* the same test showed no difference,
-* none of this has happened yet.
+* the same test showed no difference.
 
-A label says what was done, not that the content is right. It never changes the search order.
+A skill without any of this has no label. A label says what was done, not that the content is right.
+It never changes the search order.
 """
 
 from __future__ import annotations
@@ -24,7 +24,6 @@ LEVELS = {
     "sources-partly": "partly checked against sources",
     "helped": "tested, helped",
     "no-gain": "tested, no gain",
-    "unchecked": "not checked yet",
 }
 
 _SCORES = re.compile(r"with-skill ((?:\d+/\d+(?:, | and )?)+) vs ((?:\d+/\d+(?:, | and )?)+) without")
@@ -39,10 +38,8 @@ def _label(level: str, text: str) -> dict[str, str]:
     return {"level": level, "text": text}
 
 
-def trust_of(metadata: Mapping[str, Any], *, assume_unchecked: bool = False) -> dict[str, str] | None:
-    """{"level", "text"} for a skill's metadata mapping, or None when it says nothing about checks.
-
-    assume_unchecked: a skill of the bundled library without any check field counts as unchecked."""
+def trust_of(metadata: Mapping[str, Any]) -> dict[str, str] | None:
+    """{"level", "text"} for a skill's metadata mapping, or None when it records no check."""
     status = str(metadata.get("status") or "").strip().casefold()
     evaluation = str(metadata.get("evaluation") or "")
     if status == "verified":
@@ -59,6 +56,12 @@ def trust_of(metadata: Mapping[str, Any], *, assume_unchecked: bool = False) -> 
         if shares[0] > shares[1]:
             return _label("helped", f"tested on {questions}: {numbers[0]} with it, {numbers[1]} without")
         return _label("no-gain", f"tested on {questions}: no gain, {numbers[0]} with it and {numbers[1]} without")
-    if status or metadata.get("not-checked") or assume_unchecked:
-        return _label("unchecked", LEVELS["unchecked"])
     return None
+
+
+def not_covered(metadata: Mapping[str, Any]) -> str:
+    """What a comparison with the sources left out, in the skill's own words; empty when there was no comparison."""
+    trust = trust_of(metadata)
+    if trust is None or trust["level"] not in ("sources", "sources-partly"):
+        return ""
+    return " ".join(str(metadata.get("not-checked") or "").split())

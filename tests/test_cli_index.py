@@ -76,6 +76,37 @@ class CliTests(IndexTestCase):
         self.assertEqual(code, 2)
         self.assertIn("did you mean: routine-cheap-gate-and-backoff", err)
 
+    def test_open_prints_a_skill_without_its_metadata(self):
+        """Name, tags and review notes are for the search; the reader has already chosen the skill."""
+        path = self.library / "design-backoff-and-timeouts" / "SKILL.md"
+        code, out, _ = self.run_cli("open", "design-backoff-and-timeouts")
+        self.assertEqual(code, 0)
+        first, blank, rest = out.split("\n", 2)
+        self.assertTrue(first.startswith("[poneglyph] library/design-backoff-and-timeouts · skill · "))
+        self.assertEqual((blank, rest), ("", "# Backoff\n\nRetry budget, jitter, deadlines.\n"))
+        self.assertEqual(self.run_cli("open", "design-backoff-and-timeouts", "--raw")[1], path.read_text(encoding="utf-8"))
+        full = json.loads(self.run_cli("open", "design-backoff-and-timeouts", "--json")[1])
+        self.assertEqual(full["content"], path.read_text(encoding="utf-8"))
+
+    def test_open_says_what_a_comparison_left_out(self):
+        path = self.library / "design-backoff-and-timeouts" / "SKILL.md"
+        text = path.read_text(encoding="utf-8")
+        checked = '  status: "verified"\n  sources-checked: "2026-12-23"\n  not-checked: "the examples were not run"\n'
+        self.write(path, text.replace('  version: "1.0.0"\n', checked))
+        lines = self.run_cli("open", "design-backoff-and-timeouts")[1].splitlines()
+        self.assertEqual(lines[1:4], ["[poneglyph] checked against sources on 2026-12-23; not covered: the examples were not run",
+                                      "", "# Backoff"])
+        self.write(path, text.replace('  version: "1.0.0"\n', '  status: "unverified"\n  not-checked: "all of it"\n'))
+        self.assertEqual(self.run_cli("open", "design-backoff-and-timeouts")[1].splitlines()[1:3], ["", "# Backoff"])
+
+    def test_open_prints_a_note_as_it_is_and_never_nothing(self):
+        note = "---\ntitle: Trip\nstatus: booked\n---\n\nTake the early train.\n"
+        self.write(self.guides / "trip.md", note)
+        self.assertTrue(self.run_cli("open", "handbooks/trip")[1].endswith("\n\n" + note))
+        empty = "---\nname: only-a-header\ndescription: Nothing below.\n---\n"
+        self.write(self.library / "only-a-header" / "SKILL.md", empty)
+        self.assertTrue(self.run_cli("open", "library/only-a-header")[1].endswith("\n\n" + empty))
+
     def test_list_and_categories(self):
         code, out, _ = self.run_cli("list")
         self.assertEqual((code, out.splitlines()[-1]), (0, "3 entries"))

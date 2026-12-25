@@ -2,7 +2,7 @@
 
 The agent knows its task better than any ranking does. So it words the search itself and picks the skill,
 or none. Nothing is opened, hidden or ruled out here because of a score. This module only makes sure that
-the candidates can be compared at a glance: a name, one or two sentences, and how well the skill was checked.
+the candidates can be compared at a glance: a name, one or two sentences, and how the skill was checked, if it was.
 """
 
 from __future__ import annotations

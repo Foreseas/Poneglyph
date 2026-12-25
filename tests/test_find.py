@@ -20,7 +20,7 @@ from poneglyph.cli import main  # noqa: E402
 from poneglyph.find import BRIEF, BRIEF_LIMITS, CHOICES, brief  # noqa: E402
 from poneglyph.index import load_index  # noqa: E402
 from poneglyph.topics import OTHER, TOPIC_INFO, topics_for  # noqa: E402
-from poneglyph.trust import LEVELS, trust_of  # noqa: E402
+from poneglyph.trust import LEVELS, not_covered, trust_of  # noqa: E402
 
 
 class Brief(unittest.TestCase):
@@ -52,7 +52,6 @@ class CheckLabels(unittest.TestCase):
             "sources-partly": {"status": "partial"},
             "helped": {"status": "unverified", "evaluation": "blind paired evaluation: 1 probe, with-skill 20/20 vs 14/20 without"},
             "no-gain": {"status": "unverified", "evaluation": "blind paired evaluation: 1 probe, with-skill 20/20 vs 20/20 without"},
-            "unchecked": {"status": "unverified"},
         }
         self.assertEqual(set(cases), set(LEVELS))
         for level, metadata in cases.items():
@@ -66,10 +65,18 @@ class CheckLabels(unittest.TestCase):
                          {"level": "helped", "text": "tested on 3 questions: 18/20, 20/20, 19/20 with it, 15/20, 20/20, 19/20 without"})
         self.assertEqual(trust_of({"evaluation": "with-skill 10/20 vs 12/20 without"})["level"], "no-gain")
 
-    def test_own_notes_without_check_fields_get_no_label(self):
-        self.assertIsNone(trust_of({}))
-        self.assertIsNone(trust_of({"version": "1.0"}))
-        self.assertEqual(trust_of({}, assume_unchecked=True)["level"], "unchecked")
+    def test_without_a_check_there_is_no_label(self):
+        for metadata in ({}, {"version": "1.0"}, {"status": "unverified"}, {"not-checked": "examples were not executed"},
+                         {"status": "draft"}, {"evaluation": "planned"}):
+            self.assertIsNone(trust_of(metadata), metadata)
+
+    def test_what_a_comparison_left_out_is_told_only_when_there_was_one(self):
+        note = {"not-checked": "examples were\n  not executed"}
+        self.assertEqual(not_covered({"status": "verified", **note}), "examples were not executed")
+        self.assertEqual(not_covered({"status": "partial", **note}), "examples were not executed")
+        self.assertEqual(not_covered({"status": "verified"}), "")
+        for metadata in (note, {"status": "unverified", **note}, {"evaluation": "with-skill 20/20 vs 14/20 without", **note}):
+            self.assertEqual(not_covered(metadata), "", metadata)
 
 
 class Topics(unittest.TestCase):
@@ -167,9 +174,8 @@ class BundledLibrary(unittest.TestCase):
         self.assertIn("error:", err.getvalue())
 
     def test_label_counts_of_the_library(self):
-        levels = Counter(entry["trust"]["level"] for entry in self.index.entries)
-        self.assertEqual(set(levels), set(LEVELS))
-        self.assertEqual(sum(levels.values()), len(self.index.entries))
+        levels = Counter(entry["trust"]["level"] if entry["trust"] else None for entry in self.index.entries)
+        self.assertEqual(set(levels), {*LEVELS, None})
 
     def test_every_skill_has_a_topic(self):
         self.assertEqual([e["id"] for e in self.index.entries if not e["topics"]], [])
@@ -181,7 +187,8 @@ class BundledLibrary(unittest.TestCase):
 
     def test_search_names_the_check_and_opens_only_a_clear_hit(self):
         out = self.run_cli("search", "password", "hashing")[1]
-        self.assertIn(" · not checked yet]", out)
+        self.assertIn(" · tested, helped]", out)
+        self.assertNotIn("not checked", out)
         self.assertIn("Read one with: poneglyph open library/store-and-verify-passwords", out)
         weak = self.run_cli("search", "change a flat car tire")[1]
         self.assertIn("(weak match)", weak)

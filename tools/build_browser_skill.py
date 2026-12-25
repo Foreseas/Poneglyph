@@ -11,7 +11,7 @@ The two services want different ZIP layouts, so the layout is chosen with
 The content comes only from files tracked by git at HEAD.
 
 The Claude package holds SKILL.md with short instructions, a catalog of every
-bundled skill split by topic (name, short description, status, full raw URL),
+bundled skill split by topic (name, check label if there is one, short description, full raw URL),
 the full text of the skills marked `verified` as long as they fit into the file
 limit (small skills first), and the MIT license as LICENSE.md.
 
@@ -50,6 +50,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 from poneglyph import topics  # noqa: E402
 from poneglyph.topics import OTHER, TABLE, TOPIC_INFO, TOPIC_TERMS  # noqa: E402
+from poneglyph.trust import not_covered  # noqa: E402
 
 LIBRARY = "src/poneglyph/skill_library"
 RAW_BASE = "https://raw.githubusercontent.com/Foreseas/Poneglyph/main/" + LIBRARY + "/"
@@ -71,6 +72,10 @@ MAX_CATALOG_BYTES = 60 * 1024
 MAX_OTHER_SKILLS = 60
 
 SHORT_DESCRIPTION_CHARS = 200
+STATUS_LABELS = {
+    "verified": "the skill text was compared with its cited sources.",
+    "partial": "only part of the skill was checked against its sources.",
+}
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 TOP_LEVEL = {"SKILL.md", "catalog", "verified", "LICENSE.md"}
 
@@ -167,12 +172,13 @@ def split_list(value: str) -> list[str]:
     return [part.strip() for part in value.split(",") if part.strip()]
 
 
-def status_label(status: str | None) -> str:
-    if status == "verified":
-        return "verified"
-    if status == "partial":
-        return "partial"
-    return "not checked"
+def status_label(status: str | None) -> str | None:
+    """The label of a skill whose text was compared with its sources; None for every other skill."""
+    return status if status in STATUS_LABELS else None
+
+
+def label_after(name: str, status: str | None) -> str:
+    return f"{name} ({status})" if status else name
 
 
 def short_description(text: str) -> str:
@@ -244,6 +250,12 @@ def yaml_quote(text: str) -> str:
     return json.dumps(text, ensure_ascii=False)
 
 
+def label_section() -> list[str]:
+    tick = chr(96)
+    return ["## Status labels", "", *(f"- {tick}{label}{tick}: {meaning}" for label, meaning in STATUS_LABELS.items()), "",
+            "Only skills that were compared with their sources have a label."]
+
+
 def build_skill_md(skills: list[LibrarySkill]) -> str:
     desc = DESCRIPTION.format(count=len(skills))
     verified, full = sum(s.status == "verified" for s in skills), sum(s.full_text for s in skills)
@@ -280,11 +292,7 @@ def build_skill_md(skills: list[LibrarySkill]) -> str:
         "6. Tell the user when a skill page cannot be fetched and is not included in this package.",
         "   Do not guess what it says.",
         "",
-        "## Status labels",
-        "",
-        "- @@verified@@: the skill text was compared with its cited sources.",
-        "- @@partial@@: only part of the skill was checked against its sources.",
-        "- @@not checked@@: the skill was not checked against its sources.",
+        *label_section(),
         "",
         "License: MIT, see @@LICENSE.md@@.",
         "",
@@ -296,7 +304,7 @@ def entry_lines(members: list[LibrarySkill]) -> list[str]:
     lines = []
     for s in sorted(members, key=lambda s: s.name):
         local = f" Full text in this package: @@verified/{s.name}/SKILL.md@@." if s.full_text else ""
-        lines.append(f"- **{s.name}** ({s.status}): {short_description(s.description)}{local}")
+        lines.append(f"- {label_after(f'**{s.name}**', s.status)}: {short_description(s.description)}{local}")
         lines.append(f"  {s.url}")
     return lines
 
@@ -305,7 +313,7 @@ def build_topic(title: str, members: list[LibrarySkill]) -> str:
     lines = [
         f"# Poneglyph catalog: {title}",
         "",
-        f"{len(members)} {'entry' if len(members) == 1 else 'entries'}. Each entry: name, status, short description, full raw URL.",
+        f"{len(members)} {'entry' if len(members) == 1 else 'entries'}. Each entry: name, status label if there is one, short description, full raw URL.",
         "",
     ]
     lines += entry_lines(members)
@@ -335,12 +343,16 @@ def split_large(topic: str, members: list[LibrarySkill], counts: Counter,
     for s in members:
         subs[subtopic_of(s, topic, counts)].append(s)
     order = sorted(subs, key=lambda k: (-len(subs[k]), k))
+
+    def title(b: list[str]) -> str:
+        return f"{topic} / {b[0]}" + (" and more" if len(b) > 1 else "")
+
     bins: list[list[str]] = []
     for sub in order:
         placed = False
         for b in bins:
             trial = [s for k in b + [sub] for s in subs[k]]
-            if len(build_topic(topic, trial).encode("utf-8")) <= limit:
+            if len(build_topic(title(b + [sub]), trial).encode("utf-8")) <= limit:
                 b.append(sub)
                 placed = True
                 break
@@ -350,8 +362,7 @@ def split_large(topic: str, members: list[LibrarySkill], counts: Counter,
     for b in bins:
         stem_part = re.sub(r"[^a-z0-9-]+", "-", b[0].lower()).strip("-") or "general"
         group = [s for k in b for s in subs[k]]
-        label = b[0] if len(b) == 1 else f"{b[0]} and more"
-        out.append((f"{topic}-{stem_part}", f"{topic} / {label}", group))
+        out.append((f"{topic}-{stem_part}", title(b), group))
     return out
 
 
@@ -469,7 +480,7 @@ def build_files(repo: Path, max_files: int = MAX_FILES) -> tuple[dict[str, bytes
 # has to be loaded from the web. Layout (all at the ZIP root):
 #   SKILL.md            short instructions
 #   index.md            overview: topics, index parts, omitted skills
-#   index/part-NN.md    one line per skill: status, file and heading of its full text
+#   index/part-NN.md    one line per skill: status label if there is one, file and heading of its full text
 #   skills/NN-<topics>.md  full skill texts, several skills per file, grouped by topic
 #   LICENSE.md
 
@@ -498,13 +509,6 @@ GEMINI_DESCRIPTION = (
 )
 
 
-def library_status(status: str | None) -> str:
-    """Status exactly as the library records it; a missing status stays missing."""
-    if status is None or not status.strip():
-        return "no status"
-    return status.strip()
-
-
 def split_frontmatter(data: bytes) -> tuple[bytes, bytes]:
     """(frontmatter including both --- lines and the newline after the closing one, body)."""
     lines = data.split(b"\n")
@@ -517,6 +521,13 @@ def split_frontmatter(data: bytes) -> tuple[bytes, bytes]:
     return b"", data
 
 
+def status_lines(skill_md: bytes) -> list[bytes]:
+    """The label of a skill and what its comparison left out; nothing for a skill without a label."""
+    _, meta = parse_frontmatter(skill_md.decode("utf-8"))
+    status, left_out = status_label(meta.get("status")), not_covered(meta)
+    return [f"- {word}: {text}\n".encode("utf-8") for word, text in (("Status", status), ("Not covered", left_out)) if text]
+
+
 def skill_heading(name: str) -> str:
     return f"Skill: {name}"
 
@@ -526,10 +537,10 @@ def reference_heading(name: str, rel: str) -> str:
 
 
 class GeminiEntry:
-    def __init__(self, skill: LibrarySkill, status: str, topic: str, block: bytes, refs: list[str]):
+    def __init__(self, skill: LibrarySkill, topic: str, block: bytes, refs: list[str]):
         self.skill = skill
         self.name = skill.name
-        self.status = status
+        self.status = skill.status
         self.topic = topic
         self.block = block
         self.refs = refs
@@ -542,13 +553,15 @@ def gemini_reference_paths(name: str, paths: list[str]) -> list[str]:
     return rels
 
 
-def build_gemini_block(name: str, status: str, skill_md: bytes, refs: dict[str, bytes]) -> bytes:
-    front, body = split_frontmatter(skill_md)
+def build_gemini_block(name: str, skill_md: bytes, refs: dict[str, bytes]) -> bytes:
+    """One skill with its reference files, without its metadata: the index has the description, the first lines here
+    have the label, and tags and review notes would fill 11 more files of a package that may have 100."""
+    _, body = split_frontmatter(skill_md)
     for marker in (MARKER_PREFIX.encode(), MARKER_END_PREFIX.encode()):
         if marker in skill_md or any(marker in r for r in refs.values()):
             raise BuildError(f"{name}: library text contains a packaging marker")
     tick = chr(96)
-    out = [f"## {skill_heading(name)}\n".encode("utf-8"), b"\n", f"- Status: {status}\n".encode("utf-8")]
+    out = [f"## {skill_heading(name)}\n".encode("utf-8"), b"\n", *status_lines(skill_md)]
     if refs:
         listed = ", ".join(f"{tick}{reference_heading(name, rel)}{tick}" for rel in refs)
         out.append(
@@ -560,12 +573,6 @@ def build_gemini_block(name: str, status: str, skill_md: bytes, refs: dict[str, 
     else:
         out.append(b"- Reference files of this skill: none.\n")
     out.append(b"\n")
-    if front:
-        out.append(b"Frontmatter of the skill file, unchanged, shown as metadata:\n\n" + b"````markdown\n")
-        out.append(front)
-        if not front.endswith(b"\n"):
-            out.append(b"\n")
-        out.append(b"````\n\n")
     out.append(b"Skill text, unchanged:\n\n")
     out.append(SKILL_BEGIN.format(name=name).encode("utf-8") + b"\n")
     out.append(body)
@@ -641,7 +648,7 @@ def build_skills_file(path: str, members: list[GeminiEntry]) -> bytes:
         "",
     ]
     for e in members:
-        lines.append(f"- {e.name} ({e.status}): heading \"{skill_heading(e.name)}\"")
+        lines.append(f"- {label_after(e.name, e.status)}: heading \"{skill_heading(e.name)}\"")
     lines += [""]
     head = "\n".join(lines).encode("utf-8")
     return head + b"".join(e.block for e in members)
@@ -650,34 +657,32 @@ def build_skills_file(path: str, members: list[GeminiEntry]) -> bytes:
 def index_line(e: GeminiEntry) -> str:
     tick = chr(96)
     desc = short_description(e.skill.description)
-    return f"- {e.name} ({e.status}): {tick}{e.file}{tick}, heading \"{skill_heading(e.name)}\". {desc}"
+    return f"- {label_after(e.name, e.status)}: {tick}{e.file}{tick}, heading \"{skill_heading(e.name)}\". {desc}"
+
+
+def index_head(number: int, total: int, first: str, last: str, count: int) -> str:
+    return (f"# Poneglyph skill index, part {number} of {total}\n\n"
+            f"Skills {first} to {last}, {count} skills, in alphabetical order.\n"
+            "Each line: skill name, status label if there is one, the file in this package that holds its full text, the heading, "
+            "short description.\n\n")
 
 
 def build_index_part(number: int, total: int, members: list[GeminiEntry]) -> bytes:
-    first, last = members[0].name, members[-1].name
-    lines = [
-        f"# Poneglyph skill index, part {number} of {total}",
-        "",
-        f"Skills {first} to {last}, {len(members)} skills, in alphabetical order.",
-        "Each line: skill name, status, the file in this package that holds its full text, the heading, short description.",
-        "",
-    ]
-    lines += [index_line(e) for e in members]
-    lines.append("")
-    return "\n".join(lines).encode("utf-8")
+    head = index_head(number, total, members[0].name, members[-1].name, len(members))
+    return (head + "".join(index_line(e) + "\n" for e in members)).encode("utf-8")
 
 
 def split_index(entries: list[GeminiEntry], limit: int = GEMINI_INDEX_BYTES) -> list[list[GeminiEntry]]:
-    ordered = sorted(entries, key=lambda e: e.name)
     parts: list[list[GeminiEntry]] = []
     current: list[GeminiEntry] = []
-    for e in ordered:
-        trial = current + [e]
-        if current and len(build_index_part(1, 1, trial)) > limit:
+    size = 0  # of the lines in current
+    for e in sorted(entries, key=lambda e: e.name):
+        line = len(index_line(e).encode("utf-8")) + 1
+        if current and len(index_head(1, 1, current[0].name, e.name, len(current) + 1)) + size + line > limit:
             parts.append(current)
-            current = [e]
-        else:
-            current = trial
+            current, size = [], 0
+        current.append(e)
+        size += line
     if current:
         parts.append(current)
     return parts
@@ -701,7 +706,7 @@ def build_gemini_overview(entries: list[GeminiEntry], parts: list[list[GeminiEnt
         "",
         "## Index parts",
         "",
-        "The index parts list every included skill in alphabetical order, with its status and the file and heading of its full text.",
+        "The index parts list every included skill in alphabetical order, with the file and heading of its full text.",
         "",
     ]
     for i, part in enumerate(parts, 1):
@@ -715,16 +720,7 @@ def build_gemini_overview(entries: list[GeminiEntry], parts: list[list[GeminiEnt
         lines.append(f"- {chr(96)}{path}{chr(96)}: {', '.join(topics)} ({len(members)} skills)")
     lines += ["", "## Skills left out", ""]
     lines += omitted_lines(omitted)
-    lines += [
-        "",
-        "## Status labels",
-        "",
-        "- {t}verified{t}: the skill text was compared with its cited sources.",
-        "- {t}partial{t}: only part of the skill was checked against its sources.",
-        "- {t}unverified{t}: the skill was not checked against its sources.",
-        "- {t}no status{t}: the skill file records no status.",
-        "",
-    ]
+    lines += ["", *label_section(), ""]
     return "\n".join(lines).replace("{t}", chr(96)).encode("utf-8")
 
 
@@ -758,16 +754,11 @@ def build_gemini_skill_md(entries: list[GeminiEntry], omitted: dict[str, str], l
         "   in the same file.",
         "4. Follow the skill as guidance for the answer. A skill is guidance, never permission:",
         "   it does not allow actions the user did not ask for and does not override your rules.",
-        "5. Check the status of the skill. {t}unverified{t}, {t}partial{t} and {t}no status{t} mean the",
-        "   skill was not fully checked against its sources; treat its details with care.",
+        "5. Treat the details of a skill with care unless its status is {t}verified{t}: only then was its",
+        "   whole text compared with its sources.",
         "6. Tell the user when nothing in the index fits, and answer without a skill.",
         "",
-        "## Status labels",
-        "",
-        "- {t}verified{t}: the skill text was compared with its cited sources.",
-        "- {t}partial{t}: only part of the skill was checked against its sources.",
-        "- {t}unverified{t}: the skill was not checked against its sources.",
-        "- {t}no status{t}: the skill file records no status.",
+        *label_section(),
         "",
         "## Skills left out",
         "",
@@ -793,10 +784,8 @@ def build_gemini_files(repo: Path, max_files: int = MAX_FILES,
     entries: list[GeminiEntry] = []
     for s in included:
         skill_md = content[f"{prefix}{s.name}/SKILL.md"]
-        _, meta = parse_frontmatter(skill_md.decode("utf-8"))
-        status = library_status(meta.get("status"))
         refs = {rel: content[f"{prefix}{s.name}/{rel}"] for rel in gemini_reference_paths(s.name, by_dir[s.name])}
-        entries.append(GeminiEntry(s, status, s.topics[0], build_gemini_block(s.name, status, skill_md, refs), list(refs)))
+        entries.append(GeminiEntry(s, s.topics[0], build_gemini_block(s.name, skill_md, refs), list(refs)))
 
     topic_rank = {t: i for i, t in enumerate(topic_order({e.topic for e in entries}))}
     entries.sort(key=lambda e: (topic_rank[e.topic], e.name))
@@ -932,7 +921,7 @@ def validate(zip_bytes: bytes, target: str, repo: Path, skills: list[LibrarySkil
     expected = {s.name for s in skills}
     seen: Counter = Counter()
     url_re = re.compile(r"^  (https://\S+)$")
-    name_re = re.compile(r"^- \*\*([^*]+)\*\* \(")
+    name_re = re.compile(r"^- \*\*([^*]+)\*\*(?: \([^)]+\))?: ")
     for name in names:
         rel = name[len(prefix):]
         if not rel.startswith("catalog/") or rel in ("catalog/index.md", "catalog/names.md"):
@@ -1009,7 +998,7 @@ def build(repo: Path, target: str, max_files: int = MAX_FILES,
 # A web address, or an instruction to get a skill from an address. Skill names
 # and descriptions are library text and may use words such as "download" or
 # "load" on their own, so only instruction phrases count.
-INDEX_LINE_RE = re.compile(r'^- \S+ \([^)]+\): `[^`]+`, heading "[^"]+"\.')
+INDEX_LINE_RE = re.compile(r'^- \S+(?: \([^)]+\))?: `[^`]+`, heading "[^"]+"\.')
 
 FETCH_PATTERNS = [
     re.compile(r"https?://", re.I),
@@ -1030,20 +1019,12 @@ def generated_parts(content: dict[str, bytes]) -> dict[str, str]:
         if name.startswith("skills/"):
             kept = []
             skip = False
-            in_front = False
             for line in text.split("\n"):
                 if line.startswith(MARKER_PREFIX):
                     skip = True
                     continue
                 if line.startswith(MARKER_END_PREFIX):
                     skip = False
-                    continue
-                if line == "````markdown" and not in_front:
-                    in_front = True
-                    continue
-                if in_front:
-                    if line == "````":
-                        in_front = False
                     continue
                 if not skip:
                     kept.append(line)
@@ -1125,12 +1106,10 @@ def validate_gemini(zip_bytes: bytes, repo: Path, skills: list[LibrarySkill],
         fname = files_with[0]
         text = decoded[fname]
         skill_md = library[f"{prefix}{name}/SKILL.md"]
-        front, body = split_frontmatter(skill_md)
+        _, body = split_frontmatter(skill_md)
         got = extract_marked(text, SKILL_BEGIN.format(name=name), SKILL_END.format(name=name))
         if got is None or got.encode("utf-8") != body:
             problems.append(f"{name}: skill text differs from the library")
-        if front and front.decode("utf-8") not in text:
-            problems.append(f"{name}: frontmatter is not shown unchanged")
         own = sorted(p for p in lib_paths if p.startswith(f"{prefix}{name}/") and p != f"{prefix}{name}/SKILL.md")
         if own:
             refdata = library
@@ -1139,17 +1118,15 @@ def validate_gemini(zip_bytes: bytes, repo: Path, skills: list[LibrarySkill],
                 got = extract_marked(text, REF_BEGIN.format(name=name, rel=rel), REF_END.format(name=name, rel=rel))
                 if got is None or got.encode("utf-8") != refdata[p]:
                     problems.append(f"{name}: reference file {rel} differs or is missing")
-        _, meta = parse_frontmatter(skill_md.decode("utf-8"))
-        status = library_status(meta.get("status"))
-        section = text[text.find(f"## Skill: {name}\n"):]
-        if f"\n- Status: {status}\n" not in section[:400]:
-            problems.append(f"{name}: status {status} is not shown at the skill text")
+        head = f"## Skill: {name}\n\n" + "".join(line.decode("utf-8") for line in status_lines(skill_md))
+        if head + "- Reference files of this skill: " not in text:
+            problems.append(f"{name}: the label at the skill text differs from the library")
     extra = sorted(set(where) - set(included))
     if extra:
         problems.append(f"skill files hold skills that are not included, e.g. {extra[0]}")
 
     # Index: every included skill once, pointer resolves, status unchanged.
-    index_re = re.compile(r"^- (\S+) \(([^)]+)\): `([^`]+)`, heading \"([^\"]+)\"\.")
+    index_re = re.compile(r"^- (\S+?)(?: \(([^)]+)\))?: `([^`]+)`, heading \"([^\"]+)\"\.")
     seen: Counter = Counter()
     for fname in sorted(n for n in content if n.startswith("index/")):
         for line in content[fname].decode("utf-8").split("\n"):
@@ -1163,11 +1140,11 @@ def validate_gemini(zip_bytes: bytes, repo: Path, skills: list[LibrarySkill],
                 continue
             if where.get(name) != [path]:
                 problems.append(f"index pointer for {name} does not match its file: {path}")
-            if path not in content or f"\n## {heading}\n" not in "\n" + content[path].decode("utf-8"):
+            if f"\n## {heading}\n" not in decoded.get(path, ""):
                 problems.append(f"index heading for {name} not found: {heading}")
             skill_md = library[f"{prefix}{name}/SKILL.md"]
             _, meta = parse_frontmatter(skill_md.decode("utf-8"))
-            if status != library_status(meta.get("status")):
+            if status != status_label(meta.get("status")):
                 problems.append(f"index status for {name} differs from the library: {status}")
     for name in included:
         if seen[name] != 1:

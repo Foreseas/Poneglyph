@@ -29,6 +29,7 @@ from poneglyph import __version__
 from poneglyph.mcp.__main__ import SERVER_NAME, build_server
 from poneglyph.mcp.core.server import PROTOCOL_VERSION
 from poneglyph.skills import BUNDLED_SKILLS, load_skill_catalog
+from poneglyph.trust import LEVELS
 
 INVALID_REQUEST = -32600
 METHOD_NOT_FOUND = -32601
@@ -283,13 +284,17 @@ class McpContractTests(unittest.TestCase):
         found = self.payload("skill_find", {"query": FIXTURE_TERM})
         self.assertEqual(list(found), ["skills", "good_match", "next"])
         self.assertEqual(found["skills"][0], {
-            "id": FIXTURE_ID, "summary": f"Fixture skill for the MCP contract tests ({FIXTURE_TERM}).", "check": "not checked yet"})
+            "id": FIXTURE_ID, "summary": f"Fixture skill for the MCP contract tests ({FIXTURE_TERM})."})
         self.assertIs(found["good_match"], True)
         self.assertIn("skill_open", found["next"])
         broad = self.payload("skill_find", {"query": "website design"})
         self.assertEqual(len(broad["skills"]), 8)
         self.assertEqual(len(self.payload("skill_find", {"query": "website design", "limit": 2})["skills"]), 2)
         self.assertLess(len(json.dumps(broad)), 5000)  # an agent reads the whole answer
+        # "check" is there only for a skill that was checked, and never says that one was not.
+        checked = self.payload("skill_find", {"query": "password hashing"})["skills"][0]
+        self.assertEqual((checked["id"], checked["check"]), ("store-and-verify-passwords", "checked against sources"))
+        self.assertLessEqual({s["check"] for s in broad["skills"] if "check" in s}, set(LEVELS.values()))
         # Without a good match the closest skills still come, and the answer says so.
         weak = self.payload("skill_find", {"query": "book a table for two"})
         self.assertIs(weak["good_match"], False)

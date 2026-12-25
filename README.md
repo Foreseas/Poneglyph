@@ -29,7 +29,7 @@ $ poneglyph find "csv export excel"
 8 of 1182 skills for "csv export excel", best match first. Choose by the text, not by the place in the list:
 - export-csv-safely  (tested, helped)
   When generating CSV or spreadsheet exports from user-controlled data, especially files opened in Excel, LibreOffice ...
-- prevent-csv-formula-injection-when-exporting-user-generated-data  (not checked yet)
+- prevent-csv-formula-injection-when-exporting-user-generated-data
   When a web app or reporting tool exports user-supplied strings (names, comments, support tickets, addresses) to ...
 ...
 Read the one that fits: poneglyph open NAME
@@ -51,9 +51,9 @@ which skill is meant: it only has to bring the right one into the list. When not
 
 - **1,182 general skills.** Security, APIs, distributed systems, data, testing, front end and Roblox games, but also household, garden,
   health, travel, money and office work, plus your own folders of skills and notes. `poneglyph categories --topics` shows what is there.
-- **It says how well each skill was checked.** 61 skills were compared with the sources they cite, 42 more in part. 244 others
-  were tried in a blind test with one question each: 116 gave a better answer, 128 did not. The other 835 are not checked yet, and every
-  result says so.
+- **It says when a skill was checked, and how.** 61 skills were compared with the sources they cite, 42 more in part. 244 others
+  were tried in a blind test with one question each: 116 gave a better answer, 128 did not. These skills carry a short label. The other
+  835 have none, because neither was done for them so far.
 - **The right skill is in the list.** For 98 % of 540 held-out questions, the right skill was among the eight shown. For 92 % of 97 questions
   without a skill, the list said that nothing matches well ([what was measured, and how far it carries](docs/search-v2-proof.md)).
 - **Nothing to run but Python.** Pure standard library: no runtime dependencies, no network calls
@@ -213,9 +213,9 @@ and reopen the terminal before the `pipx install` line. To work on Poneglyph its
 | Command | What it does |
 | --- | --- |
 | `find WORDS` | A short list to choose from: up to eight skills with one or two sentences each, best match first; says when nothing matches well (`--limit`, `--json`, same filters as `search`; [details](docs/search.md#find-a-short-list-to-choose-from)). |
-| `search QUERY` | Ranked hits for a query, each with its check label (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows how the query was read, the matched fields and why a hit counts; `--keys-only` prints one key per line); says "No matching skill found" when nothing fits. |
+| `search QUERY` | Ranked hits for a query, with the check label of a skill that was checked (filter with `--tag`, `--category`, `--in`, `--kind`; `--explain` shows how the query was read, the matched fields and why a hit counts; `--keys-only` prints one key per line); says "No matching skill found" when nothing fits. |
 | `list` | All indexed entries (`--sort`, `--limit`, `--offset`, `--count`, `--keys-only`). |
-| `open NAME` | One entry in full, by its name or its full key `<source>/<id>`, and with `--file` one of its further files (`--metadata`, `--toc`, repeatable `--section HEADING` for single or multi-section extraction with fuzzy `suggested_sections` and `available_sections` on miss; fuzzy `suggested_keys` on unknown key). |
+| `open NAME` | The text of one entry, by its name or its full key `<source>/<id>`, and with `--file` one of its further files (`--raw` prints the file with its metadata, `--metadata`, `--toc`, repeatable `--section HEADING` for single or multi-section extraction with fuzzy `suggested_sections` and `available_sections` on miss; fuzzy `suggested_keys` on unknown key). |
 | `categories` | Categories, `--topics` or `--tags` with entry counts (`--min-entries`, `--limit`, `--source`). |
 | `tags` | List tags with entry counts (`--min-entries`, `--limit`, `--source`, `--category`, `--json`). |
 | `update` | Rebuild the index and list what changed (`--check [--format text\|json\|github] [--json]` runs a read-only dry-run diff without writing). |

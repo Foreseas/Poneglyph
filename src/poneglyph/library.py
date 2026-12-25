@@ -340,8 +340,10 @@ class SkillCatalog:
         found = []
         for hit in hits[:limit]:
             skill = self._skills[hit["key"]]
-            found.append({"id": skill.id, "summary": brief(skill.fields["description"]),
-                          "check": LEVELS[trust_of(skill.metadata, assume_unchecked=True)["level"]]})
+            found.append({"id": skill.id, "summary": brief(skill.fields["description"])})
+            trust = trust_of(skill.metadata)
+            if trust:
+                found[-1]["check"] = LEVELS[trust["level"]]
         return {"skills": found, "good_match": good, "next": _FIND_NEXT if good else _FIND_NEXT_WEAK}
 
     def _matches_of(self, hits: list[dict[str, Any]] | None) -> list[dict[str, Any]]:

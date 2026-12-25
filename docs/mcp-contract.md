@@ -91,8 +91,8 @@ break existing integrations.
 **Results.** Every successful call returns one `text` content item containing JSON,
 with `isError: false`.
 
-- `skill_find`: `skills` (each with `id`, `summary`, the start of the description with its "Not for ..." part, and `check`, how well
-  the skill was [checked](search.md#how-well-was-a-skill-checked)), best match first by the ranker of the command line; `good_match`, false when nothing
+- `skill_find`: `skills` (each with `id` and `summary`, the start of the description with its "Not for ..." part, and, only for a skill
+  that was [checked](search.md#how-well-was-a-skill-checked), `check`, the label), best match first by the ranker of the command line; `good_match`, false when nothing
   matches the words well and the skills are only the closest ones; and `next`, which says in one or two sentences what to do. It is the list of
   [`poneglyph find`](search.md#find-a-short-list-to-choose-from) for the strict catalog.
 - `skill_list` / `skill_search`: `skills`, `total`, `offset`, `next_offset`
