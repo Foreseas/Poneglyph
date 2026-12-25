@@ -156,6 +156,11 @@
   match strength.
 - `categories --topics`: 29 topics for the whole library, also as filter for `search`, `find`, `list` and in the web UI.
 - Eight skills for making Roblox games, with search phrases in English and German and the topic `game-development`.
+- 36 more Roblox skills: what makes a game good (core loop, first minutes, economy, quests, updates, numbers, publishing), eleven
+  genres from simulator to survival, and the systems behind them (enemies, trading, input, camera, animation, sound, light, physics,
+  teleports, data across servers, moderation, translation, testing, generated maps, working with an AI agent). They are based on the
+  Roblox Creator Docs and on open-source games, which each skill names. The code samples were not run in Roblox Studio.
+- `lessons-from-a-roblox-co-op-shooter`: 20 real bugs and improvements from one finished Roblox game, with cause, fix, proof and rule.
 - Two skills with search phrases in English and German: `prevent-crlf-and-header-injection` (header injection, response splitting and forged log
   lines; compared with its sources) and `record-findings-as-evidence` (reports that separate evidence from guesses; its own method, not tested).
 - Lint rule `exclusion-unmarked` for a point under "When to use / not" that does not say that it is an exclusion.

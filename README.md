@@ -5,7 +5,7 @@ A shared skill browser for AI agents.
 [![CI](https://github.com/Foreseas/Poneglyph/actions/workflows/ci.yml/badge.svg)](https://github.com/Foreseas/Poneglyph/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 A *skill* is a short guide for one kind of task, for example "store passwords safely" or "write meeting minutes".
-Poneglyph has 1,182 of them, for code, security, data and operations, but also for office work, household, travel, money and health.
+Poneglyph has 1,219 of them, for code, security, data and operations, but also for office work, household, travel, money and health.
 Your AI agent searches, chooses and reads the one that fits.
 
 ## Install
@@ -35,7 +35,7 @@ session afterwards. To update, run it again. [Removing, MCP, pipx and more](docs
 
 ```console
 $ poneglyph find "csv export excel"
-8 of 1182 skills for "csv export excel", best match first. Choose by the text, not by the place in the list:
+8 of 1219 skills for "csv export excel", best match first. Choose by the text, not by the place in the list:
 - export-csv-safely  (tested, helped)
   When generating CSV or spreadsheet exports from user-controlled data, especially files opened in Excel, LibreOffice ...
 ...

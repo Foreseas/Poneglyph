@@ -10,7 +10,7 @@ passwords safely" or "add retries with backoff". Poneglyph lets an agent (or you
 find the right skill for a task and read it, through a command line, a small local
 web UI, or the MCP tools `skill_find` and `skill_open` (and `skill_search` and `skill_list` for more details).
 
-It ships with a library of 1,182 skills, from security, APIs and databases to household,
+It ships with a library of 1,219 skills, from security, APIs and databases to household,
 health, travel and work, and it can index your own folders of skills and notes as well. It is
 pure Python standard library: no runtime dependencies, no network calls, no model calls at search time.
 

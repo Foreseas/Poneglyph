@@ -12,6 +12,26 @@
   "heap fetches",
   "smaller index"
  ],
+ "add-roblox-audio": [
+  "roblox music",
+  "roblox sound effects",
+  "roblox footsteps sound",
+  "roblox audioplayer",
+  "roblox 3d sound"
+ ],
+ "add-roblox-game-feel": [
+  "roblox juice",
+  "roblox hit effects",
+  "roblox egg opening animation",
+  "roblox particles",
+  "roblox feels flat"
+ ],
+ "add-roblox-social-play": [
+  "roblox invite friends",
+  "roblox friend bonus",
+  "roblox referral reward",
+  "roblox co-op"
+ ],
  "add-schema-versioning-to-event-driven-messages": [
   "change event format breaking consumers",
   "message version",
@@ -86,6 +106,13 @@
   "is my ab test significant",
   "conversion experiment",
   "winning variant"
+ ],
+ "animate-roblox-characters": [
+  "roblox animation not playing",
+  "roblox animation script",
+  "roblox walk animation",
+  "roblox emotes",
+  "roblox rig"
  ],
  "announce-dynamic-content-with-live-regions": [
   "screen reader read message",
@@ -389,6 +416,13 @@
   "browns and greens",
   "slimy compost"
  ],
+ "balance-roblox-economies": [
+  "roblox prices too high",
+  "roblox coin economy",
+  "roblox currency inflation",
+  "roblox rebirth balance",
+  "roblox drop chances"
+ ],
  "batch-similar-errands-and-phone-calls-into-weekly-blocks": [
   "group errands",
   "all calls in one block",
@@ -658,6 +692,93 @@
   "start roblox project",
   "rojo project setup",
   "roblox studio game"
+ ],
+ "build-roblox-horror-games": [
+  "roblox horror game",
+  "roblox monster chase",
+  "roblox jumpscare",
+  "roblox scary game"
+ ],
+ "build-roblox-inventory-and-trading": [
+  "roblox inventory",
+  "roblox trading system",
+  "roblox item duplication",
+  "roblox hotbar",
+  "roblox trade scam"
+ ],
+ "build-roblox-melee-combat": [
+  "roblox sword combat",
+  "roblox combo system",
+  "roblox hitbox",
+  "roblox parry block",
+  "roblox combat system"
+ ],
+ "build-roblox-npc-ai": [
+  "roblox npc",
+  "roblox pathfinding",
+  "roblox zombie ai",
+  "roblox enemy chase",
+  "roblox boss"
+ ],
+ "build-roblox-obby-games": [
+  "roblox obby",
+  "roblox parkour",
+  "roblox checkpoints",
+  "roblox kill brick",
+  "roblox tower game"
+ ],
+ "build-roblox-physics-mechanics": [
+  "roblox elevator",
+  "roblox moving platform",
+  "roblox ragdoll",
+  "roblox door script",
+  "roblox constraints"
+ ],
+ "build-roblox-racing-games": [
+  "roblox car script",
+  "roblox racing game",
+  "roblox kart",
+  "roblox vehicle drift",
+  "roblox drivable car"
+ ],
+ "build-roblox-round-based-games": [
+  "roblox round system",
+  "roblox minigames",
+  "roblox map voting",
+  "roblox murder mystery",
+  "roblox intermission"
+ ],
+ "build-roblox-shooter-games": [
+  "roblox gun system",
+  "roblox shooter",
+  "roblox fps",
+  "roblox raycast weapon",
+  "roblox hit detection"
+ ],
+ "build-roblox-simulator-games": [
+  "roblox simulator",
+  "roblox pet simulator",
+  "roblox eggs and pets",
+  "roblox clicker game",
+  "steal a brainrot game"
+ ],
+ "build-roblox-survival-games": [
+  "roblox survival game",
+  "roblox hunger thirst",
+  "roblox crafting system",
+  "roblox day night survival"
+ ],
+ "build-roblox-tower-defense-games": [
+  "roblox tower defense",
+  "roblox tower placement",
+  "roblox enemy waves",
+  "roblox td game"
+ ],
+ "build-roblox-tycoon-games": [
+  "roblox tycoon",
+  "roblox droppers",
+  "roblox plot system",
+  "roblox base building"
  ],
  "build-robust-lookup-formulas-in-excel": [
   "xlookup",
@@ -1373,6 +1494,13 @@
   "save tokens",
   "llm response slow"
  ],
+ "control-roblox-cameras": [
+  "roblox camera script",
+  "roblox top down camera",
+  "roblox cutscene",
+  "roblox first person camera",
+  "roblox camera shake"
+ ],
  "control-search-indexing-with-robots-and-canonicals": [
   "page not on google",
   "duplicate pages google",
@@ -1654,12 +1782,39 @@
   "analyze open answers",
   "codebook themes"
  ],
+ "design-roblox-core-loops": [
+  "roblox game idea",
+  "roblox core loop",
+  "make roblox game fun",
+  "roblox game boring",
+  "roblox game design"
+ ],
+ "design-roblox-onboarding": [
+  "roblox tutorial for new players",
+  "roblox players leave immediately",
+  "roblox first minutes",
+  "roblox day 1 retention"
+ ],
+ "design-roblox-quests-and-season-passes": [
+  "roblox daily quests",
+  "roblox battle pass",
+  "roblox season pass",
+  "roblox daily rewards",
+  "roblox login streak"
+ ],
  "design-roblox-ui": [
   "roblox gui",
   "roblox shop screen",
   "roblox inventory menu",
   "roblox hud",
   "screengui mobile"
+ ],
+ "design-roblox-worlds": [
+  "roblox map design",
+  "roblox level design",
+  "build roblox map",
+  "roblox lobby design",
+  "roblox zones"
  ],
  "design-survey-questionnaires": [
   "questionnaire",
@@ -1676,6 +1831,13 @@
   "find race condition",
   "random wrong values threads",
   "go -race"
+ ],
+ "develop-roblox-games-with-ai-agents": [
+  "roblox studio mcp",
+  "make roblox game with ai",
+  "roblox ai agent",
+  "build whole roblox game",
+  "roblox script sync"
  ],
  "diagnose-and-prevent-indoor-mold": [
   "mold on wall",
@@ -2113,6 +2275,13 @@
   "accessible pdf",
   "tagged pdf"
  ],
+ "generate-roblox-maps-procedurally": [
+  "roblox random map",
+  "roblox procedural generation",
+  "roblox dungeon generator",
+  "roblox maze generator",
+  "roblox infinite terrain"
+ ],
  "generate-scannable-qr-codes": [
   "create qr code",
   "qr code not scanning",
@@ -2240,6 +2409,13 @@
   "not in returns nothing",
   "count ignores rows",
   "left join missing rows"
+ ],
+ "handle-roblox-input-across-devices": [
+  "roblox mobile controls",
+  "roblox gamepad support",
+  "roblox touch buttons",
+  "roblox keybinds",
+  "roblox input action system"
  ],
  "handle-signals-and-pid1-in-containers": [
   "docker stop slow",
@@ -2489,10 +2665,24 @@
   "forget what I learn",
   "retrieval practice"
  ],
+ "lessons-from-a-roblox-co-op-shooter": [
+  "roblox lessons learned",
+  "roblox common mistakes",
+  "roblox extraction shooter",
+  "roblox bots through walls",
+  "roblox check before release"
+ ],
  "level-and-stabilize-a-vibrating-washing-machine": [
   "washing machine shakes",
   "loud spin cycle",
   "washer walks"
+ ],
+ "light-roblox-environments": [
+  "roblox lighting",
+  "roblox atmosphere",
+  "roblox day night cycle",
+  "roblox map looks flat",
+  "roblox bloom"
  ],
  "limit-agent-handoff-loops": [
   "agents call each other forever",
@@ -2508,6 +2698,12 @@
   "font loads slowly",
   "invisible text loading",
   "self host fonts"
+ ],
+ "localize-roblox-games": [
+  "translate roblox game",
+  "roblox localization",
+  "roblox multiple languages",
+  "roblox translator"
  ],
  "lock-formula-cells-in-shared-excel-workbooks": [
   "lock cells excel",
@@ -2774,6 +2970,13 @@
   "track usage",
   "activation metric"
  ],
+ "measure-roblox-game-analytics": [
+  "roblox analytics",
+  "roblox retention",
+  "roblox funnel events",
+  "roblox a b test",
+  "roblox players dropping"
+ ],
  "meet-color-contrast-requirements": [
   "text contrast",
   "wcag contrast",
@@ -2808,6 +3011,13 @@
   "panel discussion",
   "moderate q and a",
   "fireside chat"
+ ],
+ "moderate-roblox-games": [
+  "roblox text filter",
+  "roblox ban system",
+  "roblox admin commands",
+  "roblox chat rules",
+  "roblox filter pet name"
  ],
  "monetize-roblox-experiences": [
   "sell game pass",
@@ -3221,6 +3431,12 @@
   "outdoor light photo",
   "golden hour",
   "window light"
+ ],
+ "plan-roblox-liveops-updates": [
+  "roblox update plan",
+  "roblox halloween event",
+  "roblox limited time event",
+  "roblox live ops"
  ],
  "plan-sabbatical-or-unpaid-career-break-finances": [
   "fund a sabbatical",
@@ -3665,6 +3881,13 @@
   "prune rosemary",
   "cut currant bush",
   "raspberry canes"
+ ],
+ "publish-and-promote-roblox-games": [
+  "publish roblox game",
+  "roblox thumbnail and icon",
+  "get more roblox players",
+  "roblox ads",
+  "roblox algorithm"
  ],
  "publish-dns-caa-records-to-restrict-certificate-issuers": [
   "caa record",
@@ -4611,6 +4834,12 @@
   "coat button fell off",
   "ripped seam"
  ],
+ "share-roblox-state-across-servers": [
+  "roblox global leaderboard",
+  "roblox memorystore",
+  "roblox messagingservice",
+  "roblox cross server"
+ ],
  "sharpen-and-hone-kitchen-knives-on-a-whetstone": [
   "sharpen kitchen knife",
   "dull knife",
@@ -4917,11 +5146,25 @@
   "pop filter",
   "de-esser"
  ],
+ "teleport-roblox-players-between-places": [
+  "roblox teleport to place",
+  "roblox reserved server",
+  "roblox matchmaking",
+  "roblox dungeon server",
+  "roblox teleportasync"
+ ],
  "temper-couverture-chocolate-reliably": [
   "temper chocolate",
   "chocolate white streaks",
   "pralines",
   "couverture"
+ ],
+ "test-and-debug-roblox-games": [
+  "roblox script not working",
+  "roblox bug multiplayer",
+  "roblox debug",
+  "roblox works in studio only",
+  "roblox test with clients"
  ],
  "test-and-maintain-smoke-and-carbon-monoxide-detectors": [
   "smoke detector chirping",
@@ -5158,6 +5401,12 @@
  ],
  "use-redis-streams-as-a-work-queue": [
   "redis queue loses jobs"
+ ],
+ "use-roblox-server-authority": [
+  "roblox server authority",
+  "roblox client prediction",
+  "roblox rollback",
+  "roblox bindtosimulation"
  ],
  "use-spreadsheet-data-validation": [
   "allow only certain values excel",

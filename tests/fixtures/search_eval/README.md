@@ -29,7 +29,7 @@ What to keep in mind when reading the numbers:
 
 - The `library-*`, `tasks-de-*` and `short-*` questions were written by the author of the search changes of December 2026. The
   person who phrases a question like this knows the library, so real questions will do somewhat worse.
-- The library grew from 80 to 1,182 skills. Questions of the "no skill" sets that a new skill answers were
+- The library grew from 80 to 1,219 skills. Questions of the "no skill" sets that a new skill answers were
   taken out (48 in all) and, where the answer is clear, moved to `devset-answered` (22).
 - A skill that covers the same task as the expected one counts as right (`src/poneglyph/data/overlaps.json`).
 
