@@ -2,7 +2,7 @@
 name: prevent-mass-assignment
 description: "Stop request JSON/form parameters from writing privileged or server-owned fields on create/update (mass assignment / autobinding / over-posting / CWE-915, OWASP API3 BOPLA write side): never bind req.body onto domain entities; use DTOs or per-action allowlists (create vs update differ); prefer allowlists over denylists because a new sensitive column stays writable under a block-list; reject unknown keys when probing must be visible; keep role, is_admin, balance, owner_id, tenant_id, verified and foreign keys server-assigned; nest allow trees so nested owner/user_id rebinds fail; prove with probes that is_admin and foreign-key reassignment never stick — measured in a Python lab (11/11) covering naive merge escalate, denylist miss on new money field, allowlist/DTO block, create-vs-update permits, reject-unknown, nested owner rebind, and Homakov-shaped user_id reassignment."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "mass-assignment, autobinding, auto-binding, over-posting, overposting, cwe-915, bopla, broken-object-property-level-authorization, owasp-api3, dto, data-transfer-object, allowlist, denylist, strong-parameters, strong-params, attr-accessible, fillable, guarded, permitted-params, bindable-fields, update-attributes, is-admin, privilege-escalation, foreign-key-rebind, nested-binding, reject-unknown, schema-validation, spring-initbinder, rails-params-permit, laravel-fillable, django-serializer-fields, jackson-fail-on-unknown, pydantic-extra-forbid"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Rails/Django/Spring API updates User from the full request body. A pen test set is_admin=true and reassigned owner_id on a nested profile. Inventory every create/update binder, replace entity binding with DTOs or per-action allowlists, make unknown keys fail closed on sensitive routes, keep role/balance/foreign keys server-owned, and add regression probes for privilege and ownership fields."
@@ -85,12 +85,12 @@ child of CWE-915 but a different mechanism). Unsafe
   answers *which row*; mass-assignment controls answer *which columns*.
   Run both. GraphQL input types and batch updates need the same
   per-field rules as REST.
-- Measured lab (Python 3.13 stdlib, `labs/ma-lab`): eleven checks
-  passed — naive `is_admin` escalate, denylist miss on money field,
-  allowlist blocks privilege/money, create drops `role`, reject-unknown
-  flags and accepts clean bodies, nested owner rebind + allow-tree fix,
-  flat `user_id` rebind + allowlist fix, server-owned fields intact after
-  safe update.
+- Measured lab (Python 3.13 stdlib, the author's own, files not included):
+  eleven checks passed — naive `is_admin` escalate, denylist miss on money
+  field, allowlist blocks privilege/money, create drops `role`, reject-unknown
+  flags and accepts clean bodies, nested owner rebind + allow-tree fix, flat
+  `user_id` rebind + allowlist fix, server-owned fields intact after safe
+  update.
 
 ## Method
 

@@ -106,7 +106,7 @@ Lab 20: static fallback while Open adds zero dependency calls.
 6. **Probe storm:** 5 instances × same wait → 5 simultaneous Half-Open permits
    (case 19).
 
-## Lab map (`labs/cb-lab`, 20/20)
+## Lab map (the author's own lab, 20/20, files not included)
 
 | # | Claim |
 | --- | --- |

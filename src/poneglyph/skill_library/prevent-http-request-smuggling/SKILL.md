@@ -2,7 +2,7 @@
 name: prevent-http-request-smuggling
 description: "Stop HTTP request smuggling / desync (CWE-444) when front-end and back-end disagree on where one request ends on a reused connection: reject or normalize dual Content-Length + Transfer-Encoding (RFC 9112 §6.1/§6.3 TE overrides CL and ought to be an error; MUST close after dual-header handling); treat TE obfuscation and duplicate TE as hostile; prefer HTTP/2 end-to-end and strip/regenerate length metadata on any H2→H1 downgrade (H2.CL / H2.TE); never assume methods have no body (CL.0 / client-side desync); disable or strictly limit back-end connection reuse when normalization is incomplete; proven with a Python framing lab where CL.TE leaves SMUGGLED as back-end leftover, TE.CL and TE.TE dual-header disagree on boundaries, and reject-both+close clears leftover."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "http-request-smuggling, request-smuggling, http-desync, desync, cwe-444, cl-te, te-cl, te-te, h2-cl, h2-te, http2-downgrade, transfer-encoding, content-length, chunked, rfc-9112, connection-reuse, request-tunnelling, cl0, client-side-desync, portswigger, kettle, reverse-proxy, load-balancer, http-parser"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our edge speaks HTTP/2 to clients and downgrades to HTTP/1.1 keep-alive pools toward app servers. A bounty showed a dual Content-Length + Transfer-Encoding request desyncing the proxy from the origin so a smuggled prefix hit another user's request. Inventory every hop's framing rules, reject ambiguous dual-header and obfuscated TE messages with connection close, prefer HTTP/2 end-to-end or regenerate CL/TE on downgrade, and add regression probes for CL.TE, TE.CL, TE.TE, and H2 downgrade gadgets against the real chain."
@@ -70,10 +70,11 @@ real chain (or a faithful lab).
   (see also cache-poisoning research), capture or rewrite other users'
   requests/responses, hijack sessions, or reach internal routes. Closing the
   desync class removes a whole exploit tree; patching one gadget does not.
-- Measured framing lab (Python 3.13 stdlib, `labs/smuggle-lab`): five
-  checks passed — CL.TE leftover `SMUGGLED`, TE.CL leftover starts `SMUGGLED`,
-  reject-both+close clears leftover, TE.TE dual-header leftovers disagree,
-  connection-reuse concatenates leftover onto the next request start line.
+- Measured framing lab (Python 3.13 stdlib, the author's own, files not
+  included): five checks passed — CL.TE leftover `SMUGGLED`, TE.CL leftover
+  starts `SMUGGLED`, reject-both+close clears leftover, TE.TE dual-header
+  leftovers disagree, connection-reuse concatenates leftover onto the next
+  request start line.
 
 ## Method
 

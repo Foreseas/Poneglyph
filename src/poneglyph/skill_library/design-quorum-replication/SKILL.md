@@ -2,7 +2,7 @@
 name: design-quorum-replication
 description: "Configure and reason about leaderless (Dynamo-style) quorum replication in Cassandra, ScyllaDB, Riak, Voldemort or a custom store: choose N, R and W from the overlap rule R + W > N (exhaustively true for N <= 7 in the lab) and the availability it costs (p=0.99: W=1 0.999999, W=2 0.999702, W=3 0.970299), quantify partial-quorum staleness with PBS (p_stale = C(N-W,R)/C(N,R): N=3 R=W=1 gives 2/3, k-staleness p^k, t-visibility), know why strict quorums are still not linearizable (in-flight or failed writes are not rolled back; blocking read repair restores monotonic quorum reads), why sloppy quorums and hinted handoff break overlap, why last-write-wins silently drops concurrent and clock-skewed writes (Jepsen: 71% loss on a healthy Riak cluster, 28% in Cassandra) and when version vectors, dotted version vectors, siblings, CRDT merges or hybrid logical clocks fix it, and how read repair, hints, Merkle-tree anti-entropy and tombstone gc_grace keep replicas converged without resurrecting deletes. Python lab 28/28."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "quorum-replication, quorum, quorums, leaderless-replication, dynamo-style, dynamo, amazon-dynamo-paper, n-r-w, r-plus-w-greater-than-n, R+W>N, replication-factor, consistency-level, tunable-consistency, cassandra-consistency-level, QUORUM, LOCAL_QUORUM, EACH_QUORUM, LOCAL_ONE, ONE, ALL, ANY, scylladb, riak, riak-kv, voldemort, n_val, pr-pw, primary-read, primary-write, dw, notfound_ok, strict-quorum, partial-quorum, sloppy-quorum, hinted-handoff, hints, max_hint_window, fallback-vnode, preference-list, read-repair, blocking-read-repair, monotonic-quorum-reads, write-back, abd, anti-entropy, merkle-tree, nodetool-repair, incremental-repair, tombstone, gc_grace_seconds, zombie-data, resurrected-deletes, pbs, probabilistically-bounded-staleness, k-staleness, t-visibility, wars-model, stale-read, eventual-consistency, last-write-wins, lww, lww-register, timestamp-conflict, clock-skew, write-timestamp, lost-update, silent-data-loss, concurrent-writes, version-vector, vector-clock, vclock, dotted-version-vector, dvv, dvvset, causal-context, siblings, allow_mult, sibling-explosion, semantic-reconciliation, shopping-cart-merge, crdt, or-set, g-set, hybrid-logical-clock, hlc, lamport-clock, causality, happens-before, failed-write-partially-applied, write-timeout, jepsen"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Cassandra cluster (RF=3 in each of two DCs) stores user carts; services write at LOCAL_ONE with server-side timestamps, read at LOCAL_QUORUM, and users report items vanishing after adds from two devices, deleted items coming back after a node was down for two weeks, and stale carts right after a DC failover. Explain which quorum, conflict-resolution and repair mechanisms cause each symptom, choose consistency levels and a conflict strategy, and specify tests that would have caught the data loss."
@@ -176,16 +176,16 @@ them.
   never bring back a node that was down longer than that without wiping it,
   and use `only_purge_repaired_tombstones` where available.
 
-- **Measured lab (Python stdlib, `labs/qr-lab`): 28/28** — overlap
-  exhaustive, majority/tolerance table, multi-DC LOCAL_QUORUM miss,
-  availability by W, PBS closed form + Monte Carlo, k-staleness, WARS
-  t-visibility, non-monotonic strict quorum, blocking read repair over all
-  schedules, failed write not rolled back, LWW lost update / skew / minority
-  overwrite / tie-break mix, HLC causal order, Dynamo vector-clock example,
-  truncation false conflict, VV-merge vs DVV, sibling union, cart delete
-  resurrection vs OR-set, sloppy quorum miss and handoff, strict quorum
-  partial apply, expired hints, hint replay math, Merkle diff cost,
-  tombstone zombie.
+- **Measured lab (Python stdlib, the author's own, files not included):
+  28/28** — overlap exhaustive, majority/tolerance table, multi-DC
+  LOCAL_QUORUM miss, availability by W, PBS closed form + Monte Carlo,
+  k-staleness, WARS t-visibility, non-monotonic strict quorum, blocking read
+  repair over all schedules, failed write not rolled back, LWW lost update /
+  skew / minority overwrite / tie-break mix, HLC causal order, Dynamo
+  vector-clock example, truncation false conflict, VV-merge vs DVV, sibling
+  union, cart delete resurrection vs OR-set, sloppy quorum miss and handoff,
+  strict quorum partial apply, expired hints, hint replay math, Merkle diff
+  cost, tombstone zombie.
 
 ## Method
 

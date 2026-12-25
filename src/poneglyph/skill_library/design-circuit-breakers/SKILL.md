@@ -2,7 +2,7 @@
 name: design-circuit-breakers
 description: "Stop cascading failure with a per-dependency finite-state circuit breaker (Closed/Open/Half-Open): trip on failure-rate and/or slow-call-rate over a count- or time-based sliding window once minimumNumberOfCalls is met; Open fail-fast short-circuits; after waitDurationInOpenState admit only permittedNumberOfCallsInHalfOpenState probes then Close or re-Open; classify recordExceptions vs ignoreExceptions (transport/5xx/timeouts trip; business/4xx do not); one breaker per dependency (bulkheads adjacent); never retry through Open (retry budgets in design-backoff-and-timeouts); prefer safe static/cached/secondary fallbacks; watch multi-instance Half-Open probe storms; emit state transitions and short-circuit counts. Prove with a Python lab (20/20): naive hammering, closed→open, open fail-fast, half-open close/re-open/probe limits, slow-call trip, ignored business errors, retry-through-open vs stop-on-open, per-dependency isolation, multi-instance probe storm."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "circuit-breaker, circuitbreakers, hystrix, resilience4j, cascading-failure, fail-fast, short-circuit, half-open, closed-open-half-open, failure-rate, failure-rate-threshold, slow-call-rate, slowCallRateThreshold, waitDurationInOpenState, permittedNumberOfCallsInHalfOpenState, recordExceptions, ignoreExceptions, bulkhead-adjacent, fallback, probe-storm, release-it, nygard, fowler-circuit-breaker, resilience, dependency-isolation"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Payments is timing out; our checkout keeps calling it (and retrying) until thread pools saturate and unrelated APIs die. Add a per-dependency circuit breaker that fails fast when open, probes carefully in half-open, ignores 4xx business errors, and stops retries when short-circuited."
@@ -101,11 +101,12 @@ in-flight caps; this skill only mentions them as the companion isolator. SLO bur
   breakers when fail-fast isolation is required; always exercise Open and
   Half-Open in CI (this lab) and alert on state transitions (Fowler:
   monitoring is a first-class reason breakers exist). Lab 18.
-- **Measured lab (Python 3.13.5, `labs/cb-lab`): 20/20** — naive hammer,
-  min-calls gate, closed→open, open fail-fast, threshold math, half-open
-  close/re-open/probe limit, slow-call trip, ignore business errors,
-  retry-through-open vs stop-on-open, per-dependency isolation, observability,
-  multi-instance probe storm, static fallback. Details in references.
+- **Measured lab (Python 3.13.5, the author's own, files not included):
+  20/20** — naive hammer, min-calls gate, closed→open, open fail-fast,
+  threshold math, half-open close/re-open/probe limit, slow-call trip, ignore
+  business errors, retry-through-open vs stop-on-open, per-dependency
+  isolation, observability, multi-instance probe storm, static fallback.
+  Details in references.
 
 ## Method
 
@@ -210,5 +211,5 @@ short-circuits.
 - Amazon Builders' Library: Timeouts, retries, and backoff with jitter
   (modal-behavior caution vs retry budgets) —
   https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
-- Local measurements, October 2026: Python 3.13.5 lab `labs/cb-lab`
-  (20/20); details in references.
+- Local measurements, October 2026: the author's Python 3.13.5 lab
+  (20/20, files not included); details in references.

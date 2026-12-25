@@ -78,10 +78,10 @@ them; do not merge knobs.
   after a successful update (AIP-154); request_id **replays success** so the
   client that never saw the first response gets OK. Use both when freshness
   and retry-safety both matter.
-- **Measured lab (Python 3.13.5, `labs/ik-lab`): 19/19** — execute,
-  replay, mismatch, TTL, concurrent 409, scope, missing/optional, GET/DELETE,
-  error replay, exception unlock, in-progress reclaim, entropy, fingerprint,
-  concurrent single side-effect, multi-replay.
+- **Measured lab (Python 3.13.5, the author's own, files not included):
+  19/19** — execute, replay, mismatch, TTL, concurrent 409, scope,
+  missing/optional, GET/DELETE, error replay, exception unlock, in-progress
+  reclaim, entropy, fingerprint, concurrent single side-effect, multi-replay.
 
 ## Reclaiming claims, uncertain outcomes and expiry (engineering rules)
 

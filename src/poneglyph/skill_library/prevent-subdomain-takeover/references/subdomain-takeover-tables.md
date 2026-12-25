@@ -4,7 +4,8 @@ Reference data for prevent-subdomain-takeover. Fingerprint strings and status
 labels are quoted from EdOverflow can-i-take-over-xyz (README table /
 `fingerprints.json`) at time of writing; re-check the linked issue before
 treating a service as claimable. Lab numbers refer to
-`labs/sto-lab/lab.py` (Python 3, 24/24 passing).
+the author's own Python 3 script (24/24 passing), which is not part of this
+library.
 
 ## Fingerprint status matrix (selected engines)
 
@@ -98,4 +99,4 @@ Full table: https://github.com/EdOverflow/can-i-take-over-xyz
 
 ## Lab results
 
-`labs/sto-lab/lab.py`: 24/24 PASS (dangling-record classifier over sample zone + fingerprint table, NS/A-record paths, deprovision window, asuid/GitHub verify gates, wildcard-trust blast radius).
+24/24 PASS (dangling-record classifier over sample zone + fingerprint table, NS/A-record paths, deprovision window, asuid/GitHub verify gates, wildcard-trust blast radius).

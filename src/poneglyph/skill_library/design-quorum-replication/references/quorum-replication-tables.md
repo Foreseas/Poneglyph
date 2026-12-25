@@ -147,5 +147,5 @@ trees → 1 comparison.
 
 ## Lab
 
-Python stdlib package under `labs/qr-lab` (`quorum.py`,
-`test_quorum.py`): 28 tests; run `python3 -m unittest -v test_quorum`.
+The author's own Python package (standard library only), 28 tests. The files are
+not part of this library.

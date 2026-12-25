@@ -19,7 +19,7 @@ Toy binders apply a JSON body to a user/key dict. Baseline user: `is_admin=False
 | Same with allowlist `{key}` | allowlist | **user_id stays 7** |
 | Attack body after allowlist update | allowlist | all server-owned fields match baseline |
 
-Lab runner: `labs/ma-lab/lab.py` (Python 3.13.5) — `11 passed, 0 failed`.
+Lab: the author's own script (Python 3.13.5, not part of this library) — `11 passed, 0 failed`.
 
 ## Control sketch
 

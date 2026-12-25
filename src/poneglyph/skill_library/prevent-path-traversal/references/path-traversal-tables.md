@@ -2,7 +2,7 @@
 
 ## Lab probes (Python 3.13.5)
 
-Runner: `labs/pt-lab/lab.py` — **20/20 passed**.
+The author's own script, not part of this library: **20/20 passed**.
 
 | # | Probe | Mechanism under test | Result |
 | --- | --- | --- | --- |

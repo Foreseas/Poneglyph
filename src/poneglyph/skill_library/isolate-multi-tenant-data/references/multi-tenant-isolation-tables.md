@@ -5,7 +5,8 @@ PostgreSQL (silo/bridge/pool, RLS recommendations, data access patterns),
 the PostgreSQL 18 manual (Row Security Policies, CREATE POLICY,
 `set_config`/`current_setting`), and PgBouncer pooling-mode docs. "Lab"
 marks checks measured on PostgreSQL 17.11 (`lab_pg.py`, 54/54) or in the
-pure-Python simulation (`lab_sim.py`, 26/26), October 2026.
+pure-Python simulation (`lab_sim.py`, 26/26), October 2026. Both are the
+author's own scripts and not part of this library.
 
 ## Ownership vs sibling skills
 

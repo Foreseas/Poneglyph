@@ -3,7 +3,7 @@
 Companion to `design-graceful-shutdown-and-health-checks`. Numbers follow
 Kubernetes Pod lifecycle / probes, Google SRE process vs service health,
 AWS ELB deregistration delay, RFC 9113 GOAWAY, and Envoy drain behaviour.
-"Lab n" maps to checks in `labs/gs-lab/lab_graceful_shutdown.py` (36/36).
+"Lab n" maps to the author's own checks (36/36, files not included).
 
 ## Ownership vs sibling skills
 

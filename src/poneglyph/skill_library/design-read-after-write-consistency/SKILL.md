@@ -2,7 +2,7 @@
 name: design-read-after-write-consistency
 description: "Give a client session read-your-writes and related session guarantees over asynchronous replicas and caches: map which reads need Terry's Read-Your-Writes, Monotonic Reads, Writes-Follow-Reads or Monotonic Writes; carry a causal token (LSN, GTID, Cosmos session token, version); choose sticky-primary windows, WAIT FOR / WAIT_FOR_EXECUTED_GTID_SET, DynamoDB ConsistentRead, Aurora aurora_replica_read_consistency, or Cosmos Session; avoid cache-then-replica re-poisoning; treat async failover RPO>0 as acknowledged-write loss; fall back to primary on wait timeout. Python lab 25/25."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "read-after-write, read-your-writes, ryw, replica-lag, replication-lag, session-guarantees, session-consistency, monotonic-reads, monotonic-writes, writes-follow-reads, causal-consistency, causal-token, consistency-token, lsn, gtid, pg_current_wal_lsn, pg_last_wal_replay_lsn, wait-for-lsn, WAIT_FOR_EXECUTED_GTID_SET, sticky-primary, sticky-session, read-from-primary, aurora-replica-lag, aurora_replica_read_consistency, dynamodb-consistent-read, ConsistentRead, cosmos-session, session-token, bounded-staleness, consistent-prefix, eventual-consistency, async-replication, failover-rpo, acknowledged-write-loss, cache-aside-replica, version-vector"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "After a user saves their profile we route the next GET to a read replica and they still see the old name for a few seconds; under load some users also see a newer feed then an older one when the proxy round-robins replicas. Design session routing so each user always reads their own writes, successive reads never go backwards, waits have a timeout that falls back to the primary, and a lagging replica cannot refill the cache with a stale row after invalidation."
@@ -109,11 +109,11 @@ linearizable store; it layers session guarantees on weakly consistent replicas.
   of tokens (lab). Round-robin across replicas without a token is a monotonic-
   reads bug even when each replica is internally consistent.
 
-- **Measured lab (Python, `labs/ryw-lab`): 25/25** — RYW miss under lag,
-  sticky primary, LSN wait + timeout fallback, causal token, monotonic-read
-  hop, cache re-poison + marker, async failover loss, Cosmos-style shared
-  token, Dynamo eventual vs strong, lag arithmetic, sticky expiry, GSI
-  staleness, pin vs round-robin.
+- **Measured lab (Python, the author's own, files not included): 25/25** — RYW
+  miss under lag, sticky primary, LSN wait + timeout fallback, causal token,
+  monotonic-read hop, cache re-poison + marker, async failover loss,
+  Cosmos-style shared token, Dynamo eventual vs strong, lag arithmetic, sticky
+  expiry, GSI staleness, pin vs round-robin.
 
 ## Method
 

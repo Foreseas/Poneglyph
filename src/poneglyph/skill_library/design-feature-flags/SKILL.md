@@ -2,7 +2,7 @@
 name: design-feature-flags
 description: "Design feature flags and kill switches that stay safe when the flag service fails and do not rot: pick the category (release, experiment, ops, permission), decouple toggle points from the router, evaluate locally with safe in-code defaults, bucket users with stable salted hashes, and remove flags on a schedule. Use when adding a flag or kill switch, choosing a flag platform or OpenFeature, debugging users flipping between variants, or removing stale flags. Gives the traps models usually miss: the default that applies when the service is down, inverted kill-switch naming, one hash reused across flags correlating cohorts, unreleased features leaking through client-side flags, cached mobile flags that cannot kill instantly, and testing both paths without a combinatorial explosion."
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   tags: "feature-flag, feature-flags, feature-toggle, feature-toggles, kill-switch, ops-toggle, release-toggle, experiment-toggle, permissioning-toggle, permission-toggle, toggle-router, toggle-point, sticky-hash, sticky-hashing, percentage-flag, flag-debt, flag-lifecycle, unleash, launchdarkly, fowler-feature-toggles, runtime-control, local-evaluation, availability-over-consistency, champagne-brunch, dark-launch-flag, openfeature, kill-switch, sticky-bucketing, flag-debt, client-side-flags"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Checkout recommendations sometimes melt the homepage under load; add a kill switch that defaults to recommendations ON, flips OFF when enabled, keeps serving if the flag service is unreachable, and uses a sticky hash for a staged percentage enable—without rewriting our canary promote/hold math."

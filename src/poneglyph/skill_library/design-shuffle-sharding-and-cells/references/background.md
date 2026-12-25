@@ -115,13 +115,14 @@ covers. Poison messages on queues are `design-dead-letter-and-poison-messages`.
   it by setting Envoy edge weights to 0 within minutes, undraining in 1% steps,
   using a mechanism that does not depend on the drained AZ (lab 28).
 
-- **Measured lab (Python, `labs/ssc-lab`): 30/30** — 28 pairs and 1/28
-  impact, 730 billion Route 53 shards, Mimir overlap PMF, APF table reproduced
-  (5 rows), hand-size trade-off, dealer distinctness/entropy limit, hash-mod
-  reshuffle vs HRW ≤1 change, bounded-overlap search, zone-aware shards, retry
-  inside shard vs fallback-to-any, identity flooding, whole-fleet deploy, cell
-  share, modulo vs HRW churn, override, static stability, migration catch-up,
-  whale split, shrink lookback, drain weights, recursive shards.
+- **Measured lab (Python, the author's own, files not included): 30/30** — 28
+  pairs and 1/28 impact, 730 billion Route 53 shards, Mimir overlap PMF, APF
+  table reproduced (5 rows), hand-size trade-off, dealer distinctness/entropy
+  limit, hash-mod reshuffle vs HRW ≤1 change, bounded-overlap search,
+  zone-aware shards, retry inside shard vs fallback-to-any, identity flooding,
+  whole-fleet deploy, cell share, modulo vs HRW churn, override, static
+  stability, migration catch-up, whale split, shrink lookback, drain weights,
+  recursive shards.
 
 ## Method
 

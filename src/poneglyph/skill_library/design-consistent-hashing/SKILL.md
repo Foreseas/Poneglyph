@@ -2,7 +2,7 @@
 name: design-consistent-hashing
 description: "Choose a key-to-node placement so resizing a pool of shards, memcached nodes, or L4 backends moves ~1/N of keys instead of the ~N/(N+1) that hash-mod-N reshuffles. Covers the Karger hash ring with virtual nodes (per-node share std/mean ≈ 1/sqrt(vnodes): ~100% at 1, ~10% at 100, ~3% at 1000), rendezvous / highest-random-weight hashing (O(N) per lookup, weighted score -w/ln(u)), Lamping-Veach jump consistent hash (no memory, < ln(n)+1 steps, buckets numbered 0..n-1 so only the last one can be removed), consistent hashing with bounded loads (cap ceil(c*m/n), HAProxy hash-balance-factor, Vimeo c=1.25), Maglev lookup tables (near-perfect balance, slightly more than minimal disruption), Dynamo preference lists of distinct physical nodes, weighted nodes, hot keys, client membership disagreement, and process-seeded hashes. Not entry staleness, lock leases, or admission throttling. Python lab 21/21."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "consistent-hashing, hash-ring, ring-hashing, virtual-nodes, vnodes, rendezvous-hashing, highest-random-weight, HRW, jump-consistent-hash, jump-hash, maglev-hashing, bounded-loads, hash-balance-factor, ketama, shard-placement, key-remapping, modulo-hashing, hash-mod-n, resharding, rebalancing, partitioning, token-ring, num_tokens, preference-list, sticky-routing, weighted-nodes, hot-key, Karger, lamping-veach, Dynamo"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Adding an 11th memcached node with hash(key) % N invalidated ~90% of cached keys; replace it with a placement that moves only ~1/11 of keys, keeps per-node load within ~10%, supports weighted nodes, and prove key movement and balance in a test."
@@ -101,10 +101,11 @@ during a reshard (dual-write, backfill, cut-over) borrows from
   buckets across 5 seeds); Java `String.hashCode` is poorly mixed. Use a specified hash
   (xxHash, Murmur3, SipHash with a fixed key, MD5 for Ketama compatibility) and
   pin the exact byte encoding of keys and node ids across all clients.
-- **Measured lab (Python 3.13.5, numpy, `labs/ch-lab`): 21/21** — mod-N
-  reshuffle, ring add/remove, vnode variance, HRW and weighted HRW, jump
-  correctness / removal cost, bounded loads, Maglev balance and disruption,
-  hot key, replica distinctness, membership disagreement, unstable hashes.
+- **Measured lab (Python 3.13.5, numpy, the author's own, files not included):
+  21/21** — mod-N reshuffle, ring add/remove, vnode variance, HRW and weighted
+  HRW, jump correctness / removal cost, bounded loads, Maglev balance and
+  disruption, hot key, replica distinctness, membership disagreement, unstable
+  hashes.
 
 ## Method
 

@@ -2,7 +2,7 @@
 name: design-backpressure-and-bounded-queues
 description: "Keep producer-consumer pipelines stable with flow control and bounded queues: size depth from Little's Law (L=λW) and latency budget (max_depth≈service_rate×target_latency); respect the utilisation knee W≈S/(1−ρ) so queues explode near ρ→1; prefer demand signaling (Reactive Streams request(n)), credit windows (TCP rwnd / HTTP/2 WINDOW_UPDATE), or blocking bounded channels over unbounded buffers; under standing queues use CoDel-style queue-time deadlines and adaptive LIFO (Facebook Fail at Scale); adapt in-flight limits from RTT gradient like Netflix VegasLimit (queue_use=limit×(1−minRTT/sampleRTT)). Distinct from per-client RPS/priority shedding (design-rate-limits) and per-dependency isolation pools (design-bulkheads): this skill owns queue sizing, demand/credit backpressure, and queue-delay management between producer and consumer. Prove with a Python lab: Little's Law, knee growth, bounded reject vs unbounded doom, demand gate, Vegas adjust, CoDel timeout, adaptive LIFO, credit window."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "backpressure, bounded-queues, bounded-queue, little's-law, littles-law, utilisation-knee, utilization-knee, queueing-theory, queue-depth, queue-time-deadline, reactive-streams, request(n), demand-signaling, flow-control, tcp-window, http-2-window_update, CoDel, controlled-delay, adaptive-lifo, netflix-concurrency-limits, VegasLimit, AIMD, standing-queue, bufferbloat, producer-consumer, bounded-channel"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our worker queue grew to tens of thousands under a sustained producer spike; callers timed out on work that had already waited longer than the SLA. Bound the queue from the latency budget, signal demand or reject when full, apply CoDel-style queue-time deadlines with adaptive LIFO under load, and keep p99 wait bounded."
@@ -81,7 +81,7 @@ Combine them; do not merge knobs.
   drop — TCP Vegas congestion control applied to RPC concurrency. This is
   **flow control / adaptive window**, not a token-bucket RPS quota (that
   stays with `design-rate-limits`). Lab 14.
-- **Measured lab (Python 3, `labs/bp-lab`): **27/27**** — Little's Law, knee, bound vs unbounded, demand gate, credit window, CoDel, adaptive LIFO, Vegas adjust.
+- **Measured lab (Python 3, the author's own, files not included): 27/27** — Little's Law, knee, bound vs unbounded, demand gate, credit window, CoDel, adaptive LIFO, Vegas adjust.
 
 ## Method
 

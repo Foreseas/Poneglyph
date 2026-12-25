@@ -2,7 +2,7 @@
 name: design-idempotency-keys
 description: "Make non-idempotent writes (POST/PATCH create, charge, capture) safe to retry when a client times out and retries: the client mints and persists one high-entropy Idempotency-Key per logical action, the server stores a tenant-scoped record with payload fingerprint and IN_PROGRESS lease and replays the saved response, rejects key reuse with a different payload (422) and concurrent duplicates (409), reclaims expired claims only with a fencing token so two executions cannot run at once, marks uncertain payment outcomes UNKNOWN and reconciles with the provider before retrying, and keeps key expiry consistent with any permanent uniqueness constraint."
 metadata:
-  version: "1.0.5"
+  version: "1.0.6"
   tags: "idempotency, idempotency-key, Idempotency-Key, request-id, request_id, AIP-155, stripe-idempotency, adyen-idempotency, shopify-idempotency, aws-powertools-idempotency, idempotent-requests, request-dedup, dedup-store, response-replay, payload-fingerprint, in-progress-lock, idempotency-ttl, key-scope, composite-key, uuid4-idempotency, http-409-idempotency, http-422-idempotency, idempotency-error, retry-safe-post, exactly-once-adjacent, at-least-once-client, payment-idempotency, ietf-idempotency-key-header"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Checkout POSTs /charges; clients retry on timeout and we double-charge. Add Idempotency-Key handling with scoped dedup store, payload fingerprint, 24h response replay, 409 while in flight, and 422 on key reuse with different body."

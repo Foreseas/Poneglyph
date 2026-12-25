@@ -73,4 +73,4 @@ writing lag/failover tests.
 
 ## Lab
 
-Python package under `labs/ryw-lab` (`replica.py`, `test_ryw.py`): 25 tests covering RYW miss, sticky, LSN wait + timeout, token, monotonic hop, cache re-poison + marker, async failover, shared session token, Dynamo-style eventual vs strong, lag math, sticky expiry, GSI staleness, round-robin vs pin.
+The author's own Python package (files not included): 25 tests covering RYW miss, sticky, LSN wait + timeout, token, monotonic hop, cache re-poison + marker, async failover, shared session token, Dynamo-style eventual vs strong, lag math, sticky expiry, GSI staleness, round-robin vs pin.

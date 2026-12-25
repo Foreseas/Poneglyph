@@ -2,9 +2,10 @@
 
 Reference data for prevent-clickjacking. Header semantics follow the WHATWG
 HTML Standard (X-Frame-Options processing model) and W3C CSP Level 3
-(`frame-ancestors`). Lab numbers refer to `labs/cj-lab/lab.js`
-(Playwright driving Google Chrome 155 headless, hostnames `victim.test`,
-`a.victim.test` and `evil.test` mapped to 127.0.0.1; 31/31 passing).
+(`frame-ancestors`). Lab numbers refer to the author's own script, which is not
+part of this library (Playwright driving Google Chrome 155 headless, hostnames
+`victim.test`, `a.victim.test` and `evil.test` mapped to 127.0.0.1; 31/31
+passing).
 
 ## Header decision matrix
 

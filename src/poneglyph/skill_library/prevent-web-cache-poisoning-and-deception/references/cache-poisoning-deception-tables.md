@@ -14,7 +14,7 @@ Toy shared cache + origin pairs. Status is the cache's decision on that request.
 | 6 | Exact-path origin | Only path `== /account` returns account JSON | `/account/attack.css` → 404; no secret for victim or attacker |
 | 7 | Key normalization collision | Cache resolves `..` in key; origin does not and reflects raw path on 404 | Poison `GET /evil/../home` stores `missing:...`; `GET /home` → `HIT` of poison, not `HOME_OK` |
 
-Lab runner: `labs/wcp-lab/lab.py` (Python 3.13.5) — `all_checks=7 passed=7`.
+Lab: the author's own script (Python 3.13.5, not part of this library) — `all_checks=7 passed=7`.
 
 ## Poisoning vs deception vs neighboring skills
 

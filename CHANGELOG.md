@@ -77,6 +77,7 @@
   - `enforce-object-level-authorization`: which PostgreSQL releases fix the row security gaps of November 2026;
   - `review-code-for-security-flaws` and `prevent-os-command-injection`: OWASP Top 10 of 2025 and CWE Top 25 of 2026.
 - `prevent-cross-site-scripting`, `prevent-timing-side-channels` and `write-crash-safe-files` are more precise in a few places.
+- 22 skills named test files of their author that were never part of the library (`labs/...`). They now say that these files are not included.
 - `export-csv-safely` and `prevent-csv-formula-injection-when-exporting-user-generated-data`: the check for formulas looks at the first visible
   character. Before, `   =1+2` with leading spaces passed. New: XlsxWriter also writes formulas from strings, and LibreOffice evaluates them
   when it converts a CSV file on a server.

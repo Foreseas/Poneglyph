@@ -71,9 +71,9 @@ skill.
 - **Not static config.** DB credentials, ports, CORS allowlists are
   configuration systems (long-lived, startup); flags are short-lived runtime
   control (Unleash §2 table). Lab 15.
-- **Measured lab (Python, `labs/ff-lab`): ≥12 tests** — sticky
-  buckets, inverted kill switch, service-down default, decision decoupling,
-  missing-flag policy, percentage band, salt reshuffle.
+- **Measured lab (Python, the author's own, files not included): ≥12 tests** —
+  sticky buckets, inverted kill switch, service-down default, decision
+  decoupling, missing-flag policy, percentage band, salt reshuffle.
 
 ## Method
 
@@ -154,4 +154,5 @@ lifecycle, and “not a flag” table: `references/feature-flag-tables.md`.
   https://www.getunleash.io/blog/how-should-i-implement-a-kill-switch-for-a-critical-production-feature
 - LaunchDarkly: Kill switches, progressive rollouts, and user targeting —
   https://launchdarkly.com/blog/kill-switches-progressive-rollouts-user-targeting/
-- Local measurements, October 2026: Python lab `labs/ff-lab`
+- Local measurements, October 2026: the author's Python lab (files
+  not included)

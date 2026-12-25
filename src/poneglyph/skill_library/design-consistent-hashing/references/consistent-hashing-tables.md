@@ -4,7 +4,7 @@ Companion to `design-consistent-hashing`. Numbers follow Karger et al. (STOC
 1997), Thaler & Ravishankar (HRW), Lamping & Veach (jump consistent hash,
 2014), Mirrokni / Thorup / Zadimoghaddam (bounded loads, 2016), Eisenbud et al.
 (Maglev, NSDI 2016) and DeCandia et al. (Dynamo, SOSP 2007). "Lab n" refers to
-the Python lab (`labs/ch-lab/lab.py`, 21/21 checks).
+the author's Python lab (21/21 checks, files not included).
 
 ## Ownership vs sibling skills
 

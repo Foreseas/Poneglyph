@@ -2,7 +2,7 @@
 name: prevent-open-redirect
 description: "Stop untrusted input from choosing where the browser goes next (CWE-601 / open redirect / unvalidated redirect): never put a request URL into Location, meta refresh, or JS location APIs; prefer opaque destination IDs mapped server-side; for local return URLs require absolute-path-only (no scheme, no authority — ASP.NET Core IsLocalUrl / LocalRedirect shape) and reject //, \\\\, and ///; for external partners parse with a maintained URL library, dual-check raw and backslash-normalized forms (Django url_has_allowed_host_and_scheme), refuse userinfo (@), non-http(s), and protocol-relative URLs, match exact host allowlist (never startsWith/contains/suffix), then redirect a reconstructed URL not the raw string; cover login?next= / returnUrl phishing chains; prove with a Python lab (26/26) covering naive echo, //evil, userinfo, startsWith/contains bypasses, backslash host flip, javascript:, ///, opaque ID, local-only, and allowlist accept/reject."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "open-redirect, open-redirector, unvalidated-redirect, unvalidated-redirects-and-forwards, cwe-601, url-redirection, location-header, returnurl, return-url, next-parameter, login-redirect, phishing-redirect, protocol-relative-url, userinfo, url-validation, islocalurl, localredirect, url-has-allowed-host-and-scheme, is-safe-url, allowlist-redirect, opaque-redirect-id, meta-refresh, location.assign, javascript-url, url-parsing-differential, portswigger-url-bypass, owasp-unvalidated-redirects"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our login posts to /Account/LogOn?returnUrl= and a legacy /redirect?url= echoes Location. A pen test phished users with returnUrl=https://app.example.com@evil.example/ and //evil.example/, and startsWith('https://app.example.com') accepted app.example.com.evil.example. Inventory every redirect sink, replace with opaque IDs or local-only / host-allowlist validators, dual-check backslash forms, reconstruct Location from validated parts, and add regression probes."
@@ -92,11 +92,11 @@ anyway.
   `https://yoursite/...`) than as a solo bug. Fail closed to a safe default
   (`/`, home action); optional interstitial with a long timeout for rare
   true external exits (CWE-601 mitigations) — still avoid XSS on that page.
-- **Measured lab (Python 3.13.5, `labs/or-lab`): 26/26** — naive echo,
-  `//evil`, userinfo, startsWith/contains bypasses, strip-scheme miss,
-  backslash host flip, `javascript:`, `///`, opaque ID hit/miss, local-only
-  accept/reject, allowlist accept/reject/userinfo/protocol-relative/
-  javascript/backslash/suffix. Details in references.
+- **Measured lab (Python 3.13.5, the author's own, files not included):
+  26/26** — naive echo, `//evil`, userinfo, startsWith/contains bypasses,
+  strip-scheme miss, backslash host flip, `javascript:`, `///`, opaque ID
+  hit/miss, local-only accept/reject, allowlist accept/reject/userinfo,
+  protocol-relative, javascript, backslash and suffix. Details in references.
 
 ## Method
 
@@ -171,5 +171,5 @@ legitimate local/partner targets succeed.
   https://www.sonarsource.com/blog/security-implications-of-url-parsing-differentials/
 - RFC 3986 Uniform Resource Identifier (URI): Generic Syntax —
   https://www.rfc-editor.org/rfc/rfc3986
-- Local measurements, October 2026: Python 3.13.5 lab `labs/or-lab`
-  (26/26); details in references.
+- Local measurements, October 2026: the author's Python 3.13.5 lab
+  (26/26, files not included); details in references.

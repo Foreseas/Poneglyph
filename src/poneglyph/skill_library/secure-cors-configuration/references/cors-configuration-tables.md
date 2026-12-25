@@ -2,7 +2,7 @@
 
 ## Lab probes (Python 3.13.5)
 
-Runner: `labs/cors-lab/lab.py` — **22/22 passed**.
+The author's own script, not part of this library: **22/22 passed**.
 
 | # | Probe | Mechanism under test | Result |
 | --- | --- | --- | --- |

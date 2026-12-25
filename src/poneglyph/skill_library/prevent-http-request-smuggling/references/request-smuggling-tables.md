@@ -13,7 +13,7 @@ prepend to the next request.
 | TE.TE (dual header) | any TE line contains `chunked` | last TE must equal `chunked` else CL | disagreeing leftovers (`GET /admin...` vs `\r\n0\r\n...`) | Obfuscation / duplicate TE |
 | Reject both + close | dual CL+TE → 400 semantics | n/a | empty; connection marked closed | RFC 9112 §6.1 MUST close |
 
-Lab runner: `labs/smuggle-lab/lab.py` (Python 3.13.5) — `all_checks=5 passed`.
+Lab: the author's own script (Python 3.13.5, not part of this library) — `all_checks=5 passed`.
 
 ## RFC 9112 anchors
 

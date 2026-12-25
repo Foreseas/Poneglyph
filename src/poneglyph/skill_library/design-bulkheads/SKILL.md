@@ -2,7 +2,7 @@
 name: design-bulkheads
 description: "Isolate capacity so one slow or failing dependency, tenant or request type cannot exhaust threads, connections or memory needed by the rest: per-dependency semaphores or pools, bounded queues, fast rejection, sizing from Little's law, and separate client connection pools. Use when one latent downstream took unrelated endpoints down, when sizing Resilience4j, Polly or p-limit compartments, or reviewing shared executors and connection pools. Gives the traps models usually miss: a shared HTTP or database connection pool under separate semaphores, unbounded wait queues, thread-pool bulkheads with virtual threads or async code, per-route connection defaults, Polly v8 replacing the bulkhead policy, and Hystrix being in maintenance."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "bulkhead, bulkheads, bulkhead-isolation, dependency-isolation, thread-pool-isolation, semaphore-isolation, SemaphoreBulkhead, ThreadPoolBulkhead, hystrix-isolation, resilience4j-bulkhead, maxConcurrentCalls, maxWaitDuration, queueCapacity, cascading-failure, concurrency-overload, littles-law, connection-pool-isolation, cell-based, release-it, nygard, azure-bulkhead, aws-dependency-isolation, reserved-concurrency, load-shedding-adjacent, circuit-breaker-adjacent, resilience4j, polly, p-limit, littles-law, connection-pool, virtual-threads"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Payments went latent and filled our shared executor; catalog and cart APIs died too. Add per-dependency semaphore or thread-pool bulkheads so payments saturates only its compartment, reject when full, keep catalog healthy, and do not enlarge pools during the incident."

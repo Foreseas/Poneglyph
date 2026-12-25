@@ -2,7 +2,7 @@
 name: prevent-web-cache-poisoning-and-deception
 description: "Stop shared HTTP caches and CDNs from storing the wrong page (poisoning) or storing personalized/authenticated content under a static-looking URL (deception / CWE-524, CWE-525): key every input that changes the output (unkeyed X-Forwarded-* / Host gadgets), avoid rewriting or normalizing only the cache key, make Cache-Control private/no-store authoritative over extension and directory cache rules, reject path-delimiter and normalization discrepancies between cache and origin, and verify with probes that a cache HIT never serves foreign users' pages or attacker-injected URLs — measured in a Python shared-cache lab (7/7) covering unkeyed-header poison, keyed-header fix, semicolon path deception, private/no-store and Content-Type armor, exact-path origin, and key-normalization collision."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "web-cache-poisoning, web-cache-deception, cache-poisoning, cache-deception, unkeyed-input, cache-key, vary, cache-control, private, no-store, path-confusion, path-delimiter, cdn, cloudflare, akamai, fastly, cwe-524, cwe-525, cpdos, x-forwarded-host, rfc-9111"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our app sits behind a CDN that stores objects for static extensions. A bounty showed /api/auth/session/x.css returning the same JSON as /api/auth/session and an edge HIT for a second unauthenticated client, and separately X-Forwarded-Host was reflected into script URLs on a public max-age page. Inventory the key and storeability rules, make personalized pages private/no-store with origin headers winning, key or strip every output-shaping header, align path parsing between edge and origin, and add regression probes for unkeyed-header poison and path-delimiter deception."
@@ -105,11 +105,11 @@ WCD path rules.
 - Smuggling / desync can poison caches as an *impact class* (see request
   smuggling skill). After framing is fixed, still inventory unkeyed inputs and
   WCD path rules — different mechanisms.
-- Measured lab (Python 3.13 stdlib, `labs/wcp-lab`): seven checks
-  passed — unkeyed XFH poison + HIT, keyed XFH blocks poison, `;` path
-  deception when CC ignored, `private,no-store` blocks deception, Content-Type
-  armor blocks ext mismatch, exact-path origin blocks suffix account leak,
-  key-normalization path collision poisons `/home`.
+- Measured lab (Python 3.13 stdlib, the author's own, files not included):
+  seven checks passed — unkeyed XFH poison + HIT, keyed XFH blocks poison, `;`
+  path deception when CC ignored, `private,no-store` blocks deception,
+  Content-Type armor blocks ext mismatch, exact-path origin blocks suffix
+  account leak, key-normalization path collision poisons `/home`.
 
 ## Method
 

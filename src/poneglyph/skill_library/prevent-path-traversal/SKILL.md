@@ -2,7 +2,7 @@
 name: prevent-path-traversal
 description: "Stop untrusted path fragments from escaping a restricted directory (CWE-22 / directory traversal / LFI / path injection): never pass raw filenames into filesystem APIs; prefer opaque IDs mapped to server paths; if a relative name is required, decode once, join under a fixed base, canonicalize (realpath / Path.resolve), then contain with commonpath or is_relative_to — never string startswith (sibling /uploads_evil bypass) or strip-../ sanitizers (....// reconstitutes); reject absolute, drive, UNC, NUL, and mixed-separator forms; treat archive entry names as the same class and cross-link handle-untrusted-uploads-and-archives for zip-slip budgets/links; prove with a Python lab (20/20) covering naive join escape, absolute join discard, strip-once bypass, startswith sibling false positive, commonpath/is_relative_to jail accept+reject, ID map, Windows-ish ..\\ detection, zip-slip naive vs safe, and symlink-out rejection."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "path-traversal, directory-traversal, cwe-22, cwe-23, cwe-36, lfi, local-file-inclusion, path-injection, dot-dot-slash, zip-slip, zipslip, file-path-traversal, pathname-limitation, realpath, commonpath, is-relative-to, path-resolve, path-jail, chroot-jail, opaque-id, access-reference-map, portswigger-path-traversal, owasp-path-traversal, cisa-directory-traversal, symlink-escape, alternate-data-streams, windows-traversal"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our API serves /download?file= and templates via render(name) by joining under /var/app/data. A pen test read /etc/passwd with ../../../etc/passwd, bypassed a strip of '../', and a sibling path /var/app/data_backup passed startswith. Inventory every user-influenced path, replace with opaque IDs or resolve+contain jails, reject absolute/Windows forms, cover archive extraction via the uploads skill, and add regression probes."
@@ -90,12 +90,12 @@ SSRF when the "path" is a URL the server fetches is
   Lab: naive `dest / entry` escapes; resolve + `is_relative_to` rejects.
   For production extractors use the uploads skill (link refusal, streamed
   byte budgets, `tarfile` `filter="data"` on patched runtimes).
-- Measured lab (Python 3.13.5, `labs/pt-lab`): **20/20** checks —
-  naive join escape, absolute join discard, strip-once bypass, startswith
-  sibling false positive + commonpath reject, jail accept/reject for
-  relative and absolute, `is_relative_to` nested accept + escape reject,
-  ID map hit/miss, Windows-ish `..\ ` detection, zip-slip naive/safe + zip
-  entry name, symlink resolve escape + jail reject.
+- Measured lab (Python 3.13.5, the author's own, files not included):
+  **20/20** checks — naive join escape, absolute join discard, strip-once
+  bypass, startswith sibling false positive + commonpath reject, jail
+  accept/reject for relative and absolute, `is_relative_to` nested accept +
+  escape reject, ID map hit/miss, Windows-ish `..\ ` detection, zip-slip
+  naive/safe + zip entry name, symlink resolve escape + jail reject.
 
 ## Method
 
@@ -165,5 +165,5 @@ show 20-class escapes fail while legitimate nested reads succeed.
   https://security.snyk.io/research/zip-slip-vulnerability/
 - Python `os.path.commonpath` / `realpath` docs; `pathlib.Path.resolve` /
   `is_relative_to` — https://docs.python.org/3/library/os.path.html
-- Local measurements, October 2026: Python 3.13.5 lab `labs/pt-lab`
-  (20/20); details in references.
+- Local measurements, October 2026: the author's Python 3.13.5 lab
+  (20/20, files not included); details in references.

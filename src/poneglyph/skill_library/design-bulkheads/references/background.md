@@ -99,10 +99,10 @@ compartment cannot starve the rest. Combine them; do not merge knobs.
   compare p50/p99 in-flight to limits, then enforce rejection (AWS operational
   visibility). Emit permitted, rejected, finished, and current in-flight per
   bulkhead name. Lab 18.
-- **Measured lab (Python 3.13.5, `labs/bh-lab`): 20/20** — shared
-  cascade, per-dep isolation, reject/wait, thread-pool bounds, Little's Law,
-  sizing fraction, no enlarge, hard/soft allocation, mode isolation,
-  bulkhead-before-retry, metrics, fallback-on-reject.
+- **Measured lab (Python 3.13.5, the author's own, files not included):
+  20/20** — shared cascade, per-dep isolation, reject/wait, thread-pool
+  bounds, Little's Law, sizing fraction, no enlarge, hard/soft allocation,
+  mode isolation, bulkhead-before-retry, metrics, fallback-on-reject.
 
 ## Method
 

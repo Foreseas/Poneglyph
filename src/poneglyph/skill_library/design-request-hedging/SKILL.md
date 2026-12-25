@@ -2,7 +2,7 @@
 name: design-request-hedging
 description: "Cut tail latency with speculative duplicate requests BEFORE failure: send primary, then hedge after ~p95 expected latency (~5% extra load); first success wins and cancels losers; tied requests enqueue on two servers with cross-cancellation (~1ms delay). Distinct from reactive retries (design-backoff-and-timeouts), admission/priority shedding (design-rate-limits), circuit trips (design-circuit-breakers), and Idempotency-Key for safe POST replay (design-idempotency-keys). Gate hedges to idempotent ops; share retry/hedge budgets and server pushback so hedges do not amplify overload (gRPC maxAttempts≤5, hedgingDelay, retryThrottling token_count>max_tokens/2; Cassandra ConstantSpeculativeExecutionPolicy). Prove with a Python lab: p95-delay load cap, first-wins cancel, non-idempotent block, throttle under failure storm, deadline over hedge chain, tied-request cancel window."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "request-hedging, hedged-requests, hedging, speculative-execution, speculative-retry, tied-requests, tail-latency, tail-at-scale, dean-barroso, grpc-hedging, hedgingDelay, maxAttempts, nonFatalStatusCodes, retryThrottling, cassandra-speculative, ConstantSpeculativeExecutionPolicy, hedge-budget, cancel-losers, p95-hedge, first-wins, cross-cancellation, latency-tail, replica-hedge"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "p99.9 read latency spikes when one replica is slow under GC; add hedged reads that fire a secondary after p95 expected latency, cancel losers on first success, refuse hedges on non-idempotent writes, and throttle hedges when the retry token bucket is half empty."
@@ -71,9 +71,9 @@ Combine them; do not merge knobs.
   overloaded-don't-retry, avoid multi-layer amplification (product of attempts
   across frontend × backend × DB). One hedge layer + shared budget; do not also
   blindly retry at every hop. Lab 11, 15.
-- **Measured lab (Python 3.13.5, `labs/rh-lab`): **17/17**** — p95 load
-  cap, first-wins cancel, tied cancel window, non-idempotent block, throttle,
-  deadline, pushback, attempt cap.
+- **Measured lab (Python 3.13.5, the author's own, files not included):
+  17/17** — p95 load cap, first-wins cancel, tied cancel window,
+  non-idempotent block, throttle, deadline, pushback, attempt cap.
 
 ## Method
 

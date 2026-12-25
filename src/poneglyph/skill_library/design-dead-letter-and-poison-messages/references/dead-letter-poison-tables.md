@@ -2,8 +2,8 @@
 
 Companion to `design-dead-letter-and-poison-messages`. Numbers and behaviors
 follow Amazon SQS DLQ docs, RabbitMQ DLX docs, Confluent/Spring Kafka poison-pill
-guidance, and bounded-delivery ADRs. "Lab n" maps to checks in
-`labs/dlq-lab/lab_dead_letter_poison.py` (45/45).
+guidance, and bounded-delivery ADRs. "Lab n" maps to the
+author's own checks (45/45, files not included).
 
 ## Ownership vs sibling skills
 

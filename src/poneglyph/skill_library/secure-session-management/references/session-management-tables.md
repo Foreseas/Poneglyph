@@ -3,7 +3,7 @@
 Companion to `secure-session-management`. Numbers and rules follow the OWASP
 Session Management Cheat Sheet, NIST SP 800-63B-4 §§2 and 5, OWASP ASVS V3,
 WSTG-SESS-03, and RFC 6265bis / draft-ietf-httpbis-layered-cookies. "Lab n"
-refers to the Python lab (`labs/ssm-lab/lab.py`, 19/19 checks).
+refers to the author's Python lab (19/19 checks, files not included).
 
 ## Ownership vs sibling skills
 
