@@ -235,7 +235,14 @@ class BrowserSkillTests(unittest.TestCase):
         verified = {n for n, s, _ in catalog_entries(entries, "") if s == "verified"}
         assert verified
         included = {n[len("verified/"):].split("/")[0] for n in entries if n.startswith("verified/")}
-        assert included == verified
+        assert included and included <= verified
+        # An entry points to the full text exactly when it is in the package.
+        catalog = "\n".join(v.decode("utf-8") for n, v in entries.items() if n.startswith("catalog/"))
+        assert set(re.findall(r"Full text in this package: `verified/([^/`]+)/SKILL\.md`", catalog)) == included
+        # A verified skill is left out only when its files would break the limit.
+        tracked = git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines()
+        files_of = Counter(path[len(LIBRARY) + 1:].split("/")[0] for path in tracked)
+        assert all(len(entries) + files_of[n] > 100 for n in verified - included)
         for n in entries:
             if n.startswith("verified/"):
                 assert entries[n] == git_bytes(f"{LIBRARY}/{n[len('verified/'):]}")
@@ -303,6 +310,30 @@ class BrowserSkillTests(unittest.TestCase):
         assert b"CHANGED" not in catalog
         assert "verified/alpha-skill/notes.txt" not in entries
         assert "verified/alpha-skill/SKILL.md" in entries
+
+    def test_verified_skill_that_does_not_fit_is_listed_with_its_address(self):
+        repo = self.tmp_path() / "repo"
+        for name, references in (("big-skill", 3), ("small-skill", 0)):
+            folder = repo / LIBRARY / name
+            (folder / "references").mkdir(parents=True)
+            (folder / "SKILL.md").write_text(
+                f'---\nname: {name}\ndescription: "Do things."\nmetadata:\n  tags: "pets"\n  status: "verified"\n---\n# X\n',
+                encoding="utf-8")
+            for i in range(references):
+                (folder / "references" / f"part-{i}.md").write_text("# Part\n", encoding="utf-8")
+        (repo / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+        git(repo, "init", "-q")
+        git(repo, "add", ".")
+        git(repo, "commit", "-q", "-m", "init")
+        _, everything, _ = bbs.build(repo, "claude")
+        assert "poneglyph/verified/big-skill/references/part-2.md" in everything
+        _, entries, _ = bbs.build(repo, "claude", max_files=len(everything) - 1)
+        assert "poneglyph/verified/small-skill/SKILL.md" in entries
+        assert not any(n.startswith("poneglyph/verified/big-skill/") for n in entries)
+        catalog = b"".join(v for n, v in entries.items() if n.startswith("poneglyph/catalog/")).decode("utf-8")
+        assert "**big-skill** (verified)" in catalog and f"{RAW_BASE}big-skill/SKILL.md" in catalog
+        assert "`verified/big-skill" not in catalog
+        assert "1 of the 2 skills marked `verified`" in entries["poneglyph/SKILL.md"].decode("utf-8")
 
     def test_over_limit_exits_non_zero(self):
         tmp_path = self.tmp_path()

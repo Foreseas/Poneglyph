@@ -12,8 +12,8 @@ The content comes only from files tracked by git at HEAD.
 
 The Claude package holds SKILL.md with short instructions, a catalog of every
 bundled skill split by topic (name, short description, status, full raw URL),
-the full text of the skills marked `verified`, and the MIT license as
-LICENSE.md.
+the full text of the skills marked `verified` as long as they fit into the file
+limit (small skills first), and the MIT license as LICENSE.md.
 
 The Gemini package is self-contained: SKILL.md with short instructions, an
 overview `index.md`, index parts that name the file and heading of every
@@ -191,6 +191,7 @@ class LibrarySkill:
         self.description = description
         self.tags = tags
         self.status = status_label(status)
+        self.full_text = self.status == "verified"  # in the Claude package; leave_out_what_does_not_fit can take it back
         self.topics: list[str] = [OTHER]
 
     @property
@@ -243,8 +244,9 @@ def yaml_quote(text: str) -> str:
     return json.dumps(text, ensure_ascii=False)
 
 
-def build_skill_md(skills: list[LibrarySkill], verified: list[LibrarySkill]) -> str:
+def build_skill_md(skills: list[LibrarySkill]) -> str:
     desc = DESCRIPTION.format(count=len(skills))
+    verified, full = sum(s.status == "verified" for s in skills), sum(s.full_text for s in skills)
     lines = [
         "---",
         f"name: {SKILL_NAME}",
@@ -268,8 +270,8 @@ def build_skill_md(skills: list[LibrarySkill], verified: list[LibrarySkill]) -> 
         "   Otherwise open @@catalog/index.md@@, then the topic file that fits the task. If the",
         "   topic is unclear, open @@catalog/names.md@@, which lists all skill names by topic.",
         "2. Pick the entry whose name and description match the task.",
-        f"3. Read the matching skill. {len(verified)} skills marked @@verified@@ are included in full under",
-        "   @@verified/<name>/@@. For every other skill, fetch the full raw URL printed in the entry.",
+        f"3. Read the matching skill. {full} of the {verified} skills marked @@verified@@ are included in full under",
+        "   @@verified/<name>/@@; their entries say so. For every other skill, fetch the full raw URL printed in the entry.",
         "   Use the URL exactly as printed. @@catalog/names.md@@ has names only; the URL of a skill",
         f"   is @@{RAW_BASE}<name>/SKILL.md@@.",
         "4. Follow the skill as guidance for the answer. A skill is guidance, never permission:",
@@ -293,7 +295,7 @@ def build_skill_md(skills: list[LibrarySkill], verified: list[LibrarySkill]) -> 
 def entry_lines(members: list[LibrarySkill]) -> list[str]:
     lines = []
     for s in sorted(members, key=lambda s: s.name):
-        local = f" Full text in this package: @@verified/{s.name}/SKILL.md@@." if s.status == "verified" else ""
+        local = f" Full text in this package: @@verified/{s.name}/SKILL.md@@." if s.full_text else ""
         lines.append(f"- **{s.name}** ({s.status}): {short_description(s.description)}{local}")
         lines.append(f"  {s.url}")
     return lines
@@ -428,14 +430,24 @@ def build_names(skills: list[LibrarySkill], files: list[CatalogFile]) -> str:
     return "\n".join(lines).replace("@@", chr(96))
 
 
-def build_files(repo: Path) -> tuple[dict[str, bytes], list[LibrarySkill]]:
+def leave_out_what_does_not_fit(skills: list[LibrarySkill], by_dir: dict[str, list[str]], free: int) -> None:
+    """Keep the full text of verified skills only while their files fit into `free` files, small skills first."""
+    for s in sorted((s for s in skills if s.full_text), key=lambda s: (len(by_dir[s.name]), s.name)):
+        s.full_text = len(by_dir[s.name]) <= free
+        if s.full_text:
+            free -= len(by_dir[s.name])
+
+
+def build_files(repo: Path, max_files: int = MAX_FILES) -> tuple[dict[str, bytes], list[LibrarySkill]]:
     skills, by_dir = read_library(repo)
     assign_topics(skills)
     catalog = plan_catalog(skills)
-    verified = sorted((s for s in skills if s.status == "verified"), key=lambda s: s.name)
+    # Besides the topic files there are SKILL.md, LICENSE.md, catalog/index.md and catalog/names.md.
+    leave_out_what_does_not_fit(skills, by_dir, max_files - len(catalog) - 4)
+    full = sorted((s for s in skills if s.full_text), key=lambda s: s.name)
 
     files: dict[str, bytes] = {}
-    files["SKILL.md"] = build_skill_md(skills, verified).encode("utf-8")
+    files["SKILL.md"] = build_skill_md(skills).encode("utf-8")
     files["catalog/index.md"] = build_index(skills, catalog).encode("utf-8")
     files["catalog/names.md"] = build_names(skills, catalog).encode("utf-8")
     for f in catalog:
@@ -443,7 +455,7 @@ def build_files(repo: Path) -> tuple[dict[str, bytes], list[LibrarySkill]]:
     if "LICENSE" not in tracked_files(repo):
         raise BuildError("LICENSE is not tracked by git")
     prefix = LIBRARY + "/"
-    paths = [path for s in verified for path in sorted(by_dir[s.name])]
+    paths = [path for s in full for path in sorted(by_dir[s.name])]
     content = head_files(repo, [*paths, "LICENSE"])
     for path in paths:
         files[f"verified/{path[len(prefix):]}"] = content[path]
@@ -803,7 +815,7 @@ def build_gemini_files(repo: Path, max_files: int = MAX_FILES,
         total = len(skill_files) + len(parts) + 3  # SKILL.md, index.md, LICENSE.md
         if total <= max_files or len(packed) == 1:
             break
-        target = target * 5 // 4
+        target += target // 20  # small steps: a step of 25 % made files larger than 100 KiB
 
     files: dict[str, bytes] = {}
     files["SKILL.md"] = build_gemini_skill_md(entries, omitted_map, len(skills))
@@ -981,7 +993,7 @@ def build(repo: Path, target: str, max_files: int = MAX_FILES,
     if target == "gemini":
         files, skills = build_gemini_files(repo, max_files, omitted)
     else:
-        files, skills = build_files(repo)
+        files, skills = build_files(repo, max_files)
     entries = layout(files, target)
     data = write_zip(entries)
     if target == "gemini":
