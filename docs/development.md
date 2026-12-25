@@ -113,6 +113,7 @@ registration). `skills.py` re-exports `library` for code that imports the 0.2 pa
 | `mcp` | Run the MCP stdio server (also `bin/poneglyph-mcp` and `python -m poneglyph.mcp`). |
 | `tools export --format openai/anthropic/mcp/openapi` | MCP tool definitions for other runtimes. |
 | `setup [--client ...] [--dry-run] [--status [--json]] [--print-config]` | Register the MCP server with agent hosts, or inspect supported client configs read-only with `--status [--json]` (it also says when a host starts another copy of Poneglyph: `this_copy` is `true`, `false` or `null` for unclear). |
+| `uninstall` | Remove an installation made by `tools/install.py`: its program folder and the skill files it wrote. |
 
 Every index command also takes `--source DIR` (repeatable) to include a directory
 for that one call without registering it.

@@ -22,7 +22,8 @@
 - **Poneglyph searches, the agent chooses.** Everything an agent reads (the skill file of `tools/install.py`, the MCP instructions and tool
   descriptions, the files written by `poneglyph setup`) now describes the same three steps: search with 2 to 6 English key words, choose from a short list by
   the description, read the skill that fits or go on without one. Until now agents were told to use `skill_search`, whose answer
-  has 5,600 to 7,300 tokens; the list of `skill_find` has 400 to 800. What sessions with a real agent showed is in the README under "What was tested".
+  has 5,600 to 7,300 tokens; the list of `skill_find` has 400 to 800. What sessions with a real agent showed is in `docs/what-was-tested.md`.
+- The README is much shorter. Details about installing are in `docs/install.md`, tests with agents in `docs/what-was-tested.md`.
 - The description in the skill file names coding tasks first, so that agents consider it there, and on Windows the file shows a path that
   works in Git Bash.
 - `poneglyph open` prints a skill without the metadata at the top of its file, on average 30 % of what an agent had to read before; `--raw` prints

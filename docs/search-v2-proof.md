@@ -63,8 +63,8 @@ in the list, and whether the list says so when nothing matches well. Measured wi
 - **On practice questions one number got worse:** of 81 everyday questions without a skill, 84.0 % now get no hit, before
   90.1 %. The extra hits are marked as weak.
 - **They measure whether the right skill is found, not whether it helps.** For that see the `evaluation` field of a skill.
-- **Whether an agent asks at all is not measured here.** That depends on the agent; what a few sessions showed is in the README under
-  ["What was tested"](../README.md#what-was-tested).
+- **Whether an agent asks at all is not measured here.** That depends on the agent; what a few sessions showed is in
+  [What was tested](what-was-tested.md#installation-and-agents).
 
 `tests/test_search_eval_thresholds.py` holds a floor a few points below each of these numbers; the CI job
 "search quality" fails when a change falls below it.
