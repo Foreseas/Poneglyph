@@ -10,7 +10,7 @@ passwords safely" or "add retries with backoff". Poneglyph lets an agent (or you
 find the right skill for a task and read it, through a command line, a small local
 web UI, or the MCP tools `skill_list`, `skill_search` and `skill_open`.
 
-It ships with a library of 1,180 skills, from security, APIs and databases to household,
+It ships with a library of 1,182 skills, from security, APIs and databases to household,
 health, travel and work, and it can index your own folders of skills and notes as well. It is
 pure Python standard library: no runtime dependencies, no network calls, no model calls at search time.
 
@@ -41,11 +41,11 @@ Every search result and every opened skill says it in one line, read from the sk
 
 | Label | Meaning | Skills in the library |
 | --- | --- | --- |
-| checked against sources | The text was compared with the sources it cites. | 28 |
-| partly checked against sources | The same for a part of the text. | 41 |
-| tested, helped | Answers with the skill scored better than answers without it in a blind test. | 117 |
-| tested, no gain | The same test showed no difference or a worse result. | 130 |
-| not checked yet | None of this has happened. | 864 |
+| checked against sources | The text was compared with the sources it cites. | 41 |
+| partly checked against sources | The same for a part of the text. | 42 |
+| tested, helped | Answers with the skill scored better than answers without it in a blind test. | 116 |
+| tested, no gain | The same test showed no difference or a worse result. | 128 |
+| not checked yet | None of this has happened. | 855 |
 
 A label says what was done, not that the content is right, and so far each test used a single question. Labels never change the
 order of the results.

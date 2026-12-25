@@ -40,7 +40,7 @@ Read one with: poneglyph open library/prevent-heat-exhaustion-and-recognize-heat
 If none fits, continue without a skill.
 
 $ poneglyph find "book a table for two"
-No clear skill for "book a table for two" (1180 searched).
+No clear skill for "book a table for two" (1182 searched).
 ...
 ```
 
@@ -49,10 +49,10 @@ instead, and `open NAME` one skill in full. Queries can be English or German.
 
 ## Why
 
-- **1,180 general skills.** Security, APIs, distributed systems, data, testing, front end and Roblox games, but also household, garden,
+- **1,182 general skills.** Security, APIs, distributed systems, data, testing, front end and Roblox games, but also household, garden,
   health, travel, money and office work, plus your own folders of skills and notes. `poneglyph categories --topics` shows what is there.
-- **It says how well each skill was checked.** 28 skills were compared with the sources they cite, 41 more in part. 247 were
-  tried in a blind test with one question each: 117 gave a better answer, 130 did not. The other 864 are not checked yet, and every
+- **It says how well each skill was checked.** 41 skills were compared with the sources they cite, 42 more in part. 244 others
+  were tried in a blind test with one question each: 116 gave a better answer, 128 did not. The other 855 are not checked yet, and every
   result says so.
 - **It says no.** On held-out questions without a matching skill, 92 % get a clear "no skill" instead of a random hit
   ([what was measured](docs/search-v2-proof.md)).
@@ -134,11 +134,19 @@ in a separate home folder with the skill file written by the installer:
 - Gemini CLI lists `poneglyph` in `gemini skills list`.
 
 With the skill file removed, none of the three lists it. With the earlier skill file whose header was
-not valid YAML, all three still list it. Whether a session uses the skill was not tested for these
-three, because that needs a login.
+not valid YAML, all three still list it. Whether a session uses the skill was not tested for Claude Code
+and Gemini CLI, because that needs a login.
 
-The text of the skill file was rewritten around `poneglyph find` afterwards. The file format did not change, but no agent session has
-been run with the new text yet.
+The text of the skill file was rewritten around `poneglyph find` afterwards; the file format did not change.
+On 2026-12-25 Codex CLI 0.179.0 got ten short tasks on Windows with the new file in the project folder,
+without a word about Poneglyph in the task. In all seven tasks with a suitable skill, four about code and
+three from everyday life, it ran `find` by itself. For a simple fact and a one-line edit it did not. Two of
+the seven needed a second run, because the sandbox of the first run could not start the Microsoft Store
+version of PowerShell.
+
+What this does not show: the global `AGENTS.md` on that machine has a paragraph about Poneglyph. Since
+version 0.176.0, [Codex CLI shows the model only the names of skills, not their descriptions](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli).
+Without such a paragraph, Codex may not notice what the skill is for; that was not tested.
 
 On GitHub's Windows, macOS and Ubuntu machines with Python 3.12, a CI job installs from the checkout into
 a separate home folder whose path contains an umlaut, spaces and `&`, searches, opens a skill, installs
@@ -225,7 +233,7 @@ the script checks upload limits and stops if one is broken. `--target` writes on
 package; `--out-dir` sets the output folder.
 
 The Claude package has a catalog of library skills by topic and the full text of
-`verified` skills. The Gemini package is self-contained: full text of all included
+`verified` skills, small ones first, as long as they fit into 100 files. The Gemini package is self-contained: full text of all included
 library skills and their reference files, with no web loading. `GEMINI_OMITTED` is
 currently empty.
 

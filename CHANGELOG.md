@@ -20,13 +20,42 @@
 - `search` prints the command to open a skill only when the first hit is clear, and names the check label of every hit. Hints name the
   installed program with its full path when it is not on `PATH`.
 - The skill file that `tools/install.py` writes is shorter and built around `poneglyph find`. Its description names coding tasks first, so that
-  agents consider it there. On Windows it also shows a path that works in Git Bash. No agent session has been run with the new text yet.
+  agents consider it there. On Windows it also shows a path that works in Git Bash. Codex CLI ran `find` by itself in seven of
+  seven test tasks with a suitable skill; the limits of that test are in the README under "What was tested".
 - The installer builds the index during installation, so the first search of an agent is not slower than the next. For Claude Code it prints
   the one permission rule that allows `poneglyph find` without asking. It never changes a configuration file or a permission itself.
 - A hit of a variant that the query names moves ahead of all others when it reached 35 % of the best score; before, its score was doubled.
 - The query guide and the web UI list the topics of the library instead of a single category with all skills.
 - 152 skills: the point that says what a skill is not for now says so ("Not for ...", "Not when ..."). Before, "You are pricing software
   subscriptions." stood below "You are pricing handmade goods." as if it were a second reason to use the skill.
+- The ten skills that the search returns most often for the practice questions were compared with the sources they cite: nine in full,
+  `security-hunt-reasoning` in part, because much of it is its own method. Corrected on the way:
+  - `evolve-api-contracts`: `oasdiff breaking` fails a build only with `--fail-on ERR`; whether an added or a removed field needs a default
+    depends on the compatibility direction;
+  - `rotate-secrets-without-downtime`: wait one JWKS cache lifetime before signing with a new key; after suspected misuse of a key-encryption
+    key the payloads need new data keys, not a re-wrap; what alternating users cost; instant updates need Vault Enterprise and do not
+    replace the refresh interval;
+  - `design-saga-compensation`: how often Step Functions Express runs a workflow, by invocation type; the isolation countermeasures come from
+    Frank and Zahle (1998), not from the saga paper of 1987;
+  - `security-hunt-reasoning`: CWE Top 25 of 2026 instead of 2025;
+  - `store-and-verify-passwords`: publication month of NIST SP 800-63B-4; `design-idempotency-keys`: how long Shopify keeps `@idempotent` keys.
+
+- Three security skills were compared with their sources, corrected and extended, and are now marked as checked:
+  - `secure-websocket-connections`: the Node example ended the whole server process when a client sent one message over the size limit; it now
+    handles errors, and was run on ws 8.18.1 and 8.23.1. New: how nine frameworks check the Origin header, a ticket flow, close codes and
+    reconnecting with jitter;
+  - `prevent-nosql-injection`: a Mongoose `String` field does not stop operators such as `$ne`; which Mongoose versions closed gaps in `sanitizeFilter`;
+  - `prevent-ldap-injection`: JNDI filter arguments, fixed lists for attribute names, no filter on the password, two traps in ldap3.
+- `export-csv-safely` and `prevent-csv-formula-injection-when-exporting-user-generated-data`: the check for formulas looks at the first visible
+  character. Before, `   =1+2` with leading spaces passed. New: XlsxWriter also writes formulas from strings, and LibreOffice evaluates them
+  when it converts a CSV file on a server.
+- `polish-web-interfaces`: fix widths and states before editing, work in at most three rounds, and name what was not checked.
+- The descriptions and tags of all these skills are unchanged. Of the 741 practice questions, `find` answers one differently since the two new
+  skills were added: a German question about outdated search hits now gets "no clear skill" instead of three weak suggestions.
+  The totals of all held-out question sets are the same as before.
+- Browser skill package for Claude: `verified` skills whose files no longer fit into the limit of 100 files are listed with their address.
+  Before, the build stopped. Small skills are included first.
+- Browser skill package for Gemini: when the skills no longer fit into 100 files, the files grow in steps of 5 % instead of 25 % and stay below 100 KiB.
 - Search evaluation: a skill for the same task as the expected one counts as right. 47 questions left the older sets of questions without a skill, because
   a skill for them exists by now; four practice questions that a held-out set contained as well were removed. Of 81 everyday practice questions
   without a skill, 84.0 % now get no hit (before: 90.1 %); the additional hits are marked as weak.
@@ -37,7 +66,7 @@
   that name the file and heading of each skill and show its status. The generated parts no
   longer list raw URLs or tell the reader to fetch skill texts. Skill texts are copied
   unchanged. Skills left out on purpose are listed with a reason in `GEMINI_OMITTED` and named
-  in the package; the list is empty at the moment. The Claude package is unchanged. The Gemini
+  in the package; the list is empty at the moment. The Gemini
   app rejected the earlier package in its security scan in a test on 2026-12-24, without a
   reason. The self-contained package was uploaded once on the same day; the app could not save it
   and gave no reason. The cause is unknown. The package does not work in the Gemini app at the
@@ -77,6 +106,8 @@
   compete with each other.
 - `categories --topics`: 29 topics for the whole library, also as filter for `search`, `find`, `list` and in the web UI.
 - Eight skills for making Roblox games, with search phrases in English and German and the topic `game-development`.
+- Two skills with search phrases in English and German: `prevent-crlf-and-header-injection` (header injection, response splitting and forged log
+  lines; compared with its sources) and `record-findings-as-evidence` (reports that separate evidence from guesses; its own method, not tested).
 - Lint rule `exclusion-unmarked` for a point under "When to use / not" that does not say that it is an exclusion.
 - Nine new question sets (740 questions, 21 of them moved from the older sets), a quality gate over all sets in CI (job "search quality"), and `--find` and `--totals` for
   `tools/eval_search.py`.
