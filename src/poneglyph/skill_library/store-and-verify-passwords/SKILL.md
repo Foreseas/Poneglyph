@@ -2,14 +2,16 @@
 name: store-and-verify-passwords
 description: "Use this when designing sign-up or login, choosing or tuning a password hash (Argon2id, scrypt, bcrypt, PBKDF2), migrating a legacy column such as md5, sha1 or sha256(password + email) without forced resets, wrapping old hashes, adding a pepper, storing reset tokens or API keys, or reviewing truncation, user-enumeration and timing findings. Stores, verifies and migrates user passwords so a leaked database stays expensive to crack and no existing user gets locked out. Gives the decision rules, the legacy state machine and the tests that models usually miss: byte-exact legacy verification, the salt-field trap, NFC only on new hashes, bcrypt 72-byte and NUL pitfalls, safe concurrent upgrades that re-verify when the compare-and-set loses."
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   tags: "password-hashing, password, passwords, password-storage, store-passwords, hash-passwords, password-hash, verify-password, password-verification, login, sign-in, sign-up, registration, authentication, credential-storage, credentials, argon2, argon2id, argon2i, argon2d, rfc-9106, scrypt, rfc-7914, bcrypt, bcrypt-72-bytes, bcrypt-truncation, bcrypt-cost, work-factor, cost-factor, pbkdf2, pbkdf2-hmac-sha256, fips-140, sp-800-132, sha256-password, md5-password, sha1-password, fast-hash, unsalted-hash, salt, salting, per-user-salt, pepper, peppering, hmac-pepper, keyed-hash, secret-key-hsm, kms, phc-string, modular-crypt-format, dollar-2b, hash-format, needs-rehash, rehash-on-login, upgrade-password-hashes, legacy-hash-migration, layered-hash, hash-wrapping, password-shucking, pre-hashing, prehash, null-byte, nul-byte, cache-key, okta-bcrypt, constant-time-compare, timing-attack, user-enumeration, account-enumeration, dummy-hash, login-dos, long-password-dos, max-password-length, password-length, minimum-length, nist-800-63b, sp-800-63b-4, composition-rules, password-complexity, password-rotation, password-expiry, password-blocklist, breached-passwords, pwned-passwords, have-i-been-pwned, hibp, k-anonymity, range-api, password-manager, paste-password, unicode-password, nfc-password, api-key-hashing, token-hashing, one-way-hash, one-time-token, token-storage, recovery-codes, reset-token, encrypt-passwords, reversible-password, plaintext-password, password-logging, credential-stuffing"
   requires: "code-reading, test-execution"
   example-task: "Our app stores passwords as sha256(password + email), users can change their email, and we cannot force two million resets. Design the migration to Argon2id, the stored format, the login flow, reset-token storage and the tests."
   resources: "references/password-storage-tables.md, references/legacy-hash-migration.md, references/hashing-pitfalls.md"
-  status: "unverified"
+  status: "verified"
+  verified-by: "compared algorithms, parameters, bcrypt limits, pre-hashing, pepper, migration, reset and password rules against the OWASP Password Storage and Forgot Password cheat sheets, NIST SP 800-63B-4, RFC 9106, the pyca/bcrypt README and changelog, the argon2-cffi, Spring Security, passlib and PHP docs, the Django 2013 security release, the Okta advisory, Troy Hunt's Pwned Passwords V2 article and the Have I Been Pwned API docs"
+  sources-checked: "2026-12-25"
   basis: "OWASP Password Storage and Forgot Password cheat sheets, pyca/bcrypt changelog, Spring Security password-storage docs, read 2026-12-12; earlier local measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 17/20 without and 18/20 with the previous version"
-  not-checked: "library behaviour other than pyca/bcrypt 5.x and argon2-cffi 25.1.0; Django and ASP.NET Identity default iterations"
+  not-checked: "library behaviour other than pyca/bcrypt 5.x and argon2-cffi 25.1.0; Django and ASP.NET Identity default iterations; the local timing and bcrypt NUL-byte measurements were not repeated"
 ---
 
 # Store and verify passwords

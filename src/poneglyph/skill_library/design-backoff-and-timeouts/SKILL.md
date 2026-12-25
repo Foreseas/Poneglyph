@@ -2,12 +2,14 @@
 name: design-backoff-and-timeouts
 description: "Use this when a client, poller, worker or SDK wrapper gets 429 or 503, times out, retries immediately, or overran a dependency during an outage; when choosing timeout values, attempt limits, Retry-After handling or a retry budget; or when retries stack across layers. Designs timeouts, retries, backoff with jitter, retry budgets and client-side throttling for calls to remote APIs, services or databases, so 429s, timeouts and outages are absorbed without retry storms. Gives the rules models usually miss: a shared rate limiter over all calls including retries, correct retry-budget math, Retry-After that pauses every worker and is never shortened, one retrying layer, per-cycle deadlines, and outage tests with a fake clock."
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   tags: "retries, timeouts, backoff, jitter, retry-budget, deadline, rate-limit, 429, 503, overload, cascading-failure, resilience, distributed-systems, http-client, sdk, retry-amplification, client-side-throttling, retry-after, poller, polling, api-client, thundering-herd, shared-rate-limit"
   requires: "code-reading"
   example-task: "Our price poller calls an external API, gets frequent 429s and timeouts, and retries every error three times immediately; during an outage it overran the API. Design the new retry, throttling and timeout strategy with concrete values."
   resources: "references/retry-math.md, references/client-throttling.md"
-  status: "unverified"
+  status: "verified"
+  verified-by: "compared limiter, backoff, Retry-After, quota header and retry budget rules with gRPC proposal A6, the AWS SDK retry behaviour page, draft-ietf-httpapi-ratelimit-headers-12, RFC 9110 and the AWS articles on jitter and on timeouts, retries and backoff; ran the Retry-After parser and recalculated the formulas and budgets"
+  sources-checked: "2026-12-25"
   basis: "gRPC retry design A6 (retryThrottling), AWS SDK retry behavior page (2026 standard mode), IETF draft-ietf-httpapi-ratelimit-headers-12, read 2026-12-12; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 16/20 without and 17/20 with the previous version"
   not-checked: "behaviour of specific HTTP client retry defaults beyond those named in the references"
 ---

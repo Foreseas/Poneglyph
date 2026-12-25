@@ -2,14 +2,16 @@
 name: prevent-database-race-conditions
 description: "Choose and apply the narrowest database mechanism that closes a concurrent-write anomaly (last item sold twice, double redemption, negative balance, overlapping bookings, lost edits): know what each isolation level and engine really prevents, then use a conditional single-statement write, unique or exclusion constraint, FOR UPDATE in fixed order, version check, advisory lock, or SERIALIZABLE with whole-transaction retry, and prove it with a deterministic reproduction (barrier after both reads, before the writes) plus a stress test with exact assertions (one success, stock 0, one order) that cannot pass when every purchase fails."
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   tags: "database-race, db-race, concurrent-checkout, inventory, race-condition, race-conditions, overselling, double-redemption, lost-updates, concurrent-requests, check-then-act, read-modify-write, toctou, transaction-isolation, isolation-level, isolation-levels, read-committed, repeatable-read, snapshot-isolation, serializable, ssi, serialization-failure, sqlstate-40001, 40001, retry-transaction, select-for-update, for-update, row-lock, pessimistic-locking, optimistic-locking, version-column, conditional-update, atomic-update, unique-constraint, exclusion-constraint, advisory-lock, predicate-lock, gap-lock, hermitage, acidrain, write-skew, phantom-read, barrier-test, postgresql-isolation, mysql-isolation"
   requires: "code-reading, database-access, test-execution"
   example-task: "Postgres at default isolation lets a one-time coupon redeem twice and a wallet go negative under parallel load. Pick the right isolation or constraint per path, implement it, and add a barrier test that fires 20 parallel requests."
   resources: "references/race-tables.md, references/race-diagnosis.md, references/background.md"
-  status: "unverified"
+  status: "verified"
+  verified-by: "compared isolation levels, locking, retries, constraints and attack timing against the PostgreSQL, MySQL, MariaDB, Oracle, CockroachDB and SQLite docs, the Hermitage results row by row, the MariaDB 11.8 release notes, MDEV-39263 and MDEV-35124, Berenson et al. 1995, the ACIDRain paper and James Kettle's 2023 race-condition research"
+  sources-checked: "2026-12-25"
   basis: "earlier local measurements in race-tables.md; test design reasoned from the documented READ COMMITTED lock-wait behaviour in the PostgreSQL manual, harness sketches not run in this pass; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 18/20 without"
-  not-checked: "harness sketches not executed against a database; in-process memory-model races"
+  not-checked: "the local PostgreSQL 17.11 measurements were not repeated; harness sketches not executed against a database; in-process memory-model races; the MariaDB isolation testing blog (page gone) and the two skills cited as counterexamples were not opened"
 ---
 # Prevent database race conditions
 

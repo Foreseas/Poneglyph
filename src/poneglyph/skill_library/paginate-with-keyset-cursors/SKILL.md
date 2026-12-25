@@ -2,14 +2,16 @@
 name: paginate-with-keyset-cursors
 description: "Return collections in pages that stay fast at any depth and do not duplicate or skip rows under concurrent writes: choose a unique sort key, a seek predicate with a matching index, an opaque validated cursor, a page-size contract, and tests that walk every page while data changes. Use for REST, RPC or GraphQL list endpoints, infinite scroll, exports, sync clients, or batch jobs walking large tables, or when deep OFFSET pages are slow or users see repeats. Gives the traps models usually miss: a tie-breaker column, row-value comparison and index order, timestamp precision lost in cursor round-trips, NULLs in sort columns, mutable sort keys, MySQL row-constructor index use, limit plus one for has-more, cursors bound to their filters."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "pagination, paginate, paging, keyset-pagination, keyset, seek-method, cursor-pagination, cursor-based-pagination, opaque-cursor, page-token, next-page-token, next-cursor, continuation-token, offset-pagination, limit-offset, offset-is-slow, deep-pagination, deep-page-slow, page-number, jump-to-page, infinite-scroll, load-more, feed-pagination, timeline-pagination, duplicate-results-across-pages, missing-rows-between-pages, page-drift, deterministic-order, stable-sort, tie-breaker, tiebreaker, unique-sort-key, composite-cursor, row-value-comparison, row-constructor, tuple-comparison, nulls-first, nulls-last, nullable-sort-column, mixed-sort-direction, backward-pagination, previous-page, before-after-cursor, relay-connections, graphql-connections, pageinfo, hasnextpage, first-after, last-before, aip-158, page-size, max-page-size, has-more, limit-plus-one, total-count, count-star, estimated-count, cursor-tampering, cursor-signing, cursor-expiry, cursor-versioning, mutable-sort-key, updated-at-sort, sort-by-score, snapshot-pagination, timestamp-precision, microseconds-milliseconds, collation-order, sharded-pagination, multi-shard-cursor, batch-iteration, iterate-large-table, export-all-rows, backfill-batches, chunked-processing, index-for-order-by, list-endpoint, rest-list-api, seek-method, row-value-comparison, relay-connections, cursor-encoding, timestamp-precision"
   requires: "code-reading, test-execution"
   example-task: "Our orders list endpoint uses page and per_page with LIMIT/OFFSET sorted by created_at DESC. Deep pages take seconds, the mobile infinite scroll shows the same orders twice when new ones arrive, and the nightly export sometimes misses rows. Redesign the pagination so it is fast and complete."
   resources: "references/keyset-recipes.md, references/background.md"
-  status: "unverified"
-  basis: "previous library text (Winand, Use The Index, Luke); database behaviour from general knowledge of Postgres and MySQL docs and the Relay connection spec, not re-read in this pass"
-  not-checked: "MySQL 8.x optimizer handling of row constructors per minor version"
+  status: "verified"
+  verified-by: "compared order, seek predicates, NULL handling, cursor and page-size rules with Markus Winand (Use The Index, Luke), Google AIP-158, Slack's pagination article, the Relay connection spec and the PostgreSQL and MySQL docs; ran the predicates on SQLite 3.50.4 with an own data set"
+  sources-checked: "2026-12-25"
+  basis: "previous library text (Winand, Use The Index, Luke)"
+  not-checked: "MySQL 8.x optimizer handling of row constructors per minor version; the row counts of the original SQLite 3.46 run (68; 86 and 52) were not reproduced exactly, the same effects were"
 ---
 
 # Paginate with keyset cursors

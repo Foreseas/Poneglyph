@@ -81,7 +81,8 @@ Sagas give up isolation. Other requests see committed intermediate states, so
 anomalies appear: a dirty read of stock reserved by a saga that later
 compensates, a lost update when a compensation writes an absolute value over a
 concurrent change, a fuzzy read when two steps of one saga read different
-values. Countermeasures (Garcia-Molina and Salem, Richardson): a semantic lock,
+values. Countermeasures (from the transaction model of Frank and Zahle, 1998,
+made widely known by Chris Richardson): a semantic lock,
 an explicit pending state that other operations must respect or refuse;
 commutative updates, increments and decrements instead of read-then-write so
 compensations cannot clobber others; a pessimistic view, reordering so risky

@@ -3,8 +3,9 @@
 Companion to `rotate-secrets-without-downtime`. Numbers and rules follow AWS
 Secrets Manager rotation strategies and Lambda stages, Google Cloud KMS key
 rotation / envelope encryption, HashiCorp Vault leases, RFC 7517 `kid`
-rollover, and JWKS overlap practice (token TTL + cache TTL + safety). "Lab n"
-maps to checks in `labs/rot-lab/lab_rotation.py` (39/39).
+rollover, and JWKS overlap practice (token TTL + cache TTL + safety). "Lab"
+refers to checks of an earlier lab script (39/39) that is not part of this
+library.
 
 ## Ownership vs sibling skills
 
@@ -32,7 +33,7 @@ Invariant: a failed test leaves `AWSCURRENT` unchanged (lab rollback).
 | Secret class | Minimum overlap |
 | --- | --- |
 | API key / DB password (static) | `max(consumer_reload, rolling_restart) + safety` |
-| JWT signing key (JWKS) | `max_token_TTL + JWKS_cache_TTL + safety` |
+| JWT signing key (JWKS) | Before the first signature with the new key: one `JWKS_cache_TTL`. After the switch: `max_token_TTL + JWKS_cache_TTL + safety` |
 | Vault dynamic lease | Remaining lease TTL at rotation (≥ worst-case rollout) |
 | Envelope KEK | Time to re-wrap all DEKs + confirm zero old-version refs |
 
@@ -55,7 +56,7 @@ path — that recreates single-user cutover (lab dual-user).
 | --- | --- | --- |
 | Create new KEK version (primary) | KMS metadata only | Scheduled hygiene |
 | Re-wrap DEK | Wrapped DEK blob only; ciphertext unchanged | Before destroying old KEK version |
-| Re-encrypt payload | Full ciphertext | DEK compromise or algorithm migration |
+| Re-encrypt payload with a new DEK | Full ciphertext | Compromised DEK, suspected misuse of the KEK that wrapped it, or algorithm migration |
 | Destroy old KEK version | KMS | Only after zero remaining wraps reference it |
 
 Destroy-before-rewrap ⇒ permanent data loss for those rows (lab envelope).
@@ -66,9 +67,10 @@ Destroy-before-rewrap ⇒ permanent data loss for those rows (lab envelope).
 | --- | --- | --- |
 | 1 | Generate key N+1; distinct `kid` | Avoid collision with cached material |
 | 2 | Publish N+1 in JWKS (not yet signing) | Verifiers can warm caches |
-| 3 | Sign new tokens with N+1 | Old tokens still verify via N |
-| 4 | Wait full overlap window | Token TTL + cache + safety |
-| 5 | Remove N from JWKS; destroy private N | Safe only after window |
+| 3 | Wait at least one full JWKS cache TTL | Warm caches do not contain N+1 before that |
+| 4 | Sign new tokens with N+1 | Old tokens still verify via N |
+| 5 | Wait full overlap window | Token TTL + cache + safety |
+| 6 | Remove N from JWKS; destroy private N | Safe only after window |
 
 Publish-after-sign or remove-early breaks verifiers (lab JWKS).
 
@@ -85,7 +87,8 @@ Publish-after-sign or remove-early breaks verifiers (lab JWKS).
 | --- | --- | --- |
 | Single-value cutover, no overlap | Stale consumers 401 until reload | cutover |
 | Revoke `AWSPREVIOUS` while pods cache it | Dual store useless; denies | revoke-before-reload |
-| Overlap = token TTL only (ignore JWKS cache) | Warm caches miss retired `kid` | overlap math |
+| Sign with the new key right after publishing it (ignore JWKS cache) | Warm caches do not know the new `kid`; fresh tokens rejected | (WorkOS, Zalando) |
+| Re-wrap DEKs after a suspected KEK misuse | The exposed DEKs still decrypt the payloads | (follows from the envelope design) |
 | Reuse `kid` for new material | Cached map wrong | kid collision |
 | Destroy KEK-v1 before DEK rewrap | Undecryptable rows | envelope |
 | finishSecret after failed testSecret | Current becomes bad | rollback |

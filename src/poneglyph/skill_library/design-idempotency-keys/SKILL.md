@@ -2,14 +2,16 @@
 name: design-idempotency-keys
 description: "Make non-idempotent writes (POST/PATCH create, charge, capture) safe to retry when a client times out and retries: the client mints and persists one high-entropy Idempotency-Key per logical action, the server stores a tenant-scoped record with payload fingerprint and IN_PROGRESS lease and replays the saved response, rejects key reuse with a different payload (422) and concurrent duplicates (409), reclaims expired claims only with a fencing token so two executions cannot run at once, marks uncertain payment outcomes UNKNOWN and reconciles with the provider before retrying, and keeps key expiry consistent with any permanent uniqueness constraint."
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
   tags: "idempotency, idempotency-key, Idempotency-Key, request-id, request_id, AIP-155, stripe-idempotency, adyen-idempotency, shopify-idempotency, aws-powertools-idempotency, idempotent-requests, request-dedup, dedup-store, response-replay, payload-fingerprint, in-progress-lock, idempotency-ttl, key-scope, composite-key, uuid4-idempotency, http-409-idempotency, http-422-idempotency, idempotency-error, retry-safe-post, exactly-once-adjacent, at-least-once-client, payment-idempotency, ietf-idempotency-key-header"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Checkout POSTs /charges; clients retry on timeout and we double-charge. Add Idempotency-Key handling with scoped dedup store, payload fingerprint, 24h response replay, 409 while in flight, and 422 on key reuse with different body."
   resources: "references/idempotency-key-tables.md, references/idempotent-operations.md, references/background.md"
-  status: "unverified"
-  basis: "Stripe idempotent requests docs and IETF draft-ietf-httpapi-idempotency-key-header-07 read 2026-12-12; lease and fencing rules are engineering guidance, not from those sources; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "fenced reclaim not run against a real database; payment provider lookup APIs other than the documented key behaviour; broker-specific delivery id semantics"
+  status: "verified"
+  verified-by: "compared key scope and lifetime, replay, status codes, fingerprint and in-progress rules against the Stripe v1 and v2 docs, IETF draft-ietf-httpapi-idempotency-key-header-09, Google AIP-155 and AIP-154, Adyen, the Shopify docs and engineering blog, AWS Powertools docs and source, RFC 9562, RFC 9110 and the GitHub webhook docs"
+  sources-checked: "2026-12-25"
+  basis: "Stripe idempotent requests docs and IETF draft-ietf-httpapi-idempotency-key-header read 2026-12-12; lease and fencing rules are engineering guidance, not from those sources; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
+  not-checked: "fenced reclaim not run against a real database; payment provider lookup APIs other than the documented key behaviour; broker-specific delivery id semantics; the lab behind the lab notes was not repeated"
 ---
 # Design idempotency keys
 

@@ -29,7 +29,7 @@ Source: OWASP Threat Modeling Cheat Sheet (STRIDE categories and properties).
 |---|---|
 | OWASP Top 10 2025 | A01 Broken Access Control (100% of tested apps; SSRF folded in), A02 Misconfiguration, A03 Supply Chain, A05 Injection, A06 Insecure Design, A10 Exceptional Conditions (new) |
 | OWASP API Top 10 2023 | API1 BOLA, API2 Broken Auth, API3 BOPLA, API4 Resource Consumption, API5 BFLA, API6 Sensitive Business Flows, API7 SSRF |
-| CWE Top 25 2025 | 1 CWE-79 XSS, 2 CWE-89 SQLi, 3 CWE-352 CSRF, 4 CWE-862 Missing Authz, 9 CWE-78 OS Cmd (20 KEV, most), 22 CWE-918 SSRF, 24 CWE-639 IDOR |
+| CWE Top 25 2026 | 1 CWE-79 XSS, 2 CWE-78 OS Cmd (16 KEV, most), 3 CWE-89 SQLi, 4 CWE-306 Missing Authn, 5 CWE-284 Improper Access Control, 6 CWE-94 Code Injection, 10 CWE-862 Missing Authz, 13 CWE-918 SSRF, 22 CWE-863 Incorrect Authz; just outside: 26 CWE-639 IDOR, 44 CWE-352 CSRF |
 
 Adjust for your surface: a managed-runtime web app has little CWE-787/416
 memory-corruption exposure; a multi-tenant API lives on API1/CWE-639.

@@ -40,6 +40,7 @@ Lab: 1–2, 3, 5, 4, 13, 7–8, 9–10.
 | Stripe API v1 | `Idempotency-Key` | ≥24h then prune | UUID4; ≤255 chars; no PII; caches errors; POST only |
 | Adyen | `Idempotency-Key` | 7–14 days | ≤64 chars; company-account scope; concurrent → 409/422 |
 | Shopify Payments | key / `unique_token` | (product-specific) | Concurrent → 409; IncomingRequest per client+key |
+| Shopify GraphQL Admin | `@idempotent(key:)` directive | 24h from the original request | Concurrent → `IDEMPOTENCY_CONCURRENT_REQUEST`; the replay is rebuilt from current records and can differ from the first response |
 | Google AIP-155 | `request_id` | "reasonable" | Optional; must guarantee idempotency if set; UUID4 |
 | AWS Powertools | derived hash or event subset | Default 3600s | IN_PROGRESS lock; delete on exception; payload validation JMESPath |
 | IETF draft | `Idempotency-Key` Structured Field | Resource-defined | 400 missing; 422 reuse+diff payload; 409 in flight |
@@ -102,4 +103,5 @@ Lab: 1–2, 3, 5, 4, 13, 7–8, 9–10.
 | AWS Powertools Idempotency (Python) | https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/ |
 | Adyen API idempotency | https://docs.adyen.com/development-resources/api-idempotency |
 | Shopify idempotent requests | https://shopify.dev/docs/api/usage/idempotent-requests |
+| Shopify `@idempotent` mutations | https://shopify.dev/docs/api/usage/implementing-idempotency |
 | Shopify eng: resilient GraphQL idempotency | https://shopify.engineering/building-resilient-graphql-apis-using-idempotency |

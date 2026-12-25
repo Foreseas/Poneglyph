@@ -2,14 +2,16 @@
 name: bisect-regressions
 description: "Find the change that introduced a regression and prove it: define a reliable predicate, search commits, dependency versions, config or data with git bisect run or a manual binary search, and confirm by reverting on top of the broken version. Use when something worked in an older release and fails now, a performance number got worse, or a dependency upgrade broke behaviour. Gives the rules models usually miss: git bisect run exit codes (125 skip, above 127 aborts), --first-parent for merge-heavy history, custom terms for performance, lockfile and build-cache drift between commits, flaky predicates that need repeated runs, a separate worktree instead of git clean on your checkout."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "bisect, git-bisect, regression, binary-search, delta-debugging, ddmin, minimal-reproduction, test-case-reduction, which-commit-broke, it-used-to-work, dependency-upgrade, lockfile, ci-only-failure, performance-regression, debugging, git-bisect, bisect-run, first-parent, bisect-terms, git-worktree"
   requires: "code-reading, test-execution, version-control"
   example-task: "The export endpoint worked in v2.3 and returns a 500 on main, about 600 commits later; find which change broke it and prove it."
   resources: "references/search-recipes.md, references/background.md"
-  status: "unverified"
-  basis: "previous library text (git bisect run exit-code semantics); git options from general knowledge of the git-bisect manual, not re-read in this pass"
-  not-checked: "behaviour in git versions older than 2.29"
+  status: "verified"
+  verified-by: "compared exit codes, skip, custom terms, log and replay and first-parent search with the git-bisect manual and the Git 2.29 release notes and ran them on Git 2.54, including a separate worktree; 1-minimality with Zeller and Hildebrandt 2002; predicate checks with lkc-studio/claude-skill-bisect"
+  sources-checked: "2026-12-25"
+  basis: "previous library text (git bisect run exit-code semantics)"
+  not-checked: "behaviour in git versions older than 2.29; the recipes for dependencies, CI environments and input reduction were not executed"
 ---
 
 # Bisect regressions

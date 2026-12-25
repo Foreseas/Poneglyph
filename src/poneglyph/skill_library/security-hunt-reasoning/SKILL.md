@@ -2,11 +2,14 @@
 name: security-hunt-reasoning
 description: "Decide where your own or an authorized application is most likely insecure and what to look at first: map the real attack surface and a product model (actors, objects, state transitions, who controls each value and who enforces each rule), weigh anonymous and highly privileged users, threat-model with the four threat-modeling questions and STRIDE, prioritize by likelihood times impact against OWASP Top 10 2025, OWASP API Top 10 2023 and CWE Top 25 base rates and by boundary density, recognize recurring classes (access control and IDOR/BOLA, injection and SSTI, SSRF, business-logic abuse, race conditions, fail-open error handling, supply chain), write testable hypotheses, tell strong differentials from weak signals and false leads, confirm with safe oracles, bound coverage and negative results, judge chains by their weakest link, and hunt variants of a just-patched bug. Background knowledge for systems you may test, not an attack playbook."
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   tags: "security-hunting, security, appsec, vulnerability-hunting, bug-hunting, vulnerability-research, threat-modeling, threat-model, stride, dread, pasta, octave, linddun, vast, attack-trees, misuse-cases, abuse-cases, attack-surface, attack-surface-analysis, attack-surface-mapping, entry-points, trust-boundaries, data-flow-diagram, dfd, relative-attack-surface-quotient, rsq, owasp, owasp-top-10, owasp-top-10-2025, broken-access-control, a01, security-misconfiguration, a02, software-supply-chain, a03, cryptographic-failures, a04, injection, a05, insecure-design, a06, authentication-failures, a07, integrity-failures, a08, logging-failures, a09, mishandling-exceptional-conditions, a10, fail-open, failing-securely, cwe-636, owasp-api-security-top-10, api1, bola, idor, api3, bopla, api5, bfla, api6, sensitive-business-flow, api7, ssrf, cwe-top-25, cwe-79, xss, cross-site-scripting, cwe-89, sql-injection, cwe-352, csrf, cwe-862, missing-authorization, cwe-78, os-command-injection, cwe-94, code-injection, cwe-502, deserialization, cwe-918, cwe-639, cwe-284, cwe-863, server-side-template-injection, ssti, business-logic, logic-flaws, race-conditions, toctou, limit-overrun, single-packet-attack, blind-injection, boolean-oracle, timing-oracle, out-of-band, oast, variant-analysis, patch-gap, regression, project-zero, mitre-attack, reconnaissance, priority, likelihood-impact, risk-ranking, deny-by-default, least-privilege, defense-in-depth, scanner-blind-spots, defensive-security, authorized-testing, hypothesis-driven, product-model, trust-model, misplaced-trust, confused-identity, discriminating-comparison, differential-testing, weak-signals, false-positives, false-leads, evidence-quality, coverage, negative-results, proven-negative, blocked-surface, discovery-access, exploit-access, black-box, gray-box, white-box, vulnerability-chaining, exploit-chain, capability-composition, weakest-link, bug-bounty, hunt-strategy, program-scope, scope-enforcement, reportable-finding, disclosure-intelligence, hacktivity, technology-fingerprint, boundary-density, pentest-preparation"
   requires: "code-reading, system-architecture"
   example-task: "We own a multi-tenant SaaS (Next.js API, Postgres, background workers, S3, a third-party payments API) and want to find where it is most likely exploitable before our own pen test. Map the attack surface, threat-model it, decide which vulnerability classes to chase first and why, and describe how to go from a weak signal to a confirmed finding without guessing or breaking data, staying inside our own systems."
   resources: "references/hunt-reasoning-tables.md"
+  status: "partial"
+  basis: "compared on 2026-12-25 with OWASP Top 10 2025, OWASP API Security Top 10 2023, CWE Top 25 2026 with its key insights, the OWASP Threat Modeling and Attack Surface Analysis cheat sheets, OWASP WSTG business logic testing, PortSwigger Web Security Academy, the Project Zero 2022 mid-year review and MITRE ATT&CK Enterprise"
+  not-checked: "everything marked as Poneglyph nodes (generators, six-part hypothesis, signal strength, false leads, coverage cells, chains, evidence gates) is own methodology without an outside source; probes were not executed"
 ---
 
 # Reason about where your app is weak and what to hunt first
@@ -90,15 +93,21 @@ The current evidence on what actually breaks:
   to sensitive business flows (API6) and SSRF (API7) close behind. APIs
   expose far more object identifiers than classic web apps, so authorization
   is the dominant API risk.
-- CWE Top 25 2025 (from 39,080 CVEs) ranks CWE-79 XSS first (score 60.38),
-  then CWE-89 SQL injection, CWE-352 CSRF, and CWE-862 Missing Authorization
-  (up five places to fourth). CWE-78 OS command injection carried the most
-  KEV (actively exploited) CVEs at 20. CWE-639 (authorization bypass through
-  user-controlled key, the IDOR CWE) jumped six places.
+- CWE Top 25 2026 (from 81,550 CVEs; its new formula adds known
+  exploitation, KEV, and exploit prediction, EPSS) ranks CWE-79 XSS first
+  (score 44.24), CWE-78 OS command injection second (44.19, with 16 the most
+  KEV CVEs) and CWE-89 SQL injection third, then CWE-306 Missing
+  Authentication (up 17 places), CWE-284 Improper Access Control (up 14) and
+  CWE-94 code injection. CWE-862 Missing Authorization is tenth, CWE-918
+  SSRF 13th. CWE-639 (authorization bypass through user-controlled key, the
+  IDOR CWE) sits just outside at 26, and CWE-352 CSRF fell from 3 to 44.
+  Formula and dataset changed, so a lower rank than in 2025 does not prove
+  that a class became rarer.
 
-The signal from all three: authorization and injection dominate, logic and
+The signal from all three: access control and injection dominate, logic and
 design flaws are high-impact and under-detected, and actively-exploited-in-
-the-wild weight (KEV) is where command/code execution lives. That ordering
+the-wild weight (KEV) is where command/code execution and missing
+authentication live. That ordering
 is a starting prior; adjust it for your own surface (an app with no native
 rendering has little buffer-overflow exposure; a multi-tenant API lives or
 dies on BOLA).
@@ -393,9 +402,10 @@ classes above.
   open).
 - OWASP API Security Top 10 2023 (API1 BOLA, API3 BOPLA, API5 BFLA, API6
   unrestricted access to sensitive business flows, API7 SSRF).
-- CWE Top 25 2025 (CWE-79 first at 60.38; CWE-89, CWE-352, CWE-862 up five to
-  fourth; CWE-78 highest KEV count at 20; CWE-639 up six; dataset of 39,080
-  CVEs).
+- CWE Top 25 2026 and its key insights (CWE-79 first at 44.24; CWE-78 second
+  with the highest KEV count, 16; CWE-306 up 17 to fourth; CWE-862 tenth;
+  CWE-639 at 26 and CWE-352 at 44 outside the list; dataset of 81,550 CVEs;
+  new scoring formula).
 - OWASP WSTG Business Logic Testing (scanners cannot find logic flaws;
   think beyond conventional wisdom; price/workflow/loyalty abuse examples)
   and Authorization Testing / PortSwigger Web Security Academy Access Control

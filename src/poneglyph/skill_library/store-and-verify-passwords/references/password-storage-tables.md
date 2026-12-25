@@ -43,7 +43,7 @@ about 3.2 GiB; 50 at 19 MiB is about 0.95 GiB.
 | Long-password DoS | Some PBKDF2 implementations re-hash long passwords every iteration; Django 2013 (CVE-2013-1443) then capped passwords at 4096 bytes | Hard byte cap before hashing; time a maximum-length input |
 | Normalization mismatch | One client sends NFD, another NFC; NIST recommends NFC before hashing | Composed and decomposed forms verify identically on every path |
 
-## NIST SP 800-63B-4 password rules (August 2025)
+## NIST SP 800-63B-4 password rules (July 2025)
 
 | Rule | Requirement |
 | --- | --- |
