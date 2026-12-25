@@ -2,11 +2,15 @@
 name: review-code-for-security-flaws
 description: "Security-review your own application code before a release by inventorying every entry point (routes, webhooks, uploads, jobs, queue consumers, admin and CLI functions), sketching data flows and trust boundaries with STRIDE, ranking candidates by impact and reachability, tracing untrusted input from source to sink for the recurring OWASP Top 10 and CWE Top 25 classes (injection, XSS, path traversal and uploads, CSRF, SSRF, deserialization, authentication and secrets, crypto, misconfiguration, dependencies, logging, resource exhaustion, memory safety), proving each finding with a failing test before fixing, recording dismissed false positives with a reason, and leaving regression tests. Background knowledge for reviewing code you own, not a command playbook; access control is covered by enforce-object-level-authorization."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "security-code-review, security, appsec, secure-code-review, code-review, security-review, pre-release-review, defensive-security, threat-modeling, stride, microsoft-stride, data-flow-diagram, dfd, trust-boundary, attack-surface, entry-points, entry-point-inventory, source-to-sink, taint-analysis, risk-prioritization, impact, reachability, owasp-top-10, owasp-top-10-2021, cwe-top-25, cwe-top-25-2024, owasp-asvs, asvs-5, owasp-code-review-guide, injection, sql-injection, cwe-89, command-injection, cwe-78, cwe-77, code-injection, cwe-94, xss, cross-site-scripting, cwe-79, path-traversal, cwe-22, zip-slip, file-upload, cwe-434, csrf, cwe-352, ssrf, cwe-918, deserialization, cwe-502, xxe, cwe-611, authentication, cwe-287, cwe-306, hard-coded-credentials, cwe-798, secrets-in-code, cryptographic-failures, weak-crypto, security-misconfiguration, debug-mode, cors, security-headers, vulnerable-dependencies, outdated-components, sca, supply-chain, lockfile, logging-failures, information-exposure, cwe-200, error-handling, resource-consumption, cwe-400, denial-of-service, input-validation, cwe-20, memory-safety, cwe-787, cwe-125, cwe-416, cwe-190, broken-access-control, owasp-a01, regression-test, security-regression-test, reproduce-finding, false-positive, triage, variant-analysis, review-checklist, review-mistakes"
   requires: "code-reading, test-execution"
   example-task: "Before releasing v2 of our Flask + Celery + Postgres app we want a security review of our own code. New in this release: a Stripe webhook handler, avatar uploads stored on disk, a 'fetch preview for URL' feature, a nightly CSV import job and an admin page for refunds. Find the weaknesses that matter most, prove each one with a failing test, fix it, and leave regression tests that keep it fixed."
   resources: "references/security-review-tables.md"
+  status: "verified"
+  verified-by: "compared categories, CWE mappings and ranks with the OWASP Top 10:2025 pages and the CWE Top 25 2026 with its key insights, STRIDE and data-flow elements with the OWASP Threat Modeling Cheat Sheet and the Microsoft Threat Modeling Tool docs, chapters with ASVS 5.0.0 and the statement on scanners with the OWASP Code Review Guide v2.0"
+  sources-checked: "2026-12-25"
+  not-checked: "the prioritization grid, the finding record and the list of typical mistakes are own method without an outside source; tests were not executed"
 ---
 
 # Review code for security flaws
@@ -30,8 +34,8 @@ sink: a query, a shell, a template, a file path, an outbound request, a
 deserializer, a redirect, a log line) and asks what stands in between. Most
 findings are a missing or wrong control on one such path; most misses come
 from paths nobody listed. The OWASP Code Review Guide makes the same point:
-scanners improve every year, but manual security code review keeps a
-prominent place in a secure development life cycle.
+scanners locate known patterns exactly, but flaws in business logic and
+design stay untouched by them; a person has to understand the context.
 
 ### Threat model before you read code
 
@@ -114,19 +118,23 @@ code is ugliest.
 
 ### Weakness classes: where they hide, how to spot, how to fix, how to test
 
-The OWASP Top 10 2021 (A01 Broken Access Control, A02 Cryptographic
-Failures, A03 Injection, A04 Insecure Design, A05 Security Misconfiguration,
-A06 Vulnerable and Outdated Components, A07 Identification and
-Authentication Failures, A08 Software and Data Integrity Failures, A09
-Security Logging and Monitoring Failures, A10 Server-Side Request Forgery)
-groups risks; the CWE Top 25 2024 ranks concrete weaknesses behind 31,770
-CVE records (top five: CWE-79 XSS, CWE-787 out-of-bounds write, CWE-89 SQL
-injection, CWE-352 CSRF, CWE-22 path traversal). Use both as a coverage
-check, not as the whole review. The table version with more detail is in
+The OWASP Top 10:2025 (A01 Broken Access Control, which now includes SSRF,
+A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04
+Cryptographic Failures, A05 Injection, A06 Insecure Design, A07
+Authentication Failures, A08 Software or Data Integrity Failures, A09
+Security Logging and Alerting Failures, A10 Mishandling of Exceptional
+Conditions) groups risks; the CWE Top 25 2026 ranks concrete weaknesses
+behind 81,550 CVE records (top five: CWE-79 XSS, CWE-78 OS command
+injection, CWE-89 SQL injection, CWE-306 missing authentication, CWE-284
+improper access control). The numbers change between editions (injection was
+A03 in 2021), so always name the edition. A fall in the ranking is not an
+all-clear: CSRF went from 3rd to 44th in 2026 because the new formula
+weighs known exploitation more. Use both as a coverage check, not as the
+whole review. The table version with more detail is in
 `references/security-review-tables.md`.
 
 Injection: SQL (CWE-89), OS command (CWE-78, CWE-77), code (CWE-94), part
-of A03.
+of A05.
 - Where: string-built queries (`f"... {x}"`, template literals,
   concatenation), ORM escape hatches (`raw`, `$queryRawUnsafe`, `literal`,
   `extra`), dynamic `ORDER BY` or column names, `shell=True`, `exec`,
@@ -141,7 +149,7 @@ of A03.
   newlines are treated literally (query returns the literal match or none,
   no error, no extra command run); an unknown sort key is rejected.
 
-Cross-site scripting (CWE-79, A03).
+Cross-site scripting (CWE-79, A05).
 - Where: `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `|safe`,
   `mark_safe`, `Html.Raw`, triple-stash templates, `href`/`src` built from
   input (`javascript:` URLs), JSON embedded in inline scripts, Markdown
@@ -166,7 +174,7 @@ layer and the two-tenant negative test matrix are in the
 here.
 
 Path traversal and dangerous uploads (CWE-22 under A01, CWE-434 under
-A04).
+A06).
 - Where: `open(base + name)`, `path.join(dir, req.params.file)`, download
   endpoints, archive extraction (zip slip), upload handlers that keep the
   client's file name or trust its extension or `Content-Type`.
@@ -194,7 +202,7 @@ CSRF (CWE-352, mapped under A01).
 - Test: a state-changing request without a token, or with a foreign
   `Origin`, is rejected and changes nothing.
 
-Server-side request forgery (CWE-918, A10).
+Server-side request forgery (CWE-918, A01; its own category A10 until 2021).
 - Where: URL previews, image fetch by URL, webhook targets set by users,
   PDF or HTML renderers, import from URL, OAuth or OpenID metadata
   discovery with user-supplied issuers.
@@ -210,7 +218,7 @@ Server-side request forgery (CWE-918, A10).
   the resolver) and a redirect to an internal address are all refused.
 
 Unsafe deserialization and integrity (CWE-502, A08; XML external entities
-CWE-611 sits under A05).
+CWE-611 sits under A02).
 - Where: `pickle`, `yaml.load` with an unsafe loader, Java native
   serialization, .NET `BinaryFormatter`, PHP `unserialize`, objects in
   cookies or caches, XML parsers with DTDs enabled, update or plugin
@@ -241,7 +249,7 @@ Authentication and secrets (A07; CWE-287, CWE-306, CWE-798).
   refuses to start when a required secret is missing instead of using a
   default; a secret scanner runs in CI.
 
-Cryptographic failures (A02; CWE-327, CWE-328, CWE-330, CWE-319).
+Cryptographic failures (A04; CWE-327, CWE-328, CWE-330, CWE-319).
 - Where: home-made crypto, MD5 or SHA-1 for passwords or signatures,
   `Math.random`/`random` for tokens, ECB mode, static IVs, TLS verification
   turned off (`verify=False`, `rejectUnauthorized: false`), sensitive data
@@ -253,7 +261,7 @@ Cryptographic failures (A02; CWE-327, CWE-328, CWE-330, CWE-319).
   check length and alphabet); HTTP clients reject an invalid certificate in
   an integration test; a tampered ciphertext or MAC fails.
 
-Security misconfiguration (A05).
+Security misconfiguration (A02).
 - Where: debug mode or verbose errors in production, default credentials,
   permissive CORS, missing cookie flags (`Secure`, `HttpOnly`, `SameSite`),
   missing security headers, open admin consoles, public buckets, sample
@@ -266,7 +274,7 @@ Security misconfiguration (A05).
   contains no stack trace; an unknown `Origin` is not reflected; session
   cookies carry the expected flags.
 
-Vulnerable and outdated components (A06).
+Vulnerable and outdated components (part of A03, software supply chain).
 - Where: manifests without lockfiles, unpinned base images, abandoned
   packages, copied-in vendored code, transitive dependencies.
 - Fix: committed lockfiles, a dependency audit in CI that fails on known
@@ -278,7 +286,8 @@ Vulnerable and outdated components (A06).
   usage, a test that exercises the previously vulnerable call.
 
 Logging, errors and information exposure (A09; CWE-200 is mapped under
-A01).
+A01, error messages with sensitive data CWE-209 and failing open CWE-636
+under A10).
 - Where: no audit events for logins, failures, role changes, refunds and
   deletions; secrets, tokens, passwords or personal data written to logs;
   user input written to logs unescaped (log injection); exceptions that
@@ -308,7 +317,7 @@ length arithmetic, buffer indexing and object lifetimes, build tests with
 sanitizers and fuzz the parsers. In memory-safe languages the same CWEs
 reach you through native dependencies, which is a component question.
 
-Insecure design (A04) and business logic are found by the threat model, not
+Insecure design (A06) and business logic are found by the threat model, not
 by grepping: negative quantities, skipped workflow steps, replayed
 webhooks, coupon stacking, two concurrent refunds. Race conditions have
 their own skill (`prevent-database-race-conditions`); webhook signatures
@@ -427,14 +436,13 @@ next reviewer can challenge them when the code around them changes.
 
 ## Sources
 
-- OWASP Top 10 2021 (A01 to A10 categories and their CWE mappings, for
-  example CWE-22, CWE-200 and CWE-352 under A01, CWE-79, CWE-89 and
-  CWE-94 under A03, CWE-434 under A04, CWE-611 under A05, CWE-306 and
-  CWE-798 under A07, CWE-502 under A08).
-- MITRE CWE Top 25 Most Dangerous Software Weaknesses 2024 (ranking and
-  entries CWE-79 through CWE-306, dataset of 31,770 CVE records; the page
-  marks 2024 as a previous version, so check for a newer edition when
-  mapping).
+- OWASP Top 10:2025, https://top10.owasp.org/2025/ (A01 to A10 categories and
+  their CWE mappings, for example CWE-22, CWE-200, CWE-352 and CWE-918 under
+  A01, CWE-611 under A02, CWE-20, CWE-79, CWE-89 and CWE-94 under A05, CWE-434
+  under A06, CWE-306 and CWE-798 under A07, CWE-502 under A08).
+- MITRE CWE Top 25 Most Dangerous Software Weaknesses 2026,
+  https://cwe.mitre.org/top25/ (ranking and key insights, 81,550 CVE records;
+  a new edition appears every year).
 - Microsoft Threat Modeling Tool documentation, "Threats" (STRIDE
   categories and their descriptions, part of the Microsoft Security
   Development Lifecycle) and "Feature overview" (stencils: process,
@@ -442,9 +450,9 @@ next reviewer can challenge them when the code around them changes.
 - OWASP Threat Modeling Cheat Sheet (four questions after the Threat
   Modeling Manifesto, DFDs with trust boundaries, STRIDE table with the
   violated property per category).
-- OWASP Code Review Guide v2.0 (July 2017): why and how of code reviews,
-  vulnerability chapters based on the OWASP Top 10 2013, reviewer checklist
-  in the appendix, manual review alongside scanners.
+- OWASP Code Review Guide v2.0 (2017): why and how of code reviews,
+  strengths and limits of scanners, vulnerability chapters A1 Injection to
+  A10 Unvalidated Redirects and Forwards, reviewer checklist in the appendix.
 - OWASP Application Security Verification Standard 5.0.0 (chapters V1
   Encoding and Sanitization through V17 WebRTC, for example V5 File
   Handling, V8 Authorization, V13 Configuration, V16 Security Logging and

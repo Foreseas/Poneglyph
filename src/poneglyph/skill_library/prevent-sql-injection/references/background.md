@@ -30,11 +30,12 @@ for that (bind parameters). Identifiers, keywords, operators and whole
 fragments do not, which is where most current
 injection bugs now live. Review by slot, not by keyword.
 
-The 2025 CWE Top 25 ranks CWE-89 second (up from third in 2024). One
+The 2026 CWE Top 25 ranks CWE-89 third (second in 2025) with 3,901 CVE
+records in twelve months. One
 bug in one product can be mass-exploited: the MOVEit Transfer zero-day
 CVE-2023-34362 was an unauthenticated SQL injection that the CL0P group
-used from 27 May 2023 to steal data (CISA AA23-158A); Emsisoft's tally
-passed 2,700 affected organizations.
+used from 27 May 2023 to steal data (CISA AA23-158A); Emsisoft counted
+2,773 affected organizations by June 2024.
 
 ### Know where the binding happens
 
@@ -62,11 +63,16 @@ the value's type all match what the server will do. Consequences:
   `0xbf5c` is one character that leaves a bare quote, breaks the escape (Shiflett 2006; the reason
   `mysql_real_escape_string` needs the connection charset). Use utf8mb4
   and set the charset in the connection options, not with `SET NAMES`.
+  mysql2 up to 3.24.6 always wrote `\'`, so with `NO_BACKSLASH_ESCAPES` on
+  the server even `query("... WHERE x = ?", [value])` was injectable
+  (CVE-2026-139877, fixed in 3.25.0). Its `execute()` sends real prepared
+  statements and was not affected.
 - Emulated prepares bring a second parser. PDO scans the statement for
   `?` and `:name` itself; Kues (Assetnote, DownUnderCTF 2025) showed that
   a user-chosen column name like `` `?#\0` `` makes PDO bind a value
   inside the identifier, and that before PHP 8.4 a PostgreSQL query mixing
-  `$pdo->quote()` output with a bound `?` is injectable through `\'`.
+  `$pdo->quote()` output with a bound `?` is injectable through `\'` when
+  emulation is switched on.
   Never mix hand-built fragments and placeholders under emulation; set
   `PDO::ATTR_EMULATE_PREPARES => false` for MySQL.
 - Server-side binding has a structural side effect: PostgreSQL refuses
@@ -153,7 +159,9 @@ the caller:
   '_connector'`. Earlier Django CVEs hit the same pattern through
   `annotate`/`aggregate`/`extra` aliases (CVE-2022-28346), JSONField keys
   in `values()` (CVE-2024-42005) and `FilteredRelation` aliases
-  (CVE-2025-57833).
+  (CVE-2025-57833). Sequelize 6 before 6.37.8 pasted the text after `::` in
+  a JSON key into `CAST(... AS ...)` (CVE-2026-30951): keys from a request
+  are structure, not data.
 - ORM Leak (Brown, elttam 2024): even with no SQL injection, client-chosen
   lookups form an oracle. `filter(**{"password__startswith": "md5$"})`
   returned 1 row, a wrong prefix 0 (measured, Django 5.2.7), so a hash or
@@ -251,8 +259,8 @@ do not replace binding.
    and `where: req.body` with explicit allowlists of fields and lookups;
    exclude secret columns from filterable and sortable sets; upgrade
    Django to the latest security release (the `_connector` fix is old: also
-   CVE-2026-132092, `range`/`in` lookups, fixed 2026-12-02 in 5.2.20, 6.0.11
-   and 6.1.4).
+   CVE-2026-132092, `range`/`in` lookups on aliases or key transforms with
+   percent signs, fixed 2026-12-02 in 5.2.20, 6.0.11 and 6.1.4).
 6. Trace stored data. For each value read from the database, a file, a
    queue or another service, follow it to the next SQL sink and apply the
    same slot rule; review dynamic SQL inside the database.
@@ -260,8 +268,8 @@ do not replace binding.
    application roles, read-only replicas or roles for read paths, column
    grants or views for secrets, multi-statement execution off, and
    database errors kept out of responses (error-based extraction): the
-   client gets one generic message and a correlation id, the driver error
-   goes to the server log (OWASP Error Handling Cheat Sheet).
+   client gets one generic message, the driver error goes to the server log
+   (OWASP Error Handling Cheat Sheet); a correlation id in both links them.
 8. Prove it against the real engine. For every sink, send a payload suite
    through the public interface and assert what a correct fix produces, not
    "nothing changed". A payload in a value slot is plain data: seed a row
@@ -318,8 +326,8 @@ do not replace binding.
   backed, inference, stored procedures, alternate encodings).
 - OWASP SQL Injection Prevention and Query Parameterization Cheat Sheets
   (defence options, identifier allowlisting, least privilege).
-- MITRE 2025 CWE Top 25 (CWE-89 at rank 2); CISA AA23-158A (CL0P,
-  MOVEit CVE-2023-34362); Emsisoft MOVEit tally.
+- MITRE 2026 CWE Top 25 (CWE-89 at rank 3) and 2025 (rank 2); CISA
+  AA23-158A (CL0P, MOVEit CVE-2023-34362); Emsisoft MOVEit tally.
 - Django security releases 5.2.8/5.1.14/4.2.26, 5 November 2025
   (CVE-2025-64459, GHSA-frmv-pr5f-9mcr) and earlier advisories
   CVE-2022-28346, CVE-2024-42005, CVE-2025-57833.
@@ -327,7 +335,9 @@ do not replace binding.
   conditions, relational filtering, Ransack/Strapi/Ghost precedents).
 - Flatt Security (stypr): "Finding an unseen SQL Injection by bypassing
   escape functions in mysqljs/mysql", 2022; node-mysql2 issue #4051 and
-  PR #4054 (February 2026, `sql-escaper` object handling).
+  PR #4054 (February 2026, `sql-escaper` object handling);
+  GHSA-f763-mv98-7rv9 / CVE-2026-139877 (mysql2, `NO_BACKSLASH_ESCAPES`,
+  December 2026); GHSA-6457-6jrx-69cr / CVE-2026-30951 (Sequelize JSON cast).
 - Kues (Assetnote/Searchlight Cyber): "A Novel Technique for SQL Injection
   in PDO's Prepared Statements", July 2025.
 - Shiflett: "addslashes() Versus mysql_real_escape_string()", 2006 (GBK).

@@ -4,7 +4,8 @@ Reference data for prevent-host-header-attacks. Lab numbers refer to
 `labs/hh-lab` (`run_all.sh`): `dj_lab.py` (Django 6.1.2, 18/18),
 `ex_lab.js` (Express 4.22.3 and 5.3.0, 15/15), `rails_lab.rb` (Rack 3.2.7 and
 actionpack 8.1.4 `HostAuthorization`, 14/14) and `ngx_lab.py` (nginx 1.26.3
-in front of a Python echo back end, 10/10). Total 57/57. Behaviour can change
+in front of a Python echo back end, 10/10). Total 57/57. The test files are
+the author's own and not part of this library. Behaviour can change
 between versions; re-run the probes after upgrades.
 
 ## Where the host can come from
@@ -17,7 +18,7 @@ between versions; re-run the probes after upgrades.
 | Duplicate `Host` | two `Host:` lines | RFC 9112 §3.2: MUST 400. nginx 1.26: 400 (lab). 2013: Varnish first, Apache concatenated, nginx+PHP last (Kettle) |
 | Junk port / userinfo | `Host: app.example:@evil.test` | nginx routes by hostname, `$host` = `app.example`, `$http_host` = raw (lab); Django and Rails reject (lab) |
 | `X-Forwarded-Host` | `X-Forwarded-Host: evil.test` | Rack/Rails always; Django if `USE_X_FORWARDED_HOST`; Express if `trust proxy`; Laravel/Symfony if proxy trusted; Spring with `ForwardedHeaderFilter`; ASP.NET with `ForwardedHeaders.XForwardedHost` |
-| `Forwarded: host=` | `Forwarded: for=1.2.3.4;host=evil.test;proto=https` | RFC 7239 §5.3; Spring, Rack and some proxies |
+| `Forwarded: host=` | `Forwarded: for=1.2.3.4;host=evil.test;proto=https` | RFC 7239 §5.3; Rack (before `X-Forwarded-Host`; Rails' own `request.host` ignores it), Spring (only if chosen from Framework 7.1 / Boot 4.2 on) and some proxies |
 | Vendor headers | `X-Host`, `X-Forwarded-Server`, `X-HTTP-Host-Override`, `X-Original-Host` | Specific frameworks, CDNs and plugins; inventory per stack |
 
 ## Forwarded-host behaviour per framework (lab-verified where marked)
@@ -27,8 +28,8 @@ between versions; re-run the probes after upgrades.
 | Django 6.1 | Ignored (`USE_X_FORWARDED_HOST = False`) (lab 8) | Whole string validated, rejected (lab 11) | `ALLOWED_HOSTS`, applies to `get_host()` and therefore `build_absolute_uri` and `PasswordResetForm` (lab 1-7, 15) |
 | Rack 3.2 / Rails 8.1 | **Used**, even from untrusted peer (lab R1, R2) | Rightmost value (lab R3) | `config.hosts`; checks `Host` and `X-Forwarded-Host` (lab R4-R11); empty = off in production (lab R12) |
 | Express 4 / 5 | Ignored (`trust proxy` false) (lab E1) | With `trust proxy` true: leftmost, client value (lab E5) | None built in |
-| Laravel 11/12 | Used only if peer is in `trustProxies(at:)` | Symfony Request rules | `trustHosts(at:)`, opt-in, regex, subdomains of `app.url` trusted by default |
-| Spring MVC / Boot | Ignored unless `ForwardedHeaderFilter` or `server.forward-headers-strategy` | Filter / container specific | Spring Security `StrictHttpFirewall.setAllowedHostnames` (default any) |
+| Laravel 11 to 13 | Used only if peer is in `trustProxies(at:)` | Symfony Request rules | `trustHosts(at:)`, opt-in, regex, subdomains of `app.url` trusted by default; not enforced in `local` and unit tests |
+| Spring MVC / Boot | Ignored unless `ForwardedHeaderFilter` or `server.forward-headers-strategy` (from Boot 4.2 `server.request.header.forwarded.strategy`); on by default when Boot detects a cloud platform | Filter / container specific | Spring Security `StrictHttpFirewall.setAllowedHostnames` (default any) |
 | ASP.NET Core | Ignored unless `ForwardedHeaders.XForwardedHost` | `ForwardLimit` 1: rightmost entry | `AllowedHosts` (host filtering, off when unset); `ForwardedHeadersOptions.AllowedHosts` for forwarded host |
 
 ## Configuration snippets
@@ -37,9 +38,9 @@ between versions; re-run the probes after upgrades.
 | --- | --- |
 | Django | `ALLOWED_HOSTS = ["app.example", ".api.example"]`; `USE_X_FORWARDED_HOST = True` only behind a proxy that overwrites it; reset links via `PasswordResetForm.save(domain_override="app.example", use_https=True)` or `django.contrib.sites` with the right `SITE_ID` |
 | Rails | `config.hosts << "app.example"`; `config.hosts << ".api.example"`; `config.host_authorization = { exclude: ->(request) { request.path == "/up" } }`; `config.action_mailer.default_url_options = { host: "app.example", protocol: "https" }` |
-| Laravel | `->withMiddleware(function (Middleware $middleware): void { $middleware->trustProxies(at: ['10.0.0.0/8']); $middleware->trustHosts(at: ['^app\.example$'], subdomains: false); })`; `APP_URL=https://app.example` and a forced root URL for generated links |
+| Laravel | `->withMiddleware(function (Middleware $middleware): void { $middleware->trustProxies(at: ['10.0.0.0/8']); $middleware->trustHosts(at: ['^app\.example$'], subdomains: false); })`; `APP_URL=https://app.example` and `URL::useOrigin(config('app.url'))` for generated links |
 | Express | `app.set('trust proxy', '10.0.0.0/8')` (never `true` unless the app is unreachable except via the proxy); middleware: `if (!ALLOWED.has(req.hostname)) return res.sendStatus(421)`; build links from `process.env.PUBLIC_ORIGIN` |
-| Spring Boot | `server.forward-headers-strategy=framework` (or `native`) only behind a stripping proxy; `StrictHttpFirewall fw = new StrictHttpFirewall(); fw.setAllowedHostnames(h -> h.equals("app.example"));`; links from a configured base URL |
+| Spring Boot | `server.forward-headers-strategy=framework` (or `native`; from 4.2 `server.request.header.forwarded.strategy=framework` or `web-server`) only behind a stripping proxy, `none` otherwise; `StrictHttpFirewall fw = new StrictHttpFirewall(); fw.setAllowedHostnames(h -> h.equals("app.example"));`; links from a configured base URL |
 | ASP.NET Core | `"AllowedHosts": "app.example;api.example"` in appsettings; `services.Configure<ForwardedHeadersOptions>(o => { o.ForwardedHeaders = ForwardedHeaders.XForwardedFor \| ForwardedHeaders.XForwardedProto; o.KnownProxies.Add(IPAddress.Parse("10.0.0.10")); })`; add `XForwardedHost` only with `o.AllowedHosts` set |
 | nginx (edge) | `server { listen 443 ssl default_server; server_name _; ssl_reject_handshake on; }` or `listen 80 default_server; return 444;`; app block `server_name app.example;` with `proxy_set_header Host $host; proxy_set_header X-Forwarded-Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header Forwarded "";` |
 

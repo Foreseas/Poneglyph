@@ -2,11 +2,15 @@
 name: design-change-data-capture
 description: "Capture inserts, updates, and deletes from business tables via the database write-ahead / binlog (logical decoding, replication slots, ROW binlog) so search indexes, caches, analytics, replicas, and migrations stay consistent without dual-writing from the app: run an initial (or incremental) snapshot tied to a log position, stream committed row events with delete+tombstone semantics for compaction, filter/mask columns so internal schema is not the public contract, operate slot/WAL retention and connector lag, treat connector offsets as at-least-once unless the sink is transactional, and choose raw table CDC vs transactional outbox vs both (outbox Event Router SMT for domain events). Distinct from design-transactional-outbox (which owns app-written outbox rows and dual-write fixing). Python lab 41/41."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "change-data-capture, CDC, debezium, logical-decoding, replication-slot, WAL, binlog, pgoutput, initial-snapshot, incremental-snapshot, ad-hoc-snapshot, snapshot-mode, tombstone, tombstones.on.delete, delete-event, replica-identity, column.exclude.list, column.include.list, schema-as-contract, connector-lag, max_slot_wal_keep_size, wal-retention, confirmed_flush_lsn, restart_lsn, connector-offsets, at-least-once-cdc, exactly-once-sink, AWS-DMS, MySQL-ROW-binlog, binlog_row_image, outbox-event-router, raw-cdc-vs-outbox, kleppmann-cdc, search-index-sync, cache-invalidation-cdc, analytics-pipeline"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "We need Elasticsearch and a warehouse to mirror orders/customers from Postgres without the app dual-writing; deletes must compact away, PII columns must not leave the DB, and a stalled connector must not fill pg_wal. Design raw table CDC with snapshot+stream, tombstones, column filters, slot retention alerts, and decide when domain events still need an outbox."
   resources: "references/cdc-mechanisms-tables.md"
+  status: "verified"
+  verified-by: "compared the snapshot, delete, truncate, key, publication, signal, heartbeat, outbox router and exactly-once rules with the Debezium 3.8 documentation, the slot, publication and WAL rules with the PostgreSQL 17 and 19 manuals, and the binlog rules with the MySQL 8.4 manual and AWS DMS"
+  sources-checked: "2026-12-25"
+  not-checked: "the results of the author's own lab tests, whose files are not in this library"
 ---
 
 # Design change data capture
@@ -72,9 +76,12 @@ events while raw CDC feeds projections).
   versions. Without tombstones, compacted topics retain stale values forever
   for deleted keys (lab tombstone). Primary-key updates are not in-place
   UPDATEs in the stream: Debezium emits DELETE(+tombstone) for the old key and
-  CREATE for the new key. Truncate events (`op=t`) have no key and break
-  multi-partition ordering guarantees — filter with `skipped.operations` if
-  consumers cannot handle them.
+  CREATE for the new key. TRUNCATE is skipped by default
+  (`skipped.operations=t`): after a truncate on the source, every derived
+  store silently keeps its old rows. Either forbid TRUNCATE on captured
+  tables (do not grant the privilege) or set `skipped.operations=none` and
+  handle `op=t`, which has no key and so no ordering guarantee on topics with
+  several partitions.
 
 - **Raw CDC publishes the table shape as a de-facto public API.** Renaming a
   column, changing a type, or adding an internal flag becomes a breaking
@@ -86,10 +93,16 @@ events while raw CDC feeds projections).
   thinking about the contract (lab schema-leak, column-filter).
 
 - **Postgres `REPLICA IDENTITY` controls how much "before" state UPDATE/DELETE
-  carry.** `DEFAULT` gives primary-key before-images; without a PK, UPDATE and
-  DELETE may not emit usefully. `FULL` includes all columns (costlier WAL) and
-  is required when consumers must see non-key before values or when the table
-  has no PK. MySQL CDC needs `binlog_format=ROW` and typically
+  carry.** `DEFAULT` gives primary-key before-images. A table without a
+  primary key is a production risk, not only a data gap: once it is in a
+  publication that replicates updates and deletes, PostgreSQL rejects every
+  UPDATE and DELETE on it with an error, so switching CDC on breaks the
+  application. Debezium's default `publication.autocreate.mode=all_tables`
+  asks for a publication `FOR ALL TABLES` and pulls in every such table; use
+  `filtered`, and give tables without a key `REPLICA IDENTITY FULL` or
+  `USING INDEX` first. `FULL` includes all columns (costlier WAL) and is also
+  required when consumers must see non-key before values. MySQL CDC needs
+  `binlog_format=ROW` (the default; the setting is deprecated in 8.4) and
   `binlog_row_image=FULL`; STATEMENT/MIXED formats do not give reliable row
   images for CDC (AWS DMS MySQL source guidance; lab replica-identity,
   binlog-row).
@@ -102,16 +115,24 @@ events while raw CDC feeds projections).
   (`wal_status=lost`) and **requires drop + recreate + re-snapshot** — there
   is no in-place catch-up once WAL is gone (PostgreSQL `pg_replication_slots`;
   lab slot-retention). Alert on slot lag bytes, safe_wal_size, and connector
-  millisecond lag before either failure mode.
+  millisecond lag before either failure mode. PostgreSQL 18 can also drop
+  slots by idle time (`idle_replication_slot_timeout`, off by default). From
+  PostgreSQL 17 on a slot can follow a failover to the standby (Debezium
+  `slot.failover=true`); without that, plan a new slot and a new snapshot
+  after every failover.
 
-- **Connector offsets are at-least-once unless the sink is transactional.**
-  Debezium records LSN/binlog offsets in Kafka Connect after (or around)
-  producing records. Crash after produce, before offset commit → redelivery.
-  Crash after offset commit, before produce → **loss**. Exactly-once end-to-end
-  needs transactional producers + idempotent/transactional sinks (or an inbox
-  keyed by source LSN / primary key + op), not "CDC" alone (lab offset-dup,
-  offset-loss). Downstream handlers must be idempotent
-  (`design-idempotency-keys` / inbox).
+- **Connector delivery is at-least-once by default.** Kafka Connect stores
+  the LSN/binlog offset after the records were written. Crash after produce,
+  before offset commit → redelivery. A self-written reader that stores its
+  offset before producing gets the opposite, **loss**. With Kafka Connect 3.3
+  or later in distributed mode, the Debezium source connectors can write
+  records and offsets in one Kafka transaction
+  (`exactly.once.source.support=enabled` on all workers,
+  `exactly.once.support=required` on the connector). That keeps duplicates out
+  of the topic for consumers that read committed records only; Debezium itself
+  points to open Kafka issues, and the effect in the sink still needs
+  idempotent or transactional handling, or an inbox keyed by source LSN or
+  primary key + op (lab offset-dup, offset-loss; `design-idempotency-keys`).
 
 - **Choose raw CDC, outbox, or both by what you are publishing.** Raw CDC:
   projections of *current row state* (search, cache hydrate, warehouse, online
@@ -131,7 +152,9 @@ events while raw CDC feeds projections).
    named events, add or keep an outbox (`design-transactional-outbox`) and
    configure Outbox Event Router only on that table; do not route business-table
    CDC through the outbox SMT.
-3. Enable log prerequisites: Postgres `wal_level=logical`, publication/slot,
+3. Enable log prerequisites: Postgres `wal_level=logical` (from version 19
+   `replica` is enough, the server raises the effective level when the first
+   logical slot is created), publication/slot,
    dedicated replication user with least privilege; MySQL ROW binlog + FULL
    row image + retention ≥ recovery RPO; cloud DMS equivalents.
 4. Configure snapshot: `initial` (or `when_needed`) for first connect; plan
@@ -151,7 +174,9 @@ events while raw CDC feeds projections).
    recreate + snapshot, heartbeats so idle slots still advance, drop unused
    slots promptly.
 8. Prove with tests: snapshot+concurrent write leaves no gap; delete+tombstone
-   compaction removes key; excluded column absent from events; stalled
+   compaction removes key; excluded column absent from events; a TRUNCATE is
+   refused or arrives downstream; UPDATE and DELETE still work on every
+   published table; stalled
    consumer hits retention policy before disk-full (or alert fires); kill
    connector after emit before offset commit shows duplicate applied once;
    document raw-vs-outbox choice for each consumer class.
@@ -167,8 +192,8 @@ because include-lists were forgotten; renaming a column and breaking every
 projection; unbounded replication slots filling disk; ignoring `wal_status=lost`
 and hoping the connector "catches up"; assuming exactly-once without a
 transactional sink; dual-writing from the app *in addition to* CDC and
-fighting duplicates; applying Outbox Event Router to business tables; and
-leaving truncate unhandled on multi-partition topics.
+fighting duplicates; applying Outbox Event Router to business tables;
+publishing a table without a key; and not knowing that TRUNCATE is skipped.
 
 Completion means every target table has a snapshot+stream path, delete and
 column policy, operated slot/lag alerts, at-least-once consumer handling, and

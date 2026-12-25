@@ -9,12 +9,12 @@ documentation and standards over copying home-grown XOR loops.
 | --- | --- | --- |
 | Python 3 | `hmac.compare_digest(a, b)` | Same type (`str` ASCII or bytes-like). Different lengths: returns False; docs note theoretical length/type leak, not value leak. Uses OpenSSL `CRYPTO_memcmp` when available (3.10+) |
 | Node.js | `crypto.timingSafeEqual(a, b)` | Buffers / TypedArrays of **identical byte length**; otherwise throws |
-| Go | `subtle.ConstantTimeCompare(x, y)` | Returns 1 if equal; length mismatch returns 0 without comparing contents |
+| Go | `subtle.ConstantTimeCompare(x, y)` | Returns 1 if equal; length mismatch returns 0 without comparing contents. `subtle.WithDataIndependentTiming` (Go 1.24+) turns on the CPU's data-independent timing mode for a function |
 | Rust | `subtle::ConstantTimeEq` | Constant-time equality traits for crypto types |
-| Java | `MessageDigest.isEqual(a, b)` | Digests compared without early exit on content |
-| C# | `CryptographicOperations.FixedTimeEquals` | Span/byte equality in fixed time |
-| PHP | `hash_equals(known, user)` | Userland fixed-time string compare |
-| Ruby | `OpenSSL.secure_compare` | Fixed-time string compare |
+| Java | `MessageDigest.isEqual(a, b)` | Time depends only on the length of the first argument, so pass the received value first |
+| C# | `CryptographicOperations.FixedTimeEquals` | Time depends on the length, not the content; different lengths return false |
+| PHP | `hash_equals(known, user)` | Different lengths return false at once, which can leak the length of the known string |
+| Ruby | `OpenSSL.secure_compare` | Hashes both sides with SHA-256 to hide the length; `fixed_length_secure_compare` raises `ArgumentError` on different lengths |
 | C / C++ | `CRYPTO_memcmp` / `sodium_memcmp` | OpenSSL / libsodium; do not use libc `memcmp` for secrets |
 
 ## Intel constant-time principles (summary)
@@ -50,7 +50,7 @@ Cryptographic Implementations" (ID 758403, updated 2022).
 | Session / CSRF token | string `==` | Fixed-time on raw bytes of equal length |
 | Password hash | `hash == stored` | Use library `verify` (Argon2/bcrypt/scrypt); never `==` on PHC strings for the hash check |
 | JWT signature | `Arrays.equals(sig, expected)` | `MessageDigest.isEqual` or algorithm verify API |
-| Length gate | `if len(a)!=len(b): return False` before any work | Dummy compare of expected length, or only compare after hashing to fixed width |
+| Length gate | `if len(a)!=len(b): return False` for a secret of unknown length | Dummy compare of expected length, or only compare after hashing to fixed width; harmless for fixed-size MACs, whose length is public |
 
 ## Lab claims (local)
 

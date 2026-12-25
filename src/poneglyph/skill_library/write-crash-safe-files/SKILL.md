@@ -2,11 +2,15 @@
 name: write-crash-safe-files
 description: Make files that a program saves survive process crashes, kernel panics and power loss without coming back empty, half-written, garbled or silently rolled back, by naming the guarantee each file needs (scratch, atomic replace, durable replace, append log, in-place update, multi-file state), writing whole-file updates as unique same-directory temp file plus flush plus fsync plus rename plus parent-directory fsync, framing logs as length-and-checksum records whose torn tail recovery can detect, treating a failed fsync as lost data instead of retrying it, accounting for macOS, Windows, network and copy-on-write filesystem differences, and proving the protocol with simulated power loss instead of kill -9.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "crash-safe-write, crash-safe-files, crash-consistency, atomic-file-write, atomic-write, write-file-atomically, atomic-save, safe-save, save-file-safely, atomic-replace, atomic-rename, rename-trick, write-temp-then-rename, temp-file-rename, replace-file-atomically, os-replace, os-rename, files-move-atomic-move, movefileex, replacefile, durable-write, durability, make-write-durable, fsync, fdatasync, fsync-directory, directory-fsync, fsync-parent-directory, f-fullfsync, flushfilebuffers, sync-to-disk, flush-to-disk, file-sync, page-cache, dirty-pages, write-back-cache, disk-write-cache, drive-lies-about-flush, power-loss, power-failure, power-cut, crash-recovery, file-corrupted-after-crash, corrupted-file-after-power-loss, zero-length-file, empty-file-after-reboot, file-empty-after-crash, file-truncated-after-crash, config-file-corrupted, settings-file-corrupted, json-file-corrupted, state-file-corrupted, settings-lost-after-crash, save-lost-after-reboot, rolled-back-after-reboot, half-written-file, partial-write, partial-file-read, reader-sees-partial-file, torn-write, torn-page, short-write, garbage-at-end-of-file, zeros-at-end-of-file, nul-bytes-in-file, append-not-atomic, o-append, o-trunc, truncate-then-write, write-ahead-log, home-grown-wal, append-only-log, log-file-recovery, record-checksum, crc32c, torn-tail, journal-file, undo-log, redo-log, fsyncgate, fsync-error, fsync-failure, fsync-eio, eio-on-fsync, enospc, retry-fsync, close-error, o-tmpfile, linkat, renameat2, rename-noreplace, rename-exchange, exdev, cross-device-rename, invalid-cross-device-link, symlink-swap, atomic-directory-swap, atomic-symlink-flip, multi-file-atomic-update, lock-file, o-excl, temp-file-cleanup, stale-tmp-files, hard-link-broken-by-rename, permissions-lost-after-save, inotify-rename, config-reload-missed, bind-mount-file-not-updated, sharing-violation-rename-windows, ext4, auto-da-alloc, data-ordered, data-writeback, delayed-allocation, xfs, btrfs, zfs, apfs, ntfs, nfs, network-filesystem, sqlite-instead-of-files, lazyfs, alice, crashmonkey, kill-9-test, power-loss-test, crash-test, persistence-properties"
   requires: "code-reading, test-execution"
   example-task: "Our desktop app saves settings.json and a user library index by opening the file with truncate and writing JSON, and keeps an append-only event log; after laptop battery deaths users report empty settings, a library that reverted to last week, and the app refusing to start because the log ends in garbage. Fix the save paths and log recovery so a crash leaves either the old or the new state, and add tests that simulate power loss."
   resources: "references/durability-protocols.md"
+  status: "verified"
+  verified-by: "compared the papers by Pillai, Rebello and Mohan, the PostgreSQL fsync page, the Linux man pages and ext4, sysctl and kernel sources, SQLite, LevelDB, LazyFS, Apple and Microsoft documentation and the Go, Rust, libuv and Lucene source; replace with an open reader and directory sync were tried on Windows in Python and Node"
+  sources-checked: "2026-12-25"
+  not-checked: "no power-loss or crash-state test was run, and the .NET and Java rows were compared with the documentation only"
 ---
 
 # Write crash-safe files
@@ -58,9 +62,10 @@ from the disk. Their ALICE tool found 60 crash vulnerabilities in eleven
 mature systems (LevelDB, LMDB, GDBM, HSQLDB, SQLite, PostgreSQL, Git,
 Mercurial, HDFS, ZooKeeper, VMware); the most common were assuming that
 system calls persist in program order and assuming that a call is atomic,
-the same mistakes as in shared-memory concurrency. Several applications
-needed appends to be content-atomic, i.e. never to show garbage, and their
-recovery code checked the main data carefully but trusted the log. Mohan
+the same mistakes as in shared-memory concurrency. Three applications
+(HSQLDB, LevelDB, Mercurial) needed appends to be content-atomic, i.e. never
+to show garbage: they check the main data carefully but overlook garbage in
+the log. Mohan
 et al. (OSDI'18) later found broken rename atomicity and lost fsynced files
 in mainline btrfs and other filesystems, so a protocol should not depend on
 any guarantee beyond the explicit ones.
@@ -153,8 +158,9 @@ it must fail the operation or restart and replay.
 Platforms add their own rules. On macOS, `fsync` hands data to the drive
 but does not make the drive persist it or keep its order; `fcntl` with
 `F_FULLFSYNC` does, and `F_BARRIERFSYNC` gives ordering without
-durability. Go's `File.Sync` and Rust's `sync_all` use `F_FULLFSYNC` on
-Apple platforms; plain `fsync` calls from other runtimes may not. On
+durability. Go's `File.Sync`, Rust's `sync_all` and Node's `fs.fsync` (libuv)
+use `F_FULLFSYNC` on Apple platforms; plain `fsync` calls from other runtimes
+may not. On
 Windows, `FlushFileBuffers` is the fsync equivalent, `MoveFileEx` with
 `MOVEFILE_REPLACE_EXISTING` (and `MOVEFILE_WRITE_THROUGH` for flushing a
 copy-based move) or `ReplaceFile` replaces a file, there is no portable

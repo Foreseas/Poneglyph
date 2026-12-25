@@ -4,8 +4,8 @@ Companion to `secure-software-supply-chain`. Numbers and rules follow SLSA
 v1.0 Build levels, pip hash-checking mode, Birsan dependency confusion,
 Sigstore Fulcio/Rekor keyless verify, npm/PyPI trusted publishing, GitHub
 Actions SHA pinning (CVE-2025-30066), `pull_request_target` pwn requests,
-and xz-utils CVE-2024-3094. "Lab n" maps to checks in
-`labs/sc-lab/lab_supply_chain.py` (40/40).
+and xz-utils CVE-2024-3094. "Lab n" maps to the author's own checks (40/40);
+the test file is not part of this library.
 
 ## Ownership vs sibling skills
 
@@ -40,7 +40,7 @@ fragments do not count as local pins (pip secure installs).
 | npm scope `@org/*` → private registry | Scoped names never hit public | Low for scoped names; **unscoped** still exposed (lab) |
 | Public placeholder / claimed scope | Attacker cannot register the name | Complements resolver policy; empty package should error if pulled |
 
-## SLSA Build track (v1.0)
+## SLSA Build track (v1.0, retired; version 1.2 is current)
 
 | Level | Requirement focus | Typical residual risk |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Verify: signature/trust root → subject digest matches artifact →
 | Rekor inclusion / SET | No witness that cert was live at sign time (lab) |
 
 Ephemeral certs expire in minutes; Rekor's timestamp is what makes later
-verify possible (Fulcio issuing overview).
+verify possible.
 
 ## GitHub Actions reference pinning
 
@@ -84,6 +84,14 @@ Pin SHA; keep tag in a comment; bump via reviewed automation.
 | `pull_request_target`, label/comment only, checkout base | Yes | No | Intended use |
 | `pull_request_target`, checkout `head.sha`, `npm test` / `make` | Yes | Yes | **Pwn request** (lab) |
 | `workflow_run` executing uploaded fork artifacts as code | Yes | Yes | Pwn-equivalent |
+
+GitHub's defaults for `pull_request_target` and what switches them off:
+
+| Default | Opt-out to look for | Not covered |
+| --- | --- | --- |
+| Event blocked in public repositories by an event policy | a policy that allows the event | private and internal repositories |
+| `actions/checkout` refuses fork pull request heads | `allow-unsafe-pr-checkout: true` | `git fetch`, `gh pr checkout`, other repositories, artifacts |
+| Default-branch cache is read-only for these runs | a write-capable `cache-mode` | caches written by other low-trust workflows |
 
 ## Signature and SBOM limits
 

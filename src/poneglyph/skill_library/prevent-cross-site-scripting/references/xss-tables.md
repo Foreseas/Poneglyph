@@ -8,6 +8,11 @@ DOMPurify 3.4.16 and 2.0.0, marked 18.1.0, sanitize-html 2.18, jsdom 24
 (October 2026, single run on a shared VM). Pass/fail results are the
 finding; they say nothing about other versions.
 
+Repeated on 2026-12-25 with Chrome 159.0.8154 on Windows, same results: the
+template rows (with Python's `html.escape` in place of Jinja), DOM sinks, URL
+checks, all CSP rows and Trusted Types. The Markdown, sanitizer and mutation
+rows were not repeated.
+
 ## Server templates with auto-escaping on (Jinja 3.1.6)
 
 | Insertion point | Payload | Result in Chrome |
@@ -75,7 +80,7 @@ jsdom 24 did not reproduce either mutation and does not fire image
 | Source | Number |
 | --- | --- |
 | Weichselbaum et al., CCS 2016 | 26,011 unique CSPs analysed; 94.72% bypassable |
-| same | 75.81% of policies with script allowlists bypassable via allowlisted hosts |
+| same | 75.81% of all policies (19,719) have an insecure host in their allowlist |
 | same | 14 of the 15 most common allowlisted domains had unsafe endpoints (JSONP, AngularJS) |
 | same | 99.34% of hosts with CSP gained no XSS protection |
 | Niemczura, Kokatsu, Kotowicz (W3C, Trusted Types rollouts) | Google: 0 DOM XSS in TT-enforcing apps; XSS reports halved in 2020 and 2021 |

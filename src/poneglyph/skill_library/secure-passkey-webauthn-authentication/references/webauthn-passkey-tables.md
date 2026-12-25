@@ -4,7 +4,7 @@ Companion to `secure-passkey-webauthn-authentication`. Numbers and rules
 follow W3C WebAuthn Level 3, FIDO server requirements, NIST SP 800-63B-4
 Appendix B (syncable authenticators), passkeys.dev ROR, web.dev iframe /
 conditional UI notes, and Yubico account-recovery guidance. "Lab n" maps to
-checks in `labs/wa-lab/lab.py` (40/40).
+the author's own checks (40/40); the test file is not part of this library.
 
 ## Ownership vs sibling skills
 
@@ -25,10 +25,11 @@ checks in `labs/wa-lab/lab.py` (40/40).
 | `clientDataJSON.origin` | Exact allowlist match | Phishing acceptance |
 | `clientDataJSON.crossOrigin` / `topOrigin` | Enforce when iframe expected | Unexpected embedder |
 | `authData.rpIdHash` | SHA-256(configured rpId) | Cross-RP use |
-| UP flag | Prefer require for intent | Silent / no gesture |
+| UP flag | Require at login; at registration skip it only for `mediation: "conditional"` | Silent / no gesture |
 | UV flag | Required or compensate for AAL2 MFA | Single-factor only |
+| BE / BS flags | BS without BE is invalid; BE must match the stored value | Wrong policy decisions |
 | Signature | Over authData || clientDataHash with stored public key | Impersonation |
-| signCount | Skip if both 0; clone signal if both >0 and reported <= stored | Lockouts or missed clones |
+| signCount | Skip if both 0; otherwise clone signal if reported <= stored | Lockouts or missed clones |
 | Credential lookup | id -> one user; unknown id => fail | Enumeration / takeover |
 
 ## signCount policy
@@ -38,7 +39,7 @@ checks in `labs/wa-lab/lab.py` (40/40).
 | 0 | 0 | Skip (synced / unsupported) |
 | N | M > N | Accept; store M |
 | N > 0 | M > 0 and M <= N | Clone signal (flag; avoid hard-fail UX) |
-| N > 0 | 0 | Do not hard-fail; treat as non-supporting path |
+| N > 0 | 0 | Clone signal as well: the standard compares as soon as one value is nonzero (flag; avoid hard-fail UX) |
 
 ## NIST syncable vs device-bound
 
@@ -62,9 +63,9 @@ checks in `labs/wa-lab/lab.py` (40/40).
 
 | Rule | Detail |
 | --- | --- |
-| Document | `https://<rp-id>/.well-known/webauthn` JSON `{ "origins": [ ... ] }` |
+| Document | `https://<rp-id>/.well-known/webauthn` JSON `{ "origins": [ ... ] }`, served as `application/json` |
 | Prefer | Federation to a single login origin when possible |
-| Label budget | Clients support ~5 unique registrable-origin labels |
+| Label budget | Clients must support at least 5 unique registrable-origin labels; none is known to support more |
 | Store | Persist rpId used at registration for fallback flows |
 
 ## Cross-origin iframe
@@ -74,7 +75,7 @@ checks in `labs/wa-lab/lab.py` (40/40).
 | Parent `Permissions-Policy: publickey-credentials-get|create=(...)` | Yes |
 | iframe `allow="publickey-credentials-get"` (and/or create) | Yes |
 | Transient activation for cross-origin **create** | Yes |
-| Server checks `crossOrigin` + `topOrigin` allowlist | Yes |
+| Server checks `crossOrigin` + `topOrigin` allowlist | Yes; Safari sends no `topOrigin` (May 2026), so add CSP `frame-ancestors` |
 
 ## Recovery (Yubico)
 

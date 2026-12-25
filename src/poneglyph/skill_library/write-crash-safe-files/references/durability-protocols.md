@@ -56,7 +56,7 @@ need filesystem support and fail with `EINVAL` otherwise.
 | Go | `os.CreateTemp(dir, ".name-*")` | `f.Sync()` (uses `F_FULLFSYNC` on Apple platforms) | `os.Rename` | `d, _ := os.Open(dir); d.Sync()` (POSIX) | `os.WriteFile` truncates in place |
 | Rust | `OpenOptions::new().write(true).create_new(true)` | `write_all` + `sync_all()` (uses `F_FULLFSYNC` on Apple platforms) | `std::fs::rename` | `File::open(dir)?.sync_all()` (Unix) | `std::fs::write` truncates in place |
 | Java | `Files.createTempFile(dir, ".name", ".tmp")` | `FileChannel.force(true)` | `Files.move(tmp, target, ATOMIC_MOVE)` (replacing an existing target is implementation specific; replaces on Unix) | `FileChannel.open(dir, READ).force(true)` works on Linux and macOS, throws on Windows; Lucene tolerates that | `Files.write` defaults to `TRUNCATE_EXISTING` |
-| Node.js | `fs.openSync(tmp, "wx", 0o600)` | `fs.fsyncSync(fd)` | `fs.renameSync` | `fs.fsyncSync(fs.openSync(dir, "r"))` (POSIX; fails on Windows) | `fs.writeFile` truncates in place |
+| Node.js | `fs.openSync(tmp, "wx", 0o600)` | `fs.fsyncSync(fd)` (uses `F_FULLFSYNC` on Apple platforms) | `fs.renameSync` | `fs.fsyncSync(fs.openSync(dir, "r"))` (POSIX; fails on Windows) | `fs.writeFile` truncates in place |
 | .NET | `new FileStream(tmp, FileMode.CreateNew)` | `Flush(flushToDisk: true)` | `File.Move(tmp, path, overwrite: true)` or `File.Replace` (keeps the replaced file's attributes) | none; document weaker guarantee | `File.WriteAllText` truncates in place |
 
 Windows notes: replace can fail with access denied or sharing violation

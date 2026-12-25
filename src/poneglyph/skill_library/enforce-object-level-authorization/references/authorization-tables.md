@@ -14,7 +14,7 @@
 
 ## PostgreSQL 17.11 RLS measurements (October 2026)
 
-Historical measurements. Run production on a patched release: 17.12 (2026-11-12) fixed CVE-2026-120154, where `INSERT ... ON CONFLICT DO UPDATE` could read rows despite row security.
+Historical measurements. Run production on a patched release: 18.7, 17.12, 16.16, 15.20 and 14.25 (2026-11-12) fixed CVE-2026-120154, where `INSERT ... ON CONFLICT DO UPDATE` could read rows despite row security, and CVE-2026-16237, where the same statement could read and change rows outside the `WHERE` condition of an updatable view. PostgreSQL 19 came out after the fix.
 
 Setup: table `invoices(id, tenant_id, amount, email unique)`, rows id 1
 (tenant A) and id 2 (tenant B), policy

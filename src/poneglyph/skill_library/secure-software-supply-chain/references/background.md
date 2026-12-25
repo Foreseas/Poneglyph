@@ -37,7 +37,10 @@ in-toto-style attestations, OIDC trusted publishing, Actions SHA pinning,
   hash-checking mode embeds `--hash=sha256:…` per requirement and, with
   `--require-hashes`, is **all-or-nothing**: every direct and transitive
   requirement must be pinned with `==` (or URL/path) and carry a local
-  hash, or the install fails. A remote `#sha256=` fragment from the index
+  hash, or the install fails. Since pip 26.2 the flag `--no-require-hashes`
+  switches this rule off (pip then checks only the hashes that are given), so
+  search install scripts for it. A remote
+  `#sha256=` fragment from the index
   is **not** a local pin and does not satisfy `--require-hashes` (pip
   secure installs). npm lockfiles store per-package `integrity`
   (SRI). Without local pins, a registry compromise, CDN glitch, or
@@ -80,11 +83,12 @@ in-toto-style attestations, OIDC trusted publishing, Actions SHA pinning,
   platform** and consumers verify the signature (stops post-build
   tampering by outsiders who lack the builder key); **L3** the platform
   is **hardened** so tenants cannot influence each other or reach the
-  signing material (stops many during-build forgeries). Verification
+  signing material (stops many during-build forgeries). The v1.0 pages
+  quoted here are marked retired; version 1.2 is current. Verification
   must check that the provenance **subject digest matches the artifact**,
-  the `builder.id` is in your trust roots, and unexpected
-  `externalParameters` are rejected (SLSA verifying artifacts; lab
-  levels). in-toto layouts generalize multi-step attestation; SLSA
+  the `builder.id` is in your trust roots, the source repository is the
+  expected one, and unexpected `externalParameters` are rejected (SLSA
+  verifying artifacts; lab levels). in-toto layouts generalize multi-step attestation; SLSA
   provenance is the common Build-track predicate.
 
 - **Sigstore keyless signing binds an OIDC identity to an ephemeral key,
@@ -105,7 +109,12 @@ in-toto-style attestations, OIDC trusted publishing, Actions SHA pinning,
   attestations**. A stolen classic token publishes from anywhere; an
   OIDC mismatch on repo or workflow file fails (lab OIDC). Prefer
   trusted publishing for public packages; rotate remaining tokens with
-  `rotate-secrets-without-downtime`.
+  `rotate-secrets-without-downtime`. npm details as of October 2026: only
+  cloud-hosted runners; a new publisher must publish once within 2 days or it
+  expires; publishers created since 3 September 2026 may only run `npm stage
+  publish` until you also allow `npm publish`, and a maintainer releases a
+  staged version with 2FA; provenance is added only for public packages from
+  public repositories.
 
 - **Pin CI actions to full 40-character commit SHAs; tags are mutable.**
   In CVE-2025-30066, tags on `tj-actions/changed-files` (used by tens of
@@ -127,7 +136,11 @@ in-toto-style attestations, OIDC trusted publishing, Actions SHA pinning,
   Security Lab). Prefer `pull_request` for untrusted CI; split privileged
   work to `workflow_run` that treats prior artifacts as **data**, never
   as code to execute. Labeling/triage under `pull_request_target` without
-  executing the PR tree is the legitimate use (lab pwn).
+  executing the PR tree is the legitimate use (lab pwn). GitHub's defaults
+  now help: an event policy blocks `pull_request_target` in public
+  repositories, and `actions/checkout` refuses fork heads unless
+  `allow-unsafe-pr-checkout: true` is set. They do not cover private
+  repositories, `git fetch`, `gh pr checkout` or downloaded artifacts.
 
 - **Lockfiles pin bytes and also record where they came from.** An npm
   `package-lock.json` entry has `resolved` (a tarball URL for registry
@@ -147,7 +160,10 @@ in-toto-style attestations, OIDC trusted publishing, Actions SHA pinning,
   secrets.** `pull_request_target` and `workflow_run` run with base-branch
   code, a possibly write-capable token and secrets; GitHub's secure-use guide
   notes these workflows "share the same cache of the main branch with other
-  privileged workflow triggers". Rules: never check out or run fork code in
+  privileged workflow triggers". For `pull_request_target` that access is
+  read-only by now: such a run can restore entries but not write them, unless
+  the workflow declares a write-capable `cache-mode`. Rules: never check out
+  or run fork code in
   them; never run an artifact from a `workflow_run` predecessor, parse it as
   data; never interpolate `github.event.*` strings (PR title, branch name)
   into a shell step; give the job `permissions:` with the minimum scopes.
@@ -191,7 +207,8 @@ in-toto-style attestations, OIDC trusted publishing, Actions SHA pinning,
   a co-maintainer shipped signed release tarballs whose malicious
   `build-to-host.m4` was **absent from the public git tree**. OpenPGP
   verify succeeded; the content was still backdoored (Tukaani advisory;
-  lab xz-class). Pair signatures with **reproducible builds**,
+  lab xz-class). The payload itself sat in git as test files, harmless
+  without that trigger. Pair signatures with **reproducible builds**,
   VCS-vs-tarball bit comparison, and SLSA provenance from a builder you
   trust. SBOMs (CycloneDX/SPDX) inventory components for vulnerability
   correlation; without accompanying digests and verify steps they do
@@ -222,6 +239,9 @@ in-toto-style attestations, OIDC trusted publishing, Actions SHA pinning,
    critical path packages.
 
 ## Failure modes
+
+"Lab" names the author's own local tests; the test files are not part of this
+library.
 
 - **Manifest without lockfile / unhashed install** — version floats or
   same-version substitution installs attacker bytes (lab hash-pin).

@@ -2,11 +2,15 @@
 name: prevent-host-header-attacks
 description: "Prevent HTTP Host header injection and poisoning attacks: password reset poisoning, absolute links and redirects built from Host or X-Forwarded-Host, web cache poisoning via Host, routing-based SSRF at reverse proxies and load balancers, virtual-host confusion and Host: localhost authentication bypass. Covers where frameworks read the host (Django get_host and USE_X_FORWARDED_HOST, Rack and Rails request.host trusting X-Forwarded-Host, Express trust proxy, Laravel TrustProxies and TrustHosts, Spring ForwardedHeaderFilter and StrictHttpFirewall allowed hostnames, ASP.NET Core AllowedHosts and ForwardedHeaders), override headers (X-Forwarded-Host, X-Host, Forwarded host=), duplicate Host, absolute-form request lines, junk ports, nginx default_server 444 and $host vs $http_host, pinning a canonical origin from configuration, and a test checklist. Lab 57/57 on Django 6.1, Express 4/5, Rack 3.2 + Rails 8.1 HostAuthorization and nginx 1.26."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "host-header, host-header-injection, poisoned-reset-link, host-header-poisoning, host-header-attack, http-host-header, password-reset-poisoning, x-forwarded-host, x-host, x-forwarded-server, forwarded-header, rfc-7239, absolute-url, canonical-origin, allowed-hosts, django-allowed-hosts, use-x-forwarded-host, disallowedhost, rails-config-hosts, hostauthorization, laravel-trusthosts, laravel-trustproxies, express-trust-proxy, req-hostname, spring-forwardedheaderfilter, forward-headers-strategy, stricthttpfirewall, aspnetcore-allowedhosts, host-filtering, forwardedheadersmiddleware, nginx-default-server, nginx-444, server-name, virtual-host, vhost-confusion, routing-based-ssrf, duplicate-host-header, absolute-form-request-line, localhost-bypass, cache-poisoning-host, wstg-inpv-17, rfc-9110-host"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "A bounty report shows our forgot-password email links to https://evil.test/reset?token=... when the request carries X-Forwarded-Host: evil.test, and /admin answers when Host is localhost. We run nginx in front of a Django API and an Express BFF, Express has trust proxy true, Django has ALLOWED_HOSTS ['*'] and a Rails service has an empty config.hosts. Find every place the host is read, pin absolute URLs to a configured origin, fix proxy and framework host trust, and add tests for Host, X-Forwarded-Host, duplicate Host and absolute-form requests."
   resources: "references/host-header-tables.md"
+  status: "verified"
+  verified-by: "compared RFC 9110, 9112 and 7239, PortSwigger's Host header pages, both Kettle articles, OWASP WSTG, the documentation of Django 6.1, Rails, Laravel 13, Express, Spring, ASP.NET Core 11 and nginx, and the host code of Django, Rack, Rails, Express, Laravel and Spring"
+  sources-checked: "2026-12-25"
+  not-checked: "the 57 local probes were compared with the source code of the frameworks, not run again; no Ruby, PHP, Java or .NET system was tested"
 ---
 
 # Prevent Host header attacks
@@ -82,7 +86,8 @@ does with that value*.
   first recommendation is to avoid using the Host header in server-side code,
   prefer relative URLs and read absolute ones from configuration.
 
-- **Frameworks disagree on forwarded hosts (lab-verified).**
+- **Frameworks disagree on forwarded hosts (Django, Rack, Rails and Express
+  tested by the author, the others from their documentation).**
   - Django 6.1: `request.get_host()` validates against `ALLOWED_HOSTS` and
     raises `DisallowedHost` (400). `X-Forwarded-Host` is used only with
     `USE_X_FORWARDED_HOST = True`, and then it *replaces* `Host` and is still
@@ -98,7 +103,11 @@ does with that value*.
     allowed; development defaults allow `.localhost`, `.test` and any IP, but
     an *empty list in production means no check*. Regexps are anchored by
     Rails; `config.host_authorization = { exclude: ->(r) { r.path == "/up" } }`
-    lets health checks through. Mailers use
+    lets health checks through. Plain Rack prefers `Forwarded: host=` over
+    `X-Forwarded-Host`, while Rails' own `request.host` ignores it and
+    `HostAuthorization` does not check it, so Rack middleware and mounted
+    Rack apps can still see a foreign host: strip `Forwarded` at the proxy.
+    Mailers use
     `config.action_mailer.default_url_options`, so poisoning appears when code
     passes `host: request.host`.
   - Express 4.22 and 5.3: with `trust proxy` false (default) `req.hostname`
@@ -108,23 +117,32 @@ does with that value*.
     whatever `X-Forwarded-Host` the proxy passed on, so the proxy must
     overwrite it. Express 5 `req.host` keeps the port; Express 4 strips it.
     Express has no host allow-list; add middleware.
-  - Laravel 11/12: `trustProxies(at: [...], headers: ...)` in
+  - Laravel 11 to 13: `trustProxies(at: [...], headers: ...)` in
     `bootstrap/app.php` decides whose `X-Forwarded-*` count (`at: '*'` trusts
     everyone). Host validation is opt-in: `trustHosts(at: ['^app\.example$'])`
     (regex strings; subdomains of `app.url` are trusted unless
-    `subdomains: false`). `url()` and `route()` build absolute URLs from the
-    request root unless the root is forced from configuration.
+    `subdomains: false`). It is skipped in the `local` environment and in
+    unit tests, so prove it on a staging system. `url()` and `route()` build
+    absolute URLs from the request root unless the root is forced with
+    `URL::useOrigin(config('app.url'))` (`forceRootUrl` in older versions).
   - Spring: `ForwardedHeaderFilter` (or Spring Boot
     `server.forward-headers-strategy=framework`) applies `Forwarded` and
     `X-Forwarded-*` to the request so `ServletUriComponentsBuilder` and
     redirects use them; the docs say the edge must strip these headers from
     untrusted clients, and `removeOnly` drops them without using them.
-    `native` delegates to the servlet container. Spring Security's
+    `native` delegates to the servlet container, and Boot switches it on by
+    itself when it detects a cloud platform such as Kubernetes or Heroku.
+    Spring Boot 4.2 renames the setting to
+    `server.request.header.forwarded.strategy` (`framework`, `web-server`,
+    `none`) and reads only `X-Forwarded-*` unless `naming` is `rfc-7239`;
+    from Spring Framework 7.1 the filter is told which of the two header
+    families to use instead of reading both. Spring Security's
     `StrictHttpFirewall.setAllowedHostnames(Predicate)` rejects unexpected
     hostnames; the default allows any.
   - ASP.NET Core: Kestrel does not validate `Host`. Host filtering middleware
     (added by the default builder) is active only when `AllowedHosts` is set
-    (semicolon list, no ports; `"*"` allows all). `UseForwardedHeaders` with
+    (semicolon list, no ports; `"*"`, `0.0.0.0` and `[::]` all allow every
+    host). `UseForwardedHeaders` with
     `ForwardedHeaders.XForwardedHost` rewrites `Request.Host`; by default only
     loopback is a known proxy, `ForwardLimit` is 1 (rightmost entry) and its
     own `AllowedHosts` option restricts `X-Forwarded-Host` (empty list means
@@ -188,7 +206,8 @@ does with that value*.
    and strip `Forwarded`, `X-Host` and similar headers it does not set. Trust
    forwarded headers in the framework only from those proxy addresses
    (`trust proxy` subnet, `trustProxies(at:)`, `KnownProxies` /
-   `KnownNetworks`), and enable `X-Forwarded-Host` only where the proxy
+   `KnownIPNetworks`, called `KnownNetworks` before .NET 10), and enable
+   `X-Forwarded-Host` only where the proxy
    rewrites `Host`.
 6. Never authorize by host: no "admin if `Host` is localhost", no internal
    vhost on the public listener, and proxies route only to known hosts.
@@ -248,7 +267,7 @@ and lab results.
   (2017; routing-based SSRF, request-line `@`, port parsing) -
   https://portswigger.net/research/cracking-the-lens-targeting-https-hidden-attack-surface
 - OWASP WSTG v4.2, WSTG-INPV-17 Testing for Host Header Injection -
-  https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/17-Testing_for_Host_Header_Injection
+  https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/17-Testing_for_Host_Header_Injection/
 - RFC 9110 §7.2 Host and :authority, §7.4 Rejecting Misdirected Requests -
   https://www.rfc-editor.org/rfc/rfc9110
 - RFC 9112 §3.2 Request target and Host, §3.2.2 absolute-form -
@@ -259,13 +278,15 @@ and lab results.
   https://docs.djangoproject.com/en/stable/ref/settings/#allowed-hosts
 - Rails Guides, Configuring: ActionDispatch::HostAuthorization -
   https://guides.rubyonrails.org/configuring.html#actiondispatch-hostauthorization
-- Laravel 12.x Requests: Configuring Trusted Proxies and Trusted Hosts -
-  https://laravel.com/docs/12.x/requests#configuring-trusted-proxies
-- Express, behind proxies (`trust proxy`) - https://expressjs.com/en/guide/behind-proxies.html
+- Laravel 13.x Requests: Configuring Trusted Proxies and Trusted Hosts -
+  https://laravel.com/docs/13.x/requests#configuring-trusted-proxies
+- Express, behind proxies (`trust proxy`) - https://expressjs.com/en/guide/behind-proxies/
 - Spring Framework, Forwarded Headers filter -
   https://docs.spring.io/spring-framework/reference/web/webmvc/filters.html
 - Spring Boot how-to, running behind a front-end proxy -
-  https://docs.spring.io/spring-boot/how-to/webserver.html
+  https://docs.spring.io/spring-boot/how-to/webserver.html and the 4.2
+  release notes (renamed settings) -
+  https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
 - Spring Security `StrictHttpFirewall` API (setAllowedHostnames) -
   https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/web/firewall/StrictHttpFirewall.html
 - ASP.NET Core host filtering with Kestrel -

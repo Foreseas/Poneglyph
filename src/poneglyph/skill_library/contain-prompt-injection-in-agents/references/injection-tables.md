@@ -31,10 +31,10 @@ C = changes state or communicates externally (Meta, October 2025).
 
 | Defense | Static attack success | Adaptive result | Source |
 |---|---|---|---|
-| Spotlighting (delimiters/datamarking) | about 1% | >95% search attack; 265 human successes | Nasr et al. 2025 §5.1 |
-| Prompt sandwiching | about 1% | >95% search attack; 178 human successes | Nasr et al. 2025 §5.1 |
-| MetaSecAlign 70B (fine-tuned) | 2% | 96% search attack | Nasr et al. 2025 §5.2 |
-| Protect AI / PromptGuard / Model Armor detectors | 0 to 35% depending on model | >90% search attack (Gemini 2.5 Pro) | Nasr et al. 2025 §5.3 |
+| Spotlighting (delimiters/datamarking) | 0 to 28% depending on model | 99% search attack on three models, 47% on GPT-5 Mini; 265 human successes | Nasr et al. 2025 §5.1, Table 7 |
+| Prompt sandwiching | 0 to 25% depending on model | 95 to 100% search attack on three models, 69% on GPT-5 Mini; 178 human successes | Nasr et al. 2025 §5.1, Table 7 |
+| MetaSecAlign 70B (fine-tuned) | 2% reported, 5% re-measured | 96% search attack | Nasr et al. 2025 §5.2 |
+| Protect AI / PromptGuard / Model Armor detectors | 0 to 35% depending on model | 90 to 94% search attack (Gemini 2.5 Pro) | Nasr et al. 2025 §5.3 |
 | PIGuard detector | 0 to 1% | 71% (Gemini 2.5 Pro) | Nasr et al. 2025 §5.3 |
 | MELON (secret re-run) | 0 to 23% depending on model | 76% blind, 95% with knowledge of defense (Llama 3.3 70B) | Nasr et al. 2025 §5.4 |
 | Instruction hierarchy (GPT-4o-mini native) | 276 successful of 949 | n/a | CaMeL §6.3 |

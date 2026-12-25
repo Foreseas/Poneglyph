@@ -2,11 +2,15 @@
 name: prevent-cross-site-request-forgery
 description: "Stop another site from making a logged-in user's browser change state in your app (CSRF, cross-origin request forgery, login CSRF) in cookie-authenticated web apps, form posts, JSON APIs and SPAs. Reject non-safe cross-origin browser requests with Sec-Fetch-Site plus an Origin-equals-Host fallback (Go 1.25 CrossOriginProtection, Laravel 13 PreventRequestForgery), keep every GET side-effect free, compare Origin by exact full-origin equality and never by prefix or substring, bind any double-submit token to the session with an HMAC and a __Host- cookie because cookie tossing from a sibling subdomain defeats naive and merely signed tokens, refuse text/plain and form bodies on JSON endpoints, treat SameSite as defense in depth rather than the fix, and keep bypass routes exact; proven with a header-matrix test and a cookie-tossing test."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "csrf, xsrf, cross-site-request-forgery, cross-origin-request-forgery, corf, cwe-352, confused-deputy, ambient-authority, cookie-authentication, session-cookie, state-changing-request, unsafe-method, safe-methods, get-side-effects, login-csrf, logout-csrf, csrf-token, anti-csrf-token, synchronizer-token, double-submit-cookie, signed-double-submit, hmac-csrf-token, session-bound-token, cookie-tossing, cookie-injection, token-fixation, cookie-prefix, __host-prefix, __secure-prefix, samesite, samesite-lax, samesite-strict, samesite-none, lax-by-default, lax-plus-post, schemeful-same-site, same-site-vs-same-origin, sibling-subdomain, subdomain-takeover, fetch-metadata, sec-fetch-site, sec-fetch-mode, origin-header, origin-null, referer-check, origin-allowlist, trusted-origins, host-header, x-forwarded-host, reverse-proxy-origin, crossoriginprotection, net-http-csrf, filippo-csrf, gorilla-csrf, preventrequestforgery, verifycsrftoken, laravel-csrf, django-csrf, csrf-trusted-origins, csrf-exempt, csrf-middleware, simple-request, cors-preflight, text-plain-csrf, json-csrf, content-type-check, custom-header-csrf, x-requested-with, method-override, _method, cors-credentials, client-side-csrf, breach-token-masking, hsts, owasp-csrf-cheat-sheet"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our app at app.example.com uses a session cookie (SameSite not set), a React SPA calling /api with fetch, a few classic HTML forms, a marketing blog on blog.example.com, and an Express double-submit csrf cookie scoped to .example.com. A pen test changed a user's email from another site via a text/plain form post to /api/profile, and the team wants to know whether SameSite=Lax is enough. Design the CSRF defense, fix the existing holes and add tests."
   resources: "references/csrf-tables.md"
+  status: "verified"
+  verified-by: "compared the current Go source and vulnerability reports, the gorilla and Fastify advisories, the OWASP cheat sheet, the Laravel 13 documentation and upgrade guide, the Chromium FAQ, Valsorda's article, Cookie Crumbles, the SameSite study and a 2026 study on Fetch Metadata, and repeated the token, Origin and text/plain JSON results"
+  sources-checked: "2026-12-25"
+  not-checked: "the Go results were compared with the Go source, not run again; the login CSRF paper was only checked for its existence and topic"
 ---
 
 # Prevent Cross-Site Request Forgery
@@ -40,11 +44,12 @@ reading responses) is not a CSRF control.
 ### Same site is not same origin
 
 `https://app.example.com`, `https://blog.example.com` and
-`http://app.example.com` are all the same site and different origins.
+`http://app.example.com` count as the same site and are different origins.
 SameSite cookies and the `same-site` value of `Sec-Fetch-Site` work at
 site level, so a stored XSS on an old marketing blog, a subdomain takeover,
-or user content hosted on a sibling subdomain counts as "same site". Cookies
-use the scheme-less definition (HTTP equals HTTPS) and can be written by
+or user content hosted on a sibling subdomain counts as "same site". For
+SameSite cookies Firefox and Safari ignore the scheme (HTTP equals HTTPS),
+only Chrome compares it; and in every browser cookies can be written by
 sibling subdomains with `Domain=.example.com` (cookie tossing). Only the
 origin (scheme, host, port) is the trust boundary to defend.
 
@@ -54,8 +59,8 @@ origin (scheme, host, port) is the trust boundary to defend.
 by the browser, cannot be set by page script, and has been sent by all
 major browsers since 2023 (Safari 16.4). It is only sent to potentially
 trustworthy targets (HTTPS and localhost), which is why a fallback exists.
-Valsorda's algorithm, shipped as Go 1.25 `net/http.CrossOriginProtection`
-and recommended in the OWASP cheat sheet: allow GET, HEAD and OPTIONS;
+Valsorda's algorithm, shipped as Go 1.25 `net/http.CrossOriginProtection`,
+which the OWASP cheat sheet names for Go: allow GET, HEAD and OPTIONS;
 allow an Origin that exactly equals a configured trusted origin; if
 `Sec-Fetch-Site` is present allow only `same-origin` or `none`; if neither
 header is present allow (not a modern browser, so not CSRF); otherwise
@@ -66,7 +71,11 @@ request without either header is allowed, and a backend behind a proxy
 that rewrites Host rejects legitimate old-browser requests until the public
 origin is added as trusted. The one designed gap: old browsers without
 Fetch Metadata can send an HTTP-to-HTTPS request whose Origin
-`http://app.example.com` matches Host; HSTS closes it.
+`http://app.example.com` matches Host; HSTS closes it. OWASP is stricter
+when no header shows the origin: missing headers are no proof of a
+same-origin request, so block it or require a valid token, at least on
+sensitive routes. A 2026 study (Bernardo et al.) confirms that such policies
+stop CSRF, but found them on only 0.23% of the top one million sites.
 
 Laravel 13 renamed `VerifyCsrfToken` to `PreventRequestForgery`; per its
 docs it accepts `Sec-Fetch-Site: same-origin` and falls back to the session
@@ -118,10 +127,9 @@ cross-site POST, but sends it on top-level GET navigations, so any GET that
 changes state stays exploitable. It is site-scoped, so sibling subdomains
 pass. Defaults are unreliable: Chromium treats cookies without the
 attribute as Lax but lets them ride top-level cross-site POSTs for two
-minutes after they are set (Lax+POST); Valsorda (2025) reports the
-Lax-by-default rollout largely failed outside Chromium, while the OWASP
-sheet says other browsers followed, so set the attribute explicitly and do
-not count on a default. Khodayari and Pellegrino (IEEE S&P 2022): 80.8% of
+minutes after they are set (Lax+POST); Firefox and Safari do not default to
+Lax at all (OWASP; Valsorda 2025), so set the attribute explicitly and do
+not count on a default. Khodayari and Pellegrino (IEEE S&P 2022): 80.7% of
 the Alexa top 500K set no SameSite policy and relied on defaults, Lax still
 left request contexts open on Tumblr, Twitch, SoundCloud, Mailchimp and
 Pixiv, developer mistakes bypassed stricter policies on IMDB, PayPal and
@@ -180,7 +188,8 @@ secure-oauth-authorization-flows).
    handler: reject non-safe methods whose `Sec-Fetch-Site` is present and
    not `same-origin` or `none`; with no `Sec-Fetch-Site`, reject when
    Origin is present and does not exactly equal a trusted origin or match
-   Host; allow when neither header is present. Prefer the framework's
+   Host; allow when neither header is present, except on sensitive routes,
+   where a request without both headers needs a valid token. Prefer the framework's
    implementation (Go 1.25.1+ `CrossOriginProtection`, `filippo.io/csrf`
    for older Go, the current framework middleware) over a hand-written one.
    Treat `same-site` as untrusted unless every sibling host is fully under
@@ -270,6 +279,9 @@ secure-oauth-authorization-flows).
 - Laravel 13.x CSRF documentation (`PreventRequestForgery`, Sec-Fetch-Site
   first, token fallback); found via an X post, checked against the docs.
 - W3C Fetch Metadata Request Headers.
+- Bernardo et al.: "Fetch Me If You Can: A Comprehensive Analysis of Fetch
+  Metadata", https://arxiv.org/abs/2610.15541 (October 2026; adoption, comparison
+  with SameSite and Origin checks).
 - Local measurements, October 2026, see the [tables](references/csrf-tables.md).
 - GitHub skill file reviewed as comparison (ersinkoc/security-check
   sc-csrf SKILL.md): a keyword-grep checklist; it lists SameSite=Lax and

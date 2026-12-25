@@ -2,7 +2,8 @@
 
 Reference data for secure-password-reset-and-account-recovery. Numbers are
 quoted from the named standard or framework source; lab numbers refer to
-`labs/prr-lab/lab.py` (Python 3.13, 21/21 passing).
+the author's own local tests (Python 3.13, 21/21 passing), which are not part
+of this library.
 
 ## Secret parameters by recovery artifact
 
@@ -35,8 +36,8 @@ works is authenticator binding (Sec. 4.1.2.1), not account recovery.
 | Django `PasswordResetTokenGenerator` | `ts36-hmac` over pk, password hash, last_login (seconds), timestamp, email; `salted_hmac` SHA-256, hex truncated `[::2]` | `PASSWORD_RESET_TIMEOUT` 259200 s (3 days) | `constant_time_compare`; `SECRET_KEY_FALLBACKS` accepted; confirm view moves token into session and redirects to `set-password`; `post_reset_login` False by default |
 | Django `PasswordResetForm` | lookup `email__iexact`, active users with usable password, then NFKC+casefold re-check | - | mails the stored address (CVE-2019-19844 fix); link domain from Sites framework / `get_host()` -> keep `ALLOWED_HOSTS` strict, or pass `domain_override` |
 | Laravel `DatabaseTokenRepository` | `hash_hmac('sha256', Str::random(40), key)`, stored through app hasher (bcrypt) per email | `expire` 60 min | `throttle` 60 s between new tokens; deletes existing rows on create; `auth:clear-resets` prunes |
-| Rails 7.1 `generates_token_for` | signed token embedding a block value, e.g. `password_salt.last(10)` | `expires_in` (none unless set) | changing password changes salt and kills the token; `find_by_token_for` |
-| Devise `recoverable` (3.1+) | raw token mailed, HMAC-SHA256 digest stored in `reset_password_token` | `reset_password_within` 6 h | GitLab CVE-2023-7028 came from a custom override, not Devise's default mailer |
+| Rails 7.1 `generates_token_for` | signed token embedding a block value, e.g. `password_salt&.last(10)` | `expires_in` (none unless set) | changing password changes salt and kills the token; `find_by_token_for`; Rails 8.0 `has_secure_password` adds `password_reset_token` (15 min) by default |
+| Devise `recoverable` (3.1+) | raw token mailed, HMAC-SHA256 digest stored in `reset_password_token` | `reset_password_within` 6 h | GitLab CVE-2023-7028 came from GitLab's own change in 16.1.0 (reset through a secondary address), not from Devise's default |
 
 ## Cases
 
@@ -74,7 +75,7 @@ works is authenticator binding (Sec. 4.1.2.1), not account recovery.
 
 ## Lab results (2026-10-20)
 
-`python3 labs/prr-lab/lab.py` -> 21/21 (three consecutive runs).
+21 of 21 checks passed in three consecutive runs (own tests, not shipped).
 Measured: inline-send timing delta ~30 ms vs ~0 ms enqueue; 6-digit code
 success 5.0e-6 with 5 tries, 0.165 per unthrottled hour at 50/s, 0.987
 over 24 h; check-then-set consume 2 winners vs 1 for conditional UPDATE.

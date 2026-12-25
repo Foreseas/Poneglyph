@@ -2,11 +2,15 @@
 name: harden-graphql-apis
 description: "Keep a GraphQL API from being turned into a denial-of-service, password-guessing, cross-site request or data-leak tool, by bounding the work a client-written operation can cause before it runs (body and token caps at parse, static cost analysis with list-size multipliers from slicing arguments and coerced variables, alias, root-field, batch and depth limits, a hard cap on every first/limit argument), allowlisting trusted documents for first-party clients, charging each client's budget in GraphQL cost points instead of HTTP requests, counting per-attempt limits for login, OTP and coupon resolvers inside the resolver, refusing to execute operations from unpreflighted simple requests (GET without a custom header, form or multipart posts), masking errors and field suggestions, and authorizing in resolvers and data loaders; proven with nested-list, alias, variable, duplicate-field, batching and CSRF tests."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "graphql, graphql-api, graphql-security, graphql-server, graphql-dos, graphql-denial-of-service, denial-of-service, dos, resource-exhaustion, query-cost, query-cost-analysis, query-complexity, complexity-analysis, cost-analysis, static-cost-analysis, demand-control, cost-directive, listsize, slicing-arguments, depth-limit, query-depth, max-depth, nested-query, circular-query, cyclic-query, recursive-query, exponential-response, breadth-limit, aliases, alias-attack, alias-batching, graphql-cost-points, alias-overloading, batching-attack, query-batching, array-batching, batched-operations, alias-guessing, otp-guessing, 2fa-bypass, node-limit, shopify-query-cost, max-tokens, token-limit, parser-dos, directive-overloading, field-duplication, overlapping-fields, validation-dos, fragment-cycle, trusted-documents, persisted-queries, persisted-operations, operation-allowlist, query-allowlist, apq, introspection, disable-introspection, field-suggestions, did-you-mean, error-masking, graphql-csrf, csrf-prevention, xs-search, apollo-require-preflight, simple-request, preflight, graphql-get, graphql-upload, multipart-upload, resolver-authorization, dataloader, n-plus-one, graphql-armor, apollo-server, graphql-js, graphql-core, graphql-java, hasura, cve-2022-37734"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Apollo Server GraphQL API serves our web app and a partner integration. A pen test logged in by sending 1,000 aliased login mutations in one request, a nested friends query took the server down, the endpoint answers GET requests with cookies, and production still shows Did you mean suggestions. Our gateway only counts 100 HTTP requests per minute. Design the limits, the cost budgets, the CSRF handling and the tests."
   resources: "references/graphql-tables.md"
+  status: "verified"
+  verified-by: "compared both cost analysis papers, the Cost Directives draft, GitHub's and Shopify's limits, graphql.org's security page, Apollo Server's CSRF page, the graphql-java advisory with Checkmarx's analysis, GraphQL Armor's defaults and the November 2026 releases of graphql-js and graphql-core"
+  sources-checked: "2026-12-25"
+  not-checked: "the local measurements on graphql-core 3.3.0 and graphql-js 16.14.2 were not run again; the validation time of the patched versions was not measured"
 ---
 
 # Harden GraphQL APIs
@@ -92,15 +96,22 @@ account and by client, counting each invocation; an alias cap (GraphQL
 Armor defaults to 15) and a batch cap are coarse backstops, not the control.
 
 Parsing and validation are themselves attack surface, so cheap caps must
-run before them. graphql-js 16 and graphql-core 3.3 both accept a
-`maxTokens`/`max_tokens` parse option, and both default to unlimited.
-Validation's overlapping-fields rule is quadratic in conflicting fields at
+run before them. graphql-js and graphql-core both accept a token limit when
+parsing (`max_tokens` in graphql-core; `maxTokens` in graphql-js, renamed
+`maxLexicalTokens` in 17.1, 16.15 and 15.11, where the old name still works),
+and both default to unlimited. Comments do not count towards the graphql-js
+limit; the same releases add `maxComments` and `maxSourceLength` for them.
+Validation's overlapping-fields rule was quadratic in conflicting fields at
 one level: measured locally, 800 aliases `f: friends(first:i)` in a 23 KB
-document took 3.12 s to validate in graphql-js (0.81 s at 400, 0.19 s at
-200) and 2.27 s in graphql-core, before any cost rule could reject it.
+document took 3.12 s to validate in graphql-js 16.14.2 (0.81 s at 400,
+0.19 s at 200) and 2.27 s in graphql-core 3.3.0, before any cost rule could
+reject it. Update first: graphql-js 17.1.0, 16.15.0 and 15.11.0 and
+graphql-core 3.3.2 and 3.2.14 (November 2026) give that rule a fixed work
+budget; the graphql-core flaw is CVE-2026-75507.
 graphql-java CVE-2022-37734 was a parser DoS through thousands of repeated
-directives (`@aa @aa ...`) that slipped under its token limit; the fix
-counts directives before handing the text to the ANTLR parser. Order the
+directives (`@aa @aa ...`): the token limit existed, but the parser read far
+ahead before the limit was applied. Versions 17.4, 18.3 and 19.0 count tokens
+before the ANTLR parser sees them and repair the grammar rule. Order the
 pipeline: body-size cap, then token cap at parse, then cost, depth, alias
 and batch rules, then the rest of validation and execution with a deadline.
 Error lists are bounded by default in both libraries (100 errors plus one
@@ -127,12 +138,14 @@ cross-site request without a preflight when it uses GET, or POST with
 `text/plain`, `application/x-www-form-urlencoded` or `multipart/form-data`,
 and it attaches cookies. If the server executes operations from such
 requests, any site can trigger mutations as the logged-in user and time
-queries for cross-site search (XS-Search). Apollo Server 3.7+ refuses to
-execute unless `Content-Type` is `application/json` or a non-empty
-`Apollo-Require-Preflight` or `X-Apollo-Operation-Name` header is present,
-never runs mutations over GET, and disables `graphql-upload`'s multipart
-path unless the client sends that header; Apollo Server 2, which had
-`graphql-upload` on by default, was vulnerable. The same rule applies to any
+queries for cross-site search (XS-Search). With CSRF prevention on (the
+default since version 4, an option from 3.7), Apollo Server refuses to
+execute unless `Content-Type` is something other than those three form types,
+in practice `application/json`, or a non-empty `Apollo-Require-Preflight` or
+`X-Apollo-Operation-Name` header is present. It never runs mutations over
+GET, and `graphql-upload`'s multipart path needs that header too. Apollo
+Server 2, which had `graphql-upload` on by default, was vulnerable; versions
+2 and 3 no longer get fixes. The same rule applies to any
 server: no operation from a request that could have been sent without a
 preflight, and no mutations over GET.
 
@@ -165,15 +178,16 @@ method is in enforce-object-level-authorization.
    a per-request ceiling (GitHub: 500,000 nodes). Log estimated and actual
    cost per operation so the weights can be calibrated against real resolver
    time.
-5. Add the coarse caps in parse order: request body size, `maxTokens`
-   (start near a few thousand and measure your largest real operation),
+5. Add the coarse caps in parse order: request body size, the parser's token
+   limit (start near a few thousand and measure your largest real operation),
    operations per document and per batch (1 unless batching is needed),
    aliases per operation, root fields, depth (a sanity value such as 10, a
    smaller limit on nested lists), and a fragment count. Fragment cycles are
    already rejected by the spec rule, so keep standard validation on.
 6. Rate-limit in points. Charge each client the estimated cost before
    execution and refund the difference to the actual cost afterwards (Shopify
-   reserves the requested cost, then refunds it; 1,000-point bucket, 50 per s),
+   reserves the requested cost, then refunds it; its documentation shows a
+   2,000-point bucket refilled with 100 points per second, more on higher plans),
    with a bucket per user, per token and per IP, and keep a separate,
    smaller budget for mutations. Expose remaining points in headers or a
    `rateLimit` field so well-behaved clients can self-throttle. The bucket
@@ -209,9 +223,9 @@ method is in enforce-object-level-authorization.
 Common failures: a depth limit as the only control; an alias limit as the
 login brute-force fix; a gateway rate limit counting HTTP requests; a cost
 calculator that ignores variables, defaults, fragments or abstract types;
-slicing arguments capped in validation but not in the resolver; `maxTokens`
-left at its unlimited default while a cost rule runs after the quadratic
-overlapping-fields check; APQ mistaken for an allowlist; introspection off
+slicing arguments capped in validation but not in the resolver; the token
+limit left at its unlimited default while a cost rule runs after the
+overlapping-fields check of an unpatched library; APQ mistaken for an allowlist; introspection off
 but suggestions on; GET operations and `graphql-upload` multipart accepted
 without a preflight header; and authorization on the root field only.
 
@@ -255,6 +269,10 @@ the attack tests run in CI.
   simple requests, XS-Search, graphql-upload).
 - GHSA-v62j-cxhh-fq22 / CVE-2022-37734 (graphql-java directive-overloading
   parser DoS) and Checkmarx's analysis.
+- Release notes of graphql-js 17.1.0, 16.15.0 and 15.11.0 and of graphql-core
+  3.3.2 and 3.2.14 (November 2026); GHSA-vj8h-fx38-h3vc / CVE-2026-75507
+  (overlapping fields) and GHSA-r77w-qph3-7vf8 / CVE-2026-75508 (comments did
+  not count towards `max_tokens`).
 - GraphQL Armor (Escape) plugin docs for default alias and cost limits;
   Escape blog on alias and batching attacks.
 - Local measurements, October 2026: graphql-core 3.3.0 (Python 3.13) and

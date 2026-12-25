@@ -2,11 +2,15 @@
 name: prevent-server-side-template-injection
 description: "Stop attacker-controlled text from being compiled as template source (SSTI / CWE-1336), which evaluates expressions server-side and often reaches RCE through the engine object model: never concatenate or interpolate untrusted input into from_string, render_template_string, Handlebars.compile, Nunjucks renderString/compile, Twig ArrayLoader, Freemarker new Template, ERB, or equivalent; pass untrusted values only as named context into a trusted precompiled template; when user-authored templates are a product requirement prefer a logic-less engine (Mustache) or a maintained sandbox with minimal context, pinned versions, and resource limits — autoescape prevents XSS not SSTI, and sandboxes are bypass-prone (Jinja CVE-2024-56326 / CVE-2025-27516); proven with Jinja 3.1.6 lab probes where concat of {{7*7}} rendered Hello 49 and lipsum/cycler/joiner/namespace gadgets echoed an RCE marker while the same payloads stayed literal as context."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "ssti, server-side-template-injection, template-injection, cwe-1336, cwe-94, cwe-917, owasp-a03, jinja, jinja2, from-string, render-template-string, flask-render-template-string, twig, freemarker, velocity, handlebars, nunjucks, mustache, liquid, erb, pug, tornado-template, django-template, sandboxedenvironment, sandbox-bypass, cve-2024-56326, cve-2025-27516, cve-2024-34359, expression-language-injection, el-injection, logic-less-template, autoescape-not-enough, template-source-vs-data"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Flask app builds marketing emails with render_template_string('Hello ' + user.name), lets support paste Jinja snippets into ticket replies, and an LLM feature loads prompt templates from user-uploaded files. A bounty showed {{7*7}} becoming 49. Inventory every from_string / compile / ArrayLoader path, switch untrusted values to context on trusted templates, sandbox or containerize any remaining user-authored templates with pinned Jinja >=3.1.6 and minimal context, and add tests that feed math and gadget payloads into the real engines."
   resources: "references/ssti-tables.md"
+  status: "verified"
+  verified-by: "compared PortSwigger's research and academy pages, CWE-1336, OWASP ASVS 5.0 requirement 1.3.7, the Jinja sandbox page and changelog, the sandbox and security notes of Twig, FreeMarker, Handlebars, Nunjucks and Mustache, and the GitHub advisories up to December 2026; the str.format examples were run again"
+  sources-checked: "2026-12-25"
+  not-checked: "the Jinja and Chevron measurements were not run again; the documentation of Velocity, Pebble, Pug, ERB and Tornado was not opened"
 ---
 
 # Prevent Server-Side Template Injection
@@ -61,6 +65,18 @@ hardening for each, and a payload suite run against the real libraries.
   3.1.5 / 3.1.6. Pin versions, minimize context, mark dangerous callables
   `unsafe()`, prefer `ImmutableSandboxedEnvironment`, and still plan for
   process isolation when user-authored templates are a product feature.
+- The other engines have the same limits, and old versions are open. Twig:
+  before 3.26.0 a crafted name in `{% use %}` ran PHP code even inside the
+  sandbox (CVE-2026-46633), and 3.27.0 closed more sandbox bypasses; from
+  3.29 use `Twig\Sandbox\Sandbox` with an environment of its own and a
+  strict `SecurityPolicy`. It does not limit CPU, memory or time.
+  FreeMarker's manual advises against templates from untrusted users and,
+  if you need them, asks for `ALLOWS_NOTHING_RESOLVER`; it calls
+  `SAFER_RESOLVER` not restrictive enough. Nunjucks has no sandbox at all.
+  Handlebars: `compile()` also accepts a parsed syntax tree, so an object
+  from a JSON body became code execution (CVE-2026-33937, bypass
+  CVE-2026-106446, fixed in 4.7.10): check that the argument is a string.
+  LiquidJS before 10.26.0 ran code from a crafted template (CVE-2026-45618).
 - Prefer logic-less engines when users must author formatting. Mustache /
   Chevron substitute variables and sections without arbitrary expression
   evaluation. Measured with Chevron: `Hello {{ name }}` plus
@@ -77,7 +93,9 @@ hardening for each, and a payload suite run against the real libraries.
   `"{0.meta.secret}".format(obj)` leaked a marker; named
   `"{name}".format(name=...)` did not evaluate nested format syntax).
   LLM stacks that build prompts with Jinja (CWE-1336 example
-  CVE-2024-34359) are SSTI under another product name — see also
+  CVE-2024-34359: llama-cpp-python up to 0.2.71 rendered the chat template
+  from a model file's metadata without a sandbox) are SSTI under another
+  product name — see also
   contain-prompt-injection-in-agents for the agent trust boundary, but
   close the template compile the same way.
 - Common sinks to inventory: Jinja/Flask `from_string` /
@@ -119,8 +137,10 @@ hardening for each, and a payload suite run against the real libraries.
    injection. Assert non-evaluation for untrusted source paths you claim
    to have removed, and sandbox fail-closed for any remaining
    user-authored path.
-6. Lock versions and CI. Fail builds on Jinja `<3.1.6` when any
-   sandbox or user-template path exists; ban
+6. Lock versions and CI. Fail builds on Jinja `<3.1.6`, Twig `<3.27`,
+   Handlebars `<4.7.10`, FreeMarker `<2.3.35` or LiquidJS `<10.27.2` when any
+   sandbox or user-template path exists, and check their advisories again
+   before a release; ban
    `render_template_string` / `from_string` on dataflow from request
    parameters in SAST rules; re-run the payload suite on engine upgrades.
 

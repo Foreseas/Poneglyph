@@ -8,8 +8,8 @@ rows, one per minute from 2025-01-01, `customer_id` uniform 0..20,000,
 oldest rows) / `failed` 11,172 / `pending` 588, `email` = 100,000
 distinct mixed-case values. All plans `EXPLAIN (ANALYZE, BUFFERS,
 TIMING OFF)` after `VACUUM ANALYZE`. Buffers = shared hit + read for the
-whole statement's top node. Scripts: `lab.py`, `lab2.py`, `lab3.py` in
-the lab folder `labs/index-lab`.
+whole statement's top node. The author's
+scripts (`lab.py`, `lab2.py`, `lab3.py`) are not part of this library.
 
 ## Access paths
 
@@ -92,7 +92,11 @@ Index `(customer_id) INCLUDE (total)`, query `sum(total) WHERE customer_id BETWE
 - PostgreSQL 16 added `EXPLAIN (GENERIC_PLAN)`.
 - PostgreSQL 18: B-tree skip scan, `BUFFERS` included with `ANALYZE`,
   `Index Searches` line, fractional row counts, `pg_upgrade` keeps
-  planner statistics.
+  planner statistics except those from `CREATE STATISTICS`
+  (`vacuumdb --analyze-in-stages --missing-stats-only` fills the gap).
+- PostgreSQL 19: `pg_upgrade` keeps extended statistics too; new modules
+  `pg_plan_advice` and `pg_stash_advice` to influence plans per query.
 - psycopg 3 and pgJDBC prepare server-side after 5 executions by default
   (`prepare_threshold` / `prepareThreshold`); PgBouncer transaction mode
-  needs its prepared-statement support or prepares turned off.
+  needs its prepared-statement support (`max_prepared_statements` above 0) or
+  prepares turned off.

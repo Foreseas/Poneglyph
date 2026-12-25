@@ -4,8 +4,9 @@ Companion to `design-change-data-capture`. Behaviors follow Debezium PostgreSQL
 connector docs (snapshots, tombstones, replica identity), Debezium Outbox Event
 Router SMT docs, PostgreSQL logical decoding / `pg_replication_slots`, MySQL
 ROW binlog + AWS DMS MySQL CDC guidance, and Kleppmann CDC framing (ordered
-committed change feed from the primary). "Lab n" maps to checks in
-`labs/cdc-lab/lab_change_data_capture.py` (41/41).
+committed change feed from the primary). "Lab" names, here and in SKILL.md,
+refer to the author's own local tests (41 checks); the test file is not part of
+this library.
 
 ## Ownership vs sibling skills
 
@@ -34,7 +35,7 @@ committed change feed from the primary). "Lab n" maps to checks in
 | --- | --- | --- |
 | `initial` (default) | Snapshot if no offsets; then stream from recorded LSN/pos | First deploy |
 | `initial_only` | Snapshot then stop | One-shot seed |
-| `no_data` / `never` | Stream only from slot creation / stored offset | Proven WAL still holds all needed changes; cutovers |
+| `no_data` (formerly `never`) | Stream only from slot creation / stored offset | Proven WAL still holds all needed changes; cutovers |
 | `when_needed` | Snapshot if offsets missing or log position gone | Safer auto-recover |
 | `always` | Snapshot every start | After failover when WAL continuity unsure |
 | Incremental / ad-hoc | Chunked READ events + live stream; snapshot window dedup | Add table or rebuild topic without full stop |
@@ -47,9 +48,9 @@ Invariant: snapshot position and stream start must meet so concurrent commits ar
 | --- | --- | --- |
 | `op=d` delete event | Consumer removes row / document | Ignoring deletes → zombie docs |
 | `tombstones.on.delete=true` | Null-value record same key for Kafka compaction | Compacted topic without tombstones keeps stale values |
-| Postgres `REPLICA IDENTITY FULL` | Full `before` on UPDATE/DELETE | DEFAULT on table without usable PK |
+| Postgres `REPLICA IDENTITY FULL` | Full `before` on UPDATE/DELETE | DEFAULT on a published table without a PK: PostgreSQL rejects its UPDATEs and DELETEs with an error |
 | PK change | DELETE(+tombstone) old key + CREATE new key | Expecting single UPDATE event |
-| Truncate `op=t` | No key; multi-partition order not guaranteed | Relying on truncate ordering across partitions |
+| Truncate `op=t` | Skipped by default (`skipped.operations=t`); with `none` it arrives without a key, order not guaranteed across partitions | Assuming a truncate empties the derived stores |
 
 ## Column contract and leakage
 
@@ -67,7 +68,8 @@ Invariant: snapshot position and stream start must meet so concurrent commits ar
 | `restart_lsn` lag vs `pg_current_wal_lsn` | WAL bytes pinned by slot | Alert before cap |
 | `confirmed_flush_lsn` not advancing | Consumer not acking | Page connector owners |
 | `max_slot_wal_keep_size` finite | Prefer invalidate over disk-full | Runbook: drop slot, recreate, re-snapshot |
-| `wal_status=lost` | Required WAL gone | No catch-up; re-seed |
+| `wal_status=lost` | Required WAL gone; `invalidation_reason` names the cause | No catch-up; re-seed |
+| `idle_replication_slot_timeout` (PostgreSQL 18+, off by default) | Drops slots that nobody reads | Set above the longest planned connector pause |
 | MySQL binlog retention / `binlog_expire_logs_seconds` | Same class of risk | Retain ≥ RPO; monitor DMS/connector lag |
 | Idle slot + heartbeats | Advance when quiet | Avoid false "healthy" while LSN stuck |
 
@@ -76,8 +78,8 @@ Invariant: snapshot position and stream start must meet so concurrent commits ar
 | Pattern | Outcome |
 | --- | --- |
 | Produce then crash before offset commit | At-least-once duplicate |
-| Offset commit then crash before produce | Loss |
-| Transactional producer + idempotent/TX sink | Approach exactly-once *effects* |
+| Offset stored first, then crash before produce (self-written readers; Kafka Connect stores it afterwards) | Loss |
+| Kafka Connect exactly-once source support (3.3+, distributed) + idempotent/TX sink | Approach exactly-once *effects* |
 | Consumer inbox by source LSN or (table, pk, lsn) | Safe under redelivery |
 
 ## Primary sources

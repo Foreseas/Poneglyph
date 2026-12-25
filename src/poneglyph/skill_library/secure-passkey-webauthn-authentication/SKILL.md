@@ -2,11 +2,15 @@
 name: secure-passkey-webauthn-authentication
 description: "Design and verify WebAuthn / passkey login as a Relying Party: mint single-use CSPRNG challenges bound to create|get, validate clientDataJSON origin and authenticatorData rpIdHash, treat signCount as optional clone signal (synced passkeys report 0 -- never hard-fail both-zero), enforce User Present vs User Verified for AAL2 multifactor, choose attestation conveyance (none for consumer, direct/enterprise for workforce), map credential IDs uniquely to accounts, keep recovery at least as strong as the passkey (multi-credential + excludeCredentials), support conditional UI autofill, gate cross-origin iframes with Permissions-Policy and topOrigin checks, and use Related Origin Requests (/.well-known/webauthn, <=5 labels) when federation is impossible. Cross-links passwords, sessions, OAuth, JWT. Python lab 40/40."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "webauthn, passkeys, passkey, fido2, ctap2, public-key-credential, relying-party, rp-id, rpid, origin-binding, challenge, challenge-binding, single-use-challenge, clientdatajson, authenticatordata, signcount, signature-counter, cloned-authenticator, user-presence, user-verification, uv-flag, up-flag, attestation, attestation-conveyance, aaguid, credential-id, user-handle, discoverable-credential, resident-key, conditional-ui, autofill, mediation-conditional, related-origins, related-origin-requests, well-known-webauthn, cross-origin-iframe, permissions-policy, publickey-credentials-get, publickey-credentials-create, top-origin, backup-eligible, backup-state, syncable-authenticator, device-bound-passkey, nist-800-63b, sp-800-63b-4, aal2, aal3, account-recovery, excludecredentials, phishing-resistant, w3c-webauthn"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our SPA adds passkeys with @simplewebauthn/server. Registration stores the public key but reuses challenges across tabs, rejects every iCloud passkey because signCount stays 0, recovery is email-reset of the password then re-register, and shop.example.co.uk cannot use the shopping.com passkey. Design challenge binding, origin/rpId checks, signCount policy, UV for AAL2, attestation choice, multi-credential recovery, related origins or federation, and the tests."
   resources: "references/webauthn-passkey-tables.md"
+  status: "verified"
+  verified-by: "compared WebAuthn Level 3 (Recommendation of 25 August 2026, sections 4, 5.1, 7.1, 7.2 and 13), the FIDO server requirements, NIST SP 800-63B-4 on AAL3 and syncable authenticators, passkeys.dev, web.dev, MDN, Chrome's notes and Yubico's recovery page"
+  sources-checked: "2026-12-25"
+  not-checked: "no registration or login was run in a browser; the author's 40 lab checks were not run again"
 ---
 
 # Secure passkey WebAuthn authentication
@@ -59,17 +63,20 @@ attestation, credential mapping, passkey UX features, recovery strength).
   passkeys.** Hardware authenticators increment a 32-bit counter; a
   decrease can signal cloning. **Synced passkeys (iCloud / Google Password
   Manager / similar) commonly report 0 forever.** If stored and reported
-  are both 0, skip the check (WebAuthn guidance). Only when **both are
-  nonzero** and reported <= stored should you raise a clone signal --
-  prefer flag-for-review over hard reject. Lab signCount cases.
+  are both 0, skip the check. As soon as **either one is nonzero**, the
+  reported value must be greater than the stored one; otherwise raise a
+  clone signal (WebAuthn §7.2). A stored 57 followed by a reported 0 counts
+  too: do not wave it through as "counter not supported". The standard
+  calls it a signal, not proof, so prefer flag-for-review over hard reject.
 - **User Present (UP) vs User Verified (UV) are different factors.** UP is
   a presence gesture (touch). UV is local PIN/biometric activation.
   NIST SP 800-63B-4 syncable appendix: verifiers SHOULD confirm UP; SHALL
   prefer UV and inspect the flag. Without UV, treat as **single-factor
   cryptographic** and add an RP memorized secret (or reject if policy
   requires multifactor). Lab UP/UV.
-- **Syncable authenticators reach AAL2, not AAL3.** NIST: sync fabric keys
-  are exportable; **syncable SHALL NOT be used at AAL3**. Use BE (backup
+- **Syncable authenticators reach AAL2, not AAL3.** NIST: keys in a sync
+  fabric are exportable, and AAL3 requires a **non-exportable** key, so
+  synced passkeys do not qualify. Use BE (backup
   eligible) / BS (backup state) flags for policy; for public apps, do not
   block on BS for UX. Device-bound (BE=0) hardware keys are the AAL3
   path when other AAL3 requirements are met.
@@ -103,38 +110,53 @@ attestation, credential mapping, passkey UX features, recovery strength).
   RP response: `Permissions-Policy` allowlist. For create, transient
   activation is required. Verify `clientDataJSON.crossOrigin` and
   `topOrigin` against authorized parents (WebAuthn L3; web.dev iframes).
-  Lab iframe cases.
+  Safari does not send `topOrigin` (as of May 2026), so also restrict the
+  parents with CSP `frame-ancestors`.
 
 ## Method
 
 1. Fix **RP ID** and an explicit **allowed origins** set (plus related
    origins document if using ROR). Prefer one login origin + federation
    over ROR when possible.
-2. Registration: mint challenge; set `pubKeyCredParams` (at least ES256);
+2. Registration: mint challenge; set `pubKeyCredParams` to EdDSA (-8),
+   ES256 (-7) and RS256 (-257), the standard's list for a wide range of
+   authenticators;
    choose `residentKey` / discoverable policy; set
    `userVerification` to `preferred` or `required` for AAL2; set
    `attestation` per product; pass `excludeCredentials` for the user;
    opaque `user.id` (<=64 bytes, no PII).
 3. Verify attestation response: consume challenge; check type
    `webauthn.create`; origin allowlist; rpIdHash; UP (and UV per policy);
+   reject BS without BE; reject a credential ID that any user already has;
    parse/store credential public key + id; record BE/BS; apply
-   attestation policy.
+   attestation policy. Skip the UP check only for registrations you started
+   with `mediation: "conditional"` (automatic passkey upgrade after a
+   password login), where the browser may create the passkey without a
+   gesture.
 4. Authentication: mint challenge; empty `allowCredentials` for
    discoverable/conditional UI, or populate after identifier-first;
    verify assertion signature with stored key; consume challenge; origin
-   + rpIdHash; UP/UV; apply signCount policy; update BS/uvInitialized.
+   + rpIdHash; UP/UV; apply signCount policy; update BS/uvInitialized. While
+   `uvInitialized` is false, the first UV flag does not count as a second
+   factor yet: ask for another factor before you set it to true.
 5. After success, mint a **server session** per
    `secure-session-management` (do not treat the assertion as a long-lived
    session token).
 6. Ship **multi-credential** management UI, revoke, and recovery that does
-   not fall back to phishable-only reset for high-value accounts.
+   not fall back to phishable-only reset for high-value accounts. After a
+   revoke or rename, call `PublicKeyCredential.signalAllAcceptedCredentials`
+   or `signalCurrentUserDetails` where the browser has them, so that the
+   passkey manager stops offering dead entries.
 7. If embedding auth: configure Permissions-Policy + iframe allow; enforce
    topOrigin server-side.
 8. Prove with tests covering labs: challenge reuse, wrong origin, signCount
-   both-zero accept, UV policy, cred-id uniqueness, recovery strength,
-   ROR label count, iframe topOrigin (lab 40 checks).
+   both-zero accept, signCount falling to 0 flagged, UV policy, cred-id
+   uniqueness, recovery strength, ROR label count, iframe topOrigin.
 
 ## Failure modes
+
+"Lab" numbers name the author's own local tests; the test files are not part
+of this library.
 
 - **Reuse or client-echo challenges** -- assertion replay (lab 1-2).
 - **Skip origin / rpIdHash checks** -- phishing RP accepts foreign

@@ -2,11 +2,15 @@
 name: secure-password-reset-and-account-recovery
 description: "Design, review or hunt bugs in forgot-password, password reset links and codes, email change and account recovery (lost MFA, recovery codes) so they cannot become account takeover. Covers reset poisoning via Host / X-Forwarded-Host links, CSPRNG tokens stored as hashes and bound to one user, one purpose, a short lifetime and atomic single use, token leaks via Referer, logs and link scanners, user enumeration by message or timing, throttling of short codes, recipient confusion (GitLab CVE-2023-7028 array emails, Django CVE-2019-19844 Unicode case folding), MFA bypass by auto-login after reset, email-change and pre-hijack chains, and revoking sessions and sibling tokens after recovery (OWASP Forgot Password, ASVS 5.0 V6.3/V6.4, NIST SP 800-63B-4 recovery codes). Python lab 21/21."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "password-reset, forgot-password, reset-password, account-recovery, password-reset-token, reset-link, reset-code, password-reset-poisoning, host-header-injection, x-forwarded-host, account-takeover, ato, user-enumeration, account-enumeration, reset-token-leak, referer-leak, referrer-policy, token-expiry, single-use-token, token-binding, recovery-codes, saved-recovery-code, issued-recovery-code, lost-mfa, mfa-reset, mfa-bypass, email-change, change-email, email-verification, pre-hijacking, unexpired-session, account-notification, cve-2023-7028, cve-2019-19844, cve-2012-4520, gitlab-password-reset, django-password-reset, laravel-password-reset, rails-generates-token-for, owasp-forgot-password, asvs-6.4, wstg-athn-09, nist-800-63b-recovery"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our forgot-password endpoint builds the reset link from request.host, returns 'no account with that email' for unknown addresses, stores the raw token in a resets table with no expiry, logs the user in after the new password is set even when TOTP is enabled, and lets a logged-in user change their email without confirmation. Map the takeover paths, redesign request, token, landing page, completion and email change, and write tests that prove each fix."
   resources: "references/password-reset-recovery-tables.md"
+  status: "verified"
+  verified-by: "compared the ASVS 5.0.0 V6 requirements, the NIST SP 800-63B-4 recovery, binding-code and notification rules, the OWASP Forgot Password cheat sheet, the current source of Django, Laravel, Rails and Devise, the GitLab 16.7.2 and Django 2012 and 2019 security releases, PortSwigger and the pre-hijacking paper"
+  sources-checked: "2026-12-25"
+  not-checked: "the lab results are the author's own measurements and were not repeated"
 ---
 
 # Secure password reset and account recovery
@@ -86,8 +90,10 @@ the secret is bound and consumed, and what the account looks like afterwards.
   signs `pk | password hash | last_login | timestamp | email` with a secret
   and `salted_hmac`, compares with `constant_time_compare`, and checks
   `SECRET_KEY_FALLBACKS` during key rotation; Rails 7.1 `generates_token_for
-  :password_reset, expires_in: 15.minutes { password_salt.last(10) }` does the
-  same. Changing the password or the email kills every outstanding link
+  :password_reset, expires_in: 15.minutes do password_salt&.last(10) end` does
+  the same (write `do ... end`: a `{ }` block would bind to `15.minutes`), and
+  since Rails 8.0 `has_secure_password` defines `password_reset_token` that way
+  by default. Changing the password or the email kills every outstanding link
   (lab 15). Trade-off: no server-side list to revoke one token early, and the
   secret key becomes a reset-forging key if it leaks.
 
@@ -221,7 +227,8 @@ notifications.
 
 Read [the reference tables](references/password-reset-recovery-tables.md)
 for the token parameter matrix, framework defaults, the CVE/case table,
-the attack-to-test map and lab results.
+the attack-to-test map and lab results. "Lab" numbers name the author's own
+local tests; the test files are not part of this library.
 
 ## Sources
 

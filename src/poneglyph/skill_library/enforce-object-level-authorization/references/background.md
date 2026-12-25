@@ -65,9 +65,13 @@ Mechanisms that decide correctly:
 
 Identifiers are not secrets. Random IDs reduce enumeration but leak through
 URLs, logs, referrers, shared links, exports and other users; OWASP lists
-unpredictable IDs only as an addition to checks. UUIDv1 is time plus a fixed
-node and clock sequence: three IDs generated in a row on Python 3.13.5
-differed only in the time field by 90 to 260 ticks of 100 ns. Hiding IDs
+unpredictable IDs only as an addition to checks. UUIDv1 is time plus a node
+that stays the same and a clock sequence: three IDs generated in a row on
+Python 3.13.5 differed only in the time field by 90 to 260 ticks of 100 ns.
+On Windows (Python 3.14.5) each ID also got a new random clock sequence of 14
+bits, with gaps of 44 to 133 ticks after the first one. That leaves one to two
+million candidates for the ID after a known one, not the 2^122 of UUIDv4.
+Hiding IDs
 behind per-session indirect references helps only where the object is not
 otherwise shared.
 
@@ -246,7 +250,7 @@ only layer. Behaviour measured on PostgreSQL 17.11 (details in
   capabilities that become flaws only past their discoverability,
   lifecycle or purpose).
 - OWASP Top 10:2025 A01 Broken Access Control (still ranked first).
-- PostgreSQL 17.12 release and CVE-2026-120154 (RLS read via ON CONFLICT; fixed 2026-11-12). Also: `TRUNCATE` and `REFERENCES` privileges are not subject to row security; the app role should not hold them on tenant tables.
+- PostgreSQL 17.12 release, CVE-2026-120154 (RLS read via ON CONFLICT) and CVE-2026-16237 (updatable view condition bypassed via ON CONFLICT), both fixed on 2026-11-12 in versions 14 to 18. Also: `TRUNCATE` and `REFERENCES` privileges are not subject to row security; the app role should not hold them on tenant tables.
 - Local measurements on PostgreSQL 17.11 and Python 3.13.5 (October 2026),
   recorded in `references/authorization-tables.md`.
 - GitHub SKILL.md files reviewed: waisihnyun/codex-tenantproof-skill

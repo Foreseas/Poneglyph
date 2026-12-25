@@ -3,14 +3,17 @@
 Measured or quoted values behind the skill. Local numbers are from
 graphql-core 3.3.0 on Python 3.13 and graphql-js 16.14.2 on Node 20
 (October 2026), single run on a shared VM; treat times as orders of
-magnitude, the growth rates and accept/reject results as the finding.
+magnitude, the growth rates and accept/reject results as the finding. Both
+versions are outdated: graphql-core 3.3.2 / 3.2.14 and graphql-js 17.1.0 /
+16.15.0 / 15.11.0 (November 2026) limit the work of the overlapping-fields
+rule, so the validation times below apply to unpatched servers.
 
 ## Library defaults
 
 | Check | graphql-core 3.3.0 | graphql-js 16.14.2 |
 | --- | --- | --- |
 | Depth 30 nested list, default validation | 0 errors | 0 errors |
-| Parse token cap | `max_tokens=None` (unlimited) | `maxTokens` unset (unlimited) |
+| Parse token cap | `max_tokens=None` (unlimited); comments count only from 3.3.2 / 3.2.14 | `maxTokens` unset (unlimited); called `maxLexicalTokens` from 17.1, 16.15 and 15.11, with `maxComments` and `maxSourceLength` beside it, also unlimited |
 | Token cap 1,000 on 5k-200k token doc | "Document contains more than 1000 tokens. Parsing aborted." | same (message reads "more that") |
 | 200,000 repeated fields, parse only | 1.6 s | not measured |
 | Validation errors for 5,000 unknown `@aa` | 101 (100 + "too many") | 101 |
@@ -37,7 +40,7 @@ magnitude, the growth rates and accept/reject results as the finding.
 | GitHub GraphQL | `first`/`last` required on every connection, 1..100; at most 500,000 nodes per call |
 | GitHub GraphQL | points = requests needed per connection (assume every `first` filled) / 100, min 1; 5,000 points/h per user, 10,000 for Enterprise Cloud apps |
 | GitHub GraphQL | secondary: 2,000 points/min on the GraphQL endpoint, 100 concurrent requests, 60 s CPU per 60 s for GraphQL; 10 s timeout and extra points charged after timeouts |
-| Shopify Admin GraphQL | static requested cost reserved before execution, difference to actual cost refunded; 1,000-point bucket restoring 50 points/s (Engineering blog figures) |
+| Shopify Admin GraphQL | static requested cost reserved before execution, difference to actual cost refunded; the documentation's example shows a 2,000-point bucket restoring 100 points/s, depending on the plan (1,000 and 50 in the older Engineering blog post) |
 | Shopify (all APIs) | input arrays max 250 items; pagination caps at 25,000 objects |
 | GraphQL Armor defaults | max aliases 15, max cost 5,000 (object 2, scalar 1, depth factor 1.5) |
 
@@ -64,7 +67,7 @@ plus `followers(first:10)` is 50 + 1,000 + 10,000 + 1,000 + 10,000 + 10 =
 | Stage | Cap | Why here |
 | --- | --- | --- |
 | HTTP | body size, batch length, CSRF header check, method (no mutations over GET) | before any GraphQL code |
-| Parse | `maxTokens`, directive count | parser DoS (CVE-2022-37734) |
+| Parse | token limit, comment limit, directive count | parser DoS (CVE-2022-37734) |
 | Pre-validation rules | aliases, root fields, depth, fragments, cost after variable coercion | before the quadratic overlapping-fields rule |
 | Validation | spec rules with an error cap | fragment cycles, types |
 | Execution | deadline, concurrency per client, data loaders, per-attempt limits in sensitive resolvers | cost the estimate cannot see |

@@ -73,7 +73,7 @@ probe checks for a marker file created by the injected command.
 | curl | `-o`, `-K` / `--config`, `-T` |
 | sendmail | `-X logfile`, `-C config` |
 | chrome / chromium | `--gpu-launcher=`, `--renderer-cmd-prefix=`, `--utility-cmd-prefix=` |
-| psql | `-c`, `-f`, `\!` meta-command in scripts |
+| psql | `-o '\|cmd'` (output piped into a command), `-c`, `-f`, `\!` meta-command in scripts |
 
 ## Environment variables that inject code
 

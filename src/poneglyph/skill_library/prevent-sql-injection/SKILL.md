@@ -2,14 +2,16 @@
 name: prevent-sql-injection
 description: "Keep attacker-controlled input from changing the structure of the SQL an application runs, in raw drivers, query builders, ORMs and stored procedures. Bind every value and know whether the driver binds on the server or splices escaped text on the client, map column names, sort keys and directions through an allowlist because placeholders carry only values, never expand a request dictionary into ORM keyword arguments, check value types before client-side escapers turn objects into SQL, escape LIKE wildcards, treat stored data as untrusted (second-order injection), keep multi-statement execution off, return generic client errors, limit blast radius with least-privilege roles, and test with a payload suite that expects literal handling of the payload, not unchanged results."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "sql-injection, sqli, cwe-89, owasp-a03, parameterized-queries, prepared-statements, bind-parameters, placeholders, server-side-binding, client-side-binding, emulated-prepares, pdo-emulate-prepares, dynamic-sql, string-built-sql, f-string-sql, quoted-placeholder, order-by-injection, dynamic-sort, column-name-injection, identifier-injection, identifier-quoting, allowlist-identifiers, like-wildcards, in-list, second-order-sql-injection, stacked-queries, multiple-statements, blind-sql-injection, time-based-blind, union-based-sqli, orm-injection, orm-leak, django-orm, queryset-filter-kwargs, cve-2025-64459, sqlalchemy-text, psycopg, psycopg2, pymysql, node-mysql, mysqljs, mysql2, stringifyobjects, type-confusion-sqli, login-bypass, prisma-queryrawunsafe, knex-raw, sequelize-literal, sqli-blocklist, escaping-vs-parameterization, least-privilege-database, sqlite3-executescript, moveit"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Flask reporting API builds queries with f-strings for the sort column and date range, an admin search passes request.GET straight into Django's User.objects.filter(**params), a Node login checks connection.query('... AND password = ?', [req.body.password]) with the mysql package, and a nightly job re-uses stored usernames in string-built UPDATE statements. A pen test found a time-based blind SQL injection in the report endpoint. Find every injection path, fix each by the kind of SQL slot it fills, and add tests and database permissions that would have caught or contained it."
   resources: "references/sqli-tables.md, references/background.md"
-  status: "unverified"
   basis: "OWASP SQL Injection Prevention and Error Handling cheat sheets read 2026-12-12; earlier local driver measurements in the tables file; blind paired evaluation 2026-12-13: 1 probe, with-skill 20/20 vs 20/20 without"
-  not-checked: "driver and ORM behaviour not re-measured after October 2026 versions"
+  status: "verified"
+  verified-by: "compared the Su and Wassermann paper, the OWASP cheat sheets on SQL injection and error handling, the 2026 CWE list, Django's security releases, the articles by elttam, Flatt Security, Assetnote and Shiflett, the PDO, psycopg and mysql2 documentation and the 2026 advisories; the SQLite rows were run again on 3.50.4 with the same results"
+  sources-checked: "2026-12-25"
+  not-checked: "the measurements on PostgreSQL, Django, SQLAlchemy, PyMySQL and the Node libraries were not run again; the CISA advisory AA23-158A, the Halfond paper and the OWASP Query Parameterization sheet were not opened"
 ---
 # Prevent SQL injection
 
@@ -18,7 +20,7 @@ Use when writing, reviewing or fixing code that sends SQL with data the code did
 ## Decision rules
 
 - Review by slot, not keyword: each input fills one slot the code chose beforehand. Values bind; identifiers, keywords, operators and fragments cannot.
-- Bind every value. Know whether the driver binds on the server (PostgreSQL extended protocol, psycopg 3) or splices escaped text on the client (psycopg2, PyMySQL, mysql, PDO with emulated prepares). A placeholder inside quotes (`'%s'`) is a bug everywhere and exploitable wherever the client substitutes text (what the parser recognises differs: PHP 8.4 PDO changed its emulation parser).
+- Bind every value. Know whether the driver binds on the server (PostgreSQL extended protocol, psycopg 3) or splices escaped text on the client (psycopg2, PyMySQL, mysql, `query()` of mysql2, PDO with emulated prepares). Client-side escaping must match the server's SQL mode: mysql2 before 3.25.0 was injectable through bound `?` values when MySQL ran with `NO_BACKSLASH_ESCAPES` (CVE-2026-139877); update, or use `execute()`. A placeholder inside quotes (`'%s'`) is a bug everywhere and exploitable wherever the client substitutes text (what the parser recognises differs: PHP 8.4 PDO changed its emulation parser).
 - Placeholders carry values only: `ORDER BY ?` sorts nothing, `SELECT ?` returns a constant. Do not "fix" that with string formatting. Sort column, direction, table and operator come from an allowlist map of public names to fixed SQL (`{"newest": "created_at DESC"}`). Quote identifiers with the driver's identifier API only when names are truly open, and still allowlist: quoting stops injection, not sorting by `password`.
 - Lists: one placeholder per element or an array parameter, handle the empty list. `LIMIT`/`OFFSET`: bounded integers, bound. `LIKE`: bind and escape the escape character, `%` and `_` plus an explicit `ESCAPE '!'` (not `'\'`, which MySQL reads mode-dependently) when the input is literal.
 - Client-side escapers turn objects and arrays into SQL (`{"password": 1}` became a true condition in mysql): validate types at the boundary before the driver sees a value.

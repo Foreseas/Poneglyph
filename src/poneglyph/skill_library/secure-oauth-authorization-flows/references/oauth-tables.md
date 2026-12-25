@@ -108,8 +108,9 @@ local one such as Keycloak), not mocks. Each attack must fail.
 | Library | Behaviour | Consequence |
 |---|---|---|
 | Authlib 1.8.0 `CodeChallenge(required=True)` | Requires verifier only when `auth_method == "none"` | Confidential clients can skip PKCE unless you enforce it per client |
+| Authlib 1.10.0 (source read, December 2026) | `required=` deprecated; `is_code_challenge_required` decides per request, by default only for public clients, and is checked at the authorization endpoint too | Override it to return True for every client |
 | Authlib 1.8.0 | Rejects `code_verifier` for codes issued without challenge | RFC 9700 downgrade check present |
-| Authlib 1.8.0 | Supports `plain`; missing method defaults to `plain` | Restrict to S256 yourself |
+| Authlib 1.8.0 and 1.10.0 | Supports `plain`; missing method defaults to `plain` | Restrict `SUPPORTED_CODE_CHALLENGE_METHOD` to S256 yourself |
 | Authlib 1.8.0 / oauthlib 4.0.0 client parse | State check skipped when expected state is `None`; mismatched or missing state rejected when expected value is given | Always pass the stored state and assert it is non-empty |
 | Authlib 1.8.0 / oauthlib 4.0.0 client parse | `iss` parameter returned but never compared | Application must check `iss` |
 | Python `fnmatch("https://attacker.example/.somesite.example/", "https://*.somesite.example/*")` | True | Wildcard redirect patterns leak codes |

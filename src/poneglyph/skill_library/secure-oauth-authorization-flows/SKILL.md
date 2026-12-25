@@ -2,11 +2,15 @@
 name: secure-oauth-authorization-flows
 description: 'Design, build or review an OAuth 2.0 or OpenID Connect login or delegated-access flow (authorization code grant, "Sign in with Google/GitHub/Microsoft", SSO callback, mobile or SPA login, MCP or agent client connecting to a third-party authorization server) so a code or token can only be redeemed by the client and browser session that started the flow, at the issuer it was sent to. Covers RFC 9700 (OAuth 2.0 Security BCP, 2025): exact redirect URI matching, no open redirectors, PKCE S256 for every client plus server-side downgrade rejection, state or nonce bound to the session, mix-up defense with the RFC 9207 iss parameter and issuer-bound endpoints and credentials, no implicit or password grant, audience-restricted and sender-constrained tokens (DPoP, mTLS), refresh token rotation with reuse detection, and attack tests.'
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "oauth, oauth2, oauth-2.0, oauth-2.1, oauth-security, oauth-flow, oauth-login, oauth-callback, authorization-code, authorization-code-flow, authorization-code-grant, auth-code-flow, code-flow, pkce, code-challenge, code-verifier, s256, pkce-downgrade, code-injection, authorization-code-injection, code-interception, redirect-uri, redirect-uri-validation, redirect-uri-matching, exact-redirect-match, wildcard-redirect, open-redirect, open-redirector, state-parameter, oauth-state, oauth-csrf, login-csrf, nonce, mix-up-attack, mixup-attack, issuer-identification, iss-parameter, rfc-9207, rfc-9700, oauth-security-bcp, rfc-6749, rfc-6819, rfc-7636, rfc-8252, rfc-8414, rfc-8707, rfc-9126, rfc-9449, rfc-9728, implicit-grant, implicit-flow, response-type-token, password-grant, ropc, resource-owner-password, refresh-token-rotation, rotate-refresh-tokens, refresh-token-reuse, refresh-token-replay, token-family, reuse-detection, rotation-grace-period, sender-constrained-tokens, dpop, mtls, mutual-tls, private-key-jwt, client-authentication, client-secret, public-client, confidential-client, native-app-oauth, spa-oauth, bff, backend-for-frontend, loopback-redirect, sign-in-with-google, login-with-github, social-login, sso-login, openid-connect-login, oidc-login, oidc-callback, authorization-server, identity-provider-integration, oauth-client, oauth-server, authorization-server-metadata, protected-resource-metadata, resource-indicators, token-audience, token-passthrough, confused-deputy, mcp-oauth, mcp-authorization, agent-oauth, dynamic-client-registration, 307-redirect, account-takeover, authlib, oauthlib, ghsa-qx49-fqc8-xw99"
   requires: "code-reading, test-execution"
   example-task: "Our web app offers Sign in with Google and Sign in with our own Keycloak, our SPA talks to the API with tokens kept in localStorage, and our new AI agent connects to customer MCP servers that tell it where their OAuth server is. A pen test found that the callback accepts any state and that Keycloak allows redirect URIs like https://*.example.com/*. Design the flows, redirect and state handling, PKCE, issuer checks, token storage and refresh rotation, and the attack tests."
   resources: "references/oauth-tables.md"
+  status: "verified"
+  verified-by: "compared RFC 9700, 7636 and 9207, the MCP authorization specification 2026-07-28, the MCP SDK advisory, the Okta and Auth0 documentation, auth0-spa-js issue 1684 and the source of Authlib 1.8.0 to 1.10.0 and oauthlib, and repeated the wildcard and prefix redirect tests"
+  sources-checked: "2026-12-25"
+  not-checked: "the library measurements were compared with the source, not run again; RFC 8252, 8707, 9449 and 9728 were not read in full"
 ---
 
 # Secure OAuth authorization flows
@@ -74,7 +78,9 @@ Three different bindings, three different attacks:
   (RFC 9700 §4.4.2). The client stores the issuer identifier per request,
   checks the RFC 9207 `iss` response parameter (or the ID token `iss`) by
   simple string comparison, and rejects a missing `iss` from servers known
-  to send it. Distinct redirect URIs per issuer are the fallback only.
+  to send it. The MCP authorization specification of 28 July 2026 makes this
+  check mandatory for MCP clients, before the code goes to any token
+  endpoint. Distinct redirect URIs per issuer are the fallback only.
 
 GHSA-qx49-fqc8-xw99 (official MCP Python SDK, published 28 September 2026,
 fixed in 1.30.0 and 2.2.0) is this failure in an agent client: when the
@@ -86,8 +92,8 @@ the code and the PKCE verifier together to the attacker's token endpoint.
 PKCE cannot help when the attacker is the token endpoint. The fix pins the
 expected issuer before fetching any configuration and labels stored
 credentials with their issuer; machine-to-machine providers stay exposed
-until an explicit `issuer=` is configured, and secrets that may have been
-sent must be rotated.
+until an explicit `issuer=` is configured (required from version 3.0), and
+secrets that may have been sent must be rotated.
 
 Redirect URI matching must be exact string comparison (RFC 3986 §6.2.1),
 with one exception: variable ports for native-app loopback redirects
@@ -109,7 +115,9 @@ Libraries leave the dangerous decisions to configuration. Measured locally
 - Authlib's server-side `CodeChallenge(required=True)` forces PKCE only for
   public clients (`auth_method == "none"`): a confidential client with no
   challenge and no verifier was accepted. Enforcing PKCE for confidential
-  clients needs your own per-client check.
+  clients needs your own per-client check; since Authlib 1.10.0 (21 December
+  2026) you override `is_code_challenge_required` for that, and `required=`
+  is deprecated.
 - Authlib 1.8.0 does implement the RFC 9700 downgrade check: a token
   request with a `code_verifier` for a code issued without a challenge was
   rejected. Servers that "enable PKCE when the challenge is present" and
@@ -124,11 +132,13 @@ Libraries leave the dangerous decisions to configuration. Measured locally
   missing `state` in the response was rejected when an expected value was
   given.
 - Neither client library validated the `iss` response parameter; it was
-  returned in the result dictionary and left for the application.
+  returned in the result dictionary and left for the application. Authlib
+  1.10.0 compares the issuer of the metadata document with the registered
+  one, but its source still has no check of the `iss` response parameter.
 
 Front-channel tokens and the password grant are out. The implicit grant
 (`response_type=token`) puts access tokens in URLs, cannot sender-constrain
-them and cannot detect replay; RFC 9700 says do not use it, and the
+them and cannot detect replay; RFC 9700 says clients SHOULD NOT use it, and the
 resource owner password credentials grant MUST NOT be used. SPAs use the
 code flow with PKCE, ideally behind a backend-for-frontend that keeps
 tokens server-side.
@@ -151,7 +161,9 @@ add an overlap window (Okta grace period default 30 s, range 0 to 60 s;
 Auth0 rotation overlap disabled by default) during which only the
 immediately previous token is accepted, and the Auth0 SPA SDK issue #1684
 shows parallel refreshes across audiences forking the family and getting
-everything revoked once the window lapsed. Serialize refreshes in the
+everything revoked once the window lapsed (fixed in 2.24.1, July 2026; the
+first parallel burst still shares one token, so the overlap must not be 0
+there). Serialize refreshes in the
 client rather than widening the window. Refresh tokens should also expire
 after inactivity and be revoked on password change or logout.
 
@@ -255,13 +267,15 @@ collide with a user `sub`.
 - RFC 7636 PKCE, RFC 9207 issuer identification, RFC 8252 native apps,
   RFC 8414 authorization server metadata, RFC 8707 resource indicators,
   RFC 9449 DPoP, RFC 9728 protected resource metadata, MCP authorization
-  specification 2025-06-18 (token audience, no passthrough, PKCE, state).
+  specification 2026-07-28 (issuer recorded per request, RFC 9207 check,
+  token audience, no passthrough, PKCE, state).
 - GHSA-qx49-fqc8-xw99, MCP Python SDK OAuth issuer validation (28 September
   2026), with Cycode and Cloud Security Alliance write-ups.
 - Okta refresh token rotation guide (grace period), Auth0 refresh token
   rotation docs (overlap, family revocation), auth0-spa-js issue #1684.
 - Local measurements with Authlib 1.8.0 and oauthlib 4.0.0 on Python
-  3.13.5 and Python fnmatch / prefix checks (October 2026).
+  3.13.5 and Python fnmatch / prefix checks (October 2026); Authlib 1.10.0
+  compared by reading its source (December 2026).
 - GitHub SKILL.md files reviewed as counterexamples (CleanExpo oauth-flow,
   seb1n oauth-2-0-setup, jpoutrin product-forge oauth, himself65 auth-spec
   oauth-oidc rule): correct on PKCE, state and exact redirect URIs, but

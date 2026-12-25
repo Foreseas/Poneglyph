@@ -52,6 +52,29 @@
     reconnecting with jitter;
   - `prevent-nosql-injection`: a Mongoose `String` field does not stop operators such as `$ne`; which Mongoose versions closed gaps in `sanitizeFilter`;
   - `prevent-ldap-injection`: JNDI filter arguments, fixed lists for attribute names, no filter on the password, two traps in ldap3.
+- Twenty more skills, those that the search returns most often after the first ten, were compared with the sources they cite: 19 in full,
+  `secure-software-supply-chain` in part. Wrong advice that is corrected now:
+  - `secure-passkey-webauthn-authentication`: a signature counter points to a cloned key as soon as one of the two values is not 0 and the
+    reported one is not greater than the stored one. Before, the skill raised the alarm only when both were not 0;
+  - `prevent-server-side-template-injection`: `SAFER_RESOLVER` of FreeMarker is not safe for templates that users write; the skill recommended
+    it. New: which versions of Twig, Handlebars, LiquidJS and FreeMarker close known gaps, and that Nunjucks has no sandbox;
+  - `design-change-data-capture`: Debezium skips TRUNCATE by default, so copies keep the old rows; PostgreSQL rejects UPDATE and DELETE on a
+    published table without a primary key;
+  - `secure-password-reset-and-account-recovery`: in the Rails example, the block belonged to the wrong call;
+  - `contain-prompt-injection-in-agents`: delimiters around untrusted text let 0 to 28 % of the static attacks through, not about 1 %;
+  - `prevent-cross-site-request-forgery`: a request without origin headers is not proven to be harmless; Firefox and Safari have no Lax default;
+  - `polish-web-interfaces`: a border needs a contrast of 3:1 only when nothing else shows where the control is.
+- Outdated statements in the same skills, now as of December 2026:
+  - `deliver-and-verify-webhooks`: Stripe keeps an old secret for up to 7 days, not 24 hours; `v2a` replaces `v1a` in Standard Webhooks;
+  - `prevent-sql-injection`: mysql2 before 3.25.0 is open to injection even through bound values when MySQL runs with `NO_BACKSLASH_ESCAPES`;
+  - `harden-graphql-apis`: the releases of graphql-js and graphql-core that limit the work of validation, and the new name of the token limit;
+  - `secure-oauth-authorization-flows`: the MCP specification of July 2026 requires clients to check `iss`;
+  - `prevent-host-header-attacks`: renamed settings in Spring Boot 4.2 and .NET 10, and when Spring Boot trusts forwarded headers by itself;
+  - `tune-sql-indexes-and-query-plans`: `pg_upgrade` to PostgreSQL 18 loses extended statistics, to 19 it keeps them;
+  - `secure-software-supply-chain`: what GitHub blocks by default for `pull_request_target`, `npm stage publish`, and `--no-require-hashes` of pip;
+  - `enforce-object-level-authorization`: which PostgreSQL releases fix the row security gaps of November 2026;
+  - `review-code-for-security-flaws` and `prevent-os-command-injection`: OWASP Top 10 of 2025 and CWE Top 25 of 2026.
+- `prevent-cross-site-scripting`, `prevent-timing-side-channels` and `write-crash-safe-files` are more precise in a few places.
 - `export-csv-safely` and `prevent-csv-formula-injection-when-exporting-user-generated-data`: the check for formulas looks at the first visible
   character. Before, `   =1+2` with leading spaces passed. New: XlsxWriter also writes formulas from strings, and LibreOffice evaluates them
   when it converts a CSV file on a server.

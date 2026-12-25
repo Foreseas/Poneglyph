@@ -115,10 +115,11 @@ applied to lower-cased input:
 
 | Fact | Source |
 |---|---|
-| CWE-89 rank 2 in 2025 (3 in 2024) | MITRE CWE Top 25 2025 |
+| CWE-89 rank 3 in 2026 with 3,901 CVE records (rank 2 in 2025, 3 in 2024) | MITRE CWE Top 25 2026 |
 | MOVEit CVE-2023-34362 exploited from 27 May 2023 by CL0P | CISA AA23-158A |
-| more than 2,700 organizations affected by the MOVEit campaign | Emsisoft tally |
+| 2,773 organizations affected by the MOVEit campaign | Emsisoft tally, 28 June 2024 |
 | Django `_connector` SQL injection fixed in 5.2.8, 5.1.14, 4.2.26 | Django, 5 Nov 2025 |
 | Django SQL injection in `range` and `in` lookups (CVE-2026-132092) fixed in 5.2.20, 6.0.11, 6.1.4 | Django, 2 Dec 2026 |
 | mysql2 switched object formatting to sql-escaper after issue #4051 | node-mysql2, Feb 2026 |
+| mysql2 up to 3.24.6: bound `?` values in `query()` injectable under `NO_BACKSLASH_ESCAPES` (CVE-2026-139877), fixed in 3.25.0 | GitHub advisory GHSA-f763-mv98-7rv9, Dec 2026 |
 | PDO emulated prepares misparse `?` in identifiers and `\'` strings (PHP 8.4 better, 8.3 and earlier worse) | Assetnote, July 2025 |

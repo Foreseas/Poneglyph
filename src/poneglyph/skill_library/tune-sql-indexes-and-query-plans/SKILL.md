@@ -2,11 +2,15 @@
 name: tune-sql-indexes-and-query-plans
 description: "Make slow SQL queries fast and keep them fast by reading the execution plan the database actually ran, not by guessing indexes. Compare estimated with actual rows to find cardinality misestimates, count buffers instead of trusting timings on a warm cache, design composite indexes with equality columns before range and sort columns, keep predicates sargable (no function or cast wrapped around an indexed column unless an expression index matches), avoid the ORDER BY ... LIMIT trap where the planner walks the sort index and filters most of the table, give correlated columns extended statistics, watch prepared statements switch to a generic plan after five executions, keep index-only scans index-only with vacuum, use partial and covering indexes deliberately, and pay for every index on the write path (HOT updates, insert cost); proven with before-and-after EXPLAIN (ANALYZE, BUFFERS) on production-shaped data."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "slow-query, slow-sql, query-optimization, query-tuning, sql-performance, database-performance, postgres-performance, postgresql, mysql, explain, explain-analyze, explain-buffers, query-plan, execution-plan, planner, query-planner, optimizer, cost-based-optimizer, cardinality-estimation, row-estimate, misestimate, estimated-vs-actual-rows, statistics, analyze, stale-statistics, extended-statistics, create-statistics, functional-dependencies, ndistinct, mcv, correlated-columns, index, indexes, indexing, add-index, missing-index, which-index, composite-index, multicolumn-index, column-order, index-column-order, equality-before-range, leftmost-prefix, skip-scan, b-tree, btree, sargable, non-sargable, function-on-column, expression-index, functional-index, lower-email, cast-on-column, date-trunc-index, like-prefix, text-pattern-ops, collation, icu-collation, order-by-limit, limit-trap, top-n-query, sort-index, index-scan-backward, rows-removed-by-filter, seq-scan, sequential-scan, full-table-scan, bitmap-heap-scan, index-only-scan, heap-fetches, visibility-map, vacuum, autovacuum, covering-index, include-columns, partial-index, filtered-index, prepared-statement, generic-plan, custom-plan, plan-cache-mode, parameter-sniffing, plan-regression, hot-update, heap-only-tuple, fillfactor, write-amplification, index-bloat, unused-index, duplicate-index, pg-stat-statements, auto-explain, pg-stat-user-indexes, join-order, nested-loop, hash-join, n-plus-one, create-index-concurrently, use-the-index-luke"
   requires: "code-reading, database-access, test-execution"
   example-task: "Our PostgreSQL orders API got slow as the table grew to 40 million rows: the 'latest 20 refunded orders' page takes 4 seconds, the login lookup by lower(email) does a full scan, a dashboard query filtering on city and zip picks a nested loop that runs for minutes, and the same prepared statement is fast in psql but slow from the app. Someone proposed adding an index on every filtered column. Find out what each query is really doing, fix it with the fewest indexes and statistics changes, and prove the fix without slowing down writes."
   resources: "references/index-plan-tables.md"
+  status: "verified"
+  verified-by: "compared the PostgreSQL 19 manual (multicolumn and partial indexes, operator classes, index-only scans, EXPLAIN, PREPARE, HOT, statistics, pg_upgrade), the release notes of 18 and 19, plancache.c, the optimizer studies of 2015 and 2025 and the psycopg, pgJDBC and PgBouncer documentation"
+  sources-checked: "2026-12-25"
+  not-checked: "the measurements on PostgreSQL 17.11 were not run again; the remarks on SQL Server, Oracle and MySQL were not compared"
 ---
 
 # Tune SQL Indexes and Query Plans
@@ -131,8 +135,9 @@ underestimates are what make the planner choose nested loops that then
 run millions of times; fix the estimate before adding indexes.
 Single-column statistics also miss skew beyond the most-common-values
 list and go stale after bulk loads until autoanalyze runs. Run `ANALYZE`
-after large loads and after `pg_upgrade` before PostgreSQL 18 (18 keeps
-statistics across upgrades); raise the statistics target on skewed
+after large loads and after every `pg_upgrade`: before PostgreSQL 18 no
+statistics survive it, 18 keeps the normal ones but not those from
+`CREATE STATISTICS`, and only 19 keeps both; raise the statistics target on skewed
 columns that matter.
 
 ### Prepared statements switch to a generic plan
@@ -171,8 +176,8 @@ only pays off on tables that vacuum keeps up with; check `Heap Fetches`.
 Inserting 300,000 rows took 0.64 s with no secondary index and 6.88 s
 with six (random-valued) secondary indexes, and the table plus indexes
 grew from 29 MB to 94 MB. Updates pay too: a heap-only tuple (HOT)
-update avoids touching indexes only if no indexed column changes and the
-new row version fits on the same page. Updating an unindexed column
+update avoids touching indexes only if no indexed column changes (BRIN
+indexes do not count) and the new row version fits on the same page. Updating an unindexed column
 gave 0 HOT updates at `fillfactor = 100` and 3,471 of 20,000 at
 `fillfactor = 85`; updating an indexed column gave 0 HOT updates at
 either setting. So adding an index on a frequently updated column can
@@ -236,8 +241,8 @@ plan), and it must be kept in sync with the code that writes the status.
   exhaustion, N+1 query patterns, returning far too many rows, network
   round trips and missing pagination look like slow SQL (see
   profile-performance-bottlenecks and paginate-with-keyset-cursors).
-- Planner hints (`pg_hint_plan`, `SET enable_seqscan = off`) are
-  diagnostic tools; leaving them in code freezes a plan that will be
+- Planner hints (`pg_hint_plan`, `pg_plan_advice` in PostgreSQL 19, `SET
+  enable_seqscan = off`) are diagnostic tools; leaving them in code freezes a plan that will be
   wrong when data changes.
 - Timings from a second run measure the cache. Measure cold or count
   buffers, and compare like with like.
@@ -265,7 +270,7 @@ plan), and it must be kept in sync with the code that writes the status.
   Statistics Used by the Planner and `CREATE STATISTICS`, `PREPARE`
   (generic versus custom plans), `plan_cache_mode`, storage page layout
   and HOT; release notes 18 (skip scan, `BUFFERS` default, statistics
-  kept by `pg_upgrade`).
+  kept by `pg_upgrade`, extended statistics not) and 19.
 - PostgreSQL source `src/backend/utils/cache/plancache.c`,
   `choose_custom_plan` (five custom plans, then cost comparison).
 - Local measurements, October 2026, see the

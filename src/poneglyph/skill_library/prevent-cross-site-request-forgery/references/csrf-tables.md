@@ -78,8 +78,9 @@ frameworks with session fixation; 9 of 13 frameworks affected overall;
 
 | Source | Value |
 | --- | --- |
-| Khodayari and Pellegrino, S&P 2022, Alexa top 500K (March 2021) | 18.9% explicit SameSite policy, 80.8% none (browser default) |
+| Khodayari and Pellegrino, S&P 2022, Alexa top 500K (March 2021) | 18.9% explicit SameSite policy, 80.7% none (browser default) |
 | same | explicit None: 3.7% overall, 8.1% of top 10K, 18% of top 1K |
 | same | Lax-by-default broke about 19% of affected cross-site functionalities |
 | Chromium SameSite FAQ | cookies without attribute: Lax, but sent on top-level cross-site POST for 2 minutes after being set |
-| OWASP cheat sheet | Fetch Metadata supported in all major browsers since March 2023, over 98% coverage |
+| OWASP cheat sheet | Firefox and Safari do not treat cookies without the attribute as Lax |
+| same | Fetch Metadata supported in all major browsers since March 2023, over 98% coverage |

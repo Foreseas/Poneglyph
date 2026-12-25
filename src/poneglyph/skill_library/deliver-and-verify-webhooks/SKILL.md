@@ -2,11 +2,15 @@
 name: deliver-and-verify-webhooks
 description: Send and receive webhooks so a forged, replayed, duplicated, reordered or slow webhook call cannot cause a wrong action and a sender cannot be turned against its own network, by signing webhook id, timestamp and raw body with a per-endpoint secret (HMAC-SHA256 or Ed25519, Standard Webhooks style), verifying the exact received bytes in constant time with a bounded timestamp tolerance and rotation-safe multiple signatures, deduplicating on the event id with an atomic insert, treating order as unknown and re-reading current state, acknowledging fast and processing from a queue, retrying with jittered backoff over days and disabling dead endpoints, and guarding user-supplied URLs against SSRF with resolve-then-pin, no redirects and an egress proxy; proven with vendor test vectors, re-serialization, replay, delimiter, clock-skew and private-address tests.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "webhook, webhooks, web-hook, http-callback, callback-url, webhook-receiver, webhook-consumer, webhook-handler, webhook-endpoint, webhook-sender, webhook-producer, send-webhooks, receive-webhooks, verify-webhook, webhook-signature, signature-verification, signing-secret, webhook-secret, whsec, hmac, hmac-sha256, ed25519, asymmetric-signature, standard-webhooks, webhook-id, webhook-timestamp, webhook-signature-header, stripe-signature, stripe-webhooks, x-hub-signature-256, github-webhooks, x-github-delivery, x-slack-signature, slack-signing-secret, slack-events-api, raw-body, raw-request-body, body-parser, json-reserialization, constant-time-compare, timing-attack, timingsafeequal, compare-digest, replay-attack, replay-protection, timestamp-tolerance, clock-skew, thin-payload, full-payload, snapshot-event, fetch-latest-state, webhook-queue, disable-endpoint, 410-gone, secret-rotation, roll-secret, ip-allowlist, mutual-tls, mtls, csrf-exempt, ssrf, server-side-request-forgery, dns-rebinding, ip-pinning, metadata-endpoint, 169-254-169-254, imds, private-ip, nat64, cgnat, url-parser-confusion, redirects, egress-proxy, smokescreen, payment-webhook, stripe-payment-intent-succeeded, webhook-dedupe, webhook-replay"
   requires: "code-reading, test-execution"
   example-task: "Our SaaS lets customers register a URL to receive order.paid events, and we also consume Stripe and GitHub webhooks. Customers report double fulfilment and missing events, our Express handler rejects about 2% of Stripe signatures, and a pen test hit 169.254.169.254 through the webhook URL field. Redesign the sender, the receivers and the tests."
   resources: "references/webhook-tables.md"
+  status: "verified"
+  verified-by: "compared the current Stripe, GitHub, Slack, Standard Webhooks and OWASP SSRF documentation and the stripe-python and standardwebhooks source, and recomputed the GitHub, Slack and Standard Webhooks test vectors, the JSON, delimiter, URL and address results"
+  sources-checked: "2026-12-25"
+  not-checked: "the timing results of stripe-python and standardwebhooks were compared with their source, not run again; the glibc address forms were not repeated"
 ---
 
 # Deliver and verify webhooks
@@ -33,8 +37,9 @@ is an HMAC-SHA256 over a timestamp (or id and timestamp) and the raw body:
 Stripe signs `t.body` and sends `t=...,v1=...`; Slack signs
 `v0:timestamp:body`; Standard Webhooks 1.0 signs `msg_id.timestamp.body`
 and sends `webhook-id`, `webhook-timestamp` and a space-separated
-`webhook-signature` list of `v1,<base64>` (HMAC) or `v1a,<base64>`
-(Ed25519). GitHub signs only the body (`X-Hub-Signature-256: sha256=<hex>`),
+`webhook-signature` list of `v1,<base64>` (HMAC) or `v2a,<base64>` (Ed25519
+over the SHA-256 hash of `endpoint_id.msg_id.timestamp.body`; since November
+2026 it replaces `v1a`, which did not cover the endpoint). GitHub signs only the body (`X-Hub-Signature-256: sha256=<hex>`),
 so a captured GitHub delivery stays valid forever and the only replay
 defence is remembering `X-GitHub-Delivery`, which redeliveries reuse. The
 vendor test vectors reproduce exactly with Python `hmac` (checked
@@ -100,13 +105,15 @@ replay it later. Exempt the route from CSRF middleware and from body
 parsers, not from authentication.
 
 Secrets need rotation without downtime: providers sign with old and new
-secrets during an overlap (Stripe up to 24 hours, one signature per active
+secrets during an overlap (Stripe up to 7 days, one signature per active
 secret; Standard Webhooks sends a space-separated list), and the receiver
 accepts if any signature matches a secret it trusts. Use a separate secret
 per endpoint (Stripe, Standard Webhooks); a shared secret lets one
 customer forge events to another. When you do not control both ends,
 asymmetric Ed25519 means receivers hold only a public key, which must come
-from a trusted list, never from a request header. IP allowlists and mutual
+from a trusted list, never from a request header. One `v2a` key pair can serve
+all endpoints, but only if the receiver takes the endpoint id from its own
+configuration, never from the request. IP allowlists and mutual
 TLS (Slack) are extra layers, not substitutes, and allowlists go stale when
 providers change ranges (GitHub `/meta`).
 
@@ -121,8 +128,8 @@ CPython's `urlsplit("http://example.com\\@evil.com").hostname` returned
 `0x7f.1`, `2130706433`, `0177.0.0.1` and `127.1` to 127.0.0.1 (local
 tests). Use the address library's "global" test, not "private":
 `100.64.0.1` (carrier-grade NAT) was neither private nor global in Python
-3.13.5, and `64:ff9b::7f00:1`, the NAT64 form of 127.0.0.1, was reported
-global, so networks with NAT64 need an explicit block on `64:ff9b::/96`.
+3.13.5 and 3.14.5, and `64:ff9b::7f00:1`, the NAT64 form of 127.0.0.1, was
+reported global, so networks with NAT64 need an explicit block on `64:ff9b::/96`.
 OWASP and Standard Webhooks recommend a filtering egress proxy (Stripe's
 smokescreen) and a delivery subnet that cannot reach internal services,
 plus IMDSv2 on AWS. See [webhook tables](references/webhook-tables.md)
@@ -157,8 +164,9 @@ ranges.
    and ignore stale versions. Check event type and action fields
    explicitly and accept unknown types without failing.
 6. Sender signing: per-endpoint secrets of 24 to 64 random bytes shown
-   once with a `whsec_` style prefix, or Ed25519 keys; sign
-   `id.timestamp.body` over the exact bytes sent; ids you generate with no
+   once with a `whsec_` style prefix, or an Ed25519 key pair (`v2a`, with the
+   endpoint id in the signed content); sign `id.timestamp.body` over the exact
+   bytes sent; ids you generate with no
    delimiter characters; a fresh timestamp and signature per attempt with
    the same id; multiple signatures during rotation; event type filters
    per endpoint; small payloads, thin by default.

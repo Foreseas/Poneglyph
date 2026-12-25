@@ -51,8 +51,8 @@ which skill is meant: it only has to bring the right one into the list. When not
 
 - **1,182 general skills.** Security, APIs, distributed systems, data, testing, front end and Roblox games, but also household, garden,
   health, travel, money and office work, plus your own folders of skills and notes. `poneglyph categories --topics` shows what is there.
-- **It says how well each skill was checked.** 41 skills were compared with the sources they cite, 42 more in part. 244 others
-  were tried in a blind test with one question each: 116 gave a better answer, 128 did not. The other 855 are not checked yet, and every
+- **It says how well each skill was checked.** 60 skills were compared with the sources they cite, 43 more in part. 244 others
+  were tried in a blind test with one question each: 116 gave a better answer, 128 did not. The other 835 are not checked yet, and every
   result says so.
 - **The right skill is in the list.** For 98 % of 540 held-out questions, the right skill was among the eight shown. For 92 % of 97 questions
   without a skill, the list said that nothing matches well ([what was measured, and how far it carries](docs/search-v2-proof.md)).

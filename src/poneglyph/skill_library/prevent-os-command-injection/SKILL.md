@@ -2,11 +2,15 @@
 name: prevent-os-command-injection
 description: "Keep attacker-controlled input from changing which program runs, which options it gets, or what a shell does when an application starts other processes: call the program directly with an argument array instead of a shell string, keep every value out of option position with --, --end-of-options or a ./ prefix because argv arrays do not stop argument injection, quote once per shell layer when a shell is unavoidable (sh -c, ssh, su -c, docker exec), never let wildcards expand user-named files into options, pin the executable by absolute path and extension and pass a minimal environment, and on Windows treat .bat/.cmd targets and ANSI command-line parsing (BatBadBut, WorstFit best-fit) as separate injection points; proven with a payload suite that runs the real binaries."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "command-injection, os-command-injection, shell-injection, cwe-78, cwe-77, cwe-88, argument-injection, option-injection, parameter-injection, flag-injection, owasp-a03, subprocess, shell-true, os-system, popen, child-process, child_process, exec, execfile, spawn, execsync, shell-option, dep0190, runtime-exec, processbuilder, exec-command, std-process-command, proc-open, backticks, shlex-quote, shell-quoting, escapeshellarg, double-dash, end-of-options, git-argument-injection, upload-pack, ext-protocol, gitpython, cve-2022-24439, tar-checkpoint-action, wildcard-injection, glob-injection, leading-dash-filename, find-exec, ssh-remote-command, nested-shell, sh-c, bash-env, ld-preload, environment-injection, path-hijack, pathext, batbadbut, cve-2024-27980, cve-2024-24576, batch-file-arguments, cmd-exe-escaping, worstfit, best-fit, cve-2024-4577, getcommandlinea, windows-command-line, network-edge-device, cisa-secure-by-design"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Python service converts uploads with subprocess.run(f'convert {name} out.png', shell=True), a Node worker clones customer repos with execFile('git', ['clone', repoUrl, dir]), a nightly cron runs 'tar czf backup.tgz *' in the shared uploads folder, and on our Windows build agents a Go tool calls exec.Command('sign', userTag) where sign is a .cmd script. A pen tester got code execution through the repo URL field. Find every place we start a process with outside data, fix each by where the data lands, and add tests that run the real binaries."
   resources: "references/cmdi-tables.md"
+  status: "verified"
+  verified-by: "compared the 2026 CWE list, the CISA and FBI alert, the BatBadBut and WorstFit articles, the Node, Rust, PHP and GitPython advisories, the Python, Go, Node, PHP and git documentation, Microsoft on UTF-8 code pages and SonarSource's list, and repeated the git, tar, find, quoting, environment, Python and Node probes on Windows"
+  sources-checked: "2026-12-25"
+  not-checked: "the rm wildcard probe was not repeated; the Java and Ruby rows and the environment variable table were not compared"
 ---
 
 # Prevent OS Command Injection
@@ -48,10 +52,10 @@ one layer does nothing at the next:
    `BASH_ENV`, `LD_PRELOAD`, `GIT_SSH_COMMAND` and similar variables
    decide which code runs before any argument is read.
 
-The class is old and still exploited at scale. CWE-78 sits at rank 9 of
-the 2025 CWE Top 25 and carries the most entries in CISA's Known
-Exploited Vulnerabilities catalog of any weakness on the list (20). In
-July 2024 CISA and the FBI issued a Secure by Design alert after
+The class is old and still exploited at scale. CWE-78 is number 2 of the
+2026 CWE Top 25, the first edition that counts real exploitation: only 0.05
+points behind cross-site scripting although it has about a quarter of its
+CVE records (2,034 against 7,945). In July 2024 CISA and the FBI issued a Secure by Design alert after
 unauthenticated command injection in network edge devices
 (CVE-2024-20399 Cisco NX-OS, CVE-2024-3400 Palo Alto PAN-OS,
 CVE-2024-21887 Ivanti Connect Secure). Its concrete ask: call built-in
@@ -137,8 +141,10 @@ folder is an injection sink.
   Python 3.14.5 `subprocess.run(["t.bat", '"&echo INJ>pwn.txt'])` created
   the file (Python chose a documentation-only fix); Node 26.2.0 refused
   with `EINVAL` (the CVE-2024-27980 fix makes spawning a batch file
-  without `shell` an error). Rust fixed it as CVE-2024-24576 (1.77.2);
-  Go, Ruby and Erlang documented it; Java declined. Default `PATHEXT`
+  without `shell` an error; it was complete only with the July 2024
+  releases, CVE-2024-36138). Rust (CVE-2024-24576, 1.77.2), PHP
+  (CVE-2024-1874) and Haskell patched it; Go, Ruby and Erlang documented it;
+  Java declined. Default `PATHEXT`
   contains `.BAT;.CMD`, so `exec.Command("test", arg)` can pick a planted
   `test.bat`: always name the executable with its extension and absolute
   path. If a batch target is unavoidable, either keep user data out of
@@ -242,14 +248,15 @@ name, a `PATH` entry or a working directory that contains executables.
   (contain-prompt-injection-in-agents), not escaping.
 - Measurements here come from specific versions (Python 3.13.5 and
   3.14.5, Node 20.19.2 and 26.2.0, git 2.47.3, GNU tar 1.35, bash 5.2);
-  runtimes change defaults. Re-run the probes in the tables for the
+  repeating them in December 2026 with git 2.54.0 and bash 5.3 on Windows
+  gave the same results. Runtimes change defaults. Re-run the probes in the tables for the
   versions you ship.
 
 ## Sources
 
 - Su, Wassermann: "The Essence of Command Injection Attacks in Web
   Applications", POPL 2006 (syntactic definition of injection).
-- MITRE 2025 CWE Top 25 (CWE-78 rank 9, 20 KEV entries).
+- MITRE 2026 CWE Top 25 and its key insights (CWE-78 rank 2).
 - CISA and FBI: "Secure by Design Alert: Eliminating OS Command
   Injection Vulnerabilities", 10 July 2024 (CVE-2024-20399,
   CVE-2024-3400, CVE-2024-21887; ban list for pull-request rules).
@@ -257,12 +264,13 @@ name, a `PATH` entry or a working directory that contains executables.
 - RyotaK (GMO Flatt Security): "BatBadBut: You can't securely execute
   commands on Windows", 9 April 2024 (root cause, escaping recipe,
   runtime status table); Node.js April 2024 security release
-  (CVE-2024-27980, EINVAL); Rust security advisory CVE-2024-24576
-  (1.77.2).
+  (CVE-2024-27980, EINVAL) and July 2024 follow-up (CVE-2024-36138); Rust
+  security advisory CVE-2024-24576 (1.77.2); PHP GHSA-pc52-254m-w9w7.
 - Orange Tsai, splitline (DEVCORE): "WorstFit: Unveiling Hidden
   Transformers in Windows ANSI!", Black Hat Europe 2024 / January 2025,
   and worst.fit tracking list (CVE-2024-4577, CVE-2024-45720,
-  CVE-2024-8067).
+  CVE-2024-8067); Microsoft: "Use UTF-8 code pages in Windows apps"
+  (`activeCodePage`, Windows 1903 and later).
 - SonarSource: Argument Injection Vectors and its remediation page
   (end-of-options, `./` prefix, elFinder CVE-2021-32682).
 - GitHub advisory GHSA-hcpj-qp55-gfph (GitPython CVE-2022-24439).

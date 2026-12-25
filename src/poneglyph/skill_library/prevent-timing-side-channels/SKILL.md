@@ -2,11 +2,15 @@
 name: prevent-timing-side-channels
 description: "Stop secret values from leaking through execution time when verifying MACs, HMAC tags, API keys, session IDs, CSRF secrets, password hashes, or other attacker-chosen bytes against stored secrets. Replace early-exit equality (==, Arrays.equals, memcmp, SequenceEqual) with the language's fixed-time compare (hmac.compare_digest, crypto.timingSafeEqual, crypto/subtle.ConstantTimeCompare, MessageDigest.isEqual, CryptographicOperations.FixedTimeEquals, hash_equals, CRYPTO_memcmp); equalize lengths before compare or reject length mismatches with a fixed-cost dummy path; avoid secret-dependent branches, table indexes and integer division on key material (Intel SIR/SIC/SID; OWASP ASVS 11.2.4); prefer vetted crypto libraries over hand-rolled loops. Distinct from store-and-verify-passwords (hash scheme and login enumeration) and from microarchitectural Spectre mitigations. Python lab proves early-exit byte oracle vs compare_digest."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "timing-side-channel, timing-attack, constant-time, constant-time-compare, fixed-time-compare, timing-safe-equal, compare-digest, hmac.compare_digest, crypto.timingSafeEqual, ConstantTimeCompare, MessageDigest.isEqual, FixedTimeEquals, hash_equals, CRYPTO_memcmp, sodium_memcmp, early-exit-comparison, short-circuit-compare, memcmp, secret-comparison, mac-verification, hmac-verify, authentication-tag, api-key-compare, session-token-compare, csrf-token, length-oracle, padding-oracle, lucky-thirteen, kyberslash, asvs-11.2.4, secret-independent-runtime, data-oblivious, side-channel"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our webhook verifier does if hmac.new(secret, body, sha256).hexdigest() == header, the session middleware uses == on raw token strings, and a JWT library falls back to Arrays.equals for the signature. A pen test asked for constant-time comparison everywhere a secret meets attacker bytes. Inventory every secret compare, replace with the language primitive, close length oracles, and add regression tests that prove early-exit equals is gone."
   resources: "references/timing-side-channel-tables.md"
+  status: "verified"
+  verified-by: "compared Intel's guidance, OWASP ASVS 5.0 11.2.4 and 11.2.5, the documentation of the comparison functions in Python, Node, Go, Java, C#, PHP, Ruby, OpenSSL and libsodium, the KyberSlash and BearSSL pages and PortSwigger's timing research, and measured early exit against fixed-time comparison in Python and Node"
+  sources-checked: "2026-12-25"
+  not-checked: "the papers by Kocher, Boneh and Brumley and the Lucky Thirteen paper were not opened; the author's lab files are not in this library"
 ---
 
 # Prevent timing side channels
@@ -67,12 +71,15 @@ RSA yourself.
   | Java / Kotlin | `MessageDigest.isEqual` |
   | C# | `CryptographicOperations.FixedTimeEquals` |
   | PHP | `hash_equals` |
-  | Ruby | `OpenSSL.secure_compare` |
+  | Ruby | `OpenSSL.fixed_length_secure_compare` for digests, `OpenSSL.secure_compare` (hashes both sides first) for other secrets |
   | C / C++ | `CRYPTO_memcmp` (OpenSSL) or `sodium_memcmp` |
 
-  Lab 1–4: instrumented early-exit counts 1, 2, 4 comparisons after 0, 1,
-  3 correct prefix bytes of a 32-byte tag; `hmac.compare_digest` always
-  walks both buffers for equal lengths.
+  Instrumented early exit needs 1, 2 and 4 comparisons after 0, 1 and 3
+  correct prefix bytes of a 32-byte tag; `hmac.compare_digest` always walks
+  both buffers for equal lengths. Measured on 1 MB buffers (Python 3.14.5,
+  Node 26.2.0, December 2026): `==` took 0.1 µs when the first byte differed
+  and 28 µs when only the last did, `Buffer.equals` 0.2 and 32 µs;
+  `compare_digest` and `timingSafeEqual` took about 620 µs in both cases.
 
 - **Length is part of the oracle.** Python's docs warn that different
   lengths (or errors) can theoretically leak type/length though not
@@ -82,7 +89,10 @@ RSA yourself.
   digests (HMAC-SHA256 = 32 bytes); hash variable-length secrets to a
   fixed digest before compare; or on length mismatch run a dummy
   compare against a buffer of the expected length and then reject.
-  Never advertise secret length in error messages.
+  Never advertise secret length in error messages. This is about secrets
+  whose length is unknown. The length of a fixed-size MAC or digest is
+  public (32 bytes for HMAC-SHA256), so rejecting a wrong length at once
+  leaks nothing there; just do it in one uniform error path.
 
 - **String and encoding pitfalls.** Comparing hex or Base64 *strings*
   with `==` is still early-exit on characters; decode to bytes first,
@@ -100,17 +110,19 @@ RSA yourself.
   not reimplement RSA/AES/GHASH — use libraries that document
   constant-time modes (BearSSL, vetted OpenSSL paths, libsodium).
 
-- **Remote web timing is noisy but not imaginary.** PortSwigger's
-  single-packet attack research shows that large timing differentials
-  (e.g. different code paths, caches) are exploitable over HTTP; tiny
-  nanosecond compare leaks may not be, yet the fix cost of
+- **Remote web timing is noisy but not imaginary.** PortSwigger's 2024
+  timing research, built on the single-packet attack, exploited differences
+  down to 0.2 ms on live sites (different code paths, caches, hidden
+  parameters). It puts one character comparison at about 5 ns and does not
+  expect that to be exploitable remotely, yet the fix cost of
   `compare_digest` is near zero, so always use it for secret equality.
   Do not treat "probably not exploitable remotely" as permission to use
   `==` on MACs.
 
-- **Measured lab (Python 3, `labs/tsc-lab`): 12/12.** Early-exit
+- **The author's own lab (Python 3): 12 of 12 checks passed.** Early-exit
   prefix oracle, equal-length `compare_digest`, length-mismatch policy,
-  hex-string trap, dummy-path cost alignment.
+  hex-string trap, dummy-path cost alignment. The test files are not part of
+  this library.
 
 ## Method
 
