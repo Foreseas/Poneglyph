@@ -52,8 +52,8 @@
     reconnecting with jitter;
   - `prevent-nosql-injection`: a Mongoose `String` field does not stop operators such as `$ne`; which Mongoose versions closed gaps in `sanitizeFilter`;
   - `prevent-ldap-injection`: JNDI filter arguments, fixed lists for attribute names, no filter on the password, two traps in ldap3.
-- Twenty more skills, those that the search returns most often after the first ten, were compared with the sources they cite: 19 in full,
-  `secure-software-supply-chain` in part. Wrong advice that is corrected now:
+- Twenty more skills, those that the search returns most often after the first ten, were compared with the sources they cite and are now
+  marked as checked. Wrong advice that is corrected now:
   - `secure-passkey-webauthn-authentication`: a signature counter points to a cloned key as soon as one of the two values is not 0 and the
     reported one is not greater than the stored one. Before, the skill raised the alarm only when both were not 0;
   - `prevent-server-side-template-injection`: `SAFER_RESOLVER` of FreeMarker is not safe for templates that users write; the skill recommended
@@ -71,7 +71,9 @@
   - `secure-oauth-authorization-flows`: the MCP specification of July 2026 requires clients to check `iss`;
   - `prevent-host-header-attacks`: renamed settings in Spring Boot 4.2 and .NET 10, and when Spring Boot trusts forwarded headers by itself;
   - `tune-sql-indexes-and-query-plans`: `pg_upgrade` to PostgreSQL 18 loses extended statistics, to 19 it keeps them;
-  - `secure-software-supply-chain`: what GitHub blocks by default for `pull_request_target`, `npm stage publish`, and `--no-require-hashes` of pip;
+  - `secure-software-supply-chain`: lockfiles for GitHub workflows, which GitHub now recommends over pinned commits; what GitHub blocks by default
+    for `pull_request_target` and for caches; npm 12 runs no install scripts of dependencies without approval; waiting times for new releases in
+    npm, pip and Dependabot; `npm stage publish`; Rekor v2 no longer supplies signed times;
   - `enforce-object-level-authorization`: which PostgreSQL releases fix the row security gaps of November 2026;
   - `review-code-for-security-flaws` and `prevent-os-command-injection`: OWASP Top 10 of 2025 and CWE Top 25 of 2026.
 - `prevent-cross-site-scripting`, `prevent-timing-side-channels` and `write-crash-safe-files` are more precise in a few places.

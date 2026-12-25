@@ -39,8 +39,8 @@ Every result and every opened skill says it in one line, read from the skill's o
 
 | Label | Meaning | Skills in the library |
 | --- | --- | --- |
-| checked against sources | The text was compared with the sources it cites. | 60 |
-| partly checked against sources | The same for a part of the text. | 43 |
+| checked against sources | The text was compared with the sources it cites. | 61 |
+| partly checked against sources | The same for a part of the text. | 42 |
 | tested, helped | Answers with the skill scored better than answers without it in a blind test. | 116 |
 | tested, no gain | The same test showed no difference or a worse result. | 128 |
 | not checked yet | None of this has happened. | 835 |
