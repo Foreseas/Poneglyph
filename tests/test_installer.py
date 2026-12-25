@@ -293,7 +293,8 @@ class TestInstall(InstallerTestCase):
         codex = self.agent(".codex")
         env = dict(self.env)
         hint = installer.codex_hint(env)
-        self.assertIn(str(codex / "AGENTS.md"), hint)
+        rules = codex / "AGENTS.md"
+        self.assertTrue(str(rules) in hint or str(rules.resolve()) in hint, hint)  # Windows: RUNNER~1 or the long name
         self.assertIn("the skill `poneglyph`", hint)
         (codex / "AGENTS.md").write_text("Use tabs.\n", encoding="utf-8")
         self.assertIn(installer.CODEX_LINE, self.install().stdout.decode("utf-8", "replace"))
@@ -424,7 +425,7 @@ class TestInstall(InstallerTestCase):
         target.write_bytes(old)
         done = self.install()
         self.assertIn("written by an earlier 'poneglyph setup'", done.stdout.decode())
-        self.assertEqual(target.read_bytes(), installer.render_skill(self.launcher()))
+        self.assertIn(target.read_bytes(), [installer.render_skill(item) for item in self.launcher_spellings()])
         self.assertEqual(self.run_program("uninstall").returncode, 0)
         self.assertFalse(target.exists())
 
@@ -533,8 +534,10 @@ class TestInstall(InstallerTestCase):
         self.assertNotIn(note, self.install().stdout.decode("cp1252"))
         self.assertEqual(self.run_program("--version").returncode, 0)
         removed = self.run_program("uninstall")
-        self.assertEqual(removed.returncode, 0, removed.stderr.decode("cp1252"))
-        self.assertIn("not from this installer: expansion-runs, knowledge-ai, \\u0141", removed.stdout.decode("cp1252"))
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode("utf-8", "replace"))
+        # The launcher starts Python with -I, so here the system decides the encoding: the letter comes as it is or escaped.
+        self.assertRegex(removed.stdout.decode("utf-8", "replace"),
+                         r"not from this installer: expansion-runs, knowledge-ai, (\\u0141|\u0141)")
         self.assertEqual(snapshot(self.home), before)
 
     def test_a_name_the_installer_needs_is_never_taken_over(self) -> None:
