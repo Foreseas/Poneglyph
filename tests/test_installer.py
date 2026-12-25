@@ -483,9 +483,34 @@ class TestInstall(InstallerTestCase):
         self.assertNotEqual(done.returncode, 0)
         self.assertIn("pipx", done.stderr.decode())
         self.assertTrue((self.program / "something.txt").is_file())
+
+    def test_other_files_in_the_program_folder_stay(self) -> None:
+        """An older tool kept its data in the same folder: install, update and removal leave it alone."""
+        self.agent(".grok")
+        run = self.program / "expansion-runs" / "20260801"
+        run.mkdir(parents=True)
+        (run / "draft.json").write_text("{}\n", encoding="utf-8")
+        (self.program / "knowledge-ai").mkdir()
+        (self.program / "\u0141\u00f3d\u017a").mkdir()  # cp1252 does not have the first letter
+        self.env["PYTHONIOENCODING"] = "cp1252"
+        before = snapshot(self.home)
+        note = "already held other files (expansion-runs, knowledge-ai, "
+        self.assertIn(note, self.install().stdout.decode("cp1252"))
+        self.assertNotIn(note, self.install().stdout.decode("cp1252"))
+        self.assertEqual(self.run_program("--version").returncode, 0)
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode("cp1252"))
+        self.assertIn("not from this installer: expansion-runs, knowledge-ai, \\u0141", removed.stdout.decode("cp1252"))
+        self.assertEqual(snapshot(self.home), before)
+
+    def test_a_name_the_installer_needs_is_never_taken_over(self) -> None:
+        (self.program / "bin").mkdir(parents=True)
+        (self.program / "bin" / "own-tool").write_text("mine\n", encoding="utf-8")
+        before = snapshot(self.home)
         done = self.run_installer("--source", str(ROOT))
         self.assertNotEqual(done.returncode, 0)
-        self.assertTrue((self.program / "something.txt").is_file())
+        self.assertIn("already contains bin", done.stderr.decode())
+        self.assertEqual(snapshot(self.home), before)
 
     def test_checkout_uninstall_explains_other_installers(self) -> None:
         env = dict(self.env, PYTHONPATH=str(ROOT / "src"))

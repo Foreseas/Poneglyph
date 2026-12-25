@@ -20,7 +20,7 @@ Use `pip install -e .` to work on the code. The package ships the bundled skills
 `tools/install.py` installs Poneglyph without pip: it copies `src/poneglyph` into a version folder
 inside its own program folder, creates a virtual environment there without pip (`venv --without-pip`),
 and writes launchers and one `poneglyph/SKILL.md` per detected agent skill folder. It keeps a manifest
-of the files and folders it created. `src/poneglyph/installer.py` is an identical copy that
+of the files and folders it created. In the program folder it touches only the names in `OWN_NAMES`. `src/poneglyph/installer.py` is an identical copy that
 `poneglyph uninstall` uses; `tests/test_installer.py` checks that both files are the same.
 Run installer tests only with a temporary `HOME`.
 

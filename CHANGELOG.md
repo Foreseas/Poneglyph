@@ -82,6 +82,10 @@
   wrote or `--print-config` printed named the folder of one version, which the next update removes. Run `poneglyph setup` once to replace an old entry.
 - `poneglyph setup` and `tools/install.py` can be used one after the other in any order. Before, each refused to continue when it found the skill
   file of the other. A file that you changed is still left alone.
+- The installer works when its program folder already holds other files, such as data of an older tool. Before, it stopped. It never changes or
+  removes them: `poneglyph uninstall` deletes only what the installer put there, where it used to delete the whole folder.
+- On Windows, the installer no longer ends with an error when an agent runs it and a path contains a letter that the code page of the system does
+  not have, for example the home folder of "Łukasz" on a German or English system.
 - `poneglyph uninstall` works when the home folder is reached through a symbolic link
   (macOS `/var` -> `/private/var`): it no longer stops with "the install manifest names a
   different program folder".
@@ -138,7 +142,7 @@
   `curl ... | python3`, accepts `--ref` and `--agent`, and changes no configuration file. An existing
   `poneglyph/SKILL.md` that it did not write stops it before anything changes. Running it again updates
   the program; a failed update leaves the previous version working. New command `poneglyph uninstall`
-  (or the installer with `--uninstall`) removes only the listed files and the program folder.
+  (or the installer with `--uninstall`) removes only the listed files and what the installer put into the program folder.
 - The README starts with the one-sentence setup; pipx and uv are under "Other ways to install".
 
 - Lint rule `verified-without-evidence` (warning, metadata): a skill with `status: verified` needs `verified-by` and a

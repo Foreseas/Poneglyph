@@ -42,6 +42,9 @@ MARKER_NAME = ".poneglyph-install"
 MARKER_TEXT = "poneglyph managed install\n"
 MANIFEST_NAME = "manifest.json"
 MANIFEST_FORMAT = 1
+# What this installer puts into the program folder. Anything else in there is not ours, for example data of an older
+# tool: it is neither changed nor removed. The marker comes last, so an interrupted removal can be repeated.
+OWN_NAMES = ("bin", "mcp", "state", "versions", "install.py", MANIFEST_NAME + ".tmp", MANIFEST_NAME, MARKER_NAME)
 MAX_DOWNLOAD_BYTES = 300 * 1024 * 1024
 MAX_UNPACKED_BYTES = 600 * 1024 * 1024
 SKILL_NAME = "poneglyph"
@@ -370,6 +373,10 @@ def is_managed_install(root: Path) -> bool:
         return marker.is_file() and not _is_reparse(marker) and marker.read_text(encoding="utf-8") == MARKER_TEXT
     except (OSError, UnicodeDecodeError):
         return False
+
+
+def _some(names: Sequence[str], most: int = 5) -> str:
+    return ", ".join(names[:most]) + (f" and {len(names) - most} more" if len(names) > most else "")
 
 
 def validate_manifest(root: Path, data: dict, env=None) -> tuple[list[dict], list[str]]:
@@ -936,14 +943,18 @@ def do_install(args: argparse.Namespace, env=None) -> int:
     if sys.version_info < (3, 10):
         raise InstallError("Python 3.10 or newer is required")
     root = program_dir(env)
+    others: list[str] = []
     if root.exists():
         if _is_reparse(root) or not root.is_dir():
             raise InstallError(f"{root} exists and is not a normal folder")
-        if not is_managed_install(root) and any(root.iterdir()):
-            raise InstallError(
-                f"{root} already exists and was not created by this installer; "
-                "move it away or set PONEGLYPH_HOME to another folder"
-            )
+        if not is_managed_install(root):
+            others = sorted(item.name for item in root.iterdir())
+            taken = [name for name in OWN_NAMES if os.path.lexists(root / name)]
+            if taken:
+                raise InstallError(
+                    f"{root} was not created by this installer and already contains {', '.join(taken)}; "
+                    "move it away or set PONEGLYPH_HOME to another folder"
+                )
     managed = is_managed_install(root)
     manifest = read_manifest(root) if managed else None
     if manifest is not None:
@@ -1021,6 +1032,8 @@ def do_install(args: argparse.Namespace, env=None) -> int:
                 dirs.append(item)
         skill_folders = list(manifest.get("skill_folders", [])) if manifest else []
         notes: list[str] = [index_note] if index_note else []
+        if others:
+            notes.append(f"{root} already held other files ({_some(others)}). They stay as they are, also when Poneglyph is removed.")
         for plan in plans:
             folder = plan.path.parent.parent
             if str(folder) not in skill_folders:
@@ -1081,9 +1094,9 @@ def do_install(args: argparse.Namespace, env=None) -> int:
             print(f"  {plan.path} ({labels[plan.action]})", flush=True)
     for note in notes:
         print("Note: " + note, flush=True)
-    others = other_servers(root)
-    if others:
-        print(f"Note: the MCP configuration of {', '.join(others)} starts another copy of Poneglyph, which this update does "
+    elsewhere = other_servers(root)
+    if elsewhere:
+        print(f"Note: the MCP configuration of {', '.join(elsewhere)} starts another copy of Poneglyph, which this update does "
               f"not touch. To see what would change there: {quote_command(str(command))} setup --dry-run (without "
               "--dry-run it is changed).", flush=True)
     if not plans:
@@ -1127,13 +1140,23 @@ def other_install_hint() -> str:
             "(pipx uninstall poneglyph, uv tool uninstall poneglyph, or pip uninstall poneglyph).")
 
 
-def remove_program_dir(root: Path) -> None:
-    """Delete the program folder. On Windows a running launcher can lock files, so retry briefly."""
+def remove_program_dir(root: Path) -> list[str]:
+    """Delete what this installer put into the program folder, and the folder itself if nothing else is in it.
+
+    Returns the names that stay. On Windows a running launcher can lock files, so retry briefly."""
     last: OSError | None = None
     for _ in range(10):
         try:
-            shutil.rmtree(root)
-            return
+            for name in OWN_NAMES:
+                path = root / name
+                if path.is_dir() and not _is_reparse(path):
+                    shutil.rmtree(path)
+                elif os.path.lexists(path):
+                    path.unlink()
+            others = sorted(item.name for item in root.iterdir()) if root.exists() else []
+            if not others and root.exists():
+                root.rmdir()
+            return others
         except OSError as error:
             last = error
             time.sleep(0.5)
@@ -1233,7 +1256,7 @@ def do_uninstall(args: argparse.Namespace, env=None, root: Path | None = None) -
                 os.chdir(tempfile.gettempdir())
         except OSError:
             pass
-    remove_program_dir(root)
+    others = remove_program_dir(root)
     skill_dirs = [skill_folder(agent, env) for agent in ("agents", "claude", "grok", "cursor", "gemini")]
     parents = [Path(item) for item in dirs if not any(_inside(Path(item), folder) for folder in skill_dirs)]
     for path in sorted(parents, key=lambda value: len(value.parts), reverse=True):
@@ -1246,6 +1269,8 @@ def do_uninstall(args: argparse.Namespace, env=None, root: Path | None = None) -
         print(f"  kept {item}", flush=True)
     for item in saved:
         print(f"  kept your source list as {item}", flush=True)
+    if others:
+        print(f"  kept the folder, because it also holds files that are not from this installer: {_some(others)}", flush=True)
     config = user_config_dir(env)
     if config.is_dir():
         print(f"Your configuration folder {config} was not touched.", flush=True)
@@ -1268,6 +1293,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        # An agent reads the output through a pipe in the code page of the system. A path or file name with a
+        # letter that this code page does not have must not end the installation with an error.
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     args = build_parser().parse_args(argv)
     try:
         if args.uninstall:

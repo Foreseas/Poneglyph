@@ -114,8 +114,9 @@ the previous version keeps working. A skill file that you edited after installat
 
 On macOS use `~/"Library/Application Support/Poneglyph/bin/poneglyph" uninstall`, on Windows
 `"%LOCALAPPDATA%\Poneglyph\bin\poneglyph.cmd" uninstall`, or run the installer with `--uninstall`.
-Removal deletes only the files listed in the installer's manifest and the program folder. A listed skill
-file that changed since installation is kept and reported, and folders are removed only when empty.
+Removal deletes only the skill files listed in the installer's manifest and what the installer put into the program
+folder. A listed skill file that changed since installation is kept and reported, other files in the program folder
+stay, and folders are removed only when empty.
 Your own source configuration in `~/.config/poneglyph` is kept.
 
 ### What was tested
