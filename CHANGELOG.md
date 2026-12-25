@@ -82,6 +82,8 @@
   wrote or `--print-config` printed named the folder of one version, which the next update removes. Run `poneglyph setup` once to replace an old entry.
 - `poneglyph setup` and `tools/install.py` can be used one after the other in any order. Before, each refused to continue when it found the skill
   file of the other. A file that you changed is still left alone.
+- The MCP tools say that they only read (`annotations`, such as `readOnlyHint`). Without this, Codex CLI asks before each call, and `codex exec`,
+  which cannot ask, refused `skill_find` (seen with 0.179.0; with it, the same request works). `poneglyph tools export --format mcp` has them too.
 - The installer works when its program folder already holds other files, such as data of an older tool. Before, it stopped. It never changes or
   removes them: `poneglyph uninstall` deletes only what the installer put there, where it used to delete the whole folder.
 - On Windows, the installer no longer ends with an error when an agent runs it and a path contains a letter that the code page of the system does

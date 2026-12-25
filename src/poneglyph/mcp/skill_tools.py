@@ -26,6 +26,9 @@ _BROWSE = {
 _CONTEXT = {"type": "string", "maxLength": 4000,
             "description": "Optional project context, such as framework names or the target channel or style; "
                            "it helps pick the skill for the right variant of a task."}
+# Every tool only reads skill files on this computer. A tool that does not say so counts as one that may change
+# something (MCP specification, ToolAnnotations), and a host such as Codex CLI then asks before each call.
+_READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 _DEFINITIONS = [
     ("skill_find", "find",
      "Call this first, before you start a task that may have a known good method: code, security, data, "
@@ -40,8 +43,8 @@ _DEFINITIONS = [
     ("skill_open", "open",
      "Call this after skill_find showed a skill that fits, before you start the task: "
      "load a skill's SKILL.md containing its method and knowledge, or one supporting resource by its "
-     "exact listed path, and use what fits the task. A fingerprint from skill_search or skill_list rejects "
-     "changed content. Never executes files or grants permissions.",
+     "exact listed path, and use what fits the task. The id is enough; a fingerprint from skill_search or skill_list "
+     "is optional and only rejects content that changed since. Never executes files or grants permissions.",
      {"type": "object", "properties": {
          "id": {"type": "string", "minLength": 1, "maxLength": 64},
          "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
@@ -83,5 +86,5 @@ class SkillToolset:
 
     def tools(self) -> list[Tool]:
         return [Tool(name=name, description=description, input_schema=copy.deepcopy(schema),
-                     handler=self._handler(operation))
+                     handler=self._handler(operation), annotations=dict(_READ_ONLY))
                 for name, operation, description, schema in _DEFINITIONS]

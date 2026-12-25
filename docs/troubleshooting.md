@@ -19,5 +19,6 @@
 | The installer says the program folder was not created by this installer | The folder already holds a name that the installer needs, such as `bin` or `versions`. Move that away, or choose another folder with `PONEGLYPH_HOME`. Other files in the folder are no problem: they stay as they are, also after `uninstall`. |
 | `uninstall` says this poneglyph was not installed by `tools/install.py` | Remove it with the tool that installed it: `pipx uninstall poneglyph`, `uv tool uninstall poneglyph` or `pip uninstall poneglyph`. |
 | An agent does not use Poneglyph after installation | Start a new session. Check that `poneglyph/SKILL.md` exists in the agent's skill folder (see the README). Codex shows its model only the names of skills: add the line that the installer prints to `~/.codex/AGENTS.md`. |
+| Codex says "MCP tool call requires approval" for `skill_find` | An older Poneglyph does not tell Codex that its tools only read. Update it and start a new session. |
 | `pipx: command not found` or `poneglyph` is not found after `pipx install` | Run `pipx ensurepath` (Windows: `py -m pipx ensurepath`) and reopen the terminal. |
 | `pipx install git+https://...` fails | Check that git is installed and that GitHub is reachable, or use `git+ssh://git@github.com/Foreseas/Poneglyph.git`. |

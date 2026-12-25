@@ -234,7 +234,9 @@ class McpContractTests(unittest.TestCase):
         self.assertEqual(set(tools), set(REFERENCE_INPUT_SCHEMAS))
         for name, reference in REFERENCE_INPUT_SCHEMAS.items():
             with self.subTest(tool=name):
-                self.assertEqual(set(tools[name]), {"name", "description", "inputSchema"})
+                self.assertEqual(set(tools[name]), {"name", "description", "inputSchema", "annotations"})
+                self.assertEqual(tools[name]["annotations"], {  # else a host counts a tool as one that may change something
+                    "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False})
                 self.assertEqual(tools[name]["inputSchema"], reference)
                 self.assertIsInstance(tools[name]["description"], str)
                 self.assertTrue(tools[name]["description"].strip())

@@ -712,6 +712,12 @@
   "result": {
    "tools": [
     {
+     "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+     },
      "description": "Call this first, before you start a task that may have a known good method: code, security, data, deployment, writing, office work, household, travel, money or health. Give 2 to 6 English key words for the task, such as \"csv export excel\". Returns up to eight skills (short how-to guides) with one or two sentences each, best match first. Choose by what the summaries say, load the one that fits with skill_open, or go on without a skill if none fits.",
      "inputSchema": {
       "additionalProperties": false,
@@ -736,7 +742,13 @@
      "name": "skill_find"
     },
     {
-     "description": "Call this after skill_find showed a skill that fits, before you start the task: load a skill's SKILL.md containing its method and knowledge, or one supporting resource by its exact listed path, and use what fits the task. A fingerprint from skill_search or skill_list rejects changed content. Never executes files or grants permissions.",
+     "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+     },
+     "description": "Call this after skill_find showed a skill that fits, before you start the task: load a skill's SKILL.md containing its method and knowledge, or one supporting resource by its exact listed path, and use what fits the task. The id is enough; a fingerprint from skill_search or skill_list is optional and only rejects content that changed since. Never executes files or grants permissions.",
      "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -762,6 +774,12 @@
      "name": "skill_open"
     },
     {
+     "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+     },
      "description": "Full search result with all metadata, tags, fingerprints and paging, for programs and for browsing the catalog; the answer is long. To pick a skill for a task use skill_find. Each hit has match_quality (\"strong\" or \"weak\") and the result has confident (true when at least one hit is strong).",
      "inputSchema": {
       "additionalProperties": false,
@@ -806,6 +824,12 @@
      "name": "skill_search"
     },
     {
+     "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+     },
      "description": "Browse the catalog page by page or by tag, with all metadata; the answer is long. To pick a skill for a task use skill_find.",
      "inputSchema": {
       "additionalProperties": false,

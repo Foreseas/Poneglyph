@@ -48,6 +48,7 @@ class Tool:
     description: str
     input_schema: dict[str, Any]
     handler: ToolHandler
+    annotations: dict[str, Any] | None = None  # MCP hints on what a call does, such as readOnlyHint
 
 
 class McpServer:
@@ -121,6 +122,7 @@ class McpServer:
                     "name": tool.name,
                     "description": tool.description,
                     "inputSchema": tool.input_schema,
+                    **({"annotations": tool.annotations} if tool.annotations else {}),
                 }
                 for tool in self._tools.values()
             ]

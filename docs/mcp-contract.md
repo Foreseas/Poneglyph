@@ -117,6 +117,11 @@ with `isError: false`.
 
 **Tool descriptions.** The descriptions tell the agent when to call each tool: `skill_find` before it starts a task that has a known good method, `skill_open` for the skill it chose, `skill_search` and `skill_list` for details and browsing. Descriptions are free text and may be reworded in a patch version; names and input schemas are fixed.
 
+**Annotations.** Every tool only reads skill files on this computer and says so: `readOnlyHint` true, `destructiveHint` false, `idempotentHint`
+true, `openWorldHint` false. Without them a host has to assume that a tool may change something
+([MCP specification](https://modelcontextprotocol.io/specification/2025-11-25/schema)). Codex CLI 0.179.0 then asks before a call, and `codex exec`,
+which cannot ask, refuses it. They are hints: the host decides whether to trust them, and its own permission settings apply.
+
 **Errors.**
 
 - Tool errors: caller mistakes (missing, unknown, or `null` arguments, invalid

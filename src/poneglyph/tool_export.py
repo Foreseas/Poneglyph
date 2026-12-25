@@ -29,12 +29,13 @@ _CLI_EQUIVALENTS = {
 
 
 def _definitions() -> list[dict[str, Any]]:
-    """Name, description, and a private copy of each MCP input schema, in MCP order."""
+    """Name, description, annotations and a private copy of each MCP input schema, in MCP order."""
     return [
         {
             "name": tool.name,
             "description": tool.description,
             "input_schema": copy.deepcopy(tool.input_schema),
+            "annotations": dict(tool.annotations or {}),
         }
         for tool in SkillToolset().tools()
     ]
@@ -43,7 +44,8 @@ def _definitions() -> list[dict[str, Any]]:
 def _mcp(definitions: list[dict[str, Any]]) -> dict[str, Any]:
     # Same shape and key order as McpServer._tools_list.
     return {"tools": [
-        {"name": d["name"], "description": d["description"], "inputSchema": d["input_schema"]}
+        {"name": d["name"], "description": d["description"], "inputSchema": d["input_schema"],
+         **({"annotations": d["annotations"]} if d["annotations"] else {})}
         for d in definitions
     ]}
 
