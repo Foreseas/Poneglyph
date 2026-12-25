@@ -3510,6 +3510,13 @@
   "threads waiting for each other",
   "deadlock in code"
  ],
+ "prevent-crlf-and-header-injection": [
+  "crlf injection",
+  "response splitting",
+  "log forging",
+  "fake log entries",
+  "line break in http header"
+ ],
  "prevent-csv-formula-injection-when-exporting-user-generated-data": [
   "formula in export",
   "equals sign cell attack"
@@ -3814,6 +3821,12 @@
   "echo voice recording",
   "voiceover",
   "mic distance"
+ ],
+ "record-findings-as-evidence": [
+  "write up findings",
+  "security findings report",
+  "evidence for each finding",
+  "state what was not checked"
  ],
  "record-smooth-smartphone-b-roll-with-locked-exposure": [
   "shaky phone video",

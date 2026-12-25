@@ -4920,6 +4920,13 @@
   "programm hängt mutex",
   "deadlock code"
  ],
+ "prevent-crlf-and-header-injection": [
+  "crlf injection",
+  "gefälschte log einträge",
+  "log einträge fälschen",
+  "zeilenumbruch http header",
+  "http header einschleusen"
+ ],
  "prevent-csv-formula-injection-when-exporting-user-generated-data": [
   "excel formel export",
   "gleichheitszeichen csv",
@@ -5358,6 +5365,12 @@
   "stimme hallt",
   "voiceover aufnehmen",
   "mikrofon abstand"
+ ],
+ "record-findings-as-evidence": [
+  "prüfbericht schreiben",
+  "sicherheitsbericht schreiben",
+  "auditbericht schreiben",
+  "code review bericht"
  ],
  "record-smooth-smartphone-b-roll-with-locked-exposure": [
   "handyvideo verwackelt",

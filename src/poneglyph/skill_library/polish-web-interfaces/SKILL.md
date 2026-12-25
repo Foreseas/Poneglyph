@@ -2,7 +2,7 @@
 name: polish-web-interfaces
 description: Make an existing website or app UI look polished, clean, and professional when it looks off, cluttered, unfinished, or inconsistent. Covers type scale and line length, spacing rhythm, alignment and optical icon centering, color and contrast (WCAG 2.2 text 4.5:1, large text and UI components 3:1), corner radii, borders and shadows, layout shift, and every interaction state (hover, keyboard focus, pressed, loading, empty, error, disabled), fixed through shared tokens while keeping the product's own visual style. Use design-websites to create a new site or visual direction from scratch and design-ui-interactions for menu, dialog, and navigation behavior.
 metadata:
-  version: "1.1.1"
+  version: "1.1.3"
   tags: "polish, frontend, app, ui, design, polished, ui-polish, visual-polish, look-and-feel, professional, clean-up, consistency, inconsistent, typography, spacing, alignment, contrast, design-tokens, css"
   requires: "code-reading, code-editing"
   example-task: "Make this website look more polished and professional; the landing page feels inconsistent and a bit off."
@@ -77,10 +77,17 @@ largest effects first:
 
 ## Verify
 
-Compare before and after at narrow, medium, and wide widths. Confirm the main
-action still works with mouse and keyboard, contrast passes in a checker, no new
-layout shift appears while loading, and the shared fix did not distort nearby
-components. Report the specific defects resolved.
+Before editing, fix the widths (for example 375, 768, and 1440 CSS px) and the
+states to compare. Then work in rounds: render, compare with the target or the
+earlier state, list concrete mismatches, fix the shared token or component, and
+check the same widths and states again. Stop when no major mismatch is left or
+after three rounds.
+
+Confirm the main action still works with mouse and keyboard, contrast passes in a
+checker, no new layout shift appears while loading, and the shared fix did not
+distort nearby components. Report the specific defects resolved, what is left, and
+every width or state that was not checked; never claim a browser check that did
+not run.
 
 Read [polish audit](references/polish-audit.md) for the thresholds and their
 sources, [UI polish](references/ui-polish.md) for consistency theory, or
