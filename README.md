@@ -105,6 +105,7 @@ have to be on `PATH`. `--ref BRANCH` installs another branch or tag, for example
 
 Run the same install command again. It replaces the program and keeps the skill files. If an update fails,
 the previous version keeps working. A skill file that you edited after installation is left as it is.
+An agent that is running during the update keeps the version it started with; its next start uses the new one.
 
 ### Remove
 

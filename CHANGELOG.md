@@ -82,6 +82,9 @@
   wrote or `--print-config` printed named the folder of one version, which the next update removes. Run `poneglyph setup` once to replace an old entry.
 - `poneglyph setup` and `tools/install.py` can be used one after the other in any order. Before, each refused to continue when it found the skill
   file of the other. A file that you changed is still left alone.
+- An update no longer breaks Poneglyph in agent sessions that are open at that moment. The replaced version stays for a week (at most three of
+  them), because a running MCP server reads its skills from it. Before, every call in such a session failed with "cannot read skill root" until the
+  agent was started again.
 - The MCP tools say that they only read (`annotations`, such as `readOnlyHint`). Without this, Codex CLI asks before each call, and `codex exec`,
   which cannot ask, refused `skill_find` (seen with 0.179.0; with it, the same request works). `poneglyph tools export --format mcp` has them too.
 - The installer works when its program folder already holds other files, such as data of an older tool. Before, it stopped. It never changes or

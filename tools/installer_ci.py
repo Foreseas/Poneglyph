@@ -256,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
             rel = skill.relative_to(home).as_posix()
             check.ok(after_first.get(rel) == after_second.get(rel), f"second install keeps {rel}")
         versions = [p for p in (program / "versions").iterdir() if p.is_dir()] if (program / "versions").is_dir() else []
-        check.ok(len(versions) == 1, f"one program version kept after the update ({len(versions)})")
+        check.ok(len(versions) == 2, f"the replaced version stays for running agents after the update ({len(versions)} versions)")
         search = run_launcher(launcher, ["search", "password hashing", "--limit", "1"], env)
         check.ok(search.returncode == 0, "program runs after the second install")
 

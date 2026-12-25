@@ -45,6 +45,8 @@ MANIFEST_FORMAT = 1
 # What this installer puts into the program folder. Anything else in there is not ours, for example data of an older
 # tool: it is neither changed nor removed. The marker comes last, so an interrupted removal can be repeated.
 OWN_NAMES = ("bin", "mcp", "state", "versions", "install.py", MANIFEST_NAME + ".tmp", MANIFEST_NAME, MARKER_NAME)
+# A replaced version stays this long, because running agents still read from it; at most so many of them.
+KEEP_DAYS, KEEP_VERSIONS = 7, 3
 MAX_DOWNLOAD_BYTES = 300 * 1024 * 1024
 MAX_UNPACKED_BYTES = 600 * 1024 * 1024
 SKILL_NAME = "poneglyph"
@@ -616,7 +618,7 @@ def mcp_start_file(root: Path) -> Path:
 def mcp_launch(package: Path) -> tuple[Path, Path] | None:
     """Python and start file to register for the MCP server when `package` belongs to a managed install.
 
-    The folder of a version, with its virtual environment, is gone after the next update. These two stay."""
+    The folder of a version, with its virtual environment, goes some time after an update. These two stay."""
     root = package.parent.parent.parent
     start = mcp_start_file(root)
     if package.parent.parent != versions_dir(root) or not is_managed_install(root) or not start.is_file():
@@ -789,12 +791,34 @@ def set_current(root: Path, name: str) -> None:
     os.replace(tmp, versions_dir(root) / "current")
 
 
+def retire_version(root: Path, name: str) -> None:
+    """Note that an update replaced this version just now, see clean_versions."""
+    try:
+        (versions_dir(root) / name / ".complete").write_text("replaced\n", encoding="utf-8")
+    except OSError:
+        pass  # without the note it goes at once
+
+
+def _recently_replaced(version: Path) -> bool:
+    try:
+        mark = (version / ".complete").stat()
+    except OSError:
+        return False
+    return mark.st_size > 0 and time.time() - mark.st_mtime < KEEP_DAYS * 86400
+
+
 def clean_versions(root: Path, keep: str | None) -> None:
+    """Remove old versions, except the last ones that an agent may still run from.
+
+    A running MCP server reads its skills from the folder of the version it was started with. Without that folder every
+    call of a running agent session fails. Leftovers of an interrupted run were never in use and go at once."""
     folder = versions_dir(root)
     if not folder.is_dir():
         return
-    for entry in folder.iterdir():
-        if entry.name in ("current", keep):
+    entries = list(folder.iterdir())
+    in_use = sorted((entry.name for entry in entries if _recently_replaced(entry)), reverse=True)[:KEEP_VERSIONS]
+    for entry in entries:
+        if entry.name in ("current", keep, *in_use):
             continue
         if entry.is_dir() and not _is_reparse(entry):
             shutil.rmtree(entry, ignore_errors=True)
@@ -1080,6 +1104,8 @@ def do_install(args: argparse.Namespace, env=None) -> int:
             "installed_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         }
         write_manifest(root, data)
+        if previous:
+            retire_version(root, previous)
         clean_versions(root, new_version)
     finally:
         shutil.rmtree(work, ignore_errors=True)

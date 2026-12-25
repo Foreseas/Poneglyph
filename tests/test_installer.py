@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path, PurePosixPath
 from unittest import mock
@@ -305,17 +306,33 @@ class TestInstall(InstallerTestCase):
         self.agent(".grok")
         self.assertNotIn(b"/permissions", self.install().stdout)
 
-    def test_rerun_updates_and_keeps_one_version(self) -> None:
+    def test_rerun_updates_and_keeps_the_replaced_version_for_running_agents(self) -> None:
         self.agent(".grok")
         self.install()
         first = self.manifest()
+        replaced = (self.program / "versions" / "current").read_text(encoding="utf-8").strip()
         done = self.install()
         self.assertIn("Updated", done.stdout.decode())
-        versions = [p for p in (self.program / "versions").iterdir() if p.is_dir()]
-        self.assertEqual(len(versions), 1)
+        current = (self.program / "versions" / "current").read_text(encoding="utf-8").strip()
+        self.assertNotEqual(current, replaced)
+        self.assertEqual({p.name for p in (self.program / "versions").iterdir() if p.is_dir()}, {current, replaced})
         self.assertEqual(len(self.manifest()["files"]), len(first["files"]))
         self.assertIn("(unchanged)", done.stdout.decode())
         self.assertEqual(self.run_program("--version").returncode, 0)
+
+    def test_replaced_versions_stay_for_a_week_and_leftovers_go(self) -> None:
+        versions = installer.versions_dir(self.program)
+        for name, replaced_days_ago in (("1", 8), ("2", 6), ("3", 5), ("4", 1), ("5", 0), ("6-leftover", None), ("7-new", None)):
+            mark = versions / name / ".complete"
+            mark.parent.mkdir(parents=True)
+            mark.write_text("", encoding="utf-8")
+            if replaced_days_ago is not None:
+                installer.retire_version(self.program, name)
+                then = time.time() - replaced_days_ago * 86400
+                os.utime(mark, (then, then))
+        (versions / "0-incomplete").mkdir()
+        installer.clean_versions(self.program, "7-new")
+        self.assertEqual(sorted(p.name for p in versions.iterdir()), ["3", "4", "5", "7-new"])
 
     def test_a_registered_mcp_server_survives_an_update(self) -> None:
         self.agent(".grok")
@@ -329,17 +346,34 @@ class TestInstall(InstallerTestCase):
         printed = json.loads(self.run_program("setup", "--print-config", "generic").stdout)
         command = [printed["launch"]["command"], *printed["launch"]["args"]]
         config.write_text(json.dumps(printed["clients"][0]["config"]), encoding="utf-8")
-        self.assertNotIn("starts another copy", self.install().stdout.decode("utf-8", "replace"))  # the first version is gone now
         messages = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
                         "protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test", "version": "1"}}},
                     {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
                      "params": {"name": "skill_find", "arguments": {"query": "csv export excel"}}}]
-        done = subprocess.run(command, input="".join(json.dumps(m) + "\n" for m in messages).encode(), capture_output=True,
-                              env=dict(self.env), cwd=str(self.tmp), timeout=120)
-        self.assertEqual(done.returncode, 0, done.stderr.decode(errors="replace"))
-        replies = [json.loads(line) for line in done.stdout.splitlines()]
-        found = json.loads(replies[1]["result"]["content"][0]["text"])
-        self.assertIn("export-csv-safely", [skill["id"] for skill in found["skills"]])
+
+        def start() -> subprocess.Popen:
+            server = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                      env=dict(self.env), cwd=str(self.tmp))
+            server.stdin.write((json.dumps(messages[0]) + "\n").encode())
+            server.stdin.flush()
+            self.assertEqual(json.loads(server.stdout.readline())["id"], 1)
+            return server
+
+        running = start()  # an agent session that is open while the program is updated
+        try:
+            self.assertNotIn("starts another copy", self.install().stdout.decode("utf-8", "replace"))
+        except BaseException:
+            running.kill()
+            running.communicate()
+            raise
+        for label, server in (("started before the update", running), ("started after the update", start())):
+            with self.subTest(label):
+                out, err = server.communicate((json.dumps(messages[1]) + "\n").encode(), timeout=120)
+                self.assertEqual(server.returncode, 0, err.decode(errors="replace"))
+                answer = json.loads(out)["result"]
+                self.assertFalse(answer["isError"], answer)
+                found = json.loads(answer["content"][0]["text"])
+                self.assertIn("export-csv-safely", [skill["id"] for skill in found["skills"]])
         self.assertEqual(json.loads(self.run_program("setup", "--status", "--client", "claude", "--json").stdout)["clients"][0]["this_copy"], True)
 
     def test_interrupted_update_keeps_old_version_working(self) -> None:
@@ -353,9 +387,9 @@ class TestInstall(InstallerTestCase):
             search = self.run_program("search", "password hashing", "--limit", "1")
             self.assertEqual(search.returncode, 0, stage + ": " + search.stderr.decode(errors="replace"))
         self.assertEqual((self.program / "versions" / "current").read_text(encoding="utf-8"), current)
-        self.install()  # a later run cleans up leftovers
-        versions = [p for p in (self.program / "versions").iterdir() if p.is_dir()]
-        self.assertEqual(len(versions), 1)
+        self.install()  # a later run cleans up leftovers and keeps the version that was active until now
+        latest = (self.program / "versions" / "current").read_text(encoding="utf-8").strip()
+        self.assertEqual({p.name for p in (self.program / "versions").iterdir() if p.is_dir()}, {current.strip(), latest})
 
     def test_foreign_skill_file_aborts_with_nothing_changed(self) -> None:
         grok = self.agent(".grok")
