@@ -657,6 +657,8 @@
     {"en": "fire", "de": ["feuer", "brand"]},
     {"en": ["sudden", "suddenly"], "de": ["plötzlich"]},
     {"en": "stroke", "de": ["schlaganfall"]},
+    {"en": ["signs", "symptoms", "symptom"], "de": ["anzeichen", "krankheitszeichen"]},
+    {"en": ["warning signs", "warnings", "signs"], "de": ["warnzeichen"]},
     {"en": ["slurred", "drooping"], "de": ["undeutlich", "hängt", "lallt"]},
     {"en": ["duct", "vent", "ventilation", "ventilate"], "de": ["lüftung", "lüften", "abluft", "lüftungsschacht"]},
     {"en": ["heatstroke", "sunstroke"], "de": ["hitzschlag", "sonnenstich"]},

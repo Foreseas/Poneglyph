@@ -61,11 +61,14 @@ class GermanQueryTests(unittest.TestCase):
         os.environ["PONEGLYPH_CONFIG_DIR"] = tmp.name
         os.environ["PONEGLYPH_VAR"] = tmp.name
 
-    def top(self, query: str) -> str:
+    def search(self, query: str) -> dict:
         out = io.StringIO()
         with redirect_stdout(out):
             self.assertEqual(main(["search", query, "--json"]), 0)
-        return json.loads(out.getvalue())["results"][0]["id"]
+        return json.loads(out.getvalue())
+
+    def top(self, query: str) -> str:
+        return self.search(query)["results"][0]["id"]
 
     def test_german_queries_find_the_skill(self):
         cases = {
@@ -78,6 +81,41 @@ class GermanQueryTests(unittest.TestCase):
         for query, expected in cases.items():
             with self.subTest(query=query):
                 self.assertEqual(self.top(query), expected)
+
+    def test_generic_sign_words_keep_the_topic_skill_first(self):
+        # Topic words alone, with "erkennen"/"Symptome", and with generic sign words
+        # in either order must all name the same first-aid skill.
+        cases = {
+            "Schlaganfall": "recognize-stroke-signs-and-act-fast",
+            "Schlaganfall erkennen": "recognize-stroke-signs-and-act-fast",
+            "Schlaganfall Symptome": "recognize-stroke-signs-and-act-fast",
+            "Schlaganfall Anzeichen": "recognize-stroke-signs-and-act-fast",
+            "Anzeichen Schlaganfall": "recognize-stroke-signs-and-act-fast",
+            "Schlaganfall Warnzeichen": "recognize-stroke-signs-and-act-fast",
+            "Hitzschlag erkennen": "prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs",
+            "Hitzschlag Anzeichen": "prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs",
+            "Anzeichen Hitzschlag": "prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs",
+            "Hitzschlag Warnzeichen": "prevent-heat-exhaustion-and-recognize-heatstroke-warning-signs",
+            "Unterkühlung aufwärmen": "recognize-hypothermia-stages-and-rewarm-safely",
+            "Unterkühlung Anzeichen": "recognize-hypothermia-stages-and-rewarm-safely",
+            "Anzeichen Unterkühlung": "recognize-hypothermia-stages-and-rewarm-safely",
+            "Anaphylaxie Anzeichen": "recognize-anaphylaxis-and-use-an-epinephrine-auto-injector",
+            "Krankheitszeichen Schlaganfall": "recognize-stroke-signs-and-act-fast",
+        }
+        for query, expected in cases.items():
+            with self.subTest(query=query):
+                found = self.search(query)
+                self.assertTrue(found["results"], query)
+                self.assertEqual(found["results"][0]["id"], expected)
+                self.assertFalse(found["results"][0].get("low_confidence"), query)
+
+    def test_generic_sign_word_with_nonsense_topic_is_no_match(self):
+        for query in ("Anzeichen xyznonsense", "xyznonsense Anzeichen",
+                      "Warnzeichen qwertzquark", "Krankheitszeichen zzzyyyxxx"):
+            with self.subTest(query=query):
+                found = self.search(query)
+                self.assertEqual(found["results"], [])
+                self.assertEqual(found.get("message"), "No matching skill found")
 
 
 if __name__ == "__main__":
