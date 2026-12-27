@@ -1,10 +1,11 @@
 ---
 name: waterproof-and-re-wax-hiking-boots-and-rain-shells
-description: "use this when a Gore-Tex/membrane rain jacket stops beading water ('wetting out') or leather hiking boots absorb water and crack, and you need to wash out body oils properly and restore DWR or leather wax without clogging breathable membranes. Not for PVC rubber raincoats."
+description: "use this when a Gore-Tex/membrane rain jacket stops beading water ('wetting out') or leather hiking boots absorb water and dry out, and you need to wash out dirt and oils properly and restore DWR or boot protection without clogging breathable membranes. Not for PVC rubber raincoats."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "GORE-TEX Outerwear, DWR, and Footwear care guides; REI DWR Care and How to Clean Hiking Boots guides; Nikwax rain jacket cleaning and re-waterproofing guide. Live sources opened 2026-12-26; see references/background.md."
+  not-checked: "examples were not executed; 3-layer spray-on vs wash-in preference rule, unlined full-grain beeswax details, and seam-tape repair/warranty steps were generalized"
   resources: "references/background.md"
   tags: "outdoors, hiking, gear, waterproofing, maintenance, clothing"
   example-task: "Your hardshell rain jacket feels clammy and darkens in rain even though it has no holes, and your leather boots soak through; restore both properly."
@@ -12,18 +13,18 @@ metadata:
 # Restore waterproofing on rain shells and leather hiking boots
 
 ## When to use / not
-- Use when rain shells stop beading water (wetting out) or full-grain/nubuck hiking boots dry out and soak up water.
-- Not for non-breathable PVC/PU rubber slickers or delaminating shell jackets whose inner membrane tape is peeling off.
+- Use when rain shells stop beading water (wetting out) or hiking boots lose surface water beading or look dry.
+- Not for non-breathable PVC/PU rubber slickers, delaminating shells, or persistent-beading garments without a textile face (e.g., GORE-TEX SHAKEDRY™ must not be tumble-dried or treated with DWR; GORE-TEX).
 
 ## Steps
-1. **Rain shells — wash FIRST before reproofing:** dirt, sweat, and body oils kill DWR (Durable Water Repellent). Zip all zippers, loosen drawcords, clear detergent residue from the washer drawer, and wash at 30–40 °C with a **dedicated technical liquid wash** (e.g. Nikwax Tech Wash, Grangers — **never** regular powder detergent, bleach, or fabric softener, which coat pores).
-2. **Reactivate or reapply DWR:** first tumble-dry warm for 20 minutes (if the care label allows) — heat alone often revives factory DWR! If water still fails to bead, apply a **PFAS-free spray-on DWR** (prefer spray-on over wash-in for 3-layer shells so you don't waterproof the moisture-wicking inner lining) evenly to the damp exterior, wipe excess, and heat-activate per label.
-3. **Leather hiking boots — clean thoroughly first:** remove laces and insoles, brush off dried mud, and wash with lukewarm water and mild soap; let dry **slowly at room temperature** stuffed with newspaper (**never** near a radiator, campfire, or direct sun, which shrinks and cracks leather).
-4. **Check boot-maker care instructions before waxing (especially membrane boots):** GORE-TEX and similar waterproof-breathable membrane footwear **warn against heavy waxes, oils, and greases** that clog pores and impair breathability—use a membrane-compatible water-based treatment instead, following the product label's **ventilation precautions**. Reserve sparing beeswax-based wax for unlined full-grain leather boots where the manufacturer explicitly recommends it, and fluorocarbon-free spray proofers for suede/nubuck.
-5. Test beading under a light tap trickle once dry, and re-lace.
+1. **Wash rain shells first before reproofing:** dirt and body oils degrade DWR (REI). Zip front, pockets, and pit zips and fasten flaps/straps; machine wash per the garment care label (GORE-TEX: 40 °C / 105 °F, rinse twice, low spin <= 400 rpm) using a small amount of liquid detergent or additive-free technical wash (e.g., Nikwax Tech Wash). Never use powder detergent, fabric softener, stain removers, or bleach (GORE-TEX, Nikwax).
+2. **Reactivate or reapply DWR:** once dry, tumble dry warm/gentle for 20 minutes (if the care label allows) or iron warm with no steam through a cloth to revive factory DWR (GORE-TEX, REI). If water still darkens the fabric, apply a pump-spray or wash-in DWR (such as a PFAS-free treatment) per the product and garment labels—spray-on targets the outer face when you want to keep an inner lining untreated (Nikwax)—and heat-activate if required by the product.
+3. **Clean and dry hiking boots gently:** remove laces and insoles, brush off dried mud, and wash with lukewarm water and a small amount of liquid detergent or boot cleaner—never bar soap, bleach, or a washing machine (GORE-TEX, REI). Air-dry at room temperature away from radiators, campfires, or wood stoves (high heat weakens adhesives and prematurely ages leather; REI); stuffed newspaper changed frequently or a fan/convection dryer speeds drying.
+4. **Match waterproofing and conditioning to boot construction:** on GORE-TEX/membrane boots, apply a water-based pump-spray DWR and do NOT use waterproofing waxes or greases, which impair breathability (GORE-TEX). Condition full-grain leather sparingly when dry (suede and nubuck do not need conditioning; avoid mink oil on hiking boots, which over-softens dry-tanned leather; REI).
+5. **Test water beading and re-lace:** sprinkle water drops once dry to verify beading (REI), then re-insert dry insoles and laces.
 
 ## Pitfalls
-- Washing a Gore-Tex shell with fabric softener — destroys water beading and clogs membrane breathability.
-- Drying soaked leather boots right against a hot radiator or wood stove — permanently cracks the leather and weakens sole glue.
+- Washing waterproof-breathable shells with fabric softener, powder detergent, or bleach, which impairs water repellency and garment performance (GORE-TEX, Nikwax).
+- Drying wet hiking boots near direct heat (radiator, wood stove, campfire), which weakens sole adhesives and prematurely ages leather (REI, GORE-TEX).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
