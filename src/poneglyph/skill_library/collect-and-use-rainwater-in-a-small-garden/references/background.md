@@ -1,16 +1,17 @@
 # Collect and use rainwater in a small garden: background
 
 ## Notes
-Roof water is soft and lime-free—ideal for acid-loving plants, hydrangeas and watering sensitive houseplants.
+Rainwater is naturally soft and free of chlorine and lime, making it ideal for acid-loving plants (such as rhododendrons and camellias) and houseplants like orchids and carnivorous plants (RHS, EPA PDF). When using a hose connected to a water butt, set a coarse spray rather than fine mist so warm stagnant droplets are not inhaled, and disconnect and drain hoses after use (RHS).
 
 ## Result format
-Roof area/material, tank capacity, base check, diverter/overflow test and autumn drain reminder.
+Roof/gutter check, tank capacity and level base check, downpipe filter/overflow (plus optional first-flush diverter), close-fitting lid, and annual cleaning/frost-drain plan.
 
 ## Failure cases
-- Green algae slime builds up inside: lid lets sunlight through or barrel is translucent; wrap/shade it and brush out with water (no harsh bleach near garden beds).
-- Mosquito larvae wriggling inside: lid gap or open overflow mesh; fit fine insect mesh and tighten the lid.
+- Algae buildup or foul-smelling water: lid lets light in or organic debris entered from clogged gutters; keep gutters clear, fit a tight opaque lid, and empty and scrub the barrel with warm water and a little washing-up liquid rather than adding harsh chemicals (RHS).
+- Insects/mosquitoes entering the barrel: check that the lid seals tightly and fit a fine screen grate over the inlet and overflow openings (EPA PDF).
 
 ## Sources
-- Royal Horticultural Society (RHS) rainwater harvesting guide (rhs.org.uk)
-- US EPA Soak Up the Rain: rain barrels guidance (epa.gov)
-- Primary guidance reference: https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html
+- CDC, Collecting Rainwater and Your Health: An Overview: https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html
+- Royal Horticultural Society (RHS), Collecting, Storing and Reusing Water: https://www.rhs.org.uk/garden-jobs/water-collecting-storing-and-using
+- US EPA, Soak Up the Rain: Rain Barrels: https://www.epa.gov/soakuptherain/soak-rain-rain-barrels
+- US EPA Region 3, What is a Rain Barrel? (PDF): https://www.epa.gov/sites/default/files/documents/what-is-rainbarrel.pdf
