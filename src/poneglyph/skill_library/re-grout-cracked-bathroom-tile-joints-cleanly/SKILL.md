@@ -2,9 +2,10 @@
 name: re-grout-cracked-bathroom-tile-joints-cleanly
 description: "use this when cementitious tile grout between bathroom wall or floor tiles is crumbling, cracked, or permanently stained and you need to rake out old grout and apply fresh grout without chipping tile glaze. Not for corner movement joints (which require silicone)."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "Custom Building Products Dry Grout TDS 521 and SimpleGrout TDS-180; Mapei Ultracolor Plus FA data sheet and SDS; ARDEX UK regrouting depth FAQ; Custom TB41 silicone for corners; OSHA silica fact sheet (mortar grinding); HSE cement; BAuA asbestos FAQ. Live sources opened 2026-12-26; see references/background.md."
+  not-checked: "examples were not executed; the EN 13888 class 'CG2 WA', P2/N95 equivalence and HEPA extraction for hand raking, and the waterproof-membrane note were not backed as written and were generalized; the 'often 24-72 hours' cure range was replaced by product-specific times; grout colour matching not checked"
   resources: "references/background.md"
   tags: "household, diy, bathroom, tiling, grout, maintenance"
   example-task: "Several shower wall tile joints are cracked and missing grout; rake them out cleanly and re-grout without damaging the porcelain tiles."
@@ -13,17 +14,17 @@ metadata:
 
 ## When to use / not
 - Use when flat-plane cementitious grout joints between sound, firmly bonded tiles are cracked, hollow, or crumbling.
-- Not for loose/hollow tiles (which must be re-adhered first) or 90-degree corners/tub edges (which must be sealed with flexible sanitary silicone, not rigid grout).
+- Not for loose/hollow tiles (which must be re-adhered first) or corners/changes of plane and tub edges (use a suitable flexible sealant such as sanitary silicone, not grout).
 
 ## Steps
-1. **Check movement, moisture, and hazardous old materials first:** tap tiles to confirm they are solid (not hollow/debonding), identify any underlying substrate movement or active leaks, and assess older pre-1993 tile adhesives/grouts for **asbestos** before grinding or cutting; let the area dry completely.
-2. **Protect eyes, lungs (silica dust), and waterproof membrane:** wear safety glasses and a P2/N95 respirator with HEPA dust extraction (or wet/manual raking to suppress crystalline silica dust), and remove old grout to the **grout manufacturer's specified minimum depth** without cutting into the waterproof membrane behind the tiles.
-3. Vacuum all dust from the joints and wipe with a damp cloth; mask adjacent fixtures and corners with painter's tape.
-4. Mix the selected grout (**unsanded vs. sanded/flexible CG2 WA** matched to your joint width) strictly to the **manufacturer's water ratio and slake time**, and pack firmly into joints at a **45-degree angle** with a rubber grout float.
-5. Clean excess grout diagonally with a **barely damp** wrung-out sponge once set per the datasheet, polish off dry haze, and wait the **product's exact return-to-water cure time** (often 24–72 hours or longer depending on product) before showering or sealing.
+1. **Check tiles, moisture and hazardous old materials first:** confirm tiles are firmly attached, look for substrate movement or leaks, and in older buildings consider asbestos in old tile adhesives or fillers before grinding or cutting (Germany: buildings started before 31.10.1993 may contain asbestos products). Let the area dry.
+2. **Protect eyes, skin and lungs:** wear eye protection and gloves suitable for alkaline cement products (wet cement can burn skin and eyes). Raking or grinding grout creates dust that can contain respirable crystalline silica; prefer manual raking, control dust, and use suitable respiratory protection. Remove old grout to the depth the grout maker specifies (ARDEX: a depth equal to the joint width, up to 6 mm) and clean old grout off the tile edges, without cutting into any waterproofing layer behind the tiles.
+3. Vacuum dust from the joints; mask adjacent fixtures if needed.
+4. Mix the grout to the manufacturer's water ratio, let it stand/slake and remix as directed, and do not add extra water later (it weakens the grout). Choose unsanded or sanded grout by joint width and tile type (e.g. unsanded for joints up to 1/8 in / 3 mm and scratch-sensitive glazed tile or polished stone). Hold a rubber grout float at about 45 degrees and force grout diagonally into the joints until completely filled.
+5. Clean off excess with a damp, not wet, sponge, moving diagonally (or in circular motions, as the grout maker directs) across the joints, using as little water as possible; polish off haze when the maker says. Wait the product's stated cure time before water exposure or sealing (examples: seal cement grout after 48-72 hours; allow 3 days before water exposure on shower walls for one premixed grout).
 
 ## Pitfalls
-- Grouting into 90-degree wall-to-wall or wall-to-tub corners — rigid grout always cracks there; keep corners strictly for silicone.
-- Using too much water on the sponge during cleanup, which weakens cement grout and causes patchy discoloration (efflorescence).
+- Filling corners, coves or changes of plane with rigid grout: these movement joints need a suitable flexible sealant.
+- Using too much water on the sponge during cleanup: excess water weakens cement grout joints and can cause colour variation, shrinkage, cracks or pinholes.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
