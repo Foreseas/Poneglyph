@@ -17,3 +17,4 @@ Moisture-diagnosis checklist, humidity/ventilation log, safe small-spot cleanup 
 - Umweltbundesamt, Heizen, Raumtemperatur: https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/heizen-raumtemperatur
 - co2online, Richtig lüften: https://www.co2online.de/energie-sparen/heizenergie-sparen/lueften-lueftungsanlagen-fenster/richtig-lueften/
 - US EPA, A Brief Guide to Mold, Moisture and Your Home: https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home
+- Washington State Department of Health, Dangers of Mixing Bleach with Cleaners: https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers

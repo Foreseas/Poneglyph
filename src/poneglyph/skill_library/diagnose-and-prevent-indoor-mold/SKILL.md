@@ -2,9 +2,9 @@
 name: diagnose-and-prevent-indoor-mold
 description: "use this when spotting musty odors, damp patches or visible mold on indoor walls, window frames or bathrooms: identifying root moisture sources (condensation, thermal bridges, leaks), measuring room humidity and surface temperature, safely cleaning small non-porous areas and knowing when to call professionals or notify a landlord. Not for industrial hazmat remediation."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
-  basis: "DIY size limits (<0.5 m² superficial, UBA; about 10 sq ft, EPA), health exclusions, protective measures, 70-80 % alcohol cleaning with ventilation and fire caution, hydrogen peroxide only at high concentration, porous materials, no painting over mold, drying within 24-48 h, humidity below 60 %, shock/cross ventilation, winter humidity under 50 %, bedroom 16-18 °C, furniture at least 10 cm from exterior walls, summer basement ventilation, hidden mold signs, renter reporting, and bleach/ammonia mixing checked against UBA (mold Q&A, protective measures, Schimmelleitfaden 2024, heating tips), co2online and EPA."
+  basis: "DIY size limits (<0.5 m² superficial, UBA; about 10 sq ft, EPA), health exclusions, protective measures, 70-80 % alcohol cleaning with ventilation and fire caution, hydrogen peroxide only at high concentration, porous materials, no painting over mold, drying within 24-48 h, humidity below 60 %, shock/cross ventilation, winter humidity under 50 %, bedroom 16-18 °C, furniture at least 10 cm from exterior walls, summer basement ventilation, hidden mold signs, renter reporting, and bleach mixing with ammonia or acids such as vinegar checked against UBA (mold Q&A, protective measures, Schimmelleitfaden 2024, heating tips), co2online, EPA and Washington State Department of Health."
   not-checked: "examples were not executed; landlord notification duties depend on local tenancy law; mold sampling not covered"
   resources: "references/background.md"
   tags: "household, mold, humidity, maintenance, health, housing"
@@ -27,6 +27,6 @@ metadata:
 
 ## Pitfalls
 - Cleaning mold without fixing the moisture source: it comes back (UBA).
-- Mixing chlorine bleach with ammonia-containing cleaners, which can produce toxic fumes (EPA).
+- Mixing chlorine bleach with ammonia-containing cleaners (releases toxic chloramine gases) or with acids such as vinegar (releases toxic chlorine gas; EPA, Washington State Department of Health).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
