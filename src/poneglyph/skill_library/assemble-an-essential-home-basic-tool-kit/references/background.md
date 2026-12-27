@@ -1,16 +1,16 @@
 # Assemble an essential home basic tool kit: background
 
 ## Notes
-Fifteen good tools plus universal wall anchors and a wire detector cover everything from tightening loose hinges and fixing siphons to safely mounting heavy bookshelves.
+A compact set of reliable hand tools, substrate-matched wall anchors, and a wall scanner covers most routine household maintenance and shelf mounting safely. Always check manufacturer load tables before hanging heavy items.
 
 ## Result format
-Curated starter kit table (tool, priority tier, typical use, rough budget), wall-substrate anchor selector and pre-drill safety checklist.
+Curated starter kit table (tool, priority tier, typical use), wall-substrate anchor selector, and pre-drill safety checklist.
 
 ## Failure cases
-- Drill bit stalls 1 cm into a concrete apartment wall: stop immediately and identify the obstruction first (rebar, structural steel, conduit or pipe) with a scanner or inspection — do NOT switch to a heavier rotary hammer and force through possible rebar or hidden services; relocate the hole or consult a professional.
-- Anchor spins loosely in crumbly old plaster: vacuum out dust, step up one anchor size or use a longer multi-material/injection anchor reaching solid brick behind the plaster layer.
+- Drill bit stalls inside a concrete wall: stop immediately and identify the obstruction first (rebar, structural steel, conduit, or pipe) — do NOT force through with a heavier hammer drill; relocate the hole or consult a professional.
+- Anchor spins loosely in crumbly old plaster or oversized hole: vacuum out dust and select a longer anchor rated to reach solid masonry behind the plaster layer (per anchor manufacturer guidance).
 
 ## Sources
-- Fischer Fixing Systems, Wall Plug & Substrate Selection Guide (fischer.group)
-- Family Handyman / Stiftung Warentest, Grundausstattung Werkzeugkoffer & Dübel-Ratgeber (test.de)
-- Primary guidance reference: https://www.bosch-professional.com/binary/manualsmedia/o391785v21_160992A7ZF_202206.pdf#page=28
+- Fischer Fixing Systems, Hohlraumdübel-Ratgeber (board/cavity substrates): https://www.fischer.de/de-de/service/ratgeber/duebelratgeber/hohlraumduebel-ratgeber
+- Fischer Fixing Systems, Dübel für Porenbeton/Gasbeton (<=2 kg vs. specialized anchors): https://www.fischer.de/de-de/service/ratgeber/duebelratgeber/duebel-material/porenbeton
+- Bosch Power Tools, Detector Manual 1 609 92A 7ZF (pp. 27–28, live-wire 110–230 V caveats & static electricity): https://www.bosch-professional.com/binary/manualsmedia/o391785v21_160992A7ZF_202206.pdf#page=28
