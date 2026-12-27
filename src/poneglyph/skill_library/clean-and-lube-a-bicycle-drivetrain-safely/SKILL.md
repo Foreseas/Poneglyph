@@ -2,9 +2,10 @@
 name: clean-and-lube-a-bicycle-drivetrain-safely
 description: "use this when a bicycle chain is gritty, squeaking, or coated in black paste and you need to degrease the chain, cassette, and pulley wheels and re-lubricate cleanly without spraying oil onto disc brake rotors or rim braking tracks. Not for ultrasonic hot-waxing setups."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "Park Tool chain cleaning and lubrication article, How to Wash a Bicycle, CC-3.2 chain wear indicator page, disc brake pad removal article; Shimano dealer manual DM-MBDBR10 (oil/grease on rotor or pads); WD-40 Specialist Bike page (dry/wet lube, keep lube off rotors, interval). Live sources opened 2026-12-26; see references/background.md."
+  not-checked: "examples were not executed; the 150-300 km interval, air-dry 15-30 minutes, 2-3 rotations, 5-minute soak, 'permanently ruins' and '99 %' isopropyl alcohol were not backed as written and were generalized; rim braking track contamination not checked separately"
   resources: "references/background.md"
   tags: "mobility, bicycle, maintenance, drivetrain, chain, diy"
   example-task: "Degrease a dirty commuter bike chain and cassette, apply fresh dry/wet lube to each roller, and keep hydraulic disc brakes 100% oil-free."
@@ -12,18 +13,18 @@ metadata:
 # Clean and lubricate a bicycle drivetrain without contaminating brakes
 
 ## When to use / not
-- Use every 150-300 km (or right after riding in rain/grit) to extend chain and cassette life and restore crisp shifting.
-- Not for bikes with worn-out chains past drivetrain-specific wear limits (typically **0.5 %** on 11–12 speed drivetrains and **0.75 %** on 5–10 speed; check with a chain gauge and replace first).
+- Use regularly and after wet, dusty or salty rides (WD-40 Specialist Bike suggests every 100-150 miles, about 160-240 km) to keep shifting crisp.
+- Not for bikes with worn-out chains past drivetrain-specific wear limits (Park Tool CC-3.2: **0.5 %** on 11–12 speed drivetrains and **0.75 %** on 5–10 speed; check with a chain gauge and replace first).
 
 ## Steps
-1. **Shield the disc rotor (or remove the rear wheel):** drape a clean rag or rotor cover over the rear disc brake rotor and caliper — even one stray droplet of chain lube permanently ruins organic brake pads.
-2. **Degrease the chain, cassette, and derailleur pulleys:** apply a biodegradable citrus/bicycle degreaser to a stiff brush or chain-cleaning tool (never spray aerosol degreaser toward the wheel hub bearings or disc rotor), scrub while backpedaling, then rinse gently with low-pressure water.
-3. **Dry stationary chain sections completely before lubricating:** keep rags away from rotating chainrings, pulleys, and gears to avoid finger pinch injuries; wipe stationary sections with a clean lint-free rag and let air-dry 15–30 minutes.
-4. **Apply ONE drop per chain roller on the inside face:** choose dry lube for dusty/dry conditions or wet lube for rain; drip slowly onto the inner side of the lower chain run while backpedaling 2-3 full rotations, then let it soak in for 5 minutes.
-5. **Wipe off excess exterior lube safely:** advance the chain, stop pedaling, and wipe **stationary sections** with a clean rag until the outside plates feel nearly dry (never hold a rag tightly around a moving chain near gears or pulleys)—lube belongs inside the rollers, not on the outside where it attracts grit.
+1. **Keep oil off the brakes:** do not let oil or grease get onto the rotor or pads (Shimano: this may prevent the brakes from operating and result in serious injury); Park Tool names overspray from aerosol lubricants as a common contamination source. Remove the rear wheel and fit a dummy hub if practical (Park Tool).
+2. **Degrease the chain, cassette, and derailleur pulleys:** use a chain-cleaning tool or stiff brush with degreaser, turn the cranks backwards, then rinse the chain cleaner with soapy water; wipe chainrings, rear cogs and derailleur pulleys. Lean the wheel with the cogs facing down to minimize solvent dripping into the bearing, and rinse with low-pressure water only.
+3. **Dry the chain before lubricating:** run the chain through a clean, dry rag and let it air-dry; always lubricate the chain after cleaning (Park Tool). Keep fingers and rags clear of the chain where it enters chainrings, pulleys and gears.
+4. **Apply a small drop to each chain rivet/link:** choose dry lube for dry, dusty conditions or wet lube for rain, mud or winter (WD-40 Specialist Bike); drip onto the chain while turning the cranks.
+5. **Wipe off excess exterior lube:** wipe the chain with a clean, dry rag (WD-40: wipe before and after applying lube; only lube the chain, not the gears or brake rotors)—excess lube collects dirt (Park Tool).
 
 ## Pitfalls
-- Spraying aerosol lube blindly near the rear wheel, contaminating the disc rotor and causing loud squealing and sudden loss of braking power.
-- Leaving the chain dripping wet with oil — excess exterior oil turns into grinding paste within one ride and wears out the cassette prematurely.
+- Spraying aerosol lube near the rear wheel, contaminating the disc rotor and pads, which can cause squeal, extra lever effort and reduced braking.
+- Leaving excess oil on the outside of the chain, where it collects dirt.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
