@@ -1,15 +1,22 @@
 # Thaw frozen meat and seafood safely without bacterial growth: background
 
 ## Notes
-Cold water conducts heat ~20x faster than air, making the cold-water bath both dramatically faster and safer than countertop thawing.
+FSIS: frozen food is safe indefinitely while frozen, but bacteria can begin to multiply once it becomes warmer than 40 F. There are three safe ways to thaw: refrigerator, cold water and microwave. Never thaw in a garage, basement, car, dishwasher, plastic garbage bag, on the counter, outdoors or on the porch.
 
 ## Result format
-Safely thawed (or properly cooked-from-frozen) meat or seafood with zero cross-contamination drips—note that fridge thawing keeps food <=4 °C, whereas cold-water and microwave thawing can warm outer surfaces and require **immediate cooking**.
+Food, thawing method, start and end time, refrigerator temperature, whether cooked immediately, storage after thawing.
 
 ## Failure cases
-- Bag leaked during cold-water thawing or thawing time/temperature is unknown: if it stayed cold and within safe limits, drain, cook immediately to full safe internal temperature, and sanitize the sink; if it spent >2 h above 4 °C (or time/temp is uncertain), **discard it**.
-- You thawed meat via cold water or microwave and dinner plans changed: cook it fully first, then refrigerate or refreeze the cooked dish.
+- Leak-proof bag leaked during cold-water thawing: bacteria from the surrounding environment could be introduced (FSIS); cook immediately.
+- Food thawed by cold water or microwave and not needed yet: cook it before refrigerating or refreezing (FSIS: cook before refreezing).
+- Perishable food left above 40 F for more than 2 hours: discard.
 
 ## Sources
-- USDA FSIS: The Big Thaw, Stuffed Poultry & Slow Cookers (https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods ; https://ask.fsis.usda.gov/article/Is-it-safe-to-buy-stuffed-chicken ; https://ask.fsis.usda.gov/article/Is-it-safe-to-cook-a-turkey-in-a-slow-cooker)
-- FDA: Safe Handling of Vacuum-Packed Fish (Clostridium botulinum prevention) (https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely)
+- USDA FSIS: The Big Thaw - Safe Defrosting Methods: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods
+- USDA FSIS: Is it safe to buy stuffed chicken?: https://ask.fsis.usda.gov/article/Is-it-safe-to-buy-stuffed-chicken
+- USDA FSIS: Is it safe to cook a turkey in a slow cooker?: https://ask.fsis.usda.gov/article/Is-it-safe-to-cook-a-turkey-in-a-slow-cooker
+- FDA: Selecting and Serving Fresh and Frozen Seafood Safely: https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely
+- NC State Extension: Thawing Vacuum Packed Fish: https://brunswick.ces.ncsu.edu/news/thawing-vacuum-packed-fish/
+- Clemson HGIC: Thawing Vacuum Packed Fish: https://hgic.clemson.edu/thawing-vacuum-packed-fish/
+- Wisconsin DATCP: Storing and Thawing Vacuum-Packaged Fish (PDF): https://datcp.wi.gov/Documents/StoringThawingVacuumPkgdFish.pdf
+- BfR: Correct cooling FAQ: https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/correct-cooling-frequently-asked-questions-on-refrigerating-foods-in-private-households/
