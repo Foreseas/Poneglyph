@@ -1,15 +1,19 @@
 # Fix a running toilet cistern: background
 
 ## Notes
-A silent trickle wastes hundreds of liters per day; almost all running toilets are either a scaled fill valve washer or a warped flush seal.
+A running toilet can waste hundreds of gallons of water a day (Kohler). Common causes are sediment or debris in the fill valve, water overflowing into the flush valve overflow, a binding trip lever, and a worn flapper or flush seal (Kohler; Fluidmaster). Fluidmaster calls the flapper the most common problem when the tank level drops with the supply off.
 
 ## Result format
-Cistern brand/model, failed part (fill valve vs flush seal), replacement part number and dye-test confirmation.
+Cistern brand/model, failed part (fill valve vs flush seal), replacement part number and dye-test result.
 
 ## Failure cases
-- Fill valve still hisses after cleaning: grit or a split diaphragm washer remains; replace the entire fill valve cartridge.
-- Slow refill after adjustment: sediment screen inside the water inlet coupling is clogged; flush it briefly into a bucket.
+- Fill valve still lets water run after cleaning: replace the fill valve (Kohler; Fluidmaster).
+- Tank level still drops after replacing the flapper: Fluidmaster recommends replacing the flush valve.
+- Water appears on the floor while the toilet runs: turn off the water and check where it comes from (Fluidmaster).
 
 ## Sources
-- Geberit cistern service and seal maintenance documentation (geberit.com)
-- Fluidmaster toilet troubleshooting guides (fluidmaster.com)
+- Kohler, How to Fix a Running Toilet: https://www.kohler.com/en/inspiration/articles/how-to/how-to-fix-a-running-toilet
+- Kohler Help and FAQ, Toilet Constantly Leaking or Running: https://www.kohler.com/en/support/help-and-faq/toilet-constantly-leaking-or-running
+- Fluidmaster, How to Fix a Toilet That is Constantly Running: https://fluidmaster.com/toilet-problems/toilet-running-constantly/
+- EPA WaterSense, Fix a Leak Week (toilet dye test): https://www.epa.gov/watersense/fix-leak-week
+- Geberit, Reinigungs- und Pflegetipps (vinegar vs. citric acid for rubber and silicone seals): https://www.megabad.com/documents/89/geberit-reinigungs-pflegetipps-958-626-00-de-89442.pdf
