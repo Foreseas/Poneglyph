@@ -1,15 +1,19 @@
 # Cool, store, and reheat cooked leftovers outside the danger zone: background
 
 ## Notes
-Modern refrigerators easily handle shallow containers of warm food; the real food-safety risk is leaving deep pots or cooked rice sitting on the counter.
+FSIS: one of the most common causes of foodborne illness is improper cooling of cooked foods. Hot food can be placed directly in the refrigerator. The FSA student guide says cool cooked food and put it in the fridge or freezer within one to two hours, and not to leave food in the pan for extended periods.
 
 ## Result format
-Rapidly chilled, dated, safe meal-prep leftovers stored at <=4 C and reheated thoroughly to >=74 C.
+Dish, time cooking finished, cooling method, refrigerator temperature, storage date, reheating temperature.
 
 ## Failure cases
-- Cooked rice or meat was accidentally left out on the counter overnight (>2 hours): discard it — reheating will NOT destroy heat-stable toxins already produced by *Bacillus cereus* or *Staphylococcus aureus*.
-- Fridge feels slightly cool instead of cold: verify with a thermometer and adjust dial so the middle shelf sits between 2 C and 4 C.
+- Perishable leftovers left at room temperature more than 2 hours (1 hour above 90 F): throw them away (FSIS).
+- Cooked rice kept longer than one day in the fridge: do not eat it as a leftover beyond that (FSA student guide: no more than one day).
 
 ## Sources
-- USDA FSIS: How Do I Handle Leftovers Safely? (https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely)
-- UK Food Standards Agency (FSA): Chilling, Leftovers & Rice Safety (https://www.food.gov.uk/print/pdf/node/4286#page=2)
+- USDA FSIS: Leftovers and Food Safety: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
+- USDA FSIS: How do I handle leftovers safely?: https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely
+- USDA FSIS: "Danger Zone" (40 F - 140 F): https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f
+- USDA FSIS: Safe Minimum Internal Temperature Chart: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart
+- GOV.UK / FSA: Student guide to food safety and hygiene: https://www.gov.uk/government/publications/student-guide-to-food-safety-and-hygiene/student-guide-to-food-safety-and-hygiene
+- BfR: Correct cooling FAQ: https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/correct-cooling-frequently-asked-questions-on-refrigerating-foods-in-private-households/
