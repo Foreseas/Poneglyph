@@ -1,15 +1,17 @@
-# Pack a winter car emergency kit and check 12V battery health: background
+# Pack a winter car emergency kit and check 12 V battery health: background
 
 ## Notes
-Most EVs and hybrids rely on a **12V (or low-voltage lithium/AGM) auxiliary battery** to unlock doors and close high-voltage contactors—always verify your owner's manual for the exact auxiliary battery type and approved jump-start terminals.
+Cold temperatures reduce liquid-electrolyte battery capacity and drop tire pressure. ADAC emphasizes −25 °C protection for both coolant and washer fluid, <4 mm winter-tire tread safety margin (vs. US NHTSA's general legal minimum of 2/32 in), and avoiding winter tires older than 8 years. NHTSA recommends checking cold tires monthly and replacing tires on the schedule recommended by the vehicle manufacturer (some recommend 6 years regardless of use).
 
 ## Result format
-Winter-ready vehicle with a load-tested 12V battery and an organized, accessible cabin + trunk emergency kit.
+Winter-ready vehicle with verified fluids (−25 °C), cold tire check, workshop-checked 12 V battery (if sluggish), and an accessible cabin + trunk emergency kit.
 
 ## Failure cases
-- Car is stranded in deep snow: run the engine only briefly outdoors for heat (never continuously in drifting snow), verify the exhaust pipe stays completely clear of snow, and crack a downwind window slightly for ventilation to prevent CO poisoning.
-- Battery fails load test: replace before winter (note that AGM/EFB start-stop batteries require exact type matching and often BMS registration via OBD).
+- Car is stranded in snow: stay with the vehicle, make it visible (bright markers/dome light), clear the exhaust pipe completely of snow, and run the engine only sporadically for heat to avoid CO poisoning.
+- Coolant is below minimum mark: have a workshop find the cause before frost causes engine damage.
+- Battery cranks sluggishly before winter: have it load-tested and replaced (verify exact type — e.g. AGM/EFB — in manual/workshop).
 
 ## Sources
-- ADAC: Wintercheck fürs Auto & Notfallausrüstung bei Stau im Winter (https://www.adac.de/rund-ums-fahrzeug/reparatur-pflege-wartung/pflege/auto-winterfest-machen/)
-- NHTSA: Winter Weather Driving Tips & Emergency Checklist (https://www.nhtsa.gov/sites/nhtsa.gov/files/2023-11/Winter-Weather-Driving-Tips-2023-2024.pdf#page=1)
+- ADAC — So machen Sie Ihr Auto fit für den Winter (updated 2026-10-29): https://www.adac.de/rund-ums-fahrzeug/reparatur-pflege-wartung/pflege/auto-winterfit/
+- ADAC — Auto-Winterzubehör: Was bei eisigem Wetter wirklich hilft (updated 2026-11-18): https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/zubehoer/winterzubehoer/
+- NHTSA — Winter Weather Driving Tips PDF: https://www.nhtsa.gov/sites/nhtsa.gov/files/2023-11/Winter-Weather-Driving-Tips-2023-2024.pdf#page=1
