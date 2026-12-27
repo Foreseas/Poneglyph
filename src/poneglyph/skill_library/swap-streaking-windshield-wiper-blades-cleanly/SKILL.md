@@ -2,28 +2,29 @@
 name: swap-streaking-windshield-wiper-blades-cleanly
 description: "use this when car windshield wipers chatter, leave smeared arcs in rain, or have split rubber edges and need safe DIY blade replacement without cracking the glass. Not for broken wiper linkage motors or cracked windshields."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; reviewed against cited ADAC wiper-replacement guidance on 2026-12-23"
+  version: "1.0.1"
+  status: "partial"
+  basis: "ADAC Scheibenwischer wechseln guide; AAA Northeast Ask A Mechanic wiper replacement guide; GEICO How to Replace Windshield Wiper Blades guide. Live sources opened 2026-12-26; see references/background.md."
+  not-checked: "examples were not executed; specific 5-connector list, auto-rain-sensing disable details, plastic shipping protector sleeve, and glass polish were generalized or kept as general checks without a dedicated OEM manual source"
   resources: "references/background.md"
   tags: "mobility, car-care, wipers, safety, maintenance"
-  example-task: "Measure driver and passenger wiper lengths, protect the glass with a folded towel, and click in fresh beam-style J-hook blades in 5 minutes."
+  example-task: "Match driver and passenger wiper lengths, protect the glass with a folded towel, and click in fresh replacement blades cleanly."
 ---
 # Swap streaking windshield wiper blades cleanly
 
 ## When to use / not
-- Use every 6–12 months or as soon as blades streak, skip, or show torn/hardened rubber edges.
-- Not when wiper arms fail to move (blown fuse or stripped linkage) or when the windshield itself is pitted/cracked.
+- Use every 6–12 months (GEICO: about every 6 months; AAA: at least once a year, ideally spring and fall) or whenever blades streak, skip, chatter, squeak, or show hardened/split rubber edges.
+- Not when wiper arms fail to move (electrical/fuse/linkage fault) or when the windshield itself is pitted or cracked.
 
 ## Steps
-1. **Confirm exact driver, passenger, and rear blade lengths plus arm connector type:** driver and passenger blades are often different lengths; check your vehicle owner's manual or fitment chart for length (mm/inches) and connector (J-hook, pinch-tab, push-button, side-pin, or bayonet).
-2. **Disable auto-wipers per vehicle manual, set service mode, and pad the glass:** switch ignition/auto-rain-sensing wipers off per your owner's manual so arms cannot trigger unexpectedly, move recessed arms to service position if required, and lay a thick folded towel on the windshield as an extra cushion (a towel reduces risk but does NOT replace keeping a firm grip on the bare metal arm).
-3. **Hold the metal arm securely while releasing the old blade:** never let go of a bare raised wiper arm—keep one hand holding the arm while pivoting the old blade, depressing the locking tab, and sliding it off.
-4. **Snap the new blade on securely and peel off any shipping guard:** seat the matched adapter until it clicks firmly, tug gently to verify lock engagement, and remove any protective sleeve from the rubber edge.
-5. **Clean the glass and test wet with washer fluid:** clean the windshield with glass cleaner, lower the arm gently onto the glass, remove the towel, and run a wet washer-fluid test sweep.
+1. **Confirm exact lengths and connector type:** check your owner's manual or fitment guide for driver, passenger, and rear blade lengths and the arm attachment style (hook-slot, pin, or vehicle-specific adapter; GEICO, ADAC); replace both front blades together (GEICO).
+2. **Switch wipers off, set service position, and pad the glass:** turn wipers and ignition off (AAA), check the owner's manual to see if a service position is needed (ADAC), and place a thick cloth or folded towel on the windshield so a falling metal arm cannot crack the glass (ADAC, GEICO).
+3. **Hold or rest the bare arm safely while removing the old blade:** lift the arm gently, release the locking tab or pin per your vehicle's connector, and slide the old blade off; lay the old blade beside the arm in the same orientation as a visual reference (ADAC) and wrap/rest the bare arm gently on the padded glass rather than leaving it exposed upright (GEICO).
+4. **Click the new blade firmly into place:** fit the matched adapter until it locks with an audible click (ADAC: otherwise it can fly off while driving; GEICO), tug gently to confirm engagement, and remove any protective sleeve from the rubber edge if present.
+5. **Clean the windshield and test wet:** clean the glass with automotive glass cleaner (ADAC, GEICO), lower the arms slowly onto the glass (AAA), remove the towel, and run a wet washer-fluid test sweep.
 
 ## Pitfalls
-- Leaving the bare spring-loaded metal wiper arm standing upright on unprotected glass—a light bump slams it down and cracks the windshield.
-- Forgetting to remove the thin plastic blade protector sleeve before testing.
+- Letting a bare spring-loaded metal wiper arm snap onto unprotected glass, which can crack the windshield (ADAC, GEICO, AAA).
+- Failing to seat the blade until it clicks into place, allowing it to detach during use (ADAC).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
