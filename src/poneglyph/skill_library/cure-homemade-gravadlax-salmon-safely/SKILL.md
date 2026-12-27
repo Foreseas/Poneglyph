@@ -1,29 +1,31 @@
 ---
 name: cure-homemade-gravadlax-salmon-safely
-description: "use this when salt-sugar curing raw salmon fillets at home into Scandinavian gravadlax (gravlax) and needing parasite-safe fish sourcing, accurate salt/sugar ratios, cold curing times, and thin bias slicing. Not for hot-smoking or room-temperature curing."
+description: "use this when salt-sugar curing salmon at home into gravadlax (gravlax) and needing parasite-safe fish (documented freezing or exemption), cold curing in the refrigerator, and listeria precautions for pregnant, older or immunocompromised people. Not for hot-smoking or curing at room temperature."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "EU Regulation 853/2004 Annex III Section VIII Chapter III D (parasites); FSA freezing fish and parasite treatment; Ask Extension answer 921552 quoting FDA freezing conditions; NHS and NHS inform pregnancy food advice; FSA listeria guidance; FDA selecting and serving seafood. Live sources opened 2026-12-27; see references/background.md."
+  not-checked: "examples were not executed; the cited FSA PDF node/25011 returned 404 and was replaced; cure percentages and grams, 36-48 hours, turning every 12 hours, 1-1.5 kg weight, trimming or rinsing salty edges, and mushy texture from thawing were not found in an opened authoritative source and were removed; salt-sugar curing does not kill parasites (FDA, quoted by Ask Extension)"
   resources: "references/background.md"
   tags: "kitchen, cooking, seafood, curing, food-safety, scandinavian"
-  example-task: "You want to cure a 1 kg skin-on salmon fillet with salt, sugar, and dill for holiday brunch without food-safety risks or overly salty fish."
+  example-task: "Cure a skin-on salmon fillet with salt, sugar and dill for a holiday brunch, making sure the fish had a documented parasite-killing freezing treatment, and decide who should not eat it raw."
 ---
 # Cure homemade gravadlax (gravlax) salmon safely
 
 ## When to use / not
-- Use when making cold-cured Scandinavian gravadlax from fresh, parasite-safe salmon fillets.
-- Not for salmon lacking **documented parasite-control freezing throughout the fish** (or a verified statutory exemption), and never cure at room temperature. **Freezing and salt-sugar curing do NOT eliminate *Listeria monocytogenes***—serve thoroughly cooked fish (≥63 °C / 145 °F) to pregnant people, older adults, and immunocompromised diners.
+- Use when making cold-cured gravadlax from salmon that has had a documented parasite-killing freezing treatment, or that is covered by a documented exemption.
+- Not for salmon without documented parasite control, and never cure at room temperature. Freezing kills parasites but not all harmful germs (FDA); NHS inform lists gravlax among ready-to-eat cold-smoked or cured fish that can present a listeria risk, so pregnant people should eat it only cooked until steaming hot.
 
 ## Steps
-1. **Verify documented parasite control throughout the fish:** use fish with documented freezing throughout all parts at ≤-20 °C for ≥24 hours (EU Reg. 853/2004; or -20 °C for 7 days in a verified -20 °C home freezer per FDA guidance), or farmed salmon explicitly covered by an applicable statutory parasite-control exemption.
-2. Pat the skin-on fillet dry and remove all pin bones with fish tweezers.
-3. Weigh the fish and mix a balanced **equilibrium-style cure**: roughly **3–4 % kosher/sea salt** and **2–3 % sugar** by fish weight (classic quick ratio: ~40 g coarse salt + 30 g sugar + 1 tbsp crushed white peppercorns per 1 kg salmon), plus a generous bunch of fresh chopped **dill**.
-4. Rub the cure evenly over the flesh side (plus a light sprinkle under the skin), wrap tightly in plastic wrap or place in a glass dish, set a light **weight** (~1–1.5 kg, e.g. two cans on a small board) on top, and refrigerate at **<= 4 °C** for **36–48 hours**, flipping every 12 hours and draining excess liquid.
-5. Unwrap, gently scrape off excess dill/cure, pat dry (do not soak in water), slice paper-thin on a sharp bias leaving the skin behind, keep strictly refrigerated at ≤4 °C, and **consume promptly** (do not rely on an unvalidated multi-day home shelf life, especially given *Listeria* growth at fridge temperatures).
+1. **Parasite control.** EU Regulation 853/2004: fishery products to be consumed raw or almost raw, and marinated and/or salted products if the processing is insufficient to destroy nematode larvae, must be frozen at not more than -20 C in all parts of the product for not less than 24 hours. FDA freezing conditions quoted by Ask Extension: -4 F (-20 C) or below for 7 days (total time), or -31 F (-35 C) or below until solid and stored at -31 F for at least 15 hours, or -31 F until solid and stored at or below -4 F for at least 24 hours. These differ; for planning use the stricter FDA condition of -20 C for 7 days unless the product temperature throughout the fish is documented. Ask Extension: brining and pickling may reduce the parasite hazard but do not eliminate it. FSA: farmed Atlantic salmon has a general freezing exemption, and exempt products carry documentation; do not assume an exemption without it.
+2. Keep the salmon cold. FDA: store seafood in a refrigerator at 40 F (about 4 C) or below and use a refrigerator thermometer; thaw frozen seafood in the refrigerator.
+3. Remove pin bones if needed, then cure with salt, sugar and dill following a recipe, keeping the fish refrigerated throughout the cure. No opened authoritative source gave cure amounts or curing times, so do not rely on fixed ratios from this skill.
+4. After curing, keep the gravadlax refrigerated at 40 F (about 4 C) or below. *L. monocytogenes* can grow at refrigerator temperatures (FSA listeria guidance), so eat it soon rather than storing it for many days.
+5. **Vulnerable people:** NHS: in pregnancy, cold-smoked and cured fish must be cooked until steaming hot. NHS inform: do not eat ready-to-eat cold-smoked or cured fish such as gravlax unless cooked until steaming hot. FDA lists pregnant women and people with weakened immune systems among those who should not eat refrigerated smoked seafood unless it is in a cooked dish. FSA listeria guidance counts elderly people among the vulnerable groups because immune capacity decreases with age. Serve these diners thoroughly cooked fish.
 
 ## Pitfalls
-- Using fresh wild-caught salmon straight from the counter without proper deep-freezing — carries live *Anisakis* parasite risk.
-- Curing for 4+ days in an unmeasured mound of salt — produces tough, inedibly salty fish.
+- Using salmon that was not frozen for parasite control and is not documented as exempt: live parasites can cause illness (FSA: abdominal pain, nausea or allergic reactions).
+- Assuming salt, sugar or curing makes raw fish safe: brining does not eliminate parasites, and freezing does not kill all harmful germs.
+- Serving gravadlax uncooked to pregnant people or others at higher risk of listeriosis.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
