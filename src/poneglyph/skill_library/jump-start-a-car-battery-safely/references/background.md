@@ -1,16 +1,15 @@
 # Jump-start a car battery safely: background
 
 ## Notes
-Batteries often fail first in cold weather; 3–5 years is typical life.
+Most flat 12 V batteries in winter result from age-related wear, long parked periods, or frequent short trips that prevent recharging. ADAC emphasizes checking both vehicle manuals first because EVs usually can *receive* a 12 V jump but should not *give* one, and start-stop systems require the designated ground point to avoid damaging the battery sensor.
 
 ## Result format
-Steps, voltage before/after, cause guess, follow-up.
+Steps completed, polarities/ground point confirmed, start outcome (attempt count), warning-light check, and charging/workshop follow-up.
 
 ## Failure cases
-- Car clicks but won't start: poor clamp contact or dead battery—shut off donor engine and disconnect clamps in reverse order before cleaning/repositioning clamps.
-- Battery goes flat again overnight: parasitic drain or failing battery; test at a workshop.
+- Car clicks or fails after 3 attempts: stop, switch off both ignitions, disconnect clamps in reverse order, and call professional roadside assistance (do not keep cranking).
+- Warning lights appear or steering assist drops after starting: stop safely and call specialist help.
+- Battery goes flat again quickly: suspect parasitic drain or an aging battery; have a workshop test and replace if needed.
 
 ## Sources
-- ADAC, Starthilfe richtig geben (adac.de)
-- DIN 72553 jumper cable standard summary
-- Primary guidance reference: https://www.adac.de/rund-ums-fahrzeug/unfall-schaden-panne/panne/starthilfe-auto-ueberbruecken/
+- ADAC — Auto überbrücken: Starthilfe richtig geben – Schritt für Schritt (updated 2026-10-22): https://www.adac.de/rund-ums-fahrzeug/unfall-schaden-panne/panne/starthilfe-auto-ueberbruecken/
