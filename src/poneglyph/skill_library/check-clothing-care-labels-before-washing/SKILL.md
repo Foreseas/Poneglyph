@@ -1,10 +1,11 @@
 ---
 name: check-clothing-care-labels-before-washing
-description: "use this when sorting unfamiliar garments, wool, linen, down jackets or dark denim and decoding ISO 3758 laundry symbols (wash tub, bleach triangle, iron dots, drying square, dry-clean circle) to avoid shrinking or ruining fabric. Not for commercial industrial textile-plant dyeing or stain chemistry."
+description: "use this when preparing a specific load of unfamiliar garments, wool, linen, down jackets or dark denim for washing: checking each item's care label and fibre content, then sorting, pre-treating, loading and drying it without shrinking or ruining fabric. Not for commercial industrial textile-plant dyeing or stain chemistry."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "GINETEX care symbols (ISO 3758:2023); Woolmark washing symbols, how to wash wool, wool detergent and general wool care pages; GORE-TEX outerwear care; Family Handyman on fabric softener and towels. Live sources opened 2026-12-27; see references/background.md."
+  not-checked: "examples were not executed; mesh laundry bags for hooks/zippers, drum loading to two-thirds/hand-width, silk kept out of harsh soak, enzyme detergent leaving pinholes, softener clogging membrane pores, the cool-soak wool-safe conditioner tip for slightly shrunken wool (timing 15-20 min removed) was generalized without an opened source stating it; symbol decoding itself is covered in detail by the separate read-laundry-care-labels skill"
   resources: "references/background.md"
   tags: "household, laundry, clothing-care, symbols, textiles"
   example-task: "Decode the care tag on a new merino sweater and waterproof shell jacket so neither shrinks nor loses its coating in the wash."
@@ -16,14 +17,15 @@ metadata:
 - Not for commercial dry-cleaning solvent operations or removing specialist industrial chemical stains.
 
 ## Steps
-1. Read all five ISO symbol groups in order: washtub (temperature + bars: 0 = normal, 1 = gentle/synthetic, 2 = wool/delicate, hand = hand-wash, X = do not wash), triangle (bleach: empty = any, striped = non-chlorine/oxygen only, X = none), square (drying: circle inside = tumble dry with dots for heat, lines = flat/line/drip dry), iron (dots: ISO 3758:2023 specifies 1 = 120 °C, 2 = 160 °C, 3 = 210 °C; older garments/charts may still list 110 / 150 / 200 °C), and circle (professional dry/wet clean).
-2. Sort by BOTH color (whites, light colors, darks) AND fabric weight/delicacy (towels/jeans separate from delicate knits and lace, using mesh laundry bags for hooks/zippers/straps).
-3. Check the fabric composition line alongside symbols: wool/cashmere need wool detergent (no proteases/enzymes that dissolve protein fibers), silk stays out of harsh soak, and waterproof shells skip fabric softener (softener clogs breathable membranes and ruins DWR coatings).
-4. Close zippers, fasten hooks and turn dark denim and printed shirts inside out to curb fading and abrasion; treat fresh spots gently before washing and never overload the drum past roughly two-thirds/hand-width space on top.
-5. Dry delicate knits flat on a clean towel reshaped to original measurements (never hang wet wool), and snap-check pocket contents before starting the cycle.
+1. Find and read every item's care label before the first wash, including fibre content. Note the strictest limit in the load: maximum wash temperature, hand wash or do not wash, bleach restrictions, drying method and ironing. If a symbol is unclear, look it up in the GINETEX care-symbol guide (see the read-laundry-care-labels skill for symbol-by-symbol decoding). If the label says do not wash, do not wash it.
+2. Sort by BOTH color (keep dark and pale colours separate to avoid bleeding) AND fabric/programme (towels and jeans separate from wool and delicate knits), and set the programme and temperature to the most delicate item.
+3. Match detergent to the fabric: wool and cashmere need a mild, neutral wool detergent; avoid heavy-duty or "bio" detergents containing enzymes, and bleach, on wool. Waterproof shells such as GORE-TEX: use a small amount of liquid detergent and no powder detergent, fabric softener or chlorine bleach.
+4. Prepare garments: empty pockets, close zippers and fasten closures, and turn wool garments inside out; treat spots as the care label and detergent instructions allow.
+5. Dry as the label indicates: dry wool sweaters flat unless the label allows tumble drying, and dry wool away from direct sunlight or heat. Do not tumble dry items marked do not tumble dry, as this may cause shrinkage.
 
 ## Pitfalls
-- Washing merino wool with standard enzyme biological detergent: eats microscopic fibers and leaves pinholes over time.
-- Using fabric softener on towels (reduces absorbency) or Gore-Tex/outdoor jackets (clogs membrane pores).
+- Washing wool with heavy-duty or enzyme-containing "bio" detergent or bleach instead of a mild wool detergent.
+- Using fabric softener on towels (it can make them less absorbent) or on GORE-TEX/outdoor jackets (GORE-TEX advises against fabric softener, powder detergent and chlorine bleach).
+- Ignoring bars under the washtub: one bar means a milder cycle, two bars a very mild (e.g. wool) cycle.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
