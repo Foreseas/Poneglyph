@@ -16,5 +16,8 @@ Blanched, cooled, drained vegetables packed with headspace, sealed and labeled, 
 - NCHFP - Freezing Carrots: https://nchfp.uga.edu/how/freeze/vegetable/freezing-carrots/
 - NCHFP - Freezing Green Peas: https://nchfp.uga.edu/how/freeze/vegetable/freezing-green-peas/
 - NCHFP - Freezing Beans, Green, Snap, or Wax: https://nchfp.uga.edu/how/freeze/vegetable/freezing-beans-green-snap-or-wax/
+- NCHFP - Freezing Greens Including Spinach: https://nchfp.uga.edu/how/freeze/vegetable/freezing-greens-including-spinach/
+- NCHFP - Freezing Broccoli: https://nchfp.uga.edu/how/freeze/vegetable/freezing-broccoli/
+- NCHFP - Freezing Cauliflower: https://nchfp.uga.edu/how/freeze/vegetable/freezing-cauliflower/
 - NCHFP - Foods That Do Not Freeze Well: https://nchfp.uga.edu/how/freeze/freeze-general-information/foods-that-do-not-freeze-well
 - USDA FSIS - Freezing and Food Safety: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety
