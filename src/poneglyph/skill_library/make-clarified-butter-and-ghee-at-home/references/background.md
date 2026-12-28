@@ -1,15 +1,19 @@
-# Make clarified butter (Butterschmalz) and ghee at home: background
+# Make clarified butter and ghee at home: background
 
 ## Notes
-Removing water and milk solids raises the smoke point from ~175 °C (whole butter) to roughly **230–250 °C**. Anyone with a **milk allergy** should avoid homemade clarified butter and ghee because trace milk proteins remain.
+Smoke point: ATK gives ghee an ultrahigh smoke point of as much as 485 F, while whole butter smokes at 250 to 300 F. Spruce Eats says ordinary butter starts to smoke at around 350 F and clarified butter can be heated to at least 450 F. The sources differ on whole butter, so use the lower figure if you need a planning value.
+
+ATK says ghee contains no lactose. That does not make it safe for a milk allergy; milk is a major food allergen (FDA).
 
 ## Result format
-Clear, golden butterfat (~75–80 % yield by weight) stored dry in a sealed glass jar.
+Clear, golden butterfat, about 80 percent of the butter's weight (ATK), in a sealed jar.
 
 ## Failure cases
-- Cloudy or grainy appearance after cooling: normal **fat crystallization** often causes cloudiness as ghee solidifies; if residual water or milk solids also slipped through, keep refrigerated and use promptly.
-- Bitter, dark-brown taste: milk solids burned; discard rather than using for delicate dishes.
+- Burnt, bitter taste: the milk solids burned; watch ghee closely near the end (The Kitchn).
+- Rancid or cheesy smell: ATK says it is time to make a new batch.
 
 ## Sources
-- USDA FSIS Safe Food Handling & Dairy Storage Guidance (https://www.fsis.usda.gov/)
-- Harold McGee, On Food and Cooking — Clarified Butter and Ghee rendering process
+- America's Test Kitchen - How to Make Ghee: https://www.americastestkitchen.com/articles/8063-how-to-make-ghee
+- The Kitchn - How to Make Clarified Butter (and Ghee!): https://www.thekitchn.com/how-to-make-cla-163899
+- The Spruce Eats - How to Make Clarified Butter: https://www.thespruceeats.com/how-to-make-clarified-butter-995451
+- US FDA - Food Allergies: https://www.fda.gov/food/food-labeling-nutrition/food-allergies
