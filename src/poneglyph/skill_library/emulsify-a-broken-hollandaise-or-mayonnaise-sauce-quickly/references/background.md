@@ -1,15 +1,20 @@
 # Emulsify a broken hollandaise or mayonnaise sauce quickly: background
 
 ## Notes
-Emulsions break when there is too little water phase relative to dispersed fat droplets; adding a tablespoon of water restores the continuous phase.
+A broken emulsion is rebuilt by making a new emulsion and whisking the broken sauce into it (Serious Eats).
 
 ## Result format
-A smooth, glossy, ribbon-thick rescued hollandaise or mayonnaise with zero oil separation.
+A sauce that is emulsified again after the broken mixture is drizzled into a new base (Serious Eats).
 
 ## Failure cases
-- Hollandaise has hard scrambled egg bits: strain through a fine-mesh sieve first, then whisk the strained fat slowly into 1 pasteurized yolk + 1 tbsp warm water (counting cumulative time outside safe temperature).
-- Mayonnaise stays thin like soup: fat was added faster than droplets could shear—repeat with 1 pasteurized yolk in a dry bowl and drip the thin mix in slowly.
+- Hollandaise has bits in it: no opened page described straining scrambled bits. Use the Serious Eats rescue only if the sauce can still be whisked into a new emulsion.
+- Mayonnaise stays thin: America's Test Kitchen whisks the broken mixture slowly into 4 teaspoons of water, then processes briefly. Serious Eats also allows a yolk and acid as the new base.
 
 ## Sources
-- FDA — Assuring Safety of Eggs and Menu/Deli Items Made with Raw Shell Eggs: https://www.fda.gov/food/retail-food-industryregulatory-assistance-training/assuring-safety-eggs-and-menu-and-deli-items-made-raw-shell-eggs
-- Serious Eats — The Food Lab Guide to Hollandaise and Emulsions: https://www.seriouseats.com/foolproof-2-minute-hollandaise-recipe
+- Serious Eats - How to Fix a Broken Sauce or Vinaigrette: https://www.seriouseats.com/how-to-fix-a-broken-sauce
+- Serious Eats - Quick Immersion Blender Hollandaise Sauce: https://www.seriouseats.com/foolproof-2-minute-hollandaise-recipe
+- America's Test Kitchen - How to Fix Failed Mayo: https://www.americastestkitchen.com/how_tos/13363-how-to-fix-broken-mayo
+- US FDA - What You Need to Know About Egg Safety: https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety
+- US FDA - Dairy and Eggs (Food Safety for Moms-to-Be): https://www.fda.gov/food/people-risk-foodborne-illness/dairy-and-eggs-food-safety-moms-be
+- US FDA - Assuring the Safety of Eggs and Menu and Deli Items Made From Raw, Shell Eggs: https://www.fda.gov/food/retail-food-industryregulatory-assistance-training/assuring-safety-eggs-and-menu-and-deli-items-made-raw-shell-eggs
+- USDA FSIS - Leftovers and Food Safety: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
