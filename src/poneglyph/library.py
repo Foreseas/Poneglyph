@@ -52,6 +52,38 @@ def _weak_mcp_hit(matched: int, terms: int) -> bool:
     return matched * 4 <= terms
 
 
+def _distinctly_german(token: str, words) -> bool:
+    """A glossary German word whose translations do not include the word itself.
+
+    Loanwords listed on both sides of the glossary ("website", "design") stay
+    English. Homographs such as "bad" and "wand" count as German spellings.
+    """
+    from poneglyph.index_search import fold
+    folded = fold(token)
+    if folded not in words.german:
+        return False
+    return folded not in {fold(item) for item in words.translate(folded)}
+
+
+def _prefer_multilingual_for_german(terms, matches: list) -> bool:
+    """True when the English ranker answered a German query from a homograph alone.
+
+    skill_search keeps the English ranker for English queries. A two-word German
+    query such as a mold question plus "Bad" can leave a distinctly German word
+    unmatched; the English reading of the leftover homograph is then labelled
+    strong and hides the multilingual hits. If the query has a distinctly German
+    word and the first English hit missed a query word, use the multilingual
+    ranker instead.
+    """
+    from poneglyph.index import lexicon
+    if not matches or not terms:
+        return False
+    words = lexicon()
+    if not any(_distinctly_german(token, words) for token in terms):
+        return False
+    return len(matches[0].get("matched_terms") or []) < len(terms)
+
+
 _NO_MATCH_HINT = "No matching skill for this query; answer without one."
 _WEAK_MATCH_HINT = ("Only weak matches (match_quality \"weak\"); do not rely on them unless one clearly fits, "
                     "otherwise answer without a skill.")
@@ -417,7 +449,8 @@ class SkillCatalog:
                 gated = self._gated_hits(query, candidates, context or "")
                 if gated is not None and not gated and not self._variant_signal(matches, query, context or ""):
                     matches = []
-                elif all(match["low_confidence"] for match in matches):
+                elif (all(match["low_confidence"] for match in matches)
+                      or _prefer_multilingual_for_german(terms, matches)):
                     matches = self._matches_of(gated) or matches
             matches, notes = self._variants(matches, candidates, query, context or "")
         page = matches[offset:offset + limit]

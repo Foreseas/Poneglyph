@@ -49,6 +49,33 @@ class McpGermanSearchTests(unittest.TestCase):
             with self.subTest(query=query):
                 self.assertEqual(self.search(query)["skills"][0]["id"], expected)
 
+    def test_german_homograph_does_not_outrank_the_german_reading(self):
+        # "bad" and "wand" are German glossary words and also English words.
+        # With another German word the English reading must not win.
+        mold = {"diagnose-and-prevent-indoor-mold", "prepare-an-apartment-for-mold-free-ventilation"}
+        blocked = {
+            "configure-envoy-outlier-detection-for-bad-endpoints",
+            "design-dead-letter-and-poison-messages",
+            "design-shuffle-sharding-and-cells",
+            "maintain-household-coffee-and-espresso-machines",
+        }
+        for query in ("Schimmel Bad", "Schimmel Wand"):
+            with self.subTest(query=query):
+                found = self.search(query, limit=5)
+                self.assertTrue(found["skills"], query)
+                self.assertIn(found["skills"][0]["id"], mold)
+                for hit in found["skills"]:
+                    if hit["id"] in blocked:
+                        self.assertEqual(hit["match_quality"], "weak", hit["id"])
+
+    def test_english_homograph_queries_keep_their_reading(self):
+        gateway = self.search("bad gateway errors", limit=3)
+        self.assertEqual(gateway["skills"][0]["id"], "configure-envoy-outlier-detection-for-bad-endpoints")
+        self.assertEqual(gateway["skills"][0]["match_quality"], "strong")
+        wand = self.search("magic wand", limit=3)
+        self.assertEqual(wand["skills"], [])
+        self.assertFalse(wand["confident"])
+
     def test_german_query_with_a_tag_filter_and_paging(self):
         found = self.search("Merge Konflikte lösen", tags=["git"], limit=2)
         self.assertEqual(found["skills"][0]["id"], "resolve-git-merge-conflicts-safely")
