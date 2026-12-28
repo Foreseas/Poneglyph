@@ -1,30 +1,30 @@
 ---
 name: poach-eggs-and-fish-gently-without-overcooking
-description: "use this when poaching eggs for silky whites and runny yolks or poaching delicate fish fillets (salmon, cod, trout) in court-bouillon so proteins stay tender instead of rubbery and dry. Not for deep-poaching whole poultry or sous-vide bags."
+description: "use this when poaching eggs or poaching fish fillets in a gentle liquid so the food is not boiled hard. Not for deep-poaching whole poultry or sous-vide bags."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "Serious Eats Easy Poached Eggs, print page; The Spruce Eats poached fish; FoodSafety.gov safe minimum internal temperature chart; FDA egg safety; FDA Dairy and Eggs for Moms-to-Be; BfR foodborne infections in private households. Live sources opened 2026-12-28; see references/background.md."
+  not-checked: "examples were not executed; the cited BfR PDF returned 404 and was replaced by the current BfR page; 75-82 C for both foods, vinegar amount, 15-second straining, 1 percent salt, 10-minute court-bouillon simmer, 6-10 minutes, 2.5 cm timing, 8 cm depth and week-old eggs were not stated by the opened pages and were removed; egg and fish poaching temperatures differ between Serious Eats and Spruce Eats, both stated"
   resources: "references/background.md"
   tags: "kitchen, cooking, poaching, eggs, fish, food-safety"
-  example-task: "Your poached eggs turn wispy and tough while poached salmon dries out; control liquid temperature, freshness, and safe doneness."
+  example-task: "Poach eggs and salmon without boiling the liquid, and say when the result is safe for guests who should not eat runny eggs."
 ---
 # Poach eggs and fish fillets gently without overcooking
 
 ## When to use / not
-- Use for gentle moist-heat cooking of eggs and boneless fish fillets.
-- For soft/runny poached yolks, use **pasteurized shell eggs**; for pregnant people, young children, older adults, or immunocompromised diners, cook eggs until **both white and yolk are completely firm** (or use pasteurized egg products) and thoroughly cook fish.
+- Use for poaching eggs or fish fillets in liquid that is hot but not boiling hard.
+- Not for serving soft or runny yolks to people who should avoid lightly cooked eggs, unless pasteurized shell eggs or pasteurized egg products are used. Cook eggs until the yolk and white are firm (FDA). For pregnancy, FDA advises pasteurized eggs or egg products when a dish would otherwise contain raw or lightly cooked egg. FDA lists children, older adults, pregnant women and people with weakened immune systems as at greater risk of severe Salmonella illness. BfR: children, sick people and the elderly should eat eggs only when white and yolk are solid.
 
 ## Steps
-1. Control the **liquid temperature strictly**: keep poaching liquid at **75–82 °C** (barely shimmering, tiny bubbles clinging to the pot bottom—**never a rolling boil**, which shreds egg whites and toughens fish proteins).
-2. **For poached eggs:** use fresh **pasteurized shell eggs** if serving soft yolks; crack each egg into a **fine-mesh sieve** for 15 seconds to drain off watery loose albumin, then slip into a small ramekin.
-3. Add 1 tbsp white vinegar per liter of simmering water (helps whites set cleanly; avoid salt in egg water), gently slide the egg from the ramekin just below the surface (no violent whirlpool needed), and poach **3–4 minutes** until whites are fully opaque and set; lift with a slotted spoon onto a paper towel.
-4. **For poached fish fillets:** prepare an aromatic **court-bouillon** (water, splash of dry white wine or lemon, bay leaf, peppercorns, leek/celery, 1 % salt by weight) and simmer 10 minutes first to infuse, then lower heat to **75–80 °C**.
-5. Submerge even-thickness boneless fillets completely in the gentle liquid and poach **6–10 minutes** depending on thickness (~2.5 cm fillet takes ~8 min).
-6. Verify fish doneness with a thermometer: per the **US FoodSafety.gov / USDA chart**, cook fish to **63 °C (145 °F)** at the thickest part (flesh opaque and flaking easily); separately, **Germany's BfR** gives a general household pathogen-reduction guideline of **≥70 °C for at least 2 minutes** (important for vulnerable diners).
+1. **Poached eggs, liquid temperature:** bring water to a simmer, then reduce the heat until it is barely quivering, 180 to 190 F (82 to 88 C) (Serious Eats). Do not use a hard boil.
+2. **Strain loose white if you use that method:** break the egg into a small bowl, tip it into a fine-mesh strainer, and swirl so excess loose white drops through. Tip the egg into the water. Cook until the whites are fully set but yolks are still soft, about 4 minutes (Serious Eats). Soft yolks are lightly cooked eggs.
+3. **Poached fish fillets:** heat court bouillon to a simmer. When the liquid reaches 160 F, gently add the fish. The liquid should cover the fish. Do not let it boil; keep it between 160 F and 180 F, with very few bubbles (Spruce Eats). After about five minutes, depending on size, the fish should be done.
+4. **Check fish doneness:** fish is done at 145 F (63 C), or when the flesh is no longer translucent and separates easily with a fork (FoodSafety.gov). BfR gives a general household guideline of at least 70 C for two minutes at all parts of the food. These are different guidelines; for vulnerable diners, BfR says raw fish should not be eaten unless thoroughly heated, and gives the 70 C for two minutes heating advice.
+5. **Eggs for later:** Serious Eats describes transferring poached eggs to cold water and refrigerating them for up to 2 days, then warming them in hot water for 2 minutes. That warming time is not a safety temperature. FDA: cooked eggs refrigerated for serving later should be thoroughly reheated to 165 F before serving, and cooked eggs should not be left out of the refrigerator for more than 2 hours, or 1 hour above 90 F. Soft yolks remain lightly cooked eggs and are not suitable for people who should avoid lightly cooked eggs.
 
 ## Pitfalls
-- Boiling the poaching liquid—causes tough, chalky white albumin exudate on salmon and ragged egg-white strands.
-- Using week-old eggs without straining loose whites, leaving cloudy cobwebs in the pot.
+- Boiling the liquid. Spruce Eats: do not let the fish-poaching liquid boil. Serious Eats: keep egg water barely quivering.
+- Serving soft yolks to people at higher risk. FDA: cook eggs until yolk and white are firm.
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
