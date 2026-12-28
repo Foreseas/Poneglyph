@@ -1,29 +1,32 @@
 ---
 name: fold-pleated-dumplings-and-gyoza-so-seams-stay-sealed
-description: "use this when wrapping round wheat-flour dumpling or gyoza wrappers so crescent pleats sit flat, expel trapped air, and stay tightly sealed during pan-frying, steaming, or boiling without bursting. Not for fragile rice-paper spring rolls."
+description: "use this when wrapping round dumpling or gyoza wrappers with pleats so the seam closes and trapped air is squeezed out. Not for rice-paper rolls."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "Serious Eats The Best Gyoza (Japanese Pork and Cabbage Dumplings); FoodSafety.gov safe minimum internal temperature chart. Live sources opened 2026-12-28; see references/background.md."
+  not-checked: "examples were not executed; salting cabbage for 10 minutes, a damp towel over wrappers, a 1.2 cm border, wetting only one half of the rim, 4-6 pleats, cornstarch on the tray, oil on the seam, and potato starch were not stated by the opened page and were removed or replaced"
   resources: "references/background.md"
   tags: "kitchen, dumplings, cooking, asian-cooking, technique"
-  example-task: "Fill and pleat 40 pork-and-cabbage gyoza cleanly with wet-edge sealing and air-free crescent bases ready for crispy pan-steaming."
+  example-task: "Fill and pleat pork-and-cabbage gyoza so the seams close and air is pressed out."
 ---
 # Fold pleated dumplings and gyoza so seams stay sealed
 
 ## When to use / not
-- Use with store-bought or homemade round wheat gyoza, jiaozi, or potsticker wrappers filled with savory meat or vegetable fillings.
-- Not for overly watery raw-cabbage fillings (salt and squeeze excess moisture from cabbage/zucchini first, or liquid breaks the seam seal).
+- Use with round dumpling wrappers and a filling that is not too wet (Serious Eats).
+- Not for a watery cabbage filling. Salt the cabbage and squeeze out excess moisture first (Serious Eats).
 
 ## Steps
-1. **Squeeze excess water out of vegetable fillings and chill the mix:** salt shredded cabbage/chives for 10 minutes and wring dry in a clean towel before mixing; keep raw meat fillings chilled (<=4 C) and avoid getting greasy filling onto the wrapper rim.
-2. **Keep unused wrappers covered under a slightly damp towel:** thin wheat wrappers dry out and crack within minutes in open air.
-3. **Dose 1 level tablespoon of filling dead-center and wet ONE half of the rim:** place filling in the center leaving at least 1.2 cm bare border, and run a wet fingertip lightly along the top half-moon edge (not soaking wet, which makes dough slippery).
-4. **Pinch the center, then make 4–6 small pleats facing the center while pressing out air:** fold the wrapper in half and pinch only the top center, then use your thumb and index finger to tuck 2–3 small pleats on the right front lip toward the center (pressing flat against the smooth back lip), repeat on the left side, and press the entire seam firmly closed to expel air pockets.
-5. **Set upright on a lightly cornstarch-dusted tray and cook to safe core temp:** tap each dumpling gently upright to flatten its crescent base; cook fresh or frozen (pan-steam, boil, or steam) until raw pork/poultry fillings reach at least **71 C (160 F) for pork / 74 C (165 F) for poultry** per USDA FSIS.
+1. **Remove excess water from cabbage:** salt the cabbage and let it rest for about 15 minutes, then wring it in a clean kitchen towel until as much liquid as possible is gone (Serious Eats).
+2. **Keep unused wrappers covered** in plastic wrap so they stay moist. If wrappers were frozen, thaw them fully (Serious Eats).
+3. **Spread the filling into a disk, not a ball in the center.** A centered ball squeezes filling out around the edges and ruins the seal. Use about 2 teaspoons to 1 tablespoon. Lightly moisten the edge with a wet fingertip, and do not let the edge get too wet (Serious Eats).
+4. **Pleat so the pleats face the center, and squeeze out air.** One simpler method seals the center, then pleats the front edge toward the center from the center to one corner, then repeats on the other side until the dumpling is sealed, squeezing out air (Serious Eats).
+5. **Set finished dumplings on a parchment-lined baking sheet.** Cook fresh, or freeze: freeze on the tray until solid, at least 30 minutes, then transfer to a zipper-lock freezer bag for up to 2 months. They can be cooked from frozen (Serious Eats).
+6. **Cook fillings to a safe temperature.** Ground pork: 160 F (71 C). Poultry, including ground poultry: 165 F (74 C) (FoodSafety.gov). Check with a food thermometer rather than by time alone.
 
 ## Pitfalls
-- Overstuffing wrappers so greasy filling smears onto the seam—oil prevents flour starch from gluing shut, causing burst dumplings.
-- Trapping an air bubble inside the dumpling, which expands like a balloon in boiling water and splits the seam open.
+- Placing the filling as a ball in the center, which pushes filling onto the edge and ruins the seal (Serious Eats).
+- Letting the wrapper edge get too wet (Serious Eats).
+- Leaving excess air inside instead of squeezing it out while sealing (Serious Eats).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).

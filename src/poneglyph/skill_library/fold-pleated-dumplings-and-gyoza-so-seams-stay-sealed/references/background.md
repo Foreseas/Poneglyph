@@ -1,15 +1,15 @@
 # Fold pleated dumplings and gyoza so seams stay sealed: background
 
 ## Notes
-Freeze extra pleated dumplings spaced apart on a parchment-lined baking sheet until solid, then transfer to a freezer bag; when cooking from frozen, verify doneness with an instant-read thermometer in the thickest dumpling center (71 °C / 160 °F for ground pork/beef, or 74 °C / 165 °F if the filling includes any poultry) rather than relying on fixed extra minutes.
+Serious Eats: freeze dumplings on the baking sheet uncovered until fully frozen, about half an hour, then transfer them to a zipper-lock freezer bag, squeezing out air, for up to two months. Cook from frozen if desired. When cooking from frozen, check the center with a food thermometer: 160 F (71 C) for ground pork, 165 F (74 C) if the filling includes poultry.
 
 ## Result format
-Uniform, air-free, flat-bottomed pleated dumplings whose seams stay intact through boiling, steaming, or pan-frying.
+Pleated dumplings with a closed seam and air pressed out, cooked until the filling reaches the safe temperature for the meat used.
 
 ## Failure cases
-- Store-bought wrappers tear when folded: wrappers are stale/dry—lightly mist edges with water or switch to fresher thicker wrappers for boiling.
-- Dumplings stick to the tray before cooking: dust the tray generously with cornstarch or potato starch (better than wheat flour, which turns pasty).
+- Filling leaks at the seam: the filling was a ball in the center, or the edge was too wet (Serious Eats).
+- Wrappers dry out: keep the unused stack covered in plastic wrap (Serious Eats).
 
 ## Sources
-- Serious Eats: How to Fold Gyoza and Potsticker Dumplings (https://www.seriouseats.com/the-best-japanese-pork-and-cabbage-dumplings-gyoza-recipe)
-- FoodSafety.gov: Safe Minimum Internal Temperatures Chart (https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- Serious Eats: The Best Gyoza (Japanese Pork and Cabbage Dumplings): https://www.seriouseats.com/the-best-japanese-pork-and-cabbage-dumplings-gyoza-recipe
+- FoodSafety.gov: Safe Minimum Internal Temperatures Chart: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
