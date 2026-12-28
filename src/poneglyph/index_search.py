@@ -1054,7 +1054,6 @@ class IndexRanker:
             if not term.filler and term_stem not in generic and term_stem not in seen_specific:
                 seen_specific.add(term_stem)
                 specific_terms.append(term)
-        foreign = sum(1 for t in specific_terms if self._is_foreign(t, generic))
         term_alts = [
             (term, [(alt, self._idf_for(alt.stem), self._meta_hits_for_stem(alt.stem), self._body_hits_for_stem(alt.stem))
                     for alt in term.alts])
@@ -1128,7 +1127,7 @@ class IndexRanker:
             hits = [h for h in hits if h[6] or h[1] >= best_score * BODY_ONLY_CUTOFF]
         hits.sort(key=lambda h: (-h[2], -h[3], -h[1], h[4], h[0]))
         ranked = [{"key": key, "score": rounded, "matched_terms": matched,
-                   "specific_hits": specific, "specific_terms": len(specific_terms), "foreign_terms": foreign,
+                   "specific_hits": specific, "specific_terms": len(specific_terms),
                    "exact": named, **extra}
                   for key, _, rounded, _, _, matched, _, specific, named, extra in hits]
         for hit in ranked:

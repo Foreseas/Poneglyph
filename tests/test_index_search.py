@@ -187,6 +187,15 @@ class Ranking(unittest.TestCase):
                               entry("w/other", description="cheap gate cheap gate", tags=["cheap", "gate"])])
         self.assertEqual(ranker.rank("cheap-gate")[0]["key"], "w/cheap-gate")
 
+    def test_ranked_hits_omit_unused_foreign_terms(self):
+        ranker = IndexRanker([entry("lib/descale-kettle", description="Descale a kettle.")])
+        hits = ranker.rank("descale kettle")
+        self.assertTrue(hits)
+        for hit in hits:
+            self.assertNotIn("foreign_terms", hit)
+            self.assertIn("specific_hits", hit)
+            self.assertIn("specific_terms", hit)
+
 
 CLASSIC = """---
 name: classic-style
