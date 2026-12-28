@@ -3930,15 +3930,45 @@ def _toml10_decode_basic_string_content(body: str) -> tuple[str | None, str | No
     return "".join(chars), None
 
 
+def _toml10_malformed_command_value() -> str:
+    return "malformed TOML: invalid command value"
+
+
+def _toml10_quoted_string_end(raw: str) -> tuple[int | None, str | None]:
+    """Return the index after a quoted TOML string that starts at raw[0]."""
+    quote = raw[0]
+    index = 1
+    if quote == "'":
+        while index < len(raw):
+            if raw[index] == "'":
+                return index + 1, None
+            index += 1
+        return None, _toml10_malformed_command_value()
+    while index < len(raw):
+        char = raw[index]
+        if char == "\\":
+            if index + 1 >= len(raw):
+                return None, _toml10_malformed_escape()
+            index += 2
+            continue
+        if char == '"':
+            return index + 1, None
+        index += 1
+    return None, _toml10_malformed_command_value()
+
+
 def _toml10_parse_quoted_command_value(raw: str) -> tuple[str | None, str | None]:
     raw = raw.strip()
-    if len(raw) < 2:
+    if not raw or raw[0] not in ("'", '"'):
         return None, None
-    if raw[0] == '"' and raw[-1] == '"':
-        return _toml10_decode_basic_string_content(raw[1:-1])
-    if raw[0] == "'" and raw[-1] == "'":
-        return raw[1:-1], None
-    return None, None
+    end, scan_err = _toml10_quoted_string_end(raw)
+    if scan_err is not None:
+        return None, scan_err
+    if end is None or raw[end:].strip():
+        return None, _toml10_malformed_command_value()
+    if raw[0] == '"':
+        return _toml10_decode_basic_string_content(raw[1 : end - 1])
+    return raw[1 : end - 1], None
 
 
 def _toml10_unclosed_table_header_error(
@@ -4115,7 +4145,8 @@ def _toml10_scan_line(
                 if parse_err is not None:
                     return depth, multiline, parse_err, section, command_assignment
                 if parsed is not None:
-                    command_assignment = parsed
+                    stripped = parsed.strip()
+                    command_assignment = stripped or None
                 elif not value.strip():
                     command_assignment = None
     return depth, multiline, None, section, command_assignment
@@ -4142,6 +4173,8 @@ def _parse_codex_toml_command_fallback(text: str) -> tuple[bool, str | None, str
         if command_assignment is not _TOML10_NO_COMMAND:
             command = command_assignment  # type: ignore[assignment]
     if found:
+        if isinstance(command, str):
+            command = command.strip() or None
         return True, command, None
     return False, None, None
 
