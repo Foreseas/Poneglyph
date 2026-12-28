@@ -1,17 +1,17 @@
 # Render duck or bacon fat cleanly for cooking: background
 
 ## Notes
-Fully rendered, strained, moisture-free animal fats have very low water activity, but USDA food-safety guidance still recommends refrigerated or frozen storage in clean airtight containers and discarding if any rancid odor or mold appears.
+Spruce Eats says impurities can spoil duck fat during storage, so strain it before storing. Daring Gourmet says pure fat goes rancid rather than growing mold; mold means meat bits or sediment remain, or water was not driven off.
 
 ## Result format
-Clear, pale-golden strained fat sealed in a dated glass jar stored in the fridge or freezer, plus crisp drained cracklings.
+Strained fat in a clean jar, stored in the refrigerator or freezer, plus cracklings.
 
 ## Failure cases
-- Fat turns cloudy with a layer of jelly at the bottom after chilling—that is trapped meat stock/water; gently re-melt, chill upright, lift off the solid fat puck, and scrape away the bottom jelly layer.
-- Fat smells acrid or tastes bitter—it was overheated past its smoke point; discard rather than using for cooking.
-- Strain slows to a crawl through a paper coffee filter—pre-strain through a metal mesh sieve first while the fat is still warm (~60 °C).
+- Mold on the fat: it was not rendered long enough and/or not strained properly (Daring Gourmet).
+- Fat turns rancid: remaining water (Spruce Eats), or long storage of cured fat such as bacon (NCHFP).
 
 ## Sources
-- USDA FSIS — FoodKeeper App (Animal Fats & Cold Storage Guidance): https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/foodkeeper-app
-- Serious Eats — How to Render Duck Fat Cleanly: https://www.seriouseats.com/how-to-render-duck-fat
-- Serious Eats — How to Render Pure White Lard at Home: https://www.seriouseats.com/how-to-render-lard
+- The Spruce Eats - How to Render Duck Fat: https://www.thespruceeats.com/how-to-render-duck-fat-4771802
+- The Daring Gourmet - How to Make Lard: https://www.daringgourmet.com/how-to-render-lard/
+- Real Simple - What happens when you pour grease down the drain: https://www.realsimple.com/what-really-happens-when-you-pour-grease-down-the-drain-11936751
+- National Center for Home Food Preservation - Freezing Bacon: https://nchfp.uga.edu/how/freeze/meat-and-poultry-products/freezing-bacon/
