@@ -5,8 +5,10 @@ from __future__ import annotations
 import io
 import json
 import os
+import random
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
@@ -337,6 +339,50 @@ _CODEX_TOML_FIXTURES: tuple[tuple[str, tuple[bool, str | None, str | None]], ...
         '[mcp_servers.poneglyph]\ncommand = "\\U00110000"\n',
         (False, None, "malformed TOML: invalid escape sequence"),
     ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = " x"\n',
+        (True, "x", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "x "\n',
+        (True, "x", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = ' x '\n",
+        (True, "x", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = ""\n',
+        (True, None, None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "  "\n',
+        (True, None, None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = ''\n",
+        (True, None, None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "a" "b"\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = 'x'x\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = ''x'\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = "a" # comment\n',
+        (True, "a", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = 'a' # comment\n",
+        (True, "a", None),
+    ),
 )
 
 
@@ -386,6 +432,106 @@ class CodexTomlFallbackParserTests(unittest.TestCase):
                     continue
                 self.assertEqual(fallback_result, tomllib_result)
                 self.assertEqual(fallback_result, expected)
+
+    def parse_fallback_direct(self, text: str):
+        return setup_config._parse_codex_toml_command_fallback(text)
+
+    def _assert_fallback_matches_tomllib(
+        self,
+        text: str,
+        expected: tuple[bool, str | None, str | None],
+    ) -> None:
+        fallback_result = self.parse_fallback_direct(text)
+        _assert_codex_toml_result(self, fallback_result, expected)
+        try:
+            import tomllib  # noqa: F401
+        except ModuleNotFoundError:
+            return
+        tomllib_result = setup_config._parse_codex_toml_command(text)
+        _assert_codex_toml_result(self, tomllib_result, expected)
+        self.assertEqual(fallback_result[0], tomllib_result[0])
+        self.assertEqual(fallback_result[1], tomllib_result[1])
+        self.assertEqual(fallback_result[2] is None, tomllib_result[2] is None)
+        if fallback_result[2] is not None:
+            self.assertTrue(fallback_result[2])
+
+    def test_fallback_strips_surrounding_command_whitespace(self) -> None:
+        self._assert_fallback_matches_tomllib(
+            '[mcp_servers.poneglyph]\ncommand = " x"\n',
+            (True, "x", None),
+        )
+        leftover = self.parse_fallback_direct('[mcp_servers.poneglyph]\ncommand = " x"\n')
+        self.assertNotEqual(leftover[1], " x")
+
+    def test_fallback_treats_empty_command_as_missing(self) -> None:
+        self._assert_fallback_matches_tomllib(
+            '[mcp_servers.poneglyph]\ncommand = ""\n',
+            (True, None, None),
+        )
+        empty = self.parse_fallback_direct('[mcp_servers.poneglyph]\ncommand = ""\n')
+        self.assertIsNone(empty[1])
+        self._assert_fallback_matches_tomllib(
+            '[mcp_servers.poneglyph]\ncommand = "  "\n',
+            (True, None, None),
+        )
+        blank = self.parse_fallback_direct('[mcp_servers.poneglyph]\ncommand = "  "\n')
+        self.assertIsNone(blank[1])
+
+    def test_fallback_rejects_trailing_garbage_after_command(self) -> None:
+        for text in (
+            '[mcp_servers.poneglyph]\ncommand = "a" "b"\n',
+            "[mcp_servers.poneglyph]\ncommand = 'x'x\n",
+            "[mcp_servers.poneglyph]\ncommand = ''x'\n",
+        ):
+            with self.subTest(text=text):
+                fallback_result = self.parse_fallback_direct(text)
+                self.assertEqual(fallback_result[0], False)
+                self.assertIsNone(fallback_result[1])
+                self.assertIsNotNone(fallback_result[2])
+                self.assertTrue(fallback_result[2])
+                self._assert_fallback_matches_tomllib(
+                    text,
+                    (False, None, "malformed TOML: invalid command value"),
+                )
+
+    def test_fallback_accepts_trailing_comment_after_command(self) -> None:
+        self._assert_fallback_matches_tomllib(
+            '[mcp_servers.poneglyph]\ncommand = "a" # comment\n',
+            (True, "a", None),
+        )
+
+    def test_fallback_differential_against_tomllib(self) -> None:
+        try:
+            import tomllib  # noqa: F401
+        except ModuleNotFoundError:
+            self.skipTest("tomllib not available")
+        started = time.monotonic()
+        rng = random.Random(20261228)
+        alphabet = "abcdefghijklmnopqrstuvwxyz0123456789/_-"
+        for index in range(120):
+            body = "".join(rng.choice(alphabet) for _ in range(rng.randint(0, 12)))
+            pad_left = " " * rng.randint(0, 2)
+            pad_right = " " * rng.randint(0, 2)
+            quote = '"' if rng.random() < 0.5 else "'"
+            value = f"{quote}{pad_left}{body}{pad_right}{quote}"
+            suffix = ""
+            kind = rng.randrange(4)
+            if kind == 1:
+                suffix = " # comment"
+            elif kind == 2:
+                suffix = ' "extra"' if quote == '"' else " extra"
+            elif kind == 3 and body:
+                suffix = "x"
+            text = f"[mcp_servers.poneglyph]\ncommand = {value}{suffix}\n"
+            with self.subTest(index=index, text=text):
+                fallback_result = self.parse_fallback_direct(text)
+                tomllib_result = setup_config._parse_codex_toml_command(text)
+                self.assertEqual(fallback_result[0], tomllib_result[0])
+                self.assertEqual(fallback_result[1], tomllib_result[1])
+                self.assertEqual(fallback_result[2] is None, tomllib_result[2] is None)
+                if fallback_result[2] is not None:
+                    self.assertTrue(fallback_result[2])
+        self.assertLess(time.monotonic() - started, 2.0)
 
 
 if __name__ == "__main__":
