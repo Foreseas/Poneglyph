@@ -1,15 +1,20 @@
 # Blanch and ice-shock vegetables before freezing: background
 
 ## Notes
-Blanching inactivates peroxidase and catalase enzymes that cause off-flavors, color loss, and texture breakdown even at −18 °C. Steaming takes ~1.5× longer than water blanching.
+Blanching slows or stops enzymes that cause loss of flavor, color and texture. It also helps remove dirt and microorganisms, brightens color, and slows vitamin loss (NCHFP). FSIS: most vegetables that freeze well are low acid and need brief partial cooking, called blanching, then rapid chilling before freezing.
 
 ## Result format
-Individually quick-frozen (IQF), bright-colored vegetables sealed airtight with date and contents labeled.
+Blanched, cooled, drained vegetables packed with headspace, sealed and labeled, frozen at 0 F or below.
 
 ## Failure cases
-- Vegetables clumped into a solid ice brick: they were packed wet without tray flash-freezing; dry thoroughly next batch.
-- Ice bath warmed up during multiple batches: replenish ice between batches so chilling stays rapid.
+- Vegetables clump from ice: they were packed with extra moisture; drain thoroughly (NCHFP).
+- Cooling water warms up: change it frequently or use cold running water or ice water (NCHFP).
 
 ## Sources
-- National Center for Home Food Preservation (NCHFP), Freezing Carrots & Freezing Green Peas (https://nchfp.uga.edu/how/freeze/vegetable/freezing-carrots/ ; https://nchfp.uga.edu/how/freeze/vegetable/freezing-green-peas/)
-- Bundeszentrum für Ernährung (BZfE), Gemüse richtig blanchieren und einfrieren (https://www.bzfe.de/)
+- NCHFP - Blanching Vegetables: https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-vegetables
+- NCHFP - Blanching Times: https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-times
+- NCHFP - Freezing Carrots: https://nchfp.uga.edu/how/freeze/vegetable/freezing-carrots/
+- NCHFP - Freezing Green Peas: https://nchfp.uga.edu/how/freeze/vegetable/freezing-green-peas/
+- NCHFP - Freezing Beans, Green, Snap, or Wax: https://nchfp.uga.edu/how/freeze/vegetable/freezing-beans-green-snap-or-wax/
+- NCHFP - Foods That Do Not Freeze Well: https://nchfp.uga.edu/how/freeze/freeze-general-information/foods-that-do-not-freeze-well
+- USDA FSIS - Freezing and Food Safety: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety
