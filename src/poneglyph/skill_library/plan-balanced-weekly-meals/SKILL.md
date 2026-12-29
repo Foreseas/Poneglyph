@@ -1,29 +1,37 @@
 ---
 name: plan-balanced-weekly-meals
-description: "use this when planning a week's everyday meals for a person or household to save time, money and food waste: auditing fridge and pantry first, picking 4–5 simple meals with overlapping ingredients, planning leftovers and quick backup nights, building an aisle-grouped grocery list and doing light prep. Not for medical or therapeutic diets."
+description: "use this when planning a week's everyday meals for a person or household to save time, money and food waste: checking allergies, auditing fridge and pantry first, picking simple meals with overlapping ingredients, planning leftovers safely and quick backup nights, building a grocery list and doing light prep. Not for medical or therapeutic diets."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "Harvard Healthy Eating Plate; FDA food waste tips; NHS trust budget-eating guidance; USDA FSIS leftovers; CDC food poisoning prevention; European Commission allergens; NHS pregnancy diet. Sources opened 2026-12-29; see references/background.md."
+  not-checked: "examples were not executed; the weekly calendar, grouped grocery lists, rotating saved plans and modular meals are general planning suggestions"
   resources: "references/background.md"
   tags: "health, meal-planning, groceries, food-waste, household, nutrition"
   example-task: "Plan five weekday dinners for two adults with overlapping vegetables and a single grouped grocery list."
 ---
 # Plan balanced weekly meals
 
+## When to use / not
+- Use for planning everyday meals and a grocery list for a person or household.
+- Not for medical or therapeutic diets; see the failure cases in references/background.md.
+
 ## Steps
-1. **Audit first** (5 min): check fridge, freezer and pantry for items that need using soon; build the first 1–2 meals around them.
-2. **Check the week's calendar**: mark busy nights (need 15-min meals or leftovers), eating-out nights and guests.
-3. **Pick 4–5 core dinners** (not 7 unique recipes — leave 1–2 nights for leftovers or flexible pantry meals):
-   - aim for a balanced plate per public guidelines (vegetables/fruit, whole grains/starch, protein source, healthy fats);
-   - overlap perishable ingredients across two meals (e.g. half a cabbage in stir-fry Monday and slaw Wednesday).
-4. **Keep 2–3 quick backup meals** in the pantry/freezer (pasta + pesto + frozen veg, eggs + toast, lentil soup) for exhausted evenings so takeout is not the default.
-5. **Write one grocery list** checked against pantry staples and grouped by store section (produce, chilled/dairy, dry goods, frozen, household) to cut shopping time and impulse buys.
-6. **Optional 30-min prep**: wash greens, chop sturdy veg or cook one grain/protein batch ahead.
-7. **Save winning weeks** in a rotating list of 3–4 favourite weekly plans.
+1. **Ask about allergies and special diets**: before planning, check everyone's food allergies and medical dietary needs. Check ingredient lists and precautionary "may contain" warnings for allergens (European Commission). Businesses may use such warnings where there is a risk of unintentional presence of allergens; always read the ingredient list as well (European Commission).
+2. **Audit first**: check the fridge, freezer and pantry, and note what needs to be used soon. Keep a designated fridge space for food that will go bad within a few days, and plan the first meals around those items (FDA).
+3. **Check the week's calendar**: mark busy nights (easier meals or leftovers), eating-out nights and guests.
+4. **Choose a few core dinners** and leave some nights for leftovers or flexible pantry meals:
+   - build balanced meals from vegetables and fruit, whole grains, and protein such as fish, poultry, beans and nuts, with healthy vegetable oils in moderation. Harvard's Healthy Eating Plate suggests half the plate as vegetables and fruit, a quarter whole grains and a quarter protein (Harvard);
+   - reuse perishable ingredients across meals, making sure the later meal falls within safe storage times.
+5. **Keep quick backup meals** in the pantry or freezer, such as frozen vegetables, canned beans or lentils, or soup frozen in advance (NHS Cumbria, Northumberland, Tyne and Wear).
+6. **Write one grocery list**: compare it with what is already at home and stick to it in the store (FDA). Optionally group it by store section.
+7. **Optional advance prep**: wash fresh fruit and vegetables under running water, refrigerate cut vegetables, and refrigerate or freeze cooked food promptly (CDC, FDA).
+8. **Store and reheat safely**: refrigerate leftovers at 40°F (approximately 4°C) or below within 2 hours, or within 1 hour if the temperature is above 90°F (32°C). Discard perishable food left out longer. Divide large amounts into shallow covered containers. Keep refrigerated leftovers for 3 to 4 days; freeze portions for later in the week instead. Thaw frozen food in the refrigerator, in cold water or in the microwave, never on the counter (CDC). Reheat leftovers to 165°F (74°C) (USDA FSIS).
+9. **Reuse successful plans**: optionally keep a list of weekly plans that worked.
 
 ## Pitfalls
-- Planning 7 ambitious new recipes in one week leads to burnout and spoiled produce.
-- Shopping hungry without checking what is already at home.
+- Planning more meals or buying more food than will be used, especially bulk items with a limited shelf life (FDA).
+- Shopping without checking what is already at home (FDA).
+- Keeping raw meat, poultry, seafood and eggs next to ready-to-eat food during advance prep; use separate cutting boards (CDC).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
