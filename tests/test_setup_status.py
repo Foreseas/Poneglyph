@@ -386,6 +386,84 @@ _CODEX_TOML_FIXTURES: tuple[tuple[str, tuple[bool, str | None, str | None]], ...
 )
 
 
+_CODEX_TOML_FALLBACK_COMMAND_FIXTURES: tuple[
+    tuple[str, tuple[bool, str | None, str | None]], ...
+] = (
+    (
+        "[mcp_servers.poneglyph]\ncommand = bare\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """poneglyph"""\n',
+        (True, "poneglyph", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''poneglyph'''\n",
+        (True, "poneglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """\nponeglyph\n"""\n',
+        (True, "poneglyph", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''\nponeglyph\n'''\n",
+        (True, "poneglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """\nponeglyph"""\n',
+        (True, "poneglyph", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''\nponeglyph'''\n",
+        (True, "poneglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """pone\\tglyph"""\n',
+        (True, "pone\tglyph", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''pone\\tglyph'''\n",
+        (True, "pone\\tglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """pone\\\nglyph"""\n',
+        (True, "poneglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """poneglyph\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''poneglyph\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """\nponeglyph\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''\nponeglyph\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """poneglyph""" extra\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''poneglyph''' extra\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """\nponeglyph\n""" extra\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''\nponeglyph\n''' extra\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+)
+
+
 def _assert_codex_toml_result(
     testcase: unittest.TestCase,
     result: tuple[bool, str | None, str | None],
@@ -499,6 +577,23 @@ class CodexTomlFallbackParserTests(unittest.TestCase):
             '[mcp_servers.poneglyph]\ncommand = "a" # comment\n',
             (True, "a", None),
         )
+
+    def test_fallback_multiline_and_bare_command_fixtures(self) -> None:
+        for index, (text, expected) in enumerate(_CODEX_TOML_FALLBACK_COMMAND_FIXTURES):
+            with self.subTest(index=index, text=text):
+                fallback_result = self.parse_fallback_direct(text)
+                _assert_codex_toml_result(self, fallback_result, expected)
+                try:
+                    import tomllib  # noqa: F401
+                except ModuleNotFoundError:
+                    continue
+                tomllib_result = setup_config._parse_codex_toml_command(text)
+                _assert_codex_toml_result(self, tomllib_result, expected)
+                self.assertEqual(fallback_result[0], tomllib_result[0])
+                self.assertEqual(fallback_result[1], tomllib_result[1])
+                self.assertEqual(fallback_result[2] is None, tomllib_result[2] is None)
+                if fallback_result[2] is not None:
+                    self.assertTrue(fallback_result[2].startswith("malformed TOML: "))
 
     def test_fallback_differential_against_tomllib(self) -> None:
         try:

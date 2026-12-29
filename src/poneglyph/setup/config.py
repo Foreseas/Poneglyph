@@ -3840,6 +3840,12 @@ def _toml10_strip_hash_comment(text: str) -> str:
     index = 0
     while index < len(text):
         char = text[index]
+        if quote in ('"""', "'''"):
+            index, closed = _toml10_advance_multiline(text, index, quote)
+            if not closed:
+                return text
+            quote = None
+            continue
         if quote == "'":
             if char == "'":
                 quote = None
@@ -3852,6 +3858,11 @@ def _toml10_strip_hash_comment(text: str) -> str:
             if char == '"':
                 quote = None
             index += 1
+            continue
+        triple = text[index : index + 3]
+        if triple in ('"""', "'''"):
+            quote = triple
+            index += 3
             continue
         if char in ("'", '"'):
             quote = char
@@ -3930,8 +3941,84 @@ def _toml10_decode_basic_string_content(body: str) -> tuple[str | None, str | No
     return "".join(chars), None
 
 
+def _toml10_trim_multiline_leading_newline(body: str) -> str:
+    if body.startswith("\r\n"):
+        return body[2:]
+    if body.startswith("\n") or body.startswith("\r"):
+        return body[1:]
+    return body
+
+
+def _toml10_skip_ml_basic_line_escape(body: str, index: int) -> int | None:
+    """If body[index] starts a line-ending backslash, return the index after trimmed whitespace."""
+    look = index
+    end = len(body)
+    while look < end and body[look] in " \t":
+        look += 1
+    if look >= end or body[look] not in "\n\r":
+        return None
+    if body[look] == "\r" and look + 1 < end and body[look + 1] == "\n":
+        look += 2
+    else:
+        look += 1
+    while look < end and body[look] in " \t\n\r":
+        look += 1
+    return look
+
+
+def _toml10_decode_multiline_basic_content(body: str) -> tuple[str | None, str | None]:
+    body = _toml10_trim_multiline_leading_newline(body)
+    chars: list[str] = []
+    index = 0
+    end = len(body)
+    while index < end:
+        char = body[index]
+        if char != "\\":
+            chars.append(char)
+            index += 1
+            continue
+        if index + 1 >= end:
+            return None, _toml10_malformed_escape()
+        skipped = _toml10_skip_ml_basic_line_escape(body, index + 1)
+        if skipped is not None:
+            index = skipped
+            continue
+        nxt = body[index + 1]
+        if nxt in _TOML10_BASIC_ESCAPES:
+            chars.append(_TOML10_BASIC_ESCAPES[nxt])
+            index += 2
+            continue
+        if nxt == "u":
+            code, err = _toml10_read_hex_codepoint(body, index + 2, 4, end)
+            if err is not None:
+                return None, err
+            chars.append(chr(code))
+            index += 6
+            continue
+        if nxt == "U":
+            code, err = _toml10_read_hex_codepoint(body, index + 2, 8, end)
+            if err is not None:
+                return None, err
+            chars.append(chr(code))
+            index += 10
+            continue
+        return None, _toml10_malformed_escape()
+    return "".join(chars), None
+
+
 def _toml10_malformed_command_value() -> str:
     return "malformed TOML: invalid command value"
+
+
+def _toml10_unquoted_command_is_non_string(value: str) -> bool:
+    """True when tomllib would accept value as a non-string command."""
+    if not value:
+        return False
+    if value[0] in "[{":
+        return True
+    if value in {"true", "false", "inf", "nan", "+inf", "-inf", "+nan", "-nan"}:
+        return True
+    return value[0] in "+-" or value[0].isdigit()
 
 
 def _toml10_quoted_string_end(raw: str) -> tuple[int | None, str | None]:
@@ -3957,9 +4044,50 @@ def _toml10_quoted_string_end(raw: str) -> tuple[int | None, str | None]:
     return None, _toml10_malformed_command_value()
 
 
+def _toml10_multiline_command_delim(raw: str) -> str | None:
+    if raw.startswith('"""'):
+        return '"""'
+    if raw.startswith("'''"):
+        return "'''"
+    return None
+
+
+def _toml10_parse_multiline_command_value(
+    raw: str,
+) -> tuple[str | None, str | None, bool]:
+    """Parse a command value that starts with a triple quote.
+
+    Return (value, error, incomplete). incomplete is True when the closing
+    delimiter has not appeared yet.
+    """
+    raw = raw.strip()
+    delim = _toml10_multiline_command_delim(raw)
+    if delim is None:
+        return None, _toml10_malformed_command_value(), False
+    end, closed = _toml10_advance_multiline(raw, 3, delim)
+    if not closed:
+        return None, None, True
+    remainder = _toml10_strip_hash_comment(raw[end:]).strip()
+    if remainder:
+        return None, _toml10_malformed_command_value(), False
+    # Extra quotes consumed with the closer stay in the body; the closer itself is three quotes.
+    body = raw[3 : end - 3]
+    if delim == '"""':
+        parsed, parse_err = _toml10_decode_multiline_basic_content(body)
+        return parsed, parse_err, False
+    return _toml10_trim_multiline_leading_newline(body), None, False
+
+
 def _toml10_parse_quoted_command_value(raw: str) -> tuple[str | None, str | None]:
     raw = raw.strip()
-    if not raw or raw[0] not in ("'", '"'):
+    if not raw:
+        return None, None
+    if _toml10_multiline_command_delim(raw) is not None:
+        parsed, parse_err, incomplete = _toml10_parse_multiline_command_value(raw)
+        if incomplete:
+            return None, None
+        return parsed, parse_err
+    if raw[0] not in ("'", '"'):
         return None, None
     end, scan_err = _toml10_quoted_string_end(raw)
     if scan_err is not None:
@@ -4029,19 +4157,24 @@ def _toml10_table_header_is_closed(stripped: str) -> tuple[bool, bool]:
 
 def _toml10_advance_multiline(line: str, index: int, delim: str) -> tuple[int, bool]:
     """Return (next_index, closed_on_line)."""
-    if delim == '"""':
-        while index < len(line):
-            if line[index] == "\\":
-                index += 2
-                continue
-            if line[index : index + 3] == '"""':
-                return index + 3, True
-            index += 1
-        return index, False
-    found = line.find("'''", index)
-    if found < 0:
-        return len(line), False
-    return found + 3, True
+    quote = delim[0]
+    basic = delim == '"""'
+    length = len(line)
+    while index < length:
+        if basic and line[index] == "\\":
+            index += 2
+            continue
+        if line[index] == quote:
+            start = index
+            while index < length and line[index] == quote:
+                index += 1
+            count = index - start
+            if count >= 3:
+                extra = min(count - 3, 2)
+                return start + 3 + extra, True
+            continue
+        index += 1
+    return length, False
 
 
 _TOML10_NO_COMMAND = object()
@@ -4141,15 +4274,44 @@ def _toml10_scan_line(
         if "=" in body:
             key, _, value = body.partition("=")
             if key.strip() == "command":
+                stripped_value = value.strip()
+                if not stripped_value:
+                    return (
+                        depth,
+                        multiline,
+                        _toml10_malformed_command_value(),
+                        section,
+                        command_assignment,
+                    )
                 parsed, parse_err = _toml10_parse_quoted_command_value(value)
                 if parse_err is not None:
                     return depth, multiline, parse_err, section, command_assignment
                 if parsed is not None:
                     stripped = parsed.strip()
                     command_assignment = stripped or None
-                elif not value.strip():
+                elif stripped_value[0] in ("'", '"'):
                     command_assignment = None
+                elif _toml10_unquoted_command_is_non_string(stripped_value):
+                    command_assignment = None
+                else:
+                    return (
+                        depth,
+                        multiline,
+                        _toml10_malformed_command_value(),
+                        section,
+                        command_assignment,
+                    )
     return depth, multiline, None, section, command_assignment
+
+
+def _toml10_command_assignment_value(line: str) -> str | None:
+    body = _toml10_strip_hash_comment(line).strip()
+    if "=" not in body:
+        return None
+    key, _, value = body.partition("=")
+    if key.strip() != "command":
+        return None
+    return value
 
 
 def _parse_codex_toml_command_fallback(text: str) -> tuple[bool, str | None, str | None]:
@@ -4158,7 +4320,10 @@ def _parse_codex_toml_command_fallback(text: str) -> tuple[bool, str | None, str
     in_section = False
     found = False
     command: str | None = None
+    collecting_command: str | None = None
     for line_no, raw_line in enumerate(text.splitlines(), 1):
+        was_multiline = multiline
+        was_section = in_section
         depth, multiline, error, in_section, command_assignment = _toml10_scan_line(
             raw_line,
             line_no,
@@ -4170,8 +4335,32 @@ def _parse_codex_toml_command_fallback(text: str) -> tuple[bool, str | None, str
             return False, None, error
         if in_section:
             found = True
-        if command_assignment is not _TOML10_NO_COMMAND:
+        if collecting_command is not None:
+            collecting_command += "\n" + raw_line
+            parsed, parse_err, incomplete = _toml10_parse_multiline_command_value(
+                collecting_command
+            )
+            if parse_err is not None:
+                return False, None, parse_err
+            if not incomplete:
+                stripped = parsed.strip() if isinstance(parsed, str) else ""
+                command = stripped or None
+                collecting_command = None
+        elif command_assignment is not _TOML10_NO_COMMAND:
             command = command_assignment  # type: ignore[assignment]
+        elif (
+            was_section
+            and was_multiline is None
+            and multiline is not None
+            and depth == 0
+        ):
+            assigned = _toml10_command_assignment_value(raw_line)
+            if assigned is not None:
+                stripped_value = assigned.strip()
+                if _toml10_multiline_command_delim(stripped_value) == multiline:
+                    collecting_command = stripped_value
+    if collecting_command is not None or multiline is not None:
+        return False, None, _toml10_malformed_command_value()
     if found:
         if isinstance(command, str):
             command = command.strip() or None
