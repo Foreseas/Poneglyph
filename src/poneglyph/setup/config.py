@@ -4010,6 +4010,42 @@ def _toml10_malformed_command_value() -> str:
     return "malformed TOML: invalid command value"
 
 
+def _toml10_multiline_body_has_forbidden_control(body: str) -> bool:
+    """True when body contains a raw control tomllib rejects in multiline strings."""
+    for char in body:
+        code = ord(char)
+        if code in (0x09, 0x0A):
+            continue
+        if code < 0x20 or code == 0x7F:
+            return True
+    return False
+
+
+def _toml10_config_lines(text: str) -> list[str]:
+    """Split on LF and CRLF only, matching splitlines() at a trailing newline."""
+    if not text:
+        return []
+    lines: list[str] = []
+    start = 0
+    index = 0
+    length = len(text)
+    while index < length:
+        if text[index] == "\r" and index + 1 < length and text[index + 1] == "\n":
+            lines.append(text[start:index])
+            index += 2
+            start = index
+            continue
+        if text[index] == "\n":
+            lines.append(text[start:index])
+            index += 1
+            start = index
+            continue
+        index += 1
+    if start < length:
+        lines.append(text[start:])
+    return lines
+
+
 def _toml10_unquoted_command_is_non_string(value: str) -> bool:
     """True when tomllib would accept value as a non-string command."""
     if not value:
@@ -4072,6 +4108,8 @@ def _toml10_parse_multiline_command_value(
         return None, _toml10_malformed_command_value(), False
     # Extra quotes consumed with the closer stay in the body; the closer itself is three quotes.
     body = raw[3 : end - 3]
+    if _toml10_multiline_body_has_forbidden_control(body):
+        return None, _toml10_malformed_command_value(), False
     if delim == '"""':
         parsed, parse_err = _toml10_decode_multiline_basic_content(body)
         return parsed, parse_err, False
@@ -4305,7 +4343,8 @@ def _toml10_scan_line(
 
 
 def _toml10_command_assignment_value(line: str) -> str | None:
-    body = _toml10_strip_hash_comment(line).strip()
+    # Keep trailing spaces and tabs: they may belong to an unclosed multiline value.
+    body = _toml10_strip_hash_comment(line).lstrip()
     if "=" not in body:
         return None
     key, _, value = body.partition("=")
@@ -4321,7 +4360,7 @@ def _parse_codex_toml_command_fallback(text: str) -> tuple[bool, str | None, str
     found = False
     command: str | None = None
     collecting_command: str | None = None
-    for line_no, raw_line in enumerate(text.splitlines(), 1):
+    for line_no, raw_line in enumerate(_toml10_config_lines(text), 1):
         was_multiline = multiline
         was_section = in_section
         depth, multiline, error, in_section, command_assignment = _toml10_scan_line(
@@ -4356,9 +4395,9 @@ def _parse_codex_toml_command_fallback(text: str) -> tuple[bool, str | None, str
         ):
             assigned = _toml10_command_assignment_value(raw_line)
             if assigned is not None:
-                stripped_value = assigned.strip()
-                if _toml10_multiline_command_delim(stripped_value) == multiline:
-                    collecting_command = stripped_value
+                value = assigned.lstrip()
+                if _toml10_multiline_command_delim(value) == multiline:
+                    collecting_command = value
     if collecting_command is not None or multiline is not None:
         return False, None, _toml10_malformed_command_value()
     if found:

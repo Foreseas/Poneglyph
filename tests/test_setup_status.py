@@ -461,6 +461,78 @@ _CODEX_TOML_FALLBACK_COMMAND_FIXTURES: tuple[
         "[mcp_servers.poneglyph]\ncommand = '''\nponeglyph\n''' extra\n",
         (False, None, "malformed TOML: invalid command value"),
     ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """a\x01b"""\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''a\x7fb'''\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """\na\x01b\n"""\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''\na\x7fb\n'''\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """a\x0bb"""\n',
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''a\rb'''\n",
+        (False, None, "malformed TOML: invalid command value"),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """a\tb"""\n',
+        (True, "a\tb", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''a\tb'''\n",
+        (True, "a\tb", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """a\\u0001b"""\n',
+        (True, "a\x01b", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''pone\\ \nglyph'''\n",
+        (True, "pone\\ \nglyph", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''pone\\ \t\n   \n\tglyph'''\n",
+        (True, "pone\\ \t\n   \n\tglyph", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''] \n\"\"\"'''\n",
+        (True, '] \n"""', None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''\"\"\" \nä\n'''\n",
+        (True, '""" \nä', None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\r\ncommand = '''pone\\ \r\nglyph'''\r\n",
+        (True, "pone\\ \nglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\r\ncommand = """x \r\ny"""\r\n',
+        (True, "x \ny", None),
+    ),
+    (
+        "[mcp_servers.poneglyph]\ncommand = '''pone\t\nglyph'''\n",
+        (True, "pone\t\nglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """pone \nglyph"""\n',
+        (True, "pone \nglyph", None),
+    ),
+    (
+        '[mcp_servers.poneglyph]\ncommand = """pone\\  \n  glyph"""\n',
+        (True, "poneglyph", None),
+    ),
 )
 
 
@@ -594,6 +666,65 @@ class CodexTomlFallbackParserTests(unittest.TestCase):
                 self.assertEqual(fallback_result[2] is None, tomllib_result[2] is None)
                 if fallback_result[2] is not None:
                     self.assertTrue(fallback_result[2].startswith("malformed TOML: "))
+
+    def test_fallback_differential_multiline_and_single_line_forms(self) -> None:
+        try:
+            import tomllib  # noqa: F401
+        except ModuleNotFoundError:
+            self.skipTest("tomllib not available")
+        bodies = (
+            "poneglyph",
+            "pone glyph",
+            "pone\tglyph",
+            "a\x01b",
+            "a\x7fb",
+            "a\x0bb",
+            "a\rb",
+            "pone \nglyph",
+            "pone\t\nglyph",
+            "] \n\"\"\"",
+            '""" \nä\n',
+            "pone\\ \nglyph",
+            "pone\\ \t\n   \n\tglyph",
+        )
+        forms = (
+            '"{body}"',
+            "'{body}'",
+            '"""{body}"""',
+            "'''{body}'''",
+        )
+        for body in bodies:
+            for form in forms:
+                single_line = form in ('"{body}"', "'{body}'")
+                if "\n" in body and single_line:
+                    continue
+                if body.startswith("'") and form == "'{body}'":
+                    continue
+                if '"' in body and form == '"{body}"':
+                    continue
+                # Raw controls in single-line strings are a pre-existing fallback gap.
+                if single_line and any(
+                    (ord(char) < 0x20 and char not in "\t") or ord(char) == 0x7F
+                    for char in body
+                ):
+                    continue
+                value = form.format(body=body)
+                for newline in ("\n", "\r\n"):
+                    text = (
+                        f"[mcp_servers.poneglyph]{newline}command = {value}{newline}"
+                    )
+                    with self.subTest(text=text):
+                        fallback_result = self.parse_fallback_direct(text)
+                        tomllib_result = setup_config._parse_codex_toml_command(text)
+                        self.assertEqual(fallback_result[0], tomllib_result[0])
+                        self.assertEqual(fallback_result[1], tomllib_result[1])
+                        self.assertEqual(
+                            fallback_result[2] is None, tomllib_result[2] is None
+                        )
+                        if fallback_result[2] is not None:
+                            self.assertTrue(
+                                fallback_result[2].startswith("malformed TOML: ")
+                            )
 
     def test_fallback_differential_against_tomllib(self) -> None:
         try:
