@@ -1,29 +1,27 @@
 ---
 name: make-crystal-clear-chicken-or-vegetable-consomme-stock
-description: "use this when simmering homemade chicken, beef, or vegetable stock and wanting a clean, jewel-clear, gelatin-rich broth without cloudy emulsified fat or bitter boiled-out vegetables. Not for creamy chowders or bone-broth emulsions like tonkotsu."
+description: "use this when making a clear consommé from finished cold chicken stock or from water and vegetable aromatics with an egg-white raft. Not for people with an egg allergy."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "Food Network Consomme and Chicken Consomme: Basic Clarification; RTBF Auvio vegetable consomme; Chef Academy Clarification of Consomme; American Egg Board; FDA Food Allergies and Egg Safety; USDA FSIS Leftovers and Food Safety; CDC Preventing Food Poisoning. Live sources opened 2026-12-29; see references/background.md."
+  not-checked: "examples were not executed; 2-3 egg whites per liter, 85-92 C, 30-45 minutes, and excluding eggshells were not stated by the opened pages and were removed or replaced; the vegetable source is a short recipe; the second pass was done in the same run"
   resources: "references/background.md"
   tags: "kitchen, cooking, stock, soup, technique, fundamentals"
-  example-task: "Your homemade chicken stock always turns murky gray and greasy; adjust heat, skimming, and straining for a clear, flavorful broth."
+  example-task: "Your homemade chicken stock is murky; clarify it with an egg-white raft and strain it into a clear consommé."
 ---
-# Make clear, flavorful homemade stock without cloudiness
+# Make clear chicken or vegetable consommé
 
 ## When to use / not
-- Use when clarifying a **finished, chilled, defatted** chicken, meat, or vegetable stock into crystal-clear **consommé** (contains **egg allergen** from the clarification raft).
-- Not for intentionally milky emulsified broths like Japanese tonkotsu ramen (which require a hard rolling boil).
+- Clarifying a finished chicken stock, or making a clear vegetable broth, as **consommé**.
+- Not for people with an egg allergy: the clarification uses egg whites, and eggs are a major food allergen (FDA). Tell diners that the consommé contains egg.
 
 ## Steps
-1. **Start with finished, completely chilled, defatted stock:** lift off and discard all solidified surface fat from cold stock (poultry/meat stock carries natural gelatin; vegetable stock does not contain gelatin) and verify the base stock is cold before adding the raft.
-2. **Build the egg-white clarification raft (disclose egg allergen):** per 1 L cold defatted stock, whisk **2–3 egg whites** until frothy (omit crushed eggshells to avoid food-safety contamination) with finely diced mirepoix/herbs (and lean ground chicken/meat for poultry consommé if desired), then stir into the **cold** stock.
-3. **Heat gently while stirring ONLY until the raft begins to form (~60 °C), then stop stirring completely:** bring slowly to a **bare simmer (85–92 °C)** so the coagulating egg whites rise into a solid floating raft that traps suspended haze—never let it reach a rolling boil.
-4. Poke a small **steam vent hole** in the center of the raft and hold at a gentle bare simmer for **30–45 minutes** until the liquid bubbling through the vent is sparkling crystal-clear.
-5. **Ladle carefully without breaking the raft:** gently spoon clear consommé from the vent hole through a fine-mesh chinois lined with damp cheesecloth/coffee filter, season to taste, and serve hot—or chill rapidly in an ice-water bath and refrigerate at ≤4 °C.
-
-## Pitfalls
-- Boiling stock hard with the lid on — guarantees a cloudy, greasy broth.
-- Pressing down on the solids in the strainer to squeeze out extra liquid — pushes fine cloudy sediment straight into your clear stock.
+1. **Prepare the base:** use cold, defatted chicken stock. Chef Academy chills the broth to 4°C (39°F) and skims off all fat. If the liquid is too warm, the egg whites begin to coagulate before they are evenly dispersed. Wash hands, utensils, equipment, and work surfaces with hot, soapy water before and after they contact raw eggs, and keep raw meat and poultry separate from ready-to-eat food (FDA, CDC).
+2. **Build the chicken raft:** for a smaller batch (8 cups of defatted chicken stock), puree 4 ounces of lean ground beef with 1 cup finely chopped yellow onion, 1/4 cup finely sliced leek, 1/2 cup finely chopped celery, 1/2 cup peeled, finely chopped carrots, 1/4 cup each chopped fresh thyme, tarragon, and parsley, 3 smashed garlic cloves, and black pepper. Stir this puree together with 8 large lightly beaten egg whites (Food Network, Chicken Consomme: Basic Clarification).
+3. **For chicken consommé:** add the raft to the cold stock in a large pot and heat, stirring constantly to prevent the raft from sticking, until it comes to a boil; then stop stirring. Reduce to a simmer that is barely perceptible and puncture a hole in the center of the raft. Simmer for 15 minutes and remove from the heat (Food Network; Chef Academy). Check with a food thermometer: ground beef must reach 160°F, and poultry, if you use another recipe with ground chicken, must reach 165°F (FSIS).
+4. **For vegetable consommé:** RTBF makes a clear vegetable broth for 4 servings by crushing garlic, lemon zest and juice, ginger, lemongrass, peppercorns, and tarragon and covering them with water and a little salt. Add 2 raw egg whites to the **cold** liquid and mix well. Bring gently to a boil so the whites form a cap, simmer for a few minutes, and filter carefully. Cook foods containing eggs thoroughly (FDA).
+5. **Strain:** remove the liquid gently and strain it slowly through cheesecloth: the shorter Food Network recipe uses a layer of cheesecloth, and the larger one uses 5 layers. Do not press the raft (Chef Academy). If the liquid is cloudy, strain it again through fresh cheesecloth, then season (Food Network).
+6. **Serve or store:** serve hot, or cool leftovers quickly by dividing them into shallow containers; an ice bath can be used before refrigerating. Refrigerate covered leftovers within 2 hours, or within 1 hour above 90°F (32°C), at 40°F (about 4°C) or below. Use within 3 to 4 days or freeze. Reheat soups to a rolling boil (USDA FSIS).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
