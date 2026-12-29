@@ -26,6 +26,19 @@
   "roblox partikel",
   "roblox spielgefühl"
  ],
+ "add-roblox-particle-and-visual-effects": [
+  "roblox partikel",
+  "roblox partikeleffekte",
+  "roblox beam",
+  "roblox schweif",
+  "roblox funken"
+ ],
+ "add-roblox-proximity-prompts": [
+  "roblox interaktionstaste",
+  "roblox taste e gedrückt halten",
+  "roblox nähe prompt",
+  "roblox tür öffnen taste"
+ ],
  "add-roblox-social-play": [
   "roblox freunde einladen",
   "roblox freunde bonus",
@@ -127,6 +140,13 @@
   "roblox laufanimation",
   "roblox emotes",
   "roblox animation erstellen"
+ ],
+ "animate-roblox-ui": [
+  "roblox ui animation",
+  "roblox menü einblenden",
+  "roblox übergang",
+  "roblox ausblenden",
+  "roblox schreibmaschineneffekt"
  ],
  "announce-dynamic-content-with-live-regions": [
   "live region",
@@ -521,6 +541,12 @@
   "self invocation",
   "jpa verbindung hängt"
  ],
+ "award-roblox-badges": [
+  "roblox abzeichen vergeben",
+  "roblox badge",
+  "roblox auszeichnung",
+  "roblox erfolg badge"
+ ],
  "back-up-and-restore-postgres-databases": [
   "postgres sicherung",
   "datenbank backup",
@@ -720,6 +746,12 @@
   "gemüsebeet kasten",
   "hochbeet schichten"
  ],
+ "build-a-roblox-studio-plugin": [
+  "roblox studio plugin erstellen",
+  "roblox plugin toolbar",
+  "roblox plugin rückgängig",
+  "roblox dock widget"
+ ],
  "build-a-safe-home-workspace-lighting-plan": [
   "schreibtisch beleuchtung",
   "licht homeoffice",
@@ -909,6 +941,13 @@
   "entwicklungsumgebung gleich alle",
   "nix develop"
  ],
+ "build-roblox-custom-text-chat": [
+  "roblox chat anpassen",
+  "roblox chat befehl",
+  "roblox systemnachricht",
+  "roblox chat tag",
+  "roblox legacy chat migrieren"
+ ],
  "build-roblox-experiences": [
   "roblox spiel erstellen",
   "roblox spiel programmieren",
@@ -927,6 +966,13 @@
   "roblox tauschen",
   "roblox items dupliziert",
   "roblox rucksack"
+ ],
+ "build-roblox-leaderstats": [
+  "roblox bestenliste",
+  "roblox spielerliste",
+  "roblox punktestand anzeigen",
+  "roblox leaderstats",
+  "roblox statistik spielerliste"
  ],
  "build-roblox-melee-combat": [
   "roblox schwertkampf",
@@ -987,6 +1033,13 @@
   "roblox hunger durst",
   "roblox crafting",
   "roblox survival bauen"
+ ],
+ "build-roblox-terrain": [
+  "roblox terrain bearbeiten",
+  "roblox landschaft erstellen",
+  "roblox heightmap",
+  "roblox biome",
+  "roblox wasser terrain"
  ],
  "build-roblox-tower-defense-games": [
   "roblox tower defense",
@@ -1730,6 +1783,13 @@
   "zwei word versionen vergleichen",
   "pdf vergleichen",
   "heimlich geändert"
+ ],
+ "comply-with-roblox-paid-random-items-policy": [
+  "roblox bezahlte zufallsgegenstände",
+  "roblox lootbox",
+  "roblox gewinnchance anzeigen",
+  "roblox wahrscheinlichkeit anzeigen",
+  "roblox glücksrad"
  ],
  "compost-kitchen-scraps-in-a-small-worm-bin": [
   "wurmkiste",
@@ -2528,6 +2588,12 @@
   "thread sanitizer",
   "manchmal falsche werte parallel",
   "go race detector"
+ ],
+ "detect-roblox-remote-probing-with-honeypots": [
+  "roblox honeypot",
+  "roblox köder remote",
+  "roblox remote spy erkennen",
+  "roblox anti cheat honeypot"
  ],
  "develop-roblox-games-with-ai-agents": [
   "roblox studio mcp",
@@ -3867,6 +3933,13 @@
   "formularfelder pdf",
   "pdf unterschreiben feld"
  ],
+ "make-roblox-games-accessible": [
+  "roblox barrierefreiheit",
+  "roblox farbenblindheit",
+  "roblox schriftgröße",
+  "roblox reduzierte bewegung",
+  "roblox kontrast"
+ ],
  "make-silky-homemade-mayonnaise-without-splitting": [
   "mayo selber machen",
   "aioli",
@@ -4576,6 +4649,13 @@
   "github actions absichern",
   "action version hash",
   "supply chain action"
+ ],
+ "pin-roblox-toolchain-versions-with-rokit": [
+  "roblox rokit",
+  "roblox toolchain manager",
+  "roblox werkzeugversionen festlegen",
+  "roblox rojo version",
+  "roblox versionskonflikt"
  ],
  "pitch-a-tent-for-wind-and-rain-drainage-in-camp": [
   "zelt aufbauen",
@@ -6692,6 +6772,13 @@
   "licht automatisch steuern",
   "thermostat steuern"
  ],
+ "set-up-a-rojo-project-with-git": [
+  "rojo einrichten",
+  "rojo projekt",
+  "roblox git",
+  "roblox externer editor",
+  "rojo sync"
+ ],
  "set-up-a-simple-cash-register-float-for-pop-up-stalls": [
   "wechselgeld flohmarkt",
   "kasse marktstand",
@@ -6748,6 +6835,13 @@
   "redis verzögerte aufgabe",
   "später ausführen redis",
   "zset scheduler"
+ ],
+ "set-up-roblox-collision-groups": [
+  "roblox kollisionsgruppen",
+  "roblox kollision deaktivieren",
+  "roblox spieler laufen durcheinander",
+  "roblox durch wände",
+  "roblox collisiongroup"
  ],
  "set-up-small-business-bookkeeping-workflow": [
   "buchhaltung selbstständig",
@@ -7573,6 +7667,13 @@
   "cgroups",
   "cpu limit prozess"
  ],
+ "use-luau-buffers-and-tables-efficiently": [
+  "luau buffer",
+  "luau tabellen effizient",
+  "luau speicherzuweisung",
+  "luau garbage collector",
+  "roblox luau performance"
+ ],
  "use-materialized-views": [
   "materialisierte sicht",
   "materialized view",
@@ -7901,6 +8002,13 @@
   "außenwasserhahn winter",
   "gartenschlauch frost",
   "beete winter"
+ ],
+ "work-with-roblox-cframes": [
+  "roblox cframe",
+  "roblox koordinatensystem",
+  "roblox teil drehen",
+  "roblox ausrichten",
+  "roblox modell verschieben"
  ],
  "wrap-up-work-before-a-hard-deadline": [
   "abschliessen arbeit",
