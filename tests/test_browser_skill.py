@@ -48,7 +48,7 @@ def catalog_entries(entries: dict[str, bytes], prefix: str) -> list[tuple[str, s
     found = []
     for name in sorted(entries):
         rel = name[len(prefix):]
-        if not rel.startswith("catalog/") or rel in ("catalog/index.md", "catalog/names.md"):
+        if not rel.startswith("catalog/") or rel == "catalog/index.md" or bbs.is_names_file(rel):
             continue
         lines = entries[name].decode("utf-8").splitlines()
         for i, line in enumerate(lines):
@@ -62,7 +62,7 @@ def catalog_entries_by_file(entries: dict[str, bytes], prefix: str) -> dict[str,
     by_file: dict[str, list[str]] = {}
     for name in sorted(entries):
         rel = name[len(prefix):]
-        if not rel.startswith("catalog/") or rel in ("catalog/index.md", "catalog/names.md"):
+        if not rel.startswith("catalog/") or rel == "catalog/index.md" or bbs.is_names_file(rel):
             continue
         by_file[rel] = re.findall(r"^- \*\*([^*]+)\*\*(?: \([^)]+\))?: ", entries[name].decode("utf-8"), re.M)
     return by_file
@@ -203,12 +203,29 @@ class BrowserSkillTests(unittest.TestCase):
             if any(f"catalog/{topic}" in m for m in by_file):
                 assert desc in index, topic
 
+    def names_files(self, entries: dict[str, bytes]) -> dict[str, bytes]:
+        return {rel: data for rel, data in entries.items() if bbs.is_names_file(rel)}
+
+    def listed_names(self, entries: dict[str, bytes]) -> list[str]:
+        listed = []
+        for rel in sorted(self.names_files(entries)):
+            listed += bbs.names_listed_in(entries[rel].decode("utf-8"))
+        return listed
+
     def test_names_file_lists_every_skill_name(self):
         entries = claude_entries(self)
-        text = entries["catalog/names.md"].decode("utf-8")
-        listed = {line.strip() for line in text.splitlines() if re.fullmatch(r"[a-z0-9-]+", line.strip())}
-        assert listed == library_names()
-        assert "**" not in text and "https://raw.githubusercontent.com/Foreseas/Poneglyph/main/src/poneglyph/skill_library/<name>/SKILL.md" in text
+        names_files = self.names_files(entries)
+        assert "catalog/names.md" in names_files
+        listed = self.listed_names(entries)
+        counts = Counter(listed)
+        assert set(counts) == library_names()
+        assert all(c == 1 for c in counts.values())
+        text = "\n".join(data.decode("utf-8") for data in names_files.values())
+        assert "**" not in text and "https://raw.githubusercontent.com/Foreseas/Poneglyph/main/src/poneglyph/skill_library/<name>/SKILL.md" in entries["catalog/names.md"].decode("utf-8")
+        for rel, data in names_files.items():
+            assert len(data) <= bbs.MAX_CATALOG_BYTES, (rel, len(data))
+            if rel != "catalog/names.md":
+                assert f"`{rel}`" in entries["catalog/names.md"].decode("utf-8")
 
     def test_large_topic_is_split_by_subtopic(self):
         _, entries, skills = bbs.build(REPO, "claude")
@@ -225,6 +242,7 @@ class BrowserSkillTests(unittest.TestCase):
     def test_skill_md_offers_grep_and_index_routes(self):
         text = self.built["claude"][1]["poneglyph/SKILL.md"].decode("utf-8")
         assert "grep -rhi -A1" in text and "catalog/" in text
+        assert "--exclude=names.md" in text and "--exclude=names-*.md" in text
         assert "catalog/index.md" in text and "catalog/names.md" in text
         assert "## Topics" not in text
         desc = json.loads(text.splitlines()[2].split(":", 1)[1].strip())
@@ -366,6 +384,56 @@ class BrowserSkillTests(unittest.TestCase):
     def test_dist_is_git_ignored(self):
         r = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", "dist/claude/poneglyph-skill.zip"])
         assert r.returncode == 0
+
+    def test_names_list_splits_when_combined_data_exceeds_the_catalog_cap(self):
+        """A real build with several hundred extra names stays inside the unchanged limits."""
+        repo = self.tmp_path() / "repo"
+        extra = 900
+        names = []
+        for i in range(extra):
+            # Long names so a few hundred extra skills push the names data well past 60 KiB.
+            name = f"extra-skill-{i:04d}-keeps-the-names-list-growing-past-the-old-single-file-cap"
+            names.append(name)
+            folder = repo / LIBRARY / name
+            folder.mkdir(parents=True)
+            # Distinct extra tags so a large topic catalog can split by sub-topic.
+            tags = f"pets, batch-{i % 40:02d}" + (", health" if i % 7 == 0 else "")
+            (folder / "SKILL.md").write_text(
+                f'---\nname: {name}\ndescription: "Do extra things."\nmetadata:\n  tags: "{tags}"\n---\n# Extra\n',
+                encoding="utf-8")
+        (repo / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+        git(repo, "init", "-q")
+        git(repo, "add", "--", LIBRARY, "LICENSE")
+        git(repo, "commit", "-q", "-m", "init")
+        _, raw_entries, skills = bbs.build(repo, "claude")
+        entries = {n[len("poneglyph/"):]: v for n, v in raw_entries.items()}
+        names_files = self.names_files(entries)
+        combined = sum(len(data) for data in names_files.values())
+        assert extra >= 300
+        assert combined > bbs.MAX_CATALOG_BYTES, combined
+        assert len(names_files) >= 2
+        assert "catalog/names.md" in names_files
+        for rel, data in names_files.items():
+            assert len(data) <= bbs.MAX_CATALOG_BYTES, (rel, len(data))
+        for rel, data in entries.items():
+            if rel.startswith("catalog/"):
+                assert len(data) <= bbs.MAX_CATALOG_BYTES, (rel, len(data))
+        assert len(raw_entries) <= bbs.MAX_FILES
+        listed = self.listed_names(entries)
+        counts = Counter(listed)
+        assert set(counts) == set(names) == {s.name for s in skills}
+        assert all(c == 1 for c in counts.values())
+        names_md = entries["catalog/names.md"].decode("utf-8")
+        skill_md = entries["SKILL.md"].decode("utf-8")
+        index_md = entries["catalog/index.md"].decode("utf-8")
+        assert "catalog/names.md" in skill_md and "catalog/names.md" in index_md
+        for rel in names_files:
+            if rel != "catalog/names.md":
+                assert f"`{rel}`" in names_md, rel
+        data_again, entries_again, _ = bbs.build(repo, "claude")
+        data_first, entries_first, _ = bbs.build(repo, "claude")
+        assert data_again == data_first
+        assert entries_again == entries_first == raw_entries
 
 
 # ---------------------------------------------------------------- gemini: self-contained package

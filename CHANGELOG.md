@@ -4,6 +4,8 @@
 
 ### Changed
 
+- The browser skill package splits the list of skill names into further catalog files when one file would pass 60 KiB. `catalog/names.md` stays the entry point and names every other part. Each skill name is listed once, grouped by topic. The 60 KiB catalog-file cap and the 100-file package cap stay the same.
+
 - **The search understands questions better.** On held-out questions over the whole library the right skill is now first for
   80.8 % (before: 60.0 %), for whole German sentences 73.8 % (42.5 %), for short queries as an agent writes them 94.0 % (82.0 %).
   Questions without a matching skill get a clear "no" for 91.8 % (83.5 %). Most of these questions were written by the author of
