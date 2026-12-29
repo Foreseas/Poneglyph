@@ -12,6 +12,11 @@
   "heap fetches",
   "smaller index"
  ],
+ "add-edit-time-roblox-instances-with-rojo-model-json": [
+  "roblox rojo model.json",
+  "roblox rojo edit time instances",
+  "roblox rojo instance model file"
+ ],
  "add-roblox-audio": [
   "roblox music",
   "roblox sound effects",
@@ -102,6 +107,12 @@
   "opioid overdose",
   "fentanyl overdose",
   "naloxone spray"
+ ],
+ "aim-roblox-limbs-with-ikcontrol": [
+  "roblox ikcontrol",
+  "roblox inverse kinematics",
+  "roblox ik hand reach",
+  "roblox ik lookat"
  ],
  "align-cross-functional-stakeholders-on-projects": [
   "teams page",
@@ -721,6 +732,12 @@
   "nix shell",
   "pinned toolchain"
  ],
+ "build-roblox-camera-cutscenes": [
+  "roblox camera cutscene",
+  "roblox cinematic camera",
+  "roblox scriptable camera",
+  "roblox tween camera"
+ ],
  "build-roblox-custom-text-chat": [
   "roblox custom chat",
   "roblox textchatservice",
@@ -734,6 +751,11 @@
   "start roblox project",
   "rojo project setup",
   "roblox studio game"
+ ],
+ "build-roblox-games-with-roblox-ts-and-flamework": [
+  "roblox roblox-ts typescript",
+  "roblox flamework services",
+  "roblox flamework controllers"
  ],
  "build-roblox-horror-games": [
   "roblox horror game",
@@ -761,6 +783,12 @@
   "roblox hitbox",
   "roblox parry block",
   "roblox combat system"
+ ],
+ "build-roblox-mobile-touch-controls": [
+  "roblox touch controls",
+  "roblox mobile joystick",
+  "roblox on-screen touch buttons",
+  "roblox touch input"
  ],
  "build-roblox-npc-ai": [
   "roblox npc",
@@ -836,6 +864,18 @@
   "roblox plot system",
   "roblox base building"
  ],
+ "build-roblox-ui-layouts-with-uilistlayout-and-uiflex": [
+  "roblox uilistlayout",
+  "roblox flexbox layout",
+  "roblox uiflexitem",
+  "roblox button list spacing"
+ ],
+ "build-roblox-world-space-ui": [
+  "roblox billboardgui",
+  "roblox surfacegui",
+  "roblox nameplate overhead",
+  "roblox gui inside world"
+ ],
  "build-robust-lookup-formulas-in-excel": [
   "xlookup",
   "index match",
@@ -889,6 +929,12 @@
   "set gain",
   "voice distorted recording",
   "input level"
+ ],
+ "call-external-http-apis-from-roblox": [
+  "roblox httpservice request",
+  "roblox http request json",
+  "roblox call external web service",
+  "roblox requestasync"
  ],
  "call-llm-apis-reliably": [
   "openai api error",
@@ -1564,6 +1610,11 @@
   "roblox first person camera",
   "roblox camera shake"
  ],
+ "control-roblox-network-ownership-of-physics": [
+  "roblox network ownership",
+  "roblox setnetworkowner",
+  "roblox physics ownership lag"
+ ],
  "control-search-indexing-with-robots-and-canonicals": [
   "page not on google",
   "duplicate pages google",
@@ -1649,10 +1700,28 @@
   "handout",
   "one page flyer"
  ],
+ "create-roblox-custom-character-animations": [
+  "roblox custom animation",
+  "roblox animation editor",
+  "roblox keyframe animation",
+  "roblox create emote"
+ ],
+ "create-roblox-tools-and-weapons-as-tools": [
+  "roblox tool handle",
+  "roblox sword tool",
+  "roblox equippable item",
+  "roblox give player tool"
+ ],
  "cure-homemade-gravadlax-salmon-safely": [
   "cure salmon",
   "gravlax",
   "raw salmon parasites"
+ ],
+ "customize-roblox-characters-and-avatars": [
+  "roblox humanoiddescription",
+  "roblox customize avatar",
+  "roblox change character appearance",
+  "roblox startercharacter"
  ],
  "cycle-a-freshwater-aquarium-fishless-with-ammonia-tests": [
   "new aquarium fish die",
@@ -1895,6 +1964,12 @@
   "random wrong values threads",
   "go -race"
  ],
+ "detect-roblox-movement-cheats-on-the-server": [
+  "roblox speed hack detection",
+  "roblox anti cheat movement",
+  "roblox fly hack detection",
+  "roblox teleport cheat check"
+ ],
  "detect-roblox-remote-probing-with-honeypots": [
   "roblox honeypot remote",
   "roblox remote spy detection",
@@ -2065,6 +2140,11 @@
   "avoid cables",
   "stud finder",
   "hit water pipe"
+ ],
+ "drive-roblox-animation-graphs-with-parameters": [
+  "roblox animation graph",
+  "roblox blend tree",
+  "roblox animationtrack setparameter"
  ],
  "drive-safely-in-heavy-rain-fog-and-snow": [
   "driving in fog",
@@ -2251,6 +2331,11 @@
   "drink stream water",
   "water filter camping",
   "boil water hiking"
+ ],
+ "filter-player-text-in-roblox": [
+  "roblox text filtering",
+  "roblox textservice filterstring",
+  "roblox chat filter custom text"
  ],
  "fit-and-adjust-a-bicycle-saddle-and-handlebar": [
   "saddle height",
@@ -2486,6 +2571,16 @@
   "roblox keybinds",
   "roblox input action system"
  ],
+ "handle-roblox-open-cloud-webhooks": [
+  "roblox open cloud webhooks",
+  "roblox webhook signature",
+  "roblox webhook notifications"
+ ],
+ "handle-roblox-right-to-be-forgotten-requests": [
+  "roblox erasure request",
+  "roblox gdpr deletion request",
+  "roblox forget user data"
+ ],
  "handle-signals-and-pid1-in-containers": [
   "docker stop slow",
   "zombie processes",
@@ -2603,6 +2698,11 @@
   "add 2fa",
   "one time code login"
  ],
+ "import-blender-models-into-roblox-studio": [
+  "roblox import 3d model",
+  "roblox fbx import studio",
+  "roblox 3d importer mesh"
+ ],
  "import-data-with-vendor-templates": [
   "import template",
   "upload csv to software",
@@ -2716,6 +2816,12 @@
   "forgot to add new variant",
   "duplicate list in code"
  ],
+ "keep-literal-dollars-and-quotes-through-a-powershell-host": [
+  "powershell escaping dollar signs",
+  "powershell quotes inline command",
+  "powershell literal string",
+  "powershell json dollar keys"
+ ],
  "knot-a-bowline-clove-hitch-and-taut-line-hitch-in-camp": [
   "knots camping",
   "bowline",
@@ -2758,6 +2864,11 @@
   "bot loop",
   "agent budget",
   "multi agent cost"
+ ],
+ "lint-and-format-luau-with-selene-and-stylua": [
+  "roblox selene linter",
+  "roblox stylua formatter",
+  "roblox luau lint"
  ],
  "lint-shell-scripts-with-shellcheck": [
   "check shell script",
@@ -2994,6 +3105,16 @@
   "pin requirements",
   "python dependency conflict"
  ],
+ "manage-roblox-data-stores-with-open-cloud": [
+  "roblox open cloud datastore",
+  "roblox external datastore access",
+  "roblox datastore rest"
+ ],
+ "manage-roblox-packages-with-wally": [
+  "roblox wally packages",
+  "roblox wally install",
+  "roblox package manager luau"
+ ],
  "manage-seasonal-pollen-allergies-at-home": [
   "hay fever",
   "pollen indoors",
@@ -3079,6 +3200,11 @@
   "cron job overlaps",
   "two instances running"
  ],
+ "migrate-deprecated-roblox-apis": [
+  "roblox deprecated apis",
+  "roblox replace wait task",
+  "roblox migrate bodymovers"
+ ],
  "model-slowly-changing-dimensions": [
   "scd type 2",
   "history of changes warehouse"
@@ -3101,6 +3227,12 @@
   "developer product receipt",
   "processreceipt",
   "roblox purchases"
+ ],
+ "monitor-roblox-server-performance-and-errors": [
+  "roblox error report dashboard",
+  "roblox server crash rate",
+  "roblox serverlowmemorywarning",
+  "roblox live performance monitoring"
  ],
  "mount-a-wall-bracket-securely-into-studs-or-masonry": [
   "tv mount",
@@ -3304,6 +3436,11 @@
   "roller marks",
   "patchy paint",
   "paint a room"
+ ],
+ "parallelize-roblox-computation-with-actors": [
+  "roblox parallel luau",
+  "roblox actors desynchronize",
+  "roblox multithreading luau"
  ],
  "parse-and-transform-json-with-jq": [
   "reshape json shell",
@@ -3965,6 +4102,11 @@
   "cut currant bush",
   "raspberry canes"
  ],
+ "publish-a-roblox-place-with-open-cloud-in-ci": [
+  "roblox place publishing ci",
+  "roblox deploy rbxl github actions",
+  "roblox open cloud publish"
+ ],
  "publish-and-promote-roblox-games": [
   "publish roblox game",
   "roblox thumbnail and icon",
@@ -3991,6 +4133,12 @@
  ],
  "query-postgres-jsonb-efficiently": [
   "query json column"
+ ],
+ "query-roblox-world-with-raycasts-and-overlap": [
+  "roblox raycast",
+  "roblox overlapparams",
+  "roblox getpartsboundsinbox",
+  "roblox spatial query"
  ],
  "re-glue-a-wobbly-wooden-chair-mortise-and-tenon-joint": [
   "wobbly chair",
@@ -4425,6 +4573,11 @@
   "rebase conflict",
   "both modified"
  ],
+ "respect-roblox-data-store-limits-and-errors": [
+  "roblox datastore throttling",
+  "roblox datastore limits",
+  "roblox datastore error codes"
+ ],
  "respond-to-a-febrile-seizure-in-an-infant-or-toddler": [
   "febrile seizure",
   "child shaking fever",
@@ -4442,6 +4595,16 @@
   "child swallowed something",
   "food stuck throat",
   "back blows"
+ ],
+ "respond-to-roblox-exploit-detections-proportionally": [
+  "roblox ban exploiter",
+  "roblox anticheat punishment",
+  "roblox progressive bans"
+ ],
+ "restore-roblox-data-store-versions": [
+  "roblox restore datastore version",
+  "roblox rollback saved data",
+  "roblox listversionsasync"
  ],
  "restore-tarnished-sterling-silver-flatware-without-abrasives": [
   "clean silver",
@@ -4469,6 +4632,11 @@
   "membership renews automatically",
   "get out of gym",
   "cancel sports club"
+ ],
+ "review-ai-generated-luau-code": [
+  "roblox review generated luau",
+  "roblox luau code review",
+  "roblox inspect ai script"
  ],
  "review-and-redline-commercial-contracts": [
   "review service agreement",
@@ -4702,6 +4870,12 @@
   "pastry cream",
   "ice cream base"
  ],
+ "scale-roblox-ui-across-display-sizes": [
+  "roblox responsive gui",
+  "roblox gui scaling",
+  "roblox uiscale constraints",
+  "roblox adaptive gui layout"
+ ],
  "scan-35mm-film-negatives-with-a-macro-digital-camera": [
   "camera scan negatives",
   "film strips digital",
@@ -4710,6 +4884,12 @@
  "schedule-jobs-with-systemd-timers": [
   "replace cron",
   "missed run catch up"
+ ],
+ "schedule-roblox-work-with-runservice-and-task": [
+  "roblox runservice heartbeat",
+  "roblox task scheduler",
+  "roblox task delay defer",
+  "roblox prerender"
  ],
  "scope-cloud-iam-least-privilege": [
   "restrict aws permissions",
@@ -4762,6 +4942,11 @@
   "protect accounts",
   "turn on two factor",
   "same password everywhere"
+ ],
+ "secure-roblox-proximityprompt-clickdetector-dragdetector": [
+  "roblox secure proximityprompt",
+  "roblox clickdetector validation",
+  "roblox dragdetector permission"
  ],
  "secure-s3-buckets-and-presigned-urls": [
   "public s3 bucket",
@@ -4911,6 +5096,11 @@
   "roblox nocollisionconstraint",
   "roblox collisiongroup"
  ],
+ "set-up-roblox-teams-and-spawns": [
+  "roblox teams spawns",
+  "roblox spawnlocation team",
+  "roblox respawn time"
+ ],
  "set-up-small-business-bookkeeping-workflow": [
   "bookkeeping freelancer",
   "monthly accounting",
@@ -4936,6 +5126,11 @@
   "roblox memorystore",
   "roblox messagingservice",
   "roblox cross server"
+ ],
+ "share-roblox-ui-state-with-a-client-store": [
+  "roblox ui state store",
+  "roblox shared gui state",
+  "roblox reactive ui model"
  ],
  "sharpen-and-hone-kitchen-knives-on-a-whetstone": [
   "sharpen kitchen knife",
@@ -5001,6 +5196,11 @@
   "roast whole chicken",
   "dry chicken breast",
   "butterfly chicken"
+ ],
+ "speed-up-roblox-scripts-with-native-code-generation": [
+  "roblox native code generation",
+  "roblox native luau speedup",
+  "roblox codegen"
  ],
  "speed-up-slow-ci-pipelines": [
   "slow pipeline",
@@ -5104,6 +5304,11 @@
   "repo too big",
   "binary assets"
  ],
+ "store-roblox-secrets-for-http-requests": [
+  "roblox secrets store",
+  "roblox getsecret",
+  "roblox store credentials httpservice"
+ ],
  "store-winter-clothing-and-wool-against-moths": [
   "store winter coat",
   "protect wool moths",
@@ -5181,6 +5386,12 @@
   "certification exam study",
   "elimination strategy"
  ],
+ "style-roblox-ui-with-stylesheets": [
+  "roblox stylesheet themes",
+  "roblox stylerule selectors",
+  "roblox stylelink",
+  "roblox dark theme gui"
+ ],
  "submit-a-german-statutory-health-insurance-switch": [
   "switch health insurer germany",
   "krankenkasse wechsel",
@@ -5227,6 +5438,11 @@
   "combine sources",
   "summarize many articles",
   "merge research notes"
+ ],
+ "tag-roblox-instances-with-collectionservice-and-attributes": [
+  "roblox collectionservice tags",
+  "roblox instance attributes",
+  "roblox tag instances"
  ],
  "take-cornell-notes": [
   "lecture notes",
@@ -5286,6 +5502,11 @@
   "acidic soil",
   "lime garden",
   "blueberries soil"
+ ],
+ "test-the-built-in-roblox-studio-mcp-server": [
+  "roblox studio mcp test",
+  "roblox mcp stdio probe",
+  "roblox model context protocol studio"
  ],
  "test-webhook-consumers-for-duplicates-and-reordering": [
   "test duplicate webhook",
@@ -5420,9 +5641,20 @@
   "improve credit score",
   "creditworthiness"
  ],
+ "understand-roblox-deferred-events": [
+  "roblox deferred events",
+  "roblox signalbehavior",
+  "roblox event ordering"
+ ],
  "unstick-a-swollen-wooden-dresser-drawer-with-paraffin-wax": [
   "stuck wooden drawer",
   "drawer sticks humidity"
+ ],
+ "update-rojo-with-rokit-and-connect-studio": [
+  "roblox update rojo",
+  "roblox rokit install rojo",
+  "roblox rojo plugin update",
+  "roblox rojo serve connect"
  ],
  "upgrade-postgres-major-versions": [
   "upgrade postgres version",
@@ -5505,6 +5737,16 @@
  ],
  "use-redis-streams-as-a-work-queue": [
   "redis queue loses jobs"
+ ],
+ "use-roblox-bindable-events-within-one-side": [
+  "roblox bindableevent",
+  "roblox bindablefunction",
+  "roblox same side custom events"
+ ],
+ "use-roblox-character-controller-library": [
+  "roblox character controller library",
+  "roblox avatarabilities",
+  "roblox custom movement abilities"
  ],
  "use-roblox-server-authority": [
   "roblox server authority",
