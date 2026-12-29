@@ -155,6 +155,17 @@ class ContractionTests(unittest.TestCase):
         self.assertEqual(query_words("it's working, they've tried, I'll check"), ["working", "tried", "check"])
 
 
+def _unrelated_entries(count: int, prefix: str = "unrelated") -> list[dict]:
+    return [
+        {"key": f"lib/{prefix}-ceramic-{i}", "id": f"{prefix}-ceramic-{i}",
+         "title": f"Glaze ceramic {prefix} {i}",
+         "description": f"Fire studio pottery glaze batch {prefix}{i} in a kiln.",
+         "tags": [f"{prefix}ceramic{i}", f"{prefix}kiln{i}"], "categories": ["general"],
+         "kind": "skill", "body": "wedge clay and fire the kiln"}
+        for i in range(count)
+    ]
+
+
 class LargeCatalogScalingTests(unittest.TestCase):
     def test_effective_docs_damps_idf_and_score_scale_above_1000_entries(self):
         from poneglyph.index_search import IDF_DAMPING_START, IndexRanker
@@ -168,6 +179,49 @@ class LargeCatalogScalingTests(unittest.TestCase):
         self.assertLess(ranker._effective_docs(), len(entries))
         self.assertGreater(ranker._effective_docs(), IDF_DAMPING_START)
         self.assertGreater(ranker._idf_for("tag0"), ranker._idf_for("workflow"))
+
+    def test_gate_scale_grows_more_slowly_than_ranking_idf_above_damping_start(self):
+        import math
+        from poneglyph.index_search import IDF_DAMPING_START, IndexRanker, REFERENCE_ENTRIES
+        entries = [
+            {"key": f"lib/skill-{i}", "id": f"skill-{i}", "title": f"Skill {i}",
+             "description": f"Domain {i} workflow", "tags": [f"tag{i}"], "categories": ["general"],
+             "kind": "skill", "body": ""}
+            for i in range(1200)
+        ]
+        ranker = IndexRanker(entries)
+        rare = lambda n: math.log(1 + (max(n, 1.0) - 0.5) / 1.5)
+        idf_scale = rare(ranker._effective_docs()) / rare(REFERENCE_ENTRIES)
+        self.assertLess(ranker._gate_docs(), ranker._effective_docs())
+        self.assertGreater(ranker._gate_docs(), IDF_DAMPING_START)
+        self.assertLess(ranker._score_scale(), idf_scale)
+
+    def test_adding_unrelated_documents_does_not_drop_a_found_skill(self):
+        from poneglyph.index_search import GATE_MIN_ENTRIES, IndexRanker
+        target = {
+            "key": "lib/write-crash-safe-files", "id": "write-crash-safe-files",
+            "title": "Write crash safe files",
+            "description": "Make files that a program saves survive crashes.",
+            "tags": ["files", "durability", "crash"], "categories": ["general"],
+            "kind": "skill", "body": "fsync the file then rename.",
+        }
+        base = [
+            {"key": f"lib/handle-topic-{i}", "id": f"handle-topic-{i}",
+             "title": f"Handle topic {i}", "description": f"Use this to handle topic {i} records.",
+             "tags": [f"topic{i % 9}"], "categories": ["general"], "kind": "skill", "body": "notes"}
+            for i in range(40)
+        ] + [target]
+        query = "crash safe files"
+        small = IndexRanker(base)
+        self.assertGreaterEqual(len(small.docs), GATE_MIN_ENTRIES)
+        small_hits = small.rank(query)
+        self.assertEqual(small_hits[0]["key"], target["key"])
+        self.assertTrue(small.is_confident(small_hits[0]))
+        grown = IndexRanker(base + _unrelated_entries(800))
+        grown_hits = grown.rank(query)
+        self.assertEqual(grown_hits[0]["key"], target["key"])
+        self.assertTrue(grown.is_confident(grown_hits[0]), grown_hits[0]["match"])
+        self.assertGreaterEqual(grown_hits[0]["match"], small_hits[0]["match"] - 0.02)
 
     def test_fuzzy_typo_repairs_do_not_chain_into_glossary_translations(self):
         from poneglyph.index_search import IndexRanker, Lexicon

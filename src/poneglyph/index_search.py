@@ -133,9 +133,11 @@ WEAK_BELOW = 0.5  # returned, but marked as a weak match
 # part of a score grows with it.
 GATE_MIN_ENTRIES = 30  # a smaller index has too few entries to confuse: every ranked hit is returned
 REFERENCE_ENTRIES = 149
-# Above this index size, effective N for IDF and _score_scale grows with sqrt(N)
-# so multi-domain growth preserves rare-vs-common contrast and no-match gate calibration.
+# Above this index size, effective N for ranking IDF grows with sqrt(N) so multi-domain growth
+# preserves rare-vs-common contrast. Typical multi-word scores grow more slowly than a unique
+# word's IDF, so the abstain gate scales with a milder size (see IndexRanker._gate_docs).
 IDF_DAMPING_START = 700
+GATE_SCALE_POWER = 1.0 / 3.0
 STRONG_FIELDS = ("id", "title", "tags", "synonym")  # a typo repair names an entry only through these
 SHORT_TOKEN = 2  # tokens up to this length ("go", "c", "js") are context, not a topic
 PHRASE_MIN_WORDS = 2  # query words that spell consecutive words of an entry's id name it ("cross site scripting")
@@ -821,6 +823,18 @@ class IndexRanker:
         total = len(self.docs)
         return float(total) if total <= IDF_DAMPING_START else math.sqrt(IDF_DAMPING_START * total)
 
+    def _gate_docs(self) -> float:
+        """Index size used to scale ranking scores for the abstain gate.
+
+        Ranking IDF keeps sqrt damping so rare words stay distinct as the library grows.
+        The match gate is calibrated on scores that do not rise as fast as a unique word's
+        IDF, so above IDF_DAMPING_START this size grows with GATE_SCALE_POWER instead.
+        """
+        total = len(self.docs)
+        if total <= IDF_DAMPING_START:
+            return float(total)
+        return IDF_DAMPING_START * (total / IDF_DAMPING_START) ** GATE_SCALE_POWER
+
     def _idf_for(self, stem_: str) -> float:
         value = self._idf_cache.get(stem_)
         if value is None:
@@ -991,10 +1005,10 @@ class IndexRanker:
         return min(1.0, best / total)
 
     def _score_scale(self) -> float:
-        """Size of one rare word's IDF in this index relative to the reference index."""
+        """Size of one rare word's IDF at the gate index size, relative to the reference index."""
         def rare(entries: float) -> float:
             return math.log(1 + (max(entries, 1.0) - 0.5) / 1.5)
-        return rare(self._effective_docs()) / rare(REFERENCE_ENTRIES)
+        return rare(self._gate_docs()) / rare(REFERENCE_ENTRIES)
 
     def match_strength(self, score: float, evidence: float, lead: float) -> float:
         """How likely this hit is the skill that was asked for, from 0 to 1.
