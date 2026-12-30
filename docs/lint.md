@@ -15,7 +15,8 @@ poneglyph lint --min-score 90                     # fail if any skill scores bel
 poneglyph lint --summary-only                     # aggregate counts and average score only
 poneglyph lint --rule broken-link                 # run only specific rule(s) (repeatable)
 poneglyph lint --ignore-rule description-short    # skip specific rule(s) (repeatable)
-poneglyph lint --category security                # run only rules in a category (repeatable: metadata, structure, security, variant)
+poneglyph lint --category security                # run only rules in a category (repeatable: metadata, structure, security, variant, discovery)
+poneglyph lint --discovery                        # rank each example-task with find; warn when the skill is not in the top 3
 poneglyph lint --list-rules                       # print rule codes, severities, categories and descriptions
 poneglyph lint --list-rules --category variant    # filter the rule catalog by --category / --rule / --ignore-rule
 poneglyph lint --list-rules --json                # rule catalog as JSON
@@ -29,9 +30,10 @@ A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one sk
 - Status per skill: `clean` (no findings), `warning` or `error`.
 - Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`, or any skill below `--min-score N`), 2 for bad arguments (missing path, no skills found, out-of-range `--min-score`, or unknown `--category` / `--rule` / `--ignore-rule` value).
 - `--summary-only` omits per-skill lines in text output and returns `{"summary": {...}}` with `--json`.
-- `--category CAT` (`metadata`, `structure`, `security`, `variant`), `--rule CODE` and `--ignore-rule CODE` are repeatable filters that compose cleanly across text, `--json`, `--format sarif`, `--format github`, `--summary-only`, and `--list-rules`; scores and statuses are recalculated from the kept findings.
+- `--category CAT` (`metadata`, `structure`, `security`, `variant`, `discovery`), `--rule CODE` and `--ignore-rule CODE` are repeatable filters that compose cleanly across text, `--json`, `--format sarif`, `--format github`, `--summary-only`, and `--list-rules`; scores and statuses are recalculated from the kept findings.
+- `--discovery` runs the opt-in `discovery-top3` check (see below). Without that flag, lint findings, scores and output stay the same. `--rule discovery-top3` or `--category discovery` also enables the check, so selecting that rule is enough to run it. `--ignore-rule discovery-top3` drops those findings. `--list-rules` always includes `discovery-top3`.
 - `--format github` emits percent-escaped GitHub Actions `::error` / `::warning` annotations (with `file`, optional `line`, and `title=<rule>`) and composes with `--strict`, `--min-score`, `--category`, `--rule`, and `--ignore-rule` (combining with `--list-rules`, `--summary-only`, or `--json` exits 2). The same shared annotation formatter also powers `poneglyph doctor --format github`, `poneglyph sources check --format github`, and `poneglyph update --check --format github`.
-- `--list-rules` prints rule codes, severities, categories (`metadata`, `structure`, `security`, `variant`) and descriptions from `lint.RULES` without needing a target path (`{"rules": [{"code", "severity", "category", "description"}, ...]}` with `--json`), and accepts `--category CAT` / `--rule CODE` / `--ignore-rule CODE` filters. `--format sarif` exposes each rule's category under `properties.category`.
+- `--list-rules` prints rule codes, severities, categories (`metadata`, `structure`, `security`, `variant`, `discovery`) and descriptions from `lint.RULES` without needing a target path (`{"rules": [{"code", "severity", "category", "description"}, ...]}` with `--json`), and accepts `--category CAT` / `--rule CODE` / `--ignore-rule CODE` filters. `--format sarif` exposes each rule's category under `properties.category`.
 - `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length. With exit code 2, `--json` prints `{"error": "..."}` on stdout instead.
 
 ## Rules
@@ -62,6 +64,7 @@ Structure checks:
 | `variant-unknown` | warning | a variant family or variant the search vocabulary does not know, so a query cannot name it |
 | `variant-default-conflict` | warning | several linted skills claim the default variant of the same family |
 | `verified-without-evidence` | warning | `metadata.status` is `verified` (case-insensitive) but `metadata.verified-by` is missing or blank, or `metadata.sources-checked` is not a real `YYYY-MM-DD` date |
+| `discovery-top3` | warning | with `--discovery` (or `--rule discovery-top3` / `--category discovery`), `metadata.example-task` does not rank this skill in the top 3 of the same ranking path as `poneglyph find`, or the query produces no match; the message names the rank (or `no match`) and the skill keys that ranked above it. Skills without an `example-task` are skipped. The index is built once per lint run. With explicit paths, ranking uses the skills under those paths; with no paths, it uses the configured skill sources that lint already reads |
 
 Security scan (all text files in the skill folder; binary files are skipped; links and code spans inside fenced blocks are ignored only for the link checks):
 

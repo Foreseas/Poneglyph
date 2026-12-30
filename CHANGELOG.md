@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `poneglyph lint --discovery` runs each linted skill's `example-task` through the same ranking path as `poneglyph find` and warns (`discovery-top3`) when the skill is not in the top 3, or when the query produces no match. The check is opt-in. `--rule discovery-top3` or `--category discovery` also enables it.
+
 ### Changed
 
 - The browser skill package splits the list of skill names into further catalog files when one file would pass 60 KiB. `catalog/names.md` stays the entry point and names every other part. Each skill name is listed once, grouped by topic. The 60 KiB catalog-file cap and the 100-file package cap stay the same.

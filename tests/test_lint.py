@@ -522,7 +522,7 @@ class RunnerTests(LintCase):
 
     def test_list_rules_filtering_and_categories_and_sarif_properties(self):
         # Every rule has a valid category in RULE_CATEGORIES
-        valid_categories = {"metadata", "structure", "security", "variant"}
+        valid_categories = {"metadata", "structure", "security", "variant", "discovery"}
         self.assertEqual(set(lint.RULE_CATEGORIES.keys()), set(lint.RULES.keys()))
         self.assertTrue(set(lint.RULE_CATEGORIES.values()) <= valid_categories)
 

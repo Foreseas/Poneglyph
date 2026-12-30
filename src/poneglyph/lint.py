@@ -59,6 +59,7 @@ RULES: dict[str, tuple[str, str]] = {
     "variant-unknown": ("warning", "variant family or variant has no search vocabulary, so a query cannot name it"),
     "variant-default-conflict": ("warning", "more than one linted skill is the default variant of the same family"),
     "verified-without-evidence": ("warning", "metadata status is verified but verified-by or a YYYY-MM-DD sources-checked date is missing"),
+    "discovery-top3": ("warning", "example-task does not rank this skill in the top 3 of the find ranking"),
 }
 
 RULE_CATEGORIES: dict[str, str] = {
@@ -92,9 +93,11 @@ RULE_CATEGORIES: dict[str, str] = {
     "variant-unknown": "variant",
     "variant-default-conflict": "variant",
     "verified-without-evidence": "metadata",
+    "discovery-top3": "discovery",
 }
 
-VALID_CATEGORIES: tuple[str, ...] = ("metadata", "structure", "security", "variant")
+VALID_CATEGORIES: tuple[str, ...] = ("metadata", "structure", "security", "variant", "discovery")
+DISCOVERY_TOP = 3
 
 _SCRIPT_SUFFIXES = {".sh", ".bash", ".zsh", ".py", ".js", ".mjs", ".ts", ".rb", ".pl", ".ps1", ".bat", ".cmd"}
 _DOC_SUFFIXES = {".md", ".markdown", ".txt", ".rst"}
@@ -556,16 +559,126 @@ def _apply_rule_filters(results: list[dict[str, Any]], allowed: set[str] | None)
     return results
 
 
+def _example_task(folder: Path) -> tuple[str | None, int | None]:
+    """The skill's example-task text and its SKILL.md line, or (None, None) when it has none."""
+    try:
+        text = (folder / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None, None
+    try:
+        meta, _ = frontmatter.parse_lenient(text)
+    except Exception:
+        meta = None
+    if not isinstance(meta, dict):
+        return None, None
+    nested = meta.get("metadata") if isinstance(meta.get("metadata"), dict) else {}
+    value = None
+    for scope in (nested, meta):
+        for key in ("example-task", "example_task"):
+            candidate = scope.get(key)
+            if isinstance(candidate, str) and candidate.strip():
+                value = candidate.strip()
+                break
+        if value:
+            break
+    if not value:
+        return None, None
+    line = None
+    for number, raw in enumerate(text.splitlines(), 1):
+        stripped = raw.lstrip()
+        if stripped.startswith("example-task:") or stripped.startswith("example_task:"):
+            line = number
+            break
+    return value, line
+
+
+def _discovery_enabled(
+    discovery: bool,
+    include_rules: Sequence[str] | None,
+    categories: Sequence[str] | None,
+    allowed: set[str] | None,
+) -> bool:
+    """The check runs with --discovery, or when the caller selected the discovery rule or category."""
+    if allowed is not None and "discovery-top3" not in allowed:
+        return False
+    if discovery:
+        return True
+    if include_rules and "discovery-top3" in {code.strip() for code in include_rules}:
+        return True
+    if categories and "discovery" in {cat.strip() for cat in categories}:
+        return True
+    return False
+
+
+def _discovery_sources(paths: Sequence[str | Path] | None, roots: Sequence[Path]):
+    """Index sources for the discovery ranking: configured skill sources, or the given lint roots."""
+    from poneglyph.sources import Source, load_sources
+    if not paths:
+        return [source for source in load_sources() if source.kind == "skill" and source.root.is_dir()]
+    sources = []
+    for index, root in enumerate(roots):
+        sources.append(Source(
+            name=f"lint{index}",
+            path=str(Path(os.path.abspath(root))),
+            kind="skill",
+            category="lint",
+            patterns=("*/SKILL.md", "SKILL.md"),
+            origin="adhoc",
+        ))
+    return sources
+
+
+def _discovery_message(rank: int | None, ranked: Sequence[str]) -> str:
+    if rank is None:
+        if ranked:
+            return "no match; ranked above: " + ", ".join(ranked)
+        return "no match"
+    return f"rank {rank}; ranked above: " + ", ".join(ranked[: rank - 1])
+
+
+def _apply_discovery(results: list[dict[str, Any]], folders: list[Path], sources) -> None:
+    """Rank each example-task with the same find path and warn when the skill is outside the top 3."""
+    from poneglyph.index import Index, build_index
+    from poneglyph.search import QueryError
+
+    if not sources:
+        return
+    index = Index(build_index(list(sources), write=False))
+    by_path = {os.path.normcase(os.path.abspath(entry["path"])): entry for entry in index.entries}
+    limit = max(len(index.entries), 1)
+    for result, folder in zip(results, folders):
+        query, line = _example_task(folder)
+        if not query:
+            continue
+        entry = by_path.get(os.path.normcase(os.path.abspath(folder / "SKILL.md")))
+        try:
+            found = index.find(query, limit=limit)
+            ranked = [item["key"] for item in found["skills"]]
+        except QueryError:
+            ranked = []
+        key = entry["key"] if entry is not None else None
+        rank = ranked.index(key) + 1 if key in ranked else None
+        if rank is not None and rank <= DISCOVERY_TOP:
+            continue
+        result["findings"].append(_finding("discovery-top3", "SKILL.md", line, _discovery_message(rank, ranked)))
+        result["warnings"] += 1
+        result["score"] = max(0, result["score"] - WARNING_COST)
+        if result["status"] == "clean":
+            result["status"] = "warning"
+
+
 def lint_paths(
     paths: Sequence[str | Path] | None = None,
     *,
     include_rules: Sequence[str] | None = None,
     ignore_rules: Sequence[str] | None = None,
     categories: Sequence[str] | None = None,
+    discovery: bool = False,
 ) -> list[dict[str, Any]]:
     """Lint folders, SKILL.md files or skill roots; with no paths, the configured skill sources."""
     allowed = _resolve_allowed_rules(include_rules, ignore_rules, categories)
     roots: list[Path] = []
+    skill_sources = None
     if paths:
         for value in paths:
             path = Path(value).expanduser()
@@ -576,7 +689,8 @@ def lint_paths(
                 raise LintError(f"not a skill folder or SKILL.md: {value}")
     else:
         from poneglyph.sources import load_sources
-        roots = [source.root for source in load_sources() if source.kind == "skill" and source.root.is_dir()]
+        skill_sources = [source for source in load_sources() if source.kind == "skill" and source.root.is_dir()]
+        roots = [source.root for source in skill_sources]
     folders: list[Path] = []
     seen_folders: set[Path] = set()
     for root in roots:
@@ -590,6 +704,9 @@ def lint_paths(
     results = [item[0] for item in paired]
     default_families = [item[1] for item in paired]
     _default_conflicts(results, folders, default_families)
+    if _discovery_enabled(discovery, include_rules, categories, allowed):
+        sources = skill_sources if skill_sources is not None else _discovery_sources(paths, roots)
+        _apply_discovery(results, folders, sources)
     return _apply_rule_filters(results, allowed)
 
 

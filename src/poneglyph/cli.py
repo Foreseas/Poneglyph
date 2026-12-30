@@ -219,7 +219,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--ignore-rule", action="append", dest="ignore_rules", metavar="CODE",
                    help="Ignore findings from this lint rule code (repeatable).")
     p.add_argument("--category", action="append", dest="categories", metavar="CAT",
-                   help="Only run lint rules in this category (repeatable: metadata, structure, security, variant).")
+                   help="Only run lint rules in this category (repeatable: metadata, structure, security, variant, discovery).")
+    p.add_argument("--discovery", action="store_true",
+                   help="run each skill's example-task as a search and warn when the skill is not in the top 3")
     p.add_argument("--list-rules", action="store_true",
                    help="List available lint rule codes, severities and descriptions, then exit.")
 
@@ -1103,7 +1105,8 @@ def _run_lint(args: argparse.Namespace) -> int:
     if args.min_score is not None and not 0 <= args.min_score <= 100:
         return _fail(args, "--min-score must be from 0 to 100")
     try:
-        results = lint.lint_paths(args.paths, include_rules=args.rules, ignore_rules=args.ignore_rules, categories=args.categories)
+        results = lint.lint_paths(args.paths, include_rules=args.rules, ignore_rules=args.ignore_rules,
+                                  categories=args.categories, discovery=bool(args.discovery))
     except (lint.LintError, SourceError, OSError) as error:
         return _fail(args, error)
     summary = lint.summarize(results, min_score=args.min_score)
