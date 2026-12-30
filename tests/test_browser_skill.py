@@ -13,6 +13,7 @@ import tempfile
 import unittest
 import zipfile
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -26,6 +27,32 @@ spec.loader.exec_module(bbs)
 
 LAYOUTS = (("claude", "poneglyph/"), ("gemini", ""))
 
+_tracked_files_uncached = bbs.tracked_files
+_head_files_uncached = bbs.head_files
+
+
+@functools.cache
+def _tracked_files_cached(repo: str) -> tuple[str, ...]:
+    return tuple(_tracked_files_uncached(Path(repo)))
+
+
+def tracked_files(repo: Path) -> list[str]:
+    return list(_tracked_files_cached(str(Path(repo).resolve())))
+
+
+@functools.cache
+def _head_files_cached(repo: str, paths: tuple[str, ...]) -> tuple[tuple[str, bytes], ...]:
+    return tuple(_head_files_uncached(Path(repo), list(paths)).items())
+
+
+def head_files(repo: Path, paths: list[str]) -> dict[str, bytes]:
+    return dict(_head_files_cached(str(Path(repo).resolve()), tuple(paths)))
+
+
+# The builder reads git on every build and validation. Cache those reads for the tests.
+bbs.tracked_files = tracked_files
+bbs.head_files = head_files
+
 
 def git(repo: Path, *args: str) -> str:
     return subprocess.run(
@@ -35,13 +62,46 @@ def git(repo: Path, *args: str) -> str:
     ).stdout
 
 
+@functools.cache
+def library_paths() -> tuple[str, ...]:
+    return tuple(git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines())
+
+
+@functools.cache
 def library_names() -> set[str]:
     names = set()
-    for path in git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines():
+    for path in library_paths():
         rest = path[len(LIBRARY) + 1:]
         if rest.endswith("/SKILL.md") and rest.count("/") == 1:
             names.add(rest.split("/")[0])
     return names
+
+
+@functools.cache
+def built_package(target: str) -> tuple[bytes, dict[str, bytes], list]:
+    return bbs.build(REPO, target)
+
+
+def run_cli(*args: str, out_dir: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args, "--out-dir", str(out_dir)],
+        capture_output=True, encoding="utf-8", errors="replace",
+    )
+
+
+@functools.cache
+def cli_gemini_over_file_limit() -> tuple[int, str, bool]:
+    """One CLI run of the over-limit Gemini build, shared by the tests that check that exit path."""
+    folder = tempfile.TemporaryDirectory()
+    try:
+        tmp = Path(folder.name)
+        bad = subprocess.run(
+            [sys.executable, str(SCRIPT), "--target", "gemini", "--out-dir", str(tmp), "--max-files", "3"],
+            capture_output=True, encoding="utf-8", errors="replace", timeout=300,
+        )
+        return bad.returncode, bad.stderr, (tmp / "poneglyph-skill.zip").exists()
+    finally:
+        folder.cleanup()
 
 
 def catalog_entries(entries: dict[str, bytes], prefix: str) -> list[tuple[str, str | None, str]]:
@@ -75,7 +135,7 @@ def claude_entries(test) -> dict[str, bytes]:
 @functools.cache
 def files_at_head() -> dict[str, bytes]:
     """The whole library and the license as committed, read by one git process: one per file takes minutes."""
-    paths = [*git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines(), "LICENSE"]
+    paths = [*library_paths(), "LICENSE"]
     out = subprocess.run(["git", "-C", str(REPO), "cat-file", "--batch"], check=True, capture_output=True,
                          input="".join(f"HEAD:{path}\n" for path in paths).encode("utf-8")).stdout
     found, start = {}, 0
@@ -95,7 +155,7 @@ def git_bytes(path: str) -> bytes:
 class BrowserSkillTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.built = {target: bbs.build(REPO, target) for target in bbs.TARGETS}
+        cls.built = {target: built_package(target) for target in bbs.TARGETS}
 
     def tmp_path(self) -> Path:
         folder = tempfile.TemporaryDirectory()
@@ -228,7 +288,7 @@ class BrowserSkillTests(unittest.TestCase):
                 assert f"`{rel}`" in entries["catalog/names.md"].decode("utf-8")
 
     def test_large_topic_is_split_by_subtopic(self):
-        _, entries, skills = bbs.build(REPO, "claude")
+        skills = self.built["claude"][2]
         bbs.assign_topics(skills)
         files = bbs.plan_catalog(skills, limit=20 * 1024)
         assert len(files) > len({f.topic for f in files})
@@ -250,14 +310,14 @@ class BrowserSkillTests(unittest.TestCase):
             assert word in desc
 
     def test_every_url_maps_to_a_tracked_file(self):
-        tracked = set(git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines())
+        tracked = set(library_paths())
         for name, _, url in catalog_entries(claude_entries(self), ""):
             assert url == f"{RAW_BASE}{name}/SKILL.md"
             assert url[len("https://raw.githubusercontent.com/Foreseas/Poneglyph/main/"):] in tracked
 
     def test_only_compared_skills_have_a_status_label(self):
         listed = catalog_entries(claude_entries(self), "")
-        content = bbs.head_files(REPO, sorted({f"{LIBRARY}/{name}/SKILL.md" for name, _, _ in listed}))
+        content = head_files(REPO, sorted({f"{LIBRARY}/{name}/SKILL.md" for name, _, _ in listed}))
         for name, status, _ in listed:
             text = content[f"{LIBRARY}/{name}/SKILL.md"].decode("utf-8")
             m = re.search(r'^  status:\s*"?([a-z-]+)"?\s*$', text, re.M)
@@ -275,7 +335,7 @@ class BrowserSkillTests(unittest.TestCase):
         catalog = "\n".join(v.decode("utf-8") for n, v in entries.items() if n.startswith("catalog/"))
         assert set(re.findall(r"Full text in this package: `verified/([^/`]+)/SKILL\.md`", catalog)) == included
         # A verified skill is left out only when its files would break the limit.
-        tracked = git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines()
+        tracked = library_paths()
         files_of = Counter(path[len(LIBRARY) + 1:].split("/")[0] for path in tracked)
         assert all(len(entries) + files_of[n] > 100 for n in verified - included)
         for n in entries:
@@ -291,10 +351,13 @@ class BrowserSkillTests(unittest.TestCase):
                 infos = zf.infolist()
                 assert [i.filename for i in infos] == sorted(i.filename for i in infos)
                 assert all(i.date_time == (1980, 1, 1, 0, 0, 0) for i in infos)
-        runs = []
-        for i in range(2):
-            subprocess.run([sys.executable, str(SCRIPT), "--out-dir", str(tmp_path / str(i))], check=True, capture_output=True)
-            runs.append({t: (tmp_path / str(i) / t / "poneglyph-skill.zip").read_bytes() for t in bbs.TARGETS})
+        def one_process(i: int) -> dict[str, bytes]:
+            result = run_cli(out_dir=tmp_path / str(i))
+            assert result.returncode == 0, result.stderr
+            return {t: (tmp_path / str(i) / t / "poneglyph-skill.zip").read_bytes() for t in bbs.TARGETS}
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            runs = list(pool.map(one_process, range(2)))
         assert runs[0] == runs[1]
 
     def test_nothing_outside_allowed_content(self):
@@ -372,14 +435,15 @@ class BrowserSkillTests(unittest.TestCase):
 
     def test_over_limit_exits_non_zero(self):
         tmp_path = self.tmp_path()
-        ok = subprocess.run([sys.executable, str(SCRIPT), "--target", "gemini", "--out-dir", str(tmp_path / "ok")],
-                            capture_output=True, encoding="utf-8", errors="replace")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            ok_future = pool.submit(run_cli, "--target", "gemini", out_dir=tmp_path / "ok")
+            bad_future = pool.submit(cli_gemini_over_file_limit)
+            ok = ok_future.result()
+            returncode, stderr, zip_exists = bad_future.result()
         assert ok.returncode == 0, ok.stderr
-        bad = subprocess.run([sys.executable, str(SCRIPT), "--target", "gemini", "--out-dir", str(tmp_path / "bad"),
-                              "--max-files", "3"], capture_output=True, encoding="utf-8", errors="replace")
-        assert bad.returncode != 0
-        assert "limit is 3" in bad.stderr
-        assert not (tmp_path / "bad" / "poneglyph-skill.zip").exists()
+        assert returncode != 0
+        assert "limit is 3" in stderr
+        assert not zip_exists
 
     def test_dist_is_git_ignored(self):
         r = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", "dist/claude/poneglyph-skill.zip"])
@@ -405,7 +469,7 @@ class BrowserSkillTests(unittest.TestCase):
         git(repo, "init", "-q")
         git(repo, "add", "--", LIBRARY, "LICENSE")
         git(repo, "commit", "-q", "-m", "init")
-        _, raw_entries, skills = bbs.build(repo, "claude")
+        data_first, raw_entries, skills = bbs.build(repo, "claude")
         entries = {n[len("poneglyph/"):]: v for n, v in raw_entries.items()}
         names_files = self.names_files(entries)
         combined = sum(len(data) for data in names_files.values())
@@ -431,9 +495,8 @@ class BrowserSkillTests(unittest.TestCase):
             if rel != "catalog/names.md":
                 assert f"`{rel}`" in names_md, rel
         data_again, entries_again, _ = bbs.build(repo, "claude")
-        data_first, entries_first, _ = bbs.build(repo, "claude")
         assert data_again == data_first
-        assert entries_again == entries_first == raw_entries
+        assert entries_again == raw_entries
 
 
 # ---------------------------------------------------------------- gemini: self-contained package
@@ -441,10 +504,11 @@ class BrowserSkillTests(unittest.TestCase):
 LIB_PREFIX = LIBRARY + "/"
 
 
+@functools.cache
 def library_files() -> dict[str, list[str]]:
     """Skill name -> tracked files of that skill at HEAD."""
     out: dict[str, list[str]] = {}
-    for path in git(REPO, "ls-tree", "-r", "--name-only", "HEAD", LIBRARY).splitlines():
+    for path in library_paths():
         rest = path[len(LIB_PREFIX):]
         if "/" in rest:
             out.setdefault(rest.split("/")[0], []).append(path)
@@ -483,7 +547,7 @@ INDEX_LINE = re.compile(r'^- (\S+?)(?: \(([^)]+)\))?: `([^`]+)`, heading "([^"]+
 class GeminiSelfContainedTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data, cls.entries, cls.skills = bbs.build(REPO, "gemini")
+        cls.data, cls.entries, cls.skills = built_package("gemini")
         cls.library = library_files()
 
     def skill_blocks(self) -> dict[str, tuple[str, str]]:
@@ -644,15 +708,10 @@ class GeminiSelfContainedTests(unittest.TestCase):
             bbs.build(REPO, "gemini", omitted=((sorted(self.library)[0], "  "),))
 
     def test_file_limit_is_enforced(self):
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        tmp = Path(folder.name)
-        bad = subprocess.run([sys.executable, str(SCRIPT), "--target", "gemini", "--out-dir", str(tmp),
-                              "--max-files", "3"], capture_output=True, encoding="utf-8", errors="replace",
-                             timeout=300)
-        assert bad.returncode == 1, bad.stderr
-        assert "limit is 3" in bad.stderr
-        assert not (tmp / "poneglyph-skill.zip").exists()
+        returncode, stderr, zip_exists = cli_gemini_over_file_limit()
+        assert returncode == 1, stderr
+        assert "limit is 3" in stderr
+        assert not zip_exists
         entries = dict(self.entries)
         for i in range(101 - len(entries)):
             entries[f"skills/extra-{i:03d}.md"] = b"extra\n"
