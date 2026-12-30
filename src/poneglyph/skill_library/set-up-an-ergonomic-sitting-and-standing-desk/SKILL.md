@@ -1,29 +1,32 @@
 ---
 name: set-up-an-ergonomic-sitting-and-standing-desk
-description: "use this when configuring a desk, chair, monitor, laptop and keyboard for comfortable long computer sessions—either seated or alternating sit-stand—to reduce neck, shoulder and wrist strain. Not for diagnosing musculoskeletal injuries or medical physical therapy plans."
+description: "use this when configuring a desk, chair, monitor, laptop and keyboard for comfortable computer work, either seated or alternating between sitting and standing. Not for diagnosing or treating musculoskeletal injuries or medical physical therapy plans."
 metadata:
-  version: "1.0.0"
-  status: "unverified"
-  not-checked: "examples were not executed; not verified against the cited sources"
+  version: "1.0.1"
+  status: "partial"
+  basis: "OSHA Computer Workstations eTool; CCOHS sit/stand desk and monitor positioning; HSE Ireland laptop guidance; NHS repetitive strain injury. Sources opened 2026-12-30; see references/background.md."
+  not-checked: "examples were not executed; checklist and notes are template formats; the exclusion for diagnosed spinal disorders is a scope limit without a separate source"
   resources: "references/background.md"
   tags: "health, ergonomics, desk-setup, posture, home-office"
-  example-task: "Adjust chair height, external monitor height and laptop stand at a home desk so shoulders stay relaxed and eyes hit the top third of the screen."
+  example-task: "Adjust the chair, external monitor and laptop stand at a home sit-stand desk so the shoulders stay relaxed and the top of the screen is at or slightly below eye level."
 ---
 # Set up an ergonomic sitting and standing desk
 
 ## When to use / not
-- Use for setting up a new home-office desk or fixing mild neck, wrist or lower-back discomfort from poor layout.
-- Not for persistent numbness, radiating pain or diagnosed spinal disorders (consult a physician or physiotherapist).
+- Use for setting up a new home-office desk or improving the layout of a seated or sit-stand workstation.
+- Not for diagnosing or treating persistent numbness, tingling or radiating pain, or for diagnosed spinal disorders: consult a physician or physiotherapist. See a doctor if pain, tingling or numbness does not go away or gets worse (NHS RSI).
 
 ## Steps
-1. Set chair height first so feet rest flat on the floor (or a footrest), thighs roughly horizontal with a 2–3 finger gap behind the knees, and backrest supporting the natural curve of the lower back.
-2. Bring elbows to ~90–100° with relaxed shoulders and wrists straight (neutral, not bent upward on steep keyboard feet) when typing; place keyboard and mouse close together on the same surface.
-3. Place the main monitor roughly an arm's length away (50–75 cm) directly in front of you with the top of the screen at or slightly below eye level; raise laptops on a stand paired with an external keyboard and mouse.
-4. Set screen lighting perpendicular to windows where possible to curb glare, adjust font scaling so you do not lean forward, and match screen brightness to ambient room light.
-5. If using a standing desk, alternate regularly (e.g. stand 15–30 min per hour) rather than standing motionless all day, wear supportive shoes or use an anti-fatigue mat, and take brief micro-breaks to look 6 m away and walk.
+1. **Chair**: set the seat so your whole foot rests on the floor or a footrest and your back is supported by the lumbar backrest. Sit back without the front edge of the seat pressing into the backs of your knees. Keep your thighs roughly parallel to the floor (OSHA Chairs, OSHA Positions).
+2. **Keyboard and mouse**: keep your shoulders relaxed, elbows close to your body and bent between about 90 and 120 degrees, and wrists straight in line with your forearms (OSHA Positions). Put the keyboard directly in front of you and the mouse close to it (OSHA Keyboards, OSHA Mouse). Do not use keyboard feet if they make your wrists bend more (OSHA Keyboards).
+3. **Monitor**: place the main monitor directly in front of you, generally 50–100 cm from your eyes, with the top of the screen at or slightly below eye level (OSHA Monitors). Raise a laptop screen on a riser to the same monitor height and use a separate keyboard and mouse if you use the laptop for long periods (HSE Ireland). CCOHS gives about an arm's length as a rough estimate. If text is hard to read, increase the font size instead of moving closer to the screen (CCOHS Monitors).
+4. **Lighting**: place the screen at right angles to windows, and use blinds or drapes to reduce glare from windows (OSHA Environment). Set screen brightness to a comfortable level (HSE Ireland).
+5. **Standing**: when standing, set the desk so the work surface is approximately at standing elbow height, and keep the keyboard, mouse and monitor aligned as when sitting. Wear supportive footwear and consider an anti-fatigue mat. Make sure cables and stored items do not prevent the desk from moving (CCOHS Sit/Stand).
+6. **Alternate and take breaks**: switch between sitting and standing as needed and give your body time to adjust; do not stand for too long, because this may cause foot, knee, hip and back problems (CCOHS Sit/Stand). Take frequent short breaks, and get up and move around during breaks. HSE suggests, for example, 5–10 minutes every hour and notes there is no legal guidance on break length or frequency (HSE). Periodically rest your eyes by looking at a distant object, such as one 20 feet away (OSHA Monitors).
 
 ## Pitfalls
-- Working hours directly on a laptop flat on a table: forces chronic downward neck flexion and shrugged shoulders.
-- Flipping keyboard rear tilt legs up: extends wrists backward and stresses tendons over long sessions.
+- Working directly on a laptop for long periods; use a riser and separate keyboard and mouse (HSE Ireland).
+- Raising the back of the keyboard without checking your wrists: use keyboard feet only if they keep your wrists straight (OSHA Keyboards).
+- Staying in one posture: there is no single correct posture for everyone, and prolonged static sitting is not healthy (OSHA overview, OSHA Positions).
 
 Background, result format, failure cases and sources: [references/background.md](references/background.md).
