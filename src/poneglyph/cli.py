@@ -11,6 +11,7 @@ Skill index (all sources, see "poneglyph sources"):
     serve             local web UI on 127.0.0.1
 
 Strict library and integrations:
+    new               scaffold a new skill package with a valid SKILL.md
     validate          check skill packages against the strict library format
     skills ...        find/list/search/open/validate/index the MCP catalog as JSON
     mcp               run the MCP stdio server (skill_find, skill_open, skill_search, skill_list)
@@ -198,6 +199,15 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("serve", help="Local web UI (loopback only).")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
+
+    p = sub.add_parser("new", help="Scaffold a new skill package with a valid SKILL.md.")
+    p.add_argument("id", help="Skill id: lowercase hyphenated slug, 1 to 64 characters.")
+    p.add_argument("--dir", type=Path, default=None, metavar="PATH",
+                   help="Parent directory for the new package (default: current working directory).")
+    p.add_argument("--description", default=None, metavar="TEXT",
+                   help="Skill description (default: a placeholder the author should replace).")
+    p.add_argument("--force", action="store_true",
+                   help="Replace SKILL.md if the package folder already exists; other files are kept.")
 
     p = sub.add_parser("validate", help="Check skill packages against the strict library format.")
     p.add_argument("--root", type=Path, action="append",
@@ -1018,6 +1028,17 @@ def _run_sources(args: argparse.Namespace) -> int:
 
 # -- strict library / integrations ----------------------------------------
 
+def _run_new(args: argparse.Namespace) -> int:
+    from poneglyph.scaffold import ScaffoldError, create_skill
+    try:
+        path = create_skill(args.id, directory=args.dir, description=args.description, force=args.force)
+    except ScaffoldError as error:
+        _error(str(error))
+        return 2
+    _out(str(path))
+    return 0
+
+
 def _run_validate(roots: Any) -> int:
     from poneglyph.library import SkillError, validate_skill_roots
     try:
@@ -1247,6 +1268,8 @@ def _main(argv: Sequence[str] | None = None) -> int:
         except (ValueError, OSError) as error:
             _error(str(error))
             return 2
+    if command == "new":
+        return _run_new(args)
     if command == "validate":
         return _run_validate(args.root)
     if command == "lint":

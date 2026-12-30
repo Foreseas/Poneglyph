@@ -4,6 +4,7 @@
 
 ### Added
 
+- `poneglyph new <id>` scaffolds a skill package with a valid `SKILL.md` (placeholder description, tags and example-task). `--dir`, `--description` and `--force` are supported. Invalid ids and existing packages without `--force` are refused.
 - `poneglyph lint --discovery` runs each linted skill's `example-task` through the same ranking path as `poneglyph find` and warns (`discovery-top3`) when the skill is not in the top 3, or when the query produces no match. The check is opt-in. `--rule discovery-top3` or `--category discovery` also enables it.
 
 ### Changed
