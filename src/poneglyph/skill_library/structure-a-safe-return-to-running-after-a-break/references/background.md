@@ -1,15 +1,23 @@
 # Structure a safe return to running after a break: background
 
 ## Notes
-Consistent low-intensity volume builds durable running form far faster than boom-and-bust comebacks. Replace worn-out running shoes with compressed midsoles before ramping up.
+The cited programs differ in details because they address different groups: the Berkshire Healthcare program is guided by a physiotherapist after injury, and Couch to 5K is for beginners. Neither defines a fixed starting percentage based on the length of a break. Slight general muscle soreness can be normal, but NHS says not to run if you are in pain (Berkshire Healthcare, NHS Running injuries). If unsure, pause and ask a physiotherapist or doctor.
 
 ## Result format
-4-week return-to-running schedule (3 easy/walk-run sessions + 2 short strength sessions per week) with a simple pain/RPE log.
+A weekly return-to-running schedule with alternating walk-run sessions, rest days, separate strength sessions, and a log of symptoms during and after each session.
 
 ## Failure cases
-- Focal bone pain (e.g., pinpoint shin/foot tenderness) or joint/Achilles pain lingering >24 h: **do not retry running through focal bone pain**—stop running and get a clinical/physiotherapy assessment (to rule out stress injury) before resuming.
-- Persistent chest pressure/pain, severe breathlessness, or collapse: **stop immediately and call emergency services (112 / 911)**; for milder dizziness or unusual exertional symptoms, stop and seek prompt medical evaluation.
+- Pain in a specific spot along a bone, or pain that causes limping: **do not continue running through it**. Rest from activities that cause pain and see a doctor as soon as possible to check for a bone stress injury (AAOS). Do not resume running until a clinician has assessed it and cleared the return.
+- Sudden, sharp Achilles pain, severe or swollen knee pain, or a lot of swelling in the heel: stop running and see a GP straight away (NHS Running injuries).
+- **Stop immediately and call emergency services** (local emergency number, such as 112, 911 or 999) for sudden chest pain or discomfort that does not go away; chest pain spreading to an arm, neck, jaw, stomach or back; chest pain with sweating, nausea, light-headedness or breathlessness; severe difficulty breathing; or fainting during exercise (NHS Chest pain, NHS Shortness of breath, NHS Fainting).
+- Dizziness or other unusual symptoms during exercise: stop exercising and rest, and contact a doctor (Cleveland Clinic).
 
 ## Sources
-- NHS: Chest Pain — When to Call Emergency Services (https://www.nhs.uk/symptoms/chest-pain/)
-- NHS: Couch to 5K & Returning to Exercise Safely (https://www.nhs.uk/live-well/exercise/)
+- Berkshire Healthcare NHS Foundation Trust: Return to running programme (https://www.berkshirehealthcare.nhs.uk/advice/return-to-running-programme)
+- NHS: Get running with Couch to 5K (https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/)
+- NHS: Knee pain and other running injuries (https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/)
+- AAOS OrthoInfo: Stress Fractures (https://www.orthoinfo.org/diseases--conditions/sports-injuries/stress-fractures/)
+- Cleveland Clinic: Exercise Tips (https://my.clevelandclinic.org/departments/heart/patient-education/hvti-resources/exercise-tips)
+- NHS: Chest pain (https://www.nhs.uk/symptoms/chest-pain/)
+- NHS: Shortness of breath (https://www.nhs.uk/symptoms/shortness-of-breath/)
+- NHS: Fainting (https://www.nhs.uk/symptoms/fainting/)
