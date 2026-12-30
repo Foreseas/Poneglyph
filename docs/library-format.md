@@ -21,6 +21,17 @@ tools require and `poneglyph validate` checks:
 
 See the [skill authoring guide](../src/poneglyph/skill_library/README.md).
 
+## Scaffold a new package
+
+`poneglyph new <id>` writes `<id>/SKILL.md` in the current directory (or under `--dir PATH`).
+The id must be a lowercase hyphenated slug of 1..64 characters, the same rule as `name`.
+The file is UTF-8 without a BOM and uses LF line endings. Frontmatter includes `name`,
+a placeholder `description` (override with `--description TEXT`), `metadata.version`,
+placeholder `tags` and `example-task`, and a short body. Replace the placeholders, then
+run `poneglyph validate --root <dir>` and `poneglyph lint --strict <dir>/<id>`.
+An existing package folder or `SKILL.md` is left unchanged unless `--force` is set;
+`--force` rewrites only `SKILL.md` and never deletes other files.
+
 ## Optional review fields
 
 These `metadata` keys describe how far a skill was checked. They are optional and never change the search order. Results show
