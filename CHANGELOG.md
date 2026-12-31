@@ -168,6 +168,18 @@
   teleports, data across servers, moderation, translation, testing, generated maps, working with an AI agent). They are based on the
   Roblox Creator Docs and on open-source games, which each skill names. The code samples were not run in Roblox Studio.
 - `lessons-from-a-roblox-co-op-shooter`: 20 real bugs and improvements from one finished Roblox game, with cause, fix, proof and rule.
+- 29 more Roblox skills. Building blocks: player and character lifecycle, loading screens, streaming, zones and triggers, dialogue
+  and NPC shops, placement, pets, levels and skill trees, loot, status effects, health and damage, minimaps, codes and group
+  rewards, rewarded ads and subscriptions, settings menus, Rojo project setup, exploit audit, working in teams. Eleven more genres:
+  RPG, roleplay, story, farming, fishing, mining, sports, dress-up, 2D and top-down, puzzle and escape, turn-based and card games.
+  API names were looked up in the Roblox Creator Docs of December 2026; the Luau samples parse (StyLua) but were not run in Studio.
+- Seven skills from reading the source of five open-source Roblox games on GitHub (Zombie Strike, Miner's Haven, Vesteria, Slither,
+  Traitor): `read-roblox-game-source-code` (how to find out how an unknown project is built), `learn-from-open-source-roblox-games`
+  (comparison and which game to open for which question) and one `lessons-from-roblox-...` case study per game with file paths and
+  the commit that was read. The games were read, not run; large files were sampled.
+- These 36 skills have search phrases in English and German. They were reviewed so that they help with the person's own game and
+  are not copied as a design: sample names and tuning values are marked as placeholders, optional features are worded as options,
+  and each case study says at the top and in its description that it is a study of another team's game and when each pattern fits.
 - Two skills with search phrases in English and German: `prevent-crlf-and-header-injection` (header injection, response splitting and forged log
   lines; compared with its sources) and `record-findings-as-evidence` (reports that separate evidence from guesses; its own method, not tested).
 - Lint rule `exclusion-unmarked` for a point under "When to use / not" that does not say that it is an exclusion.

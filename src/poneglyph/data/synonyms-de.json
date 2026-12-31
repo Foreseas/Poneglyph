@@ -24,6 +24,12 @@
   "roblox schritte sound",
   "roblox lautstärke"
  ],
+ "add-roblox-codes-and-group-rewards": [
+  "roblox codes einlösen",
+  "roblox promo codes",
+  "roblox gruppenbelohnung",
+  "roblox gruppe beitreten bonus"
+ ],
  "add-roblox-game-feel": [
   "roblox effekte",
   "roblox treffer effekt",
@@ -43,6 +49,12 @@
   "roblox taste e gedrückt halten",
   "roblox nähe prompt",
   "roblox tür öffnen taste"
+ ],
+ "add-roblox-rewarded-ads-and-subscriptions": [
+  "roblox belohnte werbung",
+  "roblox abonnement",
+  "roblox werbevideo belohnung",
+  "roblox adservice"
  ],
  "add-roblox-social-play": [
   "roblox freunde einladen",
@@ -422,6 +434,12 @@
   "stromzähler ablesen",
   "verbrauch kontrollieren",
   "gaszähler"
+ ],
+ "audit-roblox-games-for-exploits": [
+  "roblox exploits prüfen",
+  "roblox remotes sicherheit",
+  "roblox anti cheat",
+  "roblox hacker schutz"
  ],
  "audit-spreadsheet-formulas-for-errors": [
   "excel formeln pruefen",
@@ -952,6 +970,13 @@
   "entwicklungsumgebung gleich alle",
   "nix develop"
  ],
+ "build-roblox-2d-and-top-down-games": [
+  "roblox 2d spiel",
+  "roblox sidescroller",
+  "roblox top-down",
+  "roblox isometrische kamera",
+  "roblox jump n run"
+ ],
  "build-roblox-camera-cutscenes": [
   "roblox zwischensequenz kamera",
   "roblox kamerafahrt",
@@ -965,16 +990,46 @@
   "roblox chat tag",
   "roblox legacy chat migrieren"
  ],
+ "build-roblox-dialogue-and-npc-shops": [
+  "roblox npc dialog",
+  "roblox npc laden kaufen",
+  "roblox gespräch auswahl",
+  "roblox schreibmaschinen text"
+ ],
+ "build-roblox-dress-up-games": [
+  "roblox anziehspiel",
+  "roblox modenschau",
+  "roblox outfit abstimmung",
+  "roblox laufsteg"
+ ],
  "build-roblox-experiences": [
   "roblox spiel erstellen",
   "roblox spiel programmieren",
   "roblox tycoon bauen",
   "rojo einrichten"
  ],
+ "build-roblox-farming-games": [
+  "roblox farm spiel",
+  "roblox garten pflanzen",
+  "roblox wachsen offline",
+  "roblox samenladen"
+ ],
+ "build-roblox-fishing-games": [
+  "roblox angelspiel",
+  "roblox angeln minispiel",
+  "roblox angelrute",
+  "roblox fische fangen"
+ ],
  "build-roblox-games-with-roblox-ts-and-flamework": [
   "roblox typescript spielentwicklung",
   "roblox flamework service erstellen",
   "roblox roblox-ts einrichten"
+ ],
+ "build-roblox-health-and-damage": [
+  "roblox schadenssystem",
+  "roblox leben schaden",
+  "roblox lebensregeneration",
+  "roblox kill zuordnen"
  ],
  "build-roblox-horror-games": [
   "roblox horrorspiel",
@@ -996,12 +1051,42 @@
   "roblox leaderstats",
   "roblox statistik spielerliste"
  ],
+ "build-roblox-levels-and-skill-trees": [
+  "roblox level system xp",
+  "roblox fähigkeitenbaum",
+  "roblox erfahrungspunkte kurve",
+  "roblox statuspunkte"
+ ],
+ "build-roblox-loading-screens": [
+  "roblox ladebildschirm",
+  "roblox ladescreen bauen",
+  "roblox assets vorladen",
+  "roblox replicatedfirst"
+ ],
+ "build-roblox-loot-and-random-rewards": [
+  "roblox loot tabelle",
+  "roblox zufällige drops gewichtet",
+  "roblox kisten wahrscheinlichkeit",
+  "roblox pity system"
+ ],
  "build-roblox-melee-combat": [
   "roblox schwertkampf",
   "roblox kampfsystem",
   "roblox combo",
   "roblox hitbox",
   "roblox blocken parieren"
+ ],
+ "build-roblox-minimaps-and-waypoints": [
+  "roblox minikarte",
+  "roblox wegpunkt marker",
+  "roblox kompass",
+  "roblox questpfeil"
+ ],
+ "build-roblox-mining-games": [
+  "roblox bergbau spiel",
+  "roblox mining simulator",
+  "roblox blöcke abbauen erze",
+  "roblox spitzhacke"
  ],
  "build-roblox-mobile-touch-controls": [
   "roblox touchsteuerung",
@@ -1022,12 +1107,30 @@
   "roblox checkpoint",
   "roblox parkour"
  ],
+ "build-roblox-pets-and-companions": [
+  "roblox haustier system",
+  "roblox haustier folgt spieler",
+  "roblox eier ausbrüten",
+  "roblox pets ausrüsten"
+ ],
  "build-roblox-physics-mechanics": [
   "roblox aufzug",
   "roblox bewegliche plattform",
   "roblox ragdoll",
   "roblox tür script",
   "roblox physik"
+ ],
+ "build-roblox-placement-systems": [
+  "roblox platzierungssystem",
+  "roblox bauen raster",
+  "roblox möbel platzieren",
+  "roblox baumodus vorschau"
+ ],
+ "build-roblox-puzzle-and-escape-games": [
+  "roblox escape room",
+  "roblox rätselspiel",
+  "roblox zahlenschloss",
+  "roblox druckplatten"
  ],
  "build-roblox-racing-games": [
   "roblox auto fahren",
@@ -1036,12 +1139,31 @@
   "roblox kart",
   "roblox drift"
  ],
+ "build-roblox-roleplay-games": [
+  "roblox rollenspiel",
+  "roblox stadt spiel jobs",
+  "roblox lebenssimulation",
+  "roblox häuser einrichten"
+ ],
  "build-roblox-round-based-games": [
   "roblox rundensystem",
   "roblox minispiele",
   "roblox map abstimmung",
   "roblox verstecken spiel",
   "roblox runden lobby"
+ ],
+ "build-roblox-rpg-games": [
+  "roblox rpg bauen",
+  "roblox dungeon spiel",
+  "roblox klassen ausrüstung",
+  "roblox bosskampf",
+  "roblox mmorpg"
+ ],
+ "build-roblox-settings-menus": [
+  "roblox einstellungen menü",
+  "roblox lautstärke regler",
+  "roblox grafik optionen",
+  "roblox einstellungen speichern"
  ],
  "build-roblox-shooter-games": [
   "roblox waffen system",
@@ -1055,6 +1177,24 @@
   "roblox pet simulator",
   "roblox klicker spiel",
   "roblox zonen freischalten"
+ ],
+ "build-roblox-sports-games": [
+  "roblox sportspiel",
+  "roblox fußball spiel",
+  "roblox ball physik lag",
+  "roblox basketball"
+ ],
+ "build-roblox-status-effects-and-stats": [
+  "roblox statuseffekte",
+  "roblox buffs debuffs",
+  "roblox werte modifikatoren",
+  "roblox gift betäubung"
+ ],
+ "build-roblox-story-games": [
+  "roblox story spiel",
+  "roblox kapitel spiel",
+  "roblox geschichte koop",
+  "roblox geskriptete ereignisse"
  ],
  "build-roblox-survival-games": [
   "roblox überlebensspiel",
@@ -1073,6 +1213,12 @@
   "roblox tower defense",
   "roblox türme platzieren",
   "roblox gegnerwellen"
+ ],
+ "build-roblox-turn-based-and-card-games": [
+  "roblox kartenspiel",
+  "roblox rundenbasiert",
+  "roblox brettspiel",
+  "roblox deck handkarten"
  ],
  "build-roblox-tycoon-games": [
   "roblox tycoon bauen",
@@ -1711,6 +1857,12 @@
   "verstorbener verträge",
   "erbe bankkonto",
   "vater gestorben abos"
+ ],
+ "collaborate-on-roblox-games-in-teams": [
+  "roblox team create",
+  "roblox zusammen entwickeln",
+  "roblox gruppe rechte",
+  "roblox team arbeitsweise"
  ],
  "collect-and-use-rainwater-in-a-small-garden": [
   "regenwasser nutzen garten",
@@ -2668,6 +2820,12 @@
   "roblox remote spy erkennen",
   "roblox anti cheat honeypot"
  ],
+ "detect-roblox-zones-and-triggers": [
+  "roblox zone erkennen",
+  "roblox sicherheitszone",
+  "roblox touched unzuverlässig",
+  "roblox bereich betreten"
+ ],
  "develop-roblox-games-with-ai-agents": [
   "roblox studio mcp",
   "roblox spiel ki bauen",
@@ -3513,6 +3671,12 @@
   "roblox webhook signatur",
   "roblox open cloud benachrichtigungen"
  ],
+ "handle-roblox-player-and-character-lifecycle": [
+  "roblox spieler beitritt verlassen",
+  "roblox charakter respawn",
+  "roblox playeradded characteradded",
+  "roblox spieler geladen"
+ ],
  "handle-roblox-right-to-be-forgotten-requests": [
   "roblox löschanfrage spielerdaten",
   "roblox dsgvo löschanfrage",
@@ -3889,6 +4053,12 @@
   "vokabeln lernen plan",
   "fremdsprache schneller"
  ],
+ "learn-from-open-source-roblox-games": [
+  "open source roblox spiele",
+  "roblox spiele github",
+  "roblox architektur beispiele",
+  "echte roblox spiele code"
+ ],
  "learn-with-active-recall": [
   "aktives abrufen lernen",
   "lerntechnik spaced repetition",
@@ -3905,6 +4075,36 @@
   "roblox extraction shooter",
   "roblox bots schießen wände",
   "roblox veröffentlichung prüfen"
+ ],
+ "lessons-from-roblox-miners-haven": [
+  "miners haven quellcode",
+  "roblox fabrik tycoon beispiel",
+  "roblox basis speichern",
+  "roblox rebirth formel"
+ ],
+ "lessons-from-roblox-slither": [
+  "slither roblox quellcode",
+  "roblox-ts spiel beispiel",
+  "roblox state store",
+  "roblox state sync beispiel"
+ ],
+ "lessons-from-roblox-traitor": [
+  "traitor roblox quellcode",
+  "roblox spielmodi rollen",
+  "roblox runden engine",
+  "roblox verräter spiel"
+ ],
+ "lessons-from-roblox-vesteria": [
+  "vesteria quellcode",
+  "roblox mmorpg beispiel",
+  "roblox monster client rendern",
+  "roblox viele monster lag"
+ ],
+ "lessons-from-roblox-zombie-strike": [
+  "zombie strike quellcode",
+  "roblox lobby mission server",
+  "roblox dungeon räume",
+  "roblox koop shooter beispiel"
  ],
  "level-and-stabilize-a-vibrating-washing-machine": [
   "waschmaschine wackelt",
@@ -5710,6 +5910,12 @@
   "was wird abgezogen gehalt",
   "netto weniger"
  ],
+ "read-roblox-game-source-code": [
+  "roblox quellcode lesen",
+  "roblox projekt verstehen",
+  "roblox spiel analysieren",
+  "roblox projekt aufbau"
+ ],
  "read-spreadsheet-files-safely": [
   "excel lesen",
   "tabellenkalkulation lesen",
@@ -7029,6 +7235,13 @@
   "roblox durch wände",
   "roblox collisiongroup"
  ],
+ "set-up-roblox-projects-with-rojo": [
+  "rojo einrichten",
+  "roblox vscode",
+  "roblox git",
+  "wally pakete",
+  "rokit"
+ ],
  "set-up-roblox-teams-and-spawns": [
   "roblox teams einrichten",
   "roblox spawnpunkte",
@@ -7324,6 +7537,12 @@
   "antwort stueckweise",
   "großer download server speicher",
   "antwort streamen"
+ ],
+ "stream-roblox-worlds": [
+  "roblox streamingenabled",
+  "roblox große karte laden",
+  "roblox instanzen streaming",
+  "roblox teile fehlen client"
  ],
  "stream-unbuffered-cli-progress": [
   "cli ausgabe ungepuffert",
