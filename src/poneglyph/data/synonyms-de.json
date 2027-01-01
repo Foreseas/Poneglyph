@@ -4532,6 +4532,13 @@
   "offene rechnung",
   "zahlungserinnerung"
  ],
+ "measure-3d-model-references": [
+  "3d modell vorlage vergleichen",
+  "modell passt nicht zur vorlage",
+  "3d modelle überlagern",
+  "glb proportionen messen",
+  "modell sieht falsch"
+ ],
  "measure-and-fit-a-no-pull-dog-harness-without-chafing": [
   "hundegeschirr größe",
   "hund zieht geschirr",
@@ -4609,6 +4616,20 @@
   "roblox veraltete funktionen ersetzen",
   "roblox alte skripte migrieren",
   "roblox bodymover ersetzen"
+ ],
+ "model-roblox-characters": [
+  "roblox figur modellieren",
+  "roblox charakter bauen blender",
+  "roblox npc modell erstellen",
+  "roblox figur sieht billig",
+  "roblox eigener rig r15"
+ ],
+ "model-roblox-set-pieces": [
+  "roblox bühne modellieren",
+  "roblox kulisse bauen",
+  "roblox requisiten 3d modell",
+  "roblox map assets blender",
+  "roblox großes modell bauen"
  ],
  "model-slowly-changing-dimensions": [
   "sich langsam aendernde dimensionen",

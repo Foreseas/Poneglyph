@@ -3342,6 +3342,13 @@
   "overdue invoice",
   "late payment"
  ],
+ "measure-3d-model-references": [
+  "compare 3d model reference",
+  "model does not match reference",
+  "overlay two 3d models",
+  "measure glb proportions",
+  "why model looks wrong"
+ ],
  "measure-and-fit-a-no-pull-dog-harness-without-chafing": [
   "dog harness size",
   "harness rubs",
@@ -3406,6 +3413,20 @@
   "roblox deprecated apis",
   "roblox replace wait task",
   "roblox migrate bodymovers"
+ ],
+ "model-roblox-characters": [
+  "roblox character model",
+  "roblox npc 3d model",
+  "blender character for roblox",
+  "roblox custom rig r15",
+  "roblox game quality character"
+ ],
+ "model-roblox-set-pieces": [
+  "roblox stage model",
+  "roblox prop 3d model",
+  "roblox map assets blender",
+  "roblox concert scenery",
+  "roblox landmark mesh"
  ],
  "model-slowly-changing-dimensions": [
   "scd type 2",

@@ -3,3 +3,4 @@
 src/poneglyph/skill_library/** text eol=lf
 bin/* text eol=lf
 *.png binary
+*.jpg binary

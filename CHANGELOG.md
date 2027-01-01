@@ -4,6 +4,14 @@
 
 ### Added
 
+- Three skills for 3D assets for Roblox, the first in the library that ship scripts and pictures next to their text:
+  `model-roblox-characters` (a figure with sculpted body and face, simulated clothes, modelled hair, baked textures and an R15 rig),
+  `model-roblox-set-pieces` (large scenery and props with shared meshes and collision boxes) and `measure-3d-model-references`
+  (compare an own model with a reference by overlay, with tables of outline, depth and colour). Each carries its Python toolkit
+  (numpy, Pillow) and a check and export through Blender with the settings Roblox Studio documents. Every example was built from a
+  fresh copy of the skill folder and taken through Blender 5.3; the import into Studio itself was not run. The three example figures
+  differ in build, face, skin, hair and clothes on purpose, and the skill says to start every figure from its brief. Search phrases
+  in English and German. The library now has 1,319 skills. `.gitattributes` marks `*.jpg` as binary.
 - `poneglyph new <id>` scaffolds a skill package with a valid `SKILL.md` (placeholder description, tags and example-task). `--dir`, `--description` and `--force` are supported. Invalid ids and existing packages without `--force` are refused.
 - `poneglyph lint --discovery` runs each linted skill's `example-task` through the same ranking path as `poneglyph find` and warns (`discovery-top3`) when the skill is not in the top 3, or when the query produces no match. The check is opt-in. `--rule discovery-top3` or `--category discovery` also enables it.
 
