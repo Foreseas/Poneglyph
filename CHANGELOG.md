@@ -130,6 +130,10 @@
 
 ### Fixed
 
+- `make-good-roblox-3d-assets` made assets duller than no skill at all: in five blind pairs its first version lost on
+  colour (one tone for everything, metal that turned dark). Version 1.1.0 plans light and dark before colour, asks for one
+  focal point and a clear main colour, paints metal when there are no textures, and covers things that are held, sat in,
+  opened or climbed. In eight new blind pairs all four judges had it ahead; the numbers are in its background file.
 - The browser package for Gemini could not be built since the three skills with scripts and pictures were added: it bundles
   every file of a skill as text and stopped at the first picture. Those three skills are now left out of that package and
   named there with the reason.
