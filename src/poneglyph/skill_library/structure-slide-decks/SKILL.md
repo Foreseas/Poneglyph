@@ -2,7 +2,7 @@
 name: structure-slide-decks
 description: "use this when you plan the storyline and slide structure of a presentation for a meeting, pitch or talk: audience and goal, key message first, storyline frameworks, action titles, one idea per slide, data slides and speaker notes. Not for picking design templates or editing pptx files programmatically."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -25,7 +25,7 @@ metadata:
 4. **Ghost deck**: write only slide titles first; read them in order — they should tell the whole story.
 5. **Action titles**: full sentences with the insight ("Support costs rose 30 % since 2024"), not topic labels ("Support costs").
 6. **One idea per slide**; body proves the title (chart, 3 bullets, image).
-7. **Data slides**: one chart, highlighted point (see design-clear-charts), source line.
+7. **Data slides**: one chart, highlighted point, source line.
 8. **Opening and close**: start with the message or the question; end with the ask and next steps, not "Questions?" alone.
 9. **Speaker notes**: what to say, timing; appendix for detail.
 10. **Time**: roughly 1–2 minutes per content slide.

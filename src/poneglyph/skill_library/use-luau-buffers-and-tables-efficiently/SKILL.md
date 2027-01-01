@@ -2,7 +2,7 @@
 name: use-luau-buffers-and-tables-efficiently
 description: "use this when Roblox Luau code creates many tables or temporary values in hot loops, when you want compact numeric storage with the buffer library, or when you choose between table literals, table.create, table.insert, table.clear, table.clone and table.freeze — buffer.create, buffer.readf32/writef32, buffer.readbits/writebits, little-endian layout, 0-based buffer offsets, avoiding allocations and GC pressure (buffer, Tabellen effizient, Speicherzuweisung, Garbage Collector, Luau Performance, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "Roblox live creator docs opened 2026-12-27: luau/tables (arrays, dictionaries, references, shallow/deep clone, freeze), reference/engine/libraries/buffer (markdown HTTP 200, HTML HTTP 502; cross-checked with the GitHub Roblox/creator-docs buffer.yaml), reference/engine/libraries/table (create, clear, clone, move), luau/native-code-gen (buffers as native candidates); plus luau.org performance (table creation, iteration, allocation and GC) and luau.org library; API names compared with local globalTypes.d.luau. 2026-12-29: buffer reference checked: readbits and writebits take a bitOffset counted in bits."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; no allocation, GC or timing measurement was taken"
@@ -15,7 +15,7 @@ metadata:
 ## When to use / not
 - Use when hot loops allocate many short-lived tables, closures or other values and you want fewer allocations and less garbage collector work.
 - Use when storing large amounts of numeric or binary data compactly with `buffer`, or choosing table construction and reuse patterns.
-- Not for finding memory that keeps growing because references are never released (see `find-and-fix-roblox-memory-leaks`).
+- Not for finding memory that keeps growing because references are never released (see `optimize-roblox-performance`).
 - Not for deciding whether a compute-heavy script should use `--!native` (see `speed-up-roblox-scripts-with-native-code-generation`).
 - Not for sharing data between Actors in Parallel Luau (see `parallelize-roblox-computation-with-actors`).
 - Never assume a buffer keeps its identity when passed through Roblox APIs or custom events; the receiver gets a copy.

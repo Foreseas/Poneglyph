@@ -525,6 +525,11 @@ end
             with self.subTest(case=label):
                 self.assertEqual(body_start(text), expected)
 
+    def test_a_code_block_that_shows_a_fence_does_not_hide_the_title(self):
+        body = "````md\n```\n# Shown\n````\n\n# Real\n\nThe text.\n```sh\nls\n```\nMore.\n"
+        self.assertEqual(first_heading(body), "Real")
+        self.assertEqual(first_paragraph(body), "The text.")
+
     def test_first_heading_and_paragraph(self):
         heading_cases = {
             "skips fenced hash lines": ("```\n# not a heading\n```\n# Real\n", "Real"),

@@ -1,8 +1,8 @@
 ---
 name: repair-loose-cabinet-hinges-and-drawer-slides
-description: "use this when cabinet hinge screws strip out of particleboard/MDF or when metal/wooden drawer slides stick, bind, or derail, and you need to repair stripped fixings or service drawer runners. For intact Euro cup-hinge 3-axis alignment, see adjust-sagging-european-cup-hinges-on-kitchen-cabinets."
+description: "use this when cabinet hinge screws strip out of particleboard/MDF or when metal/wooden drawer slides stick, bind, or derail, and you need to repair stripped fixings or service drawer runners. Not for the 3-axis alignment of intact Euro cup hinges."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -12,12 +12,12 @@ metadata:
 # Repair and align loose cabinet hinges and drawer slides
 
 ## When to use / not
-- Use for repairing stripped hinge screw holes in particleboard/MDF and servicing sticking or derailing drawer slides (for intact cup-hinge 3-axis alignment, see `adjust-sagging-european-cup-hinges-on-kitchen-cabinets`).
+- Use for repairing stripped hinge screw holes in particleboard/MDF and servicing sticking or derailing drawer slides (intact cup hinges only need their 3-axis alignment, see step 2).
 - Not for structural wall-cabinet re-anchoring into masonry (use load-rated wall rails/anchors).
 
 ## Steps
 1. Diagnose the fault first: distinguish between **misaligned hinges** (screws tight, door crooked) and **stripped particleboard holes** (screws spin freely or mounting plate pulls away).
-2. If mounting plates are tight and screws hold firmly, route straight to `adjust-sagging-european-cup-hinges-on-kitchen-cabinets` for 3-axis cup-hinge alignment rather than removing hardware.
+2. If mounting plates are tight and screws hold firmly, align the door with the 3-axis adjustment screws of the cup hinge rather than removing hardware.
 3. Before drilling any stripped mounting-plate holes, **measure the cabinet panel thickness** (often only 16–19 mm) and set a drill depth stop so you never punch through the finished outer cabinet side.
 4. For **stripped screw holes in particleboard/MDF**, remove the door, clear loose crumbs, and either glue in a hardwood **dowel** (drill to 6–8 mm, glue with PVA wood glue, let cure, cut flush, pre-drill) OR install a **hinge repair plate** (stainless plate bridging intact wood around the blown-out area) or **Euro system screws** with matching 5 mm nylon sleeves.
 5. For **sticking or derailing drawers**, empty the drawer, release the slide clips, vacuum debris from the tracks, verify both cabinet-side rails are **parallel and level**, tighten loose screws, and apply **only a lubricant approved by your slide manufacturer** (some polymer/ball-bearing slides are factory-lubricated or specify dry PTFE/silicone only).

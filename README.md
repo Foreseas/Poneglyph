@@ -60,10 +60,6 @@ If your terminal does not find `poneglyph`, use the full path that the installer
 - [Sources](docs/sources.md): add your own skills and notes
 - [MCP contract](docs/mcp-contract.md)
 - [Library format](docs/library-format.md), [variants](docs/variants.md), [lint](docs/lint.md) and [lockfile](docs/lockfile.md)
-
-## Lint discovery check
-
-`poneglyph lint --discovery` runs each linted skill's `metadata.example-task` as a search through the same ranking path as `poneglyph find`. It warns (`discovery-top3`) when that skill is not among the top 3 results, or when the query produces no match. The warning names the rank (or `no match`) and the skill keys that ranked above it. Skills without an `example-task` are skipped. The check is opt-in: without `--discovery`, lint is unchanged. `--rule discovery-top3` or `--category discovery` also enables the check. When you pass explicit paths, ranking uses the skills under those paths. Details: [lint](docs/lint.md).
 - [Development](docs/development.md) and [all commands](docs/development.md#commands-in-detail)
 - [Troubleshooting](docs/troubleshooting.md)
 

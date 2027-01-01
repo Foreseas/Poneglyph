@@ -2,7 +2,7 @@
 name: avoid-blocking-the-event-loop
 description: "Use this when Node.js or Python asyncio services have latency spikes, timeouts or health check failures caused by CPU-heavy or blocking calls on the event loop. Covers detecting loop lag, offloading to worker threads or executors, sync APIs to avoid, JSON and regex hot spots, and chunking work."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "event-loop, blocking-io, asyncio, nodejs, worker-threads, run-in-executor, latency"
   example-task: "Our FastAPI service times out health checks when one endpoint resizes images and another uses requests.get inside async def. Fix it."
   status: "unverified"
@@ -29,7 +29,7 @@ data = await asyncio.to_thread(blocking_call, arg)   # I/O-bound blocking libs
 loop = asyncio.get_running_loop()
 img = await loop.run_in_executor(process_pool, resize, raw)  # CPU-bound
 # detect: PYTHONASYNCIODEBUG=1, loop.slow_callback_duration = 0.05
-// Node: const h = perf_hooks.monitorEventLoopDelay(); h.enable(); h.percentile(99)
+# Node: const h = perf_hooks.monitorEventLoopDelay(); h.enable(); h.percentile(99)
 ```
 
 ## Pitfalls

@@ -15,7 +15,8 @@ tools require and `poneglyph validate` checks:
 - `name` equals the folder name (lowercase hyphenated, max 64), `description` has
   1–1024 characters, `metadata.version` is numeric `major.minor.patch`, the body is not
   empty;
-- `metadata.resources` lists every supporting file exactly once;
+- `metadata.resources` lists every supporting file exactly once (the text links each
+  document and says when it helps, which `poneglyph lint` checks);
 - optional `metadata.variant-family`, `metadata.variant` and `metadata.variant-default` mark
   the variant a skill covers ([Variants](variants.md)).
 
@@ -28,7 +29,8 @@ The id must be a lowercase hyphenated slug of 1..64 characters, the same rule as
 The file is UTF-8 without a BOM and uses LF line endings. Frontmatter includes `name`,
 a placeholder `description` (override with `--description TEXT`), `metadata.version`,
 placeholder `tags` and `example-task`, and a short body. Replace the placeholders, then
-run `poneglyph validate --root <dir>` and `poneglyph lint --strict <dir>/<id>`.
+run `poneglyph validate --root <dir>` and `poneglyph lint --strict <dir>/<id>`, which
+reports placeholders that are left.
 An existing package folder or `SKILL.md` is left unchanged unless `--force` is set;
 `--force` rewrites only `SKILL.md` and never deletes other files.
 

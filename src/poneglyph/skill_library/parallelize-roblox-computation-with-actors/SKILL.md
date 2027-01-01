@@ -2,7 +2,7 @@
 name: parallelize-roblox-computation-with-actors
 description: "use this when parallelizing CPU-heavy Luau work across cores in Roblox using Parallel Luau and Actors — Actor isolation and separate Luau VMs, task.desynchronize and task.synchronize, ConnectParallel, Actor:SendMessage, BindToMessage, BindToMessageParallel, SharedTable and SharedTableRegistry, thread safety levels, and worker pool sizing (Parallel Luau, Multithreading, Actor, SharedTable, mehrere Kerne, desynchronize, synchronize, Roblox, Luau)."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   status: "partial"
   basis: "Roblox live creator docs opened 2026-12-26 (markdown versions, HTTP 200): scripting/multithreading, reference/engine/classes/Actor, reference/engine/datatypes/SharedTable, reference/engine/classes/SharedTableRegistry, reference/engine/libraries/task, and reference/engine/datatypes/RBXScriptSignal. 2026-12-29: Actor inheritance in the Actor reference versus scripting/multithreading, message binding and Instance:Clone (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; multi-core speedup and thread-safety runtime checks not tested in Studio"
@@ -16,7 +16,7 @@ metadata:
 - Use when CPU-heavy, independent tasks (such as procedural terrain/noise generation, batch raycast validation, or NPC simulation) bottleneck a single serial thread.
 - Use when designing cross-Actor communication with `Actor:SendMessage`, `BindToMessageParallel`, `SharedTable`, and `SharedTableRegistry`.
 - Not for simple single-threaded delays or frame loops without CPU contention (see `schedule-roblox-work-with-runservice-and-task`).
-- Not for diagnosing general GPU, memory, or network bottlenecks before profiling (see `profile-and-speed-up-a-roblox-game`).
+- Not for diagnosing general GPU, memory, or network bottlenecks before profiling (see `optimize-roblox-performance`).
 - Never call `require()` inside a desynchronized parallel phase; require modules in serial first.
 - Never write to unsafe DataModel properties or instances while desynchronized; call `task.synchronize()` first.
 

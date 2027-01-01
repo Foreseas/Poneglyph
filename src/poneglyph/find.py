@@ -17,7 +17,8 @@ BRIEF = 200  # characters of a description in the list, without its "Not for ...
 BRIEF_LIMITS = 90
 
 _OPENING = re.compile(r"^use (?:this )?(?:skill )?(?=(?:when|whenever|if|for|to)\b)", re.IGNORECASE)
-_LIMITS = re.compile(r"\bNot (?:for|a|about|legal|medical|financial|tax)\b[^.]*(?:\.(?=\s|$)|$)")
+# A sentence that starts with "Not", up to its end: a dot inside "X.509", "CHANGELOG.md" or "e.g. apples" is none.
+_LIMITS = re.compile(r"(?:^|(?<=[.!?)] ))Not\b.*?(?:(?<!\be\.g)(?<!\bi\.e)\.(?= |$)|$)")
 
 
 def _cut(text: str, width: int) -> str:

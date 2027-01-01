@@ -2,7 +2,7 @@
 name: ship-mobile-app-releases-safely
 description: "Use this when releasing iOS and Android apps where you cannot roll back installed versions. Covers staged rollouts and halting, minimum supported version and forced updates, backend compatibility with old app versions, feature flags, crash monitoring gates, and store review timing."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "mobile-release, staged-rollout, forced-update, app-store, play-console, backward-compatibility, feature-flags"
   example-task: "A bad app release crashed on launch for 30% of Android users and we could not roll back. Design a safer release process."
   status: "unverified"
@@ -23,8 +23,9 @@ metadata:
 
 ## Commands and code
 
+`GET /app-config` answers:
+
 ```json
-// GET /app-config
 {"min_supported": {"ios": "5.2.0", "android": "5.2.0"},
  "recommended": "5.4.0",
  "flags": {"new_checkout": {"enabled": true, "percent": 10}}}

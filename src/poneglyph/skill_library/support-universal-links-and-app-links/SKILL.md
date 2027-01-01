@@ -2,7 +2,7 @@
 name: support-universal-links-and-app-links
 description: "Use this when links should open the mobile app (iOS Universal Links, Android App Links) and fall back to the website. Covers apple-app-site-association and assetlinks.json hosting rules, verification, path patterns, handling links in app routing, deferred deep links, and testing."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "deep-links, universal-links, app-links, apple-app-site-association, assetlinks, mobile, routing"
   example-task: "Links in our emails open the browser instead of the app on iOS and show a chooser on Android. Set up verified links."
   status: "unverified"
@@ -23,11 +23,16 @@ metadata:
 
 ## Commands and code
 
+`apple-app-site-association`:
+
 ```json
-// apple-app-site-association
 {"applinks": {"details": [{"appIDs": ["TEAMID.com.acme.app"],
   "components": [{"/": "/orders/*"}, {"/": "/admin/*", "exclude": true}]}]}}
-// assetlinks.json
+```
+
+`assetlinks.json`:
+
+```json
 [{"relation": ["delegate_permission/common.handle_all_urls"],
   "target": {"namespace": "android_app", "package_name": "com.acme.app", "sha256_cert_fingerprints": ["AB:CD:..."]}}]
 ```

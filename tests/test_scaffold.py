@@ -48,7 +48,11 @@ class ScaffoldTests(unittest.TestCase):
         report = validate_skill_roots([self.root])
         self.assertTrue(report["valid"], report)
         linted = lint_skill(skill_md.parent)
-        self.assertEqual(linted["findings"], [], linted)
+        self.assertEqual([f["rule"] for f in linted["findings"]], ["placeholder-left"], linted)
+        code, lint_out, lint_err = run_cli("lint", "--strict", str(skill_md.parent))
+        self.assertEqual(code, 1, lint_out + lint_err)  # until the author replaces the placeholders
+        text = skill_md.read_text(encoding="utf-8")
+        skill_md.write_text(text.replace("PLACEHOLDER: ", "").replace("placeholder-tag", "demo"), encoding="utf-8")
         code, lint_out, lint_err = run_cli("lint", "--strict", str(skill_md.parent))
         self.assertEqual(code, 0, lint_out + lint_err)
         code, val_out, val_err = run_cli("validate", "--root", str(self.root))

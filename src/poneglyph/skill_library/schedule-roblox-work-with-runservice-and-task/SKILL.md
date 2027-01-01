@@ -2,7 +2,7 @@
 name: schedule-roblox-work-with-runservice-and-task
 description: "use this when scheduling per-frame or delayed Luau code in Roblox with RunService and the task library — task.spawn, task.defer, task.delay, task.wait, task.cancel, replacing deprecated wait/spawn/delay, choosing between PreRender, PreAnimation, PreSimulation, PostSimulation, Heartbeat, and BindToRenderStep with RenderPriority, and migrating superseded RenderStepped and Stepped (Task Scheduler, Zeitplanung, Frame-Loop, RunService, Heartbeat, PreRender, task.wait, task.delay, Roblox, Luau)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: scripting/scheduler, the task library and RobloxGlobals references, RunService and RenderPriority references (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; actual frame timing and render priority ordering not measured in Studio"
@@ -35,7 +35,7 @@ metadata:
    - `PostSimulation(deltaTimeSim)`: right after physics simulation; make final post-physics adjustments.
    - `Heartbeat(deltaTime)`: end of frame after physics; default home for most game logic and waiting `task` threads, before replication send.
 4. **Order client render callbacks with `BindToRenderStep`:** pass `(name, priority, fn)` where `priority` is an integer — always append `.Value` to `Enum.RenderPriority` (`First=0`, `Input=100`, `Camera=200`, `Character=300`, `Last=2000`). Guard client-only calls with `RunService:IsClient()` and remove with `RunService:UnbindFromRenderStep(name)`.
-5. **Throttle periodic work and bound its lifetime:** accumulate `deltaTime` inside `Heartbeat` and disconnect the `RBXScriptConnection` when done. A `while ... do task.wait(n) end` loop is also fine if it has an exit condition tied to its owner; either style leaks only if nothing stops it (see `find-and-fix-roblox-memory-leaks`).
+5. **Throttle periodic work and bound its lifetime:** accumulate `deltaTime` inside `Heartbeat` and disconnect the `RBXScriptConnection` when done. A `while ... do task.wait(n) end` loop is also fine if it has an exit condition tied to its owner; either style leaks only if nothing stops it (see `optimize-roblox-performance`).
 
 ## Pitfalls
 - Passing `Enum.RenderPriority.Camera` instead of `Enum.RenderPriority.Camera.Value` to `BindToRenderStep`.

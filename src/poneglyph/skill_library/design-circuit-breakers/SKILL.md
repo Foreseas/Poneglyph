@@ -2,7 +2,7 @@
 name: design-circuit-breakers
 description: "Stop cascading failure with a per-dependency finite-state circuit breaker (Closed/Open/Half-Open): trip on failure-rate and/or slow-call-rate over a count- or time-based sliding window once minimumNumberOfCalls is met; Open fail-fast short-circuits; after waitDurationInOpenState admit only permittedNumberOfCallsInHalfOpenState probes then Close or re-Open; classify recordExceptions vs ignoreExceptions (transport/5xx/timeouts trip; business/4xx do not); one breaker per dependency (bulkheads adjacent); never retry through Open (retry budgets in design-backoff-and-timeouts); prefer safe static/cached/secondary fallbacks; watch multi-instance Half-Open probe storms; emit state transitions and short-circuit counts. Prove with a Python lab (20/20): naive hammering, closed→open, open fail-fast, half-open close/re-open/probe limits, slow-call trip, ignored business errors, retry-through-open vs stop-on-open, per-dependency isolation, multi-instance probe storm."
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   tags: "circuit-breaker, circuitbreakers, hystrix, resilience4j, cascading-failure, fail-fast, short-circuit, half-open, closed-open-half-open, failure-rate, failure-rate-threshold, slow-call-rate, slowCallRateThreshold, waitDurationInOpenState, permittedNumberOfCallsInHalfOpenState, recordExceptions, ignoreExceptions, bulkhead-adjacent, fallback, probe-storm, release-it, nygard, fowler-circuit-breaker, resilience, dependency-isolation"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Payments is timing out; our checkout keeps calling it (and retrying) until thread pools saturate and unrelated APIs die. Add a per-dependency circuit breaker that fails fast when open, probes carefully in half-open, ignores 4xx business errors, and stops retries when short-circuited."
@@ -106,7 +106,8 @@ in-flight caps; this skill only mentions them as the companion isolator. SLO bur
   threshold math, half-open close/re-open/probe limit, slow-call trip, ignore
   business errors, retry-through-open vs stop-on-open, per-dependency
   isolation, observability, multi-instance probe storm, static fallback.
-  Details in references.
+  State transitions, what to record or ignore and the worked counterexamples
+  are in [the decision tables](references/circuit-breaker-tables.md).
 
 ## Method
 

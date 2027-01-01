@@ -2,7 +2,7 @@
 name: secure-roblox-proximityprompt-clickdetector-dragdetector
 description: "use this when securing client-triggerable world interaction instances in Roblox — ProximityPrompt, ClickDetector, and DragDetector — on the server against distance spoofing, rapid spam, unauthorized dragging, and dead/invalid-state triggers (Sicherheit, ProximityPrompt, ClickDetector, DragDetector, PermissionPolicy, Roblox). Not for securing custom RemoteEvents alone or client-only UI buttons."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: scripting/security/client-server-boundary and the ProximityPrompt, ClickDetector, DragDetector and Instance references (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally; ordering of hold events and stopping an active drag were not observed"
@@ -14,7 +14,7 @@ metadata:
 
 ## When to use / not
 - Use whenever a player triggers world gameplay actions via `ProximityPrompt.Triggered`, `ClickDetector.MouseClick` / `RightMouseClick`, or `DragDetector` events (`DragStart`, `DragContinue`, `DragEnd`).
-- Not for designing custom `RemoteEvent` schemas alone (see `validate-roblox-remote-events-on-the-server`).
+- Not for designing custom `RemoteEvent` schemas alone (see `network-roblox-clients`).
 - Never trust client-side `Enabled = false`, UI hiding, or prompt visibility checks as security — treat every triggered callback on the server like an untrusted remote call.
 
 ## Steps

@@ -23,12 +23,12 @@ from __future__ import annotations
 import difflib
 import json
 import re
-from typing import Any, Sequence
+from typing import Any, Iterable, Iterator, Sequence
 
 __all__ = [
     "FormatError", "NAME_PATTERN", "VERSION_PATTERN", "split_frontmatter",
     "parse_strict", "parse_lenient", "first_heading", "first_paragraph",
-    "extract_headings", "extract_section", "suggest_sections",
+    "extract_headings", "extract_section", "prose_lines", "suggest_sections",
 ]
 
 NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -274,30 +274,42 @@ def skill_parts(text: str) -> tuple[dict[str, Any], str]:
     return {**meta, **nested}, body.strip("\r\n") if body.strip() else text
 
 
+_ANY_FENCE = re.compile(r"^\s*(?:(?:>|[-*+]|\d{1,9}[.)])\s+)*(`{3,}|~{3,})(.*)$")
+
+
+def prose_lines(lines: Iterable[str], start: int = 1) -> Iterator[tuple[int, str]]:
+    """(line number, line) for every line outside fenced code blocks; the fence lines are left out too.
+
+    As in CommonMark a block ends only at a fence of the same character that is at least as long as the one that
+    opened it, so a ```` block may show a ``` block. Fences in list items and quotes count at any indentation."""
+    fence = ""
+    for number, line in enumerate(lines, start):
+        match = _ANY_FENCE.match(line)
+        if fence:
+            if match and match.group(1).startswith(fence) and not match.group(2).strip():
+                fence = ""
+        elif match and (match.group(1)[0] == "~" or "`" not in match.group(2)):
+            fence = match.group(1)
+        else:
+            yield number, line
+
+
 def first_heading(body: str) -> str | None:
-    in_fence = False
-    for line in body.splitlines():
-        if line.lstrip().startswith(("~~~", "\u0060\u0060\u0060")):
-            in_fence = not in_fence
-            continue
-        if not in_fence and line.startswith("# "):
+    for _, line in prose_lines(body.splitlines()):
+        if line.startswith("# "):
             return line[2:].strip() or None
     return None
 
 
 def first_paragraph(body: str, limit: int = 300) -> str:
     """The first prose paragraph (no heading, list, table, quote or fence)."""
-    in_fence = False
     current: list[str] = []
-    for line in body.splitlines():
+    last = 0
+    for number, line in prose_lines(body.splitlines()):
         stripped = line.strip()
-        if stripped.startswith(("~~~", "\u0060\u0060\u0060")):
-            in_fence = not in_fence
-            if current:
-                break
-            continue
-        if in_fence:
-            continue
+        if current and number != last + 1:  # a code block lies in between
+            break
+        last = number
         if not stripped:
             if current:
                 break

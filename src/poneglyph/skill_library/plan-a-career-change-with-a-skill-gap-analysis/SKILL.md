@@ -2,7 +2,7 @@
 name: plan-a-career-change-with-a-skill-gap-analysis
 description: "use this when you want to move into a new profession and need to map target job requirements against your current skills, close gaps with learning and projects and plan the transition financially. Not for writing a specific cover letter."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use for mid-career transitions.
-- Not for interview prep (see prepare-for-job-interviews).
+- Not for interview prep.
 
 ## Steps
 1. Collect 10–20 target job ads; list repeated requirements.

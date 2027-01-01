@@ -2,7 +2,7 @@
 name: compare-subscription-plan-prices
 description: "use this when comparing or quoting prices of subscription plans such as software, streaming, mobile, gym or AI tools: normalising to the same term and gross price, separating promo and renewal prices, minimum terms and notice, usage limits, and showing the shortest-term price clearly. Not for cancelling contracts or setting your own prices."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use as a buyer comparing or quoting plan prices.
-- Not for cancelling (see cancel-consumer-contracts) or seller-side pricing (design-pricing-tiers).
+- Not for cancelling (see cancel-consumer-contracts) or seller-side pricing.
 
 ## Steps
 1. **Collect per plan**: price, currency, billing period, net or gross (VAT included?), promo price and how long it lasts, renewal price, minimum term, notice period, limits (users, storage, usage caps), included extras.

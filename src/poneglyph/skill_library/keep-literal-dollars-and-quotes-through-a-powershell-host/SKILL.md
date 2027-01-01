@@ -2,7 +2,7 @@
 name: keep-literal-dollars-and-quotes-through-a-powershell-host
 description: "use this when a PowerShell command on Windows, often through a remote or automated shell, expands dollar signs or breaks quotes in an inline command such as python -c, for example when JSON keys like $path turn into empty strings, when escaped quotes fail, or when && is rejected in Windows PowerShell 5.1. Covers single-quoted strings, backtick escaping, here-strings, script files and $LASTEXITCODE (PowerShell expandiert Variablen, Anführungszeichen, Remote-Shell)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: Microsoft Learn pages about_Quoting_Rules, about_Pipeline_Chain_Operators, about_Automatic_Variables ($LASTEXITCODE) and cmd."
   not-checked: "the PowerShell example was not executed; behaviour of specific remote wrappers and native argument passing modes was not checked"

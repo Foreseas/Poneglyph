@@ -94,6 +94,73 @@ class StructureTests(LintCase):
         self.assertEqual(lint.lint_skill(self.make("k", skill_md("k", body=body)))["findings"], [])
 
 
+class ContentDefectTests(LintCase):
+    """Defects that 1,321 of 1,321 "clean" skills hid in January 2027, and the links the checks misread."""
+
+    def findings(self, body, files=None, name="demo", rule=None):
+        result = lint.lint_skill(self.make(name, skill_md(name, body=body), files))
+        return [(f["rule"], f["file"], f["line"]) for f in result["findings"] if rule in (None, f["rule"])]
+
+    def test_a_longer_fence_may_show_a_shorter_one(self):
+        shown = f"# H\n\n````md\n{FENCE}\n[x](gone.md)\n````\n"
+        self.assertEqual(self.findings(shown), [])
+        self.assertEqual(self.findings(f"# H\n\n````md\n{FENCE}\n````\n\n[x](gone.md)\n", name="after"),
+                         [("broken-link", "SKILL.md", 12)])
+
+    def test_link_targets_with_brackets_spaces_and_titles(self):
+        files = {"notes(1).md": "# N\n", "my file.md": "# M\n"}
+        self.assertEqual(self.findings("# H\n\n[a](notes(1).md), [b](<my file.md>).\n", files), [])
+        self.assertEqual(self.findings("# H\n\n[a](<no file.md>)\n\n[b](gone.md 'Title')\n", name="gone"),
+                         [("broken-link", "SKILL.md", 8), ("broken-link", "SKILL.md", 10)])
+        self.assertEqual(self.findings("# H\n\nWrite ``[a](b.md)`` for a link.\n", name="code"), [])
+
+    def test_pointer_to_a_skill_that_does_not_exist(self):
+        self.make("write-unit-tests", skill_md("write-unit-tests"))
+        body = ("# H\n\n- Not for X (see `write-old-unit-tests`) or Y (see write-unit-tests, `find-old-leaks-fast`).\n"
+                "- Use `write-old-unit-tests` instead.\n- Not for lookups (see write-unit-tests) or charts (write-old-clear-charts).\n")
+        self.assertEqual([line for _, _, line in self.findings(body, rule="skill-unknown")], [8, 8, 9, 10])
+        result = lint.lint_paths([self.root])
+        self.assertEqual(sum(f["rule"] == "skill-unknown" for r in result for f in r["findings"]), 4)
+
+    def test_other_hyphenated_words_are_not_skill_names(self):
+        body = ("# H\n\nSee the end-to-end tests and see step-by-step guides. Use `eslint-plugin-jsx-a11y`; lost update\n"
+                "(read-modify-write), set `min-release-age-exclude` (`replace-registry-host`).\n"
+                "Bundled: see `export-csv-safely`, see prevent-sql-injection.\n"
+                f"{FENCE}\nsee `write-old-unit-tests`\n{FENCE}\n")
+        self.assertEqual(self.findings(body), [])
+
+    def test_supporting_document_nobody_names(self):
+        files = {"references/tables.md": "# T\n", "references/named.md": "# N\n", "LICENSE.txt": "MIT\n",
+                 "assets/letter.txt": "Dear\n", "scripts/fill.py": "open('assets/letter.txt')\n"}
+        body = "# H\n\nDetails in references. Read [named](references/named.md).\n"
+        self.assertEqual(self.findings(body, files), [("resource-unmentioned", "references/tables.md", None)])
+        self.assertEqual(self.findings("# H\n\nThe files in `references/` have the tables.\n", files, name="whole"), [])
+
+    def test_metadata_resources_is_not_a_pointer(self):
+        text = (f"---\nname: demo\ndescription: {GOOD_DESCRIPTION}\nmetadata:\n  version: \"1.0.0\"\n"
+                "  resources: \"references/tables.md\"\n---\n\n# Demo\n\nDo the thing.\n")
+        self.assertIn("resource-unmentioned", self.rules(self.make("demo", text, {"references/tables.md": "# T\n"})))
+
+    def test_table_row_with_a_pipe_inside_code(self):
+        table = "# H\n\n| A | B |\n| --- | --- |\n| {} | y |\n| only |\n"
+        self.assertEqual(self.findings(table.format("`a|b`")), [("table-cells", "SKILL.md", 10)])
+        self.assertEqual(self.findings(table.format("`a\\|b`"), name="escaped"), [])
+        self.assertEqual(self.findings("# H\n\nRun a | b\nthen a | b | c | d\n", name="prose"), [])
+
+    def test_placeholders_of_the_scaffold(self):
+        from poneglyph.scaffold import create_skill
+        folder = create_skill("fresh-skill", self.root, description=GOOD_DESCRIPTION).parent
+        found = self.rules(folder)
+        self.assertEqual(list(found), ["placeholder-left"])
+        self.assertEqual(found["placeholder-left"]["line"], 6)
+        self.assertEqual(self.findings("# H\n\nMark gaps with `[PLACEHOLDER: quote]`.\n", name="quoted"), [])
+
+    def test_the_bundled_library_is_clean(self):
+        from poneglyph.library import BUNDLED_SKILLS
+        unclean = {r["name"]: r["findings"] for r in lint.lint_paths([BUNDLED_SKILLS]) if r["findings"]}
+        self.assertEqual(unclean, {})
+
+
 class SecurityTests(LintCase):
     def assert_rule(self, rule, severity, text, name="risky", files=None, expect_line=None):
         folder = self.make(name, skill_md(name, body=text) if text is not None else None, files)

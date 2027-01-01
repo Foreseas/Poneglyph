@@ -2,7 +2,7 @@
 name: prevent-timing-side-channels
 description: "Stop secret values from leaking through execution time when verifying MACs, HMAC tags, API keys, session IDs, CSRF secrets, password hashes, or other attacker-chosen bytes against stored secrets. Replace early-exit equality (==, Arrays.equals, memcmp, SequenceEqual) with the language's fixed-time compare (hmac.compare_digest, crypto.timingSafeEqual, crypto/subtle.ConstantTimeCompare, MessageDigest.isEqual, CryptographicOperations.FixedTimeEquals, hash_equals, CRYPTO_memcmp); equalize lengths before compare or reject length mismatches with a fixed-cost dummy path; avoid secret-dependent branches, table indexes and integer division on key material (Intel SIR/SIC/SID; OWASP ASVS 11.2.4); prefer vetted crypto libraries over hand-rolled loops. Distinct from store-and-verify-passwords (hash scheme and login enumeration) and from microarchitectural Spectre mitigations. Python lab proves early-exit byte oracle vs compare_digest."
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   tags: "timing-side-channel, timing-attack, constant-time, constant-time-compare, fixed-time-compare, timing-safe-equal, compare-digest, hmac.compare_digest, crypto.timingSafeEqual, ConstantTimeCompare, MessageDigest.isEqual, FixedTimeEquals, hash_equals, CRYPTO_memcmp, sodium_memcmp, early-exit-comparison, short-circuit-compare, memcmp, secret-comparison, mac-verification, hmac-verify, authentication-tag, api-key-compare, session-token-compare, csrf-token, length-oracle, padding-oracle, lucky-thirteen, kyberslash, asvs-11.2.4, secret-independent-runtime, data-oblivious, side-channel"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our webhook verifier does if hmac.new(secret, body, sha256).hexdigest() == header, the session middleware uses == on raw token strings, and a JWT library falls back to Arrays.equals for the signature. A pen test asked for constant-time comparison everywhere a secret meets attacker bytes. Inventory every secret compare, replace with the language primitive, close length oracles, and add regression tests that prove early-exit equals is gone."
@@ -149,6 +149,9 @@ RSA yourself.
    do not change observed comparison work for the safe helper; unequal
    length handled without leaking via distinct exceptions alone;
    webhook/session fixtures using the safe API.
+
+Read [the tables](references/timing-side-channel-tables.md) for the fixed-time function
+of each language with its length rule, and a checklist of the places to look at.
 
 ## Boundaries and failure modes
 

@@ -14,6 +14,7 @@ from poneglyph.frontmatter import NAME_PATTERN
 
 __all__ = ["ScaffoldError", "create_skill", "skill_markdown", "validate_skill_id"]
 
+PLACEHOLDER_MARK = "PLACEHOLDER:"  # starts every text the author must replace; lint reports it as placeholder-left
 DEFAULT_DESCRIPTION = (
     "PLACEHOLDER: describe when to use this skill, in one sentence of at least twenty characters."
 )

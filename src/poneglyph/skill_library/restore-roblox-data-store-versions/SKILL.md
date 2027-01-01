@@ -2,7 +2,7 @@
 name: restore-roblox-data-store-versions
 description: "use this when viewing, listing or restoring earlier versions of a Roblox data store key — ListVersionsAsync with time filters, GetVersionAsync, GetVersionAtTimeAsync, writing an old value back conditionally with UpdateAsync, recovering data deleted with RemoveAsync, and knowing version retention (30 days) and hourly versioning (Datastore Versionen, Version wiederherstellen, Daten zurücksetzen, Backup wiederherstellen, Spielerdaten wiederherstellen, Rollback, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: cloud-services/data-stores/versioning-listing-and-caching and the DataStore, GlobalDataStore, DataStoreObjectVersionInfo and DataStoreKeyInfo references, including the deprecation of RemoveVersionAsync (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally; no restore was performed; locking, backup and cleanup hooks are left to the caller"
@@ -15,7 +15,7 @@ metadata:
 ## When to use / not
 - Use when a player's or a key's data was corrupted, overwritten or deleted and an earlier version must be inspected or restored.
 - Use when answering a support request such as "my progress was lost at this time" by finding the version closest to that time.
-- Not for designing the save system itself, session locking or retries (see `save-roblox-player-data-without-loss`).
+- Not for designing the save system itself, session locking or retries (see `persist-roblox-player-data`).
 - Not for `OrderedDataStore` leaderboards — ordered data stores do not support versioning.
 - Never restore while the player's session can still save, never restore data covered by an erasure request, and never restore without a separate backup of the current data.
 

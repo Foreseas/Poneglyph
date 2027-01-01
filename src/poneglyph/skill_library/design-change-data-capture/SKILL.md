@@ -2,7 +2,7 @@
 name: design-change-data-capture
 description: "Capture inserts, updates, and deletes from business tables via the database write-ahead / binlog (logical decoding, replication slots, ROW binlog) so search indexes, caches, analytics, replicas, and migrations stay consistent without dual-writing from the app: run an initial (or incremental) snapshot tied to a log position, stream committed row events with delete+tombstone semantics for compaction, filter/mask columns so internal schema is not the public contract, operate slot/WAL retention and connector lag, treat connector offsets as at-least-once unless the sink is transactional, and choose raw table CDC vs transactional outbox vs both (outbox Event Router SMT for domain events). Distinct from design-transactional-outbox (which owns app-written outbox rows and dual-write fixing). Python lab 41/41."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "change-data-capture, CDC, debezium, logical-decoding, replication-slot, WAL, binlog, pgoutput, initial-snapshot, incremental-snapshot, ad-hoc-snapshot, snapshot-mode, tombstone, tombstones.on.delete, delete-event, replica-identity, column.exclude.list, column.include.list, schema-as-contract, connector-lag, max_slot_wal_keep_size, wal-retention, confirmed_flush_lsn, restart_lsn, connector-offsets, at-least-once-cdc, exactly-once-sink, AWS-DMS, MySQL-ROW-binlog, binlog_row_image, outbox-event-router, raw-cdc-vs-outbox, kleppmann-cdc, search-index-sync, cache-invalidation-cdc, analytics-pipeline"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "We need Elasticsearch and a warehouse to mirror orders/customers from Postgres without the app dual-writing; deletes must compact away, PII columns must not leave the DB, and a stalled connector must not fill pg_wal. Design raw table CDC with snapshot+stream, tombstones, column filters, slot retention alerts, and decide when domain events still need an outbox."
@@ -180,6 +180,9 @@ events while raw CDC feeds projections).
    consumer hits retention policy before disk-full (or alert fires); kill
    connector after emit before offset commit shows duplicate applied once;
    document raw-vs-outbox choice for each consumer class.
+
+Read [the mechanism tables](references/cdc-mechanisms-tables.md) when you choose a
+snapshot mode, the delete and compaction settings or the slot and binlog alerts.
 
 ## Boundaries and failure modes
 

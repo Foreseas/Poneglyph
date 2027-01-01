@@ -2,7 +2,7 @@
 name: write-white-papers
 description: "use this when you write a white paper, industry report or thought-leadership paper that explains a problem and a solution approach for professional readers: audience and goal, research and evidence, structure from problem to approach to recommendations, visuals, executive summary and review. Not for academic papers or sales brochures."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -26,7 +26,7 @@ metadata:
    - conclusion;
    - references and about the author/organisation.
 5. **Tone**: informative and balanced, not a sales pitch; mention your product only where relevant, often at the end.
-6. **Visuals**: charts (see design-clear-charts), diagrams, tables; design for reading on screen and print.
+6. **Visuals**: charts, diagrams, tables; design for reading on screen and print.
 7. **Length**: typically 6–12 pages.
 8. **Review**: expert review for accuracy, copy-edit, legal review of claims.
 

@@ -2,7 +2,7 @@
 name: prepare-for-job-termination-and-severance-negotiation
 description: "use this when facing a layoff, dismissal notice or mutual termination agreement (DE: Aufhebungsvertrag): checking formal validity and strict filing deadlines, avoiding rushed signatures, protecting unemployment benefit eligibility, auditing severance, garden-leave, unused vacation, bonus and reference terms, and preparing for an employment lawyer consult. Not legal advice."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "German KSchG §§ 1a, 4, 7; BGB §§ 126, 622, 623, 630; BetrVG § 102; SGB III §§ 38, 159; Bundesagentur für Arbeit unemployment benefit guidance; Acas settlement agreement pages. Sources opened 2026-12-30; see references/background.md."
   not-checked: "examples were not executed; checklist and worksheet formats are organizational templates; the advice to keep personal records and never copy confidential company data is a precaution retained from the previous version; official guidance on avoiding a Sperrzeit when a mutual agreement replaces an unavoidable dismissal was not opened"
@@ -15,7 +15,7 @@ metadata:
 ## When to use / not
 - Use for protecting deadlines, benefits and negotiation leverage immediately after a termination notice or severance proposal.
 - Not for individual legal advice; the detailed rules below are mainly for Germany.
-- Not for negotiating a new job offer salary (see negotiate-salary-or-consulting-rates) or replacing a licensed employment attorney.
+- Not for negotiating a new job offer salary (see prepare-for-negotiations) or replacing a licensed employment attorney.
 
 ## Steps
 1. **Check urgent deadlines immediately**: in Germany, you have only **3 weeks** from receipt of a written dismissal notice to file a claim with the labour court (§ 4 KSchG). If the dismissal needs approval by an authority, the period starts when that decision is announced to the employee. Outside Germany, check the local jurisdiction's exact deadlines.

@@ -2,7 +2,7 @@
 name: create-printable-checklists-and-handouts
 description: "use this when designing a one- or two-page printable checklist, worksheet, event handout or quick-reference sheet in Word, LibreOffice, Google Docs or Canva: margins and print-safe area, readable fonts, greyscale contrast, checkbox alignment, short URLs or QR codes for links, and test-printing before copying. Not for commercial offset print PDFs."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -18,7 +18,7 @@ metadata:
 ## Steps
 1. **Pick paper size first** (A4 in Europe, Letter in North America); set margins of at least 12–15 mm so office printers do not clip edges.
 2. **Fit cleanly on 1 or 2 pages**: avoid a lonely 3-line overflow onto page 2; adjust spacing or cut filler.
-3. **Readable typography**: body text 10–11 pt, line spacing 1.15–1.3, clear heading hierarchy (see design-visual-hierarchies), max 2 fonts.
+3. **Readable typography**: body text 10–11 pt, line spacing 1.15–1.3, clear heading hierarchy, max 2 fonts.
 4. **Greyscale test**: print or preview in black and white; light pastel text and colour-only cues disappear on monochrome copiers.
 5. **Checkboxes and write-in space**: use real square symbols (`☐`) with consistent tab stops and enough line height (≥ 8 mm) if people write by hand.
 6. **Links on paper**: never print long URLs; use a short URL or a scannable QR code (see generate-scannable-qr-codes) with the domain written beside it.

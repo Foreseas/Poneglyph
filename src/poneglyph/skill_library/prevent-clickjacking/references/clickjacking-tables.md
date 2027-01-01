@@ -76,7 +76,7 @@ passing).
 | DoubleClickjacking (popup + `window.opener` swap, close on mousedown) | no | server-side transaction authorization; disabled-until-interaction buttons |
 | Embeddable widget overlay | no (widget must be frameable) | Intersection Observer v2 `isVisible` plus minimum visible time |
 | DOM-based extension clickjacking (password-manager autofill hidden by the page) | no | extension-side: shadow DOM, visibility checks, native popup confirmation |
-| Cross-site `<object>` / `<embed>` navigations | yes | `frame-ancestors`; Fetch Metadata reject `Sec-Fetch-Dest: object|embed` cross-site |
+| Cross-site `<object>` / `<embed>` navigations | yes | `frame-ancestors`; Fetch Metadata reject `Sec-Fetch-Dest: object` and `embed` cross-site |
 
 ## Intersection Observer v2 visibility rules (web.dev)
 

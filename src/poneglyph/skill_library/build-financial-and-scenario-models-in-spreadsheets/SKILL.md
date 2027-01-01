@@ -2,7 +2,7 @@
 name: build-financial-and-scenario-models-in-spreadsheets
 description: "use this when building a multi-period budget, business case, unit-economics or sensitivity model in Excel or Google Sheets: separating inputs, calculations and outputs, eliminating hardcoded constants inside formulas, adding base/best/worst scenario switches, building cross-foot error checks and formatting for easy auditing. Not for quick 1-sheet tax summaries or formula debugging alone."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use for constructing structured multi-period financial, pricing, ROI or scenario models in spreadsheets.
-- Not for auditing an existing broken workbook (see audit-spreadsheet-formulas-for-errors) or simple 1-sheet income/expense tax summaries (see design-one-sheet-financial-summaries).
+- Not for auditing an existing broken workbook (see audit-spreadsheet-formulas-for-errors) or simple 1-sheet income/expense tax summaries.
 
 ## Steps
 1. **Separate Inputs, Calculations and Outputs cleanly**: place all editable assumptions in one dedicated block/tab (styled distinctly, e.g. blue text) and never bury magic numbers inside formulas.

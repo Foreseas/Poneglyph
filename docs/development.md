@@ -67,7 +67,7 @@ Pure standard library at runtime, Python 3.10+. Tests that pin compatibility:
 - `tests/test_entrypoints.py`: the stdio launches MCP hosts use (`python -m poneglyph.mcp`,
   `python -I _mcp_bootstrap.py`) and the `bin/` wrappers.
 - `tests/test_search_ranking.py`: ranking of the bundled library.
-
+- `tests/test_lint.py`: also that `poneglyph lint` finds nothing in the bundled library.
 - `tests/test_search_eval_thresholds.py`: floors for the question sets, run by the CI job "search quality"
   (`PONEGLYPH_EVAL=1 python -m pytest tests/test_search_eval_thresholds.py`, about a minute).
 
@@ -103,7 +103,7 @@ registration). `skills.py` re-exports `library` for code that imports the 0.2 pa
 | `categories [--topics] [--tags] [--source S] [--min-entries N] [--limit N] [--json]` | Categories, topics with a description (`--topics`) or tags with entry counts and sources, optionally filtered by `--source S` and `--min-entries N` and capped with `--limit N`. |
 | `tags [--min-entries N] [--limit N] [--source S] [--category C] [--json]` | Read-only tag entry counts (parity with Web `/api/tags`), optionally filtered by `--source`, `--category`, `--min-entries N`, and capped with `--limit N`. |
 | `update [--pull] [--check] [--format text\|json\|github] [--json]` | Rebuild the index and print per-source counts plus added/removed/changed entries. `--pull` runs `git pull --ff-only` on the install first when it has an upstream. `--check` compares a fresh scan against the stored index without writing to disk (exits 0 when up to date, 1 on drift or a missing/corrupt index; `--format github` emits GitHub Actions annotations and requires `--check`). |
-| `sources [list] / sources check [--format text\|json\|github] [--json] / sources add DIR [--name N] [--kind K] [--category C] [--pattern GLOB] / sources remove NAME` | Show, validate read-only (`check`: missing directories, unreadable paths, overlapping roots, broken symlinks, duplicate names; exit 1 on issues; `--format github` emits GitHub Actions annotations), or manage index sources. |
+| `sources [list] [--json] / sources check [--format text\|json\|github] [--json] / sources add DIR [--name N] [--kind K] [--category C] [--pattern GLOB] [--json] / sources remove NAME [--json]` | Show, validate read-only (`check`: missing directories, unreadable paths, overlapping roots, broken symlinks, duplicate names; exit 1 on issues; `--format github` emits GitHub Actions annotations), or manage index sources. |
 | `serve [--port 8765]` | Local read-only web UI on 127.0.0.1 (full-page TOC quick-focus links, repeatable `/skill/<key>[?section=<heading>...]` focused single/multi-section views, `/api/entry/<key>[?metadata=1\|toc=1\|section=<heading>...]` JSON with `sections` + combined `content` for multi-section calls and `suggested_sections`/`available_sections` on 404, fuzzy `suggested_keys` on unknown-entry 404 JSON/HTML, `/api/categories[?source=S&min_entries=N&limit=N]`, `/api/tags[?source=S&category=C&min_entries=N&limit=N]`, read-only `/categories` and `/tags` HTML explorers, and read-only `/doctor` HTML status page + `/api/doctor[?check=NAME&strict=1]`). |
 | `new ID [--dir PATH] [--description TEXT] [--force]` | Scaffold `<dir>/<id>/SKILL.md` in the strict library format (default `--dir`: current working directory). Invalid ids exit 2. An existing package is refused unless `--force`, which rewrites only `SKILL.md`. |
 | `validate [--root DIR]` | Strict format check of skill packages (default: the bundled library). |

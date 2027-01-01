@@ -2,7 +2,7 @@
 name: understand-roblox-deferred-events
 description: "use this when writing or debugging Roblox event handlers under Workspace.SignalBehavior Deferred — Enum.SignalBehavior modes (Default, Immediate, Deferred, AncestryDeferred), engine resumption points, re-entrancy depth limit of 10, why Disconnect drops pending calls while Destroy still runs queued handlers, RBXScriptSignal:Once, and post-change Ancestry/Destroying timing (Deferred Events, verzögerte Events, SignalBehavior, Wiederaufnahmepunkt, Disconnect, Destroy, Once, Roblox, Luau)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: scripting/events/deferred and the SignalBehavior, RBXScriptSignal, Workspace and Instance references (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; deferred vs immediate event ordering not observed in a live Studio session"
@@ -16,7 +16,7 @@ metadata:
 - Use when migrating a place to `Workspace.SignalBehavior = Enum.SignalBehavior.Deferred` or diagnosing event ordering bugs where callbacks run later than expected.
 - Use when handling one-shot events, `Instance:Destroy()`, `Instance.Destroying`, or ancestry/property change listeners safely under deferred signaling.
 - Not for choosing which frame-loop event or `task` function to schedule work on (see `schedule-roblox-work-with-runservice-and-task`).
-- Not for general memory-leak hunting across disconnected connections and unparented instances (see `find-and-fix-roblox-memory-leaks`).
+- Not for general memory-leak hunting across disconnected connections and unparented instances (see `optimize-roblox-performance`).
 - Never assume an event handler has already run on the line immediately after triggering an event under `Deferred` mode.
 - Never rely on `instance:Destroy()` alone to prevent already-queued event handlers from running; call `connection:Disconnect()` explicitly or guard the callback.
 

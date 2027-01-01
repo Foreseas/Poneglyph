@@ -2,7 +2,7 @@
 name: query-roblox-world-with-raycasts-and-overlap
 description: "use this when a Roblox script must detect what is in front of, under or around something — casting rays with Workspace:Raycast and RaycastParams, reading RaycastResult (Instance, Position, Distance, Material, Normal), sweeping a shape with Spherecast, Blockcast or Shapecast, finding nearby parts with GetPartBoundsInBox, GetPartBoundsInRadius or GetPartsInPart, filtering with ExcludeInstances/IncludeInstances, and replacing deprecated FindPartOnRay (Raycast, Strahl, Treffer erkennen, Sichtlinie, Überlappung, Shapecast, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "Roblox live creator docs opened 2026-12-27 (markdown versions, HTTP 200): workspace/raycasting (direction length, 15,000 stud maximum, filter options, RaycastResult properties, streaming warning, CanQuery), reference/engine/classes/WorldRoot (Raycast, Spherecast, Blockcast, Shapecast signatures and limits, initial-intersection note, GetPartBoundsInBox/GetPartBoundsInRadius bounding boxes, GetPartsInPart exact volume, deprecated FindPartOnRay), reference/engine/datatypes/RaycastParams (ExcludeInstances/IncludeInstances supersede FilterDescendantsInstances/FilterType, CollisionGroup, RespectCanCollide, BruteForceAllSlow, Margin), reference/engine/datatypes/OverlapParams (MaxParts, Tolerance, superseded filter properties). 2026-12-29: Spherecast limits, CanQuery, RespectCanCollide and Margin (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; query results, streaming behaviour and performance were not measured in Studio"
@@ -15,8 +15,8 @@ metadata:
 ## When to use / not
 - Use when code must find the first surface along a line or swept shape, test line of sight, place objects on the ground, or list parts inside a volume.
 - Use when old code uses `FindPartOnRay`, `FindPartOnRayWithIgnoreList` or `FindPartsInRegion3`.
-- Not for server-side validation of ranged hit reports (see `validate-roblox-combat-hit-reports-for-ranged-weapons`).
-- Not for melee hitboxes that the server must validate (see `build-server-checked-melee-hit-detection-in-roblox`).
+- Not for server-side validation of ranged hit reports (see `build-roblox-shooter-games`).
+- Not for melee hitboxes that the server must validate (see `build-roblox-melee-combat`).
 - Never trust a hit position or target sent by a client; repeat gameplay-relevant queries on the server.
 
 ## Steps

@@ -61,6 +61,9 @@ folder. A listed skill file that changed since installation is kept and reported
 stay, and folders are removed only when empty.
 Your own source configuration in `~/.config/poneglyph` is kept.
 
+If you installed into another folder with `PONEGLYPH_HOME`, use the `poneglyph` in the `bin` folder there. It removes only its own
+installation, and the variable does not have to be set any more. The same goes for updates with the `install.py` in that folder.
+
 ## MCP server
 
 Poneglyph includes an MCP server that speaks stdio. Paste this block into any MCP host that starts

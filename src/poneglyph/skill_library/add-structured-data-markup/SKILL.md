@@ -2,7 +2,7 @@
 name: add-structured-data-markup
 description: "use this when you add or fix schema.org structured data (JSON-LD) on web pages for search engines: choosing supported types like Product, Article, Organization, LocalBusiness, Event, Recipe or BreadcrumbList, required properties, matching visible content and validating. Not for general on-page SEO or LLM structured output."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use for machine-readable page markup that can enable rich results.
-- Not for content SEO (see audit-on-page-seo), indexing control (control-search-indexing-with-robots-and-canonicals) or JSON from LLMs (get-structured-output-from-llms).
+- Not for content SEO, indexing control (control-search-indexing-with-robots-and-canonicals) or JSON from LLMs (get-structured-output-from-llms).
 
 ## Steps
 1. **Pick the type** that matches the page's main content and that the search engine documents (Google's search gallery lists supported features and required properties).

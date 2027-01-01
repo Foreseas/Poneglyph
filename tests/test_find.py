@@ -41,6 +41,16 @@ class Brief(unittest.TestCase):
         self.assertLessEqual(len("Not for" + limits), BRIEF_LIMITS)
         self.assertTrue(limits.endswith("\u2026"))
 
+    def test_the_limits_are_found_in_every_wording_and_with_dots_inside(self):
+        long = "use this when " + "sorting many small parts, " * 30 + "always. "
+        for limits in ("Not for corporate CA X.509 certificates.", "Not for developer CHANGELOG.md files.",
+                       "Not for incompatible species (e.g. apple onto cherry).", "Not for areas above 0.5 m².",
+                       "Not when deletions are required.", "Not formal legal advice."):
+            self.assertTrue(brief(long + limits).endswith("\u2026 " + limits), limits)
+            self.assertTrue(brief(long + limits + " More text.").endswith("\u2026 " + limits), limits)
+        self.assertEqual(brief("Sort parts. Covers labels (Edge case / Not vulnerable) and Not found pages."),
+                         "Sort parts. Covers labels (Edge case / Not vulnerable) and Not found pages.")
+
     def test_a_word_longer_than_the_line_is_cut_too(self):
         self.assertEqual(len(brief("x" * 900)), BRIEF)
 

@@ -2,7 +2,7 @@
 name: build-pivot-tables
 description: "use this when you summarise a data table in Excel, LibreOffice Calc or Google Sheets with a pivot table: preparing clean tabular source data, choosing rows, columns, values and filters, grouping dates, percentage views, refreshing and avoiding common mistakes. Not for lookup formulas or charts."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use to aggregate a list (sum, count, average) by categories.
-- Not for lookups (see build-robust-lookup-formulas-in-excel) or charts (design-clear-charts).
+- Not for lookups (see build-robust-lookup-formulas-in-excel) or charts.
 
 ## Prepare the source
 1. One header row, unique header names, no blank or merged cells, one record per row.

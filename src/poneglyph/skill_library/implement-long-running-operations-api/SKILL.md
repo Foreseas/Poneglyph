@@ -2,7 +2,7 @@
 name: implement-long-running-operations-api
 description: "Use this when an HTTP request triggers work that takes longer than a client or proxy timeout (reports, imports, video processing, AI jobs). Covers 202 Accepted with a status resource, Location and Retry-After, job state machine, cancellation, result expiry, and webhook vs polling."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "long-running-operation, async-api, 202-accepted, job-status, polling, retry-after"
   example-task: "Generating a PDF report takes 3 minutes and our gateway cuts requests at 30s. Redesign the endpoint as an async job API."
   status: "unverified"
@@ -23,7 +23,7 @@ metadata:
 
 ## Commands and code
 
-```json
+```http
 HTTP/1.1 202 Accepted
 Location: /operations/op_9f2
 Retry-After: 5

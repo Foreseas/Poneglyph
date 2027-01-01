@@ -1,8 +1,8 @@
 ---
 name: run-effective-meetings
-description: "use this when you plan, facilitate or improve a live discussion or decision meeting (team sync, project decision meeting, one-to-one): deciding whether a meeting is needed, purpose and agenda with time boxes, right participants, facilitation techniques, decisions and actions, and follow-up. Not for brainstorming workshops (facilitate-brainstorming-workshops), sprint retrospectives (run-project-retrospectives), routine async status updates (write-status-reports) or writing meeting minutes."
+description: "use this when you plan, facilitate or improve a live discussion or decision meeting (team sync, project decision meeting, one-to-one): deciding whether a meeting is needed, purpose and agenda with time boxes, right participants, facilitation techniques, decisions and actions, and follow-up. Not for brainstorming workshops (facilitate-brainstorming-workshops), sprint retrospectives (run-team-retrospectives), routine async status updates (write-status-reports) or writing meeting minutes."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"

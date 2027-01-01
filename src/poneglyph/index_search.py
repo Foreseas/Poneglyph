@@ -486,6 +486,8 @@ def query_words(query: str) -> list[str]:
         raise QueryError(f"query must be at most {MAX_QUERY_CHARS} characters")
     found = [w for w in words(query) if len(w) <= MAX_QUERY_TOKEN]
     if not found:
+        if any(c.isalnum() for c in query) and not any(c.isascii() and c.isalnum() for c in query):
+            raise QueryError("no word of the query is in Latin letters; the skills are in English, so search with English key words")
         raise QueryError("query must contain a word or number")
     content = [w for w in found if w not in STOPWORDS]
     return list(dict.fromkeys(content or found))[:MAX_QUERY_TERMS]

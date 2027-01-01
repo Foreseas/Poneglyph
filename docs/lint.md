@@ -31,7 +31,7 @@ A skill is a folder with a `SKILL.md`. A path that contains `SKILL.md` is one sk
 - Exit code: 0 when there are no errors, 1 when any skill has an error (or a warning with `--strict`, or any skill below `--min-score N`), 2 for bad arguments (missing path, no skills found, out-of-range `--min-score`, or unknown `--category` / `--rule` / `--ignore-rule` value).
 - `--summary-only` omits per-skill lines in text output and returns `{"summary": {...}}` with `--json`.
 - `--category CAT` (`metadata`, `structure`, `security`, `variant`, `discovery`), `--rule CODE` and `--ignore-rule CODE` are repeatable filters that compose cleanly across text, `--json`, `--format sarif`, `--format github`, `--summary-only`, and `--list-rules`; scores and statuses are recalculated from the kept findings.
-- `--discovery` runs the opt-in `discovery-top3` check (see below). Without that flag, lint findings, scores and output stay the same. `--rule discovery-top3` or `--category discovery` also enables the check, so selecting that rule is enough to run it. `--ignore-rule discovery-top3` drops those findings. `--list-rules` always includes `discovery-top3`.
+- `--discovery` adds the [discovery check](#discovery-check).
 - `--format github` emits percent-escaped GitHub Actions `::error` / `::warning` annotations (with `file`, optional `line`, and `title=<rule>`) and composes with `--strict`, `--min-score`, `--category`, `--rule`, and `--ignore-rule` (combining with `--list-rules`, `--summary-only`, or `--json` exits 2). The same shared annotation formatter also powers `poneglyph doctor --format github`, `poneglyph sources check --format github`, and `poneglyph update --check --format github`.
 - `--list-rules` prints rule codes, severities, categories (`metadata`, `structure`, `security`, `variant`, `discovery`) and descriptions from `lint.RULES` without needing a target path (`{"rules": [{"code", "severity", "category", "description"}, ...]}` with `--json`), and accepts `--category CAT` / `--rule CODE` / `--ignore-rule CODE` filters. `--format sarif` exposes each rule's category under `properties.category`.
 - `--json` prints `{"skills": [...], "summary": {...}}`. Each finding has `rule`, `severity`, `file`, `line` (or null) and `message`. Messages never repeat a secret; they show only its first characters and length. With exit code 2, `--json` prints `{"error": "..."}` on stdout instead.
@@ -56,6 +56,10 @@ Structure checks:
 | `size-long` | warning | SKILL.md body longer than 800 lines |
 | `broken-link` | error | a relative Markdown link to a file that does not exist |
 | `link-outside` | warning | a relative link that leaves the skill folder |
+| `skill-unknown` | warning | the text sends the reader to a skill ("see `some-skill-name`", "use `some-skill-name`") that is neither beside this skill, among the linted ones nor in the bundled library. Only names of three words or more are checked |
+| `resource-unmentioned` | warning | a supporting `.md`, `.txt` or `.rst` file that no other text of the skill names, by its path, its file name or its folder (`references/`). `metadata.resources` alone does not count, because it does not say when the file helps; license and readme files are left out |
+| `table-cells` | warning | a table row with more cells than the header, mostly because of a pipe character inside code. Markdown does not show the extra cells; put a backslash before the pipe or use other words |
+| `placeholder-left` | warning | placeholders of `poneglyph new` that were not replaced |
 | `heading-duplicate` | warning | duplicate sibling Markdown heading under the same parent section |
 | `heading-empty-section` | warning | Markdown heading with no body content or subheadings before the next section |
 | `exclusion-unmarked` | warning | the last of several points under "When to use / not" does not start as a limit ("Not for ...", "Not when ...", "Never ...", "See a doctor ..."), so it reads like one more reason to use the skill |
@@ -64,7 +68,7 @@ Structure checks:
 | `variant-unknown` | warning | a variant family or variant the search vocabulary does not know, so a query cannot name it |
 | `variant-default-conflict` | warning | several linted skills claim the default variant of the same family |
 | `verified-without-evidence` | warning | `metadata.status` is `verified` (case-insensitive) but `metadata.verified-by` is missing or blank, or `metadata.sources-checked` is not a real `YYYY-MM-DD` date |
-| `discovery-top3` | warning | with `--discovery` (or `--rule discovery-top3` / `--category discovery`), `metadata.example-task` does not rank this skill in the top 3 of the same ranking path as `poneglyph find`, or the query produces no match; the message names the rank (or `no match`) and the skill keys that ranked above it. Skills without an `example-task` are skipped. The index is built once per lint run. With explicit paths, ranking uses the skills under those paths; with no paths, it uses the configured skill sources that lint already reads |
+| `discovery-top3` | warning | only with `--discovery`: the skill's `example-task` does not find the skill among the first three ([discovery check](#discovery-check)) |
 
 Security scan (all text files in the skill folder; binary files are skipped; links and code spans inside fenced blocks are ignored only for the link checks):
 
@@ -78,5 +82,15 @@ Security scan (all text files in the skill folder; binary files are skipped; lin
 | `base64-blob` | warning | an unbroken base64-looking run of 400+ characters |
 | `agent-injection` | warning | text such as "ignore all previous instructions" or "without telling the user" |
 | `script-network` | warning | an executable script (known script extension or shebang) that calls `curl`, `wget`, `requests`, `urlopen`, `fetch(` and similar |
+
+## Discovery check
+
+`poneglyph lint --discovery` searches for each skill's `metadata.example-task` in the same way as `poneglyph find` and warns (`discovery-top3`)
+when the skill is not among the first three results or the query has no match. The message names the rank (or `no match`) and the skills
+above it. Skills without an `example-task` are skipped. `--rule discovery-top3` and `--category discovery` switch the check on too; without
+any of these options it does not run, and findings and scores stay as they are. With explicit paths the skills under those paths are ranked, otherwise
+the configured skill sources. The index is built once per run.
+
+## Limits
 
 Documentation may quote a dangerous command as a bad example, so the pattern rules are warnings in Markdown and errors only in script files. The list is deliberately small and conservative: a clean result is not a security audit, and a warning is a prompt to read the line, not proof of harm.

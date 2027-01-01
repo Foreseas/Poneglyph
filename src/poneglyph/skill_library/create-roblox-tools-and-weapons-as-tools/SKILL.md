@@ -2,7 +2,7 @@
 name: create-roblox-tools-and-weapons-as-tools
 description: "use this when creating Roblox Tool objects for weapons, wands, flashlights or other equippable items — building a physical tool with one part named Handle, welding extra parts, keeping parts unanchored, adjusting Tool.Grip, making non-physical tools with RequiresHandle = false, giving tools through StarterPack, Workspace pickups or server-side clones, handling Equipped, Unequipped, Activated and Deactivated, and keeping tool effects server-checked (Tool erstellen, Werkzeug, Waffe, Handle, Ausrüsten, Inventar, Rucksack, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "Roblox live creator docs opened 2026-12-27 (markdown versions, HTTP 200): players/tools (TextureId, ToolTip, anchored warning and unanchor-on-equip script, one Handle as direct child, Grip, RequiresHandle for non-physical tools, StarterPack copies to Backpack and ordering, Workspace pickups equip automatically, ReplicatedStorage clones, Equipped/Unequipped/Activated/Deactivated, events fire only in client LocalScripts, LocalScript plus server Script with RemoteEvent), reference/engine/classes/Tool, scripting/security/client-server-boundary (server validates all client data). 2026-12-29: the conflicting statements on tool events in players/tools, Tool.Enabled, and server validation and rate limiting in client-server-boundary (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; equipping, grip, pickups and remote handling were not tried in Studio"
@@ -15,8 +15,8 @@ metadata:
 ## When to use / not
 - Use when players should equip items from the backpack hotbar, pick up tools in the world, or receive tools as rewards or purchases.
 - Use when a tool sticks the character in place, is held at the wrong spot, or its activation does nothing on the server.
-- Not for server-side hit validation of melee or ranged weapons (see `build-server-checked-melee-hit-detection-in-roblox` and `validate-roblox-combat-hit-reports-for-ranged-weapons`).
-- Not for inventory data, stacking or shops (see `build-server-authoritative-roblox-inventory-and-shop`).
+- Not for server-side hit validation of melee or ranged weapons (see `build-roblox-melee-combat` and `build-roblox-shooter-games`).
+- Not for inventory data, stacking or shops (see `build-roblox-inventory-and-trading`).
 - Never let a tool's client script decide damage, rewards or purchases; the server validates every request.
 
 ## Steps

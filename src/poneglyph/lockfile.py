@@ -184,7 +184,8 @@ def load_lock(path: Path) -> dict[str, Any]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        raise LockError(f"lockfile not found: {path}; write one with: poneglyph lock") from None
+        where = "" if path == default_path() else f' --out "{path}"'
+        raise LockError(f"lockfile not found: {path}; write one with: poneglyph lock{where}") from None
     except (OSError, ValueError, RecursionError) as error:
         raise LockError(f"cannot read lockfile {path}: {error}") from error
     if not isinstance(data, dict):

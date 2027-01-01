@@ -2,7 +2,7 @@
 name: share-roblox-ui-state-with-a-client-store
 description: "use this when a Roblox UI has several screens or widgets that must show the same data — keeping one client-side state store in a ModuleScript with a BindableEvent change signal, subscribing before loading the initial server state, ignoring stale updates, rendering widgets from the store and disconnecting them on removal (UI state, Zustandsverwaltung, Store, client state, coin counter, Münzanzeige)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: ui (on-screen UI lives on the client), scripting/module custom events, scripting/events/bindable (same side, tables copied), scripting/events/remote and client-server-boundary in creator-docs c8bbcdb."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; the server side that supplies revisions is not included"
@@ -15,9 +15,9 @@ metadata:
 ## When to use / not
 - Use when several UI elements must show the same client data and should update together when it changes.
 - Not for declarative UI frameworks such as React-lua or Fusion; this skill uses plain Luau.
-- Not for laying out or scaling UI across screen sizes (see `scale-roblox-ui-across-phone-tablet-and-desktop`).
-- Not for server-side game state, inventories or purchases (see `build-server-authoritative-roblox-inventory-and-shop`).
-- Not for communication between server and client beyond receiving updates (see `choose-roblox-remotes-events-functions-unreliable`).
+- Not for laying out or scaling UI across screen sizes (see `scale-roblox-ui-across-display-sizes`).
+- Not for server-side game state, inventories or purchases (see `build-roblox-inventory-and-trading`).
+- Not for communication between server and client beyond receiving updates (see `network-roblox-clients`).
 - Not for the basics of bindable events themselves (see `use-roblox-bindable-events-within-one-side`).
 - Never treat UI state on the client as proof of ownership, currency or progress; the server validates every client request.
 

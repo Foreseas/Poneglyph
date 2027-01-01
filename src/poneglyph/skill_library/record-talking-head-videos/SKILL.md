@@ -2,7 +2,7 @@
 name: record-talking-head-videos
 description: "use this when recording a person speaking to the camera for tutorials, courses, interviews, video messages or social clips with a phone, webcam or camera: framing and eye line, lighting with window or lamps, background, sound, camera settings and resolution, teleprompter use, and recording multiple takes. Not for editing or scripting."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -17,7 +17,7 @@ metadata:
 3. **Orientation**: horizontal 16:9 for YouTube/courses, vertical 9:16 for short social videos.
 4. **Light**: key light (window or soft lamp) in front at ~45° to the side and slightly above; fill light or reflector on the other side; avoid bright windows behind the person; avoid mixed colour temperatures.
 5. **Background**: tidy, some depth, not distracting; avoid clutter and bright spots.
-6. **Sound**: external mic (lavalier or USB) close to the speaker; quiet room (see record-clear-voice-audio).
+6. **Sound**: external mic (lavalier or USB) close to the speaker; quiet room (see record-clean-spoken-audio-in-a-home-room).
 7. **Settings**: 1080p or 4K, 24/25/30 fps (50/60 for slow motion), lock exposure and focus if possible, clean lens.
 8. **Stability**: tripod.
 9. **Script/teleprompter**: practise; speak naturally.

@@ -2,7 +2,7 @@
 name: handle-text-and-unicode
 description: Keep user-visible and identifying text correct from bytes to screen by decoding at the edge with an explicit encoding, choosing the length unit (bytes, code units, code points or grapheme clusters) for each limit, truncating only at grapheme boundaries, normalizing to a chosen form before comparing or storing keys, separating verbatim from canonical identifiers with an idempotent, versioned canonicalization, using case folding instead of lowercasing for caseless matching, applying PRECIS-style rules for usernames and passwords, detecting confusables, bidi controls and invisible characters, sorting with an explicit locale collation, and proving it with a catalog of hostile test strings.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "unicode, utf-8, utf8, utf-16, utf16, text-encoding, character-encoding, charset, encoding-bug, mojibake, decode-error, unicodedecodeerror, replacement-character, u-fffd, bom, byte-order-mark, utf8mb3, utf8mb4, mysql-utf8, emoji, emoji-breaks, incorrect-string-value, string-length, character-count, code-point, code-unit, surrogate-pair, lone-surrogate, grapheme, grapheme-cluster, extended-grapheme-cluster, user-perceived-character, intl-segmenter, uax-29, text-segmentation, truncate-string, truncation, max-length, varchar-limit, character-limit, tweet-length, normalization, unicode-normalization, nfc, nfd, nfkc, nfkd, nfkc-casefold, canonical-equivalence, compatibility-equivalence, combining-character, combining-mark, diacritics, accent-insensitive, precomposed, decomposed, string-comparison, string-equality, caseless-matching, case-insensitive, case-folding, casefold, tolowercase, lowercase-comparison, turkish-i, dotless-i, final-sigma, eszett, kelvin-sign, locale-sensitive-casing, username, username-canonicalization, verbatim-vs-canonical, account-takeover-unicode, spotify-unicode, nodeprep, stringprep, precis, rfc-8264, rfc-8265, usernamecasemapped, opaquestring, password-normalization, confusables, homoglyph, homograph, idn-homograph, uts-39, skeleton, mixed-script, spoofing, trojan-source, bidi, bidirectional-text, bidi-override, rtl, right-to-left, cve-2021-42574, zero-width, zero-width-space, zwj, invisible-characters, soft-hyphen, collation, sorting, alphabetical-order, locale-sort, intl-collator, localecompare, icu, uca, uts-10, nondeterministic-collation, postgres-collation, glibc-collation, index-corruption-collation, regex-unicode, unicode-property-escapes, isdigit, unicode-digits, search-normalization, slug, filename-encoding, i18n, internationalization"
   requires: "code-reading, test-execution"
   example-task: "Users can register both 'José' typed on macOS and 'José' typed on Windows as separate accounts, a lookalike 'аdmin' with a Cyrillic a passed review, emoji in display names get cut into broken characters by our 30-character limit and MySQL rejects some of them, case-insensitive login fails for German and Turkish users, and the member list sorts 'Ärger' after 'Zoo'. Define the text pipeline, fix storage, comparison, limits and sorting, migrate existing accounts safely, and add tests that would have caught each bug."
@@ -225,6 +225,9 @@ system must say `[0-9]`.
     lookalikes, bidi controls, zero-width characters, unpaired surrogates
     and invalid UTF-8, plus a property test that the canonical function is
     idempotent and that canonically equivalent inputs map to the same key.
+
+Read [the decision tables](references/text-decision-tables.md) for the normalization form
+and comparison per purpose, casing and platform traps, and the list of test strings.
 
 ## Boundaries and failure modes
 

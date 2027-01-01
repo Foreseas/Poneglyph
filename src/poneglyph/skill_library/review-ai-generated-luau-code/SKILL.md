@@ -2,7 +2,7 @@
 name: review-ai-generated-luau-code
 description: "use this when reviewing or auditing AI-generated Luau code for a Roblox game before putting it in Studio or committing it — catching client-trust security bugs, deprecated APIs, memory leaks, missing strict types, and hallucinated methods (Code-Review, KI-geschriebenes Luau prüfen, Sicherheitsprüfung, Roblox). Not for runtime profiling or building exploits."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: client-server-boundary, security-tactics, data store best practices and versioning guides, task, Humanoid, Chat and BodyMover references (creator-docs c8bbcdb); luau, selene and StyLua documentation."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally; selene and StyLua were not run"
@@ -14,7 +14,7 @@ metadata:
 
 ## When to use / not
 - Use when inspecting AI-drafted ModuleScripts, Server Scripts, or LocalScripts before merging or running them in a Roblox place.
-- Not for MicroProfiler CPU optimization (use `profile-and-speed-up-a-roblox-game`) or writing automated test suites (use `test-luau-code-for-roblox-games`).
+- Not for MicroProfiler CPU optimization (use `optimize-roblox-performance`) or writing automated test suites (use `test-and-debug-roblox-games`).
 - Never for reviewing, generating, or improving exploits, executors, or anti-moderation bypasses.
 
 ## Steps

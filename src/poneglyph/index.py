@@ -35,6 +35,7 @@ from poneglyph import find as finding
 from poneglyph.frontmatter import first_heading, first_paragraph, parse_lenient
 from poneglyph.index_search import (IndexRanker, Lexicon, body_vocabulary, entry_flags, fold, lexicon_files,
                                     load_lexicon, synonym_words)
+from poneglyph.readahead import read_ahead
 from poneglyph.search import QueryError
 from poneglyph.topics import OTHER, topics_for
 from poneglyph.trust import LEVELS, trust_of
@@ -242,12 +243,19 @@ def _scan(sources: list[Source], before: str) -> dict[str, Any]:
             continue
         active = _ACTIVE_SNAPSHOT.get()
         paths = [p for p, _ in active[0][source.name]] if (active is not None and source.name in active[0]) else iter_source_files(source)
-        for path in paths:
-            try:
-                entries.append(_entry(source, path))
-                counts[source.name] += 1
-            except (OSError, ValueError) as error:
-                problems.append({"source": source.name, "path": str(path), "error": str(error)})
+        paths = list(paths)
+
+        def read(path: Path, source: Source = source, active=active) -> dict[str, Any]:
+            _ACTIVE_SNAPSHOT.set(active)  # a new thread starts without it
+            return _entry(source, path)
+
+        with read_ahead(read, paths) as entry_of:
+            for path in paths:
+                try:
+                    entries.append(entry_of(path))
+                    counts[source.name] += 1
+                except (OSError, ValueError) as error:
+                    problems.append({"source": source.name, "path": str(path), "error": str(error)})
     _disambiguate(entries, sources)
     owners: dict[str, str] = {}
     for entry in entries:

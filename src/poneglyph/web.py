@@ -13,12 +13,16 @@ request.
 from __future__ import annotations
 
 import base64
+import errno
 import hashlib
 import html
 import ipaddress
 import json
+import os
 import re
 import shlex
+import socket
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable
@@ -78,9 +82,9 @@ _STYLE = """
 body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f6f5f1;color:#222}
 header{display:flex;align-items:center;gap:12px;background:#1d3557;color:#fff;padding:12px 20px}header a{color:#fff;text-decoration:none;font-weight:600}header .hdr-nav{margin-left:auto;display:flex;gap:14px;font-size:13px}header .hdr-nav a{font-weight:500;opacity:.92}header .hdr-nav a:hover{opacity:1;text-decoration:underline}
 main{display:flex;gap:24px;padding:20px;max-width:1200px;margin:auto}
-nav{min-width:220px}nav a{display:block;color:#1d3557;text-decoration:none;padding:2px 6px;border-radius:4px}
+main>nav{order:-1;min-width:220px}nav a{display:block;color:#1d3557;text-decoration:none;padding:2px 6px;border-radius:4px}
 nav a.active{background:#e7ecf3;font-weight:600}
-nav .n{color:#888;font-size:12px}section{flex:1;min-width:0}
+nav .n{color:#888;font-size:12px}section{flex:1;min-width:0;overflow-wrap:anywhere}
 form input[type=text]{width:70%;padding:8px;font-size:16px}form button{padding:8px 14px}
 .filters{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .filter-chip{display:inline-block;background:#dce6f2;color:#1d3557;border-radius:12px;padding:2px 10px;font-size:12px;text-decoration:none}
@@ -143,6 +147,29 @@ mark{background:#fff0a6;color:inherit;padding:0 2px;border-radius:2px}
 .tag-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:14px;border:1px solid #cdd8e4;background:#fff;color:#1d3557;text-decoration:none;font-size:13px}
 .tag-pill:hover{background:#e7ecf3}
 .tag-pill .n{color:#666;font-size:12px}
+@media (max-width:760px){
+header{flex-wrap:wrap}header .hdr-nav{margin-left:0;flex-basis:100%}
+main{flex-direction:column;padding:12px}main>nav{order:0}main>section{width:100%}
+pre{padding:10px}.meta-summary{grid-template-columns:1fr}.meta-summary dd{margin-bottom:6px}
+.copy-bar{flex-wrap:wrap}.copy-bar code{flex-basis:100%}
+}
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark}
+body{background:#15181d;color:#dfe3e8}header{background:#16283f}
+nav a,.hit a,.back a,.explain-toggle,.explain h4,.meta-summary dt,.toc-label{color:#9cc3ee}section a{color:#9cc3ee}
+nav a.active,.chip,.filter-chip,.badge-info{background:#25364a;color:#bcd6f2;border-color:#3a506a}
+.chip-tag{background:#37322a;color:#ddd0b6}
+.hit,pre,.doc-card,.meta-summary,.tag-filter{background:#1d2127;border-color:#363d47}
+.meta,nav .n,.tag-pill .n,.filter-clear,.sort-bar,.pager-info{color:#a0a8b3}
+.snip,.doc-details,.meta-summary dd,.tag-filter label{color:#c6ccd4}
+.copy-bar,.toc,.explain{background:#20272f;border-color:#38434f}
+.copy-btn,.sort-link,.pager-link,.toc-link,.toc-focus,.tag-pill,.tag-filter select,.tag-filter input[type=number]{background:#1d2127;color:#bcd6f2;border-color:#4a5868}
+.toc-link:hover,.toc-focus:hover,.tag-pill:hover{background:#2c3e54;color:#fff}
+.sort-link.active,.toc-link.active,.tag-filter button{background:#3b6ea5;color:#fff;border-color:#3b6ea5}
+.section-banner{background:#332d1a;border-color:#6b5a24}
+mark,.toc-target:target{background:#6b5900;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9cc3ee}
+}
 """
 
 
@@ -190,7 +217,7 @@ def _page(title: str, body: str, nav: str = "") -> bytes:
         f"<style>{_STYLE}</style></head><body><header><a href='/'>Poneglyph</a> "
         f"<span class=meta style='color:#cfd8e3'>skill browser {_e(__version__)}</span>"
         f"<span class=hdr-nav><a href='/'>Browse</a><a href='/categories'>Categories</a><a href='/tags'>Tags</a><a href='/doctor'>Doctor</a></span></header>"
-        f"<main><nav aria-label='Browse filters'>{nav}</nav><section>{body}</section></main><script>{_SCRIPT}</script></body></html>"
+        f"<main><section>{body}</section><nav aria-label='Browse filters'>{nav}</nav></main><script>{_SCRIPT}</script></body></html>"
     ).encode("utf-8", errors="backslashreplace")
 
 
@@ -281,6 +308,21 @@ def _explain_html(explanation: dict[str, Any]) -> str:
     )
 
 
+def _pager(offset: int, limit: int, shown: int, total: int, href: Callable[[int], str]) -> str:
+    """Links to the previous and next page, or "" when everything is on this one."""
+    has_prev, has_next = offset > 0, offset + limit < total
+    if not has_prev and not has_next:
+        return ""
+    parts: list[str] = []
+    if has_prev:
+        parts.append(f"<a class=pager-link rel=prev href='{_e(href(max(0, offset - limit)))}'>← Previous</a>")
+    here = f"Showing {offset + 1}–{offset + shown} of {total}" if shown else f"0 of {total}"
+    parts.append(f"<span class=pager-info>{here}</span>")
+    if has_next:
+        parts.append(f"<a class=pager-link rel=next href='{_e(href(offset + limit))}'>Next →</a>")
+    return "<nav class=pager aria-label='Pagination'>" + "".join(parts) + "</nav>"
+
+
 def _kinds(index: Index) -> list[dict[str, Any]]:
     counts: dict[str, int] = {}
     for entry in index.entries:
@@ -294,6 +336,7 @@ _SORT_OPTIONS: tuple[str, ...] = ("key", "title", "source", "kind")
 
 
 BROWSE_PAGE_SIZE = 100  # default page size of the browse list on / (an explicit ?limit= overrides it)
+SEARCH_PAGE_SIZE = 50  # the same for search results
 
 
 def _parse_limit(raw: str | None, default: int = 20) -> int:
@@ -534,7 +577,17 @@ class _Handler(BaseHTTPRequestHandler):
         self._dispatch(head_only=False)
 
     def _dispatch(self, *, head_only: bool) -> None:
-        parts = urlsplit(self.path)
+        if not _is_local_host(self.headers.get("Host")):
+            self._send(403, b"This web UI only answers requests addressed to this computer: open it as "
+                            b"http://127.0.0.1:<port>/ or http://localhost:<port>/\n",
+                       "text/plain; charset=utf-8", head_only=head_only)
+            return
+        try:
+            parts = urlsplit(self.path)
+        except ValueError as error:  # for example an unfinished IPv6 address
+            self._send(400, f"bad request address: {error}\n".encode("utf-8", errors="backslashreplace"),
+                       "text/plain; charset=utf-8", head_only=head_only)
+            return
         params = {k: v[0] for k, v in parse_qs(parts.query).items()}
         path = unquote(parts.path)
         try:
@@ -1003,27 +1056,29 @@ class _Handler(BaseHTTPRequestHandler):
             )
         explain_html = ""
         sort_bar = ""
+        explicit_limit = bool(params.get("limit"))
+        page_limit = _parse_limit(params.get("limit"), default=SEARCH_PAGE_SIZE if query else BROWSE_PAGE_SIZE)
+        page_offset = _parse_nonneg_int(params.get("offset"), name="offset")
+        limit_param = str(page_limit) if explicit_limit else None
+        all_hits: list[dict] = []
         if query:
             toggle_href = _url(q=query, explain=None if explain else "1", sort=sort_param, **filters)
             toggle_label = "Hide explanation" if explain else "Explain ranking"
             toggle_link = f" <a class=explain-toggle href='{_e(toggle_href)}'>{toggle_label}</a>"
             try:
-                hits = index.search(query, limit=50, **index_filters)
-                heading = (f"<h3>{len(hits)} results for “{_e(query)}”{toggle_link}</h3>" if hits else
+                all_hits = index.search(query, limit=max(len(index.entries), 1), **index_filters)
+                heading = (f"<h3>{len(all_hits)} result{'' if len(all_hits) == 1 else 's'} for “{_e(query)}”{toggle_link}</h3>"
+                           if all_hits else
                            f"<h3>{_e(NO_MATCH_MESSAGE)} for “{_e(query)}”{toggle_link}</h3><p>{_e(NO_MATCH_HINT)}</p>")
                 if explain:
                     explain_html = _explain_html(index.explain(query, limit=10, **index_filters))
             except QueryError as error:
-                hits, heading = [], f"<p>{_e(error)}</p>"
-        pager_html = ""
-        if not query:
-            explicit_limit = bool(params.get("limit"))
-            page_limit = _parse_limit(params.get("limit")) if explicit_limit else BROWSE_PAGE_SIZE
-            page_offset = _parse_nonneg_int(params.get("offset"), name="offset")
+                heading = f"<p>{_e(error)}</p>"
+            hits = all_hits[page_offset:page_offset + page_limit]
+        else:
             all_hits = index.list(**index_filters, sort=current_sort)
             total = len(all_hits)
-            sliced = all_hits[page_offset:]
-            hits = sliced[:page_limit] if page_limit is not None else sliced
+            hits = all_hits[page_offset:page_offset + page_limit]
             label = ", ".join(f"{k}={v}" for k, v in filters.items() if v) or "all entries"
             if page_offset > 0 or len(hits) < total:
                 if hits:
@@ -1035,7 +1090,6 @@ class _Handler(BaseHTTPRequestHandler):
                     heading = f"<h3>0 entries shown of {total} ({_e(label)})</h3>"
             else:
                 heading = f"<h3>{total} entries ({_e(label)})</h3>"
-            limit_param = str(page_limit) if explicit_limit else None
             sort_links = "".join(
                 (f"<a class='sort-link active' aria-current='true' href='{_e(_url(sort=None if opt == 'key' else opt, limit=limit_param, **filters))}'>{opt}</a>"
                  if opt == current_sort else
@@ -1043,33 +1097,13 @@ class _Handler(BaseHTTPRequestHandler):
                 for opt in _SORT_OPTIONS
             )
             sort_bar = f"<div class=sort-bar aria-label='Sort entries'>Sort: {sort_links}</div>"
-            has_prev = page_offset > 0
-            has_next = page_limit is not None and (page_offset + page_limit) < total
-            if has_prev or has_next:
-                parts: list[str] = []
-                if has_prev:
-                    prev_offset = max(0, page_offset - page_limit) if page_limit is not None else 0
-                    prev_href = _url(
-                        sort=sort_param,
-                        limit=limit_param,
-                        offset=str(prev_offset) if prev_offset > 0 else None,
-                        **filters,
-                    )
-                    parts.append(f"<a class=pager-link rel=prev href='{_e(prev_href)}'>← Previous</a>")
-                if hits:
-                    parts.append(f"<span class=pager-info>Showing {page_offset + 1}–{page_offset + len(hits)} of {total}</span>")
-                else:
-                    parts.append(f"<span class=pager-info>0 of {total}</span>")
-                if has_next:
-                    assert page_limit is not None
-                    next_offset = page_offset + page_limit
-                    next_href = _url(sort=sort_param, limit=limit_param, offset=str(next_offset), **filters)
-                    parts.append(f"<a class=pager-link rel=next href='{_e(next_href)}'>Next →</a>")
-                pager_html = "<nav class=pager aria-label='Pagination'>" + "".join(parts) + "</nav>"
+        pager_html = _pager(page_offset, page_limit, len(hits), len(all_hits), lambda offset: _url(
+            q=query or None, explain=explain if query else None, sort=sort_param, limit=limit_param,
+            offset=str(offset) if offset else None, **filters))
         guide_html = ""
         if query:
             try:
-                guide = index.guidance(query, hits, **index_filters)
+                guide = index.guidance(query, all_hits, **index_filters)
             except QueryError:
                 guide = None
             if guide is not None:
@@ -1169,11 +1203,13 @@ class _Handler(BaseHTTPRequestHandler):
             + "</dl>"
         )
         note = "<p class=meta>File changed since the last index build.</p>" if opened["changed_since_index"] else ""
+        from poneglyph.cli import _program  # an installed copy is usually not on the PATH
+        program = _program()
         if extracted:
             sec_flags = " ".join(f"--section {shlex.quote(sec['title'])}" for sec in extracted)
-            cmd = f"poneglyph open {opened['key']} {sec_flags}"
+            cmd = f"{program} open {opened['key']} {sec_flags}"
         else:
-            cmd = f"poneglyph open {opened['key']}"
+            cmd = f"{program} open {opened['key']}"
         copy_bar = (f"<div class=copy-bar><code>{_e(cmd)}</code>"
                     f"<button type=button class=copy-btn data-copy='{_e(cmd)}' aria-label='Copy open command'>Copy</button></div>")
 
@@ -1255,6 +1291,40 @@ class _Handler(BaseHTTPRequestHandler):
         self._html(page_title, body, index=index, head_only=head_only)
 
 
+def _is_local_host(header: str | None) -> bool:
+    """Whether a request names this computer in its Host header.
+
+    The address alone does not protect the server: a web page can let its own name point to 127.0.0.1 (DNS
+    rebinding) and then read the answers, with the user's own notes in them. Its requests carry its name.
+    Programs that send no Host header are not browsers, and the port may differ behind a tunnel."""
+    if header is None:
+        return True
+    name = re.sub(r":\d*\Z", "", header.strip()).lower()
+    if name.startswith("[") and name.endswith("]"):
+        name = name[1:-1]
+    if name == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(name).is_loopback
+    except ValueError:
+        return False
+
+
+class _Server(ThreadingHTTPServer):
+    # On Windows the address reuse that is harmless elsewhere lets a second server take the same port: both start,
+    # and it is open which of them answers.
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self) -> None:
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        if not isinstance(sys.exc_info()[1], ConnectionError):  # the browser went away: nothing to report
+            super().handle_error(request, client_address)
+
+
 def _check_host(host: str) -> str:
     if host == "localhost":
         return "127.0.0.1"
@@ -1272,11 +1342,18 @@ def make_server(host: str = "127.0.0.1", port: int = 8765,
     handler = type("PoneglyphHandler", (_Handler,), {})
     if index_loader is not None:
         handler.index_loader = staticmethod(index_loader)
-    server_class = ThreadingHTTPServer
+    if not 0 <= port <= 65535:
+        raise ValueError(f"invalid port {port}: use a number from 1 to 65535, or 0 for any free port")
+    server_class = _Server
     if ":" in host:
-        import socket
-        server_class = type("V6Server", (ThreadingHTTPServer,), {"address_family": socket.AF_INET6})
-    return server_class((host, port), handler)
+        server_class = type("V6Server", (_Server,), {"address_family": socket.AF_INET6})
+    try:
+        return server_class((host, port), handler)
+    except OSError as error:
+        if error.errno in (errno.EADDRINUSE, errno.EACCES):
+            raise OSError(f"port {port} is in use or not allowed on {host}; choose another one with --port, "
+                          "or --port 0 for any free port") from error
+        raise
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> int:

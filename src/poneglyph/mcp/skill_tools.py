@@ -13,7 +13,8 @@ from typing import Any, Callable
 
 from poneglyph import library
 from poneglyph.find import CHOICES, MAX_CHOICES
-from poneglyph.library import MAX_OFFSET, SkillCatalog, SkillError, load_skill_catalog
+from poneglyph.library import MAX_OFFSET, SkillCatalog, SkillError
+from poneglyph.mcp.catalog import CachedCatalog
 from poneglyph.mcp.core.server import Tool, ToolError
 
 __all__ = ["SkillToolset", "tool_definitions"]
@@ -70,19 +71,43 @@ def tool_definitions() -> list[dict[str, Any]]:
             for name, _, description, schema in _DEFINITIONS]
 
 
-class SkillToolset:
-    """Builds the MCP tools over a catalog loader (fresh snapshot per call)."""
+def _similar(catalog: SkillCatalog, skill_id: Any) -> list[str]:
+    """Skills that an id which does not exist may have meant: a typo, a guess ("csv-export") or "library/<id>"."""
+    from poneglyph.index_search import GATE_MIN_ENTRIES
+    if not isinstance(skill_id, str) or any(skill.id == skill_id for skill in catalog.skills()):
+        return []
+    if len(catalog) < GATE_MIN_ENTRIES:  # too few skills to tell a good match from a chance one
+        return []
+    try:
+        found = catalog.find(skill_id.rpartition("/")[2].replace("-", " "), limit=3)
+    except SkillError:
+        return []
+    return [skill["id"] for skill in found["skills"]] if found["good_match"] else []
 
-    def __init__(self, loader: Callable[[], SkillCatalog] = load_skill_catalog):
-        self._loader = loader
+
+class SkillToolset:
+    """Builds the MCP tools over a catalog loader, which each call asks for the current catalog."""
+
+    def __init__(self, loader: Callable[[], SkillCatalog] | None = None):
+        self._loader = loader or CachedCatalog()
 
     def _handler(self, operation: str) -> Callable[[dict], dict]:
         def handle(arguments: dict) -> dict:
             try:
                 return library.call(operation, arguments, self._loader)
             except SkillError as error:
-                raise ToolError(str(error)) from error
+                raise ToolError(str(error) + self._hint(operation, arguments)) from error
         return handle
+
+    def _hint(self, operation: str, arguments: dict) -> str:
+        """The next step after a wrong id, so that the agent need not search again. The agent still chooses."""
+        if operation != "open" or "id" not in arguments:
+            return ""
+        try:
+            similar = _similar(self._loader(), arguments["id"])
+        except SkillError:  # the catalog does not load, and the error says so
+            return ""
+        return f"; similar skills: {', '.join(similar)}" if similar else ""
 
     def tools(self) -> list[Tool]:
         return [Tool(name=name, description=description, input_schema=copy.deepcopy(schema),

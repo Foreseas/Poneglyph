@@ -24,6 +24,7 @@ from typing import Any, Callable, Sequence
 
 from poneglyph.find import CHOICES, MAX_CHOICES, brief
 from poneglyph.frontmatter import NAME_PATTERN, FormatError, parse_strict
+from poneglyph.readahead import read_ahead
 from poneglyph.search import Document, QueryError, Ranker, query_terms
 
 __all__ = [
@@ -90,6 +91,8 @@ _WEAK_MATCH_HINT = ("Only weak matches (match_quality \"weak\"); do not rely on 
 _FIND_NEXT = ("Choose by the summaries, not by the order, and load the one that fits with skill_open. "
               "If none fits, search once more with other English words, or go on without a skill.")
 _FIND_NEXT_WEAK = "Nothing matches these words well; these are only the closest skills. " + _FIND_NEXT
+_FIND_NEXT_NONE = ("No skill contains any of these words. Search once more with other English words, "
+                   "or go on without a skill.")
 _HINT = "Open a matching skill with its id and fingerprint; load resources only when needed."
 _USAGE = "Use within the user's task and host permissions. Loading does not execute files or authorize actions."
 
@@ -378,7 +381,8 @@ class SkillCatalog:
             trust = trust_of(skill.metadata)
             if trust:
                 found[-1]["check"] = LEVELS[trust["level"]]
-        return {"skills": found, "good_match": good, "next": _FIND_NEXT if good else _FIND_NEXT_WEAK}
+        advice = _FIND_NEXT if good else _FIND_NEXT_WEAK if found else _FIND_NEXT_NONE
+        return {"skills": found, "good_match": good, "next": advice}
 
     def _matches_of(self, hits: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
         """skill_search entries for hits of the multilingual ranker, used when the plain word ranker found
@@ -564,6 +568,11 @@ def default_roots() -> list[Path]:
     return [BUNDLED_SKILLS, *extra]
 
 
+def _load_if_present(directory: Path) -> Skill | None:
+    """The package, or None for a folder without a SKILL.md: its files are none of our business."""
+    return None if _missing(directory / "SKILL.md") else load_package(directory)
+
+
 def _scan_roots(roots: Sequence[Path | str] | None, problems: list | None) -> list[Skill]:
     """Capture every package. Strict mode (problems is None) raises on the first
     problem; collecting mode records problems and keeps scanning."""
@@ -595,43 +604,43 @@ def _scan_roots(roots: Sequence[Path | str] | None, problems: list | None) -> li
             if canonical in seen:
                 continue
             seen.add(canonical)
-            for directory in sorted(root.iterdir()):
-                if directory.name.startswith("."):
-                    continue
-                try:
-                    if not _is_package_candidate(directory):
+            directories = [path for path in sorted(root.iterdir()) if not path.name.startswith(".")]
+            with read_ahead(_load_if_present, directories) as load:
+                for directory in directories:
+                    try:
+                        if not _is_package_candidate(directory):
+                            continue
+                        _check_path(directory, directory=True)
+                        if _missing(directory / "SKILL.md"):
+                            continue
+                    except _UnresolvableLink as error:
+                        if problems is not None:
+                            problems.append({"root": str(root), "skill": directory.name, "error": str(error)})
                         continue
-                    _check_path(directory, directory=True)
-                    if _missing(directory / "SKILL.md"):
-                        continue
-                except _UnresolvableLink as error:
-                    if problems is not None:
+                    except SkillError as error:
+                        if problems is None:
+                            raise
                         problems.append({"root": str(root), "skill": directory.name, "error": str(error)})
-                    continue
-                except SkillError as error:
-                    if problems is None:
-                        raise
-                    problems.append({"root": str(root), "skill": directory.name, "error": str(error)})
-                    continue
-                except OSError as error:
-                    if problems is None:
-                        raise
-                    problems.append({"root": str(root), "skill": directory.name,
-                                     "error": f"cannot read package: {_os_reason(error)}"})
-                    continue
-                if len(skills) >= MAX_SKILLS:
-                    raise SkillError("too many skills")
-                try:
-                    skills.append(load_package(directory))
-                except SkillError as error:
-                    if problems is None:
-                        raise SkillError(f"{directory.name}: {error}") from error
-                    problems.append({"root": str(root), "skill": directory.name, "error": str(error)})
-                except OSError as error:
-                    if problems is None:
-                        raise
-                    problems.append({"root": str(root), "skill": directory.name,
-                                     "error": f"cannot read package: {_os_reason(error)}"})
+                        continue
+                    except OSError as error:
+                        if problems is None:
+                            raise
+                        problems.append({"root": str(root), "skill": directory.name,
+                                         "error": f"cannot read package: {_os_reason(error)}"})
+                        continue
+                    if len(skills) >= MAX_SKILLS:
+                        raise SkillError("too many skills")
+                    try:
+                        skills.append(load(directory) or load_package(directory))
+                    except SkillError as error:
+                        if problems is None:
+                            raise SkillError(f"{directory.name}: {error}") from error
+                        problems.append({"root": str(root), "skill": directory.name, "error": str(error)})
+                    except OSError as error:
+                        if problems is None:
+                            raise
+                        problems.append({"root": str(root), "skill": directory.name,
+                                         "error": f"cannot read package: {_os_reason(error)}"})
         except OSError as error:
             if problems is None:
                 raise SkillError(f"cannot read skill root {root}: {_os_reason(error)}") from error

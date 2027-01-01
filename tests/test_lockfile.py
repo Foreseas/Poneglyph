@@ -171,6 +171,9 @@ class DriftTests(LockCase):
         code, _, err = self.run_cli("--check")
         self.assertEqual(code, 2)
         self.assertIn("lockfile not found", err)
+        self.assertNotIn("--out", err)
+        other = str(self.base / "other.json")
+        self.assertIn(f'poneglyph lock --out "{other}"', self.run_cli("--check", "--out", other)[2])
         bad = self.base / "bad.json"
         bad.write_text("[]", encoding="utf-8")
         self.assertEqual(self.run_cli("--check", "--out", str(bad))[0], 2)

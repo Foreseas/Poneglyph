@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import http.client
+import io
 import json
 import sys
 import unittest
@@ -45,7 +47,7 @@ class WebTests(IndexTestCase):
     def test_search_page_and_category_filter(self):
         status, _, body = self.get("/?q=cheap+gate")
         self.assertEqual(status, 200)
-        self.assertIn("results for “cheap gate”", body)
+        self.assertIn("<h3>1 result for “cheap gate”", body)
         self.assertIn("href='/skill/workflows/routine-cheap-gate-and-backoff'", body)
         _, _, body = self.get("/?q=xylophonequark")
         self.assertIn("No matching skill found for “xylophonequark”", body)
@@ -97,6 +99,61 @@ class WebTests(IndexTestCase):
                 with self.assertRaisesRegex(ValueError, "only listens on loopback"):
                     make_server(host, 0)
 
+
+    def request_with_host(self, host: str | None, path: str = "/api/list") -> tuple[int, str]:
+        connection = http.client.HTTPConnection("127.0.0.1", self.server.server_address[1], timeout=10)
+        self.addCleanup(connection.close)
+        connection.putrequest("GET", path, skip_host=True)
+        if host is not None:
+            connection.putheader("Host", host)
+        connection.endheaders()
+        response = connection.getresponse()
+        return response.status, response.read().decode("utf-8")
+
+    def test_only_requests_addressed_to_this_computer_are_answered(self):
+        """A web page whose name points to 127.0.0.1 (DNS rebinding) must not read the user's notes."""
+        for host in ("evil.example.com", "evil.example.com:8765", "localhost.evil.example", "192.168.1.5", "[2001:db8::1]:80", ""):
+            with self.subTest(host=host):
+                status, body = self.request_with_host(host)
+                self.assertEqual(status, 403)
+                self.assertNotIn("entries", body)
+        for host in ("127.0.0.1", "127.0.0.1:9000", "LocalHost:8765", "[::1]:8765", None):
+            with self.subTest(host=host):
+                self.assertEqual(self.request_with_host(host)[0], 200)
+
+    def test_unreadable_request_address_is_a_bad_request(self):
+        status, body = self.request_with_host("localhost", "http://[bad/")
+        self.assertEqual(status, 400)
+        self.assertIn("bad request address", body)
+
+    def test_a_port_that_cannot_be_used_is_explained(self):
+        port = self.server.server_address[1]
+        with self.assertRaisesRegex(OSError, f"port {port} is in use.*--port"):
+            make_server("127.0.0.1", port).server_close()
+        with self.assertRaisesRegex(ValueError, "invalid port 99999"):
+            make_server("127.0.0.1", 99999)
+
+    def test_a_browser_that_goes_away_leaves_no_traceback(self):
+        for error, reported in ((ConnectionResetError("gone"), False), (RuntimeError("broken"), True)):
+            with self.subTest(error=error), patch("sys.stderr", new_callable=io.StringIO) as stderr:
+                try:
+                    raise error
+                except Exception:
+                    self.server.handle_error(None, ("127.0.0.1", 1))
+                self.assertEqual("Traceback" in stderr.getvalue(), reported)
+
+    def test_pages_fit_narrow_windows_and_dark_mode(self):
+        body = self.get("/")[2]
+        self.assertIn("@media (max-width:760px)", body)
+        self.assertIn("@media (prefers-color-scheme:dark)", body)
+        self.assertLess(body.index("id=q"), body.index("aria-label='Browse filters'"))  # the content comes before the long list
+
+    def test_copied_command_names_the_program_that_runs(self):
+        launcher = Path(self.tmp).absolute() / "bin" / "launch.py"
+        with patch.object(sys, "argv", [str(launcher), "serve"]):
+            body = self.get("/skill/handbooks/wardrobe")[2]
+        command = body.split("data-copy='", 1)[1].split("'", 1)[0]
+        self.assertRegex(command, r"bin/poneglyph(\.cmd)?\b.* open handbooks/wardrobe")
 
     def test_filter_preservation_active_nav_and_kinds(self):
         status, _, body = self.get("/?category=handbook&source=handbooks")

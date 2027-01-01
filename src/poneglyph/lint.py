@@ -43,6 +43,10 @@ RULES: dict[str, tuple[str, str]] = {
     "size-long": ("warning", f"SKILL.md body longer than {MAX_BODY_LINES} lines"),
     "broken-link": ("error", "relative Markdown link to a file that does not exist"),
     "link-outside": ("warning", "relative Markdown link that leaves the skill folder"),
+    "skill-unknown": ("warning", "text sends the reader to a skill that does not exist"),
+    "resource-unmentioned": ("warning", "supporting document that no text of the skill names, so a reader does not learn when to open it"),
+    "table-cells": ("warning", "table row with more cells than the header; the extra cells are not shown"),
+    "placeholder-left": ("warning", "placeholder text of poneglyph new that was not replaced"),
     "heading-duplicate": ("warning", "duplicate sibling Markdown heading under the same parent section"),
     "heading-empty-section": ("warning", "Markdown heading with no body content or subheadings before the next section"),
     "exclusion-unmarked": ("warning", "the last point under \"When to use / not\" does not say that it is an exclusion"),
@@ -77,6 +81,10 @@ RULE_CATEGORIES: dict[str, str] = {
     "size-long": "structure",
     "broken-link": "structure",
     "link-outside": "structure",
+    "skill-unknown": "structure",
+    "resource-unmentioned": "structure",
+    "table-cells": "structure",
+    "placeholder-left": "structure",
     "heading-duplicate": "structure",
     "heading-empty-section": "structure",
     "exclusion-unmarked": "structure",
@@ -101,9 +109,10 @@ DISCOVERY_TOP = 3
 
 _SCRIPT_SUFFIXES = {".sh", ".bash", ".zsh", ".py", ".js", ".mjs", ".ts", ".rb", ".pl", ".ps1", ".bat", ".cmd"}
 _DOC_SUFFIXES = {".md", ".markdown", ".txt", ".rst"}
-_FENCE = re.compile(r"^\s*(```|~~~)")
-_LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
-_INLINE_CODE = re.compile(r"`[^`\n]*`")
+# [text](target), [text](<target with spaces>) and both with a title; the target may hold balanced parentheses.
+_LINK = re.compile(
+    r"!?\[[^\]]*\]\(\s*(?:<([^<>]+)>|((?:[^()\s<>]|\([^()\s]*\))+))(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
+_INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 
 _PIPE_TO_SHELL = re.compile(r"\b(?:curl|wget)\b[^\n|;]*\|\s*(?:sudo\s+(?:-\S+\s+)*)?(?:ba|z|da|k)?sh\b")
 _RM_RF_ROOT = re.compile(
@@ -177,15 +186,11 @@ def _skill_files(folder: Path) -> list[Path]:
 
 
 def _check_links(text: str, rel: str, path: Path, folder: Path) -> Iterable[dict[str, Any]]:
-    in_fence = False
-    for number, raw in enumerate(text.splitlines(), 1):
-        if _FENCE.match(raw):
-            in_fence = not in_fence
-            continue
-        if in_fence or "[" not in raw or "(" not in raw:
+    for number, raw in frontmatter.prose_lines(text.splitlines()):
+        if "[" not in raw or "(" not in raw:
             continue
         for match in _LINK.finditer(_INLINE_CODE.sub("", raw)):
-            target = match.group(1)
+            target = match.group(1) or match.group(2)
             if target.startswith(("#", "/", "//")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
                 continue
             from urllib.parse import unquote
@@ -210,6 +215,124 @@ def _check_links(text: str, rel: str, path: Path, folder: Path) -> Iterable[dict
                     real_inside = False
                 if not real_inside:
                     yield _finding("link-outside", rel, number, f"link resolves outside the skill folder: {target}")
+
+
+# A skill name in running text: three words or more, because shorter ones ("read-only") are everyday compounds.
+_SKILL_NAME = re.compile(r"(?<![\w`/.@#:-])(`?)([a-z][a-z0-9]*(?:-[a-z0-9]+){2,})(`?)(?![\w`/-]|[.:][\w/])")
+_SEE = re.compile(r"\b[Ss]ee (?:also )?(?:the )?$")
+_USE = re.compile(r"\b(?:[Uu]se|[Ff]ollow|to) (?:the )?$")
+_LIST_GAP = re.compile(r"(?:,|,? and|,? or) (?:see )?")
+_AFTER_NAME = re.compile(r"$|[),;]|\.(?:[\s\"]|$)| (?:for|and|or|skill)\b")
+
+
+def _known_skills(folder: Path) -> set[str]:
+    """Skills a text may send its reader to: the ones beside this skill and the bundled library."""
+    from poneglyph.library import BUNDLED_SKILLS
+    known: set[str] = set()
+    for root in {folder.parent, BUNDLED_SKILLS}:
+        try:
+            with os.scandir(root) as entries:
+                known.update(entry.name for entry in entries if entry.is_dir())
+        except OSError:
+            continue
+    return known
+
+
+def _check_skill_names(text: str, rel: str, known: set[str]) -> Iterable[dict[str, Any]]:
+    """Report "see some-skill-name" when there is no such skill.
+
+    Only clear pointers count: a name after "see", a name in backticks after "use", "follow" or "to", and further
+    names in the same list. Outside "see" the name must start like a real one ("build-", "write-"); package names,
+    header names and compounds stay silent that way."""
+    first_words = {name.split("-", 1)[0] for name in known}
+    for number, line in frontmatter.prose_lines(text.splitlines()):
+        if "-" not in line or line.lstrip().startswith(("tags:", "resources:")):
+            continue
+        end = -1  # where the last pointer ended
+        unknown = []
+        in_brackets = []
+        for match in _SKILL_NAME.finditer(line):
+            tick, name, closing = match.groups()
+            if tick != closing:
+                continue
+            before = line[:match.start()]
+            familiar = name.split("-", 1)[0] in first_words
+            if _SEE.search(before):
+                pointer = bool(tick) or bool(_AFTER_NAME.match(line, match.end()))
+            elif end >= 0 and _LIST_GAP.fullmatch(line, end, match.start()):
+                pointer = True
+            else:
+                pointer = bool(tick) and familiar and bool(_USE.search(before))
+                if not tick and familiar and before.endswith("(") and line.startswith(")", match.end()):
+                    in_brackets.append(name)  # "(build-pivot-tables)": only beside another pointer
+            if pointer:
+                end = match.end()
+            if pointer and name not in known:
+                unknown.append(name)
+        if end >= 0 or any(name in known for name in in_brackets):
+            unknown.extend(name for name in in_brackets if name not in known)
+        for name in unknown:
+            yield _finding("skill-unknown", rel, number, f"there is no skill {name!r} beside this one or in the bundled library")
+
+
+_RULE_CELL = re.compile(r"\s*:?-+:?\s*")
+
+
+def _cells(row: str) -> list[str]:
+    return row.strip().replace("\\|", "").removeprefix("|").removesuffix("|").split("|")
+
+
+def _check_tables(text: str, rel: str) -> Iterable[dict[str, Any]]:
+    """A "|" splits a cell even inside code unless it is written as "\\|"; what is beyond the header is dropped."""
+    header: tuple[int, int] | None = None  # line and cells of a line that may turn out to be a header
+    width = 0  # cells of the table we are in
+    last = 0
+    for number, line in frontmatter.prose_lines(text.splitlines()):
+        if "|" not in line or number != last + 1:
+            header, width = None, 0
+        last = number
+        if "|" not in line:
+            continue
+        cells = _cells(line)
+        if width:
+            if len(cells) > width:
+                yield _finding("table-cells", rel, number,
+                               f"{len(cells)} cells under a header of {width}; write a literal | as \\|")
+        elif header == (number - 1, len(cells)) and all(_RULE_CELL.fullmatch(cell) for cell in cells):
+            width = len(cells)
+        header = (number, len(cells))
+
+
+def _check_placeholders(text: str) -> Iterable[dict[str, Any]]:
+    from poneglyph.scaffold import PLACEHOLDER_MARK, PLACEHOLDER_TAGS
+    mark = re.compile(rf"(?:\s*(?:description|example-task):\s*[\"']?)?{re.escape(PLACEHOLDER_MARK)}"
+                      rf"|\s*tags:.*\b{re.escape(PLACEHOLDER_TAGS)}\b")
+    lines = [number for number, line in frontmatter.prose_lines(text.splitlines()) if mark.match(line)]
+    if lines:
+        places = "line " if len(lines) == 1 else "lines "
+        yield _finding("placeholder-left", "SKILL.md", lines[0], "replace the placeholders in " + places + ", ".join(map(str, lines)))
+
+
+# Files that come with a package without being instructions.
+_PACKAGE_PAPERS = re.compile(r"(?i)(?:licen[cs]e|copying|notice|readme|changelog|authors|contributing|third[-_]party.*)(?:[-_.].*)?")
+
+
+def _check_unmentioned(texts: dict[str, str]) -> Iterable[dict[str, Any]]:
+    """A document is found only if a text of the skill names it: by path, file name or as a whole folder ("references/").
+
+    metadata.resources does not count, because it does not say when a file helps."""
+    for rel, _ in sorted(texts.items()):
+        path = Path(rel)
+        if rel == "SKILL.md" or path.suffix.lower() not in _DOC_SUFFIXES or _PACKAGE_PAPERS.fullmatch(path.name):
+            continue
+        names = [re.escape(path.name)]
+        if "-" in path.stem or "_" in path.stem:
+            names.append(re.escape(path.stem))
+        if len(path.parts) > 1:
+            names.append(re.escape(path.parent.as_posix()) + r"/(?![\w-])")
+        pattern = re.compile("|".join(names))
+        if not any(pattern.search(text) for other, text in texts.items() if other != rel):
+            yield _finding("resource-unmentioned", rel, None, "no text of this skill names the file; link it in SKILL.md and say when it helps")
 
 
 def _security(text: str, rel: str, path: Path) -> Iterable[dict[str, Any]]:
@@ -403,7 +526,7 @@ def _check_verified(metadata: Any) -> list[dict[str, Any]]:
                      "status is verified but " + " and ".join(missing) + " is missing or invalid")]
 
 
-def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | None]:
+def _lint_skill_with_variant(folder: Path | str, known: set[str] | None = None) -> tuple[dict[str, Any], str | None]:
     """Lint one skill folder and return (result, default_variant_family_or_None)."""
     from poneglyph.variants import variant_from
     folder = Path(os.path.abspath(folder))
@@ -454,6 +577,11 @@ def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | 
                     findings.append(_finding("size-long", "SKILL.md", None, f"{body.count(chr(10)) + 1} lines"))
                 findings.extend(_check_headings(entry_text))
                 findings.extend(_check_exclusion(entry_text))
+    if entry_text is not None:
+        findings.extend(_check_placeholders(entry_text))
+    if known is None:
+        known = _known_skills(folder)
+    texts: dict[str, str] = {}
     files = _skill_files(folder)
     total = 0
     if len(files) > MAX_PACKAGE_FILES:
@@ -476,7 +604,11 @@ def _lint_skill_with_variant(folder: Path | str) -> tuple[dict[str, Any], str | 
         text = entry_text if (rel == "SKILL.md" and entry_text is not None) else data.decode("utf-8", errors="replace")
         if path.suffix.lower() in {".md", ".markdown"}:
             findings.extend(_check_links(text, rel, path, folder))
+            findings.extend(_check_skill_names(text, rel, known))
+            findings.extend(_check_tables(text, rel))
+        texts[rel] = frontmatter.split_frontmatter(text)[1] if rel == "SKILL.md" else text
         findings.extend(_security(text, rel, path))
+    findings.extend(_check_unmentioned(texts))
     if total > MAX_PACKAGE_BYTES:
         findings.append(_finding("size-package", ".", None, f"{total} bytes"))
     errors = sum(f["severity"] == "error" for f in findings)
@@ -700,7 +832,10 @@ def lint_paths(
                 folders.append(folder)
     if not folders:
         raise LintError("no skills found (a skill is a folder with a SKILL.md)")
-    paired = [_lint_skill_with_variant(folder) for folder in folders]
+    known = {folder.name for folder in folders}
+    for parent in {folder.parent for folder in folders}:
+        known |= _known_skills(parent / folders[0].name)
+    paired = [_lint_skill_with_variant(folder, known) for folder in folders]
     results = [item[0] for item in paired]
     default_families = [item[1] for item in paired]
     _default_conflicts(results, folders, default_families)

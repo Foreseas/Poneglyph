@@ -215,6 +215,48 @@ class IndexHardeningTest(IndexTestCase):
         self.assertFalse((self.var / "sources.local.json").exists())
         self.assertIn("error", json.loads(self.command("open", "unknown", "--json").stdout))
 
+    def test_a_wrong_command_line_is_json_when_json_is_asked_for(self):
+        for command in (["find", "--limit", "x", "csv"], ["find"], ["serach", "csv"], ["setup", "--client", "foo"]):
+            with self.subTest(command=command):
+                result = self.command(*command, "--json")
+                self.assertEqual(result.returncode, 2)
+                self.assertTrue(json.loads(result.stdout)["error"])
+                self.assertEqual(result.stderr, b"")
+                result = self.command(*command)
+                self.assertEqual((result.returncode, result.stdout), (2, b""))
+                self.assertIn(b"usage: poneglyph", result.stderr)
+        self.assertEqual(self.command("find", "--", "zebra", "--json").returncode, 0)  # key words, not an option
+
+    def test_a_wrong_command_gets_a_useful_hint(self):
+        for command, hint in ((["serach", "csv"], b"did you mean 'search'?"), (["find", "csv", "--kind", "skil"], b"did you mean 'skill'?"),
+                              (["export csv files"], b'poneglyph find "KEY WORDS"')):
+            with self.subTest(command=command):
+                self.assertIn(hint, self.command(*command).stderr)
+        self.assertIn("did you mean 'search'?", json.loads(self.command("serach", "--json").stdout)["error"])
+
+    def test_sources_add_and_remove_answer_in_json(self):
+        where = str(self.guides)
+        for before, after in ((["--json"], []), ([], ["--json"])):
+            with self.subTest(before=before):
+                added = self.command("sources", *before, "add", where, "--name", "extra-notes", *after)
+                self.assertEqual(json.loads(added.stdout)["added"]["name"], "extra-notes", added.stderr)
+                again = self.command("sources", *before, "add", where, "--name", "extra-notes", *after)
+                self.assertEqual(again.returncode, 2)
+                self.assertIn("already exists", json.loads(again.stdout)["error"])
+                listed = self.command("sources", *before, "list", *after)
+                self.assertIn("extra-notes", [item["name"] for item in json.loads(listed.stdout)])
+                removed = self.command("sources", *before, "remove", "extra-notes", *after)
+                self.assertEqual(json.loads(removed.stdout)["removed"]["name"], "extra-notes", removed.stderr)
+
+    def test_an_unknown_source_or_category_of_a_count_is_named(self):
+        for command in (["categories"], ["categories", "--tags"], ["categories", "--topics"], ["tags"]):
+            with self.subTest(command=command):
+                result = self.command(*command, "--source", "nope")
+                self.assertEqual(result.returncode, 0)
+                self.assertIn(b"no source named 'nope'", result.stderr)
+        self.assertIn(b"category or tag 'nope'", self.command("tags", "--category", "nope").stderr)
+        self.assertEqual(self.command("tags", "--source", "library").stderr, b"")
+
     def test_status_patterns_are_independent(self):
         folder = self.tmp / "user-config" / "lexicon"
         patterns = ["(?i)pending", "(?P<flag>waiting)", "(?P<flag>queued)", "("]

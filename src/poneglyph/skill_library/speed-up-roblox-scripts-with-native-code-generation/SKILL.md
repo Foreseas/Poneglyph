@@ -2,7 +2,7 @@
 name: speed-up-roblox-scripts-with-native-code-generation
 description: "use this when a Roblox script spends most of its time in Luau number crunching and you want to try Luau native code generation — the --!native comment directive, the @native function attribute, supported platforms (server scripts and Android clients), type annotations such as Vector3 parameters, code that falls back to interpreted execution (getfenv/setfenv, mistyped builtin or function arguments), native code size limits and Output errors, debug.dumpcodesize, and the <native> marker in the Script Profiler (native Codegen, --!native, @native, Skript beschleunigen, Maschinencode, Luau Performance, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: luau/native-code-gen, luau/comments, studio/optimization/scriptprofiler, performance-optimization/improve and the debug library reference (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; no native speedup, code size or platform behaviour was measured"
@@ -15,9 +15,9 @@ metadata:
 ## When to use / not
 - Use when a profiled script spends its time in Luau computation (math on numbers, tables or `buffer`s) and you want to try compiling it to machine code.
 - Use when a function marked for native execution does not show `<native>` in the Script Profiler and you need to find why.
-- Not for finding which script or frame task is slow in the first place (see `profile-and-speed-up-a-roblox-game`).
+- Not for finding which script or frame task is slow in the first place (see `optimize-roblox-performance`).
 - Not for spreading independent work across CPU cores (see `parallelize-roblox-computation-with-actors`).
-- Not for reducing allocations, table growth or memory use (see `use-luau-buffers-and-tables-efficiently`, `find-and-fix-roblox-memory-leaks`).
+- Not for reducing allocations, table growth or memory use (see `use-luau-buffers-and-tables-efficiently`, `optimize-roblox-performance`).
 - Never add `--!native` to every script "just in case"; compilation costs startup time and memory, and the total native code size is limited.
 
 ## Steps

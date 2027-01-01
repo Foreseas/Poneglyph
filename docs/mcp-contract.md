@@ -93,7 +93,7 @@ with `isError: false`.
 
 - `skill_find`: `skills` (each with `id` and `summary`, the start of the description with its "Not for ..." part, and, only for a skill
   that was [checked](search.md#how-well-was-a-skill-checked), `check`, the label), best match first by the ranker of the command line; `good_match`, false when nothing
-  matches the words well and the skills are only the closest ones; and `next`, which says in one or two sentences what to do. It is the list of
+  matches the words well and the skills are only the closest ones (or the list is empty); and `next`, which says in one or two sentences what to do. It is the list of
   [`poneglyph find`](search.md#find-a-short-list-to-choose-from) for the strict catalog.
 - `skill_list` / `skill_search`: `skills`, `total`, `offset`, `next_offset`
   (`null` on the last page), `catalog_fingerprint`, `open_tool`, `hint`. Each skill
@@ -127,8 +127,11 @@ which cannot ask, refuses it. They are hints: the host decides whether to trust 
 - Tool errors: caller mistakes (missing, unknown, or `null` arguments, invalid
   values, unknown skill, unlisted resource) and a stale fingerprint (`skill changed
   since discovery; search or list again`) return `isError: true` with a plain-text
-  message in the text item, not JSON.
-- The catalog is loaded on every tool call. If loading fails (for example an
+  message in the text item, not JSON. For a wrong `id`, the message of `skill_open` can end with
+  `; similar skills: ` and up to three ids.
+- Every tool call looks at the names, sizes and times of all skill files and loads the
+  catalog again when one of them changed, so a new, changed or removed skill shows at the
+  next call without a restart. If loading fails (for example an
   invalid skill under `PONEGLYPH_SKILL_ROOT`), every tool call returns
   `isError: true` with the load error until the catalog is fixed; `initialize`
   and `tools/list` still work.

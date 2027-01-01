@@ -22,11 +22,13 @@ Strict library and integrations:
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, NoReturn, Sequence
 
 from poneglyph import __version__
 from poneglyph.find import CHOICES, MAX_CHOICES
@@ -91,10 +93,52 @@ def _short(text: str, width: int = 110) -> str:
 
 # -- parser ---------------------------------------------------------------
 
+class _UsageError(SystemExit):
+    """A command line that does not fit the parser: exit code 2, as argparse has it. _main reports it."""
+
+    def __init__(self, parser: argparse.ArgumentParser, message: str) -> None:
+        super().__init__(2)
+        self.parser, self.message = parser, message
+
+
+class _Parser(argparse.ArgumentParser):
+    """An argument parser that leaves the error report to _main, which knows whether JSON was asked for."""
+
+    def error(self, message: str) -> NoReturn:
+        raise _UsageError(self, message)
+
+
+def _usage_hint(message: str) -> str:
+    """What was probably meant, when the message is about an unknown command or option value."""
+    found = re.search(r"invalid choice: (['\"])(.*?)\1 \(choose from (.*)\)", message, re.S)
+    if found is None:
+        return ""
+    close = difflib.get_close_matches(found[2].casefold(), re.findall(r"[\w-]+", found[3]), n=1)
+    if close:
+        return f"did you mean '{close[0]}'?"
+    if message.startswith("argument COMMAND:"):
+        return f'to look for a skill: {_program()} find "KEY WORDS"'
+    return ""
+
+
+def _report_usage_error(error: _UsageError, argv: Sequence[str]) -> NoReturn:
+    """Exit code 2 as argparse does it, but as {"error": ...} on stdout when the command line asks for JSON."""
+    message, hint = error.message, _usage_hint(error.message)
+    options = argv[:argv.index("--")] if "--" in argv else argv
+    if "--json" in options:
+        _print_json({"error": f"{message}; {hint}" if hint else message})
+    else:
+        error.parser.print_usage(sys.stderr)
+        print(f"{error.parser.prog}: error: {escape_terminal(message)}", file=sys.stderr)
+        if hint:
+            print(hint, file=sys.stderr)
+    raise SystemExit(2)
+
+
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="poneglyph", description="Shared skill browser for AI agents.",
-                                     formatter_class=argparse.RawDescriptionHelpFormatter,
-                                     epilog="Run 'poneglyph COMMAND -h' for details.")
+    parser = _Parser(prog="poneglyph", description="Shared skill browser for AI agents.",
+                     formatter_class=argparse.RawDescriptionHelpFormatter,
+                     epilog="Run 'poneglyph COMMAND -h' for details.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
@@ -190,7 +234,8 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Glob relative to the directory (default: */SKILL.md and *.md).")
     r = ssub.add_parser("remove", help="Remove a local source.")
     r.add_argument("name")
-    ssub.add_parser("list", help="List sources (default).")
+    for command in (a, r, ssub.add_parser("list", help="List sources (default).")):
+        command.add_argument("--json", action="store_true", dest="check_json", help="Machine-readable output.")
     c = ssub.add_parser("check", help="Validate configured sources (read-only).")
     c.add_argument("--json", action="store_true", dest="check_json", help="Machine-readable output.")
     c.add_argument("--format", choices=("text", "json", "github"), default=None, dest="check_format",
@@ -306,7 +351,8 @@ def _filters(args: argparse.Namespace) -> dict[str, Any]:
 
 def _warn_unknown_filters(index, args: argparse.Namespace) -> None:
     """Tell the user on stderr when --category or --in names something no entry has, so an empty result is not a mystery."""
-    category, source = getattr(args, "category", None), getattr(args, "source", None)
+    category = getattr(args, "category", None)
+    source = getattr(args, "source", None) or getattr(args, "source_filter", None)
     if category:
         known = {c.casefold() for e in index.entries for c in e["categories"] + e["topics"] + e["tags"]}
         if category.casefold() not in known:
@@ -786,6 +832,8 @@ def _run_categories(args: argparse.Namespace) -> int:
     index = _index(args)
     if args.tags and args.topics:
         return _fail(args, "--tags cannot be combined with --topics")
+    if not args.json:
+        _warn_unknown_filters(index, argparse.Namespace(source=args.source_filter))
     if args.tags:
         tags = index.tag_counts(
             min_entries=args.min_entries,
@@ -832,6 +880,8 @@ def _run_tags(args: argparse.Namespace) -> int:
     if args.limit is not None and args.limit < 1:
         return _fail(args, "--limit must be a positive integer")
     index = _index(args)
+    if not args.json:
+        _warn_unknown_filters(index, args)
     items = index.tag_counts(
         min_entries=args.min_entries,
         limit=args.limit,
@@ -968,16 +1018,22 @@ def _run_update(args: argparse.Namespace) -> int:
 
 def _run_sources(args: argparse.Namespace) -> int:
     from poneglyph.sources import SourceError, add_local_source, check_sources, load_sources, remove_local_source
-    use_json = bool(args.json or getattr(args, "check_json", False))
+    use_json = args.json = bool(args.json or getattr(args, "check_json", False))  # before or after the subcommand
     try:
         if args.sources_command == "add":
             source = add_local_source(args.path, name=args.name, kind=args.kind,
                                       category=args.category, patterns=args.patterns)
-            _out(f"added source {source.name} -> {source.path}; run 'poneglyph update' to index it")
+            if use_json:
+                _print_json({"added": source.to_dict()})
+            else:
+                _out(f"added source {source.name} -> {source.path}; run 'poneglyph update' to index it")
             return 0
         if args.sources_command == "remove":
             source = remove_local_source(args.name)
-            _out(f"removed source {source.name}; run 'poneglyph update' to drop its entries")
+            if use_json:
+                _print_json({"removed": source.to_dict()})
+            else:
+                _out(f"removed source {source.name}; run 'poneglyph update' to drop its entries")
             return 0
         if args.sources_command == "check":
             from poneglyph.github_actions import format_github_annotation
@@ -1009,15 +1065,8 @@ def _run_sources(args: argparse.Namespace) -> int:
             return 0 if report["ok"] else 1
         sources = load_sources()
     except SourceError as error:
-        if args.sources_command in (None, "list", "check"):
-            if use_json:
-                _print_json({"error": str(error)})
-            else:
-                _error(str(error))
-            return 2
-        _error(str(error))
-        return 2
-    if args.json:
+        return _fail(args, error)
+    if use_json:
         _print_json([dict(s.to_dict(), exists=s.root.is_dir()) for s in sources])
         return 0
     for s in sources:
@@ -1225,6 +1274,11 @@ def _run_uninstall() -> int:
     except namespace["InstallError"] as error:
         print(f"poneglyph uninstall: {error}", file=sys.stderr)
         return 1
+    except OSError as error:
+        if _stdout_closed(error):
+            raise  # handled in main()
+        print(f"poneglyph uninstall: {installer_module.file_problem(error)}", file=sys.stderr)
+        return 1
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -1247,6 +1301,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 def _main(argv: Sequence[str] | None = None) -> int:
     _utf8_stdout()
+    try:
+        return _run(argv)
+    except _UsageError as error:
+        _report_usage_error(error, sys.argv[1:] if argv is None else list(argv))
+
+
+def _run(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
     command = args.command

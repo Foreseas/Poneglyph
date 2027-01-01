@@ -27,7 +27,7 @@ hint, and a wrong first place does no harm as long as the right skill is in the 
 - When no skill matches well, the list starts with `No skill matches "..." well` and shows the closest ones all the same: one of
   them can be right when the task was put in other words. When no skill contains a word of the query, there is no list.
 - If none fits, the agent searches once more with other English words, or goes on without a skill. That is a normal result.
-- The sentences are the start of the skill's description and, if there is one, its "Not for ..." part, cut to about 200 and 90 characters.
+- The sentences are the start of the skill's description and, if there is one, its "Not for ..." (or "Not when ...") part, cut to about 200 and 90 characters.
 - `--limit N` sets the length of the list (1 to 20), `--json` prints it with key, full description and path, and the filters of
   `search` (`--category`, `--tag`, `--in`, `--kind`) work here too. The exit code is 0, also when nothing matches.
 - MCP hosts get the same list from the tool [`skill_find`](mcp-contract.md#contract).

@@ -2,7 +2,7 @@
 name: tag-roblox-instances-with-collectionservice-and-attributes
 description: "use this when many Roblox instances should share behaviour without a script in each one, or when instances need custom per-instance settings — CollectionService tags, AddTag, RemoveTag, HasTag, GetTagged, GetInstanceAddedSignal and GetInstanceRemovedSignal, tag replication and streaming caveats, and instance attributes with SetAttribute, GetAttribute, GetAttributes, GetAttributeChangedSignal and AttributeChanged, including attribute name and type limits (Tags, Attribute, CollectionService, Instanzen markieren, eigene Eigenschaften, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "2026-12-29: scripting/attributes, studio/properties, physics/network-ownership and the CollectionService and Instance references (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; tag replication, streaming and attribute change events not observed in Studio"
@@ -15,9 +15,9 @@ metadata:
 ## When to use / not
 - Use when the same behaviour applies to many instances and one central script driven by a tag is better than a copy of a script in each instance.
 - Use when instances need custom data such as prices, damage or flags, set in Studio or by scripts, and when code must react to tag or attribute changes.
-- Not for deciding where scripts and modules live in the game tree (see `organize-roblox-scripts-and-modules`, which recommends tags over scripts attached in `Workspace`).
-- Not for tuning how instances stream in and out on clients (see `configure-roblox-instance-streaming`).
-- Not for cleaning up leaked connections in general (see `find-and-fix-roblox-memory-leaks`).
+- Not for deciding where scripts and modules live in the game tree (see `build-roblox-experiences`).
+- Not for tuning how instances stream in and out on clients (see `stream-roblox-worlds`).
+- Not for cleaning up leaked connections in general (see `optimize-roblox-performance`).
 - Never add or change tags on the client and expect them to survive; the server replicates all tags of an instance together and overwrites client-side tag changes.
 - Never store secrets or unfiltered player text in attributes; attribute values replicate to clients.
 

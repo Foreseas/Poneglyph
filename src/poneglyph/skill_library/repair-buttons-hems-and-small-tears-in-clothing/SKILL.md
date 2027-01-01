@@ -2,7 +2,7 @@
 name: repair-buttons-hems-and-small-tears-in-clothing
 description: "use this when extending garment life with simple hand-sewing fixes at home: sewing flat and shank buttons with a proper thread shank, repairing fallen trouser/skirt hems with an invisible blind catch-stitch, closing split seams, patching small denim/cotton tears and stabilizing fraying edges before washing. Not for full tailoring or sewing-machine pattern making."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use for completing quick, durable hand-mending repairs on everyday garments without a sewing machine.
-- Not for structural garment tailoring (replacing jacket linings or resizing shoulders — use a tailor) or stain removal (see remove-common-stains-from-fabrics-and-upholstery).
+- Not for structural garment tailoring (replacing jacket linings or resizing shoulders — use a tailor) or stain removal.
 
 ## Steps
 1. **Build a tiny 6-item mending kit**: sharp hand needles (medium #7–#9 + one heavier darning needle), quality all-purpose polyester thread (black, white, navy, grey, beige), small sharp embroidery scissors, seam ripper, straight pins and fusible webbing/iron-on patches.

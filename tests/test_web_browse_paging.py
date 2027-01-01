@@ -54,6 +54,19 @@ class BrowsePagingTests(IndexTestCase):
         self.assertIn("rel=prev", body)
         self.assertNotIn("rel=next", body)
 
+    def test_search_shows_the_true_total_and_further_pages(self):
+        body = self.get("/?q=page+guide")
+        total = int(re.search(r"<h3>(\d+) results for", body).group(1))
+        self.assertGreaterEqual(total, GUIDE_COUNT)
+        self.assertEqual(body.count("<div class=hit>"), web.SEARCH_PAGE_SIZE)
+        self.assertIn(f"Showing 1–{web.SEARCH_PAGE_SIZE} of {total}", body)
+        nxt = re.search(r"rel=next href='([^']+)'", body).group(1).replace("&amp;", "&")
+        self.assertEqual(nxt, f"/?q=page+guide&offset={web.SEARCH_PAGE_SIZE}")
+        following = self.get(nxt)
+        self.assertIn(f"<h3>{total} results for", following)
+        hits = re.compile(r"<div class=hit><a href='([^']+)'")
+        self.assertFalse(set(hits.findall(body)) & set(hits.findall(following)))
+
     def test_pager_links_keep_filters_and_explicit_limit(self):
         body = self.get("/?category=handbook&sort=title&limit=7&offset=7")
         shown, total = self.page_counts(body)

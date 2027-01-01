@@ -4,6 +4,10 @@
 
 ### Added
 
+- `poneglyph lint` finds four more kinds of defect: pointers to skills that do not exist (`skill-unknown`), supporting documents that no
+  text names (`resource-unmentioned`), table rows with more cells than the header (`table-cells`) and placeholders of `poneglyph new` that
+  were not replaced (`placeholder-left`). A new skill therefore passes `lint --strict` only once its placeholders are gone. A test makes sure
+  that lint finds nothing in the bundled library.
 - Two skills about the knowledge behind good 3D assets, text only: `make-good-roblox-3d-assets` (brief, references, outline before
   forms before detail, calm colour with or without textures, triangles where they show, pivots and collision, a check from the
   player's distance, and a table from "it looks like a toy" to its cause) and `write-asset-skills-from-3d-references` (how an agent
@@ -24,6 +28,17 @@
 
 ### Changed
 
+- The MCP server keeps the loaded catalog between calls and loads it again when a skill file changes. Later calls take under half a second
+  instead of more than one.
+- Skills are read with several threads. The first load of a library that the computer has never read took about 4 seconds instead of about
+  25 on a Windows computer; once the files are cached, the gain is small.
+- `skill_open` names similar skills when an id does not exist, and a query without Latin letters is told to use English key words.
+- The web UI fits narrow windows, has a dark mode that follows the system, and its copy button gives a command that also works for an
+  installed copy.
+- With `--json`, wrong arguments give a JSON error too. Typos in commands get a suggestion, `sources add`, `remove` and `list` accept
+  `--json` before or after the subcommand, and `categories` and `tags` name an unknown source or category.
+- The README's list of links is in one piece again; the discovery check is described in `docs/lint.md`. The guide for skill authors no
+  longer asks for search phrases for every new skill.
 - The browser skill package splits the list of skill names into further catalog files when one file would pass 60 KiB. `catalog/names.md` stays the entry point and names every other part. Each skill name is listed once, grouped by topic. The 60 KiB catalog-file cap and the 100-file package cap stay the same.
 
 - **The search understands questions better.** On held-out questions over the whole library the right skill is now first for
@@ -130,6 +145,19 @@
 
 ### Fixed
 
+- Security: the web UI only answers requests addressed to this computer, so a website can no longer read skills and notes through DNS
+  rebinding. `serve` explains a port that is in use or invalid, and on Windows two servers can no longer share one port.
+- `uninstall`, updates and `setup` of an installation made with `PONEGLYPH_HOME` work on that installation, also when the variable is no
+  longer set. On Windows, `uninstall` could remove the installation in the usual folder instead.
+- The installer and `uninstall` name a file or folder they cannot change and say what to do, instead of ending with a Python traceback.
+  Running the command again finishes the job.
+- The web search shows the true number of results with links to further pages, instead of stopping at 50.
+- The `find` list no longer loses a skill's "Not for ..." part when it contains a dot (such as "X.509") or starts with "Not when". When
+  `skill_find` finds nothing, its advice no longer speaks of "closest skills".
+- Mechanical defects in 62 skills: 57 pointers to skills that do not exist, 10 tables that no text pointed to, 5 table rows that were cut
+  off, 9 code examples that mixed languages, and a background file that contained a copy of itself.
+- `poneglyph lint` misjudged links after or inside a code block that shows another code block, links to files with parentheses in the name,
+  and links with spaces or a title in single quotes.
 - `make-good-roblox-3d-assets` made assets duller than no skill at all: in five blind pairs its first version lost on
   colour (one tone for everything, metal that turned dark). Version 1.1.0 plans light and dark before colour, asks for one
   focal point and a clear main colour, paints metal when there are no textures, and covers things that are held, sat in,

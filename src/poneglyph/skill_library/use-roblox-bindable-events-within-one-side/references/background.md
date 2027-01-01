@@ -13,7 +13,7 @@
 ## Container placement and alternatives
 - Place server-only bindables in `ServerScriptService`.
 - Place client-only bindables in `ReplicatedStorage`.
-- Prefer a `ModuleScript` when scripts on the same side need to share mutable state, object references, or metatables directly without copying (see `organize-roblox-scripts-and-modules`).
+- Prefer a `ModuleScript` when scripts on the same side need to share mutable state, object references, or metatables directly without copying (see `write-roblox-luau`).
 
 ## Argument limitations
 Both `BindableEvent:Fire()` and `BindableFunction:Invoke()` forward Roblox datatypes (`Enum`, `Instance`, etc.) and Luau primitives, with four documented restrictions:

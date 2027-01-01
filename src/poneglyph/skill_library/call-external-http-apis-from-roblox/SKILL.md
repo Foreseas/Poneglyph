@@ -2,7 +2,7 @@
 name: call-external-http-apis-from-roblox
 description: "use this when a Roblox server must call an external web API or Open Cloud endpoint with HttpService — enabling Allow HTTP Requests (HttpEnabled), choosing RequestAsync, GetAsync or PostAsync, JSONEncode and JSONDecode, the limits per game server (500 external and 2500 Open Cloud requests per minute), blocked ports and headers, response fields Success, StatusCode, StatusMessage, Headers and Body, retries with exponential backoff for transient failures, 429 and selected 5xx, and validating untrusted responses (HTTP-Anfragen, externe API aufrufen, Webservice, HTTP aktivieren, Anfragen pro Minute, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "Roblox live creator docs opened 2026-12-26 (markdown versions, HTTP 200): cloud-services/http-service (enabling HTTP, Open Cloud usage and its limitations, rate limits, best practices incl. exponential backoff and validating external data) and reference/engine/classes/HttpService (GetAsync, PostAsync, RequestAsync request/response fields, supported methods, locked headers, Timeout, 500 external requests per minute, HttpEnabled, JSONEncode/JSONDecode rules). 2026-12-29: per-server limits, stall behaviour, endpoint limits, backoff for recoverable errors and optional headers compared in creator-docs commit c8bbcdb (cloud-services/http-service, HttpService)."
   not-checked: "code was not run in Roblox Studio; Luau syntax and types checked locally with luau-compile and luau-lsp analyze; no real external endpoint was called; the retry error fragments, in-flight cap and bounds are example values"
@@ -16,7 +16,7 @@ metadata:
 - Use when server scripts must call a third-party web service or a supported Open Cloud endpoint, and when handling HTTP errors, limits and retries.
 - Use when encoding or decoding JSON for such requests.
 - Not for keeping API keys or tokens; use the secrets store (see `store-roblox-secrets-for-http-requests`).
-- Not for communication between Roblox servers (see `send-roblox-cross-server-messages`) or between client and server (remotes).
+- Not for communication between Roblox servers (see `share-roblox-state-across-servers`) or between client and server (remotes).
 - Never put API keys in scripts or send them from the client; never trust data returned by an external service without validation.
 
 ## Steps

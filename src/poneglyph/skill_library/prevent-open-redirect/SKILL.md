@@ -2,7 +2,7 @@
 name: prevent-open-redirect
 description: "Stop untrusted input from choosing where the browser goes next (CWE-601 / open redirect / unvalidated redirect): never put a request URL into Location, meta refresh, or JS location APIs; prefer opaque destination IDs mapped server-side; for local return URLs require absolute-path-only (no scheme, no authority — ASP.NET Core IsLocalUrl / LocalRedirect shape) and reject //, \\\\, and ///; for external partners parse with a maintained URL library, dual-check raw and backslash-normalized forms (Django url_has_allowed_host_and_scheme), refuse userinfo (@), non-http(s), and protocol-relative URLs, match exact host allowlist (never startsWith/contains/suffix), then redirect a reconstructed URL not the raw string; cover login?next= / returnUrl phishing chains; prove with a Python lab (26/26) covering naive echo, //evil, userinfo, startsWith/contains bypasses, backslash host flip, javascript:, ///, opaque ID, local-only, and allowlist accept/reject."
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   tags: "open-redirect, open-redirector, unvalidated-redirect, unvalidated-redirects-and-forwards, cwe-601, url-redirection, location-header, returnurl, return-url, next-parameter, login-redirect, phishing-redirect, protocol-relative-url, userinfo, url-validation, islocalurl, localredirect, url-has-allowed-host-and-scheme, is-safe-url, allowlist-redirect, opaque-redirect-id, meta-refresh, location.assign, javascript-url, url-parsing-differential, portswigger-url-bypass, owasp-unvalidated-redirects"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our login posts to /Account/LogOn?returnUrl= and a legacy /redirect?url= echoes Location. A pen test phished users with returnUrl=https://app.example.com@evil.example/ and //evil.example/, and startsWith('https://app.example.com') accepted app.example.com.evil.example. Inventory every redirect sink, replace with opaque IDs or local-only / host-allowlist validators, dual-check backslash forms, reconstruct Location from validated parts, and add regression probes."
@@ -96,7 +96,9 @@ anyway.
   26/26** — naive echo, `//evil`, userinfo, startsWith/contains bypasses,
   strip-scheme miss, backslash host flip, `javascript:`, `///`, opaque ID
   hit/miss, local-only accept/reject, allowlist accept/reject/userinfo,
-  protocol-relative, javascript, backslash and suffix. Details in references.
+  protocol-relative, javascript, backslash and suffix. All probes, a control
+  sketch and the bypass list to test are in
+  [the tables](references/open-redirect-tables.md).
 
 ## Method
 
@@ -123,7 +125,7 @@ anyway.
    string.
 6. Cover DOM and meta sinks with the same validator; block `javascript:`,
    `data:`, and `vbscript:` schemes.
-7. Prove in CI: payloads from lab/references (`https://evil`, `//evil`,
+7. Prove in CI: payloads from the tables above (`https://evil`, `//evil`,
    `https://trusted@evil`, `https://trusted.evil`, backslash forms,
    `javascript:`, `///`, encoded `//`) must land on the safe default; happy
    paths (`/dashboard`, allowlisted partner) still succeed.

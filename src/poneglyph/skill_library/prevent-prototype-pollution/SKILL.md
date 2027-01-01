@@ -2,7 +2,7 @@
 name: prevent-prototype-pollution
 description: "Stop attacker-controlled keys from modifying Object.prototype or swapping a target object's prototype (CWE-1321): treat unsafe recursive merges of request bodies, nested query/body parsers, and obj[key]=value sinks as pollution sources; reject __proto__, constructor, and prototype on every write path (not only one branch); prefer Map/Set or Object.create(null) for user-keyed data; never trust missing properties as false (use Object.hasOwn / explicit defaults); JSON.parse alone is not pollution but Object.assign of a __proto__ own-key triggers the setter and scopes a new prototype while object spread does not; --disable-proto and Object.freeze(Object.prototype) are defense in depth because constructor.prototype remains; proven on Node 20.19.2 with classic merge, path assignment, toy qs, assign vs spread, hasOwn sinks, and a frozen-prototype vm."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "prototype-pollution, proto, __proto__, cwe-1321, merge, object-prototype, constructor-prototype, deep-merge, recursive-merge, unsafe-merge, request-body-merge, object-assign, object-create-null, object-hasown, map-set, qs, lodash-merge, jquery-extend, minimist, nested-query, json-merge, disable-proto, object-freeze, realm-lockdown, privilege-escalation, isadmin, owasp, nodejs, javascript"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our Node API deep-merges req.body into defaults with a home-grown recursive merge, parses nested query keys like a[b]=c, and checks if (user.isAdmin) without ensuring the property is own. A report showed {} picking up polluted flags after a crafted JSON body. Inventory every merge, nested parser and dynamic key write, reject __proto__/constructor/prototype on all branches, switch user-keyed maps to Map or Object.create(null), harden sinks with Object.hasOwn and explicit defaults, and add regression tests that feed those payloads into the real helpers."
@@ -133,6 +133,9 @@ suite run against the real helpers.
    `Object.hasOwn` sinks stay closed. Reset polluted keys between cases
    or run cases in separate processes / `vm` contexts.
 
+Read [the tables](references/prototype-pollution-tables.md) for the keys to reject on
+write paths, which operations pollute and which do not, and a control sketch.
+
 ## Failure modes
 
 - Filtering `__proto__` only in the "already own on target" branch and
@@ -158,8 +161,8 @@ suite run against the real helpers.
 
 XSS sinks that consume polluted HTML or `srcdoc` still need the
 cross-site scripting skill once a string reaches the DOM. Agent or LLM
-tool payloads that become object keys overlap contain-prompt-injection
-for trust boundaries, but the object-write hardening is this skill.
+tool payloads that become object keys overlap
+`contain-prompt-injection-in-agents` for trust boundaries, but the object-write hardening is this skill.
 Server-side template injection and insecure deserialization are different
 classes: they execute attacker programs or revive attacker object graphs,
 not inherited property defaults.

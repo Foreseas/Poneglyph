@@ -2,7 +2,7 @@
 name: build-robust-lookup-formulas-in-excel
 description: "use this when someone builds, fixes or reviews lookup formulas in Excel or Google Sheets that pull values from another table (VLOOKUP, HLOOKUP, INDEX/MATCH, XLOOKUP, XMATCH, FILTER) and gets wrong values, #N/A, #SPILL! or results that break when columns move: exact versus approximate match defaults, keys stored as text versus numbers, invisible spaces, duplicate keys, two-key lookups, error handling that hides real problems, version availability and performance. Not for opening or importing CSV files and not for spreadsheet export from code (export-csv-safely)."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   evaluation: "blind paired evaluation 2026-12-17: 1 probe, with-skill 20/20 vs 18/20 without"
   not-checked: "examples were not executed; not verified against the cited sources"
@@ -25,7 +25,7 @@ Use for formulas that fetch values from a lookup table. Not for CSV import probl
 | Older Excel | **INDEX(return_col, MATCH(key, key_col, 0))** | the 0 in MATCH means exact |
 | VLOOKUP kept for compatibility | VLOOKUP(key, table, col, **FALSE**) | the 4th argument defaults to TRUE (approximate): unsorted tables then return **wrong values silently**; column number breaks when columns are inserted |
 | Several results | FILTER(table, key_col = key, "none") | spills; needs empty cells below (#SPILL! otherwise) |
-| Two keys | XLOOKUP(1, (col1 = k1) * (col2 = k2), return_col) or a helper key column k1&"|"&k2 | a separator prevents "12"&"3" = "1"&"23" |
+| Two keys | XLOOKUP(1, (col1 = k1) * (col2 = k2), return_col) or a helper key column k1&"#"&k2 | a separator prevents "12"&"3" = "1"&"23" |
 | Ranges such as tax brackets or discounts | approximate match on purpose: XLOOKUP(..., -1) or MATCH(..., 1) on an ascending sorted column | document that it is intentional |
 
 ## Why lookups fail

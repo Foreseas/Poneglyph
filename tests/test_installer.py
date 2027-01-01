@@ -549,6 +549,67 @@ class TestInstall(InstallerTestCase):
         self.assertIn("already contains bin", done.stderr.decode())
         self.assertEqual(snapshot(self.home), before)
 
+    def test_an_installation_in_its_own_folder_only_works_on_itself(self) -> None:
+        """PONEGLYPH_HOME is set for the installation only; later shells start the program without it."""
+        self.agent(".claude")
+        self.agent(".agents")
+        self.install("--agent", "claude")
+        usual_program, usual = self.program, snapshot(self.program)
+        usual_skill = self.home / ".claude" / "skills" / "poneglyph" / "SKILL.md"
+        own = self.tmp / "own folder"
+        self.install("--agent", "agents", extra_env={"PONEGLYPH_HOME": str(own)})
+        self.program = own
+        skill = self.home / ".agents" / "skills" / "poneglyph" / "SKILL.md"
+
+        # setup knows the skill file of its own installation
+        package = next((own / "versions").glob("*/poneglyph"))
+        code = ("import sys; sys.path.insert(0, sys.argv[1]); from poneglyph.setup.config import _written_by_installer; "
+                "from pathlib import Path; print(_written_by_installer(Path(sys.argv[2])))")
+        known = subprocess.run([sys.executable, "-B", "-c", code, str(package.parent), str(skill)], capture_output=True,
+                               env=self.env, timeout=60)
+        self.assertEqual(known.stdout.decode().strip(), "True", known.stderr.decode(errors="replace"))
+
+        removed = self.run_program("uninstall")
+        self.assertEqual(removed.returncode, 0, removed.stderr.decode(errors="replace"))
+        self.assertFalse(own.exists())
+        self.assertFalse(skill.exists())
+        self.assertTrue(usual_skill.is_file())
+        self.assertEqual(snapshot(usual_program), usual)
+
+    def test_a_folder_that_cannot_be_written_gets_a_message_instead_of_a_traceback(self) -> None:
+        (self.tmp / "file.txt").write_text("mine\n", encoding="utf-8")
+        done = self.run_installer("--source", str(ROOT), extra_env={"PONEGLYPH_HOME": str(self.tmp / "file.txt" / "x")})
+        error = done.stderr.decode(errors="replace")
+        self.assertEqual(done.returncode, 1, error)
+        self.assertNotIn("Traceback", error)
+        self.assertIn("file.txt", error)
+        self.assertIn("run the same command again", error)
+
+    @unittest.skipUnless(os.name == "nt", "only Windows refuses to replace or remove a read-only file")
+    def test_read_only_skill_file_stops_with_a_message_and_a_repeated_run_finishes(self) -> None:
+        skill = self.agent(".grok") / "skills" / "poneglyph" / "SKILL.md"
+        self.install()
+        manifest = self.manifest()
+        skill.write_bytes(skill.read_bytes() + b"text of an older version\n")
+        manifest["files"][0]["sha256"] = installer.sha256_file(skill)
+        (self.program / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        skill.chmod(0o444)
+        try:
+            update = self.run_installer("--source", str(ROOT))
+            self.assertEqual(sorted(item.name for item in skill.parent.iterdir()), ["SKILL.md"])
+            removal = self.run_program("uninstall")
+            self.assertTrue(self.program.is_dir())
+        finally:
+            skill.chmod(0o644)
+        for done in (update, removal):
+            error = done.stderr.decode(errors="replace")
+            self.assertEqual(done.returncode, 1, error)
+            self.assertNotIn("Traceback", error)
+            self.assertIn("run the same command again", error)
+        self.assertEqual(self.run_program("uninstall").returncode, 0)
+        self.assertFalse(skill.exists())
+        self.assertFalse(self.program.exists())
+
     def test_checkout_uninstall_explains_other_installers(self) -> None:
         env = dict(self.env, PYTHONPATH=str(ROOT / "src"))
         done = subprocess.run([sys.executable, "-m", "poneglyph", "uninstall"], capture_output=True, env=env,

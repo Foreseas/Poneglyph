@@ -2,7 +2,7 @@
 name: care-for-mattresses-linens-and-duvets
 description: "use this when extending mattress lifespan and keeping pillows, sheets and down or synthetic duvets hygienic and lower in dust-mite allergens: airing beds properly, using breathable waterproof protectors, rotating/flipping schedules, washing sheets and pillows at dust-mite-killing temperatures (60 °C), washing and thoroughly drying down duvets without clumping and storing seasonal bedding safely. Not for treating bed bugs."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use for maintaining hygienic, long-lasting mattresses, pillows, sheets and duvets at home.
-- Not for eradicating bed bugs (hire a licensed exterminator immediately) or removing tough fabric stains alone (see remove-common-stains-from-fabrics-and-upholstery).
+- Not for eradicating bed bugs (hire a licensed exterminator immediately) or removing tough fabric stains alone.
 
 ## Steps
 1. **Air the bed before making it every morning**: fold the duvet back for 20–30 minutes with the bedroom window cracked so overnight sweat moisture evaporates instead of feeding dust mites and yellowing foam.

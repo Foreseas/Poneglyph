@@ -2,7 +2,7 @@
 name: write-blog-posts
 description: "use this when drafting a full blog post or substantively revising a long-form web article for a company, personal or niche blog: choosing a topic from reader questions, outlining, writing a strong intro and scannable sections, adding examples and sources, and optional SEO metadata for search-targeted posts. Not for light copy-editing (copy-edit-before-publishing), press releases or social posts."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -23,7 +23,7 @@ metadata:
 5. **Intro** (2–4 sentences): the problem, what the post covers, why trust it. No long warm-up.
 6. **Body**: short paragraphs, lists for steps, examples, numbers with sources, images or diagrams where they explain better.
 7. **Conclusion**: summary and one next step.
-8. **SEO basics**: main phrase in title and H1, descriptive headings, internal links to related posts, descriptive URL (see audit-on-page-seo).
+8. **SEO basics**: main phrase in title and H1, descriptive headings, internal links to related posts, descriptive URL.
 9. **Meta description** ~150 characters with a reason to click.
 10. **Edit**: cut filler, check facts (fact-check-claims), copy-edit (copy-edit-before-publishing).
 11. **Date and author** visible; update older posts when facts change.

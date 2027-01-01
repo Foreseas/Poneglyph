@@ -2,7 +2,7 @@
 name: detect-roblox-remote-probing-with-honeypots
 description: "use this when adding defensive honeypot remotes to a Roblox game to detect clients that probe or fire RemoteEvents and RemoteFunctions they should never use — decoy RemoteEvents/RemoteFunctions that no legitimate LocalScript fires, direction checks on server-to-client remotes, logging, and kicking or feeding a suspicion score (Honeypot, Köder-Remote, RemoteEvent Absicherung, Remote Spy erkennen, Anti-Cheat, Roblox)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "Roblox live creator-docs checked 2026-12-25: scripting/security/server-side-detection (Honeypots section, philosophy, consequence ladder), scripting/security/security-tactics; RemoteEvent/RemoteFunction/Player:Kick signatures cross-checked against local globalTypes.d.luau and luau-lsp analyze. 2026-12-29: short example uses a decoy name that is disabled on a name collision and reports each player once."
   not-checked: "code was not run in Roblox Studio; Luau syntax checked locally with luau-compile; decoy names are examples and must be checked against the game's own remotes"
@@ -15,7 +15,7 @@ metadata:
 ## When to use / not
 - Use when you want a high-confidence server-side signal that a client is probing or firing remotes outside normal gameplay.
 - Use as a supplement to validation and rate limiting, feeding logs or a suspicion score.
-- Not for validating arguments of legitimate remotes (see `validate-roblox-remote-events-on-the-server`) or choosing remote types (see `choose-roblox-remotes-events-functions-unreliable`).
+- Not for validating arguments of legitimate remotes or choosing remote types (see `network-roblox-clients`).
 - Not for deciding escalating punishments across many detection kinds (see `respond-to-roblox-exploit-detections-proportionally`).
 - Never reference decoy remotes from client code, and never use honeypots to collect data beyond what moderation needs.
 

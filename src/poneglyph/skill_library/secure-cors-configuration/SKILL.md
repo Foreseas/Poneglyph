@@ -2,7 +2,7 @@
 name: secure-cors-configuration
 description: "Configure Cross-Origin Resource Sharing so browsers expose cross-origin reads only to intended origins (CWE-942 / CORS misconfiguration): never reflect the Origin request header into Access-Control-Allow-Origin with Access-Control-Allow-Credentials; use an exact serialized-origin allowlist (scheme+host+port string equality, never suffix/prefix/regex/contains); never allow Origin null with credentials (sandboxed iframe); use ACAO * only for credential-free public resources; always emit Vary: Origin when the response depends on Origin (including rejects); require Access-Control-Allow-Private-Network for public-to-private fetches (PNA); prove with probes that attacker, null, suffix, and prefix Origins never get credentialed reads — measured in a Python lab (22/22) covering reflection, suffix/prefix/regex bypasses, null, wildcard+credentials refusal, allowlist accept/reject, Vary cache interaction, and PNA gate."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   tags: "cors, cross-origin-resource-sharing, access-control-allow-origin, acao, access-control-allow-credentials, acac, origin-header, reflected-origin, null-origin, vary-origin, private-network-access, pna, cwe-942, cwe-346, cors-misconfiguration, credentialed-cors, preflight, access-control-allow-private-network, fetch-cors-protocol, portswigger-cors, kettle-cors"
   requires: "code-reading, architecture-review, test-execution"
   example-task: "Our API sets Access-Control-Allow-Origin from the request Origin and Access-Control-Allow-Credentials: true so the SPA on app.example.com can call it with cookies. A pen test read /api/me from evil.example and from a sandboxed iframe (Origin: null). Inventory every CORS-emitting route and middleware, replace reflection with an exact origin allowlist, ban null, set Vary: Origin on allow and deny, tighten PNA if the API is on a private network, and add regression probes for attacker/null/suffix/prefix Origins."
@@ -94,7 +94,9 @@ the CORS-specific cache contract.
 - **Measured lab (Python 3.13.5, the author's own, files not included):
   22/22** — reflect+ACAC, suffix/prefix/regex bypasses, null+ACAC,
   `*`+credentials refusal, allowlist accept/reject/null/port/case, Vary
-  missing vs set, public `*`, PNA gate. Details in references.
+  missing vs set, public `*`, PNA gate. All probes, a control sketch and the
+  bypass list to test are in
+  [the tables](references/cors-configuration-tables.md).
 
 ## Method
 

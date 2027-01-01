@@ -63,7 +63,7 @@ Environment: box Python 3.13, Jinja2 **3.1.6**, Chevron (Mustache). Marker `SSTI
 | Advisory | Issue | Fixed in |
 | --- | --- | --- |
 | CVE-2024-56326 / GHSA-q2x7-8rv6-6q7h | sandbox breakout via indirect `str.format` | 3.1.5 |
-| CVE-2025-27516 / GHSA-cpwx-vrp4-4pq7 | sandbox breakout via `|attr` selecting `format` | 3.1.6 |
+| CVE-2025-27516 / GHSA-cpwx-vrp4-4pq7 | sandbox breakout via the `attr` filter selecting `format` | 3.1.6 |
 | CVE-2024-34359 / GHSA-56xg-wfcc-g829 | llama-cpp-python renders the chat template of a model file without a sandbox | 0.2.72 |
 | CVE-2026-46633 / GHSA-7p85-w9px-jpjp | Twig: PHP code through the template name in `{% use %}`, also in the sandbox | 3.26.0 (more sandbox bypasses in 3.27.0) |
 | CVE-2026-33937, CVE-2026-106446 | Handlebars: code through a syntax tree passed to `compile()` | 4.7.9, bypass 4.7.10 |

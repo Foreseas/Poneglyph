@@ -28,7 +28,7 @@ the author's own checks (40/40); the test file is not part of this library.
 | UP flag | Require at login; at registration skip it only for `mediation: "conditional"` | Silent / no gesture |
 | UV flag | Required or compensate for AAL2 MFA | Single-factor only |
 | BE / BS flags | BS without BE is invalid; BE must match the stored value | Wrong policy decisions |
-| Signature | Over authData || clientDataHash with stored public key | Impersonation |
+| Signature | Over authData followed by clientDataHash, with stored public key | Impersonation |
 | signCount | Skip if both 0; otherwise clone signal if reported <= stored | Lockouts or missed clones |
 | Credential lookup | id -> one user; unknown id => fail | Enumeration / takeover |
 
@@ -72,7 +72,7 @@ the author's own checks (40/40); the test file is not part of this library.
 
 | Control | Required |
 | --- | --- |
-| Parent `Permissions-Policy: publickey-credentials-get|create=(...)` | Yes |
+| Parent `Permissions-Policy: publickey-credentials-get=(...)`, for registration `publickey-credentials-create=(...)` | Yes |
 | iframe `allow="publickey-credentials-get"` (and/or create) | Yes |
 | Transient activation for cross-origin **create** | Yes |
 | Server checks `crossOrigin` + `topOrigin` allowlist | Yes; Safari sends no `topOrigin` (May 2026), so add CSP `frame-ancestors` |

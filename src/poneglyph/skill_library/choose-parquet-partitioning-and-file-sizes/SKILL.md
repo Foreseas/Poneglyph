@@ -2,7 +2,7 @@
 name: choose-parquet-partitioning-and-file-sizes
 description: "Use this when writing data lakes or analytics tables in Parquet (with or without Iceberg/Delta). Covers partition column choice and cardinality, small-file problems, target file and row group sizes, sorting/clustering for predicate pushdown, compaction, and schema evolution limits."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   tags: "parquet, data-lake, partitioning, small-files, iceberg, delta-lake, compaction"
   example-task: "Our S3 lake has 4 million tiny Parquet files partitioned by user_id and queries take minutes. Fix layout."
   status: "unverified"
@@ -29,7 +29,7 @@ metadata:
    .write.partitionBy('event_date')
    .option('maxRecordsPerFile', 5_000_000)
    .parquet('s3://lake/events/'))
--- Iceberg: CALL catalog.system.rewrite_data_files('db.events')
+# Iceberg (SQL): CALL catalog.system.rewrite_data_files('db.events')
 ```
 
 ## Pitfalls

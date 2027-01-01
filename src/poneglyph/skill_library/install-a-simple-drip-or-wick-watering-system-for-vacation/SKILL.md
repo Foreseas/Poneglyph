@@ -2,7 +2,7 @@
 name: install-a-simple-drip-or-wick-watering-system-for-vacation
 description: "use this when leaving houseplants or balcony pots unattended for 7-21 days and needing a reliable gravity wick, terracotta oya/spike, or battery tap-timer drip setup — tested BEFORE you leave so pots stay evenly moist without flooding floors or drowning roots. Not for buried lawn sprinkler systems."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -19,7 +19,7 @@ metadata:
 1. **Group plants by moisture need and reduce evaporation first:** move indoor plants slightly back from blazing south windows (never into pitch darkness), remove open blooms/spent leaves if helpful, and cluster pots together on waterproof trays to raise local humidity.
 2. **Indoor Option A — Capillary cotton wick (best for 7–14 days):** start with the covered water reservoir **level with or slightly below** the pot rim (raising it above soil level can siphon and flood the pot), place pots and reservoir inside a waterproof tray sized to contain a full accidental drain, soak a 4–6 mm absorbent cotton wick thoroughly, anchor one end at the reservoir bottom, and tuck the other end 5–7 cm into pre-moistened potting mix.
 3. **Indoor Option B — Terracotta watering spikes / ceramic cones (best for steady slow release):** soak porous terracotta stakes in water for 15 minutes before inserting into moist soil and capping with an inverted water bottle or gravity siphon tube.
-4. **Balcony/Outdoor timed faucet systems:** for outdoor faucet timers, pressure reducers, and balcony micro-drip kits, follow `install-and-maintain-a-balcony-drip-irrigation-kit` instead of indoor wick setups.
+4. **Balcony/Outdoor timed faucet systems:** for outdoor faucet timers, pressure reducers, and balcony micro-drip kits, follow the kit maker's instructions instead of the indoor wick setups here.
 5. **Dry-run and measure daily draw 3–5 days BEFORE departure:** measure actual milliliters drawn per day to size your reservoir, verify soil moisture at 3 cm depth, and confirm your drip tray contains any accidental drain with zero leaks onto wood floors.
 
 ## Pitfalls

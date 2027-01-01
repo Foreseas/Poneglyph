@@ -137,6 +137,14 @@ class InstallError(Exception):
     """The install, update or removal cannot continue."""
 
 
+def file_problem(error: OSError) -> str:
+    """What to do about a file that cannot be written or removed. Every step can be repeated."""
+    if error.filename is None:
+        return str(error)
+    return (f"{error}\nMake sure that you may change this file or folder and that no program uses it, "
+            "then run the same command again. It finishes what is left.")
+
+
 # -- platform and locations ------------------------------------------------
 
 
@@ -206,6 +214,23 @@ def program_dir(env=None, platform: str | None = None) -> Path:
     data = env.get("XDG_DATA_HOME", "").strip()
     base = Path(data) if data and os.path.isabs(data) else home / ".local" / "share"
     return base / "poneglyph"
+
+
+def working_dir(env=None) -> Path:
+    """The program folder of this run: the one this file belongs to, else program_dir().
+
+    An installation in a folder of its own is used, updated and removed in later shells, without the PONEGLYPH_HOME
+    it was made with. Its files must not work on the installation in the usual place then."""
+    env = os.environ if env is None else env
+    if env.get("PONEGLYPH_HOME", "").strip():
+        return program_dir(env)
+    try:
+        here = Path(os.path.abspath(__file__)).parent  # the Windows launcher names it bin\..\install.py
+    except NameError:  # read from standard input
+        return program_dir(env)
+    if here.parent.parent.name == "versions":  # <program folder>/versions/<version>/poneglyph/installer.py
+        here = here.parent.parent.parent
+    return long_path(here) if is_managed_install(here) else program_dir(env)
 
 
 def agent_root(agent: str, env=None) -> Path:
@@ -966,7 +991,7 @@ def do_install(args: argparse.Namespace, env=None) -> int:
     env = os.environ if env is None else env
     if sys.version_info < (3, 10):
         raise InstallError("Python 3.10 or newer is required")
-    root = program_dir(env)
+    root = working_dir(env)
     others: list[str] = []
     if root.exists():
         if _is_reparse(root) or not root.is_dir():
@@ -1068,8 +1093,11 @@ def do_install(args: argparse.Namespace, env=None) -> int:
                         dirs.append(str(missing))
                 plan.path.parent.mkdir(parents=True, exist_ok=True)
                 tmp = plan.path.with_name(".SKILL.md.tmp")
-                tmp.write_bytes(plan.content)
-                os.replace(tmp, plan.path)
+                try:
+                    tmp.write_bytes(plan.content)
+                    os.replace(tmp, plan.path)
+                finally:
+                    tmp.unlink(missing_ok=True)
             if plan.note:
                 notes.append(plan.note)
             if plan.action == "keep":
@@ -1212,7 +1240,7 @@ def hand_over_uninstall(root: Path) -> int | None:
     try:
         copy = work / "install.py"
         shutil.copyfile(installer, copy)
-        env = dict(os.environ, PONEGLYPH_UNINSTALL_HANDOVER="1")
+        env = dict(os.environ, PONEGLYPH_UNINSTALL_HANDOVER="1", PONEGLYPH_HOME=str(root))
         done = subprocess.run([str(base), "-I", "-B", str(copy), "--uninstall"], env=env, cwd=str(work))
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -1221,7 +1249,7 @@ def hand_over_uninstall(root: Path) -> int | None:
 
 def do_uninstall(args: argparse.Namespace, env=None, root: Path | None = None) -> int:
     env = os.environ if env is None else env
-    root = program_dir(env) if root is None else root
+    root = working_dir(env) if root is None else root
     handed = hand_over_uninstall(root)
     if handed is not None:
         return handed
@@ -1331,6 +1359,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return do_install(args)
     except InstallError as error:
         print(f"poneglyph install: {error}", file=sys.stderr)
+        return 1
+    except OSError as error:
+        print(f"poneglyph install: {file_problem(error)}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
         print("poneglyph install: interrupted", file=sys.stderr)

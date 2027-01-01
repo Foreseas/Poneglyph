@@ -923,9 +923,9 @@ class CliTests(IndexTestCase):
         self.assertEqual((code, out.strip(), err), (0, "", ""))
 
         # Incompatible --json --format github on sources check -> exit 2
-        code_bad_src, _, err_bad_src = self.run_cli("sources", "check", "--json", "--format", "github")
-        self.assertEqual(code_bad_src, 2)
-        self.assertIn("--json cannot be combined with --format github", err_bad_src)
+        code_bad_src, out_bad_src, err_bad_src = self.run_cli("sources", "check", "--json", "--format", "github")
+        self.assertEqual((code_bad_src, err_bad_src), (2, ""))
+        self.assertIn("--json cannot be combined with --format github", json.loads(out_bad_src)["error"])
 
         # Missing index -> update --check --format github emits ::error title=index-check:: and exits 1
         code_miss, out_miss, err_miss = self.run_cli("update", "--check", "--format", "github")

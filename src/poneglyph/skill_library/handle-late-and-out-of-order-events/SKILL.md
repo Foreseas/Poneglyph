@@ -2,7 +2,7 @@
 name: handle-late-and-out-of-order-events
 description: "Use this when stream processing (Flink, Spark Structured Streaming, Kafka Streams, Beam) or batch aggregations must handle events that arrive late or out of order. Covers event time vs processing time, watermarks, allowed lateness, window types, late-data side outputs, and state size."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "stream-processing, watermarks, event-time, late-data, windowing, flink, spark-streaming"
   example-task: "Mobile events arrive up to 2 hours late; our hourly counts computed on arrival time are wrong. Redesign with event time and watermarks."
   status: "unverified"
@@ -28,7 +28,7 @@ metadata:
    .groupBy(window('event_time', '1 hour'), 'country')
    .count()
    .writeStream.outputMode('update').option('checkpointLocation', ckpt).start())
-// Flink: WatermarkStrategy.<E>forBoundedOutOfOrderness(Duration.ofHours(2)).withTimestampAssigner(...)
+# Flink (Java): WatermarkStrategy.<E>forBoundedOutOfOrderness(Duration.ofHours(2)).withTimestampAssigner(...)
 ```
 
 ## Pitfalls

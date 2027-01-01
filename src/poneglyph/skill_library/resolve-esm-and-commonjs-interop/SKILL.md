@@ -2,7 +2,7 @@
 name: resolve-esm-and-commonjs-interop
 description: "Use this when Node.js projects hit ERR_REQUIRE_ESM, 'Cannot use import statement outside a module', missing default exports, or dual-package hazards. Covers type: module, file extensions, require(esm) in Node 22+, dynamic import from CJS, package.json exports conditions, TypeScript output settings, and Jest/ts-node configuration."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "esm, commonjs, nodejs, package-exports, require-esm, typescript, modules"
   example-task: "After upgrading a dependency to ESM-only our CommonJS TypeScript service fails with ERR_REQUIRE_ESM. Fix it with minimal churn."
   status: "unverified"
@@ -32,8 +32,9 @@ metadata:
            "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" } }
   }
 }
-// CJS consumer (no top-level await): import('esm-only-pkg').then(({ x }) => { ... });
 ```
+
+CJS consumer (no top-level await): `import('esm-only-pkg').then(({ x }) => { ... });`
 
 ## Pitfalls
 

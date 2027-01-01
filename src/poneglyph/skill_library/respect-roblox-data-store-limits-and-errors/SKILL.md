@@ -2,7 +2,7 @@
 name: respect-roblox-data-store-limits-and-errors
 description: "use this when Roblox data store calls are throttled, queued or failing, when sizing request budgets, or when handling data store error codes — experience and per-server limits per minute, GetRequestBudgetForRequestType with Enum.DataStoreRequestType, SetRateLimitForRequestType, key and value size limits, per-key throughput, storage quota, request queues, retries with exponential backoff and jitter, and caching (Datenstore-Limits, Fehlercodes, Drosselung, Anfragebudget, Warteschlange, Wiederholung, Roblox DataStore limits)."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   status: "partial"
   basis: "Roblox live creator docs opened 2026-12-26 (markdown versions of the pages): cloud-services/data-stores/error-codes-and-limits (queues of 30, data/metadata/throughput/storage limits, experience and server limits, error code tables), reference/engine/classes/DataStoreService (GetRequestBudgetForRequestType, SetRateLimitForRequestType and its constraints), reference/engine/enums/DataStoreRequestType (legacy vs modern values, OrderedList note), cloud-services/data-stores/best-practices (buffering, staggering, backoff with jitter, UpdateAsync vs SetAsync), cloud-services/data-stores/versioning-listing-and-caching (4-second GetAsync cache, UseCache = false). 2026-12-29: error code names, retry ordering, UpdateAsync cancel and metadata rules, the OrderedList budget exception and both size statements (creator-docs c8bbcdb)."
   not-checked: "code was not run in Roblox Studio; only the regression tests in the background ran in a standalone Luau interpreter; the exact format of live error strings was not confirmed; retry counts and delays are example values"
@@ -16,7 +16,7 @@ metadata:
 - Use when data store requests fail with throttle, queue-full or internal errors, or when planning how often a game may read and write.
 - Use when checking the remaining request budget of a server or deciding retry, caching and buffering behaviour.
 - Not for restoring earlier versions of a key (see `restore-roblox-data-store-versions`).
-- Not for designing the player save flow and session locking itself (see `save-roblox-player-data-without-loss`).
+- Not for designing the player save flow and session locking itself (see `persist-roblox-player-data`).
 - Not for memory store quotas, which use request units and different formulas.
 - Never retry errors caused by invalid input, and never retry without a cap on attempts and delay.
 

@@ -2,7 +2,7 @@
 name: write-incident-postmortems
 description: "use this when a team writes a postmortem or incident review after an outage, data problem or security event: blameless tone, impact, timeline, root causes and contributing factors, what went well, action items with owners and dates, and sharing the learning. Not for live incident response or status pages."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use after the incident is resolved.
-- Not for real-time communication (see set-up-uptime-monitoring for status pages).
+- Not for real-time communication (see manage-public-incident-and-crisis-communications).
 
 ## When to write one
 - User-visible downtime or degradation beyond an agreed threshold, data loss, security incidents, on-call intervention, or a near miss others can learn from.

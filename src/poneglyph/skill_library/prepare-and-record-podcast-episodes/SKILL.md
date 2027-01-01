@@ -2,7 +2,7 @@
 name: prepare-and-record-podcast-episodes
 description: "use this when planning and recording a solo or interview podcast episode for clean, broadcast-ready audio: structuring a tight episode outline, prepping guests on room acoustics and mic technique, recording separate local tracks with backups, monitoring levels and capturing edit timestamps during recording. Not for writing post-production show notes alone."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use for preparing episode outlines, guest setups and clean multi-track audio recording workflows.
-- Not for writing published episode summaries and timestamps after recording (see write-podcast-show-notes).
+- Not for writing published episode summaries and timestamps after recording.
 
 ## Steps
 1. **Outline the narrative arc, not a rigid script**: define the 1-sentence listener takeaway, opening hook (first 60 seconds), 4–6 open conversation prompts with follow-ups and a clear closing call-to-action.

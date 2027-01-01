@@ -2,7 +2,7 @@
 name: set-grpc-deadlines-and-retries
 description: "Use this when building or calling gRPC services. Covers always setting deadlines and propagating them, which status codes are retryable, the service config retry policy and hedging, idempotency, keepalive settings vs proxies, and max message sizes."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   tags: "grpc, deadlines, retries, service-config, status-codes, keepalive, protobuf"
   example-task: "Our gRPC calls have no deadline and hang forever when a downstream stalls; retries are done in a loop on any error. Fix deadlines and retry policy."
   status: "unverified"
@@ -28,8 +28,9 @@ metadata:
  "timeout":"2s",
  "retryPolicy":{"maxAttempts":3,"initialBackoff":"0.1s","maxBackoff":"1s","backoffMultiplier":2,
    "retryableStatusCodes":["UNAVAILABLE"]}}]}
-// Go: ctx, cancel := context.WithTimeout(ctx, 2*time.Second); defer cancel()
 ```
+
+Go: `ctx, cancel := context.WithTimeout(ctx, 2*time.Second); defer cancel()`
 
 ## Pitfalls
 

@@ -2,7 +2,7 @@
 name: plan-community-and-in-person-events
 description: "use this when organizing a meetup, workshop, conference, community gathering or company offsite for 20–500 attendees: checking venue capacity, accessibility and permits, budgeting with contingency, planning AV/catering/dietary needs, scripting a minute-by-minute run-of-show, setting up check-in and running a post-event debrief. Not for weddings or personal family parties."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -13,7 +13,7 @@ metadata:
 
 ## When to use / not
 - Use for planning logistics, budgets, safety, AV and execution for public, professional or community in-person events.
-- Not for personal weddings or milestone family celebrations (see plan-a-wedding-or-milestone-family-celebration).
+- Not for personal weddings or milestone family celebrations (see plan-small-events).
 
 ## Steps
 1. **Lock purpose, format, capacity and budget first**: define target attendee count, realistic no-show rate (free events often see 30–50 % no-shows; paid events 5–15 %), budget ceiling and a 10–15 % contingency buffer.

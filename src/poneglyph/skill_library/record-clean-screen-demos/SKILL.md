@@ -2,7 +2,7 @@
 name: record-clean-screen-demos
 description: "use this when recording a software tutorial, product walkthrough, bug reproduction or course screencast on a computer: preparing a clean desktop and browser profile, setting 1080p resolution and display scaling, silencing notifications, scripting clicks, recording clear audio, pacing cursor movements and exporting cleanly. Not for talking-head camera filming."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   status: "unverified"
   not-checked: "examples were not executed; not verified against the cited sources"
   resources: "references/background.md"
@@ -15,7 +15,7 @@ metadata:
 1. **Clean environment**: use a dedicated browser profile (no personal bookmarks, extensions or autofill history), hide desktop icons, close unrelated apps, enable Do Not Disturb.
 2. **Resolution & zoom**: record at 1920×1080 (16:9) at 30 fps (60 fps only for fast animation); zoom the browser/UI to 125–150 % so text stays readable on smaller screens and mobile.
 3. **Fake/demo data**: never show real customer emails, passwords, API keys or personal addresses.
-4. **Audio**: use an external mic in a quiet room (see record-clear-voice-audio); consider recording voiceover separately after the screen capture for tighter pacing.
+4. **Audio**: use an external mic in a quiet room (see record-clean-spoken-audio-in-a-home-room); consider recording voiceover separately after the screen capture for tighter pacing.
 
 ## Recording
 1. **Write a beat list** (exact clicks and 1-sentence narration per step); keep demos under 2–3 minutes per topic.

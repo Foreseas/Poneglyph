@@ -3144,7 +3144,7 @@ def _written_by_installer(path: Path) -> bool:
     if original is None:
         return False
     try:
-        manifest = installer.read_manifest(installer.program_dir()) or {}
+        manifest = installer.read_manifest(installer.working_dir()) or {}
     except installer.InstallError:
         return False
     digest = hashlib.sha256(original).hexdigest()
