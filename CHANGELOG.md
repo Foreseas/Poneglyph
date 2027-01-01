@@ -133,6 +133,13 @@
 - The browser package for Gemini could not be built since the three skills with scripts and pictures were added: it bundles
   every file of a skill as text and stopped at the first picture. Those three skills are now left out of that package and
   named there with the reason.
+- After a normal `pip install` the MCP tools answered every call with an error since the same three skills were added: pip
+  compiles their scripts, and the strict catalog took the `__pycache__` files for undeclared skill files. The catalog now
+  ignores Python cache files.
+- `measure-3d-model-references` no longer answers questions about 3D printers: the bare word "3d" left its tags and search
+  phrases. The question set for searches without a skill is back above its floor.
+- `tests/test_terminal.py` failed on Windows, where `os.fsdecode` raises for an undecodable byte; the test now builds the
+  same string on every platform.
 - An MCP server registered from an installation of `tools/install.py` keeps working after an update. Before, the entry that `poneglyph setup`
   wrote or `--print-config` printed named the folder of one version, which the next update removes. Run `poneglyph setup` once to replace an old entry.
 - `poneglyph setup` and `tools/install.py` can be used one after the other in any order. Before, each refused to continue when it found the skill

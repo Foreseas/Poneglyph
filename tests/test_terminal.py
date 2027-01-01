@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import io
 import json
-import os
 import sys
 import unittest
 from pathlib import Path
@@ -58,7 +57,8 @@ class EscapeTerminalTests(unittest.TestCase):
                 self.assertEqual(escape_terminal(f"a{text}b"), f"a{expected}b")
 
     def test_undecodable_bytes_from_fsdecode_are_escaped(self) -> None:
-        decoded = os.fsdecode(b"name\xff")
+        # What os.fsdecode gives on POSIX. On Windows it uses surrogatepass and raises for this byte.
+        decoded = b"name\xff".decode("utf-8", "surrogateescape")
         escaped = escape_terminal(decoded)
         self.assertNotIn("\udcff", escaped)
         self.assertEqual(escaped, "name\\udcff")

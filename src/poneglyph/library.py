@@ -175,6 +175,8 @@ def _capture_package(directory: Path) -> dict[str, bytes]:
         parent = pending.pop()
         with os.scandir(parent) as entries:
             for entry in entries:
+                if entry.name == "__pycache__" or entry.name.endswith((".pyc", ".pyo")):
+                    continue  # Python writes these when a skill's script is installed or run; never part of a skill
                 visited += 1
                 if visited > MAX_PACKAGE_FILES * 2:
                     raise SkillError("too many package entries")

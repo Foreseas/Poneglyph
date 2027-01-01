@@ -3350,9 +3350,9 @@
   "late payment"
  ],
  "measure-3d-model-references": [
-  "compare 3d model reference",
+  "compare model with reference",
   "model does not match reference",
-  "overlay two 3d models",
+  "overlay two models",
   "measure glb proportions",
   "why model looks wrong"
  ],

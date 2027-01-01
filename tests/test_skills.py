@@ -136,6 +136,15 @@ class SkillCatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(SkillError, "resources"):
             self.load()
 
+    def test_python_caches_next_to_a_script_are_not_part_of_the_skill(self):
+        # pip compiles a skill's scripts on install; the caches must not count as undeclared files.
+        before = self.load().fingerprint
+        cache = self.directory / "references/__pycache__"
+        cache.mkdir()
+        (cache / "example.cpython-310.pyc").write_bytes(b"\x00" * 64)
+        (self.directory / "stale.pyc").write_bytes(b"\x00" * 64)
+        self.assertEqual(self.load().fingerprint, before)
+
     def test_binary_resources_are_data_and_never_executed(self):
         (self.directory / "references/example.md").write_bytes(b"\xff\x00\xfe")
         opened = self.load().open("test-skill", resource="references/example.md")
