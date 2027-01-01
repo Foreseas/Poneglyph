@@ -119,8 +119,9 @@ package; `--out-dir` sets the output folder.
 
 The Claude package has a catalog of library skills by topic and the full text of
 `verified` skills, small ones first, as long as they fit into 100 files. The Gemini package is self-contained: full text of all included
-library skills and their reference files, with no web loading. `GEMINI_OMITTED` is
-currently empty.
+library skills and their reference files, with no web loading. `GEMINI_OMITTED` names
+the three skills that ship scripts and pictures (`model-roblox-characters`, `model-roblox-set-pieces`,
+`measure-3d-model-references`): a text package cannot hold those files.
 
 **Gemini app: the package does not work there at the moment.** In tests on 2026-12-24,
 neither version was accepted: the earlier URL-catalog version was rejected in its

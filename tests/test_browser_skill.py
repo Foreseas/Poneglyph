@@ -690,8 +690,8 @@ class GeminiSelfContainedTests(unittest.TestCase):
             assert "No skill was left out" in self.entries["index.md"].decode("utf-8")
 
     def test_omitted_skill_is_named_in_the_package_and_not_included(self):
-        victim = sorted(self.library)[0]
-        _, entries, _ = bbs.build(REPO, "gemini", omitted=((victim, "test reason"),))
+        victim = sorted(set(self.library) - self.omitted_names())[0]
+        _, entries, _ = bbs.build(REPO, "gemini", omitted=(*bbs.GEMINI_OMITTED, (victim, "test reason")))
         blocks = [n for n in entries if n.startswith("skills/")
                   and f"\n## Skill: {victim}\n" in entries[n].decode("utf-8")]
         assert blocks == []
@@ -699,6 +699,16 @@ class GeminiSelfContainedTests(unittest.TestCase):
         assert not re.search(rf"^- {re.escape(victim)}(?: \(|: )", index, re.M)
         for fname in ("SKILL.md", "index.md"):
             assert f"- {victim}: test reason" in entries[fname].decode("utf-8")
+
+    def test_skill_with_files_that_are_not_text_must_be_omitted(self):
+        _, by_dir = bbs.read_library(REPO)
+        with_other = sorted(name for name, paths in by_dir.items() if any(not p.endswith(".md") for p in paths))
+        assert set(with_other) <= self.omitted_names(), with_other
+        if not with_other:
+            self.skipTest("no library skill ships files besides Markdown")
+        with self.assertRaises(bbs.BuildError) as ctx:
+            bbs.build(REPO, "gemini", omitted=())
+        assert with_other[0] in str(ctx.exception) and "GEMINI_OMITTED" in str(ctx.exception)
 
     def test_unknown_omitted_name_fails(self):
         with self.assertRaises(bbs.BuildError) as ctx:

@@ -624,7 +624,13 @@ def build_files(repo: Path, max_files: int = MAX_FILES) -> tuple[dict[str, bytes
 
 # Skills left out of the Gemini package, openly, with a short reason each.
 # Every name must be a skill in the library; the build stops otherwise.
-GEMINI_OMITTED: tuple[tuple[str, str], ...] = ()
+# Skills that ship scripts and pictures: the package holds text only, and their text without the tools misleads.
+_NEEDS_ITS_FILES = "needs its scripts and pictures, which a text package cannot hold; get it from the repository"
+GEMINI_OMITTED: tuple[tuple[str, str], ...] = (
+    ("measure-3d-model-references", _NEEDS_ITS_FILES),
+    ("model-roblox-characters", _NEEDS_ITS_FILES),
+    ("model-roblox-set-pieces", _NEEDS_ITS_FILES),
+)
 
 GEMINI_TOP_LEVEL = {"SKILL.md", "index.md", "index", "skills", "LICENSE.md"}
 # Skill files are packed up to this size while the file limit allows it.
@@ -916,6 +922,11 @@ def build_gemini_files(repo: Path, max_files: int = MAX_FILES,
         raise BuildError("LICENSE is not tracked by git")
     prefix = LIBRARY + "/"
     included = [s for s in skills if s.name not in omitted_map]
+    for s in included:
+        other = sorted(p for p in by_dir[s.name] if posixpath.splitext(p)[1] not in ALLOWED_SUFFIXES)
+        if other:
+            raise BuildError(f"{s.name} has {len(other)} files that are not Markdown, e.g. {other[0]}; "
+                             "this package holds text only: add the skill to GEMINI_OMITTED with a reason")
     paths = [p for s in included for p in sorted(by_dir[s.name])]
     content = head_files(repo, [*paths, "LICENSE"])
 

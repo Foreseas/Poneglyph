@@ -4,6 +4,13 @@
 
 ### Added
 
+- Two skills about the knowledge behind good 3D assets, text only: `make-good-roblox-3d-assets` (brief, references, outline before
+  forms before detail, calm colour with or without textures, triangles where they show, pivots and collision, a check from the
+  player's distance, and a table from "it looks like a toy" to its cause) and `write-asset-skills-from-3d-references` (how an agent
+  learns a kind of asset from reference models and turns it into a skill: measure, rebuild one by overlay, test the draft on
+  held-out references and a far-away brief, test blind). Both were read and used by fresh agents before release, a market stall
+  was built in Blender with and without the first, and the gaps they reported were filled; the revised texts were not tested
+  again and nothing was imported into Studio. The library now has 1,321 skills.
 - Three skills for 3D assets for Roblox, the first in the library that ship scripts and pictures next to their text:
   `model-roblox-characters` (a figure with sculpted body and face, simulated clothes, modelled hair, baked textures and an R15 rig),
   `model-roblox-set-pieces` (large scenery and props with shared meshes and collision boxes) and `measure-3d-model-references`
@@ -11,7 +18,7 @@
   (numpy, Pillow) and a check and export through Blender with the settings Roblox Studio documents. Every example was built from a
   fresh copy of the skill folder and taken through Blender 5.3; the import into Studio itself was not run. The three example figures
   differ in build, face, skin, hair and clothes on purpose, and the skill says to start every figure from its brief. Search phrases
-  in English and German. The library now has 1,319 skills. `.gitattributes` marks `*.jpg` as binary.
+  in English and German. `.gitattributes` marks `*.jpg` as binary.
 - `poneglyph new <id>` scaffolds a skill package with a valid `SKILL.md` (placeholder description, tags and example-task). `--dir`, `--description` and `--force` are supported. Invalid ids and existing packages without `--force` are refused.
 - `poneglyph lint --discovery` runs each linted skill's `example-task` through the same ranking path as `poneglyph find` and warns (`discovery-top3`) when the skill is not in the top 3, or when the query produces no match. The check is opt-in. `--rule discovery-top3` or `--category discovery` also enables it.
 
@@ -123,6 +130,9 @@
 
 ### Fixed
 
+- The browser package for Gemini could not be built since the three skills with scripts and pictures were added: it bundles
+  every file of a skill as text and stopped at the first picture. Those three skills are now left out of that package and
+  named there with the reason.
 - An MCP server registered from an installation of `tools/install.py` keeps working after an update. Before, the entry that `poneglyph setup`
   wrote or `--print-config` printed named the folder of one version, which the next update removes. Run `poneglyph setup` once to replace an old entry.
 - `poneglyph setup` and `tools/install.py` can be used one after the other in any order. Before, each refused to continue when it found the skill
